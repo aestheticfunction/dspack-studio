@@ -1,0 +1,16 @@
+old: 0.9.0   new: 0.10.0
+astryx, A2UI 0.9.1: catalog identical (5cdd36507bcb); report.json identical (2fb3509a7613); report.md identical (8c5e89acc129); mapping identical (7049b2fc9f54); examples 6 of 6 identical (0 refused the same way by both)
+   perturbed surfaces: 471 cases, 0 differing, 117 refused the same way by both
+astryx, A2UI 1.0: catalog identical (41556f5db104); report.json identical (2f1288c659b7); report.md identical (70927bcb2160); mapping identical (7049b2fc9f54); examples 6 of 6 identical (0 refused the same way by both)
+   perturbed surfaces: 471 cases, 0 differing, 117 refused the same way by both
+shadcn-ui (older contract, the emitter's packaged profile), A2UI 0.9.1: catalog identical (7c1b72dfd83d); report.json identical (01a07ccfff98); report.md identical (8a15c678dd95); mapping identical (5f856e145ae9); examples 2 of 2 identical (0 refused the same way by both)
+   perturbed surfaces: 99 cases, 0 differing, 10 refused the same way by both
+shadcn-ui (older contract, the emitter's packaged profile), A2UI 1.0: catalog identical (4512c002e8e5); report.json identical (d21a696541ee); report.md identical (86a147efdaab); mapping identical (5f856e145ae9); examples 2 of 2 identical (0 refused the same way by both)
+   perturbed surfaces: 99 cases, 0 differing, 10 refused the same way by both
+shadcn-v3 (production pair), A2UI 0.9.1: catalog identical (9a662be79c74); report.json identical (732c4582dddd); report.md identical (6a6f9253dc7d); mapping identical (df93580e90fc); examples 14 of 14 identical (3 refused the same way by both)
+   perturbed surfaces: 1456 cases, 0 differing, 518 refused the same way by both
+shadcn-v3 (production pair), A2UI 1.0: catalog identical (28e185893ff1); report.json identical (4f120da6225d); report.md identical (b4b4f2ebf142); mapping identical (df93580e90fc); examples 14 of 14 identical (3 refused the same way by both)
+   perturbed surfaces: 1456 cases, 0 differing, 518 refused the same way by both
+
+(a) outputs compared: 30; differing: 0
+(b) perturbed surfaces: 4052; differing: 0; refused identically by both: 1290

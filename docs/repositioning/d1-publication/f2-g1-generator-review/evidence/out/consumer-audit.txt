@@ -1,0 +1,134 @@
+# Consumer audit at Studio c1723ae (S3, as committed)
+
+## package.json declarations of the generator and emitter (every package.json outside node_modules)
+apps/agent/package.json
+   dependencies: @aestheticfunction/dspack-emit = ^0.10.0
+   dependencies: @aestheticfunction/dspack-gen = ^0.5.0
+apps/authority/package.json
+   dependencies: @aestheticfunction/dspack-gen = 0.5.0
+apps/composer/package.json
+   dependencies: @aestheticfunction/dspack-gen = ^0.5.0
+   dependencies: dspack-gen-theme = npm:@aestheticfunction/dspack-gen@0.6.0
+   devDependencies: @aestheticfunction/dspack-emit = ^0.10.0
+apps/web/package.json
+   dependencies: @aestheticfunction/dspack-gen = ^0.5.0
+packages/block-bench/package.json
+   dependencies: @aestheticfunction/dspack-emit = ^0.7.0
+   dependencies: @aestheticfunction/dspack-gen = ^0.5.0
+packages/composer-core/package.json
+   dependencies: @aestheticfunction/dspack-emit = ^0.10.0
+   devDependencies: @aestheticfunction/dspack-gen = ^0.5.0
+packages/contracts/package.json
+   dependencies: @aestheticfunction/dspack-emit = ^0.10.0
+packages/shadcn-form-renderers/package.json
+   devDependencies: @aestheticfunction/dspack-emit = ^0.10.0
+packages/shadcn-renderers/package.json
+   devDependencies: @aestheticfunction/dspack-emit = ^0.10.0
+packages/worker-runtime/package.json
+   devDependencies: @aestheticfunction/dspack-gen = 0.5.0
+
+## pnpm overrides / patches / workspace catalog mentioning them
+(none beyond the above)
+
+## source files importing the generator (by package, count of files; tests counted separately)
+   apps/agent src: 5
+   apps/agent test: 1
+   apps/authority src: 1
+   apps/composer src: 5
+   apps/composer test: 5
+   apps/web src: 2
+   packages/block-bench src: 5
+   packages/composer-core src: 1
+   packages/worker-runtime src: 1
+
+## entry points of the generator that are imported
+     19 "@aestheticfunction/dspack-gen"
+      7 "@aestheticfunction/dspack-gen/adapter-types"
+      5 "@aestheticfunction/dspack-gen/browser"
+     15 "@aestheticfunction/dspack-gen/core"
+      1 "dspack-gen-theme"
+      2 "dspack-gen-theme/theme"
+      1 "dspack-gen-theme/theme/theme-direction.v1.schema.json"
+
+## source files importing the emitter (by package)
+   apps/agent src: 1
+   apps/composer src: 5
+   apps/composer test: 3
+   packages/block-bench src: 4
+   packages/block-bench test: 1
+   packages/composer-core src: 19
+   packages/composer-core test: 15
+   packages/contracts src: 3
+   packages/contracts test: 1
+   packages/shadcn-form-renderers test: 1
+   packages/shadcn-renderers test: 4
+
+## files outside packages/ and apps/ that mention either package (scripts, acceptance, workflows, config)
+CONTRIBUTING.md
+README.md
+acceptance/gateway-corpus/harness.mjs
+e2e/authority-agent/check-imports.mjs
+e2e/break.spec.ts
+e2e/studio-shell.spec.ts
+
+## the importing files, by name
+   apps/agent/src/adapters/openai-compat.ts
+   apps/agent/src/pipeline.ts
+   apps/agent/src/project.test.ts
+   apps/agent/src/project.ts
+   apps/agent/src/providers.ts
+   apps/agent/src/scenarios/break-scripts.ts
+   apps/authority/src/engine.ts
+   apps/authority/test/boundaries.test.ts
+   apps/composer/app/hosted-build.test.ts
+   apps/composer/app/hosted-build.ts
+   apps/composer/app/model-context.test.ts
+   apps/composer/app/validation.ts
+   apps/composer/experimental/blocks-runtime.ts
+   apps/composer/experimental/workspace/appearance.test.ts
+   apps/composer/experimental/workspace/appearance.ts
+   apps/composer/experimental/workspace/runtime.ts
+   apps/composer/lib/blocks-phase.test.mjs
+   apps/composer/lib/blocks-ratchet.test.mjs
+   apps/web/app/take-home-view.tsx
+   apps/web/app/take-home.ts
+   packages/block-bench/live/arms.ts
+   packages/block-bench/live/dry-run.test.ts
+   packages/block-bench/live/identity.ts
+   packages/block-bench/live/providers/ollama.ts
+   packages/block-bench/live/providers/types.ts
+   packages/block-bench/live/references.ts
+   packages/block-bench/src/bench.ts
+   packages/composer-core/src/compositions/spike/fixtures.ts
+   packages/worker-runtime/src/engine.ts
+   packages/worker-runtime/test/worker-runtime.test.ts
+
+## mentions outside apps/ and packages/
+acceptance/gateway-corpus/harness.mjs:3:// Drives the REAL pipeline: composer-core plan.ts (native TS import) → dspack-gen
+acceptance/gateway-corpus/harness.mjs:4:// runPipeline (browser subpath, product-identical orchestrator) → dspack-emit —
+acceptance/gateway-corpus/harness.mjs:26:const GEN = realpathSync(process.env.GW_GEN ?? `${REPO}/apps/composer/node_modules/@aestheticfunction/dspack-gen`);
+acceptance/gateway-corpus/harness.mjs:27:const EMIT = realpathSync(process.env.GW_EMIT ?? `${REPO}/apps/composer/node_modules/@aestheticfunction/dspack-emit`);
+acceptance/gateway-corpus/harness.mjs:134:// ---- deep A3: same AJV config as dspack-emit ajv.ts:35-39, but FULL error objects ----
+e2e/authority-agent/check-imports.mjs:66:    { name: "a Composer package installed in the store among the bundle's inputs", caught: forbiddenInputs(["node_modules/.pnpm/@aestheticfunction+dspack-emit@0.9.0/node_modules/@
+e2e/break.spec.ts:69:  // dspack-emit 0.4.0: a declared casualty refuses with the profile's
+e2e/studio-shell.spec.ts:36:  for (const stage of ["Prompt / agent", "dspack contract", "dspack-emit", "AG-UI", "A2UI", "Astryx"]) {
+
+## apps/composer-runner: its dependencies (it runs worker-runtime and the authority's engine)
+{
+ "devDependencies": {
+  "@cloudflare/workers-types": "5.20261113.1",
+  "@types/node": "^22.0.0",
+  "authority": "workspace:*",
+  "tsx": "^4.19.2",
+  "typescript": "^5.7.2",
+  "vitest": "^3.0.0"
+ }
+}
+
+## the theme alias: does generator 0.6.0 src/theme or dist/theme import the emitter?
+   s3/node_modules/.pnpm/@aestheticfunction+dspack-gen@0.6.0_zod@4.4.3/node_modules/@aestheticfunction/dspack-gen
+   files under dist/theme that mention dspack-emit: 0
+grep: <scratch>/s3/node_modules/.pnpm/@aestheticfunction+dspack-gen@0.6.0_zod@4.4.3/node_modules/@aestheticfunction/dspack-gen/dist/theme/*.js: No such file or directory
+
+## does the lint code (dist/core) of the candidate import zod or the emitter? (two physical generator copies differ only in the zod peer)
+   exports map: ., ./core, ./adapter-types, ./browser, ./theme, ./theme/compile.mjs, ./theme/constraints.mjs, ./theme/solve.mjs, ./theme/theme-direction.v1.schema.json

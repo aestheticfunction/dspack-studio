@@ -1,0 +1,31 @@
+# F2-BB1 failing-first: src/per-version.test.ts against the bench before the correction (block-bench already on generator 0.7.1 and emitter 0.10.0)
+   ✓ F2-BB1: why the cross-version comparison was wrong (the emitter's own verdicts) > the Spinner example emits different messages for the two versions 9ms
+   ✓ F2-BB1: why the cross-version comparison was wrong (the emitter's own verdicts) > each version's messages pass that version's catalog, and fail the other's instance gate 210ms
+   × F2-BB1: the bench gates each version's own messages > records the Spinner example as passing A1-A3 at both versions 104ms
+   × F2-BB1: the bench gates each version's own messages > gates, for every worked example of both references, exactly what the emitter says of that version's own messages 2013ms
+   ✓ F2-BB1: the bench gates each version's own messages > keeps the recorded message size and action names those of the 0.9.1 messages, as before 70ms
+   × F2-BB1: a genuinely invalid instance still fails > exposes the per-version gate the bench records with 2ms
+   × F2-BB1: a genuinely invalid instance still fails > a component the 0.9.1 catalog does not have fails A3 at 0.9.1 1ms
+   × F2-BB1: a genuinely invalid instance still fails > a property of the wrong type fails A3 at 0.9.1 1ms
+   × F2-BB1: a genuinely invalid instance still fails > a component the 1.0 catalog does not have fails A3 at 1.0 1ms
+   × F2-BB1: a genuinely invalid instance still fails > a property of the wrong type fails A3 at 1.0 1ms
+   × F2-BB1: passed, failed and not-executed are three states > exposes one rule for 'every A2UI gate passed' 1ms
+   × F2-BB1: passed, failed and not-executed are three states > counts a version as passed only when A1, A2 and A3 each ran and passed 0ms
+   × F2-BB1: passed, failed and not-executed are three states > a version whose messages cannot be emitted is recorded as not executed, never as a verdict 0ms
+AssertionError: expected { '0.9.1': { A1: true, …(2) }, …(1) } to deeply equal { '0.9.1': { A1: true, …(2) }, …(1) }
+- Expected
++ Received
+AssertionError: ex.orders-table-loading at 1.0: expected { A1: true, A2: true, A3: false } to deeply equal { A1: true, A2: true, A3: true }
+- Expected
++ Received
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+Expected: "function"
+Received: "undefined"
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+Expected: "function"
+Received: "undefined"
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+Expected: "function"
+Received: "undefined"
+ Test Files  1 failed (1)
+      Tests  10 failed | 3 passed (13)

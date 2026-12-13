@@ -1,0 +1,14 @@
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+apps/authority exit=0
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.emit: the lock says "0.9.0", these inputs give "0.10.0"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+apps/authority with a 0.9.0 lock: exit=1
+lock restored
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+packages/worker-runtime exit=0
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.emit: the lock says "0.9.0", these inputs give "0.10.0"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+packages/worker-runtime with a 0.9.0 lock: exit=1
+lock restored

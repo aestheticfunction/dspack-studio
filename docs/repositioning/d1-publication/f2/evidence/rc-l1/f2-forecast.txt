@@ -1,0 +1,34 @@
+
+A2UI 0.9.1
+  ex.delete-account-confirmation: AlertDialog alertdialog.triggerVariant undefined -> "destructive"; AlertDialog alertdialog.confirmVariant undefined -> "destructive"
+  ex.delete-project-confirmation: Button button.variant "default" -> "outline"; AlertDialog alertdialog.triggerVariant undefined -> "destructive"; AlertDialog alertdialog.confirmVariant undefined -> "destructive"
+  ex.support-ticket-queue: unchanged
+  ex.workspace-members-directory: refused the same way by both (declared casualty)
+  ex.expense-report-form: Button button.variant "default" -> "outline"
+  ex.notification-preferences: Button button.variant "default" -> "outline"
+  ex.order-detail-summary: Button button.variant "default" -> "outline"; Button button_2.variant "default" -> "secondary"
+  ex.invite-teammates-dialog: Dialog root.triggerVariant undefined -> "primary"
+  ex.project-workspace-panels: unchanged
+  ex.docs-article-trail: refused the same way by both (declared casualty)
+  ex.usage-help-affordances: refused the same way by both (declared casualty)
+  ex.customer-context-sheet: Button button.variant "default" -> "secondary"
+  ex.import-run-status: Button button.variant "default" -> "outline"
+  ex.orders-table-loading: unchanged
+
+A2UI 1.0
+  ex.delete-account-confirmation: AlertDialog alertdialog.triggerVariant undefined -> "destructive"; AlertDialog alertdialog.confirmVariant undefined -> "destructive"
+  ex.delete-project-confirmation: Button button.variant "default" -> "outline"; AlertDialog alertdialog.triggerVariant undefined -> "destructive"; AlertDialog alertdialog.confirmVariant undefined -> "destructive"
+  ex.support-ticket-queue: unchanged
+  ex.workspace-members-directory: refused the same way by both (declared casualty)
+  ex.expense-report-form: Button button.variant "default" -> "outline"
+  ex.notification-preferences: Button button.variant "default" -> "outline"
+  ex.order-detail-summary: Button button.variant "default" -> "outline"; Button button_2.variant "default" -> "secondary"
+  ex.invite-teammates-dialog: Dialog root.triggerVariant undefined -> "primary"
+  ex.project-workspace-panels: unchanged
+  ex.docs-article-trail: refused the same way by both (declared casualty)
+  ex.usage-help-affordances: refused the same way by both (declared casualty)
+  ex.customer-context-sheet: Button button.variant "default" -> "secondary"
+  ex.import-run-status: Button button.variant "default" -> "outline"
+  ex.orders-table-loading: unchanged
+
+unexpected differences: 0

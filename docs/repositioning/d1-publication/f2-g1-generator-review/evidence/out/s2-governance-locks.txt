@@ -1,0 +1,31 @@
+## apps/authority: pins moved (lint 0.7.1), committed lock
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.lint: the lock says "0.5.0", these inputs give "0.7.1"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1
+## apps/authority: --update-lock
+prepare-gates: lock written, artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6
+exit 0
+## apps/authority: lock diff against c1723ae
+--- a/apps/authority/prepared-gates.lock.json
++++ b/apps/authority/prepared-gates.lock.json
+-   "lint": "0.5.0",
++   "lint": "0.7.1",
+## packages/worker-runtime: pins moved (lint 0.7.1), committed lock
+prepare-gates: the lock built from these inputs is not the committed lock.
+  inputs.toolchain.lint: the lock says "0.5.0", these inputs give "0.7.1"
+Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+exit 1
+## packages/worker-runtime: --update-lock
+prepare-gates: lock written, artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6
+exit 0
+## packages/worker-runtime: lock diff against c1723ae
+--- a/packages/worker-runtime/prepared-gates.lock.json
++++ b/packages/worker-runtime/prepared-gates.lock.json
+-   "lint": "0.5.0",
++   "lint": "0.7.1",
+## toolchain identities (sha256 of the sorted toolchain object, as composer-core's toolchainHash)
+main                           {"lint":"0.5.0","emit":"0.9.0"} 42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766
+emitter only (72e00f4)         {"lint":"0.5.0","emit":"0.10.0"} 47e0106a02caf23d0f22b8555e2380ad0a2c8efa4021609ff28a80e3dc02f502
+generator 0.7.0 on main (S1)   {"lint":"0.7.0","emit":"0.9.0"} e54933d07c8ac7220e72dfcca72ac15218e295da0e02c4bfc6b780e32317a60e
+candidate                      {"lint":"0.7.1","emit":"0.10.0"} 0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76

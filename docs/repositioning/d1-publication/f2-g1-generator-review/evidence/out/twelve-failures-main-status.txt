@@ -1,0 +1,128 @@
+# Where each of the twelve failing tests stands on main (07b6cdf), whose CI run 48918516011 succeeded (job test)
+e2e/composer-f2-buttons.spec.ts: does not exist at main (added on the F2 branch by e68d43ba)
+e2e/composer-layer-order.spec.ts: exists at main; identical to c1723ae: yes
+e2e/composer-v6c.spec.ts: exists at main; identical to c1723ae: no
+
+## layer-order test at line 40 (same file at main and c1723ae)
+test("shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await previewReference(page, "shadcn", "ex.delete-project-confirmation");
+  const canvas = page.locator(CANVAS);
+  await expect(canvas.locator("input").first()).toBeVisible();
+
+  // TextField, catalog size md: "h-9 px-3 py-1 text-sm border border-input".
+  const field = await computed(page, `${CANVAS} input`, ["padding-top", "padding-right", "padding-bottom", "padding-left", "font-size", "line-height", "border-top-width", "border-top-style", "height"]);
+  expect(field).toEqual({ "padding-top": "4px", "padding-right": "12px", "padding-bottom": "4px", "padding-left": "12px", "font-size": "14px", "line-height": "20px", "border-top-width": "1px", "border-top-style": "solid", height: "36px" });
+
+  // Button, default variant and size: "h-9 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground".
+  const primary = `${CANVAS} button.bg-primary`;
+  const button = await computed(page, primary, ["padding-top", "padding-left", "font-size", "line-height", "font-weight", "background-color", "color"]);
+
+## v6c axe test (same file at main and c1723ae)
+    test(`axe passes on every view in ${scheme} (criterion 26)`, async ({ page }) => {
+      // Composer's appearance is its own setting (the system's colour scheme alone leaves it dark).
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await start(page);
+      if (scheme === "light") {
+        await page.getByTestId("nav-settings").click();
+        await page.getByTestId("theme-neutral-light").click();
+        await expect(page.getByTestId("theme-neutral-light")).toHaveAttribute("aria-pressed", "true");
+      }
+      await newProject(page, `DS axe ${scheme}`);
+      await page.getByTestId("nav-design-system").click();
+      await expect(page.getByTestId("ds-gallery")).toBeVisible();
+      const scan = async (what: string) => expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations, what).toEqual([]);
+      await expect(page.getByTestId("ds-specimen-button")).toHaveAttribute("data-thumbnail-phase", "drawn", { timeout: 20_000 });
+      await scan("gallery");
+      await openComponent(page, "button");
+      await expect(page.getByTestId("ds-treatments")).toHaveAttribute("data-compared", "true", { timeout: 20_000 });
+      await page.getByTestId("ds-technical").locator("summary").click();
+      await scan("component");
+      await (await rail(page)).getByTestId("nav-governance").click();
+      await page.getByTestId("ds-intent-destructive-action").locator("summary").first().click();
+      await scan("rules");
+      await (await rail(page)).getByTestId("nav-validate").click();
+      await page.getByTestId("run-validate").click();
+      await page.getByTestId("ds-show-findings").locator("summary").first().click();
+      await scan("checks");
+    });
+  }
+
+
+## files changed on the F2 branch 07b6cdf..c1723ae
+ .../out-astryx-main-gen7-with-0.9.0.txt            |   7 +
+ .../out-astryx-main-with-0.10.0.txt                |   7 +
+ .../out-astryx-main-with-0.7.0.txt                 |   7 +
+ .../out-shadcn-main-gen7-with-0.10.0.txt           |  15 +
+ .../out-shadcn-main-gen7-with-0.9.0.txt            |  15 +
+ .../out-shadcn-main-with-0.10.0.txt                |  15 +
+ .../out-shadcn-main-with-0.7.0.txt                 |  15 +
+ .../out-shadcn-revised-gen7-with-0.10.0.txt        |  15 +
+ .../out-shadcn-revised-gen7-with-0.9.0.txt         |  15 +
+ .../out-shadcn-revised-with-0.10.0.txt             |  15 +
+ .../out-shadcn-revised-with-0.7.0.txt              |  15 +
+ .../f2/evidence/t3/generator-emitter/probe.mjs     |  25 +
+ .../d1-publication/functional/ROADMAP.md           |  55 +-
+ docs/repositioning/d1-publication/v6/ACCEPTANCE.md |  47 ++
+ docs/repositioning/d1-publication/v6/V6.0.md       |   9 +
+ e2e/composer-f2-buttons-experimental.spec.ts       |  94 +++
+ e2e/composer-f2-buttons.spec.ts                    | 376 +++++++++
+ e2e/composer-v6c.spec.ts                           |  16 +-
+ packages/composer-core/package.json                |   2 +-
+ packages/composer-core/src/prepared/build.ts       |  20 +
+ .../src/prepared/lock-difference.test.ts           |  69 ++
+ packages/contracts/package.json                    |   2 +-
+ packages/contracts/shadcn-v3.dspack.json           |  41 +-
+ packages/contracts/shadcn-v3.profile.json          | 114 ++-
+ packages/shadcn-form-renderers/package.json        |   2 +-
+ packages/shadcn-renderers/package.json             |   2 +-
+ .../shadcn-renderers/src/button-fidelity.test.tsx  | 138 +++
+ .../src/components/AlertDialogRender.tsx           |  44 +-
+ .../src/components/ButtonRender.tsx                |  66 +-
+ .../src/components/DialogRender.tsx                |  14 +-
+ .../src/f2-button-emphasis.test.tsx                | 505 +++++++++++
+ .../src/shadcn-v3-surface.test.tsx                 |   8 +-
+ packages/worker-runtime/prepared-gates.lock.json   |   2 +-
+ packages/worker-runtime/scripts/prepare-gates.mjs  |   6 +-
+ packages/worker-runtime/src/engine.ts              |   2 +-
+ .../worker-runtime/src/prepared-gates-build.ts     |   3 +
+ playwright.composer-experimental.config.ts         |   4 +-
+ playwright.composer-smoke.config.ts                |   2 +-
+ pnpm-lock.yaml                                     |  36 +-
+ 154 files changed, 9260 insertions(+), 170 deletions(-)
+
+## diff of e2e/composer-v6c.spec.ts 07b6cdf..c1723ae
+diff --git a/e2e/composer-v6c.spec.ts b/e2e/composer-v6c.spec.ts
+index 8197ff9e..5e97dd1f 100644
+--- a/e2e/composer-v6c.spec.ts
++++ b/e2e/composer-v6c.spec.ts
+@@ -249,21 +249,21 @@ test.describe("V6c: components are specimens (criterion 9)", () => {
+ });
+ 
+ test.describe("V6c: a component's page (criterion 10)", () => {
+-  test("shadcn/ui Button: three treatments for six source variants, each naming what it stands for", async ({ page }) => {
++  test("shadcn/ui Button: its six source variants are six treatments, in the contract's order (F2)", async ({ page }) => {
++    // Before F2 the catalog carried three values for the six, and this page honestly showed three treatments with a
++    // note. F2 carries each variant one to one and the renderer draws each, so the page shows six and no note.
+     await designSystem(page);
+     await openComponent(page, "button");
+     expect(await ownH1s(page)).toEqual(["Button"]);
+     const treatments = page.getByTestId("ds-treatments");
+     await expect(treatments).toHaveAttribute("data-compared", "true", { timeout: 20_000 });
+-    await expect(treatments.locator("[data-ds-treatment]")).toHaveCount(3);
+-    await expect(page.getByTestId("ds-treatment-0-variants")).toHaveText("Default");
+-    await expect(page.getByTestId("ds-treatment-1-variants")).toHaveText("Destructive, Outline, Secondary");
+-    await expect(page.getByTestId("ds-treatment-2-variants")).toHaveText("Ghost, Link");
+-    await expect(page.getByTestId("ds-collapse-note")).toContainText("6 variants");
+-    await expect(page.getByTestId("ds-collapse-note")).toContainText("3 treatments");
++    await expect(treatments.locator("[data-ds-treatment]")).toHaveCount(6);
++    const names = ["Default", "Destructive", "Outline", "Secondary", "Ghost", "Link"];
++    for (const [i, name] of names.entries()) await expect(page.getByTestId(`ds-treatment-${i}-variants`)).toHaveText(name);
++    await expect(page.getByTestId("ds-collapse-note")).toHaveCount(0);
+     // Each treatment is the shared Thumbnail: inert and quiet.
+     const q = await quietInside(page, '[data-testid="ds-treatments"] [data-thumbnail]');
+-    expect(q).toMatchObject({ roots: 3, focusable: 0, live: 0, notInert: 0, notHidden: 0 });
++    expect(q).toMatchObject({ roots: 6, focusable: 0, live: 0, notInert: 0, notHidden: 0 });
+   });
+ 
+   test("shadcn/ui Badge: its four source variants are four treatments, measured from the drawing", async ({ page }) => {

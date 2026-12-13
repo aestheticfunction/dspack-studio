@@ -1,0 +1,80 @@
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > the spelling loads: a self.props read with a value map, a default and requires (0.10.0's first candidate refused it)
+     AssertionError: expected [Function] to not throw an error but 'ProfileLoadError: profile does not co…' was thrown
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: a declared destructive confirm is emitted destructive, and the confirmation is otherwise exactly today's
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: a declared destructive confirm is emitted destructive, and the confirmation is otherwise exactly today's
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > an undeclared emphasis is primary, written explicitly
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > maps shadcn/ui's 'default' to 'primary'
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > is the designer's declaration, never inferred from the words
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: a value outside the vocabulary is refused at emission, naming the route, the selector and the value
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: a value outside the vocabulary is refused at emission, naming the route, the selector and the value
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > a binding is refused: the emphasis is the design's structural choice, not data an agent supplies
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 0.9.1: with no confirm action the stated emphasis writes nothing, and nothing is synthesized for it
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > A2UI 1.0: with no confirm action the stated emphasis writes nothing, and nothing is synthesized for it
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > an invalid value is refused even where it would not land: no confirm action does not excuse it
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > each dialog carries its own emphasis
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > a nested alert-dialog never lends its emphasis to the one around it
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > reading the compound's property consumes nothing, and requires claims nothing
+     ProfileParseError: profile v2 surface syntax is invalid (1 issue): /components/0/surface/routes/0: valueMap and default apply only to a route that reads a sub-component's property (sub(<id>).props.<pr
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires naming a sub-component the compound does not declare is refused against the contract
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > a property the compound does not declare is refused against the contract
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > every value the contract allows must land inside the vocabulary: a map missing one is refused against the contract
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of ProfileContractError
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires belongs to a self.props read alone: refused on any other route at load
+     AssertionError: expected [Function] to throw error matching /requires applies only to a self\.prop…/ but got 'profile does not conform to profile.v…'
+PASS L1: the confirm's emphasis is the alert-dialog compound's own declared property > requires must name sub-components
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > a self.props read with a value map takes exactly one selector
+     AssertionError: expected [Function] to throw error matching /exactly one selector/ but got 'profile does not conform to profile.v…'
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > a self.props read with a value map needs a destination with a closed vocabulary
+     AssertionError: expected [Function] to throw error matching /closed vocabulary/ but got 'profile does not conform to profile.v…'
+FAIL L1: the confirm's emphasis is the alert-dialog compound's own declared property > the withdrawn E1 spelling, a sub-component's own property, is refused at load
+     AssertionError: expected function to throw an error, but it didn't
+FAIL E2: a property of the label-bearing component inside a sub-component > A2UI 0.9.1: each trigger carries its own Button's emphasis
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL E2: a property of the label-bearing component inside a sub-component > A2UI 1.0: each trigger carries its own Button's emphasis
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL E2: a property of the label-bearing component inside a sub-component > reads the component sub(<id>).label reads, never an incidental descendant that happens to carry the property
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL E3: a route's value map and default > maps the source vocabulary onto the destination's: a trigger Button stating 'default' is 'primary'
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL E3: a route's value map and default > the default applies when the component exists and lacks the property
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL E3: a route's value map and default > with no such component the destination stays absent: a dialog without a trigger has no triggerVariant
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL E3: a route's value map and default > a value map or default on a route that reads no property is refused at load
+     AssertionError: expected [Function] to throw error matching /apply only to a property read/ but got 'profile does not conform to profile.v…'
+FAIL E3: a route's value map and default > a value map or default outside the destination's enum is refused at load
+     AssertionError: expected [Function] to throw error matching /'underline'.*confirmVariant/ but got 'profile does not conform to profile.v…'
+FAIL E4: the vocabulary is closed at emission > A2UI 0.9.1: a value a label-bearer states outside the destination's enum is refused, naming the route and the value
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+FAIL E4: the vocabulary is closed at emission > A2UI 1.0: a value a label-bearer states outside the destination's enum is refused, naming the route and the value
+     AssertionError: expected ProfileLoadError: profile does not confor… { issues: [ { …(2) } ] } to be an instance of EmitSurfaceError
+FAIL E4: the vocabulary is closed at emission > never passes an off-vocabulary value through unmapped: without a map entry it is refused, not defaulted
+     AssertionError: expected [Function] to throw error matching /"link"/ but got 'profile does not conform to profile.v…'
+PASS E5: the report counts a v2 route's read of a declared property as mapped > A2UI 0.9.1: mapped, with a class other than cannot-represent, and no dropped-prop warning
+FAIL E5: the report counts a v2 route's read of a declared property as mapped > A2UI 0.9.1: L1's mapped read is carried with its value map and default named, not reported dropped
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+PASS E5: the report counts a v2 route's read of a declared property as mapped > A2UI 1.0: mapped, with a class other than cannot-represent, and no dropped-prop warning
+FAIL E5: the report counts a v2 route's read of a declared property as mapped > A2UI 1.0: L1's mapped read is carried with its value map and default named, not reported dropped
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+FAIL E6: the profile version stays 2 > F2's profile is a version 2 profile
+     ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+PASS E6: the profile version stays 2 > a misspelled property selector is still refused at load, never reinterpreted
+PASS E7: profiles that use none of L1 and E2 to E5 emit what 0.9.0 emitted > A2UI 0.9.1
+PASS E7: profiles that use none of L1 and E2 to E5 emit what 0.9.0 emitted > A2UI 1.0
+
+36 failed, 6 passed, 42 total

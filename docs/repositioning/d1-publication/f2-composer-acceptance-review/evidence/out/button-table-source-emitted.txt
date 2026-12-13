@@ -1,0 +1,83 @@
+
+ex.delete-account-confirmation
+   source   alert-dialog-trigger         "Delete account"           destructive
+   source   alert-dialog-cancel          "Cancel"                   (shadcn: outline)
+   source   alert-dialog-action          "Delete account"           actionVariant=destructive
+   emit 0.9.1 {"kind":"AlertDialog","id":"alertdialog","triggerLabel":"Delete account","triggerVariant":"destructive","cancelLabel":"Cancel","confirmLabel":"Delete account","confirmVariant":"destructive"}
+   emit 1.0   {"kind":"AlertDialog","id":"alertdialog","triggerLabel":"Delete account","triggerVariant":"destructive","cancelLabel":"Cancel","confirmLabel":"Delete account","confirmVariant":"destructive"}
+
+ex.delete-project-confirmation
+   source   button                       "Cancel"                   outline
+   source   alert-dialog-trigger         "Delete project"           destructive
+   source   alert-dialog-cancel          "Keep project"             (shadcn: outline)
+   source   alert-dialog-action          "Delete project and all data" actionVariant=destructive
+   emit 0.9.1 {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 0.9.1 {"kind":"AlertDialog","id":"alertdialog","triggerLabel":"Delete project","triggerVariant":"destructive","cancelLabel":"Keep project","confirmLabel":"Delete project and all data","confirmVariant":"destructive"}
+   emit 1.0   {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 1.0   {"kind":"AlertDialog","id":"alertdialog","triggerLabel":"Delete project","triggerVariant":"destructive","cancelLabel":"Keep project","confirmLabel":"Delete project and all data","confirmVariant":"destructive"}
+
+ex.support-ticket-queue
+
+ex.workspace-members-directory  [refused: component 'pagination' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile]
+   source   select-trigger (no button inside) "All roles"                (none)
+   source   dropdown-menu-trigger        "Member actions"           outline size=sm
+
+ex.expense-report-form
+   source   button                       "Save draft"               outline
+   source   button                       "Submit for approval"      (none: default)
+   emit 0.9.1 {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 0.9.1 {"kind":"Button","id":"button_2","label":"button_2_label"}
+   emit 1.0   {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 1.0   {"kind":"Button","id":"button_2","label":"button_2_label"}
+
+ex.notification-preferences
+   source   button                       "Restore defaults"         outline
+   emit 0.9.1 {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 1.0   {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+
+ex.order-detail-summary
+   source   button                       "Download invoice"         outline
+   source   button                       "Start a return"           secondary
+   emit 0.9.1 {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 0.9.1 {"kind":"Button","id":"button_2","variant":"secondary","label":"button_2_label"}
+   emit 1.0   {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 1.0   {"kind":"Button","id":"button_2","variant":"secondary","label":"button_2_label"}
+
+ex.invite-teammates-dialog
+   source   dialog-trigger               "Invite people"            (none: default)
+   source   select-trigger (no button inside) "Member"                   (none)
+   source   button                       "Send invitations"         (none: default)
+   emit 0.9.1 {"kind":"Dialog","id":"root","triggerLabel":"Invite people","triggerVariant":"primary"}
+   emit 0.9.1 {"kind":"Button","id":"button","label":"button_label"}
+   emit 1.0   {"kind":"Dialog","id":"root","triggerLabel":"Invite people","triggerVariant":"primary"}
+   emit 1.0   {"kind":"Button","id":"button","label":"button_label"}
+
+ex.project-workspace-panels
+   source   tabs-trigger (no button inside) "Overview"                 (none)
+   source   tabs-trigger (no button inside) "Activity"                 (none)
+   source   tabs-trigger (no button inside) "Access"                   (none)
+
+ex.docs-article-trail  [refused: component 'breadcrumb' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile]
+
+ex.usage-help-affordances  [refused: component 'tooltip' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile an]
+   source   tooltip-trigger              "Overage rate"             ghost size=sm
+   source   popover-trigger              "How usage is measured"    outline size=sm
+   source   accordion-trigger (no button inside) "What happens when I pass the included volume?" (none)
+   source   accordion-trigger (no button inside) "When does the counter reset?" (none)
+
+ex.customer-context-sheet
+   source   sheet-trigger                "Customer context"         outline
+   source   button                       "Open full profile"        secondary
+   emit 0.9.1 {"kind":"Button","id":"button","variant":"secondary","label":"button_label"}
+   emit 1.0   {"kind":"Button","id":"button","variant":"secondary","label":"button_label"}
+
+ex.import-run-status
+   source   button                       "Download error report"    outline size=sm
+   source   button                       "Pause import"             outline
+   source   button                       "Retry rejected rows"      (none: default)
+   emit 0.9.1 {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 0.9.1 {"kind":"Button","id":"button_2","label":"button_2_label"}
+   emit 1.0   {"kind":"Button","id":"button","variant":"outline","label":"button_label"}
+   emit 1.0   {"kind":"Button","id":"button_2","label":"button_2_label"}
+
+ex.orders-table-loading

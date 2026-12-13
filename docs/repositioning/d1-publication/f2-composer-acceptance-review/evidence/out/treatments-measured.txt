@@ -1,0 +1,167 @@
+
+===== canvas light (data-mode light): background #ffffff card #ffffff foreground #09090b primary #18181b secondary #f4f4f5 destructive #e7000b accent #f4f4f5 input #e4e4e7 ring #9f9fa9
+
+--- on a page
+default      rest #18181b / #fafafa 16.97:1 edge #18181b on #ffffff | hover #2f2f31 / #fafafa  12.8:1 | pressed #2f2f31 / #fafafa  12.8:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #18181b; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #8a8a8c / #fcfcfc  3.36:1
+secondary    rest #f4f4f5 / #18181b 16.12:1 edge #f4f4f5 on #ffffff | hover #f6f6f7 / #18181b  16.4:1 | pressed #f6f6f7 / #18181b  16.4:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #f4f4f5; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #f9f9f9 / #8a8a8c  3.27:1
+outline      rest #ffffff / #09090b  19.9:1 edge #e4e4e7 on #ffffff | hover #f4f4f5 / #18181b 16.12:1 | pressed #f4f4f5 / #18181b 16.12:1 | 36x1010 pad 8px 16px border 1px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #e4e4e7; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #838384  3.79:1
+destructive  rest #e7000b / #fafafa  4.57:1 edge #e7000b on #ffffff | hover #d1000b / #fafafa  5.41:1 | pressed #d1000b / #fafafa  5.41:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #e7000b; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #f27e84 / #fcfcfc  2.53:1
+ghost        rest #ffffff / #09090b  19.9:1 edge #ffffff on #ffffff | hover #f4f4f5 / #18181b 16.12:1 | pressed #f4f4f5 / #18181b 16.12:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #ffffff; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #838384  3.79:1
+link         rest #ffffff / #18181b 17.72:1 edge #ffffff on #ffffff | hover #ffffff / #18181b 17.72:1 (underline) | pressed #ffffff / #18181b 17.72:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #ffffff; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #8a8a8c  3.45:1
+
+--- on a card
+default      rest #18181b / #fafafa 16.97:1 edge #18181b on #ffffff | hover #2f2f31 / #fafafa  12.8:1 | pressed #2f2f31 / #fafafa  12.8:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #18181b; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #8a8a8c / #fcfcfc  3.36:1
+secondary    rest #f4f4f5 / #18181b 16.12:1 edge #f4f4f5 on #ffffff | hover #f6f6f7 / #18181b  16.4:1 | pressed #f6f6f7 / #18181b  16.4:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #f4f4f5; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #f9f9f9 / #8a8a8c  3.27:1
+outline      rest #ffffff / #09090b  19.9:1 edge #e4e4e7 on #ffffff | hover #f4f4f5 / #18181b 16.12:1 | pressed #f4f4f5 / #18181b 16.12:1 | 36x960 pad 8px 16px border 1px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #e4e4e7; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #838384  3.79:1
+destructive  rest #e7000b / #fafafa  4.57:1 edge #e7000b on #ffffff | hover #d1000b / #fafafa  5.41:1 | pressed #d1000b / #fafafa  5.41:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #e7000b; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #f27e84 / #fcfcfc  2.53:1
+ghost        rest #ffffff / #09090b  19.9:1 edge #ffffff on #ffffff | hover #f4f4f5 / #18181b 16.12:1 | pressed #f4f4f5 / #18181b 16.12:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #ffffff; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #838384  3.79:1
+link         rest #ffffff / #18181b 17.72:1 edge #ffffff on #ffffff | hover #ffffff / #18181b 17.72:1 (underline) | pressed #ffffff / #18181b 17.72:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #ffffff; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #8a8a8c  3.45:1
+
+--- on a dialog
+default      rest #18181b / #fafafa 16.97:1 edge #18181b on #f6f6f6 | hover #2f2f31 / #fafafa  12.8:1 | pressed #2f2f31 / #fafafa  12.8:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #fefefe | ring #09090b 2px | gap #ffffff 2px | edge #18181b; ring:gap 19.9:1, ring:surface 19.73:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #8a8a8c / #fcfcfc  3.36:1
+secondary    rest #f4f4f5 / #18181b 16.12:1 edge #f4f4f5 on #ffffff | hover #f6f6f7 / #18181b  16.4:1 | pressed #f6f6f7 / #18181b  16.4:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #f4f4f5; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #f9f9f9 / #8a8a8c  3.27:1
+outline      rest #ffffff / #09090b  19.9:1 edge #e4e4e7 on #ffffff | hover #f4f4f5 / #18181b 16.12:1 | pressed #f4f4f5 / #18181b 16.12:1 | 36x156 pad 8px 16px border 1px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #e4e4e7; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #838384  3.79:1
+destructive  rest #e7000b / #fafafa  4.57:1 edge #e7000b on #ffffff | hover #d1000b / #fafafa  5.41:1 | pressed #d1000b / #fafafa  5.41:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2px | edge #e7000b; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #f27e84 / #fcfcfc  2.53:1
+ghost        rest #ffffff / #09090b  19.9:1 edge #ffffff on #ffffff | hover #f4f4f5 / #18181b 16.12:1 | pressed #f4f4f5 / #18181b 16.12:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2.5px | edge #ffffff; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #838384  3.79:1
+link         rest #ffffff / #18181b 17.72:1 edge #ffffff on #ffffff | hover #ffffff / #18181b 17.72:1 (underline) | pressed #ffffff / #18181b 17.72:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #ffffff | ring #09090b 2px | gap #ffffff 2.5px | edge #ffffff; ring:gap 19.9:1, ring:surface 19.9:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #ffffff / #8a8a8c  3.45:1
+
+===== canvas dark (data-mode dark): background #09090b card #18181b foreground #fafafa primary #e4e4e7 secondary #27272a destructive #ff6467 accent #27272a input #ffffff ring #71717b
+
+--- on a page
+default      rest #e4e4e7 / #18181b 13.96:1 edge #e4e4e7 on #0c0a09 | hover #cfcfd0 / #18181b 11.38:1 | pressed #cfcfd0 / #18181b 11.38:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #0c0a09 | ring #fafafa 2px | gap #09090b 2px | edge #e4e4e7; ring:gap 19.06:1, ring:surface 18.93:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #787778 / #121112  4.22:1
+secondary    rest #27272a / #fafafa 14.27:1 edge #27272a on #0c0a09 | hover #212123 / #fafafa  15.4:1 | pressed #212123 / #fafafa  15.4:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #0c0a09 | ring #fafafa 2px | gap #09090b 2px | edge #27272a; ring:gap 19.06:1, ring:surface 18.93:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #191819 / #838282  4.62:1
+outline      rest #0c0a09 / #fafafa 18.93:1 edge #302f2e on #0c0a09 | hover #27272a / #fafafa 14.27:1 | pressed #27272a / #fafafa 14.27:1 | 36x1010 pad 8px 16px border 1px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #0c0a09 | ring #fafafa 2px | gap #09090b 2px | edge #302f2e; ring:gap 19.06:1, ring:surface 18.93:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #0c0a09 / #838282  5.16:1
+destructive  rest #9d3f42 / #fafafa  6.24:1 edge #9d3f42 on #0c0a09 | hover #853639 / #fafafa  7.79:1 | pressed #853639 / #fafafa  7.79:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #0c0a09 | ring #fafafa 2px | gap #09090b 2px | edge #9d3f42; ring:gap 19.06:1, ring:surface 18.93:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #552425 / #838282  3.29:1
+ghost        rest #0c0a09 / #fafafa 18.93:1 edge #0c0a09 on #0c0a09 | hover #27272a / #fafafa 14.27:1 | pressed #27272a / #fafafa 14.27:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #0c0a09 | ring #fafafa 2px | gap #09090b 2px | edge #0c0a09; ring:gap 19.06:1, ring:surface 18.93:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #0c0a09 / #838282  5.16:1
+link         rest #0c0a09 / #e4e4e7 15.57:1 edge #0c0a09 on #0c0a09 | hover #0c0a09 / #e4e4e7 15.57:1 (underline) | pressed #0c0a09 / #e4e4e7 15.57:1 | 36x1010 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #0c0a09 | ring #fafafa 2px | gap #09090b 2px | edge #0c0a09; ring:gap 19.06:1, ring:surface 18.93:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #0c0a09 / #787778  4.43:1
+
+--- on a card
+default      rest #e4e4e7 / #18181b 13.96:1 edge #e4e4e7 on #18181b | hover #d0d0d2 / #18181b  11.5:1 | pressed #d0d0d2 / #18181b  11.5:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #18181b | ring #fafafa 2px | gap #09090b 2px | edge #e4e4e7; ring:gap 19.06:1, ring:surface 16.97:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #7e7e81 / #18181b  4.38:1
+secondary    rest #27272a / #fafafa 14.27:1 edge #27272a on #18181b | hover #232327 / #fafafa    15:1 | pressed #232327 / #fafafa    15:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #18181b | ring #fafafa 2px | gap #09090b 2px | edge #27272a; ring:gap 19.06:1, ring:surface 16.97:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #1f1f22 / #89898b  4.71:1
+outline      rest #18181b / #fafafa 16.97:1 edge #3b3b3d on #18181b | hover #27272a / #fafafa 14.27:1 | pressed #27272a / #fafafa 14.27:1 | 36x960 pad 8px 16px border 1px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #18181b | ring #fafafa 2px | gap #09090b 2px | edge #3b3b3d; ring:gap 19.06:1, ring:surface 16.97:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #18181b / #89898b  5.07:1
+destructive  rest #9d3f42 / #fafafa  6.24:1 edge #9d3f42 on #18181b | hover #853639 / #fafafa  7.79:1 | pressed #853639 / #fafafa  7.79:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #18181b | ring #fafafa 2px | gap #09090b 2px | edge #9d3f42; ring:gap 19.06:1, ring:surface 16.97:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #5b2b2e / #89898b  3.29:1
+ghost        rest #18181b / #fafafa 16.97:1 edge #18181b on #18181b | hover #27272a / #fafafa 14.27:1 | pressed #27272a / #fafafa 14.27:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #18181b | ring #fafafa 2px | gap #09090b 2px | edge #18181b; ring:gap 19.06:1, ring:surface 16.97:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #18181b / #89898b  5.07:1
+link         rest #18181b / #e4e4e7 13.96:1 edge #18181b on #18181b | hover #18181b / #e4e4e7 13.96:1 (underline) | pressed #18181b / #e4e4e7 13.96:1 | 36x960 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #18181b | ring #fafafa 2px | gap #09090b 2px | edge #18181b; ring:gap 19.06:1, ring:surface 16.97:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #18181b / #7e7e81  4.38:1
+
+--- on a dialog
+default      rest #e4e4e7 / #18181b 13.96:1 edge #e4e4e7 on #08080a | hover #ceced1 / #18181b 11.28:1 | pressed #ceced1 / #18181b 11.28:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #070709 | ring #fafafa 2px | gap #09090b 2px | edge #e4e4e7; ring:gap 19.06:1, ring:surface 19.28:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #777779 / #101013  4.25:1
+secondary    rest #27272a / #fafafa 14.27:1 edge #27272a on #09090b | hover #202024 / #fafafa 15.55:1 | pressed #202024 / #fafafa 15.55:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #09090b | ring #fafafa 2px | gap #09090b 2px | edge #27272a; ring:gap 19.06:1, ring:surface 19.06:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #18181a / #828283  4.62:1
+outline      rest #09090b / #fafafa 19.06:1 edge #2e2e30 on #09090b | hover #27272a / #fafafa 14.27:1 | pressed #27272a / #fafafa 14.27:1 | 36x156 pad 8px 16px border 1px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #09090b | ring #fafafa 2px | gap #09090b 2px | edge #2e2e30; ring:gap 19.06:1, ring:surface 19.06:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #09090b / #828283  5.18:1
+destructive  rest #9d3f42 / #fafafa  6.24:1 edge #9d3f42 on #09090b | hover #853639 / #fafafa  7.79:1 | pressed #853639 / #fafafa  7.79:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #09090b | ring #fafafa 2px | gap #09090b 2px | edge #9d3f42; ring:gap 19.06:1, ring:surface 19.06:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #532426 / #828283  3.32:1
+ghost        rest #09090b / #fafafa 19.06:1 edge #09090b on #09090b | hover #27272a / #fafafa 14.27:1 | pressed #27272a / #fafafa 14.27:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #09090b | ring #fafafa 2px | gap #09090b 2.5px | edge #09090b; ring:gap 19.06:1, ring:surface 19.06:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #09090b / #828283  5.18:1
+link         rest #09090b / #e4e4e7 15.68:1 edge #09090b on #09090b | hover #09090b / #e4e4e7 15.68:1 (underline) | pressed #09090b / #e4e4e7 15.68:1 | 36x156 pad 8px 16px border 0px solid cursor pointer
+             focus: focus-visible true; outline "none 2px rgb(151, 176, 99) offset 2px"; beyond #09090b | ring #fafafa 2px | gap #09090b 2.5px | edge #09090b; ring:gap 19.06:1, ring:surface 19.06:1
+             forced colours: outline "solid 2px rgba(5, 0, 73, 0.8) offset 2px"; shadow none; outline pixel #37336d 2px at -4..-2, beyond #ffffff, contrast 11.31:1
+             disabled (DOM only): opacity 0.5, pointer-events none, painted #09090b / #777779  4.45:1
+
+lowest text contrast over rest, hover, pressed and focused: 4.57:1; lowest ring contrast (against gap or surface): 16.97:1
+BELOW THRESHOLD OR OFF SPEC:
+   light dialog ghost: ring 2px gap 2.5px ring:gap 19.9 ring:surface 19.9
+   light dialog link: ring 2px gap 2.5px ring:gap 19.9 ring:surface 19.9
+   dark dialog ghost: ring 2px gap 2.5px ring:gap 19.06 ring:surface 19.06
+   dark dialog link: ring 2px gap 2.5px ring:gap 19.06 ring:surface 19.06

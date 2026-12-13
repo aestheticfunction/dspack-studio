@@ -1,0 +1,11 @@
+{
+  "version": "0.10.0",
+  "dist.shasum": "a1261a801299eee6c217d4ea93cd6d7c9f03a9f4",
+  "dist.integrity": "sha512-CVDjz4JBoYaXnfaB1XIvIxGwNr2Y/Txwx0xbQQsmh8hkX9EY02+Dtot56a+v+u2o+DvEgI7Gm6dg2bGhiN/KEQ==",
+  "dist.tarball": "https://registry.npmjs.org/@aestheticfunction/dspack-emit/-/dspack-emit-0.10.0.tgz",
+  "dist.fileCount": 131,
+  "gitHead": "2017b4709a1c777c10bbfaf0c4a98eb433d4f405",
+  "dist-tags": {
+    "latest": "0.10.0"
+  }
+}

@@ -1,0 +1,9 @@
+{"from":"main","before":"42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766","after":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","compositions":["hotel-search","hotel-results"]}
+{"from":"main","approveAccepted":true,"shown":false,"refusal":"needs-recheck"}
+{"from":"emitterOnly","before":"47e0106a02caf23d0f22b8555e2380ad0a2c8efa4021609ff28a80e3dc02f502","after":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","compositions":["hotel-search","hotel-results"]}
+{"from":"emitterOnly","approveAccepted":true,"shown":false,"refusal":"needs-recheck"}
+ ✓ src/compositions/zz-r24-transition.test.ts (7 tests) 1598ms
+   ✓ R24: main and the emitter-only checkpoint, to the candidate's toolchain > an approval made under main needs a re-check under the candidate, is not shown until then, and nothing else changed  377ms
+   ✓ R24: main and the emitter-only checkpoint, to the candidate's toolchain > an approval object made under main is refused by a host on the candidate's governor  331ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)

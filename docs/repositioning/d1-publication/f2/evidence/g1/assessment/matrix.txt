@@ -1,0 +1,169 @@
+clean-0.5.0.astryx-main.json (gen 0.5.0/emit 0.7.0) vs clean-0.6.0.astryx-main.json (gen 0.6.0/emit 0.7.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              identical
+  v0.9.1-only        identical
+  v1.0-only          identical
+  messages-1.0       identical
+  refine             identical
+  repair-then-pass   identical
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.6.0.astryx-main.json (gen 0.6.0/emit 0.7.0) vs clean-0.7.0.astryx-main.json (gen 0.7.0/emit 0.9.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              emitted validations 6/6
+  v0.9.1-only        emitted validations 6/6
+  v1.0-only          emitted validations 6/6
+  messages-1.0       emitted validations 6/6; emitted messages 6/6; report.emitted minus validations 6/6
+  refine             emitted validations 6/6
+  repair-then-pass   emitted validations 6/6
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.5.0.astryx-main.json (gen 0.5.0/emit 0.7.0) vs clean-0.7.0.astryx-main.json (gen 0.7.0/emit 0.9.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              emitted validations 6/6
+  v0.9.1-only        emitted validations 6/6
+  v1.0-only          emitted validations 6/6
+  messages-1.0       emitted validations 6/6; emitted messages 6/6; report.emitted minus validations 6/6
+  refine             emitted validations 6/6
+  repair-then-pass   emitted validations 6/6
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.7.0.astryx-main.json (gen 0.7.0/emit 0.9.0) vs over-0.7.0-emit-0.10.0.astryx-main.json (gen 0.7.0/emit 0.10.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              identical
+  v0.9.1-only        identical
+  v1.0-only          identical
+  messages-1.0       identical
+  refine             identical
+  repair-then-pass   identical
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.5.0.shadcn-main.json (gen 0.5.0/emit 0.7.0) vs clean-0.6.0.shadcn-main.json (gen 0.6.0/emit 0.7.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              identical
+  v0.9.1-only        identical
+  v1.0-only          identical
+  messages-1.0       identical
+  refine             identical
+  repair-then-pass   identical
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.6.0.shadcn-main.json (gen 0.6.0/emit 0.7.0) vs clean-0.7.0.shadcn-main.json (gen 0.7.0/emit 0.9.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              emitted validations 11/14
+  v0.9.1-only        emitted validations 11/14
+  v1.0-only          emitted validations 11/14
+  messages-1.0       emitted validations 11/14; emitted messages 11/14; report.emitted minus validations 11/14
+  refine             emitted validations 11/14
+  repair-then-pass   emitted validations 11/14
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.5.0.shadcn-main.json (gen 0.5.0/emit 0.7.0) vs clean-0.7.0.shadcn-main.json (gen 0.7.0/emit 0.9.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              emitted validations 11/14
+  v0.9.1-only        emitted validations 11/14
+  v1.0-only          emitted validations 11/14
+  messages-1.0       emitted validations 11/14; emitted messages 11/14; report.emitted minus validations 11/14
+  refine             emitted validations 11/14
+  repair-then-pass   emitted validations 11/14
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.7.0.shadcn-main.json (gen 0.7.0/emit 0.9.0) vs over-0.7.0-emit-0.10.0.shadcn-main.json (gen 0.7.0/emit 0.10.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              identical
+  v0.9.1-only        identical
+  v1.0-only          identical
+  messages-1.0       identical
+  refine             identical
+  repair-then-pass   identical
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.5.0.shadcn-revised.json (gen 0.5.0/emit 0.7.0) vs clean-0.6.0.shadcn-revised.json (gen 0.6.0/emit 0.7.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              identical
+  v0.9.1-only        identical
+  v1.0-only          identical
+  messages-1.0       identical
+  refine             identical
+  repair-then-pass   identical
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.6.0.shadcn-revised.json (gen 0.6.0/emit 0.7.0) vs clean-0.7.0.shadcn-revised.json (gen 0.7.0/emit 0.9.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              identical
+  v0.9.1-only        identical
+  v1.0-only          identical
+  messages-1.0       identical
+  refine             identical
+  repair-then-pass   identical
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.5.0.shadcn-revised.json (gen 0.5.0/emit 0.7.0) vs clean-0.7.0.shadcn-revised.json (gen 0.7.0/emit 0.9.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              identical
+  v0.9.1-only        identical
+  v1.0-only          identical
+  messages-1.0       identical
+  refine             identical
+  repair-then-pass   identical
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+clean-0.7.0.shadcn-revised.json (gen 0.7.0/emit 0.9.0) vs over-0.7.0-emit-0.10.0.shadcn-revised.json (gen 0.7.0/emit 0.10.0)
+  lint (direct): identical; context+schema: identical; contractDigest: identical
+  fresh              outcome+exit+thrown 11/14; event sequence 11/14; emitted validations 11/14; emitted messages 11/14; report minus emitted 11/14; report.emitted minus validations 11/14
+  v0.9.1-only        outcome+exit+thrown 11/14; event sequence 11/14; emitted validations 11/14; emitted messages 11/14; report minus emitted 11/14; report.emitted minus validations 11/14
+  v1.0-only          outcome+exit+thrown 11/14; event sequence 11/14; emitted validations 11/14; emitted messages 11/14; report minus emitted 11/14; report.emitted minus validations 11/14
+  messages-1.0       outcome+exit+thrown 11/14; event sequence 11/14; emitted validations 11/14; emitted messages 11/14; report minus emitted 11/14; report.emitted minus validations 11/14
+  refine             outcome+exit+thrown 11/14; event sequence 11/14; emitted validations 11/14; emitted messages 11/14; report minus emitted 11/14; report.emitted minus validations 11/14
+  repair-then-pass   outcome+exit+thrown 11/14; event sequence 11/14; emitted validations 11/14; emitted messages 11/14; report minus emitted 11/14; report.emitted minus validations 11/14
+  repair-exhausted   identical
+  no-repair-budget   identical
+  adapter-failure    identical
+  not-a-surface      identical
+
+== the F2 contract's effect, same generator and emitter (0.7.0 over 0.10.0)
+over-0.7.0-emit-0.10.0.shadcn-main.json (gen 0.7.0/emit 0.10.0) vs over-0.7.0-emit-0.10.0.shadcn-revised.json (gen 0.7.0/emit 0.10.0)
+  lint (direct): identical; context+schema: DIFFERS; contractDigest: DIFFERS
+  fresh              model request 14/14; emitted messages 8/14; report minus emitted 14/14; report.emitted minus validations 8/14
+  v0.9.1-only        model request 14/14; emitted messages 8/14; report minus emitted 14/14; report.emitted minus validations 8/14
+  v1.0-only          model request 14/14; emitted messages 8/14; report minus emitted 14/14; report.emitted minus validations 8/14
+  messages-1.0       model request 14/14; emitted messages 8/14; report minus emitted 14/14; report.emitted minus validations 8/14
+  refine             model request 14/14; emitted messages 8/14; report minus emitted 14/14; report.emitted minus validations 8/14
+  repair-then-pass   model request 14/14; emitted messages 8/14; report minus emitted 14/14; report.emitted minus validations 8/14
+  repair-exhausted   model request 14/14; report minus emitted 14/14
+  no-repair-budget   model request 14/14; report minus emitted 14/14
+  adapter-failure    model request 1/1; report minus emitted 1/1
+  not-a-surface      model request 1/1; report minus emitted 1/1

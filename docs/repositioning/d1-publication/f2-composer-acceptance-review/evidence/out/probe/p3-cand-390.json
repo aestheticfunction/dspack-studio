@@ -1,0 +1,327 @@
+{
+ "build": "cand",
+ "edit": {
+  "atRest": {
+   "inert": true,
+   "role": "region",
+   "name": "Delete project canvas",
+   "tabindex": "0",
+   "client": 356,
+   "scroll": 443,
+   "left": 0,
+   "frameRight": 374,
+   "buttons": [
+    {
+     "name": "Cancel",
+     "x": 52,
+     "right": 434.9,
+     "w": 382.9,
+     "cutRight": 60.9,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Delete project",
+     "x": 52,
+     "right": 434.9,
+     "w": 382.9,
+     "cutRight": 60.9,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Keep project",
+     "x": 77,
+     "right": 195.8,
+     "w": 118.8,
+     "cutRight": 0,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Delete project and all data",
+     "x": 203.8,
+     "right": 409.9,
+     "w": 206.1,
+     "cutRight": 35.9,
+     "cutLeft": 0,
+     "focused": false
+    }
+   ]
+  },
+  "stage": {
+   "role": null,
+   "name": null,
+   "tabindex": null,
+   "clientW": 390,
+   "scrollW": 390,
+   "clientH": 695,
+   "scrollH": 695
+  },
+  "afterKeysOnStage": {
+   "frame": {
+    "inert": true,
+    "role": "region",
+    "name": "Delete project canvas",
+    "tabindex": "0",
+    "client": 356,
+    "scroll": 443,
+    "left": 0,
+    "frameRight": 374,
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 52,
+      "right": 434.9,
+      "w": 382.9,
+      "cutRight": 60.9,
+      "cutLeft": 0,
+      "focused": false
+     },
+     {
+      "name": "Delete project",
+      "x": 52,
+      "right": 434.9,
+      "w": 382.9,
+      "cutRight": 60.9,
+      "cutLeft": 0,
+      "focused": false
+     },
+     {
+      "name": "Keep project",
+      "x": 77,
+      "right": 195.8,
+      "w": 118.8,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "focused": false
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 203.8,
+      "right": 409.9,
+      "w": 206.1,
+      "cutRight": 35.9,
+      "cutLeft": 0,
+      "focused": false
+     }
+    ]
+   },
+   "stageLeft": 0
+  },
+  "afterWheel": {
+   "inert": true,
+   "role": "region",
+   "name": "Delete project canvas",
+   "tabindex": "0",
+   "client": 356,
+   "scroll": 443,
+   "left": 0,
+   "frameRight": 374,
+   "buttons": [
+    {
+     "name": "Cancel",
+     "x": 52,
+     "right": 434.9,
+     "w": 382.9,
+     "cutRight": 60.9,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Delete project",
+     "x": 52,
+     "right": 434.9,
+     "w": 382.9,
+     "cutRight": 60.9,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Keep project",
+     "x": 77,
+     "right": 195.8,
+     "w": 118.8,
+     "cutRight": 0,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Delete project and all data",
+     "x": 203.8,
+     "right": 409.9,
+     "w": 206.1,
+     "cutRight": 35.9,
+     "cutLeft": 0,
+     "focused": false
+    }
+   ]
+  }
+ },
+ "walk": {
+  "atRest": {
+   "inert": false,
+   "role": "region",
+   "name": "Delete project canvas",
+   "tabindex": "0",
+   "client": 356,
+   "scroll": 443,
+   "left": 0,
+   "frameRight": 374,
+   "buttons": [
+    {
+     "name": "Cancel",
+     "x": 52,
+     "right": 434.9,
+     "w": 382.9,
+     "cutRight": 60.9,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Delete project",
+     "x": 52,
+     "right": 434.9,
+     "w": 382.9,
+     "cutRight": 60.9,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Keep project",
+     "x": 77,
+     "right": 195.8,
+     "w": 118.8,
+     "cutRight": 0,
+     "cutLeft": 0,
+     "focused": false
+    },
+    {
+     "name": "Delete project and all data",
+     "x": 203.8,
+     "right": 409.9,
+     "w": 206.1,
+     "cutRight": 35.9,
+     "cutLeft": 0,
+     "focused": false
+    }
+   ]
+  },
+  "stopsInFrame": [
+   {
+    "active": {
+     "tag": "div",
+     "id": null,
+     "role": "region",
+     "name": "Delete project canvas",
+     "text": "Danger zoneDeleting a project removes it",
+     "inFrame": true,
+     "isFrame": true
+    },
+    "left": 0,
+    "focusedButton": null
+   },
+   {
+    "active": {
+     "tag": "input",
+     "id": null,
+     "role": null,
+     "name": null,
+     "text": "",
+     "inFrame": true,
+     "isFrame": false
+    },
+    "left": 31,
+    "focusedButton": null
+   },
+   {
+    "active": {
+     "tag": "button",
+     "id": null,
+     "role": null,
+     "name": null,
+     "text": "Cancel",
+     "inFrame": true,
+     "isFrame": false
+    },
+    "left": 31,
+    "focusedButton": {
+     "name": "Cancel",
+     "x": 21,
+     "right": 403.9,
+     "w": 382.9,
+     "cutRight": 29.9,
+     "cutLeft": 0,
+     "focused": true
+    }
+   },
+   {
+    "active": {
+     "tag": "button",
+     "id": null,
+     "role": null,
+     "name": null,
+     "text": "Delete project",
+     "inFrame": true,
+     "isFrame": false
+    },
+    "left": 31,
+    "focusedButton": {
+     "name": "Delete project",
+     "x": 21,
+     "right": 403.9,
+     "w": 382.9,
+     "cutRight": 29.9,
+     "cutLeft": 0,
+     "focused": true
+    }
+   },
+   {
+    "active": {
+     "tag": "button",
+     "id": null,
+     "role": null,
+     "name": null,
+     "text": "Keep project",
+     "inFrame": true,
+     "isFrame": false
+    },
+    "left": 31,
+    "focusedButton": {
+     "name": "Keep project",
+     "x": 46,
+     "right": 164.8,
+     "w": 118.8,
+     "cutRight": 0,
+     "cutLeft": 0,
+     "focused": true
+    }
+   },
+   {
+    "active": {
+     "tag": "button",
+     "id": null,
+     "role": null,
+     "name": null,
+     "text": "Delete project and all data",
+     "inFrame": true,
+     "isFrame": false
+    },
+    "left": 41,
+    "focusedButton": {
+     "name": "Delete project and all data",
+     "x": 162.8,
+     "right": 368.9,
+     "w": 206.1,
+     "cutRight": 0,
+     "cutLeft": 0,
+     "focused": true
+    }
+   }
+  ]
+ },
+ "doc": {
+  "client": 390,
+  "scroll": 390
+ }
+}

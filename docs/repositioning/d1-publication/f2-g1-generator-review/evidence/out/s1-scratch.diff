@@ -1,0 +1,119 @@
+diff --git a/apps/agent/package.json b/apps/agent/package.json
+index 66be6ff7..dc632e10 100644
+--- a/apps/agent/package.json
++++ b/apps/agent/package.json
+@@ -15,7 +15,7 @@
+   "dependencies": {
+     "@aestheticfunction/dspack-emit": "^0.9.0",
+     "@aestheticfunction/dspack-export": "^0.5.0",
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "@aestheticfunction/dspack-spec": "^0.4.4",
+     "@dspack-studio/agui-bridge": "workspace:*",
+     "@dspack-studio/composer-core": "workspace:*",
+diff --git a/apps/authority/package.json b/apps/authority/package.json
+index 8795ac60..b624c075 100644
+--- a/apps/authority/package.json
++++ b/apps/authority/package.json
+@@ -13,7 +13,7 @@
+     "build-identity": "node scripts/prepare-gates.mjs && node scripts/build-identity.mjs"
+   },
+   "dependencies": {
+-    "@aestheticfunction/dspack-gen": "0.5.0",
++    "@aestheticfunction/dspack-gen": "0.7.0",
+     "@dspack-studio/agui-bridge": "workspace:*",
+     "@dspack-studio/composer-core": "workspace:*",
+     "@dspack-studio/contracts": "workspace:*",
+diff --git a/apps/authority/src/engine.ts b/apps/authority/src/engine.ts
+index 5236bf9f..f804d6d7 100644
+--- a/apps/authority/src/engine.ts
++++ b/apps/authority/src/engine.ts
+@@ -24,7 +24,7 @@ import type { Protocol } from "./schema";
+ type Json = Record<string, any>;
+ 
+ /** The lint and emitter versions the authority resolves; a test checks them against the installed packages. */
+-export const TOOLCHAIN = { lint: "0.5.0", emit: "0.9.0" } as const;
++export const TOOLCHAIN = { lint: "0.7.0", emit: "0.9.0" } as const;
+ export const HASH_ALG = "sha256:loader-json/1";
+ export const SIDECAR_VERSIONS = ["0.2", "0.3"] as const;
+ 
+diff --git a/apps/composer/package.json b/apps/composer/package.json
+index 2db040a8..45ec3503 100644
+--- a/apps/composer/package.json
++++ b/apps/composer/package.json
+@@ -13,7 +13,7 @@
+     "typecheck": "node scripts/demo-assets.mjs && tsc -p tsconfig.json"
+   },
+   "dependencies": {
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "@aestheticfunction/dspack-spec": "^0.4.4",
+     "@astryxdesign/core": "0.1.4",
+     "@astryxdesign/theme-neutral": "0.1.4",
+diff --git a/apps/web/package.json b/apps/web/package.json
+index 0c1924e3..da4c3413 100644
+--- a/apps/web/package.json
++++ b/apps/web/package.json
+@@ -12,7 +12,7 @@
+     "typecheck": "tsc -p tsconfig.json"
+   },
+   "dependencies": {
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "@astryxdesign/core": "0.1.4",
+     "@astryxdesign/theme-butter": "0.1.4",
+     "@astryxdesign/theme-chocolate": "0.1.4",
+diff --git a/packages/block-bench/package.json b/packages/block-bench/package.json
+index aa7bb658..3f5eb6c2 100644
+--- a/packages/block-bench/package.json
++++ b/packages/block-bench/package.json
+@@ -14,8 +14,8 @@
+     "pilot": "tsx live/pilot/cli.ts"
+   },
+   "dependencies": {
+-    "@aestheticfunction/dspack-emit": "^0.7.0",
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-emit": "^0.10.0",
++    "@aestheticfunction/dspack-gen": "file:<scratch>/pack1/aestheticfunction-dspack-gen-0.7.1.tgz",
+     "@dspack-studio/composer-core": "workspace:*"
+   },
+   "devDependencies": {
+diff --git a/packages/composer-core/package.json b/packages/composer-core/package.json
+index 8a582592..47c24af0 100644
+--- a/packages/composer-core/package.json
++++ b/packages/composer-core/package.json
+@@ -31,7 +31,7 @@
+   "devDependencies": {
+     "typescript": "^5.7.2",
+     "vitest": "^3.0.0",
+-    "@aestheticfunction/dspack-gen": "^0.5.0",
++    "@aestheticfunction/dspack-gen": "^0.7.0",
+     "tsx": "^4.19.0"
+   }
+ }
+diff --git a/packages/worker-runtime/package.json b/packages/worker-runtime/package.json
+index 7a4c3f90..feccae24 100644
+--- a/packages/worker-runtime/package.json
++++ b/packages/worker-runtime/package.json
+@@ -15,7 +15,7 @@
+     "@dspack-studio/composer-core": "workspace:*"
+   },
+   "devDependencies": {
+-    "@aestheticfunction/dspack-gen": "0.5.0",
++    "@aestheticfunction/dspack-gen": "0.7.0",
+     "@types/node": "^22.0.0",
+     "esbuild": "0.28.1",
+     "miniflare": "5.20261113.0-beta",
+diff --git a/packages/worker-runtime/src/engine.ts b/packages/worker-runtime/src/engine.ts
+index b3effe15..bb11b5c1 100644
+--- a/packages/worker-runtime/src/engine.ts
++++ b/packages/worker-runtime/src/engine.ts
+@@ -16,7 +16,7 @@ import sidecar from "../../../apps/composer/experimental/compositions/astryx.com
+ type Json = Record<string, any>;
+ 
+ /** The lint and emitter versions this package resolves; the test checks them against the installed packages. */
+-export const TOOLCHAIN = { lint: "0.5.0", emit: "0.9.0" } as const;
++export const TOOLCHAIN = { lint: "0.7.0", emit: "0.9.0" } as const;
+ export const VERSIONS = ["0.9.1", "1.0"] as const;
+ export type Version = (typeof VERSIONS)[number];
+ export type Governors = Record<Version, Governor>;

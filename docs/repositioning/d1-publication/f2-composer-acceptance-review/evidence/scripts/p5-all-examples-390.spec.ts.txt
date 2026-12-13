@@ -1,0 +1,35 @@
+// Review probe P5 (temporary), experimental build: every shipped shadcn/ui example as a kept screen in Build's Edit,
+// at 390 and 360 px: how far the drawing is wider than its frame. Runs on the candidate and on main (R25_MAIN=1).
+import { readFileSync, writeFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { newProject, screen, seed, start } from "../v5";
+
+const OUT = process.env.R25_OUT!;
+const TAG = process.env.R25_MAIN ? "main" : "cand";
+const IDS: string[] = (JSON.parse(readFileSync("packages/contracts/shadcn-v3.dspack.json", "utf8")).examples as { id: string }[]).map((e) => e.id);
+test.beforeEach(({}, info) => test.skip(info.project.name !== "r25-0.9.1", "one protocol version is enough here"));
+
+test(`${TAG} all shipped examples in Edit at phone widths`, async ({ page }) => {
+  test.setTimeout(400_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const id = await newProject(page, "R25 P5");
+  await seed(page, id, { screens: IDS.map((from, i) => screen(from, `ex.r25-p5-${i}`, from.replace(/^ex\./, ""))) });
+  const out: any = { build: TAG, rows: [] };
+  for (let i = 0; i < IDS.length; i++) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.getByTestId("nav-build").click();
+    const item = page.getByTestId(`bw-screen-ex.r25-p5-${i}`);
+    if (!(await item.count())) { out.rows.push({ id: IDS[i], note: "not listed" }); continue; }
+    await item.click();
+    await page.waitForTimeout(500);
+    const row: any = { id: IDS[i] };
+    for (const width of [390, 360]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.waitForTimeout(500);
+      row[width] = await page.evaluate(() => { const f = document.querySelector('[data-testid="bw-stage"] [data-project-canvas]') as HTMLElement | null; return f ? { client: f.clientWidth, scroll: f.scrollWidth, over: f.scrollWidth - f.clientWidth, inert: f.hasAttribute("inert"), wireframe: !!f.querySelector("[data-wireframe]"), doc: document.documentElement.scrollWidth - document.documentElement.clientWidth } : null; });
+    }
+    out.rows.push(row);
+  }
+  writeFileSync(`${OUT}/p5-${TAG}.json`, JSON.stringify(out, null, 1));
+});

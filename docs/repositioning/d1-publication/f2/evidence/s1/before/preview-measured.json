@@ -1,0 +1,260 @@
+{
+ "preview ex.delete-project-confirmation 1440 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 390 light": {
+  "overflow": 105,
+  "cut": [
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 0,
+    "right": 78.7
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 30.5
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 54.1
+   },
+   {
+    "what": "text \"The name must match exactly, including c\"",
+    "left": 0,
+    "right": 57
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 25.2
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 53.1
+   },
+   {
+    "what": "text \"Delete project and all data\"",
+    "left": 0,
+    "right": 37.9
+   },
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 78.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 78.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 53.9
+   }
+  ],
+  "ringCut": [
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 82.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 82.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 57.9
+   }
+  ],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 390 dark": {
+  "overflow": 105,
+  "cut": [
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 0,
+    "right": 78.7
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 30.5
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 54.1
+   },
+   {
+    "what": "text \"The name must match exactly, including c\"",
+    "left": 0,
+    "right": 57
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 25.2
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 53.1
+   },
+   {
+    "what": "text \"Delete project and all data\"",
+    "left": 0,
+    "right": 37.9
+   },
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 78.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 78.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 53.9
+   }
+  ],
+  "ringCut": [
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 82.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 82.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 57.9
+   }
+  ],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 360 light": {
+  "overflow": 135,
+  "cut": [
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 0,
+    "right": 108.7
+   },
+   {
+    "what": "text \"Deleting Northwind Checkout is permanent\"",
+    "left": 0,
+    "right": 17.4
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 60.5
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 84.1
+   },
+   {
+    "what": "text \"The name must match exactly, including c\"",
+    "left": 0,
+    "right": 87
+   },
+   {
+    "what": "text \"Delete Northwind Checkout?\"",
+    "left": 0,
+    "right": 0.8
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 55.2
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 83.1
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 4
+   },
+   {
+    "what": "text \"Delete project and all data\"",
+    "left": 0,
+    "right": 67.9
+   },
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 108.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 108.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 83.9
+   }
+  ],
+  "ringCut": [
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 112.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 112.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 87.9
+   }
+  ],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-project-confirmation 768 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.delete-account-confirmation 390 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "preview ex.invite-teammates-dialog 390 light": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ }
+}

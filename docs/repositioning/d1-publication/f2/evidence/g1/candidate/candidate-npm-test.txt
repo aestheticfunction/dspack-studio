@@ -1,0 +1,53 @@
+
+> @aestheticfunction/dspack-gen@0.7.1 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/user/dspack-gen
+
+ ✓ src/core/lint/lint.test.ts (26 tests) 18ms
+ ✓ src/run/representability.test.ts (11 tests) 12ms
+ ✓ src/run/pipeline.test.ts (12 tests) 272ms
+ ✓ src/run/emit-0.10-f2.test.ts (15 tests) 2835ms
+   ✓ the F2 profile through the complete pipeline (dspack-emit 0.10) > carries each of the six confirm emphases, and a confirm that states none is primary 707ms
+   ✓ the F2 profile through the complete pipeline (dspack-emit 0.10) > carries each of the six Button variants 609ms
+   ✓ the F2 profile through the complete pipeline (dspack-emit 0.10) > every other packaged example passes 872ms
+ ✓ src/adapters/adapters.test.ts (13 tests) 2525ms
+   ✓ transport failures are typed (2026-07-03 matrix-crash lesson) > Anthropic: an SDK connection failure raises AdapterOutputError with the error class named 2471ms
+ ✓ src/theme/theme.test.ts (14 tests) 206ms
+ ✓ src/core/lint/containment.test.ts (9 tests) 5ms
+ ✓ src/core/lint/required-categories.test.ts (10 tests) 6ms
+ ✓ src/run/conversation.test.ts (5 tests) 702ms
+ ✓ src/run/join-id-view.test.ts (4 tests) 10ms
+ ✓ src/eval/eval.test.ts (15 tests) 2483ms
+   ✓ fake-matrix eval (the CI gate) > eval:assert — threshold met exits 0, unmet exits 2 769ms
+   ✓ fake-matrix eval (the CI gate) > --resume reproduces the identical results.json from retained reports (and retries error records) 758ms
+   ✓ fake-matrix eval (the CI gate) > --resume re-runs (not crashes) on a corrupted retained report — containment covers the resume path 950ms
+ ✓ src/run/emit-profile.test.ts (2 tests) 195ms
+ ✓ src/core/grammar-alignment.test.ts (15 tests) 2619ms
+   ✓ array props reach the grammar as arrays > a grammar-shaped table node validates; the 0.1.0-era string shape is rejected 342ms
+   ✓ node text stays reachable under order-enforcing grammars > a node serialized props-first with trailing text validates 386ms
+   ✓ worked examples validate against their own generation schemas > ex.signup-basic (data-collection) is schema-valid and lints clean 362ms
+   ✓ worked examples validate against their own generation schemas > ex.plan-comparison (transactional-review) is schema-valid and lints clean 394ms
+ ✓ src/run/emitter-gates.test.ts (5 tests) 853ms
+ ✓ src/theme/workspace.test.ts (5 tests) 299ms
+stderr | src/serve.test.ts
+dspack-gen serve: http://127.0.0.1:36309 (contract: shadcn/ui)
+
+ ✓ src/core/composition-notes.test.ts (4 tests) 2ms
+stderr | src/serve.test.ts > serve hardening > a contract without examples yields a clear fake-mode error, not undefined output
+dspack-gen serve: http://127.0.0.1:43537 (contract: bare)
+
+ ✓ src/serve.test.ts (5 tests) 306ms
+ ✓ src/core/core-boundary.test.ts (11 tests) 7ms
+ ✓ src/run/json-render-target.test.ts (2 tests) 140ms
+ ✓ src/repair/render.test.ts (1 test) 4ms
+ ✓ src/adapters/adapter-types-boundary.test.ts (4 tests) 4ms
+ ✓ src/core/compiler.test.ts (10 tests) 303ms
+
+ Test Files  22 passed (22)
+      Tests  198 passed (198)
+   Start at  14:13:29
+   Duration  8.61s (transform 628ms, setup 0ms, collect 7.59s, tests 13.81s, environment 3ms, prepare 1.04s)
+
+exit=0

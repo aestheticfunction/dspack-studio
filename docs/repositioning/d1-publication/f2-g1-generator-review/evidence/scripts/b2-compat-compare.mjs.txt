@@ -1,0 +1,58 @@
+/**
+ * B2: compare two outputs of b1-compat-probe.mjs, field by field, and name every path at which the audit reports
+ * differ (array indices folded to []), so a difference is listed by kind and counted, never summarized away.
+ *
+ *   node b2-compat-compare.mjs <a.json> <b.json>
+ */
+import { readFileSync } from "node:fs";
+const [aPath, bPath] = process.argv.slice(2);
+const A = JSON.parse(readFileSync(aPath, "utf8")), B = JSON.parse(readFileSync(bPath, "utf8"));
+const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+function diffPaths(x, y, path, out) {
+  if (same(x, y)) return;
+  if (x && y && typeof x === "object" && typeof y === "object" && Array.isArray(x) === Array.isArray(y)) {
+    if (Array.isArray(x) && x.length !== y.length) { out.push(`${path} (length ${x.length} -> ${y.length})`); }
+    const keys = Array.isArray(x) ? [...Array(Math.max(x.length, y.length)).keys()] : [...new Set([...Object.keys(x), ...Object.keys(y)])];
+    for (const k of keys) {
+      const p = Array.isArray(x) ? `${path}[]` : `${path}.${k}`;
+      if (!(k in x)) out.push(`${p} (added)`); else if (!(k in y)) out.push(`${p} (removed)`); else diffPaths(x[k], y[k], p, out);
+    }
+  } else out.push(path);
+}
+console.log(`A: generator ${A.generator} over emitter ${A.emitter}\nB: generator ${B.generator} over emitter ${B.emitter}\n`);
+for (const sa of A.sets) {
+  const sb = B.sets.find((s) => s.name === sa.name);
+  const n = { intents: 0, intentsDiff: 0, lint: 0, lintDiff: 0, runs: 0, requests: 0, eventTypes: 0, events: 0, repair: 0, exit: 0, outcome: 0, report: 0, messages: 0, thrown: 0 };
+  const reportPaths = new Map(), outcomeMoves = new Map(), examplesWithMessageDiff = new Set(), eventOnly = new Map();
+  for (const k of Object.keys(sa.intents)) { n.intents++; if (!same(sa.intents[k], sb.intents[k])) n.intentsDiff++; }
+  for (const ea of sa.examples) {
+    const eb = sb.examples.find((e) => e.id === ea.id);
+    ea.lint.forEach((l, i) => { n.lint++; if (!same(l, eb.lint[i])) n.lintDiff++; });
+    ea.scenarios.forEach((ra, i) => {
+      const rb = eb.scenarios[i]; n.runs++;
+      if (!same(ra.requests, rb.requests)) n.requests++;
+      if (!same(ra.eventTypes, rb.eventTypes)) n.eventTypes++;
+      if (ra.events !== rb.events) n.events++;
+      if (!same(ra.repairMessages, rb.repairMessages)) n.repair++;
+      if (ra.exitCode !== rb.exitCode) n.exit++;
+      if (ra.thrown !== rb.thrown) n.thrown++;
+      if (ra.outcome !== rb.outcome || ra.thrown !== rb.thrown) { n.outcome++; const k = `${ra.name}: ${ra.thrown ? "thrown " + ra.thrown.split(":")[0] : ra.outcome} -> ${rb.thrown ? "thrown " + rb.thrown.split(":")[0] : rb.outcome}`; outcomeMoves.set(k, (outcomeMoves.get(k) ?? 0) + 1); }
+      if (!same(ra.messages, rb.messages)) { n.messages++; examplesWithMessageDiff.add(ea.id); }
+      if (!same(ra.report, rb.report)) {
+        n.report++;
+        const paths = []; diffPaths(ra.report, rb.report, "report", paths);
+        for (const p of new Set(paths)) reportPaths.set(p, (reportPaths.get(p) ?? 0) + 1);
+      }
+    });
+  }
+  console.log(`== ${sa.name} (profile: A ${sa.profile}; B ${sb.profile})`);
+  console.log(`   compiled context (system, schema, few-shot) per intent: ${n.intentsDiff} of ${n.intents} differ`);
+  console.log(`   lint reports (examples and perturbations): ${n.lintDiff} of ${n.lint} differ`);
+  console.log(`   scenario runs: ${n.runs}`);
+  console.log(`   model requests differ: ${n.requests}; event type sequences differ: ${n.eventTypes}; event contents differ: ${n.events}; repair messages differ: ${n.repair}`);
+  console.log(`   exit codes differ: ${n.exit}; outcome or thrown error differs: ${n.outcome}; emitted messages differ: ${n.messages}; audit reports differ: ${n.report}`);
+  for (const [k, c] of [...outcomeMoves].sort()) console.log(`      outcome  ${c}x  ${k}`);
+  for (const [k, c] of [...reportPaths].sort()) console.log(`      report   ${c}x  ${k}`);
+  if (examplesWithMessageDiff.size) console.log(`      messages differ for: ${[...examplesWithMessageDiff].join(", ")}`);
+  console.log();
+}

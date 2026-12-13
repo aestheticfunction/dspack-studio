@@ -249,21 +249,21 @@ test.describe("V6c: components are specimens (criterion 9)", () => {
 });
 
 test.describe("V6c: a component's page (criterion 10)", () => {
-  test("shadcn/ui Button: three treatments for six source variants, each naming what it stands for", async ({ page }) => {
+  test("shadcn/ui Button: its six source variants are six treatments, in the contract's order (F2)", async ({ page }) => {
+    // Before F2 the catalog carried three values for the six, and this page honestly showed three treatments with a
+    // note. F2 carries each variant one to one and the renderer draws each, so the page shows six and no note.
     await designSystem(page);
     await openComponent(page, "button");
     expect(await ownH1s(page)).toEqual(["Button"]);
     const treatments = page.getByTestId("ds-treatments");
     await expect(treatments).toHaveAttribute("data-compared", "true", { timeout: 20_000 });
-    await expect(treatments.locator("[data-ds-treatment]")).toHaveCount(3);
-    await expect(page.getByTestId("ds-treatment-0-variants")).toHaveText("Default");
-    await expect(page.getByTestId("ds-treatment-1-variants")).toHaveText("Destructive, Outline, Secondary");
-    await expect(page.getByTestId("ds-treatment-2-variants")).toHaveText("Ghost, Link");
-    await expect(page.getByTestId("ds-collapse-note")).toContainText("6 variants");
-    await expect(page.getByTestId("ds-collapse-note")).toContainText("3 treatments");
+    await expect(treatments.locator("[data-ds-treatment]")).toHaveCount(6);
+    const names = ["Default", "Destructive", "Outline", "Secondary", "Ghost", "Link"];
+    for (const [i, name] of names.entries()) await expect(page.getByTestId(`ds-treatment-${i}-variants`)).toHaveText(name);
+    await expect(page.getByTestId("ds-collapse-note")).toHaveCount(0);
     // Each treatment is the shared Thumbnail: inert and quiet.
     const q = await quietInside(page, '[data-testid="ds-treatments"] [data-thumbnail]');
-    expect(q).toMatchObject({ roots: 3, focusable: 0, live: 0, notInert: 0, notHidden: 0 });
+    expect(q).toMatchObject({ roots: 6, focusable: 0, live: 0, notInert: 0, notHidden: 0 });
   });
 
   test("shadcn/ui Badge: its four source variants are four treatments, measured from the drawing", async ({ page }) => {
@@ -512,6 +512,33 @@ test.describe("V6c: older pages and the frame", () => {
     expect(second).not.toBeNull();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("ds-treatments")).toBeVisible();
+  });
+
+  test("a component page too tall for the window, with nothing on it to tab to, is a named tab stop the keys scroll (F2: Button has six treatments)", async ({ page }) => {
+    await designSystem(page);
+    // The gallery has cards to tab to, so its stage is not a tab stop of its own: the tab order there is unchanged.
+    await expect(page.getByTestId("ds-stage")).not.toHaveAttribute("tabindex");
+    await openComponent(page, "button");
+    await expect(page.getByTestId("ds-treatments")).toHaveAttribute("data-compared", "true", { timeout: 20_000 });
+    const stage = page.getByRole("region", { name: "Button" });
+    await expect(stage).toHaveAttribute("data-testid", "ds-stage");
+    await expect(stage).toHaveAttribute("tabindex", "0");
+    const before = await stage.evaluate((el) => ({ top: el.scrollTop, max: el.scrollHeight - el.clientHeight }));
+    expect(before.max, "the stage scrolls").toBeGreaterThan(0);
+    // Reached by the keyboard, it shows where focus is, and the keys scroll it to the end and back.
+    // The rail comes first in the tab order, with a row for each category.
+    await page.getByTestId("ds-title").focus();
+    for (let i = 0; i < 60 && !(await stage.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(stage).toBeFocused();
+    const ring = await stage.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { visible: el.matches(":focus-visible"), style: cs.outlineStyle, width: Number.parseFloat(cs.outlineWidth) };
+    });
+    expect(ring).toEqual({ visible: true, style: "solid", width: 2 });
+    await page.keyboard.press("End");
+    await expect.poll(() => stage.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeLessThanOrEqual(1);
+    await page.keyboard.press("Home");
+    await expect.poll(() => stage.evaluate((el) => el.scrollTop)).toBe(0);
   });
 
   for (const scheme of ["dark", "light"] as const) {

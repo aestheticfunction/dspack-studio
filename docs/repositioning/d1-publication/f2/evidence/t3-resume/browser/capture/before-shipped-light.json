@@ -1,0 +1,223 @@
+{
+ "ex.delete-account-confirmation": {
+  "theme": {
+   "primary": "#18181b",
+   "secondary": "#f4f4f5",
+   "destructive": "#e7000b",
+   "background": "#ffffff",
+   "card": "#ffffff",
+   "foreground": "#09090b"
+  },
+  "looks": {
+   "trigger": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 135,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "confirm": {
+    "fill": "#18181b",
+    "ink": "#fafafa",
+    "surface": "#ffffff",
+    "border": null,
+    "underline": false,
+    "filled": true,
+    "text": 16.97,
+    "width": 133,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "cancel": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 80,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.delete-project-confirmation": {
+  "theme": {
+   "primary": "#18181b",
+   "secondary": "#f4f4f5",
+   "destructive": "#e7000b",
+   "background": "#ffffff",
+   "card": "#ffffff",
+   "foreground": "#09090b"
+  },
+  "looks": {
+   "trigger": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 960,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "confirm": {
+    "fill": "#18181b",
+    "ink": "#fafafa",
+    "surface": "#ffffff",
+    "border": null,
+    "underline": false,
+    "filled": true,
+    "text": 16.97,
+    "width": 206,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "cancel": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 119,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.invite-teammates-dialog": {
+  "theme": {
+   "primary": "#18181b",
+   "secondary": "#f4f4f5",
+   "destructive": "#e7000b",
+   "background": "#ffffff",
+   "card": "#ffffff",
+   "foreground": "#09090b"
+  },
+  "looks": {
+   "trigger": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 120,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "cancel": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 80,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "action": {
+    "fill": "#18181b",
+    "ink": "#fafafa",
+    "surface": "#ffffff",
+    "border": null,
+    "underline": false,
+    "filled": true,
+    "text": 16.97,
+    "width": 139,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.order-detail-summary": {
+  "theme": {
+   "primary": "#18181b",
+   "secondary": "#f4f4f5",
+   "destructive": "#e7000b",
+   "background": "#ffffff",
+   "card": "#ffffff",
+   "foreground": "#09090b"
+  },
+  "looks": {
+   "Download invoice": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 960,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   },
+   "Start a return": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 960,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ },
+ "ex.customer-context-sheet": {
+  "theme": {
+   "primary": "#18181b",
+   "secondary": "#f4f4f5",
+   "destructive": "#e7000b",
+   "background": "#ffffff",
+   "card": "#ffffff",
+   "foreground": "#09090b"
+  },
+  "looks": {
+   "Open full profile": {
+    "fill": "#ffffff",
+    "ink": "#09090b",
+    "surface": "#ffffff",
+    "border": "#e4e4e7",
+    "underline": false,
+    "filled": false,
+    "text": 19.9,
+    "width": 177,
+    "height": 36,
+    "outline": "none",
+    "focus": null
+   }
+  },
+  "axeContrast": []
+ }
+}

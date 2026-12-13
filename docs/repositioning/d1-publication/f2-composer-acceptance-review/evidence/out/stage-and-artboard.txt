@@ -1,0 +1,39 @@
+DS main 1440: stage role=null name=null tabindex=null client/scroll 795/795; treatments 3 [Default, Destructive, Outline, Secondary, Ghost, Link]; Tab reaches stage: false (80 tabs); axe: no violations
+DS main 390: stage role=null name=null tabindex=null client/scroll 695/911; treatments 3 [Default, Destructive, Outline, Secondary, Ghost, Link]; Tab reaches stage: true (2 tabs); ring solid 2px rgb(77, 83, 52) offset 2px, focus-visible true; keys: start 0/216, ArrowDown 40, PageDown 216, End 216, last treatment inside after End: true, Home 0; axe: scrollable-region-focusable (1): .bw-stage
+DS cand 1440: stage role=region name=Button tabindex=0 client/scroll 795/1017; treatments 6 [Default, Destructive, Outline, Secondary, Ghost, Link]; Tab reaches stage: true (16 tabs); ring solid 2px rgb(77, 83, 52) offset 2px, focus-visible true; keys: start 0/222, ArrowDown 40, PageDown 222, End 222, last treatment inside after End: true, Home 0; axe: no violations
+DS cand 390: stage role=region name=Button tabindex=0 client/scroll 695/1568; treatments 6 [Default, Destructive, Outline, Secondary, Ghost, Link]; Tab reaches stage: true (2 tabs); ring solid 2px rgb(77, 83, 52) offset 2px, focus-visible true; keys: start 0/873, ArrowDown 40, PageDown 648, End 873, last treatment inside after End: true, Home 0; axe: no violations
+
+BUILD Edit main 1440 delete-project: frame 758/758 (overflow 0); page 1440/1440; "Cancel" w664 cutRight 0; "Delete project" w664 cutRight 0; "Keep project"* w118.8 cutRight 0; "Delete project and all data"* w206.1 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit main 1440 delete-account: frame 758/758 (overflow 0); page 1440/1440; "Delete account" w134.8 cutRight 0; "Cancel"* w80.5 cutRight 0; "Delete account"* w132.8 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit main 1440 invite: frame 758/758 (overflow 0); page 1440/1440; "Invite people" w119.9 cutRight 0; "Cancel"* w80.5 cutRight 0; "Send invitations"* w138.9 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit main 390 delete-project: frame 356/405 (overflow 49); page 390/390; "Cancel" w345 cutRight 23; "Delete project" w345 cutRight 23; "Keep project"* w80.9 cutRight 0; "Delete project and all data"* w206.1 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit main 390 delete-account: frame 356/356 (overflow 0); page 390/390; "Delete account" w134.8 cutRight 0; "Cancel"* w80.5 cutRight 0; "Delete account"* w132.8 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit main 390 invite: frame 356/356 (overflow 0); page 390/390; "Invite people" w119.9 cutRight 0; "Cancel"* w80.5 cutRight 0; "Send invitations"* w138.9 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit cand 1440 delete-project: frame 758/758 (overflow 0); page 1440/1440; "Cancel" w664 cutRight 0; "Delete project" w664 cutRight 0; "Keep project"* w118.8 cutRight 0; "Delete project and all data"* w206.1 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit cand 1440 delete-account: frame 758/758 (overflow 0); page 1440/1440; "Delete account" w132.8 cutRight 0; "Cancel"* w80.5 cutRight 0; "Delete account"* w132.8 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit cand 1440 invite: frame 758/758 (overflow 0); page 1440/1440; "Invite people" w117.9 cutRight 0; "Cancel"* w80.5 cutRight 0; "Send invitations"* w138.9 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit cand 390 delete-project: frame 356/443 (overflow 87); page 390/390; "Cancel" w382.9 cutRight 60.9; "Delete project" w382.9 cutRight 60.9; "Keep project"* w118.8 cutRight 0; "Delete project and all data"* w206.1 cutRight 35.9; Tab reaches a control in the frame: false
+BUILD Edit cand 390 delete-account: frame 356/356 (overflow 0); page 390/390; "Delete account" w132.8 cutRight 0; "Cancel"* w80.5 cutRight 0; "Delete account"* w132.8 cutRight 0; Tab reaches a control in the frame: false
+BUILD Edit cand 390 invite: frame 356/356 (overflow 0); page 390/390; "Invite people" w117.9 cutRight 0; "Cancel"* w80.5 cutRight 0; "Send invitations"* w138.9 cutRight 0; Tab reaches a control in the frame: false
+   (* = inside the dialog)
+
+P3 main 390 Edit at rest: frame inert=true role=region name="Delete project canvas" 356/405 scrollLeft 0; "Cancel" cutRight 23; "Delete project" cutRight 23; "Keep project" cutRight 0; "Delete project and all data" cutRight 0
+P3 main 390 Edit after ArrowRight x6 and End on the stage: scrollLeft 0; after a sideways wheel over the frame: scrollLeft 0
+P3 main 390 Walk at rest: frame inert=false role=region name="Delete project canvas" 356/405 scrollLeft 0; "Cancel" cutRight 23; "Delete project" cutRight 23; "Keep project" cutRight 0; "Delete project and all data" cutRight 0
+   Tab stop in frame: the frame itself (region "Delete project canvas") scrollLeft 0
+   Tab stop in frame: input "" scrollLeft 28
+   Tab stop in frame: button "Cancel" scrollLeft 28 cutRight 0 cutLeft 0
+   Tab stop in frame: button "Delete project" scrollLeft 28 cutRight 0 cutLeft 0
+   Tab stop in frame: button "Keep project" scrollLeft 28 cutRight 0 cutLeft 0
+   Tab stop in frame: button "Delete project and all data" scrollLeft 28 cutRight 0 cutLeft 0
+   page 390/390
+P3 cand 390 Edit at rest: frame inert=true role=region name="Delete project canvas" 356/443 scrollLeft 0; "Cancel" cutRight 60.9; "Delete project" cutRight 60.9; "Keep project" cutRight 0; "Delete project and all data" cutRight 35.9
+P3 cand 390 Edit after ArrowRight x6 and End on the stage: scrollLeft 0; after a sideways wheel over the frame: scrollLeft 0
+P3 cand 390 Walk at rest: frame inert=false role=region name="Delete project canvas" 356/443 scrollLeft 0; "Cancel" cutRight 60.9; "Delete project" cutRight 60.9; "Keep project" cutRight 0; "Delete project and all data" cutRight 35.9
+   Tab stop in frame: the frame itself (region "Delete project canvas") scrollLeft 0
+   Tab stop in frame: input "" scrollLeft 31
+   Tab stop in frame: button "Cancel" scrollLeft 31 cutRight 29.9 cutLeft 0
+   Tab stop in frame: button "Delete project" scrollLeft 31 cutRight 29.9 cutLeft 0
+   Tab stop in frame: button "Keep project" scrollLeft 31 cutRight 0 cutLeft 0
+   Tab stop in frame: button "Delete project and all data" scrollLeft 41 cutRight 0 cutLeft 0
+   page 390/390

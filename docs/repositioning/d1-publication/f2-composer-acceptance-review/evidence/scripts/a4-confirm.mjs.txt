@@ -1,0 +1,22 @@
+// Summarises probe D3: per build, width, mode and surface: painted treatment of each button and any horizontal cut.
+import { readFileSync, existsSync } from "node:fs";
+const OUT = process.argv[2];
+const lines = [];
+for (const build of ["cand", "main"]) for (const w of [1440, 390]) for (const m of ["light", "dark"]) {
+  const f = `${OUT}/d3-confirm-${build}-${w}-${m}.json`;
+  if (!existsSync(f)) { lines.push(`${build} ${w} ${m}: (no file)`); continue; }
+  const d = JSON.parse(readFileSync(f, "utf8"));
+  lines.push(`\n== ${build} ${w}px canvas ${m}`);
+  for (const [id, s] of Object.entries(d.surfaces)) {
+    if (s.missing) { lines.push(`${id}: not in list`); continue; }
+    if (s.refused !== undefined) { lines.push(`${id}: no buttons drawn: ${JSON.stringify(s.refused.slice(0, 100))}`); continue; }
+    const g = s.open;
+    lines.push(`${id}: window ${g.window} doc ${g.doc.client}/${g.doc.scroll} canvas x${g.canvas.x} w${g.canvas.w} client/scroll ${g.canvas.client}/${g.canvas.scroll}`);
+    for (const dlg of g.dialogs) lines.push(`   ${dlg.role}: x${dlg.x} w${dlg.w} right ${dlg.right} clipRight ${dlg.clipRight} cut ${dlg.cutRight}${dlg.scrollers.length ? ` scrollable in [${dlg.scrollers.join("; ")}]` : ""}${dlg.hidden.length ? ` HIDDEN overflow in [${dlg.hidden.join("; ")}]` : ""}`);
+    for (const b of g.buttons) {
+      const p = s.painted[b.name] ?? {};
+      lines.push(`   button "${b.name}"${b.inDialog ? " (dialog)" : ""}: x${b.x} w${b.w} h${b.h} right ${b.right} cutRight ${b.cutRight} cutLeft ${b.cutLeft} ${b.whiteSpace}${b.textOverflowing ? " TEXT-OVERFLOWS" : ""} fill ${p.fill} ink ${p.ink} edge ${p.edge ?? "-"} ${p.contrast ?? ""}${b.scrollers.length ? ` scrollable in [${b.scrollers.join("; ")}]` : ""}${b.hidden.length ? ` HIDDEN in [${b.hidden.join("; ")}]` : ""}`);
+    }
+  }
+}
+console.log(lines.join("\n"));

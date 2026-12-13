@@ -1,0 +1,12 @@
+┌ ○ /                                    1.32 kB         103 kB
+└ ○ /_not-found                            984 B         103 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/306-9f4e5b9dbc23e6f8.js       46.7 kB
+  ├ chunks/fa638812-86c14648ca955a2a.js  53.2 kB
+  └ other shared chunks (total)          2.07 kB
+
+
+○  (Static)  prerendered as static content
+
+check-default-artifact: 30 files clean of 98 markers
+build exit=0

@@ -1,0 +1,7 @@
+today's profile, Switch.propMap.checked: {"a2ui":"checked","kind":"boolean","description":"Controlled on/off state. Pair it with onCheckedChange; because the change is applied immediately, drive this from the value your backend acknowledged rather than from an unreconciled optimistic guess."}
+A2UI 0.9.1, source checked { path: '/a' }: emitted {"path":"/a"}; gate refuses; warnings none
+A2UI 0.9.1, source checked { '@path': '/a' }: emitted {"@path":"/a"}; gate refuses; warnings none
+A2UI 0.9.1, source checked true: emitted true; gate passes; warnings none
+A2UI 1.0, source checked { path: '/a' }: emitted {"path":"/a"}; gate refuses; warnings none
+A2UI 1.0, source checked { '@path': '/a' }: emitted {"@path":"/a"}; gate refuses; warnings none
+A2UI 1.0, source checked true: emitted true; gate passes; warnings none

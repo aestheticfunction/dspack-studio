@@ -1,0 +1,64 @@
+diff --git a/packages/block-bench/RESULTS.md b/packages/block-bench/RESULTS.md
+index 83800c80..0575c2b4 100644
+--- a/packages/block-bench/RESULTS.md
++++ b/packages/block-bench/RESULTS.md
+@@ -10,17 +10,17 @@ Token counts: js-tiktoken o200k_base (offline estimate; not Claude's tokenizer).
+ 
+ | Intent | System tokens | Schema-text tokens | Messages tokens | Total input tokens | Schema share | Request bytes |
+ | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+-| destructive-action | 6718 | 47091 | 572 | 54409 | 87% | 229789 |
+-| record-collection | 8965 | 47091 | 343 | 56427 | 83% | 239209 |
+-| structured-input | 5259 | 47090 | 637 | 53014 | 89% | 223077 |
+-| preference-settings | 5275 | 47091 | 456 | 52850 | 89% | 222268 |
+-| record-detail | 5470 | 47090 | 519 | 53107 | 89% | 223325 |
+-| overlay-task | 5582 | 47090 | 376 | 53076 | 89% | 223186 |
+-| panel-navigation | 5295 | 47090 | 552 | 52965 | 89% | 222615 |
+-| wayfinding | 5279 | 47090 | 16 | 52413 | 90% | 219807 |
+-| supplementary-detail | 5447 | 47092 | 357 | 52924 | 89% | 222305 |
+-| status-feedback | 5384 | 47090 | 334 | 52836 | 89% | 221995 |
+-| loading-state | 5536 | 47090 | 608 | 53262 | 88% | 223839 |
++| destructive-action | 6735 | 47211 | 590 | 54564 | 87% | 230484 |
++| record-collection | 8982 | 47211 | 343 | 56564 | 83% | 239812 |
++| structured-input | 5276 | 47210 | 637 | 53151 | 89% | 223680 |
++| preference-settings | 5292 | 47211 | 456 | 52987 | 89% | 222871 |
++| record-detail | 5487 | 47210 | 519 | 53244 | 89% | 223928 |
++| overlay-task | 5599 | 47210 | 376 | 53213 | 89% | 223789 |
++| panel-navigation | 5312 | 47210 | 552 | 53102 | 89% | 223218 |
++| wayfinding | 5296 | 47210 | 16 | 52550 | 90% | 220410 |
++| supplementary-detail | 5464 | 47212 | 357 | 53061 | 89% | 222908 |
++| status-feedback | 5401 | 47210 | 334 | 52973 | 89% | 222598 |
++| loading-state | 5553 | 47210 | 608 | 53399 | 88% | 224442 |
+ 
+ ### Planning requests
+ 
+@@ -35,14 +35,14 @@ Token counts: js-tiktoken o200k_base (offline estimate; not Claude's tokenizer).
+ 
+ | Example | dspack surface tokens | A2UI messages tokens | json-render spec tokens |
+ | --- | ---: | ---: | ---: |
+-| ex.delete-account-confirmation | 152 | 171 | 280 |
+-| ex.delete-project-confirmation | 393 | 427 | 705 |
++| ex.delete-account-confirmation | 161 | 183 | 285 |
++| ex.delete-project-confirmation | 402 | 439 | 710 |
+ | ex.support-ticket-queue | 322 | 177 | 756 |
+ | ex.workspace-members-directory | 785 | refused | 1896 |
+ | ex.expense-report-form | 618 | 562 | 1362 |
+ | ex.notification-preferences | 443 | 439 | 819 |
+ | ex.order-detail-summary | 502 | 462 | 1133 |
+-| ex.invite-teammates-dialog | 359 | 359 | 672 |
++| ex.invite-teammates-dialog | 359 | 364 | 672 |
+ | ex.project-workspace-panels | 527 | 716 | 1040 |
+ | ex.docs-article-trail | 400 | refused | 912 |
+ | ex.usage-help-affordances | 478 | refused | 814 |
+@@ -54,9 +54,9 @@ Token counts: js-tiktoken o200k_base (offline estimate; not Claude's tokenizer).
+ 
+ | Block | Intent | Named call tokens | Positional call tokens | Expanded surface tokens | Block schema tokens (named) | Surface schema tokens today | S1/S2/S3 | Emitted actions |
+ | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+-| records-table | record-collection | 119 | 103 | 410 | 352 | 47091 | PASS/PASS/PASS | records_create, records_export |
+-| auth-form | structured-input | 50 | 40 | 299 | 239 | 47090 | PASS/PASS/PASS | auth_forgot, auth_provider_google, auth_submit |
+-| guide-steps | record-detail | 116 | 103 | 488 | 329 | 47090 | PASS/PASS/PASS | guide_start |
++| records-table | record-collection | 119 | 103 | 410 | 352 | 47211 | PASS/PASS/PASS | records_create, records_export |
++| auth-form | structured-input | 50 | 40 | 299 | 239 | 47210 | PASS/PASS/PASS | auth_forgot, auth_provider_google, auth_submit |
++| guide-steps | record-detail | 116 | 103 | 488 | 329 | 47210 | PASS/PASS/PASS | guide_start |
+ 
+ B0 parity: 116 generation-schema components; component set matches; id-required set matches (radio-group-item, tabs-content, tabs-trigger).
+ 

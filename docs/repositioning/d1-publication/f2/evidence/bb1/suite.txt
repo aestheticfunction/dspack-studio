@@ -1,0 +1,8 @@
+# block-bench on the moved toolchain, before the correction and before regeneration: only the drift test fails
+   × block-bench > matches the committed results.json exactly (regenerate with the bench script and review the diff) 6ms
+ Test Files  1 failed | 18 passed (19)
+      Tests  1 failed | 291 passed (292)
+
+# After the correction and regeneration
+ Test Files  20 passed (20)
+      Tests  305 passed (305)

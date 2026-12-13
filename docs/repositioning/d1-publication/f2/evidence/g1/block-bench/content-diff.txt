@@ -1,0 +1,165 @@
+=== destructive-action.fresh
+--- system.txt: 2 changed lines
+7c7
+< - alert-dialog — A modal dialog that interrupts the user with important content and expects a response. Built on Radix UI AlertDialog. Renders with a required action and a cancel option. The user cannot dismiss it by clicking the overlay or pressing Escape
+---
+> - alert-dialog — A modal dialog that interrupts the user with important content and expects a response. Built on Radix UI AlertDialog. Renders with a required action and a cancel option. The user cannot dismiss it by clicking the overlay or pressing Escape
+--- schema.json: 60 changed lines
+103a104,113
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+3544a3555,3564
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+6985a7006,7015
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+10426a10457,10466
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+--- messages.json: 4 changed lines
+8c8
+<   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"alert-dialog\",\"children\":[{\"component\":\"alert-dialog-trigger\",\"children\":[{\"componen
+---
+>   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"alert-dialog\",\"props\":{\"actionVariant\":\"destructive\"},\"children\":[{\"component\":\"al
+16c16
+<   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone\"},{\"compone
+---
+>   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone\"},{\"compone
+body sha256: 15dd49aaa77a1db27d819cc8fc45451031fd28621221aeaaae582a69d5b8d383 -> 0f8a8e569b42b253f23f11c8eed02a8f0b6a72b95327989985d190a70844de00; bytes 229789 -> 230484
+=== destructive-action.refine
+--- system.txt: 2 changed lines
+7c7
+< - alert-dialog — A modal dialog that interrupts the user with important content and expects a response. Built on Radix UI AlertDialog. Renders with a required action and a cancel option. The user cannot dismiss it by clicking the overlay or pressing Escape
+---
+> - alert-dialog — A modal dialog that interrupts the user with important content and expects a response. Built on Radix UI AlertDialog. Renders with a required action and a cancel option. The user cannot dismiss it by clicking the overlay or pressing Escape
+--- schema.json: 60 changed lines
+103a104,113
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+3544a3555,3564
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+6985a7006,7015
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+10426a10457,10466
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+--- messages.json: 6 changed lines
+8c8
+<   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"alert-dialog\",\"children\":[{\"component\":\"alert-dialog-trigger\",\"children\":[{\"componen
+---
+>   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"alert-dialog\",\"props\":{\"actionVariant\":\"destructive\"},\"children\":[{\"component\":\"al
+16c16
+<   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone\"},{\"compone
+---
+>   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone\"},{\"compone
+24c24
+<   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone\"},{\"compone
+---
+>   "content": "{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone\"},{\"compone
+body sha256: b22bc8354a4543c45cd734d7ef7a8fd398db8ce6724d71faebc796342d8e6d86 -> b507cffb5ced58eadb5e60b89bc36c0da818cf32ff396957d5759fea70f28653; bytes 231989 -> 232730
+=== record-collection.fresh
+--- system.txt: 2 changed lines
+7c7
+< - alert-dialog — A modal dialog that interrupts the user with important content and expects a response. Built on Radix UI AlertDialog. Renders with a required action and a cancel option. The user cannot dismiss it by clicking the overlay or pressing Escape
+---
+> - alert-dialog — A modal dialog that interrupts the user with important content and expects a response. Built on Radix UI AlertDialog. Renders with a required action and a cancel option. The user cannot dismiss it by clicking the overlay or pressing Escape
+--- schema.json: 60 changed lines
+103a104,113
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+3544a3555,3564
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+6985a7006,7015
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",
+>           "secondary",
+>           "ghost",
+>           "link"
+>          ]
+10426a10457,10466
+>         },
+>         "actionVariant": {
+>          "enum": [
+>           "default",
+>           "destructive",
+>           "outline",

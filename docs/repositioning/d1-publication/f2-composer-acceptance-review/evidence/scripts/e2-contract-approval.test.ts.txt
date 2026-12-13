@@ -1,0 +1,144 @@
+/**
+ * R25 (scratch, never committed): the contract-change approval case. shadcn/ui compositions approved under the
+ * pre-F2 contract and profile (main's files), then met by a governor on F2's contract and profile, with the toolchain
+ * held constant. Through composer-core's own governance code.
+ */
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { createGovernor } from "./governance";
+import { createHost, recheck } from "./host";
+import { loadCompositions } from "./load";
+import { approvalRecord, approvalStatus } from "./versions";
+import { lint, readJson, TOOLCHAIN } from "./spike/fixtures";
+import { promoteBlock } from "./promotion";
+import { parseBlocksSidecar } from "../blocks/schema";
+
+/**
+ * A small, valid shadcn/ui composition authored for this probe (the packaged shadcn/ui blocks promote to drafts whose
+ * actions a designer still has to declare, so they do not pass a check as they are). One state, two declared actions,
+ * an outline and a destructive Button: the same definition under both contracts.
+ */
+const composition = () => ({
+  id: "r25-archive", version: 1, status: "draft", name: "R25 archive project", summary: "Offers to archive a project or keep it.",
+  parameters: [], data: [], inputs: [],
+  actions: [{ name: "keep", node: "keep", states: ["only"] }, { name: "archive", node: "archive", states: ["only"] }],
+  states: [{ id: "only", purpose: process.env.R25_PURPOSE ?? "record-detail", guard: { always: true }, template: { component: "card", children: [
+    { component: "card-header", children: [{ component: "card-title", text: "Archive Northwind Checkout" }, { component: "card-description", text: "Archived projects stop deploying. You can restore one later." }] },
+    { component: "card-footer", children: [{ component: "button", id: "keep", props: { variant: "outline" }, text: "Keep project" }, { component: "button", id: "archive", props: { variant: "destructive" }, text: "Archive project" }] },
+  ] } }],
+  scenarios: [{ id: "only", data: {}, expect: "ok" }],
+});
+const promoted = (_blocks: unknown) => [composition()] as never[];
+void promoteBlock; void parseBlocksSidecar;
+
+const PRE = process.env.R25_PRE!;
+const pre = (f: string) => JSON.parse(readFileSync(`${PRE}/${f}`, "utf8"));
+const OLD = { contract: () => pre("contract.json"), profile: () => pre("profile.json"), blocks: () => pre("blocks.json") };
+const NEW = { contract: () => readJson("apps/composer/shadcn-v3-project/shadcn-ui.dspack.json"), profile: () => readJson("apps/composer/shadcn-v3-project/shadcn-v3.profile.json"), blocks: () => readJson("apps/composer/experimental/blocks/shadcn-v3.blocks.json") };
+const governor = (w: typeof OLD, toolchain = TOOLCHAIN) => createGovernor({ contract: w.contract(), profileJson: w.profile(), lintSurface: lint, toolchain } as never);
+const say = (o: unknown) => console.log(`R25 ${JSON.stringify(o)}`);
+
+describe("R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's", () => {
+  it("the toolchain is the candidate's and is held constant; the contract and profile identities differ", async () => {
+    expect(TOOLCHAIN).toEqual({ lint: "0.7.1", emit: "0.10.0" });
+    const [g0, g1] = [await governor(OLD), await governor(NEW)];
+    expect(g1.toolchainSha256).toBe(g0.toolchainSha256);
+    expect(g1.contractSha256).not.toBe(g0.contractSha256);
+    expect(g1.profileSha256).not.toBe(g0.profileSha256);
+    say({ toolchain: g0.toolchainSha256, contract: { before: g0.contractSha256, after: g1.contractSha256 }, profile: { before: g0.profileSha256, after: g1.profileSha256 }, messageVersion: [g0.messageVersion, g1.messageVersion] });
+  });
+
+  it("the ratchet: each sidecar binds only to its own contract", async () => {
+    const pairs = [["old", "old"], ["new", "new"], ["old", "new"], ["new", "old"]] as const;
+    const out: Record<string, string> = {};
+    for (const [s, c] of pairs) {
+      const loaded = await loadCompositions((s === "old" ? OLD : NEW).blocks(), { baseContract: (c === "old" ? OLD : NEW).contract() });
+      out[`${s} sidecar, ${c} contract`] = `${loaded.binding}${loaded.issues.length ? `: ${loaded.issues[0]}` : ""} usable ${loaded.usable.length}`;
+    }
+    say(out);
+    expect(out["old sidecar, old contract"]).toMatch(/^ok/);
+    expect(out["new sidecar, new contract"]).toMatch(/^ok/);
+    expect(out["old sidecar, new contract"]).toMatch(/^mismatch/);
+    expect(out["new sidecar, old contract"]).toMatch(/^mismatch/);
+  });
+
+  it("approved before, the approval reads needs-recheck naming contract and profile, nothing is shown until re-checked, and the re-check is a new approval", async () => {
+    const [g0, g1] = [await governor(OLD), await governor(NEW)];
+    const before = promoted(OLD.blocks());
+    const after = Object.fromEntries(promoted(NEW.blocks()).map((c) => [c.id, c]));
+    expect(before.length).toBeGreaterThan(0);
+    const host = await createHost({ governor: g0, compositions: before });
+    const rows = [];
+    for (const c of before) {
+      const check = await recheck(g0, c);
+      expect(check.ok, c.id).toBe(true);
+      const approval = check.approval!;
+      expect(host.approve(c.id, approval)).toMatchObject({ approved: true });
+      const record = approvalRecord(approval);
+      const data = (c.scenarios[0] as { data: never }).data;
+      const shown0 = await host.show(c.id, { data });
+      expect(shown0.ok, `${c.id} shown before`).toBe(true);
+      // Unchanged identities keep the approval: the same governor, and a second governor built from the same inputs.
+      expect(await approvalStatus(record, g0, c)).toEqual({ status: "current" });
+      expect(await approvalStatus(record, await governor(OLD), c)).toEqual({ status: "current" });
+      // F2's contract and profile, the same toolchain, the same composition definition.
+      const now = after[c.id]!;
+      const same = JSON.stringify({ ...now }) === JSON.stringify({ ...c });
+      const status = await approvalStatus(record, g1, now);
+      rows.push({ id: c.id, definitionIdentical: same, status, shownBefore: shown0.ok, messagesBefore: JSON.stringify((shown0 as { messages?: unknown }).messages ?? null).length });
+      expect(status).toEqual({ status: "needs-recheck", changed: ["contract", "profile"] });
+    }
+    // The host moves to F2's governor: the old approvals are not accepted, nothing is shown.
+    host.setGovernor(g1);
+    for (const c of before) {
+      const data = (c.scenarios[0] as { data: never }).data;
+      const shown = await host.show(c.id, { data });
+      expect(shown, c.id).toMatchObject({ ok: false, refusal: { stage: "needs-recheck" } });
+    }
+    // An old approval object handed to a host on F2's governor is refused.
+    const fresh = await createHost({ governor: g1, compositions: Object.values(after) });
+    const refusals = [];
+    for (const c of before) {
+      const old = (await recheck(g0, c)).approval!;
+      let result: unknown;
+      try { result = fresh.approve(c.id, old); } catch (e) { result = { threw: String(e).slice(0, 160) }; }
+      refusals.push({ id: c.id, approve: result });
+      const data = (c.scenarios[0] as { data: never }).data;
+      expect((await fresh.show(c.id, { data })).ok, `${c.id} not shown on an old approval`).toBe(false);
+    }
+    // An explicit re-check under F2 passes and is a different approval; only then is it shown.
+    const rechecked = [];
+    for (const c of Object.values(after)) {
+      const again = await recheck(g1, c);
+      expect(again.ok, c.id).toBe(true);
+      expect(again.approval!.pins.contractSha256).toBe(g1.contractSha256);
+      expect(again.approval!.pins.profileSha256).toBe(g1.profileSha256);
+      expect(fresh.approve(c.id, again.approval!)).toMatchObject({ approved: true });
+      const data = (c.scenarios[0] as { data: never }).data;
+      const shown = await fresh.show(c.id, { data });
+      expect(shown.ok, `${c.id} shown after re-approval`).toBe(true);
+      expect(await approvalStatus(approvalRecord(again.approval!), g1, c)).toEqual({ status: "current" });
+      expect(await approvalStatus(approvalRecord(again.approval!), g0, c)).toMatchObject({ status: "needs-recheck" });
+      rechecked.push({ id: c.id, pins: { contract: again.approval!.pins.contractSha256.slice(0, 12), profile: again.approval!.pins.profileSha256.slice(0, 12), toolchain: again.approval!.pins.toolchainSha256.slice(0, 12) } });
+    }
+    say({ rows, refusals, rechecked });
+  });
+
+  it("the emitted artifact for the same composition differs between the two contracts where a Button's variant is carried", async () => {
+    const [g0, g1] = [await governor(OLD), await governor(NEW)];
+    const before = promoted(OLD.blocks());
+    const after = promoted(NEW.blocks());
+    const out = [];
+    for (const [i, c] of before.entries()) {
+      const h0 = await createHost({ governor: g0, compositions: [c] });
+      const h1 = await createHost({ governor: g1, compositions: [after[i]!] });
+      h0.approve(c.id, (await recheck(g0, c)).approval!);
+      h1.approve(c.id, (await recheck(g1, after[i]!)).approval!);
+      const data = (c.scenarios[0] as { data: never }).data;
+      const [m0, m1] = [JSON.stringify(await h0.show(c.id, { data })), JSON.stringify(await h1.show(c.id, { data }))];
+      const variants = (s: string) => [...s.matchAll(/"variant":"([a-z]+)"/g)].map((m) => m[1]).join(",");
+      out.push({ id: c.id, sameMessages: m0 === m1, variantsBefore: variants(m0), variantsAfter: variants(m1) });
+    }
+    say(out);
+  });
+});

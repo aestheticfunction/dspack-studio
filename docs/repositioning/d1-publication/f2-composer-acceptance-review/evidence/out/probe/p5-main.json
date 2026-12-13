@@ -1,0 +1,229 @@
+{
+ "build": "main",
+ "rows": [
+  {
+   "360": {
+    "client": 326,
+    "scroll": 331,
+    "over": 5,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "id": "ex.delete-account-confirmation"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 405,
+    "over": 79,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 405,
+    "over": 49,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "id": "ex.delete-project-confirmation"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "id": "ex.support-ticket-queue"
+  },
+  {
+   "360": null,
+   "390": null,
+   "id": "ex.workspace-members-directory"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "id": "ex.expense-report-form"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "id": "ex.notification-preferences"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 363,
+    "over": 37,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 363,
+    "over": 7,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "id": "ex.order-detail-summary"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "id": "ex.invite-teammates-dialog"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "id": "ex.project-workspace-panels"
+  },
+  {
+   "360": null,
+   "390": null,
+   "id": "ex.docs-article-trail"
+  },
+  {
+   "360": null,
+   "390": null,
+   "id": "ex.usage-help-affordances"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "id": "ex.customer-context-sheet"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": true,
+    "doc": 0
+   },
+   "id": "ex.import-run-status"
+  },
+  {
+   "360": {
+    "client": 326,
+    "scroll": 326,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "390": {
+    "client": 356,
+    "scroll": 356,
+    "over": 0,
+    "inert": true,
+    "wireframe": false,
+    "doc": 0
+   },
+   "id": "ex.orders-table-loading"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+## guard tests with candidate installed and TOOLCHAIN still 0.9.0
+   ✓ the proposed configuration (wrangler.jsonc): local only, logs closed, refuses when unset > has no address: no routes, no workers.dev, no previews, no account 1ms
+   ✓ the proposed configuration (wrangler.jsonc): local only, logs closed, refuses when unset > keeps the authority's own log events, but no invocation logs and no traces 0ms
+   ✓ the proposed configuration (wrangler.jsonc): local only, logs closed, refuses when unset > limits CPU, binds two SQLite Durable Object classes (S2b: the synthetic adapters) and one D1 directory, and nothing else 1ms
+   ✓ the proposed configuration (wrangler.jsonc): local only, logs closed, refuses when unset > sets no Access configuration, so a Worker built from it refuses everything until a person configures it 0ms
+   ✓ boundaries: nothing deploys it, and the public Composer does not reach it > no workflow names the authority 0ms
+   ✓ boundaries: nothing deploys it, and the public Composer does not reach it > the repository's deployed Workers' configurations do not bind or route to it 0ms
+   ✓ boundaries: nothing deploys it, and the public Composer does not reach it > no other app or package imports it, and it imports no app 33ms
+   ✓ boundaries: nothing deploys it, and the public Composer does not reach it > the local demonstration runner is the one allowlisted importer, and nothing imports it 36ms
+   ✓ boundaries: nothing deploys it, and the public Composer does not reach it > has no deploy script, no Wrangler, and no switch that skips verification 2ms
+   ✓ the server-bundled contract, profile and packaged samples (O1), reached through packages/contracts > are byte-identical to Composer's own, and pinned 1ms
+   × the engine > uses the lint and emitter versions installed, and the gate preparation its lock names 6ms
+     → expected { lint: '0.5.0', emit: '0.10.0' } to deeply equal { lint: '0.5.0', emit: '0.9.0' }
+   ✓ the engine > hashes a definition exactly as Composer does (S0 4.4): the loader's JSON, SHA-256 74ms
+   ✓ the engine > refuses to start from an artifact its lock does not name 5ms
+   ✓ the storage discipline (S0 6.1) > refuses a write outside a commit, a commit that awaits, and a commit inside a commit 2ms
+   ✓ the storage discipline (S0 6.1) > only store.ts executes SQL or opens a transaction 2ms
+   ✓ closed vocabularies > the log writes only its closed fields, whatever it is given 0ms
+   ✓ closed vocabularies > only the log writes to the console, and every refusal code used is in the closed set 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/boundaries.test.ts > the engine > uses the lint and emitter versions installed, and the gate preparation its lock names
+   × the baseline > is the installed toolchain, and covers 12 checks at both A2UI versions, every one passing 8ms
+   × the runtime's own rule (control) > allows code generation during startup and refuses it while serving a request 5003ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/worker-runtime.test.ts > the baseline > is the installed toolchain, and covers 12 checks at both A2UI versions, every one passing
+AssertionError: expected { lint: '0.5.0', emit: '0.10.0' } to deeply equal { lint: '0.5.0', emit: '0.9.0' }
+ FAIL  test/worker-runtime.test.ts > the runtime's own rule (control) > allows code generation during startup and refuses it while serving a request
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)

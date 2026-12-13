@@ -1,0 +1,5 @@
+engines {"node":">=20.0.0"} type module bin {"dspack-gen":"./dist/cli.js"}
+.                            AdapterOutputError AnthropicAdapter DEFAULT_UNROLL_DEPTH LEVEL_OF OllamaAdapter REPORT_VERSION ScriptedAdapter UnknownRuleTypeError adapterFor applicableRules buildGenerationSchema categoryIndex compileContext computeMetrics contractDigest duplicateSubComponentIds enumValues getIntent lintSurface parseJsonOutput parseModelRef renderMarkdown renderRepairMessage renderText ruleInstruction runMatrix runPipeline sha256 subComponentIndex walkSurface
+./core                       DEFAULT_UNROLL_DEPTH LEVEL_OF UnknownRuleTypeError applicableRules buildGenerationSchema categoryIndex compileContext duplicateSubComponentIds enumValues getIntent lintSurface renderText ruleInstruction subComponentIndex walkSurface
+./adapter-types              AdapterOutputError parseJsonOutput parseModelRef
+./browser                    ScriptedAdapter runPipeline

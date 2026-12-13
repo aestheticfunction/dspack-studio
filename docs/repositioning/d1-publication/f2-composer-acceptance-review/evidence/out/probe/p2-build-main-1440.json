@@ -1,0 +1,215 @@
+{
+ "build": "main",
+ "width": 1440,
+ "screens": {
+  "delete-project": {
+   "atRest": {
+    "canvas": {
+     "x": 310,
+     "w": 760,
+     "client": 758,
+     "scroll": 758
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "buttons": [
+     {
+      "name": "Cancel",
+      "x": 358,
+      "y": 494.9,
+      "w": 664,
+      "h": 36,
+      "right": 1022,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Delete project",
+      "x": 358,
+      "y": 542.9,
+      "w": 664,
+      "h": 36,
+      "right": 1022,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Keep project",
+      "x": 512.1,
+      "y": 719.9,
+      "w": 118.8,
+      "h": 36,
+      "right": 630.9,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     },
+     {
+      "name": "Delete project and all data",
+      "x": 638.9,
+      "y": 719.9,
+      "w": 206.1,
+      "h": 36,
+      "right": 845,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     }
+    ]
+   },
+   "lastButton": "Delete project and all data",
+   "keyboard": {
+    "reachedLastButton": false,
+    "tabs": 120,
+    "stops": []
+   }
+  },
+  "delete-account": {
+   "atRest": {
+    "canvas": {
+     "x": 310,
+     "w": 760,
+     "client": 758,
+     "scroll": 758
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "buttons": [
+     {
+      "name": "Delete account",
+      "x": 358,
+      "y": 215.4,
+      "w": 134.8,
+      "h": 36,
+      "right": 492.8,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 623.7,
+      "y": 380.4,
+      "w": 80.5,
+      "h": 36,
+      "right": 704.2,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     },
+     {
+      "name": "Delete account",
+      "x": 712.2,
+      "y": 380.4,
+      "w": 132.8,
+      "h": 36,
+      "right": 845,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     }
+    ]
+   },
+   "lastButton": "Delete account",
+   "keyboard": {
+    "reachedLastButton": false,
+    "tabs": 120,
+    "stops": []
+   }
+  },
+  "invite": {
+   "atRest": {
+    "canvas": {
+     "x": 310,
+     "w": 760,
+     "client": 758,
+     "scroll": 758
+    },
+    "window": 1440,
+    "doc": {
+     "client": 1440,
+     "scroll": 1440
+    },
+    "buttons": [
+     {
+      "name": "Invite people",
+      "x": 333,
+      "y": 190.4,
+      "w": 119.9,
+      "h": 36,
+      "right": 452.9,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": false
+     },
+     {
+      "name": "Cancel",
+      "x": 592.6,
+      "y": 569.4,
+      "w": 80.5,
+      "h": 36,
+      "right": 673.1,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     },
+     {
+      "name": "Send invitations",
+      "x": 681.1,
+      "y": 569.4,
+      "w": 138.9,
+      "h": 36,
+      "right": 820,
+      "clipRight": 1100,
+      "cutRight": 0,
+      "cutLeft": 0,
+      "scrollers": [],
+      "hidden": [],
+      "inDialog": true
+     }
+    ]
+   },
+   "lastButton": "Send invitations",
+   "keyboard": {
+    "reachedLastButton": false,
+    "tabs": 120,
+    "stops": []
+   }
+  }
+ }
+}

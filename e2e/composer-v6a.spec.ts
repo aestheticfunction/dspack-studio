@@ -604,7 +604,18 @@ test.describe("V6a, refinements R1 to R3", () => {
   });
 
   test("R3: Edit's scroll region is named for its screen", async ({ page }) => {
-    await fixtureProject(page, "Named region");
+    // Since S1 the shipped invitation dialog's actions take a line each, so it fits its frame at 320 px and the frame is
+    // no region. A copy whose send action has a longer label is still wider than its frame there.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await start(page);
+    const id = await newProject(page, "Named region");
+    const wide = screen("ex.invite-teammates-dialog", "ex.kept-invite", "Invite a teammate") as any;
+    const swap = (n: any): void => {
+      if (n.component === "button" && n.text === "Send invitations") n.text = "Send invitations to everyone listed above";
+      for (const c of n.children ?? []) swap(c);
+    };
+    swap(wide.surface.root);
+    await seed(page, id, { screens: [wide] });
     await page.getByTestId("bw-screen-ex.kept-invite").click();
     await page.setViewportSize({ width: 320, height: 800 });
     const region = page.getByTestId("bw-stage").getByRole("region", { name: /Invite a teammate/ });

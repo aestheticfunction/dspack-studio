@@ -1,0 +1,109 @@
+/**
+ * P3: what a profile may say. (a) The packed 0.10.0 candidate: profile defects around the new route fields must be
+ * refused when the profile is loaded or first held against its contract, never at the first surface and never
+ * silently ignored. (b) The published 0.9.0 against the same profiles: it must refuse every profile that uses a new
+ * route feature, so an older reader never misreads one. The F2 pair is built on Composer's production pair.
+ *
+ *   node p3-profile-load.mjs <dir of 0.10.0 package> <dir of 0.9.0 package> <contracts dir>
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [newDir, oldDir, contracts] = process.argv.slice(2);
+const NEW = await import(pathToFileURL(join(newDir, "dist/index.js")).href);
+const OLD = await import(pathToFileURL(join(oldDir, "dist/index.js")).href);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8"));
+const SIX = ["primary", "secondary", "outline", "destructive", "ghost", "link"];
+const VMAP = { default: "primary", secondary: "secondary", outline: "outline", destructive: "destructive", ghost: "ghost", link: "link" };
+const slot = (d) => ({ schema: { type: "string", enum: SIX }, description: d, synthNote: "F2" });
+const plan = (p, id) => p.components.find((c) => c.dspackId === id);
+const walk = (n, f) => { f(n); for (const c of n.children ?? []) walk(c, f); };
+function f2Doc() {
+  const doc = read("shadcn-v3.dspack.json");
+  doc.components["alert-dialog"].props.actionVariant = { ...structuredClone(doc.components.button.props.variant), description: "Emphasis of the confirm action." };
+  return doc;
+}
+function f2(mutate) {
+  const p = read("shadcn-v3.profile.json");
+  Object.assign(plan(p, "button").propMap.variant, { targetEnum: SIX, valueMap: VMAP, default: "primary" });
+  for (const [id, trigger] of [["alert-dialog", "alert-dialog-trigger"], ["dialog", "dialog-trigger"]]) {
+    plan(p, id).structural.triggerVariant = slot("Emphasis of the trigger.");
+    plan(p, id).surface.routes.push({ from: [`sub(${trigger}).label.props.variant`], to: "prop:triggerVariant", valueMap: VMAP, default: "primary" });
+  }
+  plan(p, "alert-dialog").structural.confirmVariant = slot("Emphasis of the confirm action.");
+  plan(p, "alert-dialog").surface.routes.push({ from: ["self.props.actionVariant"], to: "prop:confirmVariant", valueMap: VMAP, default: "primary", requires: "sub(alert-dialog-action)" });
+  mutate?.(p);
+  return p;
+}
+const confirm = (p) => plan(p, "alert-dialog").surface.routes.find((r) => r.to === "prop:confirmVariant");
+const trigger = (p) => plan(p, "alert-dialog").surface.routes.find((r) => r.to === "prop:triggerVariant");
+const DOC = f2Doc();
+const SURFACE = { dspackSurface: "0.1", system: DOC.name, intent: "destructive-action", root: { component: "card", children: [{ component: "alert-dialog", children: [{ component: "alert-dialog-trigger", children: [{ component: "button", text: "Open" }] }, { component: "alert-dialog-content", children: [{ component: "alert-dialog-title", text: "Sure?" }, { component: "alert-dialog-footer", children: [{ component: "alert-dialog-cancel", text: "Cancel" }] }] }] }] } };
+
+/** Where a profile is refused, if anywhere: loading it, deriving the catalog from the contract, or emitting a surface with no confirm action and nothing stated. */
+function fate(api, json, doc = DOC) {
+  let profile;
+  try { profile = api.loadProfile(json); } catch (e) { return { stage: "load", error: `${e.constructor.name}: ${String(e.message).split("\n").slice(0, 2).join(" ").slice(0, 230)}` }; }
+  try { api.transform(doc, "0.9.1", { messages: [] }, profile); } catch (e) { return { stage: "contract", error: `${e.constructor.name}: ${String(e.message).split("\n").slice(0, 2).join(" ").slice(0, 230)}` }; }
+  try { const r = api.emitSurface(SURFACE, doc, { profile, a2uiVersion: "0.9.1" }); const d = r.messages.flatMap((m) => m.updateComponents?.components ?? []).find((c) => c.component === "AlertDialog"); return { stage: "accepted", emitted: `confirmVariant ${JSON.stringify(d.confirmVariant)}, triggerVariant ${JSON.stringify(d.triggerVariant)} (the surface has no confirm action and states nothing)` }; }
+  catch (e) { return { stage: "emit", error: `${e.constructor.name}: ${String(e.message).split("\n")[0].slice(0, 230)}` }; }
+}
+let failures = 0;
+const expectRefused = (name, json, doc) => { const f = fate(NEW, json, doc); const pass = f.stage === "load" || f.stage === "contract"; if (!pass) failures++; console.log(`   ${pass ? "ok  " : "FAIL"} ${name}\n        0.10.0: ${f.stage === "accepted" ? `ACCEPTED; ${f.emitted}` : `refused at ${f.stage}: ${f.error}`}`); };
+
+console.log("== (a) 0.10.0: the F2 profile itself");
+{ const f = fate(NEW, f2()); const pass = f.stage === "accepted" && /confirmVariant undefined, triggerVariant "primary"/.test(f.emitted); if (!pass) failures++; console.log(`   ${pass ? "ok  " : "FAIL"} loads, derives a catalog, and emits: ${f.emitted ?? f.error}`); }
+
+console.log("\n== (a) 0.10.0: defects that must be refused before any surface");
+expectRefused("E1's withdrawn spelling, sub(alert-dialog-action).props.variant", f2((p) => { confirm(p).from = ["sub(alert-dialog-action).props.variant"]; delete confirm(p).requires; }));
+expectRefused("requires on the trigger's label read", f2((p) => { trigger(p).requires = "sub(alert-dialog-trigger)"; }));
+expectRefused("requires on a text route", f2((p) => { plan(p, "alert-dialog").surface.routes.find((r) => r.to === "prop:title").requires = "sub(alert-dialog-title)"; }));
+expectRefused("requires naming a sub-component alert-dialog does not declare (dialog-footer)", f2((p) => { confirm(p).requires = "sub(dialog-footer)"; }));
+expectRefused("requires naming a component, not a sub-component (button)", f2((p) => { confirm(p).requires = "sub(button)"; }));
+expectRefused("requires not spelled sub(<id>): 'alert-dialog-action'", f2((p) => { confirm(p).requires = "alert-dialog-action"; }));
+expectRefused("requires not spelled sub(<id>): 'sub()'", f2((p) => { confirm(p).requires = "sub()"; }));
+expectRefused("requires as a list", f2((p) => { confirm(p).requires = ["sub(alert-dialog-action)"]; }));
+expectRefused("requires as true", f2((p) => { confirm(p).requires = true; }));
+expectRefused("a value map entry outside the six (default → 'filled')", f2((p) => { confirm(p).valueMap = { ...VMAP, default: "filled" }; }));
+expectRefused("a default outside the six ('filled')", f2((p) => { confirm(p).default = "filled"; }));
+expectRefused("a default that is not a string (true)", f2((p) => { confirm(p).default = true; }));
+expectRefused("a value map entry that is not a string", f2((p) => { confirm(p).valueMap = { ...VMAP, default: 1 }; }));
+expectRefused("an empty value map", f2((p) => { confirm(p).valueMap = {}; }));
+expectRefused("a value map that leaves the contract's 'default' untranslated", f2((p) => { const { default: _d, ...rest } = VMAP; confirm(p).valueMap = rest; }));
+expectRefused("the destination not closed (confirmVariant declared as a plain string)", f2((p) => { plan(p, "alert-dialog").structural.confirmVariant = { schema: { type: "string" }, description: "x", synthNote: "x" }; }));
+expectRefused("the destination bindable (confirmVariant declared DynamicString)", f2((p) => { plan(p, "alert-dialog").structural.confirmVariant = { schema: { $ref: "#/$defs/DynamicString" }, description: "x", synthNote: "x" }; }));
+expectRefused("the destination not declared at all", f2((p) => { delete plan(p, "alert-dialog").structural.confirmVariant; }));
+expectRefused("a property the contract's alert-dialog does not declare (self.props.emphasis)", f2((p) => { confirm(p).from = ["self.props.emphasis"]; }));
+expectRefused("the contract without actionVariant (today's contract) and F2's profile", f2(), read("shadcn-v3.dspack.json"));
+expectRefused("two selectors on the mapped read", f2((p) => { confirm(p).from = ["self.props.actionVariant", "self.props.open"]; }));
+expectRefused("a value map on a text route", f2((p) => { plan(p, "alert-dialog").surface.routes.find((r) => r.to === "prop:title").valueMap = { a: "b" }; }));
+expectRefused("two routes writing confirmVariant", f2((p) => { plan(p, "alert-dialog").surface.routes.push({ from: ["self.props.actionVariant"], to: "prop:confirmVariant", valueMap: VMAP, default: "primary", requires: "sub(alert-dialog-action)" }); }));
+
+console.log("\n== (a) 0.10.0: misspelled or unknown route fields must not be silently ignored");
+for (const [name, mutate] of [
+  ["'require' for requires", (p) => { const r = confirm(p); r.require = r.requires; delete r.requires; }],
+  ["'requries' for requires", (p) => { const r = confirm(p); r.requries = r.requires; delete r.requires; }],
+  ["'Requires' (capital)", (p) => { const r = confirm(p); r.Requires = r.requires; delete r.requires; }],
+  ["'valuemap' for valueMap", (p) => { const r = confirm(p); r.valuemap = r.valueMap; delete r.valueMap; }],
+  ["'defaultValue' for default", (p) => { const r = confirm(p); r.defaultValue = r.default; delete r.default; }],
+  ["an extra unknown field 'when'", (p) => { confirm(p).when = "sub(alert-dialog-action)"; }],
+]) expectRefused(name, f2(mutate));
+
+console.log("\n== (a) 0.10.0: what happens when the profile omits requires (the profile author's choice, shown for the record)");
+{ const f = fate(NEW, f2((p) => { delete confirm(p).requires; })); console.log(`   requires omitted: ${f.stage === "accepted" ? f.emitted : `refused at ${f.stage}: ${f.error}`}`); }
+{ const f = fate(NEW, f2((p) => { delete confirm(p).default; })); console.log(`   default omitted: ${f.stage === "accepted" ? f.emitted : `refused at ${f.stage}: ${f.error}`}`); }
+
+console.log("\n== (b) the published 0.9.0 against profiles that use a new route feature");
+const old = (name, json, doc = DOC, wantRefused = true) => { const f = fate(OLD, json, doc); const refused = f.stage === "load"; const pass = wantRefused ? refused : true; if (!pass) failures++; console.log(`   ${pass ? "ok  " : "FAIL"} ${name}\n        0.9.0: ${f.stage === "accepted" ? `ACCEPTED; ${f.emitted}` : `refused at ${f.stage}: ${f.error}`}`); };
+old("F2's whole profile", f2());
+const base = () => read("shadcn-v3.profile.json");
+old("only the trigger's label read (E2), no map", (() => { const p = base(); plan(p, "alert-dialog").structural.triggerVariant = slot("x"); plan(p, "alert-dialog").surface.routes.push({ from: ["sub(alert-dialog-trigger).label.props.variant"], to: "prop:triggerVariant" }); return p; })());
+old("only a value map on a self.props route", (() => { const p = base(); plan(p, "alert-dialog").structural.confirmVariant = slot("x"); plan(p, "alert-dialog").surface.routes.push({ from: ["self.props.actionVariant"], to: "prop:confirmVariant", valueMap: VMAP }); return p; })());
+old("only a default on a self.props route", (() => { const p = base(); plan(p, "alert-dialog").structural.confirmVariant = slot("x"); plan(p, "alert-dialog").surface.routes.push({ from: ["self.props.actionVariant"], to: "prop:confirmVariant", default: "primary" }); return p; })());
+old("only requires on a self.props route", (() => { const p = base(); plan(p, "alert-dialog").structural.confirmVariant = slot("x"); plan(p, "alert-dialog").surface.routes.push({ from: ["self.props.actionVariant"], to: "prop:confirmVariant", requires: "sub(alert-dialog-action)" }); return p; })());
+console.log("   For comparison, what 0.9.0 does with the parts of F2 that need no release:");
+old("the Button's six values alone (profile-only)", (() => { const p = base(); Object.assign(plan(p, "button").propMap.variant, { targetEnum: SIX, valueMap: VMAP, default: "primary" }); return p; })(), read("shadcn-v3.dspack.json"), false);
+old("a bare self.props.actionVariant route with no new field (0.9.0 reads it verbatim, unmapped)", (() => { const p = base(); plan(p, "alert-dialog").structural.confirmVariant = slot("x"); plan(p, "alert-dialog").surface.routes.push({ from: ["self.props.actionVariant"], to: "prop:confirmVariant" }); return p; })(), DOC, false);
+
+console.log(`\nchecks failed: ${failures}`);

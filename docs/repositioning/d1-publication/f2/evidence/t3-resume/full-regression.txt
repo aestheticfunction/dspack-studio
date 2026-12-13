@@ -1,0 +1,58 @@
+head dc016a49cea79e7ef6efcdc2451bbd42aaae39ca 2026-12-12T18:49:53Z
+01-install exit=0 1s :: pnpm install --frozen-lockfile
+02-catalogs exit=0 1s :: pnpm --filter @dspack-studio/contracts build:catalogs
+03-sync exit=0 2s :: pnpm --filter @dspack-studio/contracts check:sync
+04-drift exit=0 4s :: pnpm --filter @dspack-studio/contracts drift-check
+05-unit exit=1 180s :: pnpm test
+06-typecheck exit=2 12s :: pnpm -r typecheck
+07-web-build exit=0 30s :: pnpm --filter web build
+08-s3-interop exit=1 5s :: env S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+09-pw-web exit=0 89s :: pnpm exec playwright test --trace off --reporter=line
+10-composer-build exit=0 38s :: pnpm --filter composer build
+11-pw-smoke exit=0 81s :: pnpm exec playwright test --config playwright.composer-smoke.config.ts --trace off --reporter=line
+12-pw-agent exit=0 155s :: pnpm exec playwright test --config playwright.composer-agent.config.ts --trace off --reporter=line
+13-build-experimental exit=0 39s :: pnpm --filter composer build:experimental
+14-pw-experimental exit=0 1228s :: pnpm exec playwright test --config playwright.composer-experimental.config.ts --trace off --reporter=line
+15-build-local exit=0 45s :: pnpm --filter composer build:local
+16-isolation-local exit=0 0s :: node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+17-pw-local exit=0 236s :: pnpm exec playwright test --config playwright.composer-local.config.ts --trace off --reporter=line
+18-pw-agent-experimental exit=0 58s :: pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts --trace off --reporter=line
+19-isolation-deployable exit=0 0s :: node apps/composer/scripts/check-experimental-deploy.mjs
+done 2026-12-12T19:26:37Z
+05b-unit exit=0 head 2911a77
+06b-typecheck exit=0
+
+--- 14 experimental suite, tail
+[815/818] [composer-experimental-a2ui-1.0] › e2e/composer-v6e.spec.ts:445:3 › V6e: long journeys › O5: the selected step comes back after a reload, by its id, on this device only
+[816/818] [composer-experimental-a2ui-1.0] › e2e/composer-withdrawal.spec.ts:198:5 › approval withdrawal › axe at 390 px: the withdrawal confirmation and a withdrawn version, with no exceptions
+[817/818] [composer-experimental-a2ui-1.0] › e2e/composer-v6e.spec.ts:525:5 › V6e: long journeys › axe passes while moving, in Overview and in the Inspector, in dark; nothing scrolls sideways
+[818/818] [composer-experimental-a2ui-1.0] › e2e/composer-v6e.spec.ts:525:5 › V6e: long journeys › axe passes while moving, in Overview and in the Inspector, in light; nothing scrolls sideways
+  3 skipped
+  815 passed (20.4m)
+--- 08b S3 interop with AGENT_CHROMIUM, tail
+independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+ ✓ test/s3-interop.test.ts (4 tests) 7572ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:55:00
+   Duration  8.43s (transform 164ms, setup 0ms, collect 628ms, tests 7.57s, environment 0ms, prepare 48ms)
+
+--- 05b unit at 2911a77, tail
+apps/composer test:  ✓ experimental/shell/focus-later.test.ts (10 tests) 4ms
+apps/composer test:  ✓ experimental/shell/bar-model.test.ts (8 tests) 3ms
+apps/composer test:  ✓ experimental/shell/journeys/provenance.test.ts (7 tests) 3ms
+apps/composer test:  ✓ experimental/shell/journeys/names.test.ts (16 tests) 4ms
+apps/composer test:  ✓ experimental/workspace/icons.test.ts (2 tests) 3ms
+apps/composer test:  ✓ app/scenario-entry.test.ts (5 tests) 3ms
+apps/composer test:  ✓ scripts/next-dev.test.mjs (5 tests) 2ms
+apps/composer test:  Test Files  87 passed (87)
+apps/composer test:       Tests  1360 passed (1360)
+apps/composer test:    Start at  19:29:00
+apps/composer test:    Duration  42.65s (transform 3.18s, setup 0ms, collect 20.26s, tests 91.33s, environment 13ms, prepare 5.11s)
+apps/composer test: Done
+--- 06b typecheck at 2911a77, tail
+apps/composer typecheck: [composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+apps/web typecheck: Done
+apps/agent typecheck: Done
+apps/composer typecheck: Done

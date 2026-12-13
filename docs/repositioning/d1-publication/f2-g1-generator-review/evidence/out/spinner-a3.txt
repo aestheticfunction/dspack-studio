@@ -1,0 +1,74 @@
+generator 0.5.0, emitter 0.7.0; main/shadcn-v3.dspack.json
+(a) emitted once, default form: message version ["v0.9"]; Spinner {"id":"spinner","component":"Spinner","className":"size-4","aria-label":"Loading orders"}
+    those messages against the 0.9.1 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: pass
+    those messages against the 1.0 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: pass
+    catalogs' Spinner definitions equal across versions: true
+(b) emitted at 1.0: message version ["v0.9"]; Spinner {"id":"spinner","component":"Spinner","className":"size-4","aria-label":"Loading orders"}
+    those messages against the 1.0 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: pass
+(c) pipeline, default: outcome passed, exit 0
+        0.9.1: A1 pass, A2 pass, A3 pass; instancesGated undefined
+        1.0: A1 pass, A2 pass, A3 pass; instancesGated undefined
+(c) pipeline, a2uiMessageVersion 1.0: outcome passed, exit 0
+        0.9.1: A1 pass, A2 pass, A3 pass; instancesGated undefined
+        1.0: A1 pass, A2 pass, A3 pass; instancesGated undefined
+(c) pipeline, a2uiVersions [1.0] only, default messages: outcome passed, exit 0
+        1.0: A1 pass, A2 pass, A3 pass; instancesGated undefined
+
+generator 0.7.1, emitter 0.10.0; main/shadcn-v3.dspack.json
+(a) emitted once, default form: message version ["v0.9"]; Spinner {"id":"spinner","component":"Spinner","className":"size-4","aria-label":"Loading orders"}
+    those messages against the 0.9.1 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: pass
+    those messages against the 1.0 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: FAIL ["Spinner#spinner: (root) must NOT have unevaluated properties ('aria-label')"]
+    catalogs' Spinner definitions equal across versions: false
+(b) emitted at 1.0: message version ["1.0"]; Spinner {"id":"spinner","component":"Spinner","className":"size-4","@accessibility":{"label":"Loading orders"}}
+    those messages against the 1.0 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: pass
+(c) pipeline, default: outcome passed, exit 0
+        0.9.1: A1 pass, A2 pass, A3 pass; instancesGated true
+        1.0: A1 pass, A2 pass; instancesGated false
+(c) pipeline, a2uiMessageVersion 1.0: outcome passed, exit 0
+        0.9.1: A1 pass, A2 pass; instancesGated false
+        1.0: A1 pass, A2 pass, A3 pass; instancesGated true
+(c) pipeline, a2uiVersions [1.0] only, default messages: outcome passed, exit 0
+        1.0: A1 pass, A2 pass; instancesGated false
+
+generator 0.7.1, emitter 0.10.0; f2/shadcn-v3.dspack.json
+(a) emitted once, default form: message version ["v0.9"]; Spinner {"id":"spinner","component":"Spinner","className":"size-4","aria-label":"Loading orders"}
+    those messages against the 0.9.1 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: pass
+    those messages against the 1.0 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: FAIL ["Spinner#spinner: (root) must NOT have unevaluated properties ('aria-label')"]
+    catalogs' Spinner definitions equal across versions: false
+(b) emitted at 1.0: message version ["1.0"]; Spinner {"id":"spinner","component":"Spinner","className":"size-4","@accessibility":{"label":"Loading orders"}}
+    those messages against the 1.0 catalog:
+        schema-compile + no-external-ref: pass
+        catalog-shape: pass
+        instance: pass
+(c) pipeline, default: outcome passed, exit 0
+        0.9.1: A1 pass, A2 pass, A3 pass; instancesGated true
+        1.0: A1 pass, A2 pass; instancesGated false
+(c) pipeline, a2uiMessageVersion 1.0: outcome passed, exit 0
+        0.9.1: A1 pass, A2 pass; instancesGated false
+        1.0: A1 pass, A2 pass, A3 pass; instancesGated true
+(c) pipeline, a2uiVersions [1.0] only, default messages: outcome passed, exit 0
+        1.0: A1 pass, A2 pass; instancesGated false

@@ -1,0 +1,45 @@
+A: generator 0.6.0 over emitter 0.7.0
+B: generator 0.7.0 over emitter 0.9.0
+
+== astryx (main) (profile: A loads; B loads)
+   compiled context (system, schema, few-shot) per intent: 0 of 6 differ
+   lint reports (examples and perturbations): 0 of 36 differ
+   scenario runs: 66
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 36; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 6; audit reports differ: 36
+      report   6x  report.emitted.surfaceMessages.messages[].createSurface.catalogId
+      report   6x  report.emitted.surfaceMessages.messages[].createSurface.metadata (added)
+      report   6x  report.emitted.surfaceMessages.messages[].createSurface.theme (removed)
+      report   6x  report.emitted.surfaceMessages.messages[].version
+      report   30x  report.emitted.validations[].gates (length 3 -> 2)
+      report   30x  report.emitted.validations[].gates[] (removed)
+      report   36x  report.emitted.validations[].instancesGated (added)
+      messages differ for: ex.delete-project-confirmation, ex.book-consultation, ex.recipe-creator, ex.support-ticket-triage, ex.signup-basic, ex.plan-comparison
+
+== shadcn-v3 (main) (profile: A loads; B loads)
+   compiled context (system, schema, few-shot) per intent: 0 of 11 differ
+   lint reports (examples and perturbations): 0 of 84 differ
+   scenario runs: 154
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 68; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 11; audit reports differ: 68
+      report   11x  report.emitted.surfaceMessages.messages[].createSurface.catalogId
+      report   11x  report.emitted.surfaceMessages.messages[].createSurface.metadata (added)
+      report   11x  report.emitted.surfaceMessages.messages[].createSurface.theme (removed)
+      report   1x  report.emitted.surfaceMessages.messages[].updateComponents.components[].@accessibility (added)
+      report   1x  report.emitted.surfaceMessages.messages[].updateComponents.components[].aria-label (removed)
+      report   11x  report.emitted.surfaceMessages.messages[].version
+      report   57x  report.emitted.validations[].gates (length 3 -> 2)
+      report   57x  report.emitted.validations[].gates[] (removed)
+      report   68x  report.emitted.validations[].instancesGated (added)
+      messages differ for: ex.delete-account-confirmation, ex.delete-project-confirmation, ex.support-ticket-queue, ex.expense-report-form, ex.notification-preferences, ex.order-detail-summary, ex.invite-teammates-dialog, ex.project-workspace-panels, ex.customer-context-sheet, ex.import-run-status, ex.orders-table-loading
+
+== shadcn-v3 (F2) (profile: A refused at load: ProfileLoadError; B refused at load: ProfileLoadError)
+   compiled context (system, schema, few-shot) per intent: 0 of 11 differ
+   lint reports (examples and perturbations): 0 of 84 differ
+   scenario runs: 154
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 2; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 0; audit reports differ: 2
+      report   2x  report.emitted.validations[].gates (length 3 -> 2)
+      report   2x  report.emitted.validations[].gates[] (removed)
+      report   2x  report.emitted.validations[].instancesGated (added)
+

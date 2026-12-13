@@ -3,6 +3,9 @@
  * lock that is its trusted reference. Run by scripts/prepare-gates.mjs, never by the Worker.
  */
 import { buildPreparedGates } from "@dspack-studio/composer-core/prepared/build";
+
+/** For the refusal the script prints: what differs between the committed lock and the one built here. */
+export { lockDifferences } from "@dspack-studio/composer-core/prepared/build";
 import contractDoc from "../../../apps/composer/astryx-project/astryx.dspack.json";
 import profileDoc from "../../../apps/composer/astryx-project/astryx.profile.json";
 import { TOOLCHAIN } from "./engine";

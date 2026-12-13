@@ -1,0 +1,6 @@
+## apps/authority, candidate installed, TOOLCHAIN still 0.9.0
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+exit 0
+## packages/worker-runtime, candidate installed, TOOLCHAIN still 0.9.0
+prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+exit 0

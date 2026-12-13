@@ -1,0 +1,22 @@
+apps/authority, in scratch, with the 0.10.0 candidate installed:
+
+1. TOOLCHAIN still { lint: "0.5.0", emit: "0.9.0" }:
+   node scripts/prepare-gates.mjs
+   prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+   (and test/boundaries.test.ts fails: authority-guard-before-pin.txt)
+
+2. TOOLCHAIN set to { lint: "0.5.0", emit: "0.10.0" }, lock not yet rebuilt:
+   node scripts/prepare-gates.mjs   (exit 1)
+   prepare-gates: the artifact built from these inputs (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6) is not the one the lock names (038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6).
+   Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.
+
+   The refusal is right (the lock's inputs.toolchain differs), but its first sentence names the same digest twice:
+   the artifact is unchanged and only the recorded toolchain differs. Recorded as an observation for F2's PR.
+
+3. node scripts/prepare-gates.mjs --update-lock
+   prepare-gates: lock written, artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6
+   (locks-compare.txt; test/boundaries.test.ts then passes 17 of 17: authority-boundaries-after-pin.txt)
+
+packages/worker-runtime behaves the same way: with the candidate installed and its own TOOLCHAIN still 0.9.0, one of its
+19 tests fails ("the baseline is the installed toolchain …"); after its TOOLCHAIN moves and --update-lock, 19 of 19 pass
+and only inputs.toolchain.emit changes in its lock (locks-compare.txt).

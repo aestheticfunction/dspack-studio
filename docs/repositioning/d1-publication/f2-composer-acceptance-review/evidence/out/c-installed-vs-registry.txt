@@ -1,0 +1,10 @@
+# installed generator and emitter in the candidate copy, against the registry
+647:  '@aestheticfunction/dspack-emit@0.10.0':
+648-    resolution: {integrity: sha512-CVDjz4JBoYaXnfaB1XIvIxGwNr2Y/Txwx0xbQQsmh8hkX9EY02+Dtot56a+v+u2o+DvEgI7Gm6dg2bGhiN/KEQ==}
+665:  '@aestheticfunction/dspack-gen@0.7.1':
+666-    resolution: {integrity: sha512-oqHoEXgSUtA2HWuufrW1EOciJe/0vhwVWGu0SvkFR2kOpomscSVUPEbL3hESv0xHEbigVOeCyCN04haCp03y7Q==}
+2862:  '@aestheticfunction/dspack-emit@0.10.0':
+registry gen 0.7.1 integrity: sha512-oqHoEXgSUtA2HWuufrW1EOciJe/0vhwVWGu0SvkFR2kOpomscSVUPEbL3hESv0xHEbigVOeCyCN04haCp03y7Q==
+registry emit 0.10.0 integrity: sha512-CVDjz4JBoYaXnfaB1XIvIxGwNr2Y/Txwx0xbQQsmh8hkX9EY02+Dtot56a+v+u2o+DvEgI7Gm6dg2bGhiN/KEQ==
+installed copy _zod@4.4.3: 98 files; differs from the registry tarball in 0 lines
+installed copy _zod@3.25.76: 98 files; differs from the registry tarball in 0 lines

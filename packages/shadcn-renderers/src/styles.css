@@ -89,3 +89,34 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
+
+/*
+ * The destructive Button's fills (F2, ButtonRender). Opaque, so the button is one colour on a page, on a card and in a
+ * dialog. `soft` is shadcn/ui's dark-theme 60%, mixed with the canvas colour in sRGB: what that alpha paints over the
+ * canvas, on every surface. `softer` and `deep` are the fills under the pointer, each further from the label's white.
+ */
+@utility bg-destructive-deep {
+  background-color: color-mix(in srgb, var(--destructive) 90%, var(--foreground));
+}
+@utility bg-destructive-soft {
+  background-color: color-mix(in srgb, var(--destructive) 60%, var(--background));
+}
+@utility bg-destructive-softer {
+  background-color: color-mix(in srgb, var(--destructive) 50%, var(--background));
+}
+
+/*
+ * A Button's focus ring is its only focus indicator (F2). Its `focus-visible:outline-none` is one of Tailwind's
+ * utilities, so it is in a layer, and a host's own unlayered `:focus-visible { outline: … }` beat it: Composer's green
+ * outline was drawn around the ring. Unlayered here, and more specific, this holds in any host. Where colours are
+ * forced a box shadow is not drawn, so there the ring's buttons get an outline, which is.
+ */
+[data-design-system="shadcn"] .focus-visible\:ring-2:focus-visible {
+  outline-style: none;
+}
+@media (forced-colors: active) {
+  [data-design-system="shadcn"] .focus-visible\:ring-2:focus-visible {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+}

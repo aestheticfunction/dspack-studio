@@ -1,0 +1,78 @@
+/**
+ * P4: E5 (what the report says about a property a route reads) and three edges, on Composer's production shadcn/ui
+ * v3 pair with small in-memory edits, under the published 0.9.0 and the packed 0.10.0 candidate.
+ *
+ * (a) C5c's case: Switch.checked in a bindable structural slot, routed verbatim from self.props.checked. The report's
+ *     class and warning under each emitter; and that the emitted messages for a literal and for a binding are the
+ *     same bytes under both (a verbatim self.props read is "the read it always was").
+ * (b) A self.props selector that is only a fallback in a chain: what the 0.10.0 report says about that property.
+ * (c) E2's label read with no value map and no default, onto a destination that is not closed: what passes.
+ * (d) F2's own report rows for actionVariant and the trigger read.
+ *
+ *   node p4-e5-and-edges.mjs <dir of 0.9.0 package> <dir of 0.10.0 package> <contracts dir>
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [oldDir, newDir, contracts] = process.argv.slice(2);
+const OLD = await import(pathToFileURL(join(oldDir, "dist/index.js")).href);
+const NEW = await import(pathToFileURL(join(newDir, "dist/index.js")).href);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8"));
+const plan = (p, id) => p.components.find((c) => c.dspackId === id);
+const SIX = ["primary", "secondary", "outline", "destructive", "ghost", "link"];
+const VMAP = { default: "primary", secondary: "secondary", outline: "outline", destructive: "destructive", ghost: "ghost", link: "link" };
+const comps = (r) => r.messages.flatMap((m) => m.updateComponents?.components ?? []);
+const attempt = (fn) => { try { return fn(); } catch (e) { return `REFUSED ${e.constructor.name}: ${String(e.message).split("\n").slice(0, 2).join(" ").slice(0, 260)}`; } };
+
+console.log("== (a) C5c's verbatim route for Switch.checked");
+const c5c = () => { const p = read("shadcn-v3.profile.json"); const sw = plan(p, "switch"); delete sw.propMap.checked; sw.structural.checked = { schema: { $ref: "#/$defs/DynamicBoolean" }, description: "On/off state; bindable.", synthNote: "C5c" }; sw.surface = { routes: [{ from: ["self.props.checked"], to: "prop:checked" }] }; return p; };
+const doc = read("shadcn-v3.dspack.json");
+for (const [name, api] of [["0.9.0", OLD], ["0.10.0", NEW]]) for (const v of ["0.9.1", "1.0"]) {
+  const out = api.transform(doc, v, { messages: [] }, api.loadProfile(c5c()));
+  const e = out.mapping.fidelity.find((x) => x.source === "components.switch.props.checked");
+  console.log(`   ${name} A2UI ${v}: class ${e.class}; target ${e.target}; dropped-prop warning ${out.mapping.warnings.some((w) => w.code === "dropped-prop:switch.checked")}; gates pass ${out.report.json.validation.pass}`);
+}
+for (const v of ["0.9.1", "1.0"]) for (const [what, value] of [["literal true", true], ["literal false", false], ["a binding { path }", { path: "/prefs/email" }], ["absent", undefined], ["a word", "yes"]]) {
+  const s = { dspackSurface: "0.1", system: doc.name, intent: "preference-settings", root: { component: "card", children: [{ component: "switch", id: "s1", ...(value === undefined ? {} : { props: { checked: value } }) }] } };
+  const run = (api) => attempt(() => { const r = api.emitSurface(structuredClone(s), doc, { profile: api.loadProfile(c5c()), a2uiVersion: v }); return JSON.stringify({ m: r.messages, w: r.warnings, f: r.fidelity }); });
+  const a = run(OLD), b = run(NEW); const sw = a.startsWith("REFUSED") ? a.slice(0, 120) : JSON.stringify(comps(JSON.parse(a).m ? { messages: JSON.parse(a).m } : { messages: [] }).find((c) => c.component === "Switch")?.checked);
+  console.log(`   A2UI ${v}, checked ${what}: ${a === b ? "identical under 0.9.0 and 0.10.0" : "DIFFERS"}; emitted checked ${sw}`);
+  if (a !== b) console.log(`      0.9.0:  ${a.slice(0, 300)}\n      0.10.0: ${b.slice(0, 300)}`);
+}
+
+console.log("\n== (b) a self.props selector that is only a fallback in a chain (0.10.0's report)");
+{
+  const d = read("shadcn-v3.dspack.json"); d.components["alert-dialog"].props.heading = { type: "string", description: "A heading, for this probe." };
+  const p = read("shadcn-v3.profile.json"); const r = plan(p, "alert-dialog").surface.routes.find((x) => x.to === "prop:title"); r.from = ["sub(alert-dialog-title).text", "self.props.heading"];
+  for (const [name, api] of [["0.9.0", OLD], ["0.10.0", NEW]]) {
+    const res = attempt(() => { const out = api.transform(d, "0.9.1", { messages: [] }, api.loadProfile(p)); const e = out.mapping.fidelity.find((x) => x.source === "components.alert-dialog.props.heading"); return `class ${e.class}; target ${e.target}; note "${e.note}"`; });
+    console.log(`   ${name}: ${res}`);
+  }
+}
+
+console.log("\n== (c) E2's label read with no value map and no default, onto destinations that are not closed (0.10.0)");
+for (const [what, schema] of [["a plain string slot", { type: "string" }], ["a bindable slot (DynamicString)", { $ref: "#/$defs/DynamicString" }], ["the closed six, still with no map", { type: "string", enum: SIX }]]) {
+  const p = read("shadcn-v3.profile.json"); plan(p, "alert-dialog").structural.triggerVariant = { schema, description: "x", synthNote: "x" }; plan(p, "alert-dialog").surface.routes.push({ from: ["sub(alert-dialog-trigger).label.props.variant"], to: "prop:triggerVariant" });
+  for (const [vw, value] of [["“destructive”", "destructive"], ["“default”", "default"], ["“fancy”", "fancy"], ["a binding", { path: "/x" }], ["absent", undefined]]) {
+    const s = { dspackSurface: "0.1", system: doc.name, intent: "destructive-action", root: { component: "card", children: [{ component: "alert-dialog", children: [{ component: "alert-dialog-trigger", children: [{ component: "button", ...(value === undefined ? {} : { props: { variant: value } }), text: "Open" }] }, { component: "alert-dialog-content", children: [{ component: "alert-dialog-title", text: "Sure?" }, { component: "alert-dialog-footer", children: [{ component: "alert-dialog-cancel", text: "Cancel" }, { component: "alert-dialog-action", text: "Go" }] }] }] }] } };
+    const res = attempt(() => { const r = NEW.emitSurface(s, doc, { profile: NEW.loadProfile(p), a2uiVersion: "0.9.1" }); return `emitted triggerVariant ${JSON.stringify(comps(r).find((c) => c.component === "AlertDialog").triggerVariant)}`; });
+    console.log(`   ${what}; the trigger's Button states ${vw}: ${res.slice(0, 200)}`);
+  }
+}
+
+console.log("\n== (d) F2's own pair: what the 0.10.0 report says about the confirm's property");
+{
+  const d = read("shadcn-v3.dspack.json"); d.components["alert-dialog"].props.actionVariant = { ...structuredClone(d.components.button.props.variant), description: "Emphasis of the confirm action." };
+  const p = read("shadcn-v3.profile.json"); const slot = { schema: { type: "string", enum: SIX }, description: "x", synthNote: "x" };
+  Object.assign(plan(p, "button").propMap.variant, { targetEnum: SIX, valueMap: VMAP, default: "primary" });
+  plan(p, "alert-dialog").structural.triggerVariant = slot; plan(p, "alert-dialog").structural.confirmVariant = slot;
+  plan(p, "alert-dialog").surface.routes.push({ from: ["sub(alert-dialog-trigger).label.props.variant"], to: "prop:triggerVariant", valueMap: VMAP, default: "primary" }, { from: ["self.props.actionVariant"], to: "prop:confirmVariant", valueMap: VMAP, default: "primary", requires: "sub(alert-dialog-action)" });
+  for (const v of ["0.9.1", "1.0"]) {
+    const out = NEW.transform(d, v, { messages: [] }, NEW.loadProfile(p));
+    const e = out.mapping.fidelity.find((x) => x.source === "components.alert-dialog.props.actionVariant");
+    const lossy = out.mapping.fidelity.filter((x) => /button\.props\.variant/.test(x.source)).map((x) => x.class).join(",");
+    console.log(`   A2UI ${v}: actionVariant class ${e.class}; target ${e.target}; dropped-prop warning ${out.mapping.warnings.some((w) => /dropped-prop:alert-dialog\.actionVariant/.test(w.code))}; Button.variant class ${lossy}; gates pass ${out.report.json.validation.pass}`);
+    if (v === "0.9.1") console.log(`      note: "${e.note}"`);
+  }
+}

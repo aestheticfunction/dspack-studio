@@ -1,0 +1,99 @@
+// Review probe helpers (temporary; never committed to the candidate). Pixel measurement from real screenshots.
+import type { Locator, Page } from "@playwright/test";
+import { createRequire } from "node:module";
+const sharp = createRequire(import.meta.url)(process.env.R25_SHARP!);
+
+export type RGB = [number, number, number];
+export interface Img { w: number; h: number; at(x: number, y: number): RGB }
+export async function decode(buf: Buffer): Promise<Img> {
+  const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  return { w: info.width, h: info.height, at: (x, y) => { const i = (Math.min(info.height - 1, Math.max(0, y)) * info.width + Math.min(info.width - 1, Math.max(0, x))) * 4; return [data[i], data[i + 1], data[i + 2]]; } };
+}
+const lin = (c: number) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+export const lum = ([r, g, b]: RGB) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+export const contrast = (a: RGB, b: RGB) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+export const hex = ([r, g, b]: RGB) => "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+export const near = (a: RGB, b: RGB, tol = 2) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
+export const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Most frequent colour in a rectangle (device pixels, half-open). */
+export function mode(img: Img, x0: number, y0: number, x1: number, y1: number): RGB {
+  const count = new Map<string, number>();
+  for (let y = Math.max(0, y0); y < Math.min(img.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(img.w, x1); x++) { const k = img.at(x, y).join(","); count.set(k, (count.get(k) ?? 0) + 1); }
+  const best = [...count.entries()].sort((a, b) => b[1] - a[1])[0];
+  return best ? (best[0].split(",").map(Number) as RGB) : [0, 0, 0];
+}
+/** The pixel in a rectangle furthest in contrast from `fill`: the label's ink where a stroke fully covers a pixel. */
+export function ink(img: Img, x0: number, y0: number, x1: number, y1: number, fill: RGB): RGB {
+  let best: RGB = fill, c = 1;
+  for (let y = Math.max(0, y0); y < Math.min(img.h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(img.w, x1); x++) { const p = img.at(x, y); const k = contrast(p, fill); if (k > c) { c = k; best = p; } }
+  return best;
+}
+
+export const DPR = 2;
+const PAD = 10; // css px around the element in every clip
+
+/** Screenshot the element with PAD css px around it; returns the image and the element's box inside it (device px). */
+export async function shot(page: Page, el: Locator, path?: string) {
+  const b = (await el.boundingBox())!;
+  const clip = { x: Math.max(0, b.x - PAD), y: Math.max(0, b.y - PAD), width: b.width + 2 * PAD, height: b.height + 2 * PAD };
+  const buf = await page.screenshot({ clip, path, animations: "disabled" });
+  const img = await decode(buf);
+  const ox = Math.round((b.x - clip.x) * DPR), oy = Math.round((b.y - clip.y) * DPR);
+  return { img, box: { x: ox, y: oy, w: Math.round(b.width * DPR), h: Math.round(b.height * DPR) }, css: b };
+}
+
+/** What is painted for a button: fill (modal colour inside), ink (extreme colour inside), edge (its outermost pixel column), surface (outside). */
+export async function paintedPx(page: Page, el: Locator, path?: string) {
+  const { img, box, css } = await shot(page, el, path);
+  const inset = 3 * DPR;
+  const fill = mode(img, box.x + inset, box.y + inset, box.x + box.w - inset, box.y + box.h - inset);
+  const text = ink(img, box.x + inset, box.y + inset, box.x + box.w - inset, box.y + box.h - inset, fill);
+  const midY0 = box.y + Math.round(box.h * 0.3), midY1 = box.y + Math.round(box.h * 0.7);
+  const edge = mode(img, box.x, midY0, box.x + 1, midY1);
+  const surface = mode(img, box.x - 8 * DPR, midY0, box.x - 6 * DPR, midY1);
+  return { fill: hex(fill), ink: hex(text), edge: hex(edge), surface: hex(surface), contrast: round2(contrast(text, fill)), width: round2(css.width), height: round2(css.height), _rgb: { fill, text, edge, surface } };
+}
+
+/** The colours along a horizontal line through the element's middle, from PAD css px left of it to 4 css px inside. One entry per device pixel. */
+export async function profile(page: Page, el: Locator, path?: string) {
+  const { img, box } = await shot(page, el, path);
+  const y = box.y + Math.round(box.h / 2);
+  const out: { at: number; c: RGB }[] = [];
+  for (let x = 0; x < box.x + 4 * DPR; x++) out.push({ at: (x - box.x) / DPR, c: img.at(x, y) });
+  // run-length encode
+  const runs: { from: number; to: number; px: number; colour: string; rgb: RGB }[] = [];
+  for (const p of out) { const last = runs[runs.length - 1]; if (last && near(last.rgb, p.c, 1)) { last.to = p.at + 1 / DPR; last.px++; } else runs.push({ from: p.at, to: p.at + 1 / DPR, px: 1, colour: hex(p.c), rgb: p.c }); }
+  return runs;
+}
+
+/** Resolve the theme's tokens, as painted, at the element (probe spans, read back through a canvas pixel). */
+export function tokens(el: Locator) {
+  return el.evaluate((node) => {
+    const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true })!;
+    const names = ["background", "foreground", "card", "primary", "primary-foreground", "secondary", "secondary-foreground", "destructive", "destructive-foreground", "accent", "accent-foreground", "input", "ring", "border", "muted-foreground"];
+    const out: Record<string, [number, number, number, number]> = {};
+    for (const n of names) {
+      const p = document.createElement("span"); p.style.backgroundColor = `var(--${n})`; node.parentElement!.appendChild(p);
+      const css = getComputedStyle(p).backgroundColor; p.remove();
+      ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = css; ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data; out[n] = [r, g, b, a / 255];
+    }
+    const mode = node.closest("[data-mode]")?.getAttribute("data-mode") ?? "(no data-mode)";
+    return { mode, tokens: out };
+  });
+}
+
+/** Every button drawn inside `root`: name, attributes and computed style. */
+export function buttons(root: Locator) {
+  return root.evaluate((node) => [...node.querySelectorAll("button")].map((b, i) => {
+    const cs = getComputedStyle(b);
+    const r = b.getBoundingClientRect();
+    return {
+      index: i, name: (b.getAttribute("aria-label") ?? b.textContent ?? "").trim(), disabled: (b as HTMLButtonElement).disabled, hasPopup: b.getAttribute("aria-haspopup"), role: b.getAttribute("role"),
+      inAlert: !!b.closest('[role="alertdialog"]'), inDialog: !!b.closest('[role="dialog"]'), wire: !!b.closest("[data-wireframe]") || /wf-|wireframe/.test(b.className),
+      cls: b.className, bg: cs.backgroundColor, color: cs.color, border: `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor}`, deco: cs.textDecorationLine, h: Math.round(r.height * 100) / 100, w: Math.round(r.width * 100) / 100,
+      pad: `${cs.paddingTop} ${cs.paddingRight} ${cs.paddingBottom} ${cs.paddingLeft}`, font: `${cs.fontSize}/${cs.fontWeight}`, visible: r.width > 0 && r.height > 0 && cs.visibility !== "hidden",
+    };
+  }));
+}

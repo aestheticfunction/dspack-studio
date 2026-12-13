@@ -1,0 +1,36 @@
+S2 = Studio c1723ae + packed generator 0.7.1 candidate (block-bench moved in scratch); default artifact; zz-smoke.config.ts = playwright.composer-smoke.config.ts + executablePath /opt/pw-browsers/chromium, retries 0, --trace off
+  10 failed
+  98 passed (1.8m)
+exit 1
+  ✘   48 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+  ✘   52 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+  ✘   57 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+  ✘   59 [composer-product] › e2e/composer-f2-buttons.spec.ts:267:3 › hover, canvas light: each of the six answers the pointer, and its label still reads
+  ✘   69 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+  ✘   73 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+  ✘   77 [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface
+  ✘   81 [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas dark: the delete triggers and confirms are destructive, Cancel is outlined, and all read
+  ✘   82 [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas dark: Invite people is the primary; Download invoice is outlined and Start a return secondary
+  ✘   88 [composer-product] › e2e/composer-layer-order.spec.ts:40:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies
+
+--- first error line of each failure ---
+  1) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    Error: default: the ring replaces the outline
+  2) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    Error: default: the ring replaces the outline
+  3) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    Error: default: the ring replaces the outline
+  4) [composer-product] › e2e/composer-f2-buttons.spec.ts:267:3 › hover, canvas light: each of the six answers the pointer, and its label still reads 
+    Error: destructive label under the pointer
+  5) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a page, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    Error: default: the ring replaces the outline
+  6) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a card, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    Error: default: the ring replaces the outline
+  7) [composer-product] › e2e/composer-f2-buttons.spec.ts:248:5 › keyboard focus on a dialog, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface 
+    Error: default: the ring replaces the outline
+  8) [composer-product] › e2e/composer-f2-buttons.spec.ts:282:3 › shipped confirmations, canvas dark: the delete triggers and confirms are destructive, Cancel is outlined, and all read 
+    Error: expect(received).toBe(expected) // Object.is equality
+  9) [composer-product] › e2e/composer-f2-buttons.spec.ts:310:3 › shipped triggers and buttons, canvas dark: Invite people is the primary; Download invoice is outlined and Start a return secondary 
+    Error: expect(received).toBe(expected) // Object.is equality
+  10) [composer-product] › e2e/composer-layer-order.spec.ts:40:1 › shadcn/ui's utilities draw a text field, a button, a card and its heading as shadcn/ui specifies 
+    Error: locator.evaluate: Test timeout of 30000ms exceeded.

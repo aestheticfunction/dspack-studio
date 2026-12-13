@@ -199,11 +199,11 @@ describe.each(["0.9.1", "1.0"] as const)("the dialog and the buttons' emphasis, 
     for (const b of [trigger!, close!, send!]) expect(attr(b.attrs, "class"), b.text).toMatch(OWN_INK);
   });
 
-  it("ex.expense-report-form: a `default` button is not drawn as the primary one", () => {
+  it("ex.expense-report-form: the outline button is not drawn as the primary one", () => {
     const html = renderExample("ex.expense-report-form", version);
     const byText = new Map(buttons(html).map((b) => [b.text, b.attrs]));
-    // shadcn/ui's outline "Save draft" reaches the catalog as `default`; "Submit for approval" declares no variant,
-    // the catalog's default, `primary`.
+    // shadcn/ui's outline "Save draft" reaches the catalog as `outline` (before F2, as `default`); "Submit for
+    // approval" declares no variant, the catalog's default, `primary`.
     expect(byText.get("Save draft")).toBeDefined();
     expect(byText.get("Save draft")).not.toContain("bg-primary");
     expect(byText.get("Save draft")).toContain("border-input");
@@ -217,7 +217,7 @@ describe("the catalog's Button vocabulary keeps each emphasis distinct", () => {
     return renderToStaticMarkup(createElement(Visual, { props: { label: "Go", variant, action: () => {} }, buildChild: () => null, context: { componentModel: { id: "b" } } }));
   };
 
-  it("shadcn/ui v3 (A2UI basic): default, primary and borderless are three different buttons; omitted is primary", () => {
+  it("the catalog's names from before F2 still draw: default, primary and borderless are three different buttons; omitted is primary", () => {
     const [def, primary, borderless] = ["default", "primary", "borderless"].map(draw);
     expect(new Set([def, primary, borderless]).size).toBe(3);
     expect(primary).toContain("bg-primary");

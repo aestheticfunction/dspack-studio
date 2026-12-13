@@ -1,0 +1,32 @@
+R24 installed toolchain: {"lint":"0.7.1","emit":"0.10.0"}
+R24 shadcn-v3 fresh: {"passed":11,"casualty":3}
+R24 shadcn-v3 at 1.0: {"passed":11}
+R24 shadcn-v3 refinement: {"freshMessages":5,"refineMessages":7}
+R24 shadcn-v3 repair: {"repaired":"passed","exhausted":"failed-lint-exhausted"}
+R24 astryx fresh: {"passed":6,"casualty":0}
+R24 astryx at 1.0: {"passed":6}
+R24 astryx refinement: {"freshMessages":3,"refineMessages":5}
+R24 astryx repair: {"repaired":"passed","exhausted":"failed-lint-exhausted"}
+R24 ex.delete-account-confirmation at 0.9.1: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+R24 ex.delete-project-confirmation at 0.9.1: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+R24 confirm emphases at 0.9.1: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","undefined":"primary"}
+R24 button variants at 0.9.1: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","distinctDrawn":6}
+R24 ex.delete-account-confirmation at 1.0: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+R24 ex.delete-project-confirmation at 1.0: {"confirmVariant":"destructive","triggerVariant":"destructive","confirmDrawnDestructive":true}
+R24 confirm emphases at 1.0: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","undefined":"primary"}
+R24 button variants at 1.0: {"default":"primary","destructive":"destructive","outline":"outline","secondary":"secondary","ghost":"ghost","link":"link","distinctDrawn":6}
+R24 refused at S2: ["alert-dialog.actionVariant=\"fancy\"","alert-dialog.actionVariant=\"primary\"","alert-dialog.actionVariant={\"path\":\"/emphasis\"}","alert-dialog.actionVariant={\"@path\":\"/emphasis\"}","alert-dialog.actionVariant=7","alert-dialog.actionVariant=\"\"","button.variant=\"fancy\"","button.variant=\"primary\"","button.variant={\"path\":\"/v\"}","button.variant={\"@path\":\"/v\"}","alert-dialog-action.variant=\"destructive\""]
+R24 spinner: {"default":{"0.9.1":{"gates":"A1:pass A2:pass A3:pass","instancesGated":true},"1.0":{"gates":"A1:pass A2:pass","instancesGated":false}},"at10":{"0.9.1":{"gates":"A1:pass A2:pass","instancesGated":false},"1.0":{"gates":"A1:pass A2:pass A3:pass","instancesGated":true}},"spinner09":{"id":"spinner","component":"Spinner","className":"size-4","aria-label":"Loading orders"},"spinner10":{"id":"spinner","component":"Spinner","className":"size-4","@accessibility":{"label":"Loading orders"}}}
+R24 drawn: {"surfaces":22,"drawnByTheWireframeFallback":["Avatar","Checkbox","Progress","RadioGroup","Separator","Sheet","Spinner","Switch","Tabs","Textarea"]}
+ ✓ lib/zz-r24-pipeline.test.ts (21 tests) 8558ms
+   ✓ R24 C2: shadcn-v3, every packaged example through the pipeline > fresh: passes with version-correct gates, or is refused as a declared casualty; the request is recorded  1719ms
+   ✓ R24 C2: shadcn-v3, every packaged example through the pipeline > messages at A2UI 1.0: every non-casualty passes, gated as instances of the 1.0 catalog  977ms
+   ✓ R24 C2: astryx, every packaged example through the pipeline > fresh: passes with version-correct gates, or is refused as a declared casualty; the request is recorded  804ms
+   ✓ R24 C2: astryx, every packaged example through the pipeline > messages at A2UI 1.0: every non-casualty passes, gated as instances of the 1.0 catalog  420ms
+   ✓ R24 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six confirm emphases and the undeclared one, at A2UI 0.9.1  455ms
+   ✓ R24 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six Button variants at A2UI 0.9.1: six catalog values and six different treatments drawn  429ms
+   ✓ R24 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six confirm emphases and the undeclared one, at A2UI 1.0  459ms
+   ✓ R24 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > the six Button variants at A2UI 1.0: six catalog values and six different treatments drawn  518ms
+   ✓ R24 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer > every non-casualty example draws through the registry at both versions with nothing unimplemented  1755ms
+ Test Files  1 passed (1)
+      Tests  21 passed (21)

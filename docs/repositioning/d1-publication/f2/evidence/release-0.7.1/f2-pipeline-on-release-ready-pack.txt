@@ -1,0 +1,14 @@
+ok 1 - generator 0.7.1 declares ^0.10.0 and resolves dspack-emit 0.10.0
+ok 2 - ex.delete-account-confirmation: passed, trigger and confirm destructive, 0.9 messages gated A1-A3 at 0.9.1 and A1-A2 at 1.0
+ok 3 - ex.delete-project-confirmation: passed, trigger and confirm destructive, 0.9 messages gated A1-A3 at 0.9.1 and A1-A2 at 1.0
+ok 4 - six confirm emphases carried; an omitted one is primary
+ok 5 - six Button variants carried
+ok 6 - out-of-vocabulary, catalog-word and bound emphasis refused at S2, exit 2, nothing emitted
+ok 7 - emphasis on the action sub-component refused
+ok 8 - repair: refused then good passes on the second attempt
+ok 9 - three declared casualties still refused (exit 3)
+ok 10 - every other packaged example passes (11)
+ok 11 - Spinner, default run: 0.9 messages gated as instances at 0.9.1 only
+ok 12 - Spinner at A2UI 1.0: 1.0 messages pass A1-A3 against the 1.0 catalog
+ok 13 - delete confirmation emitted at 1.0 keeps its emphasis
+all 13 checks passed

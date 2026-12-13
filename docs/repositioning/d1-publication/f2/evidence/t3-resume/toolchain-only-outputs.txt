@@ -1,0 +1,27 @@
+# Toolchain-only checkpoint: generated contract outputs, main (07b6cdf: generator 0.5.0, emitter 0.9.0) against
+# the dependency-only commit 72e00f4 plus the generator and lint move (generator 0.7.1, emitter 0.10.0), pre-F2 contract.
+# sha256 of each JSON file under packages/contracts (source contracts, profiles, out/), with the reports' generatedAt timestamp removed.
+7805235bb840451d 7805235bb840451d same ./astryx.compositions.json
+1dbfa5f726e14df6 1dbfa5f726e14df6 same ./astryx.dspack.json
+da21ae7436be9ed5 da21ae7436be9ed5 same ./astryx.profile.json
+1e5a07c692bcc8a3 1e5a07c692bcc8a3 same ./out/appointment-booking.surface.json
+ac43064c989c7ffd ac43064c989c7ffd same ./out/catalog.shadcn-v3.v0_9_1.json
+26ac9e0f8412b72f 26ac9e0f8412b72f same ./out/catalog.shadcn-v3.v1_0.json
+27d2f5bc4ca01a25 27d2f5bc4ca01a25 same ./out/catalog.shadcn.v0_9_1.json
+7e8b83654f3553c4 7e8b83654f3553c4 same ./out/catalog.shadcn.v1_0.json
+b87aabd311d9354d b87aabd311d9354d same ./out/catalog.v0_9_1.json
+dba820ead8dda61d dba820ead8dda61d same ./out/catalog.v1_0.json
+e02b6d8e2e06d910 e02b6d8e2e06d910 same ./out/delete-project-confirmation.surface.json
+990dd96af21de1bd 990dd96af21de1bd same ./out/recipe-creator.surface.json
+4933e319d0e00acb 4933e319d0e00acb same ./out/report.shadcn-v3.v0_9_1.json
+ed73b44e378a933d ed73b44e378a933d same ./out/report.shadcn-v3.v1_0.json
+854275a9363f51f3 854275a9363f51f3 same ./out/report.shadcn.v0_9_1.json
+79580ecee13ca361 79580ecee13ca361 same ./out/report.shadcn.v1_0.json
+49c08c3813f162af 49c08c3813f162af same ./out/report.v0_9_1.json
+c54c934b98c15c36 c54c934b98c15c36 same ./out/report.v1_0.json
+ca19f8410a97f200 ca19f8410a97f200 same ./shadcn-ui.dspack.json
+55a02863af330bde 55a02863af330bde same ./shadcn-v3.dspack.json
+09bd9196d9225579 09bd9196d9225579 same ./shadcn-v3.profile.json
+6897e355f86cc40c 6897e355f86cc40c same ./surfaces/appointment-booking.dsurface.json
+5c0c765ec6145587 5c0c765ec6145587 same ./surfaces/recipe-creator.dsurface.json
+23 of 23 identical

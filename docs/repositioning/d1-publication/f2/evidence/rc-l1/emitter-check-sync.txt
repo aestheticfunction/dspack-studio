@@ -1,0 +1,4 @@
+in sync  input/astryx.dspack.json
+PINNED   input/shadcn-ui.dspack.json  v2.3.0 @ 805732c (sha256 verified)
+         upstream drift: main has moved (v3.2.0, 461381 bytes vs pinned 70040)
+         NOT current shadcn coverage — see docs/CONTRACT-PIN.md (aestheticfunction/dspack-emit#28)

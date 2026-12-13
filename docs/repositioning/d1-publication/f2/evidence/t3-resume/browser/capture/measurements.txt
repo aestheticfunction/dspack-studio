@@ -1,0 +1,247 @@
+F2 measured button treatments, default build, Preview's canvas, Chromium (emulation; not a device, not a screen reader).
+before = main 07b6cdf built from its own checkout, main's contract; after = this branch. Colours are what is painted (composited).
+text = contrast of label against its own fill (WCAG, needs >= 4.5). ring = focus ring: width/offset px, contrast vs the gap and vs the surface (needs >= 3).
+
+== before | six on a page | canvas light | surface #ffffff | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #18181b #fafafa None     -     | 16.97 | #2f2f31 #fafafa 12.85   | none drawn | solid
+secondary    | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+outline      | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+destructive  | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+ghost        | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+link         | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+distinct treatments: 3 of 6; sizes: default 1010x36, secondary 1010x36, outline 1010x36, destructive 1010x36, ghost 1010x36, link 1010x36
+
+== before | six on a card | canvas light | surface #ffffff | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #18181b #fafafa None     -     | 16.97 | #2f2f31 #fafafa 12.85   | none drawn | solid
+secondary    | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+outline      | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+destructive  | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+ghost        | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+link         | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+distinct treatments: 3 of 6; sizes: default 960x36, secondary 960x36, outline 960x36, destructive 960x36, ghost 960x36, link 960x36
+
+== before | six on a dialog | canvas light | surface #ffffff | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #18181b #fafafa None     -     | 16.97 | #2f2f31 #fafafa 12.85   | none drawn | solid
+secondary    | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+outline      | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+destructive  | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+ghost        | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+link         | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | none drawn | solid
+distinct treatments: 3 of 6; sizes: default 156x36, secondary 156x36, outline 156x36, destructive 156x36, ghost 156x36, link 156x36
+
+== before | six on a page | canvas dark | surface #0c0a09 | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #e4e4e7 #18181b None     -     | 13.96 | #cfcfd1 #18181b 11.36   | none drawn | solid
+secondary    | #09090b #fafafa #302f2e  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+outline      | #09090b #fafafa #302f2e  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+destructive  | #09090b #fafafa #302f2e  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+ghost        | #0c0a09 #fafafa None     -     | 18.93 | #27272a #fafafa 14.27   | none drawn | solid
+link         | #0c0a09 #fafafa None     -     | 18.93 | #27272a #fafafa 14.27   | none drawn | solid
+distinct treatments: 3 of 6; sizes: default 1010x36, secondary 1010x36, outline 1010x36, destructive 1010x36, ghost 1010x36, link 1010x36
+
+== before | six on a card | canvas dark | surface #18181b | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #e4e4e7 #18181b None     -     | 13.96 | #d0d0d3 #18181b 11.51   | none drawn | solid
+secondary    | #09090b #fafafa #3a3a3d  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+outline      | #09090b #fafafa #3a3a3d  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+destructive  | #09090b #fafafa #3a3a3d  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+ghost        | #18181b #fafafa None     -     | 16.97 | #27272a #fafafa 14.27   | none drawn | solid
+link         | #18181b #fafafa None     -     | 16.97 | #27272a #fafafa 14.27   | none drawn | solid
+distinct treatments: 3 of 6; sizes: default 960x36, secondary 960x36, outline 960x36, destructive 960x36, ghost 960x36, link 960x36
+
+== before | six on a dialog | canvas dark | surface #09090b | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #e4e4e7 #18181b None     -     | 13.96 | #cfcfd1 #18181b 11.34   | none drawn | solid
+secondary    | #09090b #fafafa #2e2e2f  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+outline      | #09090b #fafafa #2e2e2f  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+destructive  | #09090b #fafafa #2e2e2f  -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+ghost        | #09090b #fafafa None     -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+link         | #09090b #fafafa None     -     | 19.06 | #27272a #fafafa 14.27   | none drawn | solid
+distinct treatments: 3 of 6; sizes: default 156x36, secondary 156x36, outline 156x36, destructive 156x36, ghost 156x36, link 156x36
+
+== after | six on a page | canvas light | surface #ffffff | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #18181b #fafafa None     -     | 16.97 | #2f2f31 #fafafa 12.85   | 2/2  19.9  19.9  #09090b | none
+secondary    | #f4f4f5 #18181b None     -     | 16.12 | #f6f6f7 #18181b 16.43   | 2/2  19.9  19.9  #09090b | none
+outline      | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | 2/2  19.9  19.9  #09090b | none
+destructive  | #e7000b #fafafa None     -     |  4.57 | #d1000b #fafafa  5.41   | 2/2  19.9  19.9  #09090b | none
+ghost        | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | 2/2  19.9  19.9  #09090b | none
+link         | #ffffff #18181b None     -     | 17.72 | #ffffff #18181b 17.72 u | 2/2  19.9  19.9  #09090b | none
+distinct treatments: 6 of 6; sizes: default 1010x36, secondary 1010x36, outline 1010x36, destructive 1010x36, ghost 1010x36, link 1010x36
+
+== after | six on a card | canvas light | surface #ffffff | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #18181b #fafafa None     -     | 16.97 | #2f2f31 #fafafa 12.85   | 2/2  19.9  19.9  #09090b | none
+secondary    | #f4f4f5 #18181b None     -     | 16.12 | #f6f6f7 #18181b 16.43   | 2/2  19.9  19.9  #09090b | none
+outline      | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | 2/2  19.9  19.9  #09090b | none
+destructive  | #e7000b #fafafa None     -     |  4.57 | #d1000b #fafafa  5.41   | 2/2  19.9  19.9  #09090b | none
+ghost        | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | 2/2  19.9  19.9  #09090b | none
+link         | #ffffff #18181b None     -     | 17.72 | #ffffff #18181b 17.72 u | 2/2  19.9  19.9  #09090b | none
+distinct treatments: 6 of 6; sizes: default 960x36, secondary 960x36, outline 960x36, destructive 960x36, ghost 960x36, link 960x36
+
+== after | six on a dialog | canvas light | surface #ffffff | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #18181b #fafafa None     -     | 16.97 | #2f2f31 #fafafa 12.85   | 2/2  19.9  19.9  #09090b | none
+secondary    | #f4f4f5 #18181b None     -     | 16.12 | #f6f6f7 #18181b 16.43   | 2/2  19.9  19.9  #09090b | none
+outline      | #ffffff #09090b #e4e4e7  -     |  19.9 | #f4f4f5 #18181b 16.12   | 2/2  19.9  19.9  #09090b | none
+destructive  | #e7000b #fafafa None     -     |  4.57 | #d1000b #fafafa  5.41   | 2/2  19.9  19.9  #09090b | none
+ghost        | #ffffff #09090b None     -     |  19.9 | #f4f4f5 #18181b 16.12   | 2/2  19.9  19.9  #09090b | none
+link         | #ffffff #18181b None     -     | 17.72 | #ffffff #18181b 17.72 u | 2/2  19.9  19.9  #09090b | none
+distinct treatments: 6 of 6; sizes: default 154x36, secondary 154x36, outline 154x36, destructive 154x36, ghost 154x36, link 154x36
+
+== after | six on a page | canvas dark | surface #0c0a09 | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #e4e4e7 #18181b None     -     | 13.96 | #cfcfd1 #18181b 11.36   | 2/2  19.06  18.93  #fafafa | none
+secondary    | #27272a #fafafa None     -     | 14.27 | #222123 #fafafa 15.34   | 2/2  19.06  18.93  #fafafa | none
+outline      | #0c0a09 #fafafa #302f2e  -     | 18.93 | #27272a #fafafa 14.27   | 2/2  19.06  18.93  #fafafa | none
+destructive  | #9d3f42 #fafafa None     -     |  6.24 | #853639 #fafafa  7.79   | 2/2  19.06  18.93  #fafafa | none
+ghost        | #0c0a09 #fafafa None     -     | 18.93 | #27272a #fafafa 14.27   | 2/2  19.06  18.93  #fafafa | none
+link         | #0c0a09 #e4e4e7 None     -     | 15.57 | #0c0a09 #e4e4e7 15.57 u | 2/2  19.06  18.93  #fafafa | none
+distinct treatments: 6 of 6; sizes: default 1010x36, secondary 1010x36, outline 1010x36, destructive 1010x36, ghost 1010x36, link 1010x36
+
+== after | six on a card | canvas dark | surface #18181b | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #e4e4e7 #18181b None     -     | 13.96 | #d0d0d3 #18181b 11.51   | 2/2  19.06  16.97  #fafafa | none
+secondary    | #27272a #fafafa None     -     | 14.27 | #242427 #fafafa 14.83   | 2/2  19.06  16.97  #fafafa | none
+outline      | #18181b #fafafa #3a3a3d  -     | 16.97 | #27272a #fafafa 14.27   | 2/2  19.06  16.97  #fafafa | none
+destructive  | #9d3f42 #fafafa None     -     |  6.24 | #853639 #fafafa  7.79   | 2/2  19.06  16.97  #fafafa | none
+ghost        | #18181b #fafafa None     -     | 16.97 | #27272a #fafafa 14.27   | 2/2  19.06  16.97  #fafafa | none
+link         | #18181b #e4e4e7 None     -     | 13.96 | #18181b #e4e4e7 13.96 u | 2/2  19.06  16.97  #fafafa | none
+distinct treatments: 6 of 6; sizes: default 960x36, secondary 960x36, outline 960x36, destructive 960x36, ghost 960x36, link 960x36
+
+== after | six on a dialog | canvas dark | surface #09090b | axe color-contrast findings: 0 ==
+variant      | fill     ink      border   under | text  | hover fill ink     text  | ring: w/off  vsGap vsSurface colour | outline
+default      | #e4e4e7 #18181b None     -     | 13.96 | #cfcfd1 #18181b 11.34   | 2/2  19.06  19.06  #fafafa | none
+secondary    | #27272a #fafafa None     -     | 14.27 | #212124 #fafafa 15.39   | 2/2  19.06  19.06  #fafafa | none
+outline      | #09090b #fafafa #2e2e2f  -     | 19.06 | #27272a #fafafa 14.27   | 2/2  19.06  19.06  #fafafa | none
+destructive  | #9d3f42 #fafafa None     -     |  6.24 | #853639 #fafafa  7.79   | 2/2  19.06  19.06  #fafafa | none
+ghost        | #09090b #fafafa None     -     | 19.06 | #27272a #fafafa 14.27   | 2/2  19.06  19.06  #fafafa | none
+link         | #09090b #e4e4e7 None     -     | 15.68 | #09090b #e4e4e7 15.68 u | 2/2  19.06  19.06  #fafafa | none
+distinct treatments: 6 of 6; sizes: default 154x36, secondary 154x36, outline 154x36, destructive 154x36, ghost 154x36, link 154x36
+
+== before | shipped examples | canvas light ==
+ex.delete-account-confirmation     trigger            fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+ex.delete-account-confirmation     confirm            fill #18181b (primary    ) ink #fafafa border None     text 16.97  surface #ffffff
+ex.delete-account-confirmation     cancel             fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.delete-project-confirmation     trigger            fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+ex.delete-project-confirmation     confirm            fill #18181b (primary    ) ink #fafafa border None     text 16.97  surface #ffffff
+ex.delete-project-confirmation     cancel             fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.invite-teammates-dialog         trigger            fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+ex.invite-teammates-dialog         cancel             fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+ex.invite-teammates-dialog         action             fill #18181b (primary    ) ink #fafafa border None     text 16.97  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.order-detail-summary            Download invoice   fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+ex.order-detail-summary            Start a return     fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.customer-context-sheet          Open full profile  fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+                                   axe color-contrast findings: 0
+
+== before | shipped examples | canvas dark ==
+ex.delete-account-confirmation     trigger            fill #09090b (background ) ink #fafafa border #3a3a3d  text 19.06  surface #18181b
+ex.delete-account-confirmation     confirm            fill #e4e4e7 (primary    ) ink #18181b border None     text 13.96  surface #09090b
+ex.delete-account-confirmation     cancel             fill #09090b (background ) ink #fafafa border #2e2e2f  text 19.06  surface #09090b
+                                   axe color-contrast findings: 0
+ex.delete-project-confirmation     trigger            fill #09090b (background ) ink #fafafa border #3a3a3d  text 19.06  surface #18181b
+ex.delete-project-confirmation     confirm            fill #e4e4e7 (primary    ) ink #18181b border None     text 13.96  surface #09090b
+ex.delete-project-confirmation     cancel             fill #09090b (background ) ink #fafafa border #2e2e2f  text 19.06  surface #09090b
+                                   axe color-contrast findings: 0
+ex.invite-teammates-dialog         trigger            fill #09090b (background ) ink #fafafa border #302f2e  text 19.06  surface #0c0a09
+ex.invite-teammates-dialog         cancel             fill #09090b (background ) ink #fafafa border #2e2e2f  text 19.06  surface #09090b
+ex.invite-teammates-dialog         action             fill #e4e4e7 (primary    ) ink #18181b border None     text 13.96  surface #09090b
+                                   axe color-contrast findings: 0
+ex.order-detail-summary            Download invoice   fill #09090b (background ) ink #fafafa border #3a3a3d  text 19.06  surface #18181b
+ex.order-detail-summary            Start a return     fill #09090b (background ) ink #fafafa border #3a3a3d  text 19.06  surface #18181b
+                                   axe color-contrast findings: 0
+ex.customer-context-sheet          Open full profile  fill #09090b (background ) ink #fafafa border #302f2e  text 19.06  surface #0c0a09
+                                   axe color-contrast findings: 0
+
+== after | shipped examples | canvas light ==
+ex.delete-account-confirmation     trigger            fill #e7000b (destructive) ink #fafafa border None     text  4.57  surface #ffffff
+ex.delete-account-confirmation     confirm            fill #e7000b (destructive) ink #fafafa border None     text  4.57  surface #ffffff
+ex.delete-account-confirmation     cancel             fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.delete-project-confirmation     trigger            fill #e7000b (destructive) ink #fafafa border None     text  4.57  surface #ffffff
+ex.delete-project-confirmation     confirm            fill #e7000b (destructive) ink #fafafa border None     text  4.57  surface #ffffff
+ex.delete-project-confirmation     cancel             fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.invite-teammates-dialog         trigger            fill #18181b (primary    ) ink #fafafa border None     text 16.97  surface #ffffff
+ex.invite-teammates-dialog         cancel             fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+ex.invite-teammates-dialog         action             fill #18181b (primary    ) ink #fafafa border None     text 16.97  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.order-detail-summary            Download invoice   fill #ffffff (card       ) ink #09090b border #e4e4e7  text  19.9  surface #ffffff
+ex.order-detail-summary            Start a return     fill #f4f4f5 (secondary  ) ink #18181b border None     text 16.12  surface #ffffff
+                                   axe color-contrast findings: 0
+ex.customer-context-sheet          Open full profile  fill #f4f4f5 (secondary  ) ink #18181b border None     text 16.12  surface #ffffff
+                                   axe color-contrast findings: 0
+
+== after | shipped examples | canvas dark ==
+ex.delete-account-confirmation     trigger            fill #9d3f42 (-          ) ink #fafafa border None     text  6.24  surface #18181b
+ex.delete-account-confirmation     confirm            fill #9d3f42 (-          ) ink #fafafa border None     text  6.24  surface #09090b
+ex.delete-account-confirmation     cancel             fill #09090b (background ) ink #fafafa border #2e2e2f  text 19.06  surface #09090b
+                                   axe color-contrast findings: 0
+ex.delete-project-confirmation     trigger            fill #9d3f42 (-          ) ink #fafafa border None     text  6.24  surface #18181b
+ex.delete-project-confirmation     confirm            fill #9d3f42 (-          ) ink #fafafa border None     text  6.24  surface #09090b
+ex.delete-project-confirmation     cancel             fill #09090b (background ) ink #fafafa border #2e2e2f  text 19.06  surface #09090b
+                                   axe color-contrast findings: 0
+ex.invite-teammates-dialog         trigger            fill #e4e4e7 (primary    ) ink #18181b border None     text 13.96  surface #0c0a09
+ex.invite-teammates-dialog         cancel             fill #09090b (background ) ink #fafafa border #2e2e2f  text 19.06  surface #09090b
+ex.invite-teammates-dialog         action             fill #e4e4e7 (primary    ) ink #18181b border None     text 13.96  surface #09090b
+                                   axe color-contrast findings: 0
+ex.order-detail-summary            Download invoice   fill #18181b (card       ) ink #fafafa border #3a3a3d  text 16.97  surface #18181b
+ex.order-detail-summary            Start a return     fill #27272a (secondary  ) ink #fafafa border None     text 14.27  surface #18181b
+                                   axe color-contrast findings: 0
+ex.customer-context-sheet          Open full profile  fill #27272a (secondary  ) ink #fafafa border None     text 14.27  surface #0c0a09
+                                   axe color-contrast findings: 0
+
+== before | experimental reference corpus | A2UI 0.9.1 ==
+ex.delete-account-confirmation     trigger            fill oklch(1 0 0)                 token background  border yes
+ex.delete-account-confirmation     confirm            fill oklch(0.21 0.006 285.885)    token primary     border no
+ex.delete-account-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.delete-project-confirmation     trigger            fill oklch(1 0 0)                 token background  border yes
+ex.delete-project-confirmation     confirm            fill oklch(0.21 0.006 285.885)    token primary     border no
+ex.delete-project-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.invite-teammates-dialog         trigger            fill oklch(1 0 0)                 token background  border yes
+ex.order-detail-summary            Download invoice   fill oklch(1 0 0)                 token background  border yes
+ex.order-detail-summary            Start a return     fill oklch(1 0 0)                 token background  border yes
+ex.customer-context-sheet          Open full profile  fill oklch(1 0 0)                 token background  border yes
+
+== before | experimental reference corpus | A2UI 1.0 ==
+ex.delete-account-confirmation     trigger            fill oklch(1 0 0)                 token background  border yes
+ex.delete-account-confirmation     confirm            fill oklch(0.21 0.006 285.885)    token primary     border no
+ex.delete-account-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.delete-project-confirmation     trigger            fill oklch(1 0 0)                 token background  border yes
+ex.delete-project-confirmation     confirm            fill oklch(0.21 0.006 285.885)    token primary     border no
+ex.delete-project-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.invite-teammates-dialog         trigger            fill oklch(1 0 0)                 token background  border yes
+ex.order-detail-summary            Download invoice   fill oklch(1 0 0)                 token background  border yes
+ex.order-detail-summary            Start a return     fill oklch(1 0 0)                 token background  border yes
+ex.customer-context-sheet          Open full profile  fill oklch(1 0 0)                 token background  border yes
+
+== after | experimental reference corpus | A2UI 0.9.1 ==
+ex.delete-account-confirmation     trigger            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-account-confirmation     confirm            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-account-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.delete-project-confirmation     trigger            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-project-confirmation     confirm            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-project-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.invite-teammates-dialog         trigger            fill oklch(0.21 0.006 285.885)    token primary     border no
+ex.order-detail-summary            Download invoice   fill oklch(1 0 0)                 token background  border yes
+ex.order-detail-summary            Start a return     fill oklch(0.967 0.001 286.375)   token secondary   border no
+ex.customer-context-sheet          Open full profile  fill oklch(0.967 0.001 286.375)   token secondary   border no
+
+== after | experimental reference corpus | A2UI 1.0 ==
+ex.delete-account-confirmation     trigger            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-account-confirmation     confirm            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-account-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.delete-project-confirmation     trigger            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-project-confirmation     confirm            fill oklch(0.577 0.245 27.325)    token destructive border no
+ex.delete-project-confirmation     cancel             fill oklch(1 0 0)                 token background  border yes
+ex.invite-teammates-dialog         trigger            fill oklch(0.21 0.006 285.885)    token primary     border no
+ex.order-detail-summary            Download invoice   fill oklch(1 0 0)                 token background  border yes
+ex.order-detail-summary            Start a return     fill oklch(0.967 0.001 286.375)   token secondary   border no
+ex.customer-context-sheet          Open full profile  fill oklch(0.967 0.001 286.375)   token secondary   border no

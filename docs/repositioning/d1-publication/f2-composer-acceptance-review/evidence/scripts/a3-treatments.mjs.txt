@@ -1,0 +1,37 @@
+// Summarises probe D2: per mode, surface and variant: painted fill/ink/contrast at rest, hover, pressed; the focus
+// ring measured from the pixel profile; forced colours. usage: node a3-treatments.mjs <probe dir>
+import { readFileSync } from "node:fs";
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+const lum = (h) => { const [r, g, b] = rgb(h); return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); };
+const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return Math.round(((x + 0.05) / (y + 0.05)) * 100) / 100; };
+const hexOf = ([r, g, b]) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+let worstText = 99, worstRing = 99; const fails = [];
+for (const m of ["light", "dark"]) {
+  const d = JSON.parse(readFileSync(`${process.argv[2]}/d2-treatments-${m}.json`, "utf8"));
+  const tok = Object.fromEntries(Object.entries(d.theme.tokens).map(([k, v]) => [k, hexOf(v)]));
+  console.log(`\n===== canvas ${m} (data-mode ${d.theme.mode}): background ${tok.background} card ${tok.card} foreground ${tok.foreground} primary ${tok.primary} secondary ${tok.secondary} destructive ${tok.destructive} accent ${tok.accent} input ${tok.input} ring ${tok.ring}`);
+  for (const [where, rows] of Object.entries(d.surfaces)) {
+    console.log(`\n--- on a ${where}`);
+    for (const [v, r] of Object.entries(rows)) {
+      const st = (s) => `${s.fill} / ${s.ink} ${String(s.contrast).padStart(5)}:1`;
+      console.log(`${v.padEnd(12)} rest ${st(r.rest)} edge ${r.rest.edge} on ${r.rest.surface} | hover ${st(r.hover)}${r.hoverStyle.deco !== r.restStyle.deco ? " (" + r.hoverStyle.deco + ")" : ""} | pressed ${st(r.pressed)} | ${r.restStyle.h}x${Math.round(r.restStyle.w)} pad ${r.restStyle.pad} border ${r.restStyle.border} cursor ${r.restStyle.cursor}`);
+      for (const [state, s] of [["rest", r.rest], ["hover", r.hover], ["pressed", r.pressed], ["focused", r.focusPainted]]) { worstText = Math.min(worstText, s.contrast); if (s.contrast < 4.5) fails.push(`${m} ${where} ${v} ${state}: text ${s.contrast}:1`); }
+      // focus profile: one entry per run of equal colour along a line through the button's middle, left of it.
+      // Sample at css offsets from the button's left edge: -1 (the gap), -3 (the ring), -6 (the surface beyond).
+      const at = (prof, x) => prof.find((run) => run.from <= x && x < run.to);
+      const gap = at(r.focusProfile, -1), ring = at(r.focusProfile, -3), beyond = at(r.focusProfile, -6), inside = at(r.focusProfile, 0.25);
+      const ringGap = cr(ring.colour, gap.colour), ringSurface = cr(ring.colour, beyond.colour);
+      const ringW = Math.round((ring.to - ring.from) * 100) / 100, gapW = Math.round((Math.min(gap.to, 0) - gap.from) * 100) / 100;
+      console.log(`             focus: focus-visible ${r.focus.focusVisible}; outline "${r.focus.outline}"; beyond ${beyond.colour} | ring ${ring.colour} ${ringW}px | gap ${gap.colour} ${gapW}px | edge ${inside?.colour}; ring:gap ${ringGap}:1, ring:surface ${ringSurface}:1`);
+      worstRing = Math.min(worstRing, ringGap, ringSurface);
+      if (ringGap < 3 || ringSurface < 3 || ringW !== 2 || gapW !== 2) fails.push(`${m} ${where} ${v}: ring ${ringW}px gap ${gapW}px ring:gap ${ringGap} ring:surface ${ringSurface}`);
+      const fo = at(r.forcedProfile, -3), fb = at(r.forcedProfile, -6);
+      r._forced = `outline pixel ${fo.colour} ${Math.round((fo.to - fo.from) * 100) / 100}px at -4..-2, beyond ${fb.colour}, contrast ${cr(fo.colour, fb.colour)}:1`;
+      console.log(`             forced colours: outline "${r.forced.outline}"; shadow ${r.forced.shadow === "none" ? "none" : "set"}; ${r._forced}`);
+      console.log(`             disabled (DOM only): opacity ${r.disabledDom.style.opacity}, pointer-events ${r.disabledDom.style.pointer}, painted ${st(r.disabledDom.painted)}`);
+    }
+  }
+}
+console.log(`\nlowest text contrast over rest, hover, pressed and focused: ${worstText}:1; lowest ring contrast (against gap or surface): ${worstRing}:1`);
+console.log(fails.length ? "BELOW THRESHOLD OR OFF SPEC:\n   " + fails.join("\n   ") : "nothing below 4.5:1 text or 3:1 ring; every ring 2px with a 2px gap");

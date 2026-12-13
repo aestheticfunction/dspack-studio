@@ -1,0 +1,24 @@
+A: generator 0.5.0 over emitter 0.7.0
+B: generator 0.6.0 over emitter 0.7.0
+
+== astryx (main) (profile: A loads; B loads)
+   compiled context (system, schema, few-shot) per intent: 0 of 6 differ
+   lint reports (examples and perturbations): 0 of 36 differ
+   scenario runs: 66
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 0; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 0; audit reports differ: 0
+
+== shadcn-v3 (main) (profile: A loads; B loads)
+   compiled context (system, schema, few-shot) per intent: 0 of 11 differ
+   lint reports (examples and perturbations): 0 of 84 differ
+   scenario runs: 154
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 0; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 0; audit reports differ: 0
+
+== shadcn-v3 (F2) (profile: A refused at load: ProfileLoadError; B refused at load: ProfileLoadError)
+   compiled context (system, schema, few-shot) per intent: 0 of 11 differ
+   lint reports (examples and perturbations): 0 of 84 differ
+   scenario runs: 154
+   model requests differ: 0; event type sequences differ: 0; event contents differ: 0; repair messages differ: 0
+   exit codes differ: 0; outcome or thrown error differs: 0; emitted messages differ: 0; audit reports differ: 0
+

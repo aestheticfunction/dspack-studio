@@ -1,0 +1,5 @@
+## guard tests after the pin move and rebuilt locks
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+ Test Files  1 passed (1)
+      Tests  19 passed (19)

@@ -1,0 +1,25 @@
+
+ RUN  v3.2.7 <scratch>/c/packages/composer-core
+
+stdout | src/compositions/zz-r25-contract.test.ts > R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's > the toolchain is the candidate's and is held constant; the contract and profile identities differ
+R25 {"toolchain":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","contract":{"before":"992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63","after":"17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7"},"profile":{"before":"ebe6b40f758a2c07d6bc487b3dc0f8f0d31fb1fc21f073453b9dd3561e447573","after":"1a3c89abe4a8d762e71441f5ade28949b7c094ae6832b64c894cdde232705eea"},"messageVersion":["0.9.1","0.9.1"]}
+
+stdout | src/compositions/zz-r25-contract.test.ts > R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's > the ratchet: each sidecar binds only to its own contract
+R25 {"old sidecar, old contract":"ok usable 3","new sidecar, new contract":"ok usable 3","old sidecar, new contract":"mismatch: bound to base 992b51b82157, but the packaged base is 17f6d6d6d742 usable 0","new sidecar, old contract":"mismatch: bound to base 17f6d6d6d742, but the packaged base is 992b51b82157 usable 0"}
+
+stdout | src/compositions/zz-r25-contract.test.ts > R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's > approved before, the approval reads needs-recheck naming contract and profile, nothing is shown until re-checked, and the re-check is a new approval
+R25 {"rows":[{"id":"r25-archive","definitionIdentical":true,"status":{"status":"needs-recheck","changed":["contract","profile"]},"shownBefore":true,"messagesBefore":4}],"refusals":[{"id":"r25-archive","approve":{"approved":false,"reason":"the check was made against other rules or another toolchain; run it again"}}],"rechecked":[{"id":"r25-archive","pins":{"contract":"17f6d6d6d742","profile":"1a3c89abe4a8","toolchain":"0ae459ed78f7"}}]}
+
+stdout | src/compositions/zz-r25-contract.test.ts > R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's > the emitted artifact for the same composition differs between the two contracts where a Button's variant is carried
+R25 [{"id":"r25-archive","sameMessages":false,"variantsBefore":"caption,default,default,outline,destructive,caption,default,default","variantsAfter":"caption,outline,destructive,outline,destructive,caption,outline,destructive"}]
+
+ ✓ src/compositions/zz-r25-contract.test.ts (4 tests) 2261ms
+   ✓ R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's > the toolchain is the candidate's and is held constant; the contract and profile identities differ  894ms
+   ✓ R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's > approved before, the approval reads needs-recheck naming contract and profile, nothing is shown until re-checked, and the re-check is a new approval  852ms
+   ✓ R25: an approval made against the pre-F2 shadcn/ui contract, met by F2's > the emitted artifact for the same composition differs between the two contracts where a Button's variant is carried  444ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:21:43
+   Duration  3.28s (transform 401ms, setup 0ms, collect 685ms, tests 2.26s, environment 0ms, prepare 116ms)
+

@@ -1,0 +1,20 @@
+examples 14 identical to main 12 changed [
+  'ex.delete-account-confirmation: equals main once actionVariant is removed = true',
+  'ex.delete-project-confirmation: equals main once actionVariant is removed = true'
+]
+top-level key differs: components
+[eval]:8
+const ca=Object.fromEntries(a.components.map(c=>[c.id,JSON.stringify(c)])), cb=Object.fromEntries(b.components.map(c=>[c.id,JSON.stringify(c)])); console.log("components differing:", Object.keys(cb).filter(k=>ca[k]!==cb[k]));
+                                         ^
+
+TypeError: a.components.map is not a function
+    at [eval]:8:42
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.23.5

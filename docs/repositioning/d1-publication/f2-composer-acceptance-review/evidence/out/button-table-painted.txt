@@ -1,0 +1,190 @@
+
+=== A2UI 0.9.1, dark (canvas data-mode: light); tokens: primary #18181b secondary #f4f4f5 destructive #e7000b background #ffffff foreground #09090b card #ffffff input #e4e4e7
+ex.delete-account-confirmation: 3 button element(s) drawn; source lists 3
+   ok "Delete account"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Cancel"                       source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #f1f1f1 on #ffffff   19.9:1  36px high
+   ok "Delete account"               source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.delete-project-confirmation: 4 button element(s) drawn; source lists 4
+   ok "Cancel"                       source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Keep project"                 source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project and all data"  source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.workspace-members-directory: not emitted (Not emitted: component 'pagination' is a declared casualty (cannot-rep)
+ex.expense-report-form: 5 button element(s) drawn; source lists 2
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #ffffff edge #18181b on #ffffff      1:1  16px high
+   ok "Save draft"                   source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Submit for approval"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+ex.notification-preferences: 7 button element(s) drawn; source lists 1
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: other                  fill #e4e4e7 ink #ffffff edge #e6e6e8 on #ffffff   1.27:1  20px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+   ok "Restore defaults"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+ex.order-detail-summary: 2 button element(s) drawn; source lists 2
+   ok "Download invoice"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Start a return"               source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high
+ex.invite-teammates-dialog: 3 button element(s) drawn; source lists 3
+   ok "Invite people"                source: dialog-trigger / default                     painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      "Cancel"                       source: (no source button of that name)              painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Send invitations"             source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #f1f1f1  16.97:1  36px high
+      source only: select-trigger (no button inside) "Member" (none)
+ex.project-workspace-panels: 0 button element(s) drawn; source lists 3
+      source only: tabs-trigger (no button inside) "Overview" (none)
+      source only: tabs-trigger (no button inside) "Activity" (none)
+      source only: tabs-trigger (no button inside) "Access" (none)
+ex.docs-article-trail: not emitted (Not emitted: component 'breadcrumb' is a declared casualty (cannot-rep)
+ex.usage-help-affordances: not emitted (Not emitted: component 'tooltip' is a declared casualty (cannot-repres)
+ex.customer-context-sheet: 1 button element(s) drawn; source lists 2
+   ok "Open full profile"            source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high  [wireframe]
+      source only: sheet-trigger "Customer context" outline
+ex.import-run-status: 2 button element(s) drawn; source lists 3
+   ok "Pause import"                 source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Retry rejected rows"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      source only: button "Download error report" outline size=sm
+
+=== A2UI 0.9.1, light (canvas data-mode: light); tokens: primary #18181b secondary #f4f4f5 destructive #e7000b background #ffffff foreground #09090b card #ffffff input #e4e4e7
+ex.delete-account-confirmation: 3 button element(s) drawn; source lists 3
+   ok "Delete account"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Cancel"                       source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #f1f1f1 on #ffffff   19.9:1  36px high
+   ok "Delete account"               source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.delete-project-confirmation: 4 button element(s) drawn; source lists 4
+   ok "Cancel"                       source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Keep project"                 source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project and all data"  source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.workspace-members-directory: not emitted (Not emitted: component 'pagination' is a declared casualty (cannot-rep)
+ex.expense-report-form: 5 button element(s) drawn; source lists 2
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #ffffff edge #18181b on #ffffff      1:1  16px high
+   ok "Save draft"                   source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Submit for approval"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+ex.notification-preferences: 7 button element(s) drawn; source lists 1
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: other                  fill #e4e4e7 ink #ffffff edge #e6e6e8 on #ffffff   1.27:1  20px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+   ok "Restore defaults"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+ex.order-detail-summary: 2 button element(s) drawn; source lists 2
+   ok "Download invoice"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Start a return"               source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high
+ex.invite-teammates-dialog: 3 button element(s) drawn; source lists 3
+   ok "Invite people"                source: dialog-trigger / default                     painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      "Cancel"                       source: (no source button of that name)              painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Send invitations"             source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #f1f1f1  16.97:1  36px high
+      source only: select-trigger (no button inside) "Member" (none)
+ex.project-workspace-panels: 0 button element(s) drawn; source lists 3
+      source only: tabs-trigger (no button inside) "Overview" (none)
+      source only: tabs-trigger (no button inside) "Activity" (none)
+      source only: tabs-trigger (no button inside) "Access" (none)
+ex.docs-article-trail: not emitted (Not emitted: component 'breadcrumb' is a declared casualty (cannot-rep)
+ex.usage-help-affordances: not emitted (Not emitted: component 'tooltip' is a declared casualty (cannot-repres)
+ex.customer-context-sheet: 1 button element(s) drawn; source lists 2
+   ok "Open full profile"            source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high  [wireframe]
+      source only: sheet-trigger "Customer context" outline
+ex.import-run-status: 2 button element(s) drawn; source lists 3
+   ok "Pause import"                 source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Retry rejected rows"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      source only: button "Download error report" outline size=sm
+
+=== A2UI 1.0, dark (canvas data-mode: light); tokens: primary #18181b secondary #f4f4f5 destructive #e7000b background #ffffff foreground #09090b card #ffffff input #e4e4e7
+ex.delete-account-confirmation: 3 button element(s) drawn; source lists 3
+   ok "Delete account"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Cancel"                       source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #f1f1f1 on #ffffff   19.9:1  36px high
+   ok "Delete account"               source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.delete-project-confirmation: 4 button element(s) drawn; source lists 4
+   ok "Cancel"                       source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Keep project"                 source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project and all data"  source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.workspace-members-directory: not emitted (Not emitted: component 'pagination' is a declared casualty (cannot-rep)
+ex.expense-report-form: 5 button element(s) drawn; source lists 2
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #ffffff edge #18181b on #ffffff      1:1  16px high
+   ok "Save draft"                   source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Submit for approval"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+ex.notification-preferences: 7 button element(s) drawn; source lists 1
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: other                  fill #e4e4e7 ink #ffffff edge #e6e6e8 on #ffffff   1.27:1  20px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+   ok "Restore defaults"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+ex.order-detail-summary: 2 button element(s) drawn; source lists 2
+   ok "Download invoice"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Start a return"               source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high
+ex.invite-teammates-dialog: 3 button element(s) drawn; source lists 3
+   ok "Invite people"                source: dialog-trigger / default                     painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      "Cancel"                       source: (no source button of that name)              painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Send invitations"             source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #f1f1f1  16.97:1  36px high
+      source only: select-trigger (no button inside) "Member" (none)
+ex.project-workspace-panels: 0 button element(s) drawn; source lists 3
+      source only: tabs-trigger (no button inside) "Overview" (none)
+      source only: tabs-trigger (no button inside) "Activity" (none)
+      source only: tabs-trigger (no button inside) "Access" (none)
+ex.docs-article-trail: not emitted (Not emitted: component 'breadcrumb' is a declared casualty (cannot-rep)
+ex.usage-help-affordances: not emitted (Not emitted: component 'tooltip' is a declared casualty (cannot-repres)
+ex.customer-context-sheet: 1 button element(s) drawn; source lists 2
+   ok "Open full profile"            source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high  [wireframe]
+      source only: sheet-trigger "Customer context" outline
+ex.import-run-status: 2 button element(s) drawn; source lists 3
+   ok "Pause import"                 source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Retry rejected rows"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      source only: button "Download error report" outline size=sm
+
+=== A2UI 1.0, light (canvas data-mode: light); tokens: primary #18181b secondary #f4f4f5 destructive #e7000b background #ffffff foreground #09090b card #ffffff input #e4e4e7
+ex.delete-account-confirmation: 3 button element(s) drawn; source lists 3
+   ok "Delete account"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Cancel"                       source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #f1f1f1 on #ffffff   19.9:1  36px high
+   ok "Delete account"               source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.delete-project-confirmation: 4 button element(s) drawn; source lists 4
+   ok "Cancel"                       source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project"               source: alert-dialog-trigger / destructive           painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #ffffff   4.57:1  36px high
+   ok "Keep project"                 source: alert-dialog-cancel / outline                painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Delete project and all data"  source: alert-dialog-action / destructive            painted: destructive            fill #e7000b ink #fafafa edge #e7000b on #f1f1f1   4.57:1  36px high
+ex.workspace-members-directory: not emitted (Not emitted: component 'pagination' is a declared casualty (cannot-rep)
+ex.expense-report-form: 5 button element(s) drawn; source lists 2
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #5e5e60 edge #18181b on #ffffff   6.47:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #ffffff edge #18181b on #ffffff      1:1  16px high
+   ok "Save draft"                   source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Submit for approval"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+ex.notification-preferences: 7 button element(s) drawn; source lists 1
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: default                fill #18181b ink #ffffff edge #f7f7f7 on #ffffff  17.72:1  20px high
+      ""                             source: (no source button of that name)              painted: other                  fill #e4e4e7 ink #ffffff edge #e6e6e8 on #ffffff   1.27:1  20px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+      ""                             source: (no source button of that name)              painted: outline                fill #ffffff ink #fefefe edge #eeeeee on #ffffff   1.01:1  16px high
+   ok "Restore defaults"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+ex.order-detail-summary: 2 button element(s) drawn; source lists 2
+   ok "Download invoice"             source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Start a return"               source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high
+ex.invite-teammates-dialog: 3 button element(s) drawn; source lists 3
+   ok "Invite people"                source: dialog-trigger / default                     painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      "Cancel"                       source: (no source button of that name)              painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Send invitations"             source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #f1f1f1  16.97:1  36px high
+      source only: select-trigger (no button inside) "Member" (none)
+ex.project-workspace-panels: 0 button element(s) drawn; source lists 3
+      source only: tabs-trigger (no button inside) "Overview" (none)
+      source only: tabs-trigger (no button inside) "Activity" (none)
+      source only: tabs-trigger (no button inside) "Access" (none)
+ex.docs-article-trail: not emitted (Not emitted: component 'breadcrumb' is a declared casualty (cannot-rep)
+ex.usage-help-affordances: not emitted (Not emitted: component 'tooltip' is a declared casualty (cannot-repres)
+ex.customer-context-sheet: 1 button element(s) drawn; source lists 2
+   ok "Open full profile"            source: button / secondary                           painted: secondary              fill #f4f4f5 ink #18181b edge #f4f4f5 on #ffffff  16.12:1  36px high  [wireframe]
+      source only: sheet-trigger "Customer context" outline
+ex.import-run-status: 2 button element(s) drawn; source lists 3
+   ok "Pause import"                 source: button / outline                             painted: outline                fill #ffffff ink #09090b edge #e4e4e7 on #ffffff   19.9:1  36px high
+   ok "Retry rejected rows"          source: button / default                             painted: default                fill #18181b ink #fafafa edge #18181b on #ffffff  16.97:1  36px high
+      source only: button "Download error report" outline size=sm
+
+rows with a source button: 68; painted as the source says: 68; not: 0

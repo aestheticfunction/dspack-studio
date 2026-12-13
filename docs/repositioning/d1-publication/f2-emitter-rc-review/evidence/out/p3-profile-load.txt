@@ -1,0 +1,87 @@
+== (a) 0.10.0: the F2 profile itself
+   ok   loads, derives a catalog, and emits: confirmVariant undefined, triggerVariant "primary" (the surface has no confirm action and states nothing)
+
+== (a) 0.10.0: defects that must be refused before any surface
+   ok   E1's withdrawn spelling, sub(alert-dialog-action).props.variant
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/from/0: must match pattern "^(self\.text|self\.props\.[A-Za-z][A-Za-z0-9]*|sub\([a-z][a-z0-9-]*(\|[a-z][a-z0-9-]*)*\)\.(text|label|firstT
+   ok   requires on the trigger's label read
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/6/requires: requires applies only to a self.props read (self.props.<prop> with valueMap, default or requires); sub(<id>).l
+   ok   requires on a text route
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/0/requires: requires applies only to a self.props read (self.props.<prop> with valueMap, default or requires); sub(<id>).l
+   ok   requires naming a sub-component alert-dialog does not declare (dialog-footer)
+        0.10.0: refused at contract: ProfileContractError: profile does not fit this contract (1 issue): /components/1/surface: requires names 'dialog-footer', which is not a declared sub-component of 'alert-dialog' (declared subs: alert-dialog-trigger, alert-dialog-content, alert-dialog-
+   ok   requires naming a component, not a sub-component (button)
+        0.10.0: refused at contract: ProfileContractError: profile does not fit this contract (1 issue): /components/1/surface: requires names 'button', which is not a declared sub-component of 'alert-dialog' (declared subs: alert-dialog-trigger, alert-dialog-content, alert-dialog-header,
+   ok   requires not spelled sub(<id>): 'alert-dialog-action'
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/requires: must match pattern "^sub\([a-z][a-z0-9-]*(\|[a-z][a-z0-9-]*)*\)$"
+   ok   requires not spelled sub(<id>): 'sub()'
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/requires: must match pattern "^sub\([a-z][a-z0-9-]*(\|[a-z][a-z0-9-]*)*\)$"
+   ok   requires as a list
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/requires: must be string
+   ok   requires as true
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/requires: must be string
+   ok   a value map entry outside the six (default → 'filled')
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/7/valueMap/default: valueMap maps 'default' to 'filled', which is not in 'confirmVariant''s vocabulary (primary, secondary
+   ok   a default outside the six ('filled')
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/7/default: default 'filled' is not in 'confirmVariant''s vocabulary (primary, secondary, outline, destructive, ghost, link
+   ok   a default that is not a string (true)
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/default: must be string
+   ok   a value map entry that is not a string
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/valueMap/default: must be string
+   ok   an empty value map
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7/valueMap: must NOT have fewer than 1 properties
+   ok   a value map that leaves the contract's 'default' untranslated
+        0.10.0: refused at contract: ProfileContractError: profile does not fit this contract (1 issue): /components/1/surface: the contract allows alert-dialog.actionVariant to be 'default', which the route's value map does not translate and is outside 'confirmVariant''s vocabulary (prim
+   ok   the destination not closed (confirmVariant declared as a plain string)
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/7/to: valueMap, default and requires need a destination with a closed vocabulary; 'confirmVariant' declares no enum (struc
+   ok   the destination bindable (confirmVariant declared DynamicString)
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/7/to: valueMap, default and requires need a destination with a closed vocabulary; 'confirmVariant' declares no enum (struc
+   ok   the destination not declared at all
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (2 issues): /components/1/surface/routes/7/to: destination 'confirmVariant' is not declared by this plan (declare it in structural or map a prop onto it; inventin
+   ok   a property the contract's alert-dialog does not declare (self.props.emphasis)
+        0.10.0: refused at contract: ProfileContractError: profile does not fit this contract (1 issue): /components/1/surface: self.props.emphasis reads a prop 'alert-dialog' does not declare in this contract, and it is not a same-named structural passthrough
+   ok   the contract without actionVariant (today's contract) and F2's profile
+        0.10.0: refused at contract: ProfileContractError: profile does not fit this contract (1 issue): /components/1/surface: self.props.actionVariant reads a prop 'alert-dialog' does not declare in this contract, and it is not a same-named structural passthrough
+   ok   two selectors on the mapped read
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/7/from: a property read takes exactly one selector; it has no fallback chain
+   ok   a value map on a text route
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/0: valueMap, default and requires apply only to a property read: self.props.<prop>, or sub(<id>).label.props.<prop>
+   ok   two routes writing confirmVariant
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (surface syntax) (1 issue): /components/1/surface/routes/8/to: destination 'confirmVariant' is already claimed in the same write phase by routes/7; two same-phase writers would be
+
+== (a) 0.10.0: misspelled or unknown route fields must not be silently ignored
+   ok   'require' for requires
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+   ok   'requries' for requires
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+   ok   'Requires' (capital)
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+   ok   'valuemap' for valueMap
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+   ok   'defaultValue' for default
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+   ok   an extra unknown field 'when'
+        0.10.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/7: must NOT have additional properties
+
+== (a) 0.10.0: what happens when the profile omits requires (the profile author's choice, shown for the record)
+   requires omitted: confirmVariant "primary", triggerVariant "primary" (the surface has no confirm action and states nothing)
+   default omitted: confirmVariant undefined, triggerVariant "primary" (the surface has no confirm action and states nothing)
+
+== (b) the published 0.9.0 against profiles that use a new route feature
+   ok   F2's whole profile
+        0.9.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (9 issues): /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/
+   ok   only the trigger's label read (E2), no map
+        0.9.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/6/from/0: must match pattern "^(self\.text|self\.props\.[A-Za-z][A-Za-z0-9]*|sub\([a-z][a-z0-9-]*(\|[a-z][a-z0-9-]*)*\)\.(text|label|firstT
+   ok   only a value map on a self.props route
+        0.9.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/6: must NOT have additional properties
+   ok   only a default on a self.props route
+        0.9.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/6: must NOT have additional properties
+   ok   only requires on a self.props route
+        0.9.0: refused at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/6: must NOT have additional properties
+   For comparison, what 0.9.0 does with the parts of F2 that need no release:
+   ok   the Button's six values alone (profile-only)
+        0.9.0: ACCEPTED; confirmVariant undefined, triggerVariant undefined (the surface has no confirm action and states nothing)
+   ok   a bare self.props.actionVariant route with no new field (0.9.0 reads it verbatim, unmapped)
+        0.9.0: ACCEPTED; confirmVariant undefined, triggerVariant undefined (the surface has no confirm action and states nothing)
+
+checks failed: 0

@@ -1,0 +1,2 @@
+Files dspack-gen/CHANGELOG.md and <scratch>/f2/g1/pack/x/package/CHANGELOG.md differ
+Files dspack-gen/package.json and <scratch>/f2/g1/pack/x/package/package.json differ

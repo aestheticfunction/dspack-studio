@@ -1,0 +1,59 @@
+### out: A = S3 baseline (c1723ae, generator 0.5.0 + its emitter 0.7.0), B = S2 (c1723ae + packed generator 0.7.1)
+A s3/apps/composer/out: 30 files, 3896596 bytes
+B s2/apps/composer/out: 30 files, 3815494 bytes   (B - A = -81102)
+byte-identical files: 21; differing name groups: 10
+       0  404.html   (1 file(s) 10065 B -> 1 file(s) 10065 B)
+       0  _next/static/chunks/414-HASH.js   (1 file(s) 692314 B -> 1 file(s) 692314 B)
+ 1810550  _next/static/chunks/517-HASH.js   (0 file(s) 0 B -> 1 file(s) 1810550 B)
+-1891648  _next/static/chunks/552-HASH.js   (1 file(s) 1891648 B -> 0 file(s) 0 B)
+       0  _next/static/chunks/app/layout-HASH.js   (1 file(s) 1345 B -> 1 file(s) 1345 B)
+       0  _next/static/chunks/app/page-HASH.js   (1 file(s) 3559 B -> 1 file(s) 3559 B)
+      -4  _next/static/chunks/main-app-HASH.js   (1 file(s) 530 B -> 1 file(s) 526 B)
+       0  _next/static/chunks/webpack-HASH.js   (1 file(s) 3587 B -> 1 file(s) 3587 B)
+       0  index.html   (1 file(s) 7891 B -> 1 file(s) 7891 B)
+       0  index.txt   (1 file(s) 4507 B -> 1 file(s) 4507 B)
+
+### out-experimental: A = S3 baseline (c1723ae, generator 0.5.0 + its emitter 0.7.0), B = S2 (c1723ae + packed generator 0.7.1)
+A s3/apps/composer/out-experimental: 57 files, 5556346 bytes
+B s2/apps/composer/out-experimental: 57 files, 5475244 bytes   (B - A = -81102)
+byte-identical files: 44; differing name groups: 14
+       0  404.html   (1 file(s) 10065 B -> 1 file(s) 10065 B)
+       0  _next/static/chunks/146-HASH.js   (1 file(s) 10090 B -> 1 file(s) 10090 B)
+       0  _next/static/chunks/176-HASH.js   (1 file(s) 709265 B -> 1 file(s) 709265 B)
+       0  _next/static/chunks/37-HASH.js   (1 file(s) 35469 B -> 1 file(s) 35469 B)
+       0  _next/static/chunks/373-HASH.js   (1 file(s) 62479 B -> 1 file(s) 62479 B)
+ 1810856  _next/static/chunks/517-HASH.js   (0 file(s) 0 B -> 1 file(s) 1810856 B)
+-1891954  _next/static/chunks/552-HASH.js   (1 file(s) 1891954 B -> 0 file(s) 0 B)
+       0  _next/static/chunks/822-HASH.js   (1 file(s) 270280 B -> 1 file(s) 270280 B)
+       0  _next/static/chunks/app/layout-HASH.js   (1 file(s) 1345 B -> 1 file(s) 1345 B)
+       0  _next/static/chunks/app/page-HASH.js   (1 file(s) 3559 B -> 1 file(s) 3559 B)
+      -4  _next/static/chunks/main-app-HASH.js   (1 file(s) 530 B -> 1 file(s) 526 B)
+       0  _next/static/chunks/webpack-HASH.js   (1 file(s) 5457 B -> 1 file(s) 5457 B)
+       0  index.html   (1 file(s) 7891 B -> 1 file(s) 7891 B)
+       0  index.txt   (1 file(s) 4507 B -> 1 file(s) 4507 B)
+
+s3  "is not a selector"    0
+s3  "ProfileParseError"    0
+s3  "instancesGated"       0
+s3  "actionVariant"        0
+s3  "valueMap"             0
+s2  "is not a selector"    0
+s2  "ProfileParseError"    0
+s2  "instancesGated"       0
+s2  "actionVariant"        0
+s2  "valueMap"             0
+
+### marker strings across every chunk of the default artifact (count of occurrences, file)
+s3  "is not a selector"         2  552.756b10f0e236a0f7.js (1891648 B)
+s3  "instancesGated"            3  414.e954bd512a0ad450.js (692314 B)
+s3  "valueMap"                 10  414.e954bd512a0ad450.js (692314 B)
+s3  "valueMap"                 68  552.756b10f0e236a0f7.js (1891648 B)
+s3  "failed-lint-exhausted"     2  414.e954bd512a0ad450.js (692314 B)
+s3  "failed-lint-exhausted"     1  552.756b10f0e236a0f7.js (1891648 B)
+s2  "is not a selector"         1  517.362052ba4a44cad2.js (1810550 B)
+s2  "instancesGated"            3  414.528a893f3088c352.js (692314 B)
+s2  "instancesGated"            1  517.362052ba4a44cad2.js (1810550 B)
+s2  "valueMap"                 10  414.528a893f3088c352.js (692314 B)
+s2  "valueMap"                 49  517.362052ba4a44cad2.js (1810550 B)
+s2  "failed-lint-exhausted"     2  414.528a893f3088c352.js (692314 B)
+s2  "failed-lint-exhausted"     1  517.362052ba4a44cad2.js (1810550 B)

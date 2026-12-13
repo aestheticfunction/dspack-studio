@@ -1,0 +1,929 @@
+Scope: 8 of 20 workspace projects
+packages/composer-core test$ vitest run
+packages/contracts test$ vitest run --passWithNoTests
+packages/shadcn-renderers test$ vitest run
+packages/composer-core test:  RUN  v3.2.7 /home/user/v5/packages/composer-core
+packages/contracts test:  RUN  v3.2.7 /home/user/v5/packages/contracts
+packages/shadcn-renderers test:  RUN  v3.2.7 /home/user/v5/packages/shadcn-renderers
+packages/contracts test:  ✓ src/astryx-profile-sync.test.ts (2 tests) 83ms
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/contracts test:    Start at  12:17:08
+packages/contracts test:    Duration  749ms (transform 119ms, setup 0ms, collect 176ms, tests 83ms, environment 0ms, prepare 170ms)
+packages/shadcn-renderers test: stderr | src/spinner-skeleton.test.tsx
+packages/shadcn-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+packages/shadcn-renderers test: stderr | src/shadcn-v3-surface.test.tsx
+packages/shadcn-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+packages/shadcn-renderers test: stderr | src/emitted-prop-parity.test.tsx
+packages/shadcn-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+packages/contracts test: Done
+packages/shadcn-renderers test:  ✓ src/spinner-skeleton.test.tsx (7 tests) 50ms
+packages/shadcn-renderers test:  ✓ src/shadcn-v3-surface.test.tsx (23 tests) 166ms
+packages/shadcn-renderers test:  ✓ src/emitted-prop-parity.test.tsx (13 tests) 367ms
+packages/shadcn-renderers test: stderr | src/dialog-render.test.tsx
+packages/shadcn-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+packages/shadcn-renderers test:  ✓ src/dialog-render.test.tsx (4 tests) 13ms
+packages/shadcn-renderers test: stderr | src/registry-parity.test.ts
+packages/shadcn-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+packages/shadcn-renderers test:  ✓ src/registry-parity.test.ts (4 tests) 9ms
+packages/shadcn-renderers test:  Test Files  5 passed (5)
+packages/shadcn-renderers test:       Tests  51 passed (51)
+packages/shadcn-renderers test:    Start at  12:17:08
+packages/shadcn-renderers test:    Duration  2.33s (transform 526ms, setup 0ms, collect 3.49s, tests 604ms, environment 1ms, prepare 684ms)
+packages/shadcn-renderers test: Done
+packages/composer-core test:  ✓ src/compositions/instantiate.test.ts (26 tests) 4539ms
+packages/composer-core test:    ✓ cached A gates > agree with dspack-emit's validateCatalog on every data set and on mutations of each, version by version  3233ms
+packages/composer-core test:    ✓ cached A gates > agree with dspack-emit's validateCatalog on 1.0 instances, checked as the 1.0 envelope composes them  315ms
+packages/composer-core test:  ✓ src/compositions/shared-gates.test.ts (11 tests) 5615ms
+packages/composer-core test:    ✓ one gate preparation shared by both governors > both governors use the one preparation: the same frozen catalog objects  983ms
+packages/composer-core test:    ✓ one gate preparation shared by both governors > compiles once: two governors from one preparation generate no code; independently they compile it all twice  836ms
+packages/composer-core test:    ✓ one gate preparation shared by both governors > gives identical checks, scenarios, reasons, pins and messages to independent governors, at both A2UI versions  753ms
+packages/composer-core test:    ✓ one gate preparation shared by both governors > a lazy shared preparation compiles each validator once, on first use, for both governors  301ms
+packages/composer-core test:    ✓ a preparation is used only where it was made for > refuses a preparation made for another contract, profile, toolchain, set of versions or compile mode  734ms
+packages/composer-core test:    ✓ a preparation is used only where it was made for > a governor of another contract never uses the wrong validators: its own preparation decides, as an independent one does  751ms
+packages/composer-core test:    ✓ nothing passes between governors through what they share > interleaved gating through both governors reports exactly what independent governors report, and earlier results never change  483ms
+packages/composer-core test:    ✓ nothing passes between governors through what they share > a report holds no reference to anything shared: changing it changes nothing for the next  302ms
+packages/composer-core test:  ✓ src/prepared/prepared.test.ts (15 tests) 6418ms
+packages/composer-core test:    ✓ built at build time, reproducibly > gives byte-identical artifacts and locks from identical inputs  1065ms
+packages/composer-core test:    ✓ built at build time, reproducibly > the artifact holds catalogs, companions, gate results and validator code, and no hash of itself or authorization state  355ms
+packages/composer-core test:    ✓ built at build time, reproducibly > a different input gives a different artifact: contract, profile, toolchain or versions  1105ms
+packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > under the same effective toolchain, every check, scenario, reason, pin and message is identical, at both A2UI versions  798ms
+packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > against a browser's governors, only the toolchain pin differs, by design: the server's toolchain names the artifact  605ms
+packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > malformed instances are refused exactly as the runtime preparation refuses them  415ms
+packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > a validator that cannot compile refuses where it is first used, with the same message, built or at runtime  541ms
+packages/composer-core test:  ✓ src/compositions/compile.test.ts (6 tests) 2672ms
+packages/composer-core test:    ✓ createGovernor compile option (S1a) > gives identical checks, scenarios, reasons, pins and messages, eager or lazy, at both A2UI versions  1087ms
+packages/composer-core test:    ✓ createGovernor compile option (S1a) > an eager governor generates no code once created; a lazy one does, on first use  749ms
+packages/composer-core test:    ✓ createGovernor compile option (S1a) > a validator that cannot compile fails where it is first used, with the same refusal, eager or lazy  686ms
+packages/composer-core test:  ✓ src/compositions/acceptance.test.ts (149 tests) 2067ms
+packages/composer-core test:  ✓ src/compositions/hardening.test.ts (30 tests) 1338ms
+packages/composer-core test:    ✓ L4: approval integrity, checked synchronously > an action right after approval is judged on current pins, with no window of stale state  411ms
+packages/composer-core test:  ✓ src/compositions/messages.test.ts (87 tests) 876ms
+packages/composer-core test:  ✓ src/compositions/corrections.test.ts (8 tests) 1105ms
+packages/composer-core test:    ✓ H1: a surface governed under earlier rules does not run again after a re-approval > refuses an action on the old surface until it is replaced  371ms
+packages/composer-core test:  ✓ src/blocks/actions.test.ts (43 tests) 1184ms
+packages/composer-core test:    ✓ H1 counts the names a call can reach, no more > shadcn-v3: on the shipped auth-form, H1's names are exactly what the real expander and emitter dispatch over every call  466ms
+packages/composer-core test:  ✓ src/compositions/versions.test.ts (16 tests) 869ms
+packages/composer-core test:  ✓ src/compositions/p2b-review.test.ts (10 tests) 767ms
+packages/composer-core test:  ✓ src/compositions/host.test.ts (19 tests) 1004ms
+packages/composer-core test:  ✓ src/compositions/p2b.test.ts (13 tests) 743ms
+packages/composer-core test:  ✓ src/compositions/v1_0.test.ts (5 tests) 714ms
+packages/composer-core test:  ✓ src/emit.test.ts (5 tests) 619ms
+packages/composer-core test:  ✓ src/compositions/withdrawal.test.ts (3 tests) 641ms
+packages/composer-core test:  ✓ src/compositions/template.test.ts (8 tests) 328ms
+packages/composer-core test:  ✓ src/compositions/transitions.test.ts (9 tests) 438ms
+packages/composer-core test:  ✓ src/compositions/structure.test.ts (7 tests) 333ms
+packages/composer-core test:  ✓ src/authority/authority.test.ts (8 tests) 398ms
+packages/composer-core test:    ✓ findings are codes (S1a) > without the packaged approval, an approved packaged version whose checks pass is not eligible: a person must approve it  369ms
+packages/composer-core test:  ✓ src/compositions/promotion.test.ts (9 tests) 358ms
+packages/composer-core test:  ✓ src/compositions/states.test.ts (9 tests) 349ms
+packages/composer-core test:  ✓ src/blocks/blocks-schema.test.ts (24 tests) 149ms
+packages/composer-core test:  ✓ src/blocks/load.test.ts (17 tests) 325ms
+packages/composer-core test:  ✓ src/blocks/eligibility.test.ts (15 tests) 178ms
+packages/composer-core test:  ✓ src/blocks/manifest-context.test.ts (2 tests) 92ms
+packages/composer-core test:  ✓ src/blocks/manifest.test.ts (42 tests) 44ms
+packages/composer-core test:  ✓ src/compositions/load.test.ts (17 tests) 96ms
+packages/composer-core test:  ✓ src/blocks/encoding.test.ts (7 tests) 82ms
+packages/composer-core test:  ✓ src/blocks/receipts.test.ts (24 tests) 36ms
+packages/composer-core test:  ✓ src/composer-core.test.ts (77 tests) 38ms
+packages/composer-core test:  ✓ src/blocks/provenance-verdict.test.ts (23 tests) 30ms
+packages/composer-core test:  ✓ src/blocks/phase.test.ts (30 tests) 30ms
+packages/composer-core test:  ✓ src/blocks/trace.test.ts (3 tests) 15ms
+packages/composer-core test:  ✓ src/example-source.test.ts (48 tests) 19ms
+packages/composer-core test:  ✓ src/usage.test.ts (22 tests) 16ms
+packages/composer-core test:  ✓ src/blocks/provenance.test.ts (11 tests) 14ms
+packages/composer-core test:  ✓ src/flow-plan.test.ts (14 tests) 9ms
+packages/composer-core test:  ✓ src/blocks/expand.test.ts (30 tests) 19ms
+packages/composer-core test:  ✓ src/replay-attribution.test.ts (15 tests) 8ms
+packages/composer-core test:  ✓ src/blocks/select.test.ts (14 tests) 8ms
+packages/composer-core test:  ✓ src/tasks/tasks.test.ts (3 tests) 16ms
+packages/composer-core test:  ✓ src/blocks/refine.test.ts (7 tests) 16ms
+packages/composer-core test:  ✓ src/flows.test.ts (17 tests) 9ms
+packages/composer-core test:  ✓ src/diagnostics.test.ts (7 tests) 9ms
+packages/composer-core test:  ✓ src/plan.test.ts (11 tests) 8ms
+packages/composer-core test:  ✓ src/scripted-marker.test.ts (6 tests) 4ms
+packages/composer-core test:  ✓ src/blocks/beta.test.ts (29 tests) 4ms
+packages/composer-core test:  ✓ src/corpus-pin.test.ts (2 tests) 2ms
+packages/composer-core test:  ✓ src/protocol.test.ts (4 tests) 3ms
+packages/composer-core test:  ✓ src/a2ui-versions-consistency.test.ts (2 tests) 2ms
+packages/composer-core test:  Test Files  51 passed (51)
+packages/composer-core test:       Tests  1019 passed (1019)
+packages/composer-core test:    Start at  12:17:08
+packages/composer-core test:    Duration  17.71s (transform 1.84s, setup 0ms, collect 7.93s, tests 34.65s, environment 8ms, prepare 3.37s)
+packages/composer-core test: Done
+packages/shadcn-form-renderers test$ vitest run
+apps/agent test$ vitest run
+apps/authority test$ node scripts/prepare-gates.mjs && vitest run
+packages/worker-runtime test$ node scripts/prepare-gates.mjs && vitest run
+packages/shadcn-form-renderers test:  RUN  v3.2.7 /home/user/v5/packages/shadcn-form-renderers
+apps/agent test:  RUN  v3.2.7 /home/user/v5/apps/agent
+packages/worker-runtime test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+apps/agent test:  ✓ src/scenarios/appointment-booking.test.ts (5 tests) 4ms
+packages/shadcn-form-renderers test: stderr | src/renders.test.tsx
+packages/shadcn-form-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/agent test:  ✓ src/scenarios/recipe-creator.test.ts (9 tests) 14ms
+packages/shadcn-form-renderers test: stderr | src/emitted-parity.test.tsx
+packages/shadcn-form-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+packages/shadcn-form-renderers test: stderr | src/registry.test.tsx
+packages/shadcn-form-renderers test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/authority test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+apps/agent test:  ✓ src/scenarios/booking-question.test.ts (6 tests) 4ms
+packages/shadcn-form-renderers test:  ✓ src/renders.test.tsx (13 tests) 75ms
+packages/worker-runtime test:  RUN  v3.2.7 /home/user/v5/packages/worker-runtime
+packages/shadcn-form-renderers test:  ✓ src/registry.test.tsx (5 tests) 23ms
+apps/authority test:  RUN  v3.2.7 /home/user/v5/apps/authority
+packages/shadcn-form-renderers test:  ✓ src/emitted-parity.test.tsx (12 tests) 270ms
+packages/shadcn-form-renderers test:  ✓ src/presentation.test.ts (5 tests) 3ms
+packages/shadcn-form-renderers test:  ✓ src/styles-parity.test.ts (2 tests) 13ms
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+packages/shadcn-form-renderers test:    Start at  12:17:26
+packages/shadcn-form-renderers test:    Duration  2.26s (transform 696ms, setup 0ms, collect 3.34s, tests 384ms, environment 1ms, prepare 716ms)
+packages/shadcn-form-renderers test: Done
+apps/authority test: (node:3335) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test: (node:3334) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-settlement.test.ts (24 tests) 6329ms
+apps/authority test:    ✓ B1: recovery between the steps > a crash after the intent was accepted, before the adapter: the alarm fences and finalizes, attributed to the person  958ms
+apps/authority test:    ✓ B1: recovery between the steps > a crash after the fence, before the finalization: the alarm fences again (idempotent) and finalizes once  519ms
+apps/authority test:    ✓ B1: recovery between the steps > an adapter that cannot be reached: the intent is accepted, reported pending, and completed later  453ms
+apps/authority test:    ✓ B1: recovery between the steps > an intent whose commitment reached a final outcome meanwhile is superseded, and changes nothing  522ms
+apps/authority test:  ✓ test/s3-mcp.test.ts (42 tests) 8585ms
+apps/authority test:    ✓ each tool is the HTTP route's operation > list_compositions, get_composition, list_tasks and check_task answer as the routes do, in each A2UI version  387ms
+apps/authority test:    ✓ standing at the transport > no credential, a malformed, unknown, expired or revoked one is 401 with WWW-Authenticate, in the same bytes  1857ms
+apps/authority test:    ✓ revocation applies to the next MCP request > a withdrawn version leaves list_compositions and check_task at the next call  451ms
+apps/authority test:    ✓ task readiness is current execution eligibility, the same over HTTP and MCP (S3 remediation) > precedence: a missing confirmation contract is named before a missing scope or a pending transition  660ms
+apps/authority test:  ✓ test/s2b-confirmation.test.ts (22 tests) 10269ms
+apps/authority test:    ✓ B2 over the real routes > a hotel reservation > the legitimate journey, in 0.9.1 and 1.0: every material detail is shown as text, and the adapter books exactly what was confirmed  359ms
+apps/authority test:    ✓ B2 over the real routes > a hotel reservation > a confirmation is this session's and this credential's: another session or credential cannot press it  514ms
+apps/authority test:    ✓ B2 over the real routes > an estimate's conversion > a project that was not the one reviewed, or not checked, or changed after its check, is refused  544ms
+apps/authority test:    ✓ B2 over the real routes > an estimate's conversion > the legitimate journey, in 0.9.1 and 1.0: every material detail is shown, and the adapter converts with exactly the checked project  812ms
+apps/authority test:    ✓ B2 in the object's storage > an adapter's success with any parameter other than the confirmed one is not this commitment's success  965ms
+apps/authority test:    ✓ B2 in the object's storage > completeness counts a success only when what was executed is what was confirmed  365ms
+apps/authority test:  ✓ test/lifecycle.test.ts (20 tests) 4302ms
+apps/authority test:    ✓ ID-3: project roles, each operation its own > each role can do exactly what it allows; a tenant admin cannot read, submit or validate without a role  741ms
+apps/agent test:  ✓ src/project.test.ts (46 tests) 17091ms
+apps/agent test:    ✓ rediscover > merges a real source change at ledger granularity: adds the new component, preserves enrichment  4500ms
+apps/agent test:    ✓ rediscover > skip-and-ask: a hand-deleted entry is never silently restored; tombstoning ends the asking  2987ms
+apps/agent test:    ✓ rediscover > restoredConflict: authored sub-component blocks re-add until the explicit restore-top-level intent  6928ms
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/agent test:    Start at  12:17:27
+apps/agent test:    Duration  20.15s (transform 1.02s, setup 0ms, collect 3.19s, tests 17.11s, environment 1ms, prepare 497ms)
+apps/agent test: Done
+apps/authority test:  ✓ test/s3-discovery.test.ts (20 tests) 8352ms
+apps/authority test:    ✓ standing: every discovery route needs a valid credential with the discover scope > no credential, a malformed, unknown or expired one is unauthenticated, in the same bytes  1809ms
+apps/authority test:    ✓ readiness codes > a capability step two compositions meet is ambiguous: none is chosen  485ms
+apps/authority test:    ✓ readiness codes > a step only a private-input version meets is private-input-unsupported; that version is never listed  316ms
+apps/authority test: stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed
+apps/authority test: {
+apps/authority test:  "1. dialog driven by other agent-controlled data (agentDialog, 0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "2. price per night and total swapped (swap, 0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "3. contradictory transaction statements (contradict, 0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "4. required tokens only in unrelated properties (unrelated, 0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "5. required values only in a placeholder (placeholder, 0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "6. no client row, masked by a coincidental token (noClient, 0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "1. dialog driven by other agent-controlled data (agentDialog, 1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "2. price per night and total swapped (swap, 1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "3. contradictory transaction statements (contradict, 1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "4. required tokens only in unrelated properties (unrelated, 1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "5. required values only in a placeholder (placeholder, 1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "6. no client row, masked by a coincidental token (noClient, 1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  }
+apps/authority test: }
+apps/authority test: stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version
+apps/authority test: {
+apps/authority test:  "hotel-results v6 (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "conversion-review v6 (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   }
+apps/authority test:  },
+apps/authority test:  "hotel-results v16, reserve bound to selection (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "another project's changed hotel-results v3 (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "hotel-results v6 (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "conversion-review v6 (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   }
+apps/authority test:  },
+apps/authority test:  "hotel-results v16, reserve bound to selection (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "another project's changed hotel-results v3 (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  }
+apps/authority test: }
+apps/authority test: stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > on the reviewed definition, the agent's other data, parameters or state cannot change or add to what is confirmed
+apps/authority test: {
+apps/authority test:  "selection naming another hotel (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "data",
+apps/authority test:      "code": "unexpected"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "confirmation with an added property (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "data"
+apps/authority test:   }
+apps/authority test:  },
+apps/authority test:  "parameters (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "data"
+apps/authority test:   }
+apps/authority test:  },
+apps/authority test:  "selection naming another hotel (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "data",
+apps/authority test:      "code": "unexpected"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "confirmation with an added property (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "data"
+apps/authority test:   }
+apps/authority test:  },
+apps/authority test:  "parameters (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "data"
+apps/authority test:   }
+apps/authority test:  }
+apps/authority test: }
+apps/authority test: stdout | test/s2b-contract.test.ts > Reviewed confirmation contracts over the real routes > a consequential action with no recognised contract executes nothing: a session opened without a task
+apps/authority test: {
+apps/authority test:  "no task (0.9.1)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  },
+apps/authority test:  "no task (1.0)": {
+apps/authority test:   "issue": {
+apps/authority test:    "code": "ineligible",
+apps/authority test:    "fields": [
+apps/authority test:     {
+apps/authority test:      "field": "reference",
+apps/authority test:      "code": "unknown"
+apps/authority test:     }
+apps/authority test:    ],
+apps/authority test:    "detail": {
+apps/authority test:     "reason": "contract"
+apps/authority test:    }
+apps/authority test:   },
+apps/authority test:   "commitments": 0
+apps/authority test:  }
+apps/authority test: }
+packages/worker-runtime test:  ✓ test/worker-runtime.test.ts (19 tests) 19415ms
+packages/worker-runtime test:    ✓ validators compiled at startup > startup-eager: every check identical to Node, and no code generated while serving  833ms
+packages/worker-runtime test:    ✓ validators compiled at startup > startup-par-eager: every check identical to Node, and no code generated while serving  1114ms
+packages/worker-runtime test:    ✓ validators compiled at startup > the representative authority startup, B1 (flags: none): identical to Node under the server's pins, server eligibility as in Node, no code generated while serving  992ms
+packages/worker-runtime test:    ✓ validators compiled at startup > the representative authority startup, B1 (flags: nodejs_compat): identical to Node under the server's pins, server eligibility as in Node, no code generated while serving  1149ms
+packages/worker-runtime test:    ✓ validators compiled at startup > B1 against the historical baseline: everything identical but the toolchain pin, which names the artifact, by design  538ms
+packages/worker-runtime test:    ✓ validators compiled at startup > the shared-preparation startup: identical to the historical baseline, no code generated while serving  1631ms
+packages/worker-runtime test:    ✓ validators compiled at startup > the original two-governor startup: identical to the historical baseline, no code generated while serving  1750ms
+packages/worker-runtime test:    ✓ the build-time preparation's integrity, in the Worker > is reproducible: built again from the same inputs, it is byte-identical to the bundled artifact and to its lock  888ms
+packages/worker-runtime test:    ✓ the build-time preparation's integrity, in the Worker > refuses to start with an altered artifact (validator code made to accept anything), and never compiles in its place  451ms
+packages/worker-runtime test:    ✓ the build-time preparation's integrity, in the Worker > refuses to start with an altered artifact (a catalog-gate failure added), and never compiles in its place  455ms
+packages/worker-runtime test:    ✓ the build-time preparation's integrity, in the Worker > refuses to start with an altered artifact (a catalog changed), and never compiles in its place  592ms
+packages/worker-runtime test:    ✓ compilation at startup, counted in the Worker > one shared preparation compiles once what two independent governors compile twice; B1 compiles none of it; nothing is compiled while serving  2851ms
+packages/worker-runtime test:    ✓ the probe's unchanged modes are refused (negative controls) > startup: lazily compiled validators are refused at the gates, so no check matches Node  723ms
+packages/worker-runtime test:    ✓ the probe's unchanged modes are refused (negative controls) > startup-par: lazily compiled validators are refused at the gates, so no check matches Node  664ms
+packages/worker-runtime test:    ✓ the comparison tells results apart (control) > a Worker built from another contract differs from the baseline, and equals Node under that contract  1271ms
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/worker-runtime test:    Start at  12:17:28
+packages/worker-runtime test:    Duration  21.45s (transform 548ms, setup 0ms, collect 1.53s, tests 19.41s, environment 0ms, prepare 129ms)
+packages/worker-runtime test: Done
+apps/authority test:  ✓ test/s2b-contract.test.ts (5 tests) 7555ms
+apps/authority test:    ✓ Reviewed confirmation contracts over the real routes > the six adversarial variants, governed and published, are refused when their confirmation is issued: nothing is accepted or executed  968ms
+apps/authority test:    ✓ Reviewed confirmation contracts over the real routes > a definition nobody reviewed cannot confirm: another version of the reviewed content, a changed action declaration, a changed definition under the reviewed id and version  834ms
+apps/authority test:    ✓ Reviewed confirmation contracts over the real routes > the legitimate journeys still complete in 0.9.1 and 1.0: hotel-results v3 and conversion-review v2, each confirmation showing every server value under its own label  441ms
+apps/authority test:  ✓ test/s2b-lifecycle.test.ts (14 tests) 7460ms
+apps/authority test:    ✓ expiry, and a real pending transition > a surface expires after its time, and a session after its own; reads of its records continue  2664ms
+apps/authority test:  ✓ test/credentials.test.ts (15 tests) 9756ms
+apps/authority test:    ✓ one answer for every unauthenticated agent request > expired, revoked and rotated-out credentials get the same answer, at the next request  1764ms
+apps/authority test:    ✓ rotation (O13): an overlap of at most seven days, never past the credential's expiry > the new secret works at once; the old one until its deadline, then never; the expiry does not move  2257ms
+apps/authority test:    ✓ rotation (O13): an overlap of at most seven days, never past the credential's expiry > an overlap longer than the credential has left ends with the credential; more than seven days is refused  1744ms
+apps/authority test:    ✓ the directory only routes: a delayed, failed or inconsistent locator delays, never grants > a credential whose locator has not been written cannot be used until it is; its revocation needs no locator at all  1314ms
+apps/authority test:    ✓ restart persistence > a live credential still authenticates after a restart; a revoked one stays revoked  423ms
+apps/authority test: (node:3890) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-alarm.test.ts (12 tests) 3013ms
+apps/authority test:    ✓ B3: an overlapping, stale attempt never overwrites a newer one (M6) > attempt 1 is held past its lease; attempt 2 claims the row; attempt 1's empty answer is ignored; attempt 2's success stands  435ms
+apps/authority test:    ✓ B3: a settlement intent is bounded too > an intent that never obtains evidence is closed with none after the attempts; the commitment is unchanged  1107ms
+apps/authority test:  ✓ test/races.test.ts (14 tests) 8513ms
+apps/authority test:    ✓ tenant-admin revocation and an in-flight role grant > grant first: it is ordered before the revocation, audited so, and x can grant nothing afterwards  330ms
+apps/authority test:    ✓ person disablement and an in-flight role grant to that person > disablement first: the grant, decided against the person as they were, is refused  350ms
+apps/authority test:    ✓ person disablement and an in-flight role grant to that person > grant first: the role stands, suspended while z is disabled, and usable again when z is enabled  313ms
+apps/authority test:    ✓ person disablement and an in-flight change by that person > disablement first: the change is refused at the object  372ms
+apps/authority test:    ✓ person disablement and an in-flight change by that person > change first: it stands, ordered before the fence  388ms
+apps/authority test:    ✓ an incomplete delivery: the documented window, and what bounds it (B2) > delivery incomplete: every in-flight request that read the directory before the removal can still commit, not just one  912ms
+apps/authority test:    ✓ an incomplete delivery: the documented window, and what bounds it (B2) > delivery complete: the same in-flight requests are all refused  520ms
+apps/authority test:    ✓ an incomplete delivery: the documented window, and what bounds it (B2) > the window at one project, and what closes it: the age bound, the next routed request, a repeated reduction  422ms
+apps/authority test:    ✓ an incomplete delivery: the documented window, and what bounds it (B2) > the age counts from before the directory read: a slow read cannot extend it (the review's P2)  2868ms
+apps/authority test: (node:4031) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/toolchain.test.ts (10 tests) 27074ms
+apps/authority test:    ✓ the required regression: A at epoch 1, B at epoch 2, A again at epoch 3 > an approval suspended by a transition is never revived by returning to the same build; a person approves again  6848ms
+apps/authority test:    ✓ around the regression > reapproval under B stands under B, and stops counting when the build returns to A; an inactive project learns the epoch on its next request  6414ms
+apps/authority test:    ✓ around the regression > after a restart, an object refuses an observation older than the epoch it has seen (a stale request, or an older directory read)  607ms
+apps/authority test:    ✓ the activation barrier, concurrent requests, and older or newer builds > an approval decided while a transition is pending, by a request that read the directory before it began, never counts after activation  4690ms
+apps/authority test:    ✓ the activation barrier, concurrent requests, and older or newer builds > an older build still running after activation refuses every project operation  761ms
+apps/authority test:    ✓ the activation barrier, concurrent requests, and older or newer builds > a request that read the directory before a transition to the same build is refused after it, by its age  2781ms
+apps/authority test:    ✓ the record itself, and failing closed > no toolchain epoch, or one naming another build, refuses every project operation and every tenant-level write that raises standing (S1c)  1442ms
+apps/authority test: (node:4074) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s3-core.test.ts (17 tests) 1171ms
+apps/authority test:  ✓ test/s2b-capacity.test.ts (8 tests) 6548ms
+apps/authority test:    ✓ 100 open commitments per project > the 100th is accepted, the 101st refused with nothing written; two at once for the last place: one; a settlement or a dispatch frees a place; an unknown outcome keeps it  3795ms
+apps/authority test:    ✓ 200 records of each kind per session > action records: the 200th is recorded, the 201st refused; the accepted commitment's outcome is still recorded and readable  1337ms
+apps/authority test:    ✓ 200 records of each kind per session > tool records: the 200th call is answered, the 201st refused with nothing written  451ms
+apps/authority test:    ✓ 200 records of each kind per session > surfaces: the 200th is issued, the next refused with nothing written  550ms
+apps/authority test:  ✓ test/s1c-transition.test.ts (10 tests) 14105ms
+apps/authority test:    ✓ build identity: derived, deterministic, and moved by any change to the decision logic > the same tree bundles to the same bytes and the same identity, which the bundle carries  596ms
+apps/authority test:    ✓ build identity: derived, deterministic, and moved by any change to the decision logic > an authorization-semantic change, or any other byte, cannot keep the identity  684ms
+apps/authority test:    ✓ build identity: derived, deterministic, and moved by any change to the decision logic > an engine with no source identity does not start; the Worker serves under the identity it computes  1215ms
+apps/authority test:    ✓ an epoch's bounds bind every Worker and object of its build > a Worker configured beyond its epoch's recorded bounds serves no project; an object configured beyond them refuses  992ms
+apps/authority test:    ✓ the barrier, the build policy, and publications across transitions > during a pending transition: no publication, issuance or rotation; revocations, audiences and the agent's whoami continue  2092ms
+apps/authority test:    ✓ the barrier, the build policy, and publications across transitions > a build the active epoch does not name refuses tenant-level writes that raise standing; reductions continue  1526ms
+apps/authority test:    ✓ the barrier, the build policy, and publications across transitions > a transition ends every publication made under the old epoch, and a rollback to the old build revives none  2783ms
+apps/authority test:  ✓ test/directory.test.ts (9 tests) 3355ms
+apps/authority test:    ✓ B4: a removed admin's in-flight directory operations (the review's P4), in both orders > removal first: every one of b's in-flight writes is refused, changes nothing, and is audited as refused  502ms
+apps/authority test:    ✓ B4: a removed admin's in-flight directory operations (the review's P4), in both orders > writes first: each of b's writes commits and is audited ok, then b's removal commits after them  458ms
+apps/authority test: (node:4205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/boundaries.test.ts (17 tests) 197ms
+apps/authority test:  ✓ test/immutability.test.ts (3 tests) 299ms
+apps/authority test:  ✓ test/publication.test.ts (11 tests) 3747ms
+apps/authority test:    ✓ AUTH-11: a publication ends for good > a publication's whole record survives a restart unchanged  398ms
+apps/authority test:    ✓ publication racing withdrawal, both orders, through the Worker > ends in one of the two recorded orders, never a third: a publication after the withdrawal is refused, one before it is ended by it  554ms
+apps/authority test:  ✓ test/s2b-evidence.test.ts (4 tests) 3754ms
+apps/authority test:    ✓ privacy: no client value, field name, issued literal, reason or tool free text is kept, logged or returned > canaries in every client-controlled position reach their paths and leave no trace  319ms
+apps/authority test:  ✓ test/identity.test.ts (26 tests) 9388ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > no DIRECTORY binding  363ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > no PROJECTS binding  340ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > nothing configured  382ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > no audience  475ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > an audience of the wrong shape  435ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > an issuer that is not https  359ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > a principal lifetime beyond its limit  413ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > a principal lifetime that is not a number  335ms
+apps/authority test:    ✓ ID-6: missing or malformed configuration, or a missing binding, refuses everything > a future tolerance beyond its limit  421ms
+apps/authority test:    ✓ N1: the trust root is the issuer's published keys, and nothing else > negative control: a key set supplied by configuration is not a trust root; a token signed by it is refused  864ms
+apps/authority test:    ✓ N1: the trust root is the issuer's published keys, and nothing else > fetches the issuer's keys once and keeps them; refuses every token when they cannot be fetched or read  3035ms
+apps/authority test: (node:4471) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s1c-transactions.test.ts (9 tests) 349ms
+apps/authority test: (node:4494) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-corrections.test.ts (10 tests) 532ms
+apps/authority test: (node:4523) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/privacy.test.ts (6 tests) 1495ms
+apps/authority test: (node:4560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-adapters.test.ts (11 tests) 20579ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > the same key never produces a second effect: invoked twice in turn, and twice at once  390ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > a crash before dispatch: the accepted commitment survives the restart and is dispatched once  1567ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > the effect, then a crash before it is recorded: after the lease, the key is asked first and nothing runs twice  2062ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > a lost answer: unknown, then reconciled by key  1395ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > an answer later than the timeout is not evidence of failure: unknown, then reconciled  1599ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > a late success: in progress at the adapter, unknown here, then succeeded when it finishes  2019ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > an answer about another entity is never success; the key's own record then settles it, and only that counts  1355ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > retry exhaustion: after eight attempts the row is dead, the commitment stays unknown, and the operation stays locked  1911ms
+apps/authority test:    ✓ a person's settlement needs the adapter's evidence > failed, with the fence's proof of no effect: the lock is released and a fresh attempt is accepted  1366ms
+apps/authority test:    ✓ a person's settlement needs the adapter's evidence > succeeded, with the adapter's success for the commitment's own entity  1320ms
+apps/authority test:    ✓ a person's settlement needs the adapter's evidence > a person's word alone never settles: no evidence changes nothing; a moved status, a final outcome, or no approver role is refused  2660ms
+apps/authority test:  ✓ test/storage.test.ts (7 tests) 3102ms
+apps/authority test:    ✓ the directory follows the object > a directory write that fails after the object's change delays only the index; the object still decides  1262ms
+apps/authority test:    ✓ AUTH-3 and ID-6: what was stored is re-checked, and an unknown schema refuses everything > a definition whose stored text no longer has its hash is neither validated nor approved  343ms
+apps/authority test: (node:4600) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test: (node:4620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-storage.test.ts (9 tests) 776ms
+apps/authority test:  ✓ test/s2b-identity.test.ts (6 tests) 10329ms
+apps/authority test:    ✓ an estimate's conversion: one operation per estimate > is SHA-256 of the scheme, the project, the kind and the estimate; while it is pending or unknown, no other protocol, session, surface, composition version or credential gets a second  1560ms
+apps/authority test:    ✓ an estimate's conversion: one operation per estimate > after it succeeded, a session that reviewed the estimate while it was still Approved is refused: durable protection, not only the business precondition  1504ms
+apps/authority test:    ✓ a hotel reservation: one operation per server-owned booking intent > the same details give the same intent to any session, credential or protocol; after success, a second reservation needs an explicit new intent  2663ms
+apps/authority test:    ✓ a hotel reservation: one operation per server-owned booking intent > a failure with proven no effect permits a fresh, explicitly confirmed attempt of the same operation: a new key, attempt 2  2576ms
+apps/authority test:  ✓ test/s2b-transactions.test.ts (13 tests) 1190ms
+apps/authority test:  ✓ test/s3-interop.test.ts (4 tests | 3 skipped) 222ms
+apps/authority test: (node:4673) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-contract-registry.test.ts (6 tests) 134ms
+apps/authority test: (node:4760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/transactions.test.ts (2 tests) 148ms
+apps/authority test:  ✓ test/s1c-privacy.test.ts (5 tests) 1821ms
+apps/authority test:  ✓ test/isolation.test.ts (7 tests) 2082ms
+apps/authority test: (node:4873) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-contract-core.test.ts (3 tests) 319ms
+apps/authority test:  ✓ test/s1c-units.test.ts (7 tests) 54ms
+apps/authority test:  ✓ test/s1c-index.test.ts (4 tests) 3240ms
+apps/authority test:    ✓ the role index > through the authority: grant, revoke, grant again, with the directory failing in between, ends as the object has it  1459ms
+apps/authority test:  ✓ test/s2b-journeys.test.ts (4 tests) 1893ms
+apps/authority test: (node:5003) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/authority test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/authority test:  ✓ test/s2b-epoch.test.ts (1 test) 216ms
+apps/authority test:  ✓ test/s2b-corrections-runtime.test.ts (1 test) 4245ms
+apps/authority test:    ✓ AG-UI: a lost confirmation answer, retried > the retry learns its own key and status in-stream; one commitment, one booking; another credential's session learns no key  2674ms
+apps/authority test:  ✓ test/s2b-alarm-runtime.test.ts (3 tests) 12404ms
+apps/authority test:    ✓ B3 in the Worker runtime: the project recovers on its own > p5 R2: the runtime is killed (SIGKILL) right after the acceptance's answer; after a restart, with no request to the project, the effect happens once  1197ms
+apps/authority test:    ✓ B3 in the Worker runtime: the project recovers on its own > p8: the first attempt reaches no adapter; the retry runs after its backoff with no request to the project  4158ms
+apps/authority test:    ✓ B3 in the Worker runtime: the project recovers on its own > p5 R4: an invalid execution setting with a row queued fails closed: nothing is sent and the runtime stays idle; a corrected setting resumes  5530ms
+apps/authority test:  Test Files  40 passed (40)
+apps/authority test:       Tests  418 passed | 3 skipped (421)
+apps/authority test:    Start at  12:17:28
+apps/authority test:    Duration  84.49s (transform 2.68s, setup 0ms, collect 24.00s, tests 208.90s, environment 6ms, prepare 2.61s)
+apps/authority test: Done
+apps/composer test$ node scripts/demo-assets.mjs && vitest run --passWithNoTests
+apps/composer test: [composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 382 findings
+apps/composer test: [composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+apps/composer test:  RUN  v3.2.7 /home/user/v5/apps/composer
+apps/composer test:  ✓ experimental/workspace/session.test.ts (50 tests) 8829ms
+apps/composer test:    ✓ declared-phrase matching (T1, decision J1) > returns what was not read, and the agent says it was not read  623ms
+apps/composer test:    ✓ read-only preflight (T2) > before a run: whether it can start, which composition blocks it and why, and where to fix it; records nothing  501ms
+apps/composer test:    ✓ the hotel journey, through one governed host > unexpected next data: shown as the data chooses, never as the intent says, compared with the intent, and said  428ms
+apps/composer test:    ✓ private values after accepted use (T6, decision J6) > a screen that stops being usable is remounted: withdrawn, waiting and completed screens get a new epoch and an inactive kind  303ms
+apps/composer test:    ✓ consequential actions, synthetic outcomes only > confirmed, pending, then succeeded: a completed record with the task's outcome; the negative tests go through the host and are refused  312ms
+apps/composer test:    ✓ consequential actions, synthetic outcomes only > a failed outcome: you can try again, on a new screen with a new key  428ms
+apps/composer test:    ✓ consequential actions, synthetic outcomes only > an unknown outcome waits and is reconciled; a pending one survives a reload settle-only and refuses a second reservation  658ms
+apps/composer test:    ✓ authorization throughout the session > stale authorization after a restoration elsewhere: this tab's approval predates it, so the session refuses  383ms
+apps/composer test:    ✓ what the agent says (T12) > across every path, no agent message names a key, a surface, a generation, a tool function or a camel-case identifier  1710ms
+apps/composer test:    ✓ sensitive data > the renderer's own action message, field by field (P2b review N6): a private value outside context is refused and kept nowhere; one in context reaches the step once  316ms
+apps/composer test: stderr | experimental/design-system/model.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ experimental/workspace/tasks.test.ts (21 tests) 9253ms
+apps/composer test:    ✓ the planner interface > a planner that proposes an undeclared step or a version the catalog does not hold is refused in a real run  966ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > a successful conversion: approved estimate reviewed, project configured, conversion confirmed and created; completed from evidence  634ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > an estimate that is not approved, or already converted, cannot be converted: the precondition is recorded and the task does not proceed  585ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > missing or invalid configuration: required fields refused by the host; a past date or an existing name refused by the tool  572ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > unexpected and unacceptable lookup data: shown as the data decides, or refused by the composition's own rules  622ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > cancellation before commitment: nothing is committed, the screen becomes a record, and the task reads cancelled  597ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > failed, pending and unknown outcomes: failed allows a new confirmation; pending and unknown wait; each reads as such  1016ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > withdrawal mid-session: nothing new runs; a completed outcome stays completed after a later withdrawal  925ms
+apps/composer test:    ✓ completeness: no false positives > every composition passes its design checks, yet a success for a different estimate does not complete the task  516ms
+apps/composer test:    ✓ completeness: no false positives > a commitment recovered from an earlier run, settled in this one, is not this run's evidence  747ms
+apps/composer test:    ✓ completeness: no false positives > a run started midway: its synthetic prerequisites are shown, never counted  600ms
+apps/composer test:    ✓ completeness: no false positives > the hotel task completes only on its reservation's success, correlated to the chosen hotel  310ms
+apps/composer test:    ✓ completeness: no false positives > the evaluator is read-only: evaluating changes nothing in the run or the trace  520ms
+apps/composer test:    ✓ no eligible composition for a capability step > the run stops at that step; the screen before it becomes a record; nothing is used in its place  394ms
+apps/composer test:  ✓ experimental/workspace/task-journeys.test.ts (29 tests) 10410ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-succeeds  614ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails-then-retries  342ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails  339ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-refused-by-rule  333ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-not-started  316ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-succeeds  639ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails-then-retries  507ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails  544ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-unknown  517ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-pending  526ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-wrong-entity  631ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-cancelled  554ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-not-approved  544ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-already-converted  515ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-invalid-project  507ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-lookup-unexpected  508ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-lookup-unacceptable  577ms
+apps/composer test:  ✓ experimental/workspace/discovery.test.ts (8 tests) 2553ms
+apps/composer test:    ✓ discovery > returns exactly the eligible approved versions; drafts and Hotel search v1 (asks for a private value) are excluded with their reasons; nothing is published  331ms
+apps/composer test:    ✓ discovery > a private field is described as private, never with a value  365ms
+apps/composer test:    ✓ discovery > an unresolved promoted composition is excluded; once resolved and approved it is discoverable  613ms
+apps/composer test:    ✓ discovery > intended transitions are exposed as intent; the simulated agent resolves deterministically, with no model  329ms
+apps/composer test: stderr | experimental/workspace/new-composition.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ experimental/shell/build-starters.test.ts (9 tests) 2276ms
+apps/composer test:    ✓ Build's screen starters (V4) > are drawable except where a component cannot be drawn yet: shadcn/ui's members directory and article trail  1397ms
+apps/composer test:    ✓ Build's journey starters (V4) > name only purposes the design system they were written for has, and are offered only there  837ms
+apps/composer test:  ✓ experimental/workspace/new-composition.test.ts (19 tests) 2026ms
+apps/composer test:    ✓ what each purpose asks for, and whether it can be completed here (D1.3a remediation, condition 1) > is truthful: a purpose offered as possible passes once what it needs is inserted, and one marked unavailable cannot be  405ms
+apps/composer test:  ✓ experimental/design-system/model.test.ts (18 tests) 5245ms
+apps/composer test:    ✓ V6c: specimens > every specimen passes the emission gates and the rules for every screen, or says why it is not drawn  2984ms
+apps/composer test:    ✓ V6c: specimens > a refused specimen says no specimen is shown, never that a component it can draw is not drawn  636ms
+apps/composer test:  ✓ experimental/workspace/withdrawal.test.ts (13 tests) 2440ms
+apps/composer test:    ✓ the race, failing-first > the old write lost a withdrawal: two tabs each wrote the localStorage record from their own copy  353ms
+apps/composer test:    ✓ restore > a failing check restores nothing; a restoration that cannot be recorded restores nothing  317ms
+apps/composer test:  ✓ experimental/workspace/safeguards-findings.test.ts (9 tests) 1845ms
+apps/composer test:    ✓ 1. legacy authorization migration > a migrated legacy withdrawal applies to its composition and version whatever the hash: a change in serialization cannot bypass it  327ms
+apps/composer test:    ✓ 2. restoration ordering > restored elsewhere: a withdrawal and restoration in another tab while this tab's checks ran refuses, and needs fresh checks  315ms
+apps/composer test:    ✓ 3. exact definition identity > two tabs approving different definitions as the same version: the second is refused, not written over the first  302ms
+apps/composer test:    ✓ 4. commitments across hosts > two independently created hosts (two tabs): an open commitment kept by one refuses a second in the other  346ms
+apps/composer test:    ✓ 4. commitments across hosts > a kept key is never accepted again, and a terminal outcome is never overwritten by another host  315ms
+apps/composer test:  ✓ experimental/workspace/commitments.test.ts (5 tests) 1730ms
+apps/composer test:    ✓ pending commitments > are kept before acceptance, with metadata only, bound to the exact version, definition and authorization generation  360ms
+apps/composer test:    ✓ pending commitments > after a reload, a pending commitment is re-attached settle-only: a second Reserve is refused as a duplicate, nothing is dispatched again  381ms
+apps/composer test:    ✓ pending commitments > after a withdrawal: no new consequential action; the earlier one can still be settled by its key; it is said to be accepted before the withdrawal; restoring re-dispatches nothing  493ms
+apps/composer test:    ✓ pending commitments > a kept entry for another definition under the same key is not re-attached  349ms
+apps/composer test:  ✓ lib/blocks-ratchet.test.mjs (22 tests) 1809ms
+apps/composer test:  ✓ experimental/workspace/authoring.test.ts (11 tests) 1686ms
+apps/composer test:    ✓ A3 and A4: checks and approval on this device > an edit invalidates the check; a stale pass never approves  375ms
+apps/composer test:  ✓ experimental/workspace/eligibility.test.ts (6 tests) 1575ms
+apps/composer test:    ✓ agent eligibility > Hotel results v1: approved, checked under the current rules, nothing withdrawn: eligible, and that is not publication  377ms
+apps/composer test:    ✓ agent eligibility > a rule change, an unavailable authority, a draft, an unresolved promotion or an unreached intended state each make it ineligible  310ms
+apps/composer test:  ✓ experimental/workspace/agent-interface.test.ts (1 test) 1213ms
+apps/composer test:    ✓ local read-only agent interface > an independent agent obtains exact versions, capabilities, task contracts and completeness; refusals hold; nothing private or authoritative leaks  1212ms
+apps/composer test:  ✓ experimental/workspace/storage.test.ts (20 tests) 1021ms
+apps/composer test:    ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  415ms
+apps/composer test:  ✓ experimental/workspace/template-editing.test.ts (12 tests) 1016ms
+apps/composer test:    ✓ content > a change to an element with an id applies in every state that shows it, previews through the pipeline, and leaves v1 alone  320ms
+apps/composer test:  ✓ experimental/blocks-runtime.test.ts (60 tests) 1012ms
+apps/composer test:  ✓ experimental/workspace/p2b-review.test.ts (13 tests) 951ms
+apps/composer test:  ✓ experimental/workspace/protocol-cases.test.ts (2 tests) 799ms
+apps/composer test:    ✓ protocol P0 cases > are what the governed pipeline emits now, and hold no private value  370ms
+apps/composer test:    ✓ protocol P0 cases > in A2UI 1.0: the same cases, surfaces and components, written in 1.0, holding no private value  428ms
+apps/composer test:  ✓ experimental/workspace/interaction.test.ts (9 tests) 844ms
+apps/composer test:    ✓ typed input > private means masked: marking a field private masks it in every state; the approved version's unmasked field blocks approval of its draft until masked  310ms
+apps/composer test:  ✓ app/hosted-build.test.ts (47 tests) 686ms
+apps/composer test:  ✓ experimental/workspace/first-run.test.ts (4 tests) 895ms
+apps/composer test:    ✓ the first run in the sample world > before anything is done: Reserve a hotel can start; Hotel search v1 is set aside for its private value  387ms
+apps/composer test:  ✓ app/validation.test.ts (4 tests) 623ms
+apps/composer test:  ✓ experimental/workspace/replay-v1_0.test.ts (2 tests) 585ms
+apps/composer test:    ✓ A2UI 1.0 replay fixtures > v1_0-hotel-journey: what the 1.0 pipeline delivers now, every delivery 1.0, no private value  354ms
+apps/composer test:  ✓ experimental/workspace/transitions.test.ts (3 tests) 737ms
+apps/composer test:    ✓ transition intent on this device > approval waits until every intended next state is reached by an example, even when the checks pass  376ms
+apps/composer test: stderr | experimental/workspace/version-boundaries.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ experimental/workspace/project-binding.test.ts (6 tests) 625ms
+apps/composer test:    ✓ bindings (D1.3a) > a shadcn composition is checked by shadcn's own rules and drawn from its own catalog  538ms
+apps/composer test:  ✓ worker/propose.test.mjs (65 tests) 563ms
+apps/composer test:  ✓ experimental/workspace/promotion.test.ts (7 tests) 510ms
+apps/composer test:    ✓ approval waits until every block action is resolved > is refused while an action is unmapped or an element is computed, even with passing checks, and allowed once resolved  386ms
+apps/composer test:  ✓ experimental/workspace/version-boundaries.test.ts (22 tests) 580ms
+apps/composer test:  ✓ lib/experimental-deploy.test.mjs (112 tests) 449ms
+apps/composer test: stderr | experimental/workspace/gallery.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ app/catalog-export.test.ts (4 tests) 402ms
+apps/composer test:  ✓ experimental/workspace/gallery.test.ts (6 tests) 353ms
+apps/composer test:    ✓ the Compositions gallery (V4) > says when the canvas draws part of a composition as a wireframe, read from the instance and the canvas's registry  349ms
+apps/composer test:  ✓ lib/experimental-guard.test.mjs (10 tests) 297ms
+apps/composer test:  ✓ experimental/workspace/appearance.test.ts (8 tests) 253ms
+apps/composer test:  ✓ lib/hosted-ai-safety.test.mjs (28 tests) 185ms
+apps/composer test:  ✓ experimental/workspace/sample-world.test.ts (10 tests) 168ms
+apps/composer test:  ✓ lib/blocks-phase.test.mjs (5 tests) 190ms
+apps/composer test:  ✓ app/project-portability.test.ts (10 tests) 115ms
+apps/composer test:  ✓ experimental/workspace/undo-history.test.ts (4 tests) 123ms
+apps/composer test:  ✓ worker/operator-log.test.mjs (37 tests) 91ms
+apps/composer test:  ✓ experimental/workspace/build-blocks.test.ts (5 tests) 109ms
+apps/composer test: stderr | experimental/workspace/honest-wireframe.test.tsx
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ app/model-context.test.ts (5 tests) 48ms
+apps/composer test: stderr | app/astryx-renderers-a11y.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ experimental/workspace/honest-wireframe.test.tsx (16 tests) 46ms
+apps/composer test: stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws the label as the card's visible name, and the checkbox keeps it as its accessible name
+apps/composer test: Each child in a list should have a unique "key" prop.
+apps/composer test: Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+apps/composer test: stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws no second name where a child already shows the same text
+apps/composer test: Each child in a list should have a unique "key" prop.
+apps/composer test: Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+apps/composer test:  ✓ app/astryx-renderers-a11y.test.ts (21 tests) 31ms
+apps/composer test:  ✓ experimental/workspace/runtime.test.ts (5 tests) 36ms
+apps/composer test: stderr | app/required-prop-consumption.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ lib/compositions-isolation.test.mjs (3 tests) 27ms
+apps/composer test:  ✓ experimental/shell/journeys/model.test.ts (44 tests) 19ms
+apps/composer test: stderr | experimental/workspace/registries.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ app/required-prop-consumption.test.ts (4 tests) 32ms
+apps/composer test:  ✓ experimental/workspace/connected/agents.test.ts (31 tests) 16ms
+apps/composer test:  ✓ experimental/workspace/context.test.ts (12 tests) 15ms
+apps/composer test:  ✓ experimental/workspace/registries.test.ts (9 tests) 17ms
+apps/composer test: stderr | experimental/workspace/protocol-canvas.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ worker/blocks-beta.test.mjs (46 tests) 25ms
+apps/composer test:  ✓ experimental/workspace/connected/connection.test.ts (26 tests) 15ms
+apps/composer test:  ✓ experimental/workspace/protocol-canvas.test.ts (2 tests) 21ms
+apps/composer test:  ✓ app/c5-isolation.test.ts (12 tests) 13ms
+apps/composer test:  ✓ experimental/workspace/completeness-owns.test.ts (7 tests) 14ms
+apps/composer test:  ✓ experimental/workspace/connected/model.test.ts (40 tests) 15ms
+apps/composer test:  ✓ experimental/shell/journeys/suggest.test.ts (39 tests) 11ms
+apps/composer test:  ✓ app/flows.test.ts (43 tests) 13ms
+apps/composer test:  ✓ app/p2b-isolation.test.ts (8 tests) 10ms
+apps/composer test:  ✓ lib/next-config.test.mjs (9 tests) 6ms
+apps/composer test:  ✓ experimental/workspace/project-records.test.ts (4 tests) 9ms
+apps/composer test:  ✓ experimental/shell/journeys/outliner.test.ts (15 tests) 7ms
+apps/composer test:  ✓ lib/crypto-shim.test.mjs (10 tests) 5ms
+apps/composer test:  ✓ app/surface-identity.test.ts (15 tests) 6ms
+apps/composer test: stderr | app/registries.test.ts
+apps/composer test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/composer test:  ✓ app/contract-enums.test.ts (10 tests) 7ms
+apps/composer test:  ✓ experimental/shell/journeys/place.test.ts (5 tests) 6ms
+apps/composer test:  ✓ app/save-outcome.test.ts (10 tests) 4ms
+apps/composer test:  ✓ app/registries.test.ts (10 tests) 7ms
+apps/composer test:  ✓ experimental/design-system/look.test.ts (25 tests) 5ms
+apps/composer test:  ✓ experimental/workspace/version-status.test.ts (17 tests) 6ms
+apps/composer test:  ✓ experimental/shell/focus-later.test.ts (10 tests) 4ms
+apps/composer test:  ✓ experimental/shell/journeys/names.test.ts (16 tests) 4ms
+apps/composer test:  ✓ experimental/workspace/presentation.test.ts (4 tests) 6ms
+apps/composer test:  ✓ experimental/shell/bar-model.test.ts (8 tests) 4ms
+apps/composer test:  ✓ app/block-provenance.test.ts (6 tests) 4ms
+apps/composer test:  ✓ experimental/shell/journeys/provenance.test.ts (7 tests) 3ms
+apps/composer test:  ✓ experimental/shell/notice-hold.test.ts (7 tests) 3ms
+apps/composer test:  ✓ experimental/shell/places.test.ts (5 tests) 3ms
+apps/composer test:  ✓ experimental/workspace/tasks-moved.test.ts (2 tests) 3ms
+apps/composer test:  ✓ lib/reference-sync.test.mjs (4 tests) 2ms
+apps/composer test:  ✓ experimental/workspace/icons.test.ts (2 tests) 3ms
+apps/composer test:  ✓ scripts/next-dev.test.mjs (5 tests) 4ms
+apps/composer test:  ✓ app/scenario-entry.test.ts (5 tests) 3ms
+apps/composer test:  Test Files  84 passed (84)
+apps/composer test:       Tests  1320 passed (1320)
+apps/composer test:    Start at  12:18:53
+apps/composer test:    Duration  32.98s (transform 2.74s, setup 0ms, collect 16.83s, tests 67.60s, environment 12ms, prepare 4.49s)
+apps/composer test: Done
+exit=0

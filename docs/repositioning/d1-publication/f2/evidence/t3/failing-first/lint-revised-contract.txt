@@ -1,0 +1,18 @@
+dspack-gen 0.5.0
+ex.delete-account-confirmation       pass=true errors=0 warnings=0 (as on main)
+ex.delete-project-confirmation       pass=true errors=0 warnings=0 (as on main)
+ex.support-ticket-queue              pass=true errors=0 warnings=0 (as on main)
+ex.workspace-members-directory       pass=true errors=0 warnings=0 (as on main)
+ex.expense-report-form               pass=true errors=0 warnings=0 (as on main)
+ex.notification-preferences          pass=true errors=0 warnings=0 (as on main)
+ex.order-detail-summary              pass=true errors=0 warnings=0 (as on main)
+ex.invite-teammates-dialog           pass=true errors=0 warnings=0 (as on main)
+ex.project-workspace-panels          pass=true errors=0 warnings=0 (as on main)
+ex.docs-article-trail                pass=true errors=0 warnings=0 (as on main)
+ex.usage-help-affordances            pass=true errors=0 warnings=0 (as on main)
+ex.customer-context-sheet            pass=true errors=0 warnings=0 (as on main)
+ex.import-run-status                 pass=true errors=0 warnings=0 (as on main)
+ex.orders-table-loading              pass=true errors=0 warnings=0 (as on main)
+control: actionVariant 'fancy'       pass=false errors=0 warnings=0 
+control: variant on the action       pass=false errors=0 warnings=0 
+ALL EXAMPLES LINT AS ON MAIN

@@ -1,0 +1,37 @@
+// Review probe fixture (temporary): the shipped shadcn/ui project plus my own examples.
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+const REFERENCE = fileURLToPath(new URL("../../apps/composer/shadcn-v3-project/", import.meta.url));
+export const SIX = ["default", "secondary", "outline", "destructive", "ghost", "link"] as const;
+export const nameOf = (v: string) => `${v[0]!.toUpperCase()}${v.slice(1)} button`;
+const six = () => SIX.map((variant) => ({ component: "button", props: { variant }, text: nameOf(variant) }));
+export const LONG = "Permanently delete this workspace, every project in it and all of its billing history";
+export function project(): Record<string, unknown> {
+  const contract = JSON.parse(readFileSync(`${REFERENCE}shadcn-ui.dspack.json`, "utf8")) as Record<string, any>;
+  const profile = JSON.parse(readFileSync(`${REFERENCE}shadcn-v3.profile.json`, "utf8"));
+  const copy = (id: string, as: string, name: string) => { const c = JSON.parse(JSON.stringify(contract.examples.find((e: any) => e.id === id))); c.id = as; c.name = name; return c; };
+  const find = (n: any, component: string): any => n.component === component ? n : (n.children ?? []).map((c: any) => find(c, component)).find(Boolean);
+  const page = copy("ex.expense-report-form", "ex.r25-page", "R25 six on a page");
+  page.surface.root.children = [...page.surface.root.children.filter((c: any) => c.component !== "button"), ...six()];
+  const card = copy("ex.order-detail-summary", "ex.r25-card", "R25 six on a card");
+  find(card.surface.root, "card-footer").children = six();
+  const dialog = copy("ex.invite-teammates-dialog", "ex.r25-dialog", "R25 six in a dialog");
+  const footer = find(dialog.surface.root, "dialog-footer");
+  footer.children = [...footer.children.filter((c: any) => c.component !== "button"), ...six()];
+  // A confirm with destructive wording and NO declared emphasis: must be drawn primary.
+  const undeclared = copy("ex.delete-account-confirmation", "ex.r25-undeclared", "R25 undeclared confirm");
+  const ad = find(undeclared.surface.root, "alert-dialog"); delete ad.props?.actionVariant; if (ad.props && !Object.keys(ad.props).length) delete ad.props;
+  find(undeclared.surface.root, "alert-dialog-action").text = "Delete everything";
+  // A confirm with neutral wording and a declared destructive emphasis: must be drawn destructive.
+  const declared = copy("ex.delete-account-confirmation", "ex.r25-declared", "R25 declared confirm");
+  find(declared.surface.root, "alert-dialog-action").text = "Continue";
+  // Each of the six as the confirm's declared emphasis is covered at the pipeline; here two more to look at.
+  const ghostConfirm = copy("ex.delete-account-confirmation", "ex.r25-link-confirm", "R25 link confirm");
+  if (!process.env.R25_MAIN) find(ghostConfirm.surface.root, "alert-dialog").props = { ...(find(ghostConfirm.surface.root, "alert-dialog").props ?? {}), actionVariant: "link" };
+  // Long labels on both actions of a confirmation, and on its trigger.
+  const long = copy("ex.delete-project-confirmation", "ex.r25-long", "R25 long labels");
+  find(long.surface.root, "alert-dialog-action").text = LONG;
+  find(long.surface.root, "alert-dialog-cancel").text = "Keep the workspace and everything in it exactly as it is today";
+  contract.examples = [...contract.examples, page, card, dialog, undeclared, declared, ghostConfirm, long];
+  return { composerProjectExport: "0.1", exportedAt: new Date(0).toISOString(), name: "R25 buttons", description: "Review probe.", previewRegistry: "shadcn", contract, profile };
+}

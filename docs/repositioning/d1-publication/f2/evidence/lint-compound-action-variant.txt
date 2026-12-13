@@ -1,0 +1,17 @@
+Output of lint-compound-action-variant.mjs, run from apps/authority at main 07b6cdf with the authority's pinned
+dspack-gen 0.5.0, the version composer-core and the authority resolve. Option L1 of decision F2-L: the confirm's emphasis
+declared as alert-dialog's actionVariant (a compound property), not on the alert-dialog-action sub-component.
+
+dspack-gen 0.5.0
+ex.delete-project-confirmation, unchanged, L1's contract: PASS
+ex.delete-project-confirmation, alert-dialog actionVariant "destructive", L1's contract: PASS [S1 PASS, S2 PASS, S3 PASS]
+ex.delete-project-confirmation, the same surface against today's contract (control): FAIL
+ex.delete-account-confirmation, unchanged, L1's contract: PASS
+ex.delete-account-confirmation, alert-dialog actionVariant "destructive", L1's contract: PASS [S1 PASS, S2 PASS, S3 PASS]
+ex.delete-account-confirmation, the same surface against today's contract (control): FAIL
+ex.delete-account-confirmation, an off-vocabulary value "fancy": FAIL (S2 FAIL: $.root.children[0]: prop 'actionVariant' on 'alert-dialog' has value "fancy"; allowed: "default", "destructive", "outline", "secondary", "ghost", "link")
+ex.delete-account-confirmation, Composer's own name "primary" (not a shadcn/ui value): FAIL (S2 FAIL: $.root.children[0]: prop 'actionVariant' on 'alert-dialog' has value "primary"; allowed: "default", "destructive", "outline", "secondary", "ghost", "link")
+ex.delete-account-confirmation, a data binding { path: "/emphasis" }: FAIL (S2 FAIL: $.root.children[0]: prop 'actionVariant' on 'alert-dialog' has value {"path":"/emphasis"}; allowed: "default", "destructive", "outline", "secondary", "ghost", "link")
+packaged examples with the same lint verdict under today's and L1's contract: 14 of 14
+generation grammar (intent destructive-action), alert-dialog props: {"enum":["default","destructive","outline","secondary","ghost","link"]}
+generation grammar, alert-dialog-action has a props branch: false

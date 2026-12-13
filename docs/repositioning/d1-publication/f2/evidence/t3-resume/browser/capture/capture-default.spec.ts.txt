@@ -1,0 +1,276 @@
+/**
+ * F2 evidence capture (not a test of anything: it asserts nothing about emphasis). It photographs Preview's canvas in
+ * the DEFAULT build and writes down what `painted()` measures, with the helpers of composer-f2-buttons.spec.ts copied
+ * verbatim, so the numbers in the evidence are the numbers the spec asserts on.
+ *
+ *   F2_EVIDENCE_OUT=<dir> F2_EVIDENCE_PHASE=before|after [F2_REFERENCE_DIR=<a shadcn-v3-project dir, with a trailing />]
+ *
+ * "before" is main (07b6cdf) built and served from its own checkout, with main's own contract and profile in the
+ * six-button project; "after" is this branch. Chromium emulation: not a device, not a screen reader.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { newProject } from "./support/composer-browser";
+
+const OUT = process.env.F2_EVIDENCE_OUT!;
+const PHASE = process.env.F2_EVIDENCE_PHASE ?? "after";
+mkdirSync(OUT, { recursive: true });
+const CANVAS = '[data-project-canvas="composer"]';
+const REFERENCE = process.env.F2_REFERENCE_DIR ?? fileURLToPath(new URL("../apps/composer/shadcn-v3-project/", import.meta.url));
+/** The contract's six variants, and the name each button carries in the fixtures. */
+const SIX = ["default", "secondary", "outline", "destructive", "ghost", "link"] as const;
+const label = (variant: string) => `${variant[0]!.toUpperCase()}${variant.slice(1)} action`;
+const six = () => SIX.map((variant) => ({ component: "button", props: { variant }, text: label(variant) }));
+
+/** The shipped shadcn/ui project, plus the six buttons on a page (a form), on a card, and in a dialog's footer. */
+function sixButtonProject(): Record<string, unknown> {
+  const contract = JSON.parse(readFileSync(`${REFERENCE}shadcn-ui.dspack.json`, "utf8")) as Record<string, any>;
+  const profile = JSON.parse(readFileSync(`${REFERENCE}shadcn-v3.profile.json`, "utf8")) as Record<string, unknown>;
+  const copyOf = (id: string, as: string, name: string) => {
+    const copy = JSON.parse(JSON.stringify(contract.examples.find((e: any) => e.id === id)));
+    copy.id = as;
+    copy.name = name;
+    return copy;
+  };
+  const onPage = copyOf("ex.expense-report-form", "ex.f2-page", "Six buttons on a page");
+  onPage.surface.root.children = [...onPage.surface.root.children.filter((c: any) => c.component !== "button"), ...six()];
+  const onCard = copyOf("ex.order-detail-summary", "ex.f2-card", "Six buttons on a card");
+  onCard.surface.root.children.find((c: any) => c.component === "card-footer").children = six();
+  const inDialog = copyOf("ex.invite-teammates-dialog", "ex.f2-dialog", "Six buttons in a dialog");
+  const content = inDialog.surface.root.children.find((c: any) => c.component === "dialog-content");
+  const footer = content.children.find((c: any) => c.component === "dialog-footer");
+  footer.children = [...footer.children.filter((c: any) => c.component !== "button"), ...six()];
+  contract.examples = [...contract.examples, onPage, onCard, inDialog];
+  return { composerProjectExport: "0.1", exportedAt: new Date(0).toISOString(), name: "Six buttons", description: "Every Button variant the shadcn/ui catalog declares.", previewRegistry: "shadcn", contract, profile };
+}
+
+async function openPreview(page: Page) {
+  await page.getByTestId("nav-preview").click();
+  await page.getByTestId("registry-shadcn").click();
+}
+
+async function importSix(page: Page, size = { width: 1440, height: 900 }) {
+  await page.setViewportSize(size);
+  await page.goto("/");
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId("import-project-input").setInputFiles({ name: "buttons.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(sixButtonProject()), "utf8") });
+  await expect(page.getByTestId("project-context")).toContainText("Six buttons");
+  await openPreview(page);
+}
+
+async function shipped(page: Page) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await newProject(page, "shadcn", "Buttons");
+  await openPreview(page);
+}
+
+async function show(page: Page, surface: string, button: string): Promise<Locator> {
+  await page.getByTestId(`surface-${surface}`).click();
+  const canvas = page.locator(CANVAS);
+  await expect(canvas.getByRole("button", { name: button, exact: true })).toBeVisible();
+  return canvas;
+}
+
+/** Switch Preview's canvas to the given mode (the toggle reads "canvas: light" or "canvas: dark"). */
+async function canvasMode(page: Page, mode: "light" | "dark") {
+  const toggle = page.getByRole("button", { name: /^canvas: (light|dark)$/ });
+  if ((await toggle.textContent())?.trim() !== `canvas: ${mode}`) await toggle.click();
+  await expect(toggle).toHaveText(`canvas: ${mode}`);
+}
+
+/**
+ * What is painted for one button: its fill and ink as the browser composites them (a translucent fill over whatever
+ * is behind it), the surface around it, the contrast of its label, its size, and its focus ring when it has one. Every
+ * colour is read back from a canvas pixel, so oklch, color-mix and alpha all resolve to what is on screen.
+ */
+function painted(button: Locator) {
+  return button.evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => undefined)));
+    const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true })!;
+    type Rgba = [number, number, number, number];
+    const rgba = (css: string): Rgba => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = "rgba(0,0,0,0)";
+      ctx.fillStyle = css;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      // Un-premultiplied by the canvas already; alpha as 0..1.
+      return [r!, g!, b!, a! / 255];
+    };
+    const over = (top: Rgba, under: Rgba): Rgba => {
+      const a = top[3] + under[3] * (1 - top[3]);
+      if (a === 0) return [0, 0, 0, 0];
+      const mix = (i: 0 | 1 | 2) => (top[i] * top[3] + under[i] * under[3] * (1 - top[3])) / a;
+      return [mix(0), mix(1), mix(2), a];
+    };
+    /** The opaque colour painted behind `from`'s own content: its backgrounds and its ancestors', composited. */
+    const behind = (from: Element | null): Rgba => {
+      const layers: Rgba[] = [];
+      for (let n: Element | null = from; n; n = n.parentElement) {
+        const c = rgba(getComputedStyle(n).backgroundColor);
+        if (c[3] > 0) layers.push(c);
+        if (c[3] === 1) break;
+      }
+      let out: Rgba = [255, 255, 255, 1];
+      for (const layer of layers.reverse()) out = over(layer, out);
+      return out;
+    };
+    const lum = (c: Rgba) => {
+      const f = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+    };
+    const ratio = (a: Rgba, b: Rgba) => {
+      const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number];
+      return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+    };
+    const hex = (c: Rgba) => `#${[c[0], c[1], c[2]].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+
+    const cs = getComputedStyle(el);
+    const fill = behind(el);
+    const surface = behind(el.parentElement);
+    const ink = over(rgba(cs.color), fill);
+    // The ring: box-shadows with no offset and no blur. Tailwind draws the offset gap as one (its spread is the
+    // offset) and the ring as another (its spread is offset + width).
+    const rings = cs.boxShadow
+      .split(/,(?![^(]*\))/)
+      .map((s) => s.trim().match(/^(.*?)\s(-?[\d.]+)px\s(-?[\d.]+)px\s(-?[\d.]+)px\s(-?[\d.]+)px$/))
+      .filter((m): m is RegExpMatchArray => !!m && Number(m[2]) === 0 && Number(m[3]) === 0 && Number(m[4]) === 0 && Number(m[5]) > 0 && rgba(m[1]!)[3] > 0)
+      .map((m) => ({ spread: Number(m[5]), colour: over(rgba(m[1]!), surface) }))
+      .sort((a, b) => a.spread - b.spread);
+    const gap = rings[0];
+    const ring = rings[1];
+    const box = el.getBoundingClientRect();
+    return {
+      tag: el.tagName,
+      type: el.getAttribute("type"),
+      fill: hex(fill),
+      ink: hex(ink),
+      surface: hex(surface),
+      filled: ratio(fill, surface) > 1.02,
+      border: Number.parseFloat(cs.borderTopWidth) > 0 ? hex(over(rgba(cs.borderTopColor), surface)) : null,
+      underline: cs.textDecorationLine.includes("underline"),
+      text: ratio(ink, fill),
+      width: Math.round(box.width),
+      height: Math.round(box.height),
+      opacity: cs.opacity,
+      pointerEvents: cs.pointerEvents,
+      outline: cs.outlineStyle,
+      focus: ring && gap ? { gap: gap.spread, width: ring.spread - gap.spread, ringVsGap: ratio(ring.colour, gap.colour), ringVsSurface: ratio(ring.colour, surface), ring: hex(ring.colour) } : null,
+      focusVisible: el.matches(":focus-visible"),
+    };
+  });
+}
+
+/** The theme's tokens as painted on this canvas, composited over the page. */
+const tokens = (canvas: Locator) =>
+  canvas.evaluate((root) => {
+    const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true })!;
+    const host = root.querySelector("[data-a2ui-component]")?.parentElement ?? root;
+    const hex = (css: string) => {
+      const p = document.createElement("span");
+      p.style.backgroundColor = css;
+      host.appendChild(p);
+      const resolved = getComputedStyle(p).backgroundColor;
+      p.remove();
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = resolved;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      return `#${[r!, g!, b!].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    };
+    return { primary: hex("var(--primary)"), secondary: hex("var(--secondary)"), destructive: hex("var(--destructive)"), background: hex("var(--background)"), card: hex("var(--card)"), foreground: hex("var(--foreground)") };
+  });
+
+const contrastByAxe = async (page: Page) =>
+  (await new AxeBuilder({ page }).include(`${CANVAS} button`).withRules(["color-contrast"]).analyze()).violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html} ${n.failureSummary?.split("\n").pop()?.trim()}`));
+
+/** Move keyboard focus onto `button`, by the keyboard: `:focus-visible` is what a keyboard user gets. */
+async function tabTo(page: Page, button: Locator) {
+  await button.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(button).toBeFocused();
+}
+
+
+const PLACES = [
+  ["page", "ex.f2-page"],
+  ["card", "ex.f2-card"],
+  ["dialog", "ex.f2-dialog"],
+] as const;
+
+type Look = Awaited<ReturnType<typeof painted>>;
+const record: Record<string, unknown> = {};
+const row = (l: Look) => ({ fill: l.fill, ink: l.ink, surface: l.surface, border: l.border, underline: l.underline, filled: l.filled, text: l.text, width: l.width, height: l.height, outline: l.outline, focus: l.focus });
+const lookOf = async (locator: Locator) => ((await locator.count()) ? row(await painted(locator.first())) : null);
+const save = (name: string, value: unknown) => {
+  record[name] = value;
+  writeFileSync(`${OUT}/${PHASE}-${name}.json`, `${JSON.stringify(value, null, 1)}\n`);
+};
+
+for (const mode of ["light", "dark"] as const) {
+  test(`capture the six, canvas ${mode}`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await importSix(page);
+    await canvasMode(page, mode);
+    const out: Record<string, unknown> = {};
+    for (const [place, surface] of PLACES) {
+      const canvas = await show(page, surface, label("default"));
+      await page.mouse.move(0, 0);
+      const theme = await tokens(canvas);
+      const rest: Record<string, unknown> = {};
+      for (const variant of SIX) rest[variant] = await lookOf(canvas.getByRole("button", { name: label(variant), exact: true }));
+      await canvas.screenshot({ path: `${OUT}/${PHASE}-six-${place}-${mode}.png` });
+      const focus: Record<string, unknown> = {};
+      for (const variant of SIX) {
+        const button = canvas.getByRole("button", { name: label(variant), exact: true });
+        await tabTo(page, button);
+        const l = await painted(button);
+        focus[variant] = { focusVisible: l.focusVisible, outline: l.outline, ...(l.focus ?? { ring: null }) };
+        if (variant === "outline") await canvas.screenshot({ path: `${OUT}/${PHASE}-six-${place}-${mode}-focus-outline.png` });
+        if (variant === "destructive" && place === "card") await canvas.screenshot({ path: `${OUT}/${PHASE}-six-${place}-${mode}-focus-destructive.png` });
+      }
+      const hover: Record<string, unknown> = {};
+      for (const variant of SIX) {
+        const button = canvas.getByRole("button", { name: label(variant), exact: true });
+        await page.mouse.move(0, 0);
+        await button.hover();
+        hover[variant] = await lookOf(button);
+      }
+      await page.mouse.move(0, 0);
+      const disabled = await canvas.locator("button:disabled").count();
+      out[place] = { theme, rest, focus, hover, axeContrast: await contrastByAxe(page), disabledButtonsOnCanvas: disabled };
+    }
+    save(`six-${mode}`, out);
+  });
+
+  test(`capture the shipped examples, canvas ${mode}`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await shipped(page);
+    await canvasMode(page, mode);
+    const out: Record<string, unknown> = {};
+    for (const [surface, wait, buttons] of [
+      ["ex.delete-account-confirmation", "Cancel", [["trigger", 'button[aria-haspopup="dialog"]'], ["confirm", "Delete account"], ["cancel", "Cancel"]]],
+      ["ex.delete-project-confirmation", "Keep project", [["trigger", 'button[aria-haspopup="dialog"]'], ["confirm", "Delete project and all data"], ["cancel", "Keep project"]]],
+      ["ex.invite-teammates-dialog", "Invite people", [["trigger", "Invite people"], ["cancel", "Cancel"], ["action", "Send invitations"]]],
+      ["ex.order-detail-summary", "Download invoice", [["Download invoice", "Download invoice"], ["Start a return", "Start a return"]]],
+      ["ex.customer-context-sheet", "Open full profile", [["Open full profile", "Open full profile"]]],
+    ] as const) {
+      const canvas = await show(page, surface, wait);
+      await page.mouse.move(0, 0);
+      const theme = await tokens(canvas);
+      const looks: Record<string, unknown> = {};
+      for (const [what, how] of buttons) {
+        const alert = canvas.getByRole("alertdialog");
+        const locator = how.startsWith("button[") ? canvas.locator(how) : what === "confirm" || (what === "cancel" && (await alert.count())) ? alert.getByRole("button", { name: how, exact: true }) : canvas.getByRole("button", { name: how, exact: true });
+        looks[what] = await lookOf(locator);
+      }
+      out[surface] = { theme, looks, axeContrast: await contrastByAxe(page) };
+      await canvas.screenshot({ path: `${OUT}/${PHASE}-shipped-${surface.replace("ex.", "")}-${mode}.png` });
+    }
+    save(`shipped-${mode}`, out);
+  });
+}

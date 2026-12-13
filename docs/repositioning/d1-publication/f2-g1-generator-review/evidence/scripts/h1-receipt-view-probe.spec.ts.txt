@@ -1,0 +1,32 @@
+// Temporary review probe (never committed): what the receipt view prints for a LIVE run
+// (apps/agent with the installed generator, scripted adapter, no model call) and for a recorded fixture.
+import { expect, test } from "@playwright/test";
+
+test("receipt view: a live run's gates, and a recorded run's", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("scenario-project-deletion").click();
+  // recorded fixture first
+  await page.getByTestId("scrubber").focus();
+  await page.keyboard.press("End");
+  await page.getByTestId("receipt-summary").click();
+  console.log("RECORDED gates:    " + (await page.getByTestId("receipt-gates").innerText()).replace(/\s+/g, " "));
+  console.log("RECORDED attempts: " + (await page.getByTestId("receipt-attempts").innerText()).replace(/\s+/g, " "));
+  // live run through the agent
+  await page.getByTestId("view-live").click();
+  await page.getByTestId("live-run").click();
+  await expect(page.getByTestId("live-status")).toContainText("finished", { timeout: 20_000 });
+  await expect(page.getByTestId("gate-ticker")).toContainText("outcome passed");
+  await page.getByTestId("scrubber").focus();
+  await page.keyboard.press("End");
+  const summary = page.getByTestId("receipt-summary");
+  await expect(summary).toBeVisible();
+  if (!(await page.getByTestId("receipt-gates").isVisible().catch(() => false))) await summary.click();
+  await expect(page.getByTestId("receipt-gates")).toBeVisible();
+  const gates = (await page.getByTestId("receipt-gates").innerText()).replace(/\s+/g, " ");
+  console.log("LIVE gates:        " + gates);
+  console.log("LIVE attempts:     " + (await page.getByTestId("receipt-attempts").innerText()).replace(/\s+/g, " "));
+  console.log("LIVE summary:      " + (await summary.innerText()).replace(/\s+/g, " "));
+  // No gate that did not run may be shown as passed: at 1.0 only A1 and A2 ran.
+  expect(gates).toMatch(/0\.9\.1: .*✓/);
+  expect(gates).not.toContain("✗");
+});

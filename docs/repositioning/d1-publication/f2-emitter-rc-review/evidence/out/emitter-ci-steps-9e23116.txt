@@ -1,0 +1,48 @@
+# The emitter's other CI steps at 9e23116, run by the reviewer (node v22.23.5)
+## tsc build
+> @aestheticfunction/dspack-emit@0.10.0 build
+> tsc -p tsconfig.json
+
+exit 0
+## catalog and surface emission
+
+[a2ui 1.0] catalog -> out/catalog.v1_0.json
+[a2ui 1.0] report  -> out/validation-report.v1_0.md
+[a2ui 1.0]   PASS  schema-compile + no-external-ref
+[a2ui 1.0]   PASS  catalog-shape
+[a2ui 1.0]   PASS  instance
+[a2ui 1.0] VALIDATION PASSED
+[a2ui 1.0]   note  surface-composition-flattened: $.root.children[0]: compound 'alert-dialog' subtree flattened onto emitted props (documented casualty; nested props beyond text are not carried).
+[a2ui 1.0]   note  surface-synthesized-action: $.root.children[0]: A2UI requires a declarative action on AlertDialog; synthesized event 'delete_account'.
+[a2ui 1.0]   fidelity  8 transformation(s): maps-cleanly=6 lossy=1 synthesis-defaults=1
+[a2ui 1.0] emitted surface -> /home/user/aestheticfunction/dspack-emit/out/delete-account.v1_0.surface.json
+[a2ui 1.0]   PASS  instance (emitted surface vs generated catalog)
+exit 0
+## check:sync
+in sync  input/astryx.dspack.json
+PINNED   input/shadcn-ui.dspack.json  v2.3.0 @ 805732c (sha256 verified)
+         upstream drift: main has moved (v3.2.0, 461381 bytes vs pinned 70040)
+         NOT current shadcn coverage — see docs/CONTRACT-PIN.md (aestheticfunction/dspack-emit#28)
+exit 0
+## test:json-render
+  PASS  J2 structure  example ex.support-ticket-queue
+  PASS  J3 instance   example ex.support-ticket-queue
+  PASS  J2 structure  surface/delete-account.dsurface.json
+  PASS  J3 instance   surface/delete-account.dsurface.json
+  PASS  J2 structure  generated/delete-account.spec.json (CLI artifact)
+  PASS  J3 instance   generated/delete-account.spec.json (CLI artifact)
+  PASS  J3 non-vacuity  corrupted spec is refused
+json-render gates: all PASS (J2, J3 over the governed corpus; non-vacuity proven)
+exit 0
+## test:pack
+> @aestheticfunction/dspack-emit@0.10.0 test:pack
+> bash scripts/pack-test.sh
+
+packed: aestheticfunction-dspack-emit-0.10.0.tgz
+pack-and-install smoke: OK (A1-A3 pass; typed errors intact)
+profile-as-data smoke: OK (byte-identical; fail-closed)
+v2 smoke: OK (keystone byte-identical; unknown-version/grammar/functions/structural-$ref all refuse; ledger present)
+browser-boundary smoke: OK (loader chain has no node builtins in dist)
+bin smoke: OK (installed dspack-emit emits with --profile; refuses invalid profile)
+strict-surface smoke: OK (exit 5 on lossy; emitted bytes identical with and without the flag)
+exit 0

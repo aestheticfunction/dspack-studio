@@ -37,20 +37,23 @@
           "a2ui": "variant",
           "kind": "enum",
           "targetEnum": [
-            "default",
             "primary",
-            "borderless"
+            "secondary",
+            "outline",
+            "destructive",
+            "ghost",
+            "link"
           ],
           "valueMap": {
             "default": "primary",
-            "destructive": "default",
-            "outline": "default",
-            "secondary": "default",
-            "ghost": "borderless",
-            "link": "borderless"
+            "secondary": "secondary",
+            "outline": "outline",
+            "destructive": "destructive",
+            "ghost": "ghost",
+            "link": "link"
           },
           "default": "primary",
-          "description": "Button style hint, projected from shadcn variants onto the A2UI basic vocabulary."
+          "description": "Button emphasis: shadcn/ui's six variants, one to one (shadcn's default is named primary)."
         }
       },
       "required": [
@@ -107,7 +110,7 @@
           "schema": {
             "$ref": "#/$defs/DynamicString"
           },
-          "description": "Label of the destructive confirm action.",
+          "description": "Label of the confirm action.",
           "synthNote": "From AlertDialogAction."
         },
         "cancelLabel": {
@@ -121,8 +124,38 @@
           "schema": {
             "$ref": "#/$defs/Action"
           },
-          "description": "Event dispatched when the user confirms the destructive action.",
+          "description": "Event dispatched when the user confirms.",
           "synthNote": "A2UI declarative action; dspack expresses this as an onClick handler."
+        },
+        "triggerVariant": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "outline",
+              "destructive",
+              "ghost",
+              "link"
+            ]
+          },
+          "description": "Emphasis of the trigger, from the Button inside alert-dialog-trigger.",
+          "synthNote": "F2: the design's emphasis, not data"
+        },
+        "confirmVariant": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "outline",
+              "destructive",
+              "ghost",
+              "link"
+            ]
+          },
+          "description": "Emphasis of the confirm action, from the compound's declared actionVariant.",
+          "synthNote": "F2: the design's emphasis, not data"
         }
       },
       "required": [
@@ -168,6 +201,37 @@
               "synthesized.action"
             ],
             "to": "action:action"
+          },
+          {
+            "from": [
+              "sub(alert-dialog-trigger).label.props.variant"
+            ],
+            "to": "prop:triggerVariant",
+            "valueMap": {
+              "default": "primary",
+              "secondary": "secondary",
+              "outline": "outline",
+              "destructive": "destructive",
+              "ghost": "ghost",
+              "link": "link"
+            },
+            "default": "primary"
+          },
+          {
+            "from": [
+              "self.props.actionVariant"
+            ],
+            "to": "prop:confirmVariant",
+            "valueMap": {
+              "default": "primary",
+              "secondary": "secondary",
+              "outline": "outline",
+              "destructive": "destructive",
+              "ghost": "ghost",
+              "link": "link"
+            },
+            "default": "primary",
+            "requires": "sub(alert-dialog-action)"
           }
         ]
       }
@@ -220,6 +284,21 @@
           },
           "description": "The action row minus the close control.",
           "synthNote": "T4 slot route from dialog-footer's children."
+        },
+        "triggerVariant": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "outline",
+              "destructive",
+              "ghost",
+              "link"
+            ]
+          },
+          "description": "Emphasis of the trigger, from the Button inside dialog-trigger.",
+          "synthNote": "F2: the design's emphasis, not data"
         }
       },
       "required": [
@@ -263,6 +342,21 @@
               "sub(dialog-footer).children"
             ],
             "to": "slot:footer"
+          },
+          {
+            "from": [
+              "sub(dialog-trigger).label.props.variant"
+            ],
+            "to": "prop:triggerVariant",
+            "valueMap": {
+              "default": "primary",
+              "secondary": "secondary",
+              "outline": "outline",
+              "destructive": "destructive",
+              "ghost": "ghost",
+              "link": "link"
+            },
+            "default": "primary"
           }
         ],
         "subs": {

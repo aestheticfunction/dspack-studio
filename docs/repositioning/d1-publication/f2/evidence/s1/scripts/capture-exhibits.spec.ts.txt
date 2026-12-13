@@ -1,0 +1,28 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { whatIsCut } from "./support/fit";
+const OUT = process.env.CAP_OUT!;
+test.use({ deviceScaleFactor: 2 });
+test("exhibits", async ({ page }) => {
+  mkdirSync(OUT, { recursive: true });
+  const rows: Record<string, unknown> = {};
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.getByTestId("scenario-project-deletion").click();
+    await page.getByTestId("view-canvas").click();
+    await page.getByTestId("design-system-shadcn").click();
+    await page.getByTestId("view-replay").click();
+    await page.getByTestId("scrubber").focus();
+    await page.keyboard.press("End");
+    const canvas = page.locator("section[data-canvas][data-design-system=shadcn]");
+    const dialog = canvas.locator("[data-a2ui-component=AlertDialog] [role=alertdialog]");
+    await expect(dialog).toBeVisible();
+    await dialog.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const boxes = await dialog.locator("button").evaluateAll((bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { text: b.textContent, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) }; }));
+    rows[`exhibits ${width}`] = { ...(await whatIsCut(canvas)), buttons: boxes, documentOverflow: await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) };
+    await dialog.screenshot({ path: `${OUT}/exhibits-alertdialog-${width}.png` });
+  }
+  writeFileSync(`${OUT}/exhibits-measured.json`, JSON.stringify(rows, null, 1));
+});

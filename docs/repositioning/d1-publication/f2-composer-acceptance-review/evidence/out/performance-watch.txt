@@ -1,0 +1,12 @@
+Performance watch (e2e/composer-v5-drawing.spec.ts, unchanged by the PR: counts 531/831/598/1368 exact, element limit x1.25,
+ratio limits strip 1.35 and Overview 2.1). The measured journey is Astryx; F2 changes nothing it draws.
+
+Where measured                                         strip ratio   Overview ratio   medians 12 / 20 steps, Overview (ms)
+CI, main 07b6cdf (run 48918516011)                     1.04          1.70
+CI, candidate d736c06 (run 49018040007)                1.08          1.67
+PR's record, another machine                           -             1.44
+Here, candidate, inside the full experimental suite    1.19          1.70             380.5 / 648.6
+Here, candidate, the test alone                        1.05          1.63             366.6 / 597.4
+Here, main, the test alone                             1.11          1.63             364.8 / 592.9
+Earlier CI: V6b 1.61, M1 1.62, V6 final 1.61 (from my earlier review records).
+Counts were exact in every run.

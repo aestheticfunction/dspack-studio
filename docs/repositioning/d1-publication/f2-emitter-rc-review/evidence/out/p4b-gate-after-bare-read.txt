@@ -1,0 +1,18 @@
+verbatim self.props.checked onto a DynamicBoolean slot, A2UI 0.9.1, checked a word, “yes”: 0.9.0 emitted; the catalog gate refuses it; 0.10.0 emitted; the catalog gate refuses it
+verbatim self.props.checked onto a DynamicBoolean slot, A2UI 0.9.1, checked true: 0.9.0 emitted; the catalog gate PASSES it; 0.10.0 emitted; the catalog gate PASSES it
+verbatim self.props.checked onto a DynamicBoolean slot, A2UI 0.9.1, checked a binding: 0.9.0 emitted; the catalog gate PASSES it; 0.10.0 emitted; the catalog gate PASSES it
+verbatim self.props.checked onto a DynamicBoolean slot, A2UI 1.0, checked a word, “yes”: 0.9.0 emitted; the catalog gate refuses it; 0.10.0 emitted; the catalog gate refuses it
+verbatim self.props.checked onto a DynamicBoolean slot, A2UI 1.0, checked true: 0.9.0 emitted; the catalog gate PASSES it; 0.10.0 emitted; the catalog gate PASSES it
+verbatim self.props.checked onto a DynamicBoolean slot, A2UI 1.0, checked a binding: 0.9.0 emitted; the catalog gate refuses it; 0.10.0 emitted; the catalog gate refuses it
+E2 label read onto a plain string slot, A2UI 0.9.1, the Button states “fancy”: 0.10.0 emitted; the catalog gate PASSES it
+E2 label read onto a plain string slot, A2UI 0.9.1, the Button states a binding: 0.10.0 emitted; the catalog gate refuses it
+E2 label read onto a plain string slot, A2UI 0.9.1, the Button states a number: 0.10.0 emitted; the catalog gate refuses it
+E2 label read onto a DynamicString slot, A2UI 0.9.1, the Button states “fancy”: 0.10.0 emitted; the catalog gate PASSES it
+E2 label read onto a DynamicString slot, A2UI 0.9.1, the Button states a binding: 0.10.0 emitted; the catalog gate PASSES it
+E2 label read onto a DynamicString slot, A2UI 0.9.1, the Button states a number: 0.10.0 emitted; the catalog gate refuses it
+E2 label read onto a plain string slot, A2UI 1.0, the Button states “fancy”: 0.10.0 emitted; the catalog gate PASSES it
+E2 label read onto a plain string slot, A2UI 1.0, the Button states a binding: 0.10.0 emitted; the catalog gate refuses it
+E2 label read onto a plain string slot, A2UI 1.0, the Button states a number: 0.10.0 emitted; the catalog gate refuses it
+E2 label read onto a DynamicString slot, A2UI 1.0, the Button states “fancy”: 0.10.0 emitted; the catalog gate PASSES it
+E2 label read onto a DynamicString slot, A2UI 1.0, the Button states a binding: 0.10.0 emitted; the catalog gate refuses it
+E2 label read onto a DynamicString slot, A2UI 1.0, the Button states a number: 0.10.0 emitted; the catalog gate refuses it

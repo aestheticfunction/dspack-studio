@@ -1,0 +1,37 @@
+/**
+ * C1: the physical packages each workspace member resolves, by real path, in a pnpm install.
+ * For every member: its direct generator(s) and emitter, and the emitter the generator itself resolves
+ * (the sibling in the generator's own virtual-store folder), so two copies of one version cannot hide.
+ *
+ *   node c1-resolution.mjs <workspace root>
+ */
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { join, relative, dirname } from "node:path";
+const root = realpathSync(process.argv[2]);
+const members = ["apps", "packages"].flatMap((d) => readdirSync(join(root, d)).map((n) => join(root, d, n))).filter((p) => existsSync(join(p, "package.json")));
+const short = (p) => relative(join(root, "node_modules/.pnpm"), p).split("/node_modules/")[0];
+const ver = (p) => JSON.parse(readFileSync(join(p, "package.json"), "utf8")).version;
+const emitters = new Map(), generators = new Map(); const isEmit = (p) => JSON.parse(readFileSync(join(p, "package.json"), "utf8")).name.endsWith("dspack-emit");
+for (const m of members.sort()) {
+  const scope = join(m, "node_modules/@aestheticfunction");
+  const names = existsSync(scope) ? readdirSync(scope) : [];
+  const aliases = existsSync(join(m, "node_modules")) ? readdirSync(join(m, "node_modules")).filter((n) => n.startsWith("dspack-gen")) : [];
+  const lines = [];
+  for (const [label, p] of [...names.map((n) => [n, join(scope, n)]), ...aliases.map((n) => [`${n} (alias)`, join(m, "node_modules", n)])]) {
+    const real = realpathSync(p);
+    const isGen = JSON.parse(readFileSync(join(real, "package.json"), "utf8")).name.endsWith("dspack-gen");
+    let line = `   ${label}: ${ver(real)}  [${short(real)}]`;
+    if (isGen) {
+      generators.set(real, (generators.get(real) ?? []).concat(relative(root, m)));
+      const own = join(dirname(real), "dspack-emit");
+      if (existsSync(own)) { const e = realpathSync(own); line += `\n      its own emitter: ${ver(e)}  [${short(e)}]`; emitters.set(e, (emitters.get(e) ?? []).concat(`${relative(root, m)} (through the generator ${ver(real)})`)); }
+      else line += "\n      its own emitter: none beside it";
+    } else if (isEmit(real)) emitters.set(real, (emitters.get(real) ?? []).concat(`${relative(root, m)} (direct)`));
+    lines.push(line);
+  }
+  if (lines.length) console.log(`${relative(root, m)}\n${lines.join("\n")}`);
+}
+console.log("\n# physical emitter copies in use");
+for (const [p, users] of emitters) console.log(`${ver(p)}  [${short(p)}]\n   ${users.join("\n   ")}`);
+console.log("\n# physical generator copies in use");
+for (const [p, users] of generators) console.log(`${ver(p)}  [${short(p)}]: ${users.join(", ")}`);

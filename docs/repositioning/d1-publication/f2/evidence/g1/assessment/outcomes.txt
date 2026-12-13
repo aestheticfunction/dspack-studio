@@ -1,0 +1,12 @@
+clean-0.5.0.astryx-main.json                   {"emit":"0.7.0","gen":"0.5.0"} {"passed":36,"failed-lint-exhausted":13,"failed-adapter":1}
+clean-0.5.0.shadcn-main.json                   {"emit":"0.7.0","gen":"0.5.0"} {"passed":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}
+clean-0.5.0.shadcn-revised.json                {"emit":"0.7.0","gen":"0.5.0"} {"THROWN":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}
+clean-0.6.0.astryx-main.json                   {"emit":"0.7.0","gen":"0.6.0"} {"passed":36,"failed-lint-exhausted":13,"failed-adapter":1}
+clean-0.6.0.shadcn-main.json                   {"emit":"0.7.0","gen":"0.6.0"} {"passed":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}
+clean-0.6.0.shadcn-revised.json                {"emit":"0.7.0","gen":"0.6.0"} {"THROWN":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}
+clean-0.7.0.astryx-main.json                   {"emit":"0.9.0","gen":"0.7.0"} {"passed":36,"failed-lint-exhausted":13,"failed-adapter":1}
+clean-0.7.0.shadcn-main.json                   {"emit":"0.9.0","gen":"0.7.0"} {"passed":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}
+clean-0.7.0.shadcn-revised.json                {"emit":"0.9.0","gen":"0.7.0"} {"THROWN":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}
+over-0.7.0-emit-0.10.0.astryx-main.json        {"emit":"0.10.0","gen":"0.7.0"} {"passed":36,"failed-lint-exhausted":13,"failed-adapter":1}
+over-0.7.0-emit-0.10.0.shadcn-main.json        {"emit":"0.10.0","gen":"0.7.0"} {"passed":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}
+over-0.7.0-emit-0.10.0.shadcn-revised.json     {"emit":"0.10.0","gen":"0.7.0"} {"passed":66,"failed-lint-exhausted":29,"failed-gate":18,"failed-adapter":1}

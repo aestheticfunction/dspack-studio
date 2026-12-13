@@ -1,0 +1,45 @@
+# npm test at 9e231167f064fc82ee29b3f29e661ba46597a957 (node v22.23.5), run by the reviewer
+
+> @aestheticfunction/dspack-emit@0.10.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/user/aestheticfunction/dspack-emit
+
+ ✓ src/t1.test.ts (15 tests) 222ms
+ ✓ src/f2-button-emphasis.test.ts (42 tests) 670ms
+ ✓ src/profile-v2.test.ts (29 tests) 291ms
+ ✓ src/t3.test.ts (13 tests) 267ms
+ ✓ src/v1_0-messages.test.ts (38 tests) 939ms
+ ✓ src/t4.test.ts (13 tests) 355ms
+ ✓ src/a0.test.ts (9 tests) 372ms
+ ✓ src/v1_0-catalog.test.ts (33 tests) 945ms
+ ✓ src/review-findings.test.ts (11 tests) 97ms
+ ✓ src/engine-boundary.test.ts (26 tests) 17ms
+ ✓ src/json-render-emit.test.ts (22 tests) 311ms
+ ✓ src/surface-emit.test.ts (14 tests) 381ms
+ ✓ src/profile-load.test.ts (13 tests) 299ms
+ ✓ src/t2.test.ts (8 tests) 249ms
+ ✓ src/byte-neutral.test.ts (19 tests) 511ms
+ ✓ src/instance-diagnostics.test.ts (6 tests) 339ms
+ ✓ src/functions.test.ts (9 tests) 657ms
+ ✓ src/desugar.test.ts (22 tests) 7ms
+ ✓ src/validate-v2.test.ts (7 tests) 225ms
+ ✓ src/layered-dissolution.test.ts (3 tests) 80ms
+ ✓ src/ingestion.test.ts (8 tests) 269ms
+ ✓ src/surface-fidelity.test.ts (9 tests) 3165ms
+   ✓ --strict-surface > fails on configured classes with exit 5, naming each failing transformation 1455ms
+   ✓ --strict-surface > passes a clean surface, and the class set is configurable 1700ms
+ ✓ src/eval-fixture.test.ts (4 tests) 138ms
+ ✓ src/dangling-ref.test.ts (5 tests) 245ms
+ ✓ src/profile-parity.test.ts (7 tests) 12ms
+ ✓ src/browser-boundary.test.ts (29 tests) 10ms
+ ✓ src/transform.test.ts (14 tests) 460ms
+ ✓ src/schema-mirrors.test.ts (4 tests) 4ms
+
+ Test Files  28 passed (28)
+      Tests  432 passed (432)
+   Start at  10:48:28
+   Duration  6.77s (transform 691ms, setup 0ms, collect 4.59s, tests 11.54s, environment 4ms, prepare 1.11s)
+
+exit 0

@@ -1,0 +1,202 @@
+emitter 0.10.0
+
+== 1. Declared, never inferred from words
+   ok   [0.9.1] a confirm labelled “Delete”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [1.0] a confirm labelled “Delete”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [0.9.1] a confirm labelled “Delete forever”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [1.0] a confirm labelled “Delete forever”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [0.9.1] a confirm labelled “Remove account”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [1.0] a confirm labelled “Remove account”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [0.9.1] a confirm labelled “DESTROY”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [1.0] a confirm labelled “DESTROY”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [0.9.1] a confirm labelled “Yes, delete everything”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [1.0] a confirm labelled “Yes, delete everything”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [0.9.1] a confirm labelled “Danger”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [1.0] a confirm labelled “Danger”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [0.9.1] a confirm labelled “destructive”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [1.0] a confirm labelled “destructive”, nothing declared → primary — confirmVariant primary, triggerVariant primary
+   ok   [0.9.1] a confirm labelled “Continue”, declared destructive → destructive — confirmVariant destructive
+   ok   [1.0] a confirm labelled “Continue”, declared destructive → destructive — confirmVariant destructive
+   ok   [0.9.1] a confirm labelled “OK”, declared destructive → destructive — confirmVariant destructive
+   ok   [1.0] a confirm labelled “OK”, declared destructive → destructive — confirmVariant destructive
+   ok   [0.9.1] a confirm labelled “Save”, declared destructive → destructive — confirmVariant destructive
+   ok   [1.0] a confirm labelled “Save”, declared destructive → destructive — confirmVariant destructive
+   ok   [0.9.1] a confirm labelled “Keep my account”, declared destructive → destructive — confirmVariant destructive
+   ok   [1.0] a confirm labelled “Keep my account”, declared destructive → destructive — confirmVariant destructive
+   ok   [0.9.1] the surface's intent does not decide either: destructive-action intent, nothing declared → primary — primary
+   ok   [1.0] the surface's intent does not decide either: destructive-action intent, nothing declared → primary — primary
+
+== 2. The six source values, and the unstated case
+   ok   [0.9.1] actionVariant “default” → “primary” — primary
+   ok   [1.0] actionVariant “default” → “primary” — primary
+   ok   [0.9.1] actionVariant “secondary” → “secondary” — secondary
+   ok   [1.0] actionVariant “secondary” → “secondary” — secondary
+   ok   [0.9.1] actionVariant “outline” → “outline” — outline
+   ok   [1.0] actionVariant “outline” → “outline” — outline
+   ok   [0.9.1] actionVariant “destructive” → “destructive” — destructive
+   ok   [1.0] actionVariant “destructive” → “destructive” — destructive
+   ok   [0.9.1] actionVariant “ghost” → “ghost” — ghost
+   ok   [1.0] actionVariant “ghost” → “ghost” — ghost
+   ok   [0.9.1] actionVariant “link” → “link” — link
+   ok   [1.0] actionVariant “link” → “link” — link
+   ok   [0.9.1] unstated → primary, written explicitly — "primary"
+   ok   [1.0] unstated → primary, written explicitly — "primary"
+
+== 3. The catalog: a plain closed enumeration, not bindable
+   ok   [0.9.1] confirmVariant is { type: string, enum: the six } and nothing else — [{"type":"string","enum":["primary","secondary","outline","destructive","ghost","link"],"description":"Emphasis of the confirm action."}]
+   ok   [0.9.1] triggerVariant, on AlertDialog and on Dialog, the same — 2 declarations
+   ok   [0.9.1] the catalog passes its own gates
+   ok   [0.9.1] gate A3 accepts an emitted confirmVariant “destructive”
+   ok   [0.9.1] gate A3 refuses a hand-written binding { path } on confirmVariant
+   ok   [0.9.1] gate A3 refuses a hand-written function call on confirmVariant
+   ok   [0.9.1] gate A3 refuses “default” (the retired word) on confirmVariant
+   ok   [0.9.1] gate A3 refuses “fancy” on confirmVariant
+   ok   [1.0] confirmVariant is { type: string, enum: the six } and nothing else — [{"type":"string","enum":["primary","secondary","outline","destructive","ghost","link"],"description":"Emphasis of the confirm action."}]
+   ok   [1.0] triggerVariant, on AlertDialog and on Dialog, the same — 2 declarations
+   ok   [1.0] the catalog passes its own gates
+   ok   [1.0] gate A3 accepts an emitted confirmVariant “destructive”
+   ok   [1.0] gate A3 refuses a hand-written binding { path } on confirmVariant
+   ok   [1.0] gate A3 refuses a hand-written function call on confirmVariant
+   ok   [1.0] gate A3 refuses “default” (the retired word) on confirmVariant
+   ok   [1.0] gate A3 refuses “fancy” on confirmVariant
+
+== 4. Invalid values and bindings on the source's actionVariant fail closed
+   ok   [0.9.1] fancy is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "fancy" outside '
+   ok   [1.0] fancy is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "fancy" outside '
+   ok   [0.9.1] Destructive (wrong case) is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "Destructive" out
+   ok   [1.0] Destructive (wrong case) is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "Destructive" out
+   ok   [0.9.1] leading space is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant " destructive" ou
+   ok   [1.0] leading space is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant " destructive" ou
+   ok   [0.9.1] empty string is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "" outside 'confi
+   ok   [1.0] empty string is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "" outside 'confi
+   ok   [0.9.1] number is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant 1 outside 'confir
+   ok   [1.0] number is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant 1 outside 'confir
+   ok   [0.9.1] boolean is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant true outside 'con
+   ok   [1.0] boolean is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant true outside 'con
+   ok   [0.9.1] null is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant null outside 'con
+   ok   [1.0] null is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant null outside 'con
+   ok   [0.9.1] array is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant ["destructive"] o
+   ok   [1.0] array is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant ["destructive"] o
+   ok   [0.9.1] empty object is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant {} outside 'confi
+   ok   [1.0] empty object is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant {} outside 'confi
+   ok   [0.9.1] binding { path } is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant {"path":"/emphasi
+   ok   [1.0] binding { path } is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant {"path":"/emphasi
+   ok   [0.9.1] function call is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant {"call":"pick","a
+   ok   [1.0] function call is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant {"call":"pick","a
+   ok   [0.9.1] “constructor” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "constructor" out
+   ok   [1.0] “constructor” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "constructor" out
+   ok   [0.9.1] “__proto__” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "__proto__" outsi
+   ok   [1.0] “__proto__” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "__proto__" outsi
+   ok   [0.9.1] “toString” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "toString" outsid
+   ok   [1.0] “toString” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "toString" outsid
+   ok   [0.9.1] “hasOwnProperty” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "hasOwnProperty" 
+   ok   [1.0] “hasOwnProperty” is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "hasOwnProperty" 
+   ok   [0.9.1] “borderless” (retired) is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "borderless" outs
+   ok   [1.0] “borderless” (retired) is refused — EmitSurfaceError: v2:routes/7 (self.props.actionVariant → confirmVariant): 'alert-dialog' at $.root.children[0] states actionVariant "borderless" outs
+   ok   [0.9.1] fancy is refused even with no confirm action
+   ok   [1.0] fancy is refused even with no confirm action
+   ok   [0.9.1] Destructive (wrong case) is refused even with no confirm action
+   ok   [1.0] Destructive (wrong case) is refused even with no confirm action
+   ok   [0.9.1] leading space is refused even with no confirm action
+   ok   [1.0] leading space is refused even with no confirm action
+   ok   [0.9.1] empty string is refused even with no confirm action
+   ok   [1.0] empty string is refused even with no confirm action
+   ok   [0.9.1] binding { path } is refused even with no confirm action
+   ok   [1.0] binding { path } is refused even with no confirm action
+   The destination's own word, which the contract does not declare for the source:
+   ok   [0.9.1] actionVariant “primary” (the catalog's word, not shadcn/ui's) — ACCEPTED by the emitter, emitted "primary"
+   ok   [1.0] actionVariant “primary” (the catalog's word, not shadcn/ui's) — ACCEPTED by the emitter, emitted "primary"
+   ok   [0.9.1] Button variant “primary” on a plain Button, for comparison — ACCEPTED by the emitter, emitted "primary"
+   ok   [1.0] Button variant “primary” on a plain Button, for comparison — ACCEPTED by the emitter, emitted "primary"
+   ok   [0.9.1] trigger Button variant “primary”, for comparison — ACCEPTED by the emitter, emitted "primary"
+   ok   [1.0] trigger Button variant “primary”, for comparison — ACCEPTED by the emitter, emitted "primary"
+
+== 5. No confirm action: no confirm emphasis, nothing synthesized
+   ok   [0.9.1] declared destructive, no alert-dialog-action — messages equal the unstated case; 1 dropped-prop warning; unstated case warns 0; keys id,component,triggerLabel,title,description,cancelLabel,triggerVariant,action
+   ok   [1.0] declared destructive, no alert-dialog-action — messages equal the unstated case; 1 dropped-prop warning; unstated case warns 0; keys id,component,triggerLabel,title,description,cancelLabel,triggerVariant,action
+   ok   [0.9.1] an alert-dialog-action with no text: what is written — confirmVariant "destructive", confirmLabel undefined
+   ok   [1.0] an alert-dialog-action with no text: what is written — confirmVariant "destructive", confirmLabel undefined
+   ok   [0.9.1] an alert-dialog-action with empty text: what is written — confirmVariant "destructive", confirmLabel ""
+   ok   [1.0] an alert-dialog-action with empty text: what is written — confirmVariant "destructive", confirmLabel ""
+   ok   [0.9.1] an alert-dialog-action outside the footer, directly in the content, still counts — outline, Proceed
+   ok   [1.0] an alert-dialog-action outside the footer, directly in the content, still counts — outline, Proceed
+
+== 6. Several dialogs on one screen
+   ok   [0.9.1] four siblings: destructive, unstated, outline, ghost, with misleading labels — A:destructive B:primary C:outline D:(none)
+   ok   [1.0] four siblings: destructive, unstated, outline, ghost, with misleading labels — A:destructive B:primary C:outline D:(none)
+   ok   [0.9.1] the order of siblings does not matter (reversed) — D:(none) C:outline B:primary A:destructive
+   ok   [1.0] the order of siblings does not matter (reversed) — D:(none) C:outline B:primary A:destructive
+   ok   [0.9.1] an alert dialog beside a Dialog: the Dialog gets no confirmVariant — AlertDialog destructive; Dialog confirmVariant undefined, triggerVariant primary
+   ok   [1.0] an alert dialog beside a Dialog: the Dialog gets no confirmVariant — AlertDialog destructive; Dialog confirmVariant undefined, triggerVariant primary
+
+== 7. Nested dialogs (what the emitter does; a nested dialog is flattened into the outer one, as in 0.9.0)
+   ok   [0.9.1] outer unstated with its own action; inner destructive with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "primary"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [1.0] outer unstated with its own action; inner destructive with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "primary"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [0.9.1] outer destructive with its own action; inner unstated with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "destructive"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [1.0] outer destructive with its own action; inner unstated with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "destructive"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [0.9.1] outer unstated WITHOUT its own action; inner destructive with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "primary"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [1.0] outer unstated WITHOUT its own action; inner destructive with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "primary"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [0.9.1] outer destructive WITHOUT its own action; inner unstated with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "destructive"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [1.0] outer destructive WITHOUT its own action; inner unstated with an action — 1 AlertDialog: title “Outer” confirmLabel "Inner confirm" confirmVariant "destructive"   [today's pair: 1 AlertDialog, confirmLabel "Inner confirm"]
+   ok   [0.9.1] outer destructive with its own action; inner states an invalid value — 1 AlertDialog: title “Outer” confirmLabel "Confirm" confirmVariant "destructive"   [today's pair: 1 AlertDialog, confirmLabel "Confirm"]
+   ok   [1.0] outer destructive with its own action; inner states an invalid value — 1 AlertDialog: title “Outer” confirmLabel "Confirm" confirmVariant "destructive"   [today's pair: 1 AlertDialog, confirmLabel "Confirm"]
+
+== 8. Triggers (E2 to E4)
+   ok   [0.9.1] trigger Button “default” → triggerVariant “primary” — primary
+   ok   [1.0] trigger Button “default” → triggerVariant “primary” — primary
+   ok   [0.9.1] trigger Button “secondary” → triggerVariant “secondary” — secondary
+   ok   [1.0] trigger Button “secondary” → triggerVariant “secondary” — secondary
+   ok   [0.9.1] trigger Button “outline” → triggerVariant “outline” — outline
+   ok   [1.0] trigger Button “outline” → triggerVariant “outline” — outline
+   ok   [0.9.1] trigger Button “destructive” → triggerVariant “destructive” — destructive
+   ok   [1.0] trigger Button “destructive” → triggerVariant “destructive” — destructive
+   ok   [0.9.1] trigger Button “ghost” → triggerVariant “ghost” — ghost
+   ok   [1.0] trigger Button “ghost” → triggerVariant “ghost” — ghost
+   ok   [0.9.1] trigger Button “link” → triggerVariant “link” — link
+   ok   [1.0] trigger Button “link” → triggerVariant “link” — link
+   ok   [0.9.1] trigger Button with no variant → primary
+   ok   [1.0] trigger Button with no variant → primary
+   ok   [0.9.1] no trigger at all → no triggerVariant — refused: EmitSurfaceError: refusing to emit: 1 instance value(s) would not validate against the emitted catalog (gate A3 would refuse this surface do
+   ok   [1.0] no trigger at all → no triggerVariant — refused: EmitSurfaceError: refusing to emit: 1 instance value(s) would not validate against the emitted catalog (gate A3 would refuse this surface do
+   ok   [0.9.1] trigger Button “fancy” is refused — EmitSurfaceError: v2:routes/6 (sub(alert-dialog-trigger).label.props.variant → triggerVariant): 'button' at $.root.children[0].children[0].c
+   ok   [1.0] trigger Button “fancy” is refused — EmitSurfaceError: v2:routes/6 (sub(alert-dialog-trigger).label.props.variant → triggerVariant): 'button' at $.root.children[0].children[0].c
+   ok   [0.9.1] trigger Button variant as a binding is refused — EmitSurfaceError: v2:routes/6 (sub(alert-dialog-trigger).label.props.variant → triggerVariant): 'button' at $.root.children[0].children[0].c
+   ok   [1.0] trigger Button variant as a binding is refused — EmitSurfaceError: v2:routes/6 (sub(alert-dialog-trigger).label.props.variant → triggerVariant): 'button' at $.root.children[0].children[0].c
+   ok   [0.9.1] the trigger's emphasis and the confirm's are independent (trigger ghost, confirm destructive; trigger destructive, confirm unstated) — ghost/destructive; destructive/primary
+   ok   [1.0] the trigger's emphasis and the confirm's are independent (trigger ghost, confirm destructive; trigger destructive, confirm unstated) — ghost/destructive; destructive/primary
+
+== 9. Determinism, and everything but emphasis unchanged against today's pair
+   ok   [0.9.1] the same surface twice gives the same bytes
+   ok   [1.0] the same surface twice gives the same bytes
+   ok   [0.9.1] 14 packaged examples, today's pair against F2's pair: no difference outside the emphasis properties — 12 emphasis changes; 3 unchanged; 3 refused the same way
+      delete-account-confirmation AlertDialog.triggerVariant undefined→"destructive"
+      delete-account-confirmation AlertDialog.confirmVariant undefined→"destructive"
+      delete-project-confirmation Button.variant "default"→"outline"
+      delete-project-confirmation AlertDialog.triggerVariant undefined→"destructive"
+      delete-project-confirmation AlertDialog.confirmVariant undefined→"destructive"
+      expense-report-form Button.variant "default"→"outline"
+      notification-preferences Button.variant "default"→"outline"
+      order-detail-summary Button.variant "default"→"outline"
+      order-detail-summary Button.variant "default"→"secondary"
+      invite-teammates-dialog Dialog.triggerVariant undefined→"primary"
+      customer-context-sheet Button.variant "default"→"secondary"
+      import-run-status Button.variant "default"→"outline"
+   ok   [0.9.1] ex.delete-account-confirmation: the confirm's action is byte-identical — {"event":{"name":"delete_account","context":{}}}
+   ok   [0.9.1] ex.delete-project-confirmation: the confirm's action is byte-identical — {"event":{"name":"delete_project_and_all_data","context":{}}}
+   ok   [1.0] 14 packaged examples, today's pair against F2's pair: no difference outside the emphasis properties — 12 emphasis changes; 3 unchanged; 3 refused the same way
+      delete-account-confirmation AlertDialog.triggerVariant undefined→"destructive"
+      delete-account-confirmation AlertDialog.confirmVariant undefined→"destructive"
+      delete-project-confirmation Button.variant "default"→"outline"
+      delete-project-confirmation AlertDialog.triggerVariant undefined→"destructive"
+      delete-project-confirmation AlertDialog.confirmVariant undefined→"destructive"
+      expense-report-form Button.variant "default"→"outline"
+      notification-preferences Button.variant "default"→"outline"
+      order-detail-summary Button.variant "default"→"outline"
+      order-detail-summary Button.variant "default"→"secondary"
+      invite-teammates-dialog Dialog.triggerVariant undefined→"primary"
+      customer-context-sheet Button.variant "default"→"secondary"
+      import-run-status Button.variant "default"→"outline"
+   ok   [1.0] ex.delete-account-confirmation: the confirm's action is byte-identical — {"event":{"name":"delete_account","context":{}}}
+   ok   [1.0] ex.delete-project-confirmation: the confirm's action is byte-identical — {"event":{"name":"delete_project_and_all_data","context":{}}}
+
+checks failed: 0

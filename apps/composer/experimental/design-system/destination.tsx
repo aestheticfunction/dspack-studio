@@ -31,6 +31,7 @@ import { categoriesOf, componentEntries, compositionUses, countsOf, surfaceUses,
 import { ChecksView, RulesView, checksStatus, showRule } from "./rules-checks";
 import { specimenKey, specimensOf, type Specimen } from "./specimen";
 import { focusLater } from "../shell/focus-later";
+import { regionProps, useKeyboardScroll } from "../shell/keyboard-scroll";
 
 type Panel = "rail" | "inspector";
 type Filter = "all" | "drawn" | "wireframe" | "gap";
@@ -125,6 +126,10 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
    * only if it is still where the person left it (a later choice of theirs is never overridden).
    */
   const title = useRef<HTMLHeadingElement>(null);
+  // A page whose stage scrolls and holds nothing to tab to (a component's treatments are drawn to be read, so they are
+  // inert, and Button has six) is a tab stop of its own, named after the page, so the keyboard can scroll it (C1).
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stageReach = useKeyboardScroll(stageRef, `${page}/${entry?.id ?? ""}`);
   const go = useCallback(
     (next: string, then?: () => void) => {
       // Asked for first, so focus as it is now is the focus a later choice must differ from (A1, focus-later.ts).
@@ -473,7 +478,7 @@ export function DesignSystem({ view, agent, onNavigate }: { view: string; agent:
       </div>
       <div className="bw-body">
         {rail}
-        <div className="bw-stage ds-stage" data-testid="ds-stage">
+        <div ref={stageRef} className="bw-stage ds-stage" data-testid="ds-stage" {...regionProps(stageReach, heading)}>
           <div className="ds-stage__in">{body}</div>
         </div>
         {inspector}

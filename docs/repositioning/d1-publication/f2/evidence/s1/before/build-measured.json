@@ -1,0 +1,284 @@
+{
+ "edit 1440": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "edit 768": {
+  "overflow": 0,
+  "cut": [],
+  "ringCut": [],
+  "documentOverflow": 0
+ },
+ "edit 390": {
+  "overflow": 87,
+  "cut": [
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 0,
+    "right": 60.7
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 12.5
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 36.1
+   },
+   {
+    "what": "text \"The name must match exactly, including c\"",
+    "left": 0,
+    "right": 39
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 7.2
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 35.1
+   },
+   {
+    "what": "text \"Delete project and all data\"",
+    "left": 0,
+    "right": 19.9
+   },
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 60.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 60.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 35.9
+   }
+  ],
+  "ringCut": [
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 64.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 64.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 39.9
+   }
+  ],
+  "documentOverflow": 0
+ },
+ "edit 360": {
+  "overflow": 117,
+  "cut": [
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 0,
+    "right": 90.7
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 42.5
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 66.1
+   },
+   {
+    "what": "text \"The name must match exactly, including c\"",
+    "left": 0,
+    "right": 69
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 37.2
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 65.1
+   },
+   {
+    "what": "text \"Delete project and all data\"",
+    "left": 0,
+    "right": 49.9
+   },
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 90.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 90.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 65.9
+   }
+  ],
+  "ringCut": [
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 94.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 94.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 69.9
+   }
+  ],
+  "documentOverflow": 0
+ },
+ "walk 390": {
+  "overflow": 87,
+  "cut": [
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 0,
+    "right": 60.7
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 12.5
+   },
+   {
+    "what": "text \"3 environments, 412 deploys, and 18 GB o\"",
+    "left": 0,
+    "right": 36.1
+   },
+   {
+    "what": "text \"The name must match exactly, including c\"",
+    "left": 0,
+    "right": 39
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 7.2
+   },
+   {
+    "what": "text \"The project, its three environments, and\"",
+    "left": 0,
+    "right": 35.1
+   },
+   {
+    "what": "text \"Delete project and all data\"",
+    "left": 0,
+    "right": 19.9
+   },
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 60.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 60.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 35.9
+   }
+  ],
+  "ringCut": [
+   {
+    "what": "button \"Cancel\"",
+    "left": 0,
+    "right": 64.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 0,
+    "right": 64.9
+   },
+   {
+    "what": "button \"Delete project and all data\"",
+    "left": 0,
+    "right": 39.9
+   }
+  ]
+ },
+ "walk 390 confirm focused": {
+  "overflow": 87,
+  "cut": [
+   {
+    "what": "text \"Danger zone\"",
+    "left": 5,
+    "right": 0
+   },
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 5,
+    "right": 19.7
+   },
+   {
+    "what": "text \"Deleting a project removes its environme\"",
+    "left": 5,
+    "right": 0
+   },
+   {
+    "what": "text \"Type the project name to confirm\"",
+    "left": 5,
+    "right": 0
+   },
+   {
+    "what": "text \"The name must match exactly, including c\"",
+    "left": 5,
+    "right": 0
+   },
+   {
+    "what": "button \"Cancel\"",
+    "left": 5,
+    "right": 19.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 5,
+    "right": 19.9
+   }
+  ],
+  "ringCut": [
+   {
+    "what": "button \"Cancel\"",
+    "left": 9,
+    "right": 23.9
+   },
+   {
+    "what": "button \"Delete project\"",
+    "left": 9,
+    "right": 23.9
+   }
+  ]
+ }
+}

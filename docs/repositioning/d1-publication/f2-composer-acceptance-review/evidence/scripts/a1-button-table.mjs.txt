@@ -1,0 +1,47 @@
+// Independent button table for the shadcn/ui reference surfaces.
+// For each example: every button-bearing thing in the SOURCE surface (button, dialog/alert-dialog triggers, cancel,
+// confirm), what the source says, and what the installed emitter sends at each A2UI version.
+// usage (from apps/composer): node a1-button-table.mjs <contract> <profile> [out.json]
+import { readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(process.cwd() + "/");
+const emit = await import(process.cwd() + "/node_modules/@aestheticfunction/dspack-emit/dist/index.js");
+const contract = JSON.parse(readFileSync(process.argv[2], "utf8"));
+const profile = emit.loadProfile ? emit.loadProfile(JSON.parse(readFileSync(process.argv[3], "utf8"))) : JSON.parse(readFileSync(process.argv[3], "utf8"));
+const text = (n) => n?.text ?? (n?.children ?? []).map(text).find(Boolean) ?? "";
+const walk = (n, f, path = []) => { if (!n || typeof n !== "object") return; f(n, path); for (const c of n.children ?? []) walk(c, f, [...path, n]); };
+const rows = [];
+for (const ex of contract.examples) {
+  const source = [];
+  walk(ex.surface.root, (n, path) => {
+    const parent = path[path.length - 1];
+    if (n.component === "button") {
+      const inTrigger = path.find((p) => /-trigger$/.test(p.component));
+      source.push({ role: inTrigger ? `${inTrigger.component}` : "button", label: text(n), variant: n.props?.variant ?? "(none: default)", disabled: n.props?.disabled, size: n.props?.size, asChild: n.props?.asChild });
+    }
+    if (n.component === "alert-dialog-cancel") source.push({ role: "alert-dialog-cancel", label: text(n), variant: "(shadcn: outline)" });
+    if (n.component === "alert-dialog-action") {
+      const dlg = [...path].reverse().find((p) => p.component === "alert-dialog");
+      source.push({ role: "alert-dialog-action", label: text(n), variant: `actionVariant=${dlg?.props?.actionVariant ?? "(none: default)"}` });
+    }
+    if (/-trigger$/.test(n.component) && !(n.children ?? []).some((c) => c.component === "button")) source.push({ role: n.component + " (no button inside)", label: text(n), variant: "(none)" });
+  });
+  for (const version of ["0.9.1", "1.0"]) {
+    let emitted = [], refusal = null;
+    try {
+      const { messages } = emit.emitSurface(ex.surface, contract, { profile, a2uiVersion: version });
+      for (const m of messages) for (const c of m.updateComponents?.components ?? []) {
+        if (c.component === "Button") emitted.push({ kind: "Button", id: c.id, variant: c.variant, isDisabled: c.isDisabled, size: c.size, label: c.label ?? c.child });
+        if (c.component === "AlertDialog") emitted.push({ kind: "AlertDialog", id: c.id, triggerLabel: c.triggerLabel, triggerVariant: c.triggerVariant, cancelLabel: c.cancelLabel, confirmLabel: c.confirmLabel ?? c.actionLabel, confirmVariant: c.confirmVariant });
+        if (c.component === "Dialog") emitted.push({ kind: "Dialog", id: c.id, triggerLabel: c.triggerLabel, triggerVariant: c.triggerVariant });
+      }
+    } catch (e) { refusal = String(e.message ?? e).split("\n")[0].slice(0, 120); }
+    rows.push({ example: ex.id, intent: ex.intent, version, source, emitted, refusal });
+  }
+}
+if (process.argv[4]) writeFileSync(process.argv[4], JSON.stringify(rows, null, 1));
+for (const r of rows.filter((r) => r.version === "0.9.1")) {
+  console.log(`\n${r.example}${r.refusal ? "  [refused: " + r.refusal + "]" : ""}`);
+  for (const s of r.source) console.log(`   source   ${s.role.padEnd(28)} ${JSON.stringify(s.label).padEnd(26)} ${s.variant}${s.disabled !== undefined ? " disabled=" + s.disabled : ""}${s.size ? " size=" + s.size : ""}`);
+  for (const v of ["0.9.1", "1.0"]) for (const e of rows.find((x) => x.example === r.example && x.version === v).emitted) console.log(`   emit ${v.padEnd(5)} ${JSON.stringify(e)}`.slice(0, 230));
+}

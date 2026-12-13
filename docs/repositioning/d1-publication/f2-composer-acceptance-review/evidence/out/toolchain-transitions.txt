@@ -1,0 +1,12 @@
+ ✓ src/compositions/zz-r25-transition.test.ts > R25: main and the emitter-only checkpoint, to the candidate's toolchain > the installed toolchain here is the candidate's 2ms
+{"from":"main","before":"42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766","after":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","compositions":["hotel-search","hotel-results"]}
+ ✓ src/compositions/zz-r25-transition.test.ts > R25: main and the emitter-only checkpoint, to the candidate's toolchain > an approval made under main needs a re-check under the candidate, is not shown until then, and nothing else changed 621ms
+{"from":"main","approveAccepted":true,"shown":false,"refusal":"needs-recheck"}
+ ✓ src/compositions/zz-r25-transition.test.ts > R25: main and the emitter-only checkpoint, to the candidate's toolchain > an approval object made under main is refused by a host on the candidate's governor 379ms
+ ✓ src/compositions/zz-r25-transition.test.ts > R25: main and the emitter-only checkpoint, to the candidate's toolchain > gates prepared under main are refused by a governor on the candidate's toolchain, and the reverse 316ms
+{"from":"emitterOnly","before":"47e0106a02caf23d0f22b8555e2380ad0a2c8efa4021609ff28a80e3dc02f502","after":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","compositions":["hotel-search","hotel-results"]}
+ ✓ src/compositions/zz-r25-transition.test.ts > R25: main and the emitter-only checkpoint, to the candidate's toolchain > an approval made under emitterOnly needs a re-check under the candidate, is not shown until then, and nothing else changed 363ms
+{"from":"emitterOnly","approveAccepted":true,"shown":false,"refusal":"needs-recheck"}
+ ✓ src/compositions/zz-r25-transition.test.ts > R25: main and the emitter-only checkpoint, to the candidate's toolchain > an approval object made under emitterOnly is refused by a host on the candidate's governor 349ms
+ ✓ src/compositions/zz-r25-transition.test.ts > R25: main and the emitter-only checkpoint, to the candidate's toolchain > gates prepared under emitterOnly are refused by a governor on the candidate's toolchain, and the reverse 336ms
+      Tests  7 passed (7)

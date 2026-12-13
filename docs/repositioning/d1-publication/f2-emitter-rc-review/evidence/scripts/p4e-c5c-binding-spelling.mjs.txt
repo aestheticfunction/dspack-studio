@@ -1,0 +1,16 @@
+/** P4e: C5c's verbatim route for Switch.checked (a DynamicBoolean slot): which spelling of a binding passes the
+ * catalog gate at which A2UI version, under 0.9.0 and 0.10.0. A note for C5c's planning, not a finding on F2.
+ *   node p4e-c5c-binding-spelling.mjs <dir of 0.9.0 package> <dir of 0.10.0 package> <contracts dir> */
+import { readFileSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
+const [oldDir, newDir, contracts] = process.argv.slice(2);
+const read = (p) => JSON.parse(readFileSync(join(contracts, p), "utf8")); const doc = read("shadcn-v3.dspack.json");
+for (const dir of [oldDir, newDir]) {
+  const api = await import(pathToFileURL(join(dir, "dist/index.js")).href); const version = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
+  const p = read("shadcn-v3.profile.json"); const sw = p.components.find((c) => c.dspackId === "switch"); delete sw.propMap.checked; sw.structural.checked = { schema: { $ref: "#/$defs/DynamicBoolean" }, description: "x", synthNote: "x" }; sw.surface = { routes: [{ from: ["self.props.checked"], to: "prop:checked" }] };
+  const profile = api.loadProfile(p);
+  for (const v of ["0.9.1", "1.0"]) for (const [what, value] of [["{ path }", { path: "/a" }], ["{ @path }", { "@path": "/a" }]]) {
+    const r = api.emitSurface({ dspackSurface: "0.1", system: doc.name, intent: "preference-settings", root: { component: "card", children: [{ component: "switch", id: "s1", props: { checked: value } }] } }, doc, { profile, a2uiVersion: v });
+    const t = api.transform(doc, v, { messages: r.messages }, profile);
+    console.log(`${version}, A2UI ${v}, the surface states checked ${what}: emitted ${JSON.stringify(r.messages.flatMap((m) => m.updateComponents?.components ?? []).find((c) => c.component === "Switch").checked)}; the catalog gate ${t.report.json.validation.pass ? "passes" : "refuses"} it`);
+  }
+}

@@ -1,0 +1,24 @@
+
+button propMap: six values, valueMap and default
+  0.9.0: loads, and transforms the revised contract
+  0.10.0: loads, and transforms the revised contract
+
+routes reading sub(<trigger>).label.props.variant (E2) on both dialogs, with valueMap and default (E3)
+  0.9.0: REFUSED at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (6 issues): /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6: must NOT have additional properties; /components/1/surfa
+  0.10.0: loads, and transforms the revised contract
+
+route reading self.props.actionVariant with valueMap, default and requires (L1)
+  0.9.0: REFUSED at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (3 issues): /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6: must NOT have additional properties; /components/1/surfa
+  0.10.0: loads, and transforms the revised contract
+
+the same self.props route with requires alone
+  0.9.0: REFUSED at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (1 issue): /components/1/surface/routes/6: must NOT have additional properties
+  0.10.0: loads, but refuses the contract: ProfileContractError: profile does not fit this contract (1 issue): /components/1/surface: the contract allows alert-dialog.actionVariant to be 'default', which is outside 'confirmVariant''s vocabulary (primary, secondary, outline, destructiv
+
+F2's whole revised profile
+  0.9.0: REFUSED at load: ProfileLoadError: profile does not conform to profile.v2.schema.json (9 issues): /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6: must NOT have additional properties; /components/1/surfa
+  0.10.0: loads, and transforms the revised contract
+
+Composer's current profile with the revised contract (delete-account example, A2UI 1.0)
+  0.9.0: confirmVariant undefined; warnings ["surface-prop-dropped"]
+  0.10.0: confirmVariant undefined; warnings ["surface-prop-dropped"]

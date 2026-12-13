@@ -1,0 +1,41 @@
+packed 0.7.1 candidate (b0df6bb) sha256: 8bc0b160453f4a4229818d74eb8adc4cc15744caa85f347669deb6b27968b2a6
+repacked: 8bc0b160453f4a4229818d74eb8adc4cc15744caa85f347669deb6b27968b2a6
+
+## candidate vs published 0.7.0 (diff -rq)
+Files pub/gen-0.7.0/package/CHANGELOG.md and pack1/package/CHANGELOG.md differ
+Files pub/gen-0.7.0/package/package.json and pack1/package/package.json differ
+
+## package.json diff
+3c3
+<   "version": "0.7.0",
+---
+>   "version": "0.7.1",
+79c79
+<     "@aestheticfunction/dspack-emit": "^0.9.0",
+---
+>     "@aestheticfunction/dspack-emit": "^0.10.0",
+
+## published 0.6.0 vs 0.7.0 (diff -rq)
+Files pub/gen-0.6.0/package/CHANGELOG.md and pub/gen-0.7.0/package/CHANGELOG.md differ
+Files pub/gen-0.6.0/package/dist/audit/report.d.ts and pub/gen-0.7.0/package/dist/audit/report.d.ts differ
+Only in pub/gen-0.7.0/package/dist/run: emitter-gates.d.ts
+Only in pub/gen-0.7.0/package/dist/run: emitter-gates.js
+Files pub/gen-0.6.0/package/dist/run/orchestrator.d.ts and pub/gen-0.7.0/package/dist/run/orchestrator.d.ts differ
+Files pub/gen-0.6.0/package/dist/run/orchestrator.js and pub/gen-0.7.0/package/dist/run/orchestrator.js differ
+Files pub/gen-0.6.0/package/package.json and pub/gen-0.7.0/package/package.json differ
+Files pub/gen-0.6.0/package/src/audit/report.ts and pub/gen-0.7.0/package/src/audit/report.ts differ
+Only in pub/gen-0.7.0/package/src/run: emitter-gates.ts
+Files pub/gen-0.6.0/package/src/run/orchestrator.ts and pub/gen-0.7.0/package/src/run/orchestrator.ts differ
+
+## published 0.5.0 vs 0.6.0 (diff -rq, excluding src/theme additions listed as Only in)
+Files pub/gen-0.5.0/package/CHANGELOG.md and pub/gen-0.6.0/package/CHANGELOG.md differ
+Files pub/gen-0.5.0/package/README.md and pub/gen-0.6.0/package/README.md differ
+Files pub/gen-0.5.0/package/package.json and pub/gen-0.6.0/package/package.json differ
+Only in pub/gen-0.6.0/package/src: theme
+
+## dist/{core,repair,adapters,audit,eval} 0.5.0 vs candidate
+dist/core identical
+dist/repair identical
+dist/adapters identical
+Files pub/gen-0.5.0/package/dist/audit/report.d.ts and pack1/package/dist/audit/report.d.ts differ
+dist/eval identical

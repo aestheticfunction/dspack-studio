@@ -1,0 +1,72 @@
+{
+ "build": "main",
+ "width": 390,
+ "galleryStage": {
+  "role": null,
+  "name": null,
+  "labelledby": null,
+  "tabindex": null,
+  "client": 795,
+  "scroll": 2097,
+  "top": 0,
+  "overflowY": "auto"
+ },
+ "buttonStage": {
+  "role": null,
+  "name": null,
+  "labelledby": null,
+  "tabindex": null,
+  "client": 695,
+  "scroll": 911,
+  "top": 0,
+  "overflowY": "auto"
+ },
+ "treatments": 3,
+ "names": [
+  "Default",
+  "Destructive, Outline, Secondary",
+  "Ghost, Link"
+ ],
+ "keyboard": {
+  "reached": true,
+  "tabs": 2,
+  "lastStops": [
+   "button[ds-toggle-inspector]",
+   "div[ds-stage]"
+  ],
+  "ring": {
+   "focusVisible": true,
+   "outline": "solid 2px rgb(77, 83, 52) offset 2px"
+  },
+  "steps": {
+   "start": {
+    "top": 0,
+    "max": 216
+   },
+   "ArrowDown": {
+    "top": 40,
+    "max": 216
+   },
+   "PageDown": {
+    "top": 216,
+    "max": 216
+   },
+   "End": {
+    "top": 216,
+    "max": 216
+   },
+   "lastTreatmentVisible": {
+    "bottom": 742,
+    "stageBottom": 844,
+    "inside": true
+   },
+   "Home": {
+    "top": 0,
+    "max": 216
+   }
+  }
+ },
+ "axe": [
+  "scrollable-region-focusable (1): .bw-stage"
+ ]
+}

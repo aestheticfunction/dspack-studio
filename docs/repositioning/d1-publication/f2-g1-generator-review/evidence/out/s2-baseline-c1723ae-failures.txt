@@ -1,0 +1,38 @@
+## packages/block-bench at c1723ae as committed (generator 0.5.0, its emitter 0.7.0)
+     11 ProfileLoadError: profile does not conform to profile.v2.schema.json (9 issues): /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6/from/0: mu
+      2 AssertionError: expected 'file://<scratch>…' to match /not written: the Worker at http:\/\/…/\
+      2  FAIL  live/dry-run.test.ts [ live/dry-run.test.ts ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      1 TypeError: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined
+      1 AssertionError: expected 'file://<scratch>…' to be '' // Object.is equality
+      1  Test Files  7 failed | 12 passed (19)
+      1  FAIL  src/bench.test.ts [ src/bench.test.ts ]
+      1  FAIL  live/run.test.ts > the CLI refuses what would run nothing, or run something other than what was asked > plans the cells before any network call, and exits non-zero on a selection that plans none, creating nothing
+      1  FAIL  live/run.test.ts > an Ollama run pins the weights it measures > refuses to start when Ollama reports no digest for the model, after asking only for the model list
+      1  FAIL  live/per-call-model.test.ts > the positional auth-form cell that stopped the c154548 smoke
+      1  FAIL  live/per-call-model.test.ts > the deployed Worker says whether it names each call's model, at no model cost > a hosted run refuses to start against a Worker that does not name each call's model, before any generation request
+      1  FAIL  live/corpus.test.ts > the frozen 1B corpus > is valid for every packaged reference: at least 20 prompts per loaded block and 20 null prompts, every intent real, every block serving its expected intent, every parity component in the vocabulary
+      1  FAIL  live/corpus.test.ts > corpus v1 is preserved and v2 is a separate, separately pinned version (ADR-B3 amendment 2) > is valid for every packaged reference, as v1 is
+      1  FAIL  live/baseline.test.ts > pnpm --filter @dspack-studio/block-bench baseline > writes the record where the owner asked, with only zero-cost requests and no model call
+      1  FAIL  live/baseline.test.ts > pnpm --filter @dspack-studio/block-bench baseline > writes nothing when the deployment cannot be read whole, and says why
+      1  FAIL  live/baseline.test.ts > pnpm --filter @dspack-studio/block-bench baseline > writes nothing against a Worker that does not name each call's model, and says why, at no model cost
+      1  FAIL  live/applicability.test.ts [ live/applicability.test.ts ]
+      1       Tests  8 failed | 253 passed | 31 skipped (292)
+      1 [31m+ ProfileLoadError: profile does not conform to profile.v2.schema.json (9 issues): /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6: must NOT have additional properties; /components/1/surface/routes/6/fro
+
+## apps/composer at c1723ae as committed
+demo-assets exit 0
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  app/hosted-build.test.ts > the real call sites send the Phase 0 request bytes > shadcn-v3: streamHostedBuild posts exactly the generation goldens, fresh and refine
+ FAIL  app/hosted-build.test.ts > the flag alone changes nothing: with the flag on and no eligible blocks, the real call sites still send the Phase 0 bytes > shadcn-v3: streamHostedBuild with no block run posts the fresh
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > records-table / blk.support-queue: expansion equals its golden, and passes the real pipeline at attempt 0
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > auth-form / blk.sign-in: expansion equals its golden, and passes the real pipeline at attempt 0
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > guide-steps / blk.tomato-pasta: expansion equals its golden, and passes the real pipeline at attempt 0
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > records-table / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > records-table / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > auth-form / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > auth-form / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > guide-steps / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ FAIL  lib/blocks-ratchet.test.mjs > blocks ratchet: shadcn-v3 > guide-steps / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline
+ Test Files  2 failed | 84 passed (86)
+      Tests  11 failed | 1321 passed (1332)

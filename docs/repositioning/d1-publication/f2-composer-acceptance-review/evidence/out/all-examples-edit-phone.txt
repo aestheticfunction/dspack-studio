@@ -1,0 +1,15 @@
+Every shipped shadcn/ui example as a kept screen in Build, Edit: how far the drawing is wider than its frame (px). main -> candidate
+ex.delete-account-confirmation       390:    0 ->    0   360:    5 ->    5   page overflow cand 0/0
+ex.delete-project-confirmation       390:   49 ->   87   360:   79 ->  117   page overflow cand 0/0
+ex.support-ticket-queue              390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0
+ex.workspace-members-directory       390:    - ->    -   360:    - ->    -   page overflow cand -/-
+ex.expense-report-form               390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0
+ex.notification-preferences          390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0
+ex.order-detail-summary              390:    7 ->    7   360:   37 ->   37   page overflow cand 0/0
+ex.invite-teammates-dialog           390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0
+ex.project-workspace-panels          390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0
+ex.docs-article-trail                390:    - ->    -   360:    - ->    -   page overflow cand -/-
+ex.usage-help-affordances            390:    - ->    -   360:    - ->    -   page overflow cand -/-
+ex.customer-context-sheet            390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0
+ex.import-run-status                 390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0
+ex.orders-table-loading              390:    0 ->    0   360:    0 ->    0   page overflow cand 0/0

@@ -47,22 +47,28 @@ test("shadcn/ui's utilities draw a text field, a button, a card and its heading 
   const field = await computed(page, `${CANVAS} input`, ["padding-top", "padding-right", "padding-bottom", "padding-left", "font-size", "line-height", "border-top-width", "border-top-style", "height"]);
   expect(field).toEqual({ "padding-top": "4px", "padding-right": "12px", "padding-bottom": "4px", "padding-left": "12px", "font-size": "14px", "line-height": "20px", "border-top-width": "1px", "border-top-style": "solid", height: "36px" });
 
-  // Button, default variant and size: "h-9 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground".
-  const primary = `${CANVAS} button.bg-primary`;
-  const button = await computed(page, primary, ["padding-top", "padding-left", "font-size", "line-height", "font-weight", "background-color", "color"]);
+  // Button, default size: "h-9 px-4 py-2 text-sm font-medium", and its treatment's own fill and ink. The button is the
+  // dialog's confirm, found by what it is. It used to be found as `button.bg-primary`; since F2 this design declares
+  // the confirm destructive, so its fill and ink are the destructive pair: "bg-destructive text-destructive-foreground".
+  const confirm = canvas.getByRole("alertdialog").getByRole("button", { name: "Delete project and all data", exact: true });
+  await expect(confirm).toBeVisible();
+  const button = await confirm.evaluate((e, props) => {
+    const cs = getComputedStyle(e);
+    return Object.fromEntries(props.map((p) => [p, cs.getPropertyValue(p)]));
+  }, ["padding-top", "padding-left", "font-size", "line-height", "font-weight", "background-color", "color"]);
   // The theme's tokens, as the browser resolves them on this canvas.
   const tokens = await canvas.evaluate((e) => {
     const probe = document.createElement("span");
-    probe.style.backgroundColor = "var(--primary)";
-    probe.style.color = "var(--primary-foreground)";
+    probe.style.backgroundColor = "var(--destructive)";
+    probe.style.color = "var(--destructive-foreground)";
     e.appendChild(probe);
     const cs = getComputedStyle(probe);
-    const out = { primary: cs.backgroundColor, fg: cs.color };
+    const out = { fill: cs.backgroundColor, fg: cs.color };
     probe.remove();
     return out;
   });
-  expect(tokens.primary).not.toBe("rgba(0, 0, 0, 0)");
-  expect(button).toEqual({ "padding-top": "8px", "padding-left": "16px", "font-size": "14px", "line-height": "20px", "font-weight": "500", "background-color": tokens.primary, color: tokens.fg });
+  expect(tokens.fill).not.toBe("rgba(0, 0, 0, 0)");
+  expect(button).toEqual({ "padding-top": "8px", "padding-left": "16px", "font-size": "14px", "line-height": "20px", "font-weight": "500", "background-color": tokens.fill, color: tokens.fg });
 
   // Card: "rounded-xl border shadow p-6".
   const card = await computed(page, `${CANVAS} div.rounded-xl.border`, ["border-top-width", "border-top-style", "padding-top"]);

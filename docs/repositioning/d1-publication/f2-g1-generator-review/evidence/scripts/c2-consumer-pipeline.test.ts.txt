@@ -1,0 +1,266 @@
+/**
+ * C2 (scratch, never committed; placed in apps/composer/lib of a scratch copy of the F2 branch with the packed
+ * generator candidate installed, and run with Composer's own vitest).
+ *
+ * The complete consumer pipeline, through the modules Composer's Build uses and the contracts it ships:
+ *   contract and profile (apps/composer/<project>) -> model request (recorded) -> scripted generation ->
+ *   lint (S1 to S3) -> emission -> version-correct gates -> audit report -> AG-UI events -> the renderer registry.
+ * The generator is the one apps/composer resolves; the profile is loaded with the emitter apps/composer resolves,
+ * as hosted-build.ts does. No model, no network.
+ */
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { createElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { loadProfile } from "@aestheticfunction/dspack-emit";
+import { runPipeline, ScriptedAdapter } from "@aestheticfunction/dspack-gen/browser";
+import { createPipelineEventMapper } from "@dspack-studio/agui-bridge";
+import { projectEmit } from "@dspack-studio/composer-core";
+import { shadcnRegistry } from "@dspack-studio/shadcn-renderers";
+import { registryFor } from "../app/registries";
+import { installedToolchain } from "./toolchain.mjs";
+
+type Json = Record<string, any>;
+const read = (rel: string): Json => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8"));
+const SYSTEMS = {
+  "shadcn-v3": { contract: read("../shadcn-v3-project/shadcn-ui.dspack.json"), profileJson: read("../shadcn-v3-project/shadcn-v3.profile.json") },
+  astryx: { contract: read("../astryx-project/astryx.dspack.json"), profileJson: read("../astryx-project/astryx.profile.json") },
+} as const;
+const CASUALTIES = ["ex.workspace-members-directory", "ex.docs-article-trail", "ex.usage-help-affordances"];
+const DELETES = ["ex.delete-account-confirmation", "ex.delete-project-confirmation"];
+const SOURCE_SIX: Array<[string, string]> = [["default", "primary"], ["destructive", "destructive"], ["outline", "outline"], ["secondary", "secondary"], ["ghost", "ghost"], ["link", "link"]];
+
+const walk = (n: Json, f: (n: Json) => void): void => { f(n); for (const c of n.children ?? []) walk(c, f); };
+const nodeOf = (root: Json, component: string): Json | undefined => { let hit: Json | undefined; walk(root, (n) => { if (!hit && n.component === component) hit = n; }); return hit; };
+const instances = (messages: unknown): Json[] => ((messages as Json)?.messages ?? []).flatMap((m: Json) => m.updateComponents?.components ?? []);
+const versionsOf = (messages: unknown): string[] => [...new Set(((messages as Json).messages as Json[]).map((m) => m.version))];
+
+/** A scripted adapter that also keeps the exact requests it was handed. */
+function recording(...answers: unknown[]) {
+  const inner = new ScriptedAdapter(answers.map((output) => ({ output })) as never);
+  const requests: Json[] = [];
+  return { requests, adapter: { id: inner.id, generate: async (request: Json) => { requests.push(structuredClone(request)); return inner.generate(request as never); } } };
+}
+
+async function run(system: keyof typeof SYSTEMS, example: Json, answers: unknown[], options: Json = {}) {
+  const { contract, profileJson } = SYSTEMS[system];
+  const { adapter, requests } = recording(...answers);
+  const map = createPipelineEventMapper({ threadId: "probe", runId: "probe" });
+  const agui: Json[] = [];
+  const types: string[] = [];
+  const result = await runPipeline({
+    contract: contract as never, intent: example.intent, prompt: example.prompt ?? example.id, adapter: adapter as never, maxRepairs: 2,
+    emitProfile: loadProfile(structuredClone(profileJson) as never),
+    onEvent: (event) => { types.push(event.type); for (const e of map(event as never)) agui.push(e as unknown as Json); },
+    ...options,
+  });
+  return { result, requests, types, agui };
+}
+const gatesOf = (result: Json) => Object.fromEntries(((result.report.emitted?.validations ?? []) as Json[]).map((v) => [v.a2uiVersion, { gates: v.gates.map((g: Json) => `${g.gate}:${g.pass ? "pass" : "FAIL"}`).join(" "), instancesGated: v.instancesGated }]));
+
+/** The registry the product draws shadcn/ui with: native renderers over the wireframe fallback made from the catalog. */
+const catalogs = new Map<string, Json>();
+function productRegistry(version: string): Json {
+  if (!catalogs.size) for (const r of (projectEmit(SYSTEMS["shadcn-v3"].contract as never, SYSTEMS["shadcn-v3"].profileJson as never, [] as never) as Json).runs) catalogs.set(r.version, r.catalog);
+  return registryFor("shadcn", catalogs.get(version)) as Json;
+}
+const wireframed = new Set<string>();
+/** Draw emitted shadcn/ui messages the way the canvas's binder does. */
+function draw(messages: unknown): string {
+  const registry = productRegistry(versionsOf(messages)[0] === "1.0" ? "1.0" : "0.9.1");
+  const byId = new Map<string, Json>(); let rootId = "";
+  for (const c of instances(messages)) { byId.set(c.id, c); rootId ||= c.id; }
+  const build = (id: string): ReactNode => {
+    const c = byId.get(id); if (!c) return null;
+    const Visual = (registry.custom as Json)[c.component];
+    if (!Visual) return createElement("div", { key: id }, `[unimplemented:${c.component}]`);
+    if (!(shadcnRegistry.custom as Json)[c.component]) wireframed.add(c.component);
+    const props: Json = {};
+    for (const [k, v] of Object.entries(c)) if (k !== "id" && k !== "component") props[k] = k === "action" ? () => {} : v;
+    return createElement(Visual, { key: id, props, buildChild: build, context: { componentModel: { id }, dataContext: { path: "/" } } });
+  };
+  return renderToStaticMarkup(createElement("div", null, build(rootId)));
+}
+const buttonClasses = (html: string) => [...html.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)].map((m) => ({ cls: m[1]!.match(/\sclass="([^"]*)"/)?.[1] ?? "", text: m[2]!.replace(/<[^>]+>/g, "").trim() }));
+const log = (label: string, value: unknown) => console.log(`R24 ${label}: ${typeof value === "string" ? value : JSON.stringify(value)}`);
+
+describe("R24 C2: what this install resolves", () => {
+  it("the generator is the candidate and the emitter is 0.10.0", () => {
+    const t = installedToolchain();
+    log("installed toolchain", t);
+    expect(t).toEqual({ lint: "0.7.1", emit: "0.10.0" });
+  });
+});
+
+for (const system of Object.keys(SYSTEMS) as Array<keyof typeof SYSTEMS>) {
+  describe(`R24 C2: ${system}, every packaged example through the pipeline`, () => {
+    const examples = SYSTEMS[system].contract.examples as Json[];
+    it("fresh: passes with version-correct gates, or is refused as a declared casualty; the request is recorded", async () => {
+      const tally: Json = { passed: 0, casualty: 0 };
+      for (const e of examples) {
+        const { result, requests, types, agui } = await run(system, e, [e.surface], CASUALTIES.includes(e.id) ? { maxRepairs: 0 } : {});
+        if (CASUALTIES.includes(e.id)) {
+          expect(result.report.outcome, e.id).toBe("failed-gate"); expect(result.exitCode, e.id).toBe(3); expect(result.surfaceMessages, e.id).toBeUndefined();
+          tally.casualty++; continue;
+        }
+        expect(result.report.outcome, e.id).toBe("passed"); expect(result.exitCode, e.id).toBe(0);
+        expect(requests, e.id).toHaveLength(1);
+        expect(requests[0]!.system.length, e.id).toBeGreaterThan(1000);
+        expect(versionsOf(result.surfaceMessages), e.id).toEqual(["v0.9"]);
+        expect(gatesOf(result), e.id).toEqual({ "0.9.1": { gates: "A1:pass A2:pass A3:pass", instancesGated: true }, "1.0": { gates: "A1:pass A2:pass", instancesGated: false } });
+        expect(types, e.id).toEqual(["start", "attempt", "emitted", "done"]);
+        expect(agui.some((x) => x.type === "CUSTOM" && x.name === "dspack.emit"), e.id).toBe(true);
+        // Composer's own emit seam agrees with the generator's gates for the same surface.
+        const own = projectEmit(SYSTEMS[system].contract as never, SYSTEMS[system].profileJson as never, [{ path: e.id, surface: e.surface }] as never) as Json;
+        expect(own.ok, e.id).toBe(true);
+        expect(own.runs.map((r: Json) => [r.version, r.pass, r.instancesGated]), e.id).toEqual([["0.9.1", true, true], ["1.0", true, false]]);
+        tally.passed++;
+      }
+      log(`${system} fresh`, tally);
+    });
+
+    it("messages at A2UI 1.0: every non-casualty passes, gated as instances of the 1.0 catalog", async () => {
+      let n = 0;
+      for (const e of examples.filter((x) => !CASUALTIES.includes(x.id))) {
+        const { result } = await run(system, e, [e.surface], { a2uiMessageVersion: "1.0" });
+        expect(result.report.outcome, e.id).toBe("passed");
+        expect(versionsOf(result.surfaceMessages), e.id).toEqual(["1.0"]);
+        expect(gatesOf(result), e.id).toEqual({ "0.9.1": { gates: "A1:pass A2:pass", instancesGated: false }, "1.0": { gates: "A1:pass A2:pass A3:pass", instancesGated: true } });
+        n++;
+      }
+      log(`${system} at 1.0`, { passed: n });
+    });
+
+    it("refinement: the conversation reaches the model request, and the run passes", async () => {
+      const e = examples.find((x) => !CASUALTIES.includes(x.id))!;
+      const fresh = await run(system, e, [e.surface]);
+      const refine = await run(system, e, [e.surface], { conversation: [{ role: "user", content: "An earlier request." }, { role: "assistant", content: JSON.stringify(e.surface) }] });
+      expect(refine.result.report.outcome).toBe("passed");
+      expect(refine.requests[0]!.messages.length).toBeGreaterThan(fresh.requests[0]!.messages.length);
+      expect(JSON.stringify(refine.requests[0]!.messages)).toContain("An earlier request.");
+      expect(refine.requests[0]!.system).toBe(fresh.requests[0]!.system);
+      log(`${system} refinement`, { freshMessages: fresh.requests[0]!.messages.length, refineMessages: refine.requests[0]!.messages.length });
+    });
+
+    it("repair: a refused answer and then the good one passes on the second attempt, with the repair text sent to the model", async () => {
+      const e = examples.find((x) => !CASUALTIES.includes(x.id))!;
+      const bad = structuredClone(e.surface); bad.root.component = "no-such-component";
+      const { result, requests, types } = await run(system, e, [bad, e.surface]);
+      expect(result.report.outcome).toBe("passed"); expect(result.report.attempts).toHaveLength(2);
+      expect(types).toEqual(["start", "attempt", "repair", "attempt", "emitted", "done"]);
+      expect(requests).toHaveLength(2);
+      expect(requests[1]!.messages.length).toBeGreaterThan(requests[0]!.messages.length);
+      const exhausted = await run(system, e, [bad, bad, bad]);
+      expect(exhausted.result.report.outcome).toBe("failed-lint-exhausted"); expect(exhausted.result.exitCode).toBe(2); expect(exhausted.result.surfaceMessages).toBeUndefined();
+      log(`${system} repair`, { repaired: result.report.outcome, exhausted: exhausted.result.report.outcome });
+    });
+  });
+}
+
+describe("R24 C2: shadcn/ui, F2's emphasis through the pipeline and the renderer", () => {
+  const example = (id: string): Json => structuredClone((SYSTEMS["shadcn-v3"].contract.examples as Json[]).find((e) => e.id === id)!);
+
+  for (const version of ["0.9.1", "1.0"] as const) {
+    it.each(DELETES)(`%s at A2UI ${version}: the confirm is destructive in the messages and in what is drawn`, async (id) => {
+      const e = example(id);
+      const { result } = await run("shadcn-v3", e, [e.surface], version === "1.0" ? { a2uiMessageVersion: "1.0" } : {});
+      expect(result.report.outcome).toBe("passed");
+      const dialog = instances(result.surfaceMessages).find((c) => c.component === "AlertDialog")!;
+      expect(dialog.confirmVariant).toBe("destructive");
+      const html = draw(result.surfaceMessages);
+      expect(html).not.toContain("[unimplemented:");
+      const confirm = buttonClasses(html).find((b) => b.text === dialog.confirmLabel)!;
+      expect(confirm.cls.split(/\s+/)).toContain("bg-destructive");
+      log(`${id} at ${version}`, { confirmVariant: dialog.confirmVariant, triggerVariant: dialog.triggerVariant, confirmDrawnDestructive: true });
+    });
+
+    it(`the six confirm emphases and the undeclared one, at A2UI ${version}`, async () => {
+      const out: Json = {};
+      for (const [source, target] of [...SOURCE_SIX, [undefined, "primary"] as const]) {
+        const e = example(DELETES[0]!);
+        const dialog = nodeOf(e.surface.root, "alert-dialog")!;
+        if (source === undefined) delete dialog.props.actionVariant; else dialog.props.actionVariant = source;
+        const { result } = await run("shadcn-v3", e, [e.surface], version === "1.0" ? { a2uiMessageVersion: "1.0" } : {});
+        expect(result.report.outcome, String(source)).toBe("passed");
+        expect(instances(result.surfaceMessages).find((c) => c.component === "AlertDialog")!.confirmVariant, String(source)).toBe(target);
+        out[String(source)] = target;
+      }
+      log(`confirm emphases at ${version}`, out);
+    });
+
+    it(`the six Button variants at A2UI ${version}: six catalog values and six different treatments drawn`, async () => {
+      const e = example("ex.delete-account-confirmation");
+      const drawn = new Set<string>(); const out: Json = {};
+      for (const [source, target] of SOURCE_SIX) {
+        const e2 = example("ex.order-detail-summary");
+        nodeOf(e2.surface.root, "button")!.props = { ...(nodeOf(e2.surface.root, "button")!.props ?? {}), variant: source };
+        const { result } = await run("shadcn-v3", e2, [e2.surface], version === "1.0" ? { a2uiMessageVersion: "1.0" } : {});
+        expect(result.report.outcome, `${source}: ${JSON.stringify(result.report.attempts?.[0]?.gates?.filter((g: Json) => g.status !== "PASS"))}`).toBe("passed");
+        const button = instances(result.surfaceMessages).find((c) => c.component === "Button")!;
+        expect(button.variant, source).toBe(target);
+        const cls = buttonClasses(draw(result.surfaceMessages))[0]!.cls; drawn.add(cls); out[source] = target;
+      }
+      expect(drawn.size).toBe(6);
+      log(`button variants at ${version}`, { ...out, distinctDrawn: drawn.size });
+    });
+  }
+
+  it("invalid emphasis and bindings are refused at lint S2, with exit 2 and nothing emitted", async () => {
+    const cases: Array<[string, string, unknown]> = [
+      ["alert-dialog", "actionVariant", "fancy"], ["alert-dialog", "actionVariant", "primary"], ["alert-dialog", "actionVariant", { path: "/emphasis" }],
+      ["alert-dialog", "actionVariant", { "@path": "/emphasis" }], ["alert-dialog", "actionVariant", 7], ["alert-dialog", "actionVariant", ""],
+      ["button", "variant", "fancy"], ["button", "variant", "primary"], ["button", "variant", { path: "/v" }], ["button", "variant", { "@path": "/v" }],
+    ];
+    const out: string[] = [];
+    for (const [component, prop, value] of cases) {
+      const e = example(DELETES[0]!);
+      const node = nodeOf(e.surface.root, component)!; node.props = { ...(node.props ?? {}), [prop]: value };
+      const { result, types } = await run("shadcn-v3", e, [e.surface], { maxRepairs: 0 });
+      const at = `${component}.${prop}=${JSON.stringify(value)}`;
+      expect(result.report.outcome, at).toBe("failed-lint-exhausted"); expect(result.exitCode, at).toBe(2);
+      expect(result.surfaceMessages, at).toBeUndefined(); expect(result.report.emitted, at).toBeUndefined();
+      expect(result.report.attempts[0].gates.find((g: Json) => g.gate === "S2").status, at).toBe("FAIL");
+      expect(types, at).not.toContain("emitted");
+      out.push(at);
+    }
+    const e = example(DELETES[0]!); nodeOf(e.surface.root, "alert-dialog-action")!.props = { variant: "destructive" };
+    const sub = await run("shadcn-v3", e, [e.surface], { maxRepairs: 0 });
+    expect(sub.result.report.outcome).toBe("failed-lint-exhausted"); expect(sub.result.surfaceMessages).toBeUndefined();
+    log("refused at S2", [...out, "alert-dialog-action.variant=\"destructive\""]);
+  });
+
+  it("an invalid emphasis is repaired: refused, then the declared one passes on the second attempt", async () => {
+    const e = example(DELETES[0]!);
+    const bad = structuredClone(e.surface); nodeOf(bad.root, "alert-dialog")!.props.actionVariant = "fancy";
+    const { result, requests } = await run("shadcn-v3", e, [bad, e.surface]);
+    expect(result.report.outcome).toBe("passed"); expect(result.report.attempts).toHaveLength(2);
+    expect(JSON.stringify(requests[1]!.messages)).toContain("actionVariant");
+    expect(instances(result.surfaceMessages).find((c) => c.component === "AlertDialog")!.confirmVariant).toBe("destructive");
+  });
+
+  it("the Spinner example: 0.9 messages by default, and the 1.0 form passes the 1.0 instance gate and is drawn", async () => {
+    const e = example("ex.orders-table-loading");
+    const d = await run("shadcn-v3", e, [e.surface]);
+    const one = await run("shadcn-v3", e, [e.surface], { a2uiMessageVersion: "1.0" });
+    const spinner09 = instances(d.result.surfaceMessages).find((c) => c.component === "Spinner")!;
+    const spinner10 = instances(one.result.surfaceMessages).find((c) => c.component === "Spinner")!;
+    expect(d.result.report.outcome).toBe("passed"); expect(one.result.report.outcome).toBe("passed");
+    expect(spinner09["aria-label"]).toBe("Loading orders"); expect(spinner10["@accessibility"]).toEqual({ label: "Loading orders" });
+    expect(gatesOf(one.result)["1.0"]).toEqual({ gates: "A1:pass A2:pass A3:pass", instancesGated: true });
+    expect(draw(d.result.surfaceMessages)).not.toContain("[unimplemented:"); expect(draw(one.result.surfaceMessages)).not.toContain("[unimplemented:");
+    log("spinner", { default: gatesOf(d.result), at10: gatesOf(one.result), spinner09, spinner10 });
+  });
+
+  it("every non-casualty example draws through the registry at both versions with nothing unimplemented", async () => {
+    let n = 0;
+    for (const e of (SYSTEMS["shadcn-v3"].contract.examples as Json[]).filter((x) => !CASUALTIES.includes(x.id))) {
+      for (const options of [{}, { a2uiMessageVersion: "1.0" }]) {
+        const { result } = await run("shadcn-v3", e, [e.surface], options);
+        const html = draw(result.surfaceMessages);
+        expect(html, e.id).not.toContain("[unimplemented:"); expect(html.length, e.id).toBeGreaterThan(50); n++;
+      }
+    }
+    log("drawn", { surfaces: n, drawnByTheWireframeFallback: [...wireframed].sort() });
+  });
+});

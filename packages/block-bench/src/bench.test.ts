@@ -11,7 +11,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
-import { REFERENCES, computeResults, drafts, goldenPath, loadReference, type BenchResults } from "./bench";
+import { REFERENCES, a2uiGatesAllPass, computeResults, drafts, goldenPath, loadReference, type BenchResults } from "./bench";
 import { renderMarkdown } from "./report";
 
 type Json = Record<string, any>;
@@ -63,7 +63,9 @@ describe("block-bench", () => {
         const at = `${ref.reference}/${d.block}`;
         expect(d.lint, at).toEqual({ S1: "PASS", S2: "PASS", S3: "PASS" });
         expect(d.a2ui.refusal, at).toBeUndefined();
-        for (const gates of Object.values(d.a2ui.gates as Json)) expect(Object.values(gates as Json).every(Boolean), at).toBe(true);
+        // Every gate ran and passed at each version: a gate that never ran is not a pass (F2-BB1).
+        expect(d.a2ui.gates, at).toEqual({ "0.9.1": { A1: true, A2: true, A3: true }, "1.0": { A1: true, A2: true, A3: true } });
+        expect(a2uiGatesAllPass(d.a2ui.gates as Json), at).toBe(true);
         expect(d.jsonRender.J2J3, at).toBe(true);
         for (const action of d.a2ui.actions as string[]) expect(d.declaredActions, at).toContain(action);
       }

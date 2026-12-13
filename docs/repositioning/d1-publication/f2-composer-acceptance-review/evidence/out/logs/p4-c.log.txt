@@ -1,0 +1,8 @@
+
+Running 2 tests using 2 workers
+
+  -  1 [r25-1.0] › e2e/zz-r25/p4-touch-pan.spec.ts:13:1 › cand touch pan 390
+  ✓  2 [r25-0.9.1] › e2e/zz-r25/p4-touch-pan.spec.ts:13:1 › cand touch pan 390 (7.4s)
+
+  1 skipped
+  1 passed (8.4s)

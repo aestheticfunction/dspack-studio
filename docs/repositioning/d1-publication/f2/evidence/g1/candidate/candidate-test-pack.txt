@@ -1,0 +1,10 @@
+
+> @aestheticfunction/dspack-gen@0.7.1 test:pack
+> bash scripts/pack-test.sh
+
+packed: aestheticfunction-dspack-gen-0.7.1.tgz
+pack-and-install smoke: OK (root + ./core + ./adapter-types + ./theme resolve)
+types smoke: OK (PipelineEvent in packed root types)
+theme smoke: OK (types packed, fixtures not)
+emitter smoke: OK (dspack-emit 0.10.0; the F2 profile passes end to end from the packed install)
+exit=0

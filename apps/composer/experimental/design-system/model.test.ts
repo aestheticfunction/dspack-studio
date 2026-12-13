@@ -173,7 +173,8 @@ describe("V6c: specimens", () => {
     expect(s.ok && s.candidate.root.component).not.toBe("input");
   });
 
-  it("shadcn/ui's Button: six source variants are three treatments to the catalog", () => {
+  // F2: the catalog used to carry the six as three (default | destructive, outline, secondary | ghost, link).
+  it("shadcn/ui's Button: six source variants are six treatments to the catalog (F2)", () => {
     const { contract, profile } = project("shadcn");
     const values = variantsOf(contract, "button").map((v) => v.value);
     expect(values).toEqual(["default", "destructive", "outline", "secondary", "ghost", "link"]);
@@ -182,7 +183,7 @@ describe("V6c: specimens", () => {
       const s = all.get(specimenKey({ id: "button", variant: v }))!;
       return s.ok ? s.drawn.emitted.messages : null;
     });
-    expect(groups.map((g) => g.variants)).toEqual([["default"], ["destructive", "outline", "secondary"], ["ghost", "link"]]);
+    expect(groups.map((g) => g.variants)).toEqual([["default"], ["destructive"], ["outline"], ["secondary"], ["ghost"], ["link"]]);
   });
 
   it("Astryx's Button: four variants, each carried to the catalog apart", () => {

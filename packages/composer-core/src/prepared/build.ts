@@ -88,3 +88,23 @@ export async function buildPreparedGates(options: {
   return { artifact, lock };
 }
 
+/**
+ * What differs between the committed lock and the one these inputs build, one line per value, in the lock's own order:
+ * `inputs.toolchain.emit: the lock says "0.9.0", these inputs give "0.10.0"`. For the gate preparation's refusal, which
+ * used to print the two artifact digests and so, when only a toolchain pin had moved, the same digest twice. It only
+ * describes: whether to refuse is the caller's comparison of the whole lock, unchanged.
+ */
+export function lockDifferences(committed: unknown, built: unknown): string[] {
+  const lines: string[] = [];
+  const held = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
+  const say = (v: unknown) => (v === undefined ? "nothing" : JSON.stringify(v));
+  const walk = (path: string, a: unknown, b: unknown) => {
+    if (held(a) && held(b)) {
+      for (const key of [...Object.keys(a), ...Object.keys(b).filter((k) => !(k in a))]) walk(path ? `${path}.${key}` : key, a[key], b[key]);
+    } else if (JSON.stringify(a) !== JSON.stringify(b)) {
+      lines.push(`${path}: the lock says ${say(a)}, these inputs give ${say(b)}`);
+    }
+  };
+  walk("", committed, built);
+  return lines;
+}

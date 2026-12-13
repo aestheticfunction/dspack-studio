@@ -1,0 +1,68 @@
+ RUN  v3.2.7 <scratch>/c/packages/shadcn-renderers
+R25
+0.9.1 ex.delete-account-confirmation
+     pre-F2 messages (Button variants -): Delete account=outline | Cancel=outline | Delete account=primary
+     F2 messages:                       Delete account=destructive | Cancel=outline | Delete account=destructive
+0.9.1 ex.delete-project-confirmation
+     pre-F2 messages (Button variants default): Cancel=outline | Delete project=outline | Keep project=outline | Delete project and all data=primary
+     F2 messages:                       Cancel=outline | Delete project=destructive | Keep project=outline | Delete project and all data=destructive
+0.9.1 ex.expense-report-form
+     pre-F2 messages (Button variants default,(omitted)): Save draft=outline | Submit for approval=primary
+     F2 messages:                       Save draft=outline | Submit for approval=primary
+0.9.1 ex.notification-preferences
+     pre-F2 messages (Button variants default): Restore defaults=outline
+     F2 messages:                       Restore defaults=outline
+0.9.1 ex.order-detail-summary
+     pre-F2 messages (Button variants default): Download invoice=outline | Start a return=outline
+     F2 messages:                       Download invoice=outline | Start a return=secondary
+0.9.1 ex.invite-teammates-dialog
+     pre-F2 messages (Button variants (omitted)): Invite people=outline | Cancel=outline | Send invitations=primary
+     F2 messages:                       Invite people=primary | Cancel=outline | Send invitations=primary
+0.9.1 ex.import-run-status
+     pre-F2 messages (Button variants default,(omitted)): Pause import=outline | Retry rejected rows=primary
+     F2 messages:                       Pause import=outline | Retry rejected rows=primary
+1.0 ex.delete-account-confirmation
+     pre-F2 messages (Button variants -): Delete account=outline | Cancel=outline | Delete account=primary
+     F2 messages:                       Delete account=destructive | Cancel=outline | Delete account=destructive
+1.0 ex.delete-project-confirmation
+     pre-F2 messages (Button variants default): Cancel=outline | Delete project=outline | Keep project=outline | Delete project and all data=primary
+     F2 messages:                       Cancel=outline | Delete project=destructive | Keep project=outline | Delete project and all data=destructive
+1.0 ex.expense-report-form
+     pre-F2 messages (Button variants default,(omitted)): Save draft=outline | Submit for approval=primary
+     F2 messages:                       Save draft=outline | Submit for approval=primary
+1.0 ex.notification-preferences
+     pre-F2 messages (Button variants default): Restore defaults=outline
+     F2 messages:                       Restore defaults=outline
+1.0 ex.order-detail-summary
+     pre-F2 messages (Button variants default): Download invoice=outline | Start a return=outline
+     F2 messages:                       Download invoice=outline | Start a return=secondary
+1.0 ex.invite-teammates-dialog
+     pre-F2 messages (Button variants (omitted)): Invite people=outline | Cancel=outline | Send invitations=primary
+     F2 messages:                       Invite people=primary | Cancel=outline | Send invitations=primary
+1.0 ex.import-run-status
+     pre-F2 messages (Button variants default,(omitted)): Pause import=outline | Retry rejected rows=primary
+     F2 messages:                       Pause import=outline | Retry rejected rows=primary
+AlertDialog, no emphasis fields: Delete=outline | Cancel=outline | Delete it=primary
+AlertDialog, actionVariant destructive (neutral catalog): Delete=outline | Cancel=outline | Delete it=destructive
+AlertDialog, actionVariant secondary (neutral catalog): Delete=outline | Cancel=outline | Delete it=secondary
+AlertDialog, actionVariant ghost (neutral catalog): Delete=outline | Cancel=outline | Delete it=ghost
+AlertDialog, confirmVariant link beats actionVariant destructive: Delete=outline | Cancel=outline | Delete it=link
+AlertDialog, an unknown confirmVariant: Delete=outline | Cancel=outline | Delete it=primary
+AlertDialog, an unknown triggerVariant: Delete=outline | Cancel=outline | Delete it=primary
+Button variant default: Go=outline
+Button variant primary: Go=primary
+Button variant borderless: Go=ghost
+Button variant secondary: Go=secondary
+Button variant ghost: Go=ghost
+Button variant destructive: Go=destructive
+Button variant outline: Go=outline
+Button variant link: Go=link
+Button variant loud: Go=primary
+Button variant undefined: Go=primary
+R25 pre-F2 message sets carrying the new fields: 0
+ ✓ src/zz-r25-historical.test.tsx (1 test) 362ms
+   ✓ R25 historical messages draw as they did; F2's messages draw the source's emphasis  360ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:29:05
+   Duration  1.24s (transform 240ms, setup 0ms, collect 588ms, tests 362ms, environment 0ms, prepare 59ms)

@@ -394,6 +394,39 @@
           "type": "function",
           "propRole": "handler",
           "description": "Callback fired when the open state changes."
+        },
+        "actionVariant": {
+          "type": "enum",
+          "propRole": "choice",
+          "values": [
+            {
+              "value": "default",
+              "description": "Standard button for primary page actions."
+            },
+            {
+              "value": "destructive",
+              "description": "For irreversible actions like delete. Uses destructive color tokens."
+            },
+            {
+              "value": "outline",
+              "description": "Bordered button for secondary actions that need clear affordance."
+            },
+            {
+              "value": "secondary",
+              "description": "De-emphasized button for supplementary actions."
+            },
+            {
+              "value": "ghost",
+              "description": "Minimal button for toolbar actions or inline controls. No background until hovered."
+            },
+            {
+              "value": "link",
+              "description": "Renders as a text link. Use for inline navigation-like actions within prose."
+            }
+          ],
+          "default": "default",
+          "description": "Emphasis of the confirm action (alert-dialog-action), stated by the designer. Use destructive for irreversible actions.",
+          "x-drift": "shadcn/ui 3.2.0's AlertDialog takes no such prop: AlertDialogAction is styled with className={buttonVariants({ variant })}. DSPack declares that variant on the compound because a sub-component carries no properties."
         }
       },
       "accessibility": {
@@ -481,7 +514,7 @@
           {
             "id": "alert-dialog-action",
             "name": "AlertDialogAction",
-            "description": "The button that confirms the destructive action.",
+            "description": "The button that confirms the action.",
             "required": true,
             "acceptsChildren": "text",
             "categories": [
@@ -7097,6 +7130,9 @@
           "children": [
             {
               "component": "alert-dialog",
+              "props": {
+                "actionVariant": "destructive"
+              },
               "children": [
                 {
                   "component": "alert-dialog-trigger",
@@ -7225,6 +7261,9 @@
                 },
                 {
                   "component": "alert-dialog",
+                  "props": {
+                    "actionVariant": "destructive"
+                  },
                   "children": [
                     {
                       "component": "alert-dialog-trigger",

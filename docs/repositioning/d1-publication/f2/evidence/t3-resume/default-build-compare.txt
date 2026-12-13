@@ -1,0 +1,55 @@
+Default build (apps/composer/out): main 07b6cdf against F2 c203016, file by file
+
+DIFFERS    ./404.html  (10065 -> 10065 bytes)
+only main  ./_next/static/EpwWJeeqLQwzOGxWavC5B/_buildManifest.js  (505 bytes)
+only main  ./_next/static/EpwWJeeqLQwzOGxWavC5B/_ssgManifest.js  (80 bytes)
+identical  ./_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+only main  ./_next/static/chunks/414.8bbbecb0fc0bc074.js  (690378 bytes)
+only main  ./_next/static/chunks/624.7674837e33d141af.js  (1883419 bytes)
+identical  ./_next/static/chunks/690246ab.f7be032e2720f66b.js
+identical  ./_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+only main  ./_next/static/chunks/app/layout-b203a04e19dc8bc3.js  (1345 bytes)
+only main  ./_next/static/chunks/app/page-1d19890600faa3ae.js  (3559 bytes)
+identical  ./_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+identical  ./_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical  ./_next/static/chunks/framework-9e1f9d888983ce30.js
+only main  ./_next/static/chunks/main-app-33efce41e8feb207.js  (530 bytes)
+identical  ./_next/static/chunks/main-ba22ddacde7fbf9d.js
+identical  ./_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+identical  ./_next/static/chunks/pages/_error-6db8525219b864ad.js
+identical  ./_next/static/chunks/polyfills-42372ed130431b0a.js
+only main  ./_next/static/chunks/webpack-73f2ec7de0f85ff7.js  (3587 bytes)
+identical  ./_next/static/css/187a16d83569bf31.css
+identical  ./_next/static/css/bd69822ffaa2e6c5.css
+only main  ./_next/static/css/f859f995e0561fd6.css  (26295 bytes)
+identical  ./_next/static/media/26d4368bf94c0ec4.p.woff2
+identical  ./_next/static/media/295ddeef6cfadcce.p.woff2
+identical  ./_next/static/media/98e207f02528a563.p.woff2
+identical  ./_next/static/media/d3ebbfd689654d3a.p.woff2
+identical  ./_next/static/media/db96af6b531dc71f.p.woff2
+identical  ./_next/static/media/dd843ebd3ff03195.p.woff2
+DIFFERS    ./index.html  (7891 -> 7891 bytes)
+DIFFERS    ./index.txt  (4507 -> 4507 bytes)
+only F2    ./_next/static/Rsxckm4a_d4RWVBCZdGmJ/_buildManifest.js  (505 bytes)
+only F2    ./_next/static/Rsxckm4a_d4RWVBCZdGmJ/_ssgManifest.js  (80 bytes)
+only F2    ./_next/static/chunks/414.1b8e84eaf2bd8c9a.js  (692357 bytes)
+only F2    ./_next/static/chunks/923.fcda34a89fe1c446.js  (1810550 bytes)
+only F2    ./_next/static/chunks/app/layout-2ad4008da05edde8.js  (1343 bytes)
+only F2    ./_next/static/chunks/app/page-7fea4dc1fb1a56c3.js  (3559 bytes)
+only F2    ./_next/static/chunks/main-app-6c76ca6252c03e7d.js  (530 bytes)
+only F2    ./_next/static/chunks/webpack-0df534fb50c98eba.js  (3587 bytes)
+only F2    ./_next/static/css/a96fa5aac69da18a.css  (28379 bytes)
+
+What each difference is
+- index.html, index.txt, 404.html, layout, page, main-app, webpack, _buildManifest, _ssgManifest: the build id and the
+  names of the chunks below. Same sizes (layout: 2 bytes, a chunk id).
+- chunks/414 (690,378 -> 692,357 bytes, +1,979): the renderers. Holds confirmVariant (0 -> 3 mentions),
+  triggerVariant (0 -> 6) and the link treatment's underline-offset-4 (0 -> 1).
+- chunks/624 -> chunks/923 (1,883,419 -> 1,810,550 bytes, -72,869): the generator, the emitter and the contracts.
+  The emitter's refusal sentence "is a declared casualty" occurs 4 times on main and 2 times now: main ships two
+  emitters (0.9.0, and 0.7.0 inside dspack-gen 0.5.0), F2 ships one (0.10.0, shared by dspack-gen 0.7.1).
+- css/f859... -> css/a96f... (26,295 -> 28,379 bytes, +2,084): the shadcn/ui renderer stylesheet: the 2 px ring with
+  its 2 px offset in the foreground colour, the forced-colours outline, the opaque destructive fills (soft, softer,
+  deep), dark outline's transparent fill, and the link treatment's underline. One rule is generated from a class
+  name quoted in a comment (dark:bg-input/30) and is carried by no element.
+- Every other file is byte-identical: the framework, the fonts, the two other stylesheets, and five other chunks.

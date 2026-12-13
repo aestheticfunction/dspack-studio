@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { compilerVersions, loadGenerator, ROOT } from "./bundle.mjs";
 
 const updateLock = process.argv.includes("--update-lock");
-const { generate } = await loadGenerator();
+const { generate, lockDifferences } = await loadGenerator();
 const { artifact, lock } = await generate(compilerVersions());
 mkdirSync(join(ROOT, "generated"), { recursive: true });
 writeFileSync(join(ROOT, "generated/prepared-gates.json"), JSON.stringify(artifact));
@@ -31,7 +31,9 @@ if (updateLock) {
     process.exit(1);
   }
   if (JSON.stringify(committed) !== JSON.stringify(lock)) {
-    console.error(`prepare-gates: the artifact built from these inputs (${lock.artifactSha256}) is not the one the lock names (${committed.artifactSha256}).`);
+    const differs = lockDifferences(committed, lock);
+    console.error("prepare-gates: the lock built from these inputs is not the committed lock.");
+    for (const line of differs.length ? differs : ["the same values, in a different order"]) console.error(`  ${line}`);
     console.error("Regenerate the lock deliberately with --update-lock: it changes the server's toolchain pin, so every server approval needs a person again.");
     process.exit(1);
   }

@@ -1,0 +1,29 @@
+== packages/composer-core
+ Test Files  51 passed (51)
+      Tests  1019 passed (1019)
+== packages/contracts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== packages/shadcn-renderers
+ Test Files  5 passed (5)
+      Tests  51 passed (51)
+== packages/shadcn-form-renderers
+ Test Files  5 passed (5)
+      Tests  37 passed (37)
+== apps/agent
+ Test Files  4 passed (4)
+      Tests  66 passed (66)
+== apps/composer
+   × the race, failing-first > through the authority, the same interleaving keeps both, and concurrent withdrawals never overwrite each other 253ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  experimental/workspace/withdrawal.test.ts > the race, failing-first > through the authority, the same interleaving keeps both, and concurrent withdrawals never overwrite each other
+ Test Files  1 failed | 83 passed (84)
+      Tests  1 failed | 1319 passed (1320)
+
+Note on apps/composer: the one failure is experimental/workspace/withdrawal.test.ts, "through the authority, the same
+interleaving keeps both, and concurrent withdrawals never overwrite each other". It asserts which of two concurrent
+withdrawals reaches the shared record first (hotel-search@1, hotel-results@2). Both were kept and the generation was 2;
+only the order differed. It failed twice in a row (once in the full suite, once alone straight after) and then passed
+4 of 4 alone with the 0.10.0 candidate installed. In the worktree with 0.9.0 installed it passed 3 of 3. The emitter
+plays no part in a withdrawal; the order depends on which of the two asynchronous operations settles first. Recorded as
+an observation (a timing-dependent assertion), not corrected here.

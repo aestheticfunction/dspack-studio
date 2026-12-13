@@ -1,0 +1,3 @@
+R25 {"shadcn-v3":{"examples":14,"emitted":22,"validPass":22,"unknownComponentFailsA3":22,"wrongTypeFailsA3":20,"crossVersionA3False":2,"crossVersionA3True":20,"mutated":22},"astryx":{"examples":6,"emitted":12,"validPass":12,"unknownComponentFailsA3":12,"wrongTypeFailsA3":12,"crossVersionA3False":0,"crossVersionA3True":12,"mutated":12},"notExecuted":{"recorded":{"notExecuted":"cannot emit"},"allPass":false,"failedIsNotPass":false,"missingVersionIsNotPass":false,"allTrue":true}}
+ ✓ src/zz-r25-invalid.test.ts (1 test) 7493ms
+   ✓ R25 valid and invalid instances  7492ms

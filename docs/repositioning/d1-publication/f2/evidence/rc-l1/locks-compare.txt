@@ -1,0 +1,43 @@
+apps/authority/prepared-gates.lock.json: the committed lock (07b6cdf) against the lock rebuilt with --update-lock after TOOLCHAIN.emit was set to 0.10.0, in scratch
+  same     artifactSha256 = 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6
+  same     compiler.ajv = 8.20.0
+  same     compiler.ajvFormats = 3.0.1
+  same     compiler.generator = ajv/dist/standalone
+  same     compiler.options.allErrors = True
+  same     compiler.options.strict = False
+  same     compiler.options.validateFormats = True
+  same     inputs.contractSha256 = 4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889
+  same     inputs.profileSha256 = 221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9
+  CHANGED  inputs.toolchain.emit: 0.9.0 -> 0.10.0
+  same     inputs.toolchain.lint = 0.5.0
+  same     inputs.toolchain.runtime = r1a-3
+  same     inputs.versions = ['0.9.1', '1.0']
+  same     parts.catalogs.0.9.1 = 5cdd36507bcbf44c6d283e68cb8f9bc6b869ccdeedb325e2edd3baacf08d2093
+  same     parts.catalogs.1.0 = 41556f5db104ba954713cf651d120a2c2dffd8c2a574b40a903a18887e7accc1
+  same     parts.companions.0.9.1 = 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  same     parts.companions.1.0 = ed20947662ec38eb92ad7a2e4f37ad7e92109f3ee77bac15f91e49c63d8581f4
+  same     parts.gates = cc1aedb7e9d060cc429ec73afeb4c6af1aae6ca9df3a4a7a88be33b56527c38c
+  same     parts.validators = 040c16f8c5353542b0c6d4dfc6b846e37c0fc002394e06ec36440042a63074e5
+  same     schema = composer.prepared-gates.lock/1
+
+packages/worker-runtime/prepared-gates.lock.json: the committed lock (07b6cdf) against the lock rebuilt with --update-lock after TOOLCHAIN.emit was set to 0.10.0, in scratch
+  same     artifactSha256 = 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6
+  same     compiler.ajv = 8.20.0
+  same     compiler.ajvFormats = 3.0.1
+  same     compiler.generator = ajv/dist/standalone
+  same     compiler.options.allErrors = True
+  same     compiler.options.strict = False
+  same     compiler.options.validateFormats = True
+  same     inputs.contractSha256 = 4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889
+  same     inputs.profileSha256 = 221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9
+  CHANGED  inputs.toolchain.emit: 0.9.0 -> 0.10.0
+  same     inputs.toolchain.lint = 0.5.0
+  same     inputs.toolchain.runtime = r1a-3
+  same     inputs.versions = ['0.9.1', '1.0']
+  same     parts.catalogs.0.9.1 = 5cdd36507bcbf44c6d283e68cb8f9bc6b869ccdeedb325e2edd3baacf08d2093
+  same     parts.catalogs.1.0 = 41556f5db104ba954713cf651d120a2c2dffd8c2a574b40a903a18887e7accc1
+  same     parts.companions.0.9.1 = 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  same     parts.companions.1.0 = ed20947662ec38eb92ad7a2e4f37ad7e92109f3ee77bac15f91e49c63d8581f4
+  same     parts.gates = cc1aedb7e9d060cc429ec73afeb4c6af1aae6ca9df3a4a7a88be33b56527c38c
+  same     parts.validators = 040c16f8c5353542b0c6d4dfc6b846e37c0fc002394e06ec36440042a63074e5
+  same     schema = composer.prepared-gates.lock/1

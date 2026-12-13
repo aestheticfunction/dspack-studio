@@ -1,0 +1,10 @@
+#!/bin/bash
+cd <scratch>/c
+(pnpm --filter composer build > <scratch>/logs/c-build-default.log 2>&1; echo "c default $?" >> <scratch>/logs/builds.status)
+(pnpm --filter composer build:experimental > <scratch>/logs/c-build-exp.log 2>&1; echo "c experimental $?" >> <scratch>/logs/builds.status)
+(pnpm --filter composer build:local > <scratch>/logs/c-build-local.log 2>&1; echo "c local $?" >> <scratch>/logs/builds.status)
+(pnpm build:deploy > <scratch>/logs/c-build-web.log 2>&1; echo "c web $?" >> <scratch>/logs/builds.status)
+cd <scratch>/m
+(pnpm --filter composer build > <scratch>/logs/m-build-default.log 2>&1; echo "m default $?" >> <scratch>/logs/builds.status)
+(pnpm --filter composer build:experimental > <scratch>/logs/m-build-exp.log 2>&1; echo "m experimental $?" >> <scratch>/logs/builds.status)
+echo done >> <scratch>/logs/builds.status

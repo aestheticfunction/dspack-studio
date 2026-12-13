@@ -1,0 +1,27 @@
+Read-only Cloudflare account listing after #187's merge (07b6cdf; GET requests only; nothing changed).
+
+Composer Worker deployments (newest first):
+  1d195c6a-e4b6-4c8e-80af-584eee10bd94  2026-12-12T02:24:05.  version 9cff47a6-c748-4a7d-bba2-6c7f2b2f1792 at 100%
+  c0faa177-a738-429a-b2e6-b901654f6446  2026-12-12T00:51:00.  version 7937aed3-6295-4a25-81d0-4d7540b3ed29 at 100%
+  e8e71dab-3e09-4180-bcb2-b49a889161e6  2026-12-11T13:13:43.  version a346d589-9ccf-4bef-9f98-854e294ffb98 at 100%
+  7f0be3c7-7a97-439d-8488-e78b6e18e2de  2026-12-11T01:48:23.  version 2fb7abe4-d824-446d-aea3-3b4d6a622c55 at 100%
+Active version 9cff47a6-c748-4a7d-bba2-6c7f2b2f1792, bindings:
+  AI (ai), ASSETS (assets), BETA_OPERATOR_LOG (plain_text, "off"), HOSTED_AI (plain_text, "off"), PROPOSE_RATE_LIMIT (ratelimit)
+  version annotations: {"workers/triggered_by": "version_upload"}
+Worker scripts:
+  af-site, dspack-studio, dspack-studio-composer, regular-superhero
+D1 databases:
+  none
+Durable Object namespaces:
+  af-site (P5Accounting)
+Workers routes:
+  (end of routes)
+Custom domains:
+  www.aesthetic-function.com -> af-site
+  *.aesthetic-function.com -> af-site
+  aesthetic-function.com -> af-site
+  regularsuperhero.com -> regular-superhero
+  www.regularsuperhero.com -> regular-superhero
+  studio.aesthetic-function.com -> dspack-studio
+  composer.aesthetic-function.com -> dspack-studio-composer
+https://composer.aesthetic-function.com/api/models -> {"models":["scripted"]}

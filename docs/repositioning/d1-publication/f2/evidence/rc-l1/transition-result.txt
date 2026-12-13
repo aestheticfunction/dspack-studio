@@ -1,0 +1,4 @@
+{"toolchainSha256":{"0.9.0":"42eae5b46789217e75121e7b70235f09673cd0a95f1c01a2b899ae6286517766","0.10.0":"47e0106a02caf23d0f22b8555e2380ad0a2c8efa4021609ff28a80e3dc02f502"},"compositions":["hotel-search","hotel-results"]}
+ ✓ src/compositions/zz-f2-transition.test.ts (3 tests) 714ms
+   ✓ F2: the emitter moving from 0.9.0 to 0.10.0 > changes the toolchain pin and nothing else, so an earlier approval needs a re-check, which passes  431ms
+      Tests  3 passed (3)

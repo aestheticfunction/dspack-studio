@@ -1,0 +1,15 @@
+ apps/agent/package.json                          |   2 +-
+ apps/authority/package.json                      |   2 +-
+ apps/authority/prepared-gates.lock.json          |   2 +-
+ apps/authority/src/engine.ts                     |   2 +-
+ apps/composer/package.json                       |   2 +-
+ apps/web/package.json                            |   2 +-
+ packages/block-bench/RESULTS.md                  |  34 +--
+ packages/block-bench/package.json                |   4 +-
+ packages/block-bench/results.json                | 360 +++++++++++------------
+ packages/composer-core/package.json              |   2 +-
+ packages/worker-runtime/package.json             |   2 +-
+ packages/worker-runtime/prepared-gates.lock.json |   2 +-
+ packages/worker-runtime/src/engine.ts            |   2 +-
+ pnpm-lock.yaml                                   |  55 ++--
+ 14 files changed, 237 insertions(+), 236 deletions(-)
