@@ -988,8 +988,10 @@ test.describe("R1 and R4: a try keeps its number, and the selected try is shown"
 
 /* ------------------------------------------- B6: Reuse is honest ------------------------------------------- */
 
-test.describe("B6: Reuse starts a new composition from the screen's name and purpose, and claims nothing was carried", () => {
-  test("Start a new composition… opens New composition with the name and purpose filled in", async ({ page }) => {
+// A3 replaced the bridge B6 made honest: Reuse now makes a composition from the screen itself, and its dialog says
+// what carries over and what does not before anything is made (composer-a3-conversion.spec.ts holds the journeys).
+test.describe("B6, since A3: Reuse makes a composition from the screen, and says first what it can and cannot carry", () => {
+  test("Make a composition from this screen… opens the report; a screen it cannot convert says why, and nothing is made", async ({ page }) => {
     await recordingModel(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await newProject(page, "B6");
@@ -999,12 +1001,17 @@ test.describe("B6: Reuse starts a new composition from the screen's name and pur
     const name = (await page.getByTestId("bw-screen-name").textContent())!.trim();
     await inspectorOpen(page);
     const reuse = page.getByTestId("bw-reuse");
-    await expect(reuse.getByTestId("bw-start-composition")).toHaveText("Start a new composition…");
+    await expect(reuse.getByTestId("bw-make-composition")).toHaveText("Make a composition from this screen…");
+    await expect(reuse.getByTestId("bw-start-composition")).toHaveCount(0);
     await expect(reuse).not.toContainText("made reusable");
-    await reuse.getByTestId("bw-start-composition").click();
-    await expect(page.getByTestId("new-composition-name")).toHaveValue(name);
-    await expect(page.getByTestId("new-composition-purpose")).toHaveValue("structured-input");
-    await expect(page.getByTestId("new-composition-from")).toContainText("not carried over");
+    await reuse.getByTestId("bw-make-composition").click();
+    await expect(page.getByTestId("bw-convert")).toContainText(`Making one from “${name}” gives a new draft; the screen stays as it is.`);
+    // The expense report holds a radio group, which a composition cannot take yet: refused, in words, with nothing made.
+    await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "refused", { timeout: 30_000 });
+    await expect(page.getByTestId("bw-convert-refused")).toContainText("This screen holds a radio group.");
+    await expect(page.getByTestId("bw-convert-make")).toHaveCount(0);
+    await page.getByTestId("bw-convert-cancel").click();
+    await expect(page.getByTestId("bw-convert")).toHaveCount(0);
   });
 });
 

@@ -85,7 +85,7 @@ export function ConversionDialog({ screen, context, accepted, onClose, onOpenCom
       title="Make a composition from this screen"
       description={
         <>
-          A composition is a screen an agent fills with data, approved before agents use it. This makes a new draft from “{screen.name}”. The screen stays as it is.
+          A composition is a screen an agent fills with data, approved before agents use it. Making one from “{screen.name}” gives a new draft; the screen stays as it is.
         </>
       }
       onClose={onClose}
@@ -200,7 +200,7 @@ export function ConversionDialog({ screen, context, accepted, onClose, onOpenCom
         </p>
       )}
 
-      <div className="sh-dialog__actions">
+      <div className="sh-dialog__actions bw-convert__actions">
         <button ref={cancel} type="button" className="sh-btn" onClick={onClose} data-testid="bw-convert-cancel">
           {plan && plan.outcome !== "made" ? "Close" : "Cancel"}
         </button>

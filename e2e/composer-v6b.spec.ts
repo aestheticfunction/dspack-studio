@@ -19,7 +19,7 @@
  *      opens the closest example or says none is close; an outline suggests only close examples, and a step with none
  *      waits and says why.
  * - 6  Drafts are named from the request; no count line.
- * - 7  Used in is links that tell same-named journeys apart; Reuse starts a composition; nothing about conversion.
+ * - 7  Used in is links that tell same-named journeys apart; Reuse makes a composition from the screen (since A3).
  * - 20 The empty list's sentences leave once a screen is kept, and are under ?.
  * - 25 On a phone the Keep bar is in view and covers neither the artboard's end nor a focused control.
  * - 29 Requests survive: cancelling New… keeps one; a failed Try again keeps the draft.
@@ -724,7 +724,7 @@ test.describe("V6b criterion 5: no model, no dead ends", () => {
 
 /* ------------------------------------------- criteria 7 and 20 ------------------------------------------- */
 
-test("7: Used in links open each journey on its step and tell same-named journeys apart; Reuse starts a composition; nothing about conversion", async ({ page }) => {
+test("7: Used in links open each journey on its step and tell same-named journeys apart; Reuse makes a composition from the screen (since A3)", async ({ page }) => {
   await fixtureProject(page, "Used in");
   await page.getByTestId("bw-screen-ex.kept-notify").click();
   const links = page.getByTestId("bw-used-in").getByRole("button");
@@ -741,10 +741,15 @@ test("7: Used in links open each journey on its step and tell same-named journey
   await page.getByTestId("bw-screen-ex.kept-notify").click();
   const reuse = page.getByTestId("bw-reuse");
   await expect(reuse).toBeVisible();
-  expect(await page.getByTestId("bw-inspector").innerText()).not.toMatch(/conver/i);
-  await expect(page.locator('[data-testid*="conver"]')).toHaveCount(0);
-  await reuse.getByTestId("bw-start-composition").click();
-  await expect(page.getByTestId("new-composition-form")).toBeVisible();
+  // V6.0 section 5 promised no conversion until it was designed; A3 built it (v5/CONVERSION.md), in this one place.
+  await expect(reuse.getByTestId("bw-make-composition")).toHaveText("Make a composition from this screen…");
+  await expect(page.getByTestId("bw-inspector").locator('[data-testid="bw-make-composition"]')).toHaveCount(1);
+  await reuse.getByTestId("bw-make-composition").click();
+  await expect(page.getByTestId("bw-convert")).toBeVisible();
+  // Notification settings holds a radio group, so it says why none is made.
+  await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "refused", { timeout: 30_000 });
+  await page.getByTestId("bw-convert-cancel").click();
+  await expect(page.getByTestId("bw-convert")).toHaveCount(0);
 });
 
 test("20: the empty list's sentences leave once a screen is kept, and come back under ?", async ({ page }) => {

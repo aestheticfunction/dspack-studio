@@ -113,6 +113,9 @@ export const WORKSPACE_CSS = `
 .bw-convert__offer { color: var(--fg); }
 [data-testid="bw-convert-refused"] .bw-convert__h { color: var(--warn); }
 .bw-convert__body .bw-technical { margin-top: 4px; }
+/* The report can be longer than a phone is tall: its buttons stay in view at the foot of the dialog while it scrolls. */
+.bw-convert__actions { position: sticky; bottom: -22px; margin: 16px -24px -22px; padding: 12px 24px 22px; background: var(--bg-1); border-top: 1px solid var(--line-soft); }
+@media (max-width: 480px) { .bw-convert__actions { bottom: -18px; margin: 16px -16px -18px; padding: 12px 16px 18px; } }
 .bw-body p { overflow-wrap: anywhere; }
 
 /* The list. */

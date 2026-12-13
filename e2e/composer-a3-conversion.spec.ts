@@ -130,7 +130,7 @@ test.describe("A3: a composition from a kept screen", () => {
     const before = await everything(page);
     await openDialog(page, "made");
     await expect(dialog(page).getByRole("heading", { level: 2 })).toHaveText("Make a composition from this screen");
-    await expect(dialog(page)).toContainText("This makes a new draft from “Sign up”. The screen stays as it is.");
+    await expect(dialog(page)).toContainText("Making one from “Sign up” gives a new draft; the screen stays as it is.");
     const carried = page.getByTestId("bw-convert-carried");
     await expect(carried).toContainText("The screen’s name, its purpose and its layout: 6 parts, with their text, as they are.");
     await expect(carried).toContainText("2 typed fields: “Your name” and “Email address”.");
@@ -618,8 +618,8 @@ test.describe("A3: a composition from a kept screen", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     for (const t of ["bw-convert-cancel", "bw-convert-make"]) expect((await page.getByTestId(t).boundingBox())!.height, t).toBeGreaterThanOrEqual(44);
     expect(await new AxeBuilder({ page }).include('[data-testid="bw-convert"]').withTags(TAGS).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([]);
-    // The last button is reachable: the dialog scrolls to it.
-    await page.getByTestId("bw-convert-make").scrollIntoViewIfNeeded();
+    // The report is longer than the phone is tall; its buttons stay in view at the dialog's foot.
+    await expect(page.getByTestId("bw-convert-make")).toBeInViewport({ ratio: 1 });
     await makeDraft(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect((await records(page, id)).conversions!.data.converted).toHaveLength(1);
