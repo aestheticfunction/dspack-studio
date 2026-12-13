@@ -44,7 +44,8 @@ export function ConversionDetails({
         ["not-sent", "Drawn, but not sent", needs.notSent],
         ["authoring", "Left for you to author", needs.authoring],
         ["wireframe", "Drawn as a wireframe", needs.wireframe],
-        ["approval", "Before agents can use it", needs.approval],
+        ["approval", "Checks and approval", needs.approval],
+        ["agents", "When agents use it", needs.agents],
       ]
     : [];
   return (

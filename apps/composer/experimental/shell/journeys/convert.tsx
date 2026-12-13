@@ -5,8 +5,9 @@
  * functional/A3.md). Opened from the screen Inspector's Reuse section, the one place that offers it.
  *
  * The dialog shows, before anything is made: what carries over, what is drawn but not sent, what is left to author,
- * what is drawn as a wireframe, and what stands between the draft and approval; or why the screen is not converted and
- * what to do instead. Reading it changes nothing: the plan is a read, and Cancel or Escape leaves the project exactly as
+ * what is drawn as a wireframe, what stands before its checks and approval, and what agents may run when they use it;
+ * or why the screen is not converted and, where there is one, what to do instead. It is opened from the screen, so a
+ * refusal closes back to it and never offers to open it. Reading it changes nothing: the plan is a read, and Cancel or Escape leaves the project exactly as
  * it was. "Make the draft" stores the draft and the record of where it came from together, or neither.
  *
  * The composition runtime is loaded when the dialog opens (workspace/convert-run.ts), so Build does not carry it.
@@ -27,13 +28,11 @@ export interface ConversionDialogProps {
   onOpenComposition: (id: string, version: number, made?: true) => void;
   /** Start a composition from the screen's block, in Compositions. */
   onUseBlock: () => void;
-  /** Show the screen itself. */
-  onOpenScreen: () => void;
 }
 
 type Read = { state: "reading" } | { state: "failed" } | { state: "ready"; session: ConversionSession };
 
-export function ConversionDialog({ screen, context, accepted, onClose, onOpenComposition, onUseBlock, onOpenScreen }: ConversionDialogProps) {
+export function ConversionDialog({ screen, context, accepted, onClose, onOpenComposition, onUseBlock }: ConversionDialogProps) {
   const [read, setRead] = useState<Read>({ state: "reading" });
   const [making, setMaking] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
@@ -133,7 +132,8 @@ export function ConversionDialog({ screen, context, accepted, onClose, onOpenCom
             <ul className="bw-convert__list">
               {refusals.map((r, i) => (
                 <li key={i}>
-                  {r.reason} <span className="bw-convert__offer">{r.offer}</span>
+                  {r.reason}
+                  {r.offer && <span className="bw-convert__offer"> {r.offer}</span>}
                 </li>
               ))}
             </ul>
@@ -164,7 +164,7 @@ export function ConversionDialog({ screen, context, accepted, onClose, onOpenCom
             <Part id="wireframe" title="Drawn as a wireframe" items={words.wireframe} />
             <section aria-labelledby="bw-convert-h-approval" data-testid="bw-convert-approval">
               <h3 className="bw-convert__h" id="bw-convert-h-approval">
-                Before it can be approved
+                Checks and approval
               </h3>
               <ul className="bw-convert__list">
                 {words.approval.map((line) => (
@@ -187,6 +187,7 @@ export function ConversionDialog({ screen, context, accepted, onClose, onOpenCom
                 </li>
               </ul>
             </section>
+            <Part id="agents" title="When agents use it" items={words.agents} />
             <p className="bw-dim" data-testid="bw-convert-separate">
               The screen and the draft are separate from then on. Changing one never changes the other, and the screen stays in its journeys as it is.
             </p>
@@ -204,11 +205,6 @@ export function ConversionDialog({ screen, context, accepted, onClose, onOpenCom
         <button ref={cancel} type="button" className="sh-btn" onClick={onClose} data-testid="bw-convert-cancel">
           {plan && plan.outcome !== "made" ? "Close" : "Cancel"}
         </button>
-        {refusals.some((r) => r.way === "screen") && (
-          <button type="button" className="sh-btn" onClick={onOpenScreen} data-testid="bw-convert-open-screen">
-            Open this screen
-          </button>
-        )}
         {refusals.some((r) => r.way === "block") && (
           <button type="button" className="sh-btn sh-btn--primary" onClick={onUseBlock} data-testid="bw-convert-block">
             From a block…

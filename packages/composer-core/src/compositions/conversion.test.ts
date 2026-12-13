@@ -16,6 +16,7 @@ import {
   conversionRefusalWords,
   conversionWords,
   convertScreen,
+  type ConversionDraftStanding,
   type ConversionFacts,
   type ConversionResult,
   type ConversionScreen,
@@ -174,7 +175,7 @@ describe("what a kept screen maps to (CONVERSION.md section 2)", () => {
     const r = made(convertScreen(screen("astryx", root), facts(astryx)));
     expect(r.definition.inputs).toEqual([{ name: "secret", node: "secret", kind: "text", maxLength: 120, sensitive: true }]);
     expect(r.report.inputs[0]!.private).toBe(true);
-    expect(conversionWords(r.report).approval.join(" ")).toContain("“Password” is drawn as a password, so what is typed in it is private");
+    expect(conversionWords(r.report).agents.join(" ")).toContain("“Password” is drawn as a password, so what a person types in it while the composition is in use is private");
   });
 
   it("declares one action per button with a literal id, named as the emission names it, sent from the one state", () => {
@@ -196,7 +197,7 @@ describe("what a kept screen maps to (CONVERSION.md section 2)", () => {
     const state = r.definition.states[0]!.id;
     expect(r.definition.actions).toEqual([{ name: "ask_delete", node: "ask-delete", states: [state] }, { name: "confirm_delete", node: "confirm-delete", states: [state], consequential: true }]);
     expect(issues(astryx, r)).toEqual([]);
-    expect(conversionWords(r.report).approval).toContain("Agents cannot run “Delete this project?” until its confirmation step is reviewed.");
+    expect(conversionWords(r.report).agents).toContain("Agents cannot run “Delete this project?” until its confirmation step is reviewed.");
   });
 
   it("makes one example, “As kept from Build”, with empty data, expected to be shown", () => {
@@ -286,32 +287,32 @@ describe("A3-I = I1: a shadcn/ui text field is carried as it is drawn, and liste
 });
 
 describe("refused: no draft is made (CONVERSION.md section 3, and A3-D = D1)", () => {
-  it("a radio group, naming C5c", () => {
+  it("a radio group, saying what compositions cannot hold yet", () => {
     const r = refused(convertScreen(example(shadcn, "ex.notification-preferences"), facts(shadcn, { sends: [button("restore_defaults")] })));
     expect(r).toEqual([{ kind: "radio-group", count: 1 }]);
     const w = conversionRefusalWords(r[0]!, "shadcn/ui");
-    expect(w.reason).toBe("This screen holds a radio group. A composition cannot say yet what choosing in one sends.");
-    expect(w.offer).toBe("Replace it in Build, or wait for choice fields (C5c).");
-    expect(w.way).toBe("screen");
+    expect(w.reason).toBe("This screen holds a radio group. A composition cannot hold a choice between options yet, so it cannot say what choosing one sends.");
+    expect(w.offer).toBe("Replace it in Build, or wait until compositions can hold a choice between options.");
+    expect(w.way).toBe(null);
   });
 
   it("the packaged Tabs screen: its triggers and panels share ids, and nothing is renamed", () => {
     const e = example(shadcn, "ex.project-workspace-panels");
     const before = JSON.stringify(e);
     const r = refused(convertScreen(e, facts(shadcn)));
-    expect(r).toEqual([{ kind: "shared-ids", ids: ["overview", "activity", "access"], emittedAlike: [] }]);
+    expect(r).toEqual([{ kind: "shared-ids", ids: ["overview", "activity", "access"], emittedAlike: [], tabs: true }]);
     expect(JSON.stringify(e)).toBe(before);
     const w = conversionRefusalWords(r[0]!, "shadcn/ui");
-    expect(w.reason).toBe("Parts of this screen share the ids “overview”, “activity” and “access”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one.");
-    expect(w.offer).toBe("Open this screen. Nothing is renamed for you.");
-    expect(w.way).toBe("screen");
+    expect(w.reason).toMatch(/^Parts of this screen share the ids “overview”, “activity” and “access”\. A composition needs each id on one part only, so that an action or a typed field is found on exactly one\. /);
+    expect(w.offer).toBe(null);
+    expect(w.way).toBe(null);
   });
 
   it("two buttons with one id, each sending an action", () => {
     const root = { component: "card", children: [{ component: "button", id: "save", props: { label: "Save" } }, { component: "button", id: "save", props: { label: "Save and close" } }] };
     const r = refused(convertScreen(screen("astryx", root), facts(astryx, { sends: [button("save"), button("save_2")] })));
     expect(r).toEqual([{ kind: "shared-ids", ids: ["save"], emittedAlike: [] }]);
-    expect(conversionRefusalWords(r[0]!, "Astryx").reason).toBe("More than one part of this screen has the id “save”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one.");
+    expect(conversionRefusalWords(r[0]!, "Astryx").reason).toBe("More than one part of this screen has the id “save”. A composition needs each id on one part only, so that an action or a typed field is found on exactly one. Composer cannot make a composition from this screen as it stands.");
   });
 
   it("two ids the emission writes as one", () => {
@@ -326,7 +327,7 @@ describe("refused: no draft is made (CONVERSION.md section 3, and A3-D = D1)", (
     expect(r).toEqual([{ kind: "rules", reason: "component 'breadcrumb' is a declared casualty", casualties: ["breadcrumb"] }]);
     const w = conversionRefusalWords(r[0]!, "shadcn/ui");
     expect(w.reason).toBe("It uses breadcrumb, which shadcn/ui can’t draw here, so this screen does not pass shadcn/ui’s rules now.");
-    expect(w.offer).toBe("Open this screen.");
+    expect(w.offer).toBe(null);
     expect(conversionRefusalWords({ kind: "rules", reason: "rule.x failed", casualties: [] }, "Astryx").reason).toBe("This screen does not pass Astryx’s rules now.");
   });
 
@@ -345,7 +346,7 @@ describe("refused: no draft is made (CONVERSION.md section 3, and A3-D = D1)", (
     expect(r).toEqual([{ kind: "undrawn", parts: ["Tabs"] }]);
     const w = conversionRefusalWords(r[0]!, "shadcn/ui");
     expect(w.reason).toBe("This screen’s Tabs is not drawn yet, so its actions cannot be declared.");
-    expect(w.offer).toBe("Open this screen.");
+    expect(w.offer).toBe(null);
   });
 
   it("says every reason at once, in one order", () => {
@@ -366,7 +367,7 @@ describe("made, with authoring needed (CONVERSION.md section 3)", () => {
     expect(r.report.checksCanPass).toBe(false);
     const w = conversionWords(r.report);
     expect(w.authoring).toContain("Buttons without an id: “Download invoice” and “Start a return”. Give each an id in Compositions, then declare its action.");
-    expect(w.approval).toContain("Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.");
+    expect(w.approval).toContain("Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.");
   });
 
   it("a confirmation without an id is named; no id and no action are invented for it", () => {
@@ -377,7 +378,7 @@ describe("made, with authoring needed (CONVERSION.md section 3)", () => {
     expect(r.report.undeclared).toEqual([{ kind: "confirmation", label: "Delete account", action: "delete_account" }]);
     const w = conversionWords(r.report);
     expect(w.authoring).toContain("A confirmation without an id: “Delete account”. Give it an id in Compositions, then declare its action.");
-    expect(w.approval).toContain("Nothing can run the confirmation “Delete account” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.");
+    expect(w.agents).toContain("Nothing can run the confirmation “Delete account” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.");
   });
 
   it("a text field without an id is named", () => {
@@ -427,7 +428,7 @@ describe("made, with authoring needed (CONVERSION.md section 3)", () => {
     const w = conversionWords(r.report);
     expect(w.wireframe).toContain("Drawn as a wireframe: Avatar and Tabs. They are not yet what an agent’s renderer will show.");
     expect(w.authoring).toContain("Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.");
-    expect(w.authoring).toContain("No action sends what is typed yet. Choose what each action sends in Compositions.");
+    expect(w.authoring).toContain("No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.");
   });
 
   it("says what carried over, and that it is a draft nothing was approved for", () => {
@@ -464,10 +465,11 @@ describe("the source surface's digest (CONVERSION.md section 4)", () => {
 
 describe("the same words for a draft as it stands later (its Inspector in Compositions)", () => {
   const signup = () => made(convertScreen(example(astryx, "ex.signup-basic"), facts(astryx, { sends: SENDS["ex.signup-basic"] }))).report;
+  const standing = (over: Partial<ConversionDraftStanding> = {}): ConversionDraftStanding => ({ hasData: false, undeclared: [], unsent: [], undeclaredFields: [], carried: [], attach: { ok: true }, ...over });
 
   it("says as made what conversionWords says, without the line about making it", () => {
     const made = conversionWords(signup());
-    const later = conversionWords(signup(), { draft: { hasData: false, sendsTyped: false } });
+    const later = conversionWords(signup(), { draft: standing() });
     expect(later.authoring).toEqual(made.authoring);
     expect(later.notSent).toEqual(made.notSent);
     expect(made.approval[0]).toMatch(/^It is a draft, version 1\./);
@@ -475,13 +477,13 @@ describe("the same words for a draft as it stands later (its Inspector in Compos
   });
 
   it("drops what the designer has since resolved: typed values an action now sends", () => {
-    const later = conversionWords(signup(), { draft: { hasData: false, sendsTyped: true } });
-    expect(later.authoring).not.toContain("No action sends what is typed yet. Choose what each action sends in Compositions.");
+    const later = conversionWords(signup(), { draft: standing({ carried: signup().inputs.map((i) => i.name) }) });
+    expect(later.authoring.some((l) => l.startsWith("No action sends what is typed in"))).toBe(false);
     expect(later.authoring[0]).toMatch(/^Every text is fixed\./);
   });
 
   it("drops the fixed-text line once the draft has a data field (A4; nothing in A3 can add one)", () => {
-    const later = conversionWords(signup(), { draft: { hasData: true, sendsTyped: false } });
+    const later = conversionWords(signup(), { draft: standing({ hasData: true }) });
     expect(later.authoring.some((l) => l.startsWith("Every text is fixed"))).toBe(false);
   });
 });
@@ -562,6 +564,7 @@ describe("the review's corrections: what the dialog says", () => {
     const root = { component: "card", children: [{ component: "text-input", id: "secret", props: { label: "Password", type: "password" } }, { component: "button", id: "go", props: { label: "Sign in" } }] };
     const w = conversionWords(made(convertScreen(screen("astryx", root), facts(astryx, { sends: [button("go")] }))).report);
     expect(w.agents).toContain("“Password” is drawn as a password, so what a person types in it while the composition is in use is private: it is never recorded. Text already written into the screen is carried as it is.");
-    expect([...w.approval, ...w.authoring, ...w.carried].some((l) => /password/i.test(l))).toBe(false);
+    // The field's own label is "Password", so it is named where every field is; the sentence on privacy is said once, apart.
+    expect([...w.approval, ...w.authoring, ...w.carried].some((l) => /drawn as a password|is private|never recorded/.test(l))).toBe(false);
   });
 });

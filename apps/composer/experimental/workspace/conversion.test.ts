@@ -182,7 +182,7 @@ describe("the packaged examples, through the real emitter, loader and checks (th
     expect(p.report.undeclared).toEqual([{ kind: "button", label: "Cancel", action: "cancel" }, { kind: "confirmation", label: "Delete project and all data", action: "delete_project_and_all_data" }]);
     expect(p.checks.ok).toBe(false);
     const words = conversionWords(p.report);
-    expect(words.approval).toContain("Nothing can run the confirmation “Delete project and all data” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.");
+    expect(words.agents).toContain("Nothing can run the confirmation “Delete project and all data” until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.");
     expect(JSON.stringify(words)).not.toMatch(/match|validat|required before|must type/i);
   });
 
@@ -216,7 +216,7 @@ describe("refusals read from the real emission and the canvas's own drawing rule
     expect(screen.wireframed.has("Tabs")).toBe(true);
     expect(sendersOf(screen.drawn.emitted.messages)).toEqual([{ component: "Button", action: "deploy" }]);
     expect(undrawnParts(screen.drawn.emitted.messages, screen.drawn.emitted.catalog, screen.wireframed)).toEqual([{ part: "Tabs", actions: ["deploy"] }]);
-    expect(await plan("shadcn", screen)).toEqual({ outcome: "refused", refusals: [{ kind: "shared-ids", ids: ["one", "two"], emittedAlike: [] }, { kind: "undrawn", parts: ["Tabs"] }] });
+    expect(await plan("shadcn", screen)).toEqual({ outcome: "refused", refusals: [{ kind: "shared-ids", ids: ["one", "two"], emittedAlike: [], tabs: true }, { kind: "undrawn", parts: ["Tabs"] }] });
     // The packaged Tabs screen holds no action in its panels: nothing undrawn sends anything, so that reason is not given.
     const panels = packaged("shadcn", "ex.project-workspace-panels");
     if (!panels.drawn.ok) throw new Error(panels.drawn.reason);
@@ -230,7 +230,7 @@ describe("refusals read from the real emission and the canvas's own drawing rule
   it("the packaged Tabs screen is refused for its shared ids, and the screen is not touched", async () => {
     const screen = packaged("shadcn", "ex.project-workspace-panels");
     const before = JSON.stringify(screen.surface);
-    expect(await plan("shadcn", screen)).toEqual({ outcome: "refused", refusals: [{ kind: "shared-ids", ids: ["overview", "activity", "access"], emittedAlike: [] }] });
+    expect(await plan("shadcn", screen)).toEqual({ outcome: "refused", refusals: [{ kind: "shared-ids", ids: ["overview", "activity", "access"], emittedAlike: [], tabs: true }] });
     expect(JSON.stringify(screen.surface)).toBe(before);
   });
 
@@ -279,7 +279,7 @@ describe("the draft is what the editor's own mechanisms make", () => {
     const bare: CompositionDefinition = { ...structuredClone(p.definition), actions: [] };
     expect(p.definition.actions.find((a) => a.node === "confirm-delete")).toEqual(newAction(bare, "confirm-delete"));
     expect(p.definition.actions.find((a) => a.node === "confirm-delete")?.consequential).toBe(true);
-    expect(conversionWords(p.report).approval).toContain("Agents cannot run “Delete this project?” until its confirmation step is reviewed.");
+    expect(conversionWords(p.report).agents).toContain("Agents cannot run “Delete this project?” until its confirmation step is reviewed.");
   });
 });
 
@@ -615,7 +615,9 @@ describe("converting from Build's dialog: one read, then the draft and its recor
     expect(session.plan.outcome).toBe("refused");
     expect(session.words).toBeNull();
     expect(session.refusals[0]!.reason).toMatch(/^Parts of this screen share the ids /);
-    expect(session.refusals[0]!.way).toBe("screen");
+    // Opened from the screen: nothing offers to open it again, and nothing to rename is offered.
+    expect(session.refusals[0]!.way).toBeNull();
+    expect(session.refusals[0]!.offer).toBeNull();
     expect(await session.make()).toEqual({ ok: false, reason: "this screen is not converted" });
     expect(base.data.size).toBe(0);
   });
@@ -641,7 +643,7 @@ describe("what a converted draft still leaves to its designer, read from the dra
     for (const [system, id] of [["astryx", "ex.signup-basic"], ["shadcn", "ex.delete-project-confirmation"], ["shadcn", "ex.order-detail-summary"], ["astryx", "ex.support-ticket-triage"]] as const) {
       const { g, p, wire } = await drafted(system, id);
       const said = conversionWords(p.report);
-      expect(conversionNeeds(g, p.definition, wire), id).toEqual({ notSent: said.notSent, authoring: said.authoring, wireframe: said.wireframe, approval: said.approval.slice(1) });
+      expect(conversionNeeds(g, p.definition, wire), id).toEqual({ notSent: said.notSent, authoring: said.authoring, wireframe: said.wireframe, approval: said.approval.slice(1), agents: said.agents });
     }
   });
 
@@ -654,7 +656,8 @@ describe("what a converted draft still leaves to its designer, read from the dra
     edited.actions[0]!.carries = [edited.inputs[0]!.name];
     const after = conversionNeeds(g, edited, wire)!;
     expect(after.authoring.some((l) => /limited to 120 characters/.test(l))).toBe(false);
-    expect(after.authoring).not.toContain("No action sends what is typed yet. Choose what each action sends in Compositions.");
+    // Only the field now carried is dropped: the other is still named (the review's S2).
+    expect(after.authoring.filter((l) => l.startsWith("No action sends what is typed in"))).toEqual(["No action sends what is typed in “Email address”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent."]);
     expect(after.authoring[0]).toMatch(/^Every text is fixed\./);
   });
 

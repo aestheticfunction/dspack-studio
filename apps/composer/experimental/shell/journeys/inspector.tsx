@@ -217,10 +217,6 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
             startCompositionFrom({ screenId: screen.id, name: screen.name, purpose: screen.intent });
             onNavigate("compositions");
           }}
-          onOpenScreen={() => {
-            setConverting(false);
-            onChoose({ kind: "screen", id: screen.id });
-          }}
         />
       )}
       {!screen.reference &&

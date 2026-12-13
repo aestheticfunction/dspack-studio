@@ -27,7 +27,7 @@ export interface ConversionSession {
   /** The report in the designer's words, when a draft can be made. */
   words: ConversionWords | null;
   /** Why the screen is not converted and what to do instead, when it is refused. */
-  refusals: Array<{ reason: string; offer: string; way: "block" | "screen" }>;
+  refusals: Array<{ reason: string; offer: string | null; way: "block" | null }>;
   already: MadeBefore[];
   /** The design system's name, as the workspace's binding knows it. */
   system: string;

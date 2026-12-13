@@ -72,8 +72,11 @@ export type ConversionRefusal =
   | { kind: "block"; block: { id: string; name: string } }
   | { kind: "rules"; reason: string; casualties: string[] }
   | { kind: "radio-group"; count: number }
-  /** Literal ids used by more than one part (A3-D = D1), and ids that would be one id once emitted. */
-  | { kind: "shared-ids"; ids: string[]; emittedAlike: Array<[string, string]> }
+  /**
+   * Literal ids used by more than one part (A3-D = D1), and ids that would be one id once emitted. `tabs`: every shared
+   * id is inside a Tabs, where the design system gives a tab and its panel one id by design.
+   */
+  | { kind: "shared-ids"; ids: string[]; emittedAlike: Array<[string, string]>; tabs?: true }
   | { kind: "undrawn"; parts: string[] };
 
 export interface ConversionReport {
@@ -105,13 +108,43 @@ export interface ConversionReport {
 
 export type ConversionResult = { made: false; refusals: ConversionRefusal[] } | { made: true; definition: CompositionDefinition; report: ConversionReport };
 
+/**
+ * The report in words, by group. The dialog and the draft's Inspector head each group the same way: "What carries
+ * over", "Drawn, but not sent", "Left for you to author", "Drawn as a wireframe", "Checks and approval" and "When
+ * agents use it".
+ */
 export interface ConversionWords {
   carried: string[];
+  /** Controls whose value cannot be sent under today's rules. */
   notSent: string[];
+  /** What the designer can still author in Compositions. */
   authoring: string[];
   /** What the workspace draws as a wireframe: not yet what an agent's renderer will show. */
   wireframe: string[];
+  /** What stands before its checks pass, and that approval is a separate step. */
   approval: string[];
+  /** What agents may not run, and what is kept private, when agents use it. */
+  agents: string[];
+}
+
+/**
+ * A draft as it stands, read by the workspace from the draft's own declarations and its own emission, for its Inspector
+ * (CONVERSION.md section 10). Never given at conversion: there, the report's own actions and typed fields are the
+ * draft's.
+ */
+export interface ConversionDraftStanding {
+  /** Whether the draft declares any data field. */
+  hasData: boolean;
+  /** Parts with an id that send an action no declaration of the draft's state claims (the governed attachment's rule). */
+  undeclared: Array<{ kind: "button" | "confirmation"; label: string }>;
+  /** Parts with an action declared on them that nothing sends as the draft is drawn. */
+  unsent: string[];
+  /** Text fields drawn with an id that a typed field could bind, with none declared on them. */
+  undeclaredFields: string[];
+  /** The names of the typed fields an attached action of the state carries. */
+  carried: string[];
+  /** The governed attachment's verdict on the draft's state (bindings.ts `attach`). */
+  attach: { ok: true } | { ok: false; reason: string };
 }
 
 /**
@@ -155,6 +188,23 @@ function walk(root: Json): Site[] {
 }
 
 const humanize = (component: string) => component.replace(/-/g, " ");
+
+/** The design system's Tabs: a tab and its panel are joined by one id (the shadcn/ui profile's Tabs, by design). */
+const TABS = "tabs";
+
+/** Whether every part that has one of these ids is inside a Tabs. */
+function sharedInTabs(root: Json, ids: readonly string[]): boolean {
+  if (ids.length === 0) return false;
+  const want = new Set(ids);
+  let all = true;
+  const visit = (node: Json, inTabs: boolean) => {
+    const id = literalId(node);
+    if (id && want.has(id) && !inTabs) all = false;
+    for (const c of childrenOf(node)) visit(c, inTabs || node.component === TABS);
+  };
+  visit(root, false);
+  return all;
+}
 
 /** What a person would call a part: its own words, else its label beside it, else what it holds. Never an invented name. */
 function labelOf(node: Json, parent: Json | null): string {
@@ -299,7 +349,7 @@ export function convertScreen(screen: ConversionScreen, facts: ConversionFacts):
     if (other !== undefined) alike.push([other, id]);
     else bySlug.set(slug(id), id);
   }
-  if (shared.length > 0 || alike.length > 0) refusals.push({ kind: "shared-ids", ids: shared, emittedAlike: alike });
+  if (shared.length > 0 || alike.length > 0) refusals.push({ kind: "shared-ids", ids: shared, emittedAlike: alike, ...(alike.length === 0 && sharedInTabs(root, shared) ? { tabs: true as const } : {}) });
   if (facts.rules.ok && facts.undrawn.length > 0) refusals.push({ kind: "undrawn", parts: [...new Set(facts.undrawn.map((u) => u.part))] });
   if (refusals.length > 0) return { made: false, refusals };
 
@@ -379,14 +429,28 @@ function listed(items: readonly string[]): string {
 }
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
+/** The one sentence for an action check the draft fails, in the dialog and the Inspector alike. */
+export const CONVERSION_CHECKS_FAIL = "Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet.";
+/** The same, when the governed attachment refuses the draft's actions for another reason (a payload, a carried field). */
+const CHECKS_FAIL_OTHER = "Its checks cannot pass with its actions declared as they are now; its Checks tab says why. It cannot be approved until they pass.";
+const ACTION_REFUSAL = /does not declare|expected exactly one dispatching component/;
+
+/** "it" or "them", "is" or "are": the pronoun and verb for one or several things named. */
+const them = (n: number) => (n === 1 ? { it: "it", is: "is", has: "has", own: "its" } : { it: "them", is: "are", has: "have", own: "their" });
+
 /**
- * The report in a designer's words, in the four groups the dialog and the draft's Inspector show: what carried over,
- * what is drawn but not sent, what needs authoring, and what stands before approval and before agents can use it.
+ * The report in a designer's words, in the groups the dialog and the draft's Inspector show: what carried over, what is
+ * drawn but not sent, what is left to author, what is drawn as a wireframe, what stands before checks and approval, and
+ * what agents may run or keep when they use it.
+ *
+ * With `draft`, the report is read from a draft as it stands (the workspace's `conversionNeeds`): its own declared
+ * actions and typed fields are the report's, and what is undeclared, unsent or not carried is said one by one. A line
+ * goes only when what it names is true of the draft no longer.
  *
  * Until data fields can be added to a draft (A4), the report says the text is fixed and that a draft cannot be given
  * data fields yet: it never sends a designer to bind or repeat what cannot be bound or repeated today.
  */
-export function conversionWords(report: ConversionReport, options: { draft?: { hasData: boolean; sendsTyped: boolean } } = {}): ConversionWords {
+export function conversionWords(report: ConversionReport, options: { draft?: ConversionDraftStanding } = {}): ConversionWords {
   const draft = options.draft;
   const carried = [`The screen’s name, its purpose and its layout: ${count(report.parts, "part")}, with their text, as they are.`];
   if (report.inputs.length > 0) carried.push(`${count(report.inputs.length, "typed field")}: ${listed(report.inputs.map((i) => quoted(i.label)))}.`);
@@ -412,47 +476,76 @@ export function conversionWords(report: ConversionReport, options: { draft?: { h
   if (confirmations.length > 1) authoring.push(`Confirmations without an id: ${listed(confirmations)}. Give each an id in Compositions, then declare its action.`);
   const others = without("other");
   if (others.length > 0) authoring.push(`${others.length === 1 ? "A part sends" : "Parts send"} an action a composition cannot declare: ${listed(others)}. Only a button or a confirmation can send one, so remove ${others.length === 1 ? "it" : "them"} in Compositions.`);
+  // A draft read later: parts given an id whose action is still not declared, and declarations nothing sends.
+  const named = (kind: "button" | "confirmation") => (draft?.undeclared ?? []).filter((u) => u.kind === kind).map((u) => quoted(u.label));
+  const idButtons = named("button");
+  if (idButtons.length > 0) authoring.push(`${listed(idButtons)} ${them(idButtons.length).has} ${idButtons.length === 1 ? "an id" : "ids"}, but no action is declared for ${them(idButtons.length).it}. Declare what ${idButtons.length === 1 ? "it" : "each"} sends in Compositions.`);
+  const idConfirmations = named("confirmation");
+  if (idConfirmations.length > 0) authoring.push(`The ${idConfirmations.length === 1 ? "confirmation" : "confirmations"} ${listed(idConfirmations)} ${them(idConfirmations.length).has} ${idConfirmations.length === 1 ? "an id" : "ids"}, but no action is declared for ${them(idConfirmations.length).it}. Declare ${idConfirmations.length === 1 ? "it" : "each"} in Compositions.`);
+  for (const label of draft?.unsent ?? []) authoring.push(`An action is declared on ${quoted(label)}, but nothing sends it as it is drawn. Remove the declaration in Compositions.`);
   if (report.fieldsWithoutId.length === 1) authoring.push(`A text field without an id: ${quoted(report.fieldsWithoutId[0]!)}. Give it an id in Compositions before it can take typed input.`);
   if (report.fieldsWithoutId.length > 1) authoring.push(`Text fields without an id: ${listed(report.fieldsWithoutId.map(quoted))}. Give each an id in Compositions before it can take typed input.`);
   for (const s of report.sameAction) authoring.push(`${s.count === 2 && s.buttons ? "Two buttons send" : `${s.count} parts send`} the same action, ${quoted(s.label)}. Keep one, or give the other${s.count > 2 ? "s" : ""} ${s.count > 2 ? "their" : "its"} own id.`);
   for (const s of report.silent) authoring.push(`${quoted(s.label)} has an id but sends nothing as it is drawn, so no action is declared for it.`);
   const limited = report.inputs.filter((i) => i.limit === "conversion");
   if (limited.length > 0) authoring.push(`${limited.length === 1 ? "A text field" : "Text fields"} limited to ${CONVERSION_INPUT_LIMIT} characters by the conversion: ${listed(limited.map((i) => quoted(i.label)))}. Change the limit in Compositions.`);
-  if (report.inputs.length > 0 && !draft?.sendsTyped) authoring.push("No action sends what is typed yet. Choose what each action sends in Compositions.");
+  // Each typed field on its own: drawn with no typed field declared, or declared and carried by no action (S2).
+  const bare = (draft?.undeclaredFields ?? []).map(quoted);
+  if (bare.length > 0) {
+    const t = them(bare.length);
+    authoring.push(`${listed(bare)} ${t.is} drawn as ${bare.length === 1 ? "a text field" : "text fields"}, but no typed field is declared on ${t.it}, so what is typed in ${t.it} is not sent. Declare ${bare.length === 1 ? "one" : "them"} in Compositions, or leave ${t.it} if ${bare.length === 1 ? "it is" : "they are"} not meant to be sent.`);
+  }
+  const sent = new Set(draft?.carried ?? []);
+  const uncarried = report.inputs.filter((i) => !sent.has(i.name)).map((i) => quoted(i.label));
+  if (uncarried.length > 0) authoring.push(`No action sends what is typed in ${listed(uncarried)}. Choose what an action sends in Compositions, or leave ${them(uncarried.length).it} if ${uncarried.length === 1 ? "it is" : "they are"} not meant to be sent.`);
+
   const wireframe: string[] = [];
   if (report.wireframed.length > 0) wireframe.push(`Drawn as a wireframe: ${listed(report.wireframed)}. ${report.wireframed.length === 1 ? "It is" : "They are"} not yet what an agent’s renderer will show.`);
 
   // Said when it is made; a draft read later is already a draft, and its Inspector says so itself.
   const approval = draft ? [] : ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen."];
-  if (!report.checksCanPass) approval.push("Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.");
-  for (const a of report.actions.filter((x) => x.consequential)) approval.push(`Agents cannot run ${quoted(a.label)} until its confirmation step is reviewed.`);
-  for (const u of report.undeclared.filter((x) => x.kind === "confirmation")) approval.push(`Nothing can run the confirmation ${quoted(u.label)} until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.`);
-  for (const i of report.inputs.filter((x) => x.private)) approval.push(`${quoted(i.label)} is drawn as a password, so what is typed in it is private: it is never recorded.`);
-  return { carried, notSent, authoring, wireframe, approval };
+  if (draft ? !draft.attach.ok : !report.checksCanPass) approval.push(!draft || draft.attach.ok || ACTION_REFUSAL.test(draft.attach.reason) ? CONVERSION_CHECKS_FAIL : CHECKS_FAIL_OTHER);
+
+  const agents: string[] = [];
+  for (const a of report.actions.filter((x) => x.consequential)) agents.push(`Agents cannot run ${quoted(a.label)} until its confirmation step is reviewed.`);
+  const undeclaredConfirmations = [...report.undeclared.filter((x) => x.kind === "confirmation"), ...(draft?.undeclared ?? []).filter((x) => x.kind === "confirmation")];
+  for (const u of undeclaredConfirmations) agents.push(`Nothing can run the confirmation ${quoted(u.label)} until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.`);
+  for (const i of report.inputs.filter((x) => x.private)) agents.push(`${quoted(i.label)} is drawn as a password, so what a person types in it while the composition is in use is private: it is never recorded. Text already written into the screen is carried as it is.`);
+  return { carried, notSent, authoring, wireframe, approval, agents };
 }
 
-/** Why a screen is not converted, and what to do instead: `way` is where the offer leads. */
-export function conversionRefusalWords(refusal: ConversionRefusal, system: string): { reason: string; offer: string; way: "block" | "screen" } {
+/**
+ * Why a screen is not converted, and what can be done instead, where something can. `way` is "block" when the one real
+ * alternative is "From a block"; otherwise there is no step to offer, and the dialog only closes. The dialog is opened
+ * from the screen itself, so it never offers to open the screen.
+ */
+export function conversionRefusalWords(refusal: ConversionRefusal, system: string): { reason: string; offer: string | null; way: "block" | null } {
   switch (refusal.kind) {
     case "block":
       return { reason: `This screen was built from the block ${quoted(refusal.block.name)}. The block already has data fields and examples, and making a composition from the screen would leave them behind.`, offer: "Use “From a block”, which keeps them.", way: "block" };
     case "rules":
       return {
         reason: refusal.casualties.length > 0 ? `It uses ${listed(refusal.casualties)}, which ${system} can’t draw here, so this screen does not pass ${system}’s rules now.` : `This screen does not pass ${system}’s rules now.`,
-        offer: "Open this screen.",
-        way: "screen",
+        offer: null,
+        way: null,
       };
     case "radio-group":
-      return { reason: `This screen holds ${refusal.count === 1 ? "a radio group" : `${refusal.count} radio groups`}. A composition cannot say yet what choosing in one sends.`, offer: "Replace it in Build, or wait for choice fields (C5c).", way: "screen" };
+      return {
+        reason: `This screen holds ${refusal.count === 1 ? "a radio group" : `${refusal.count} radio groups`}. A composition cannot hold a choice between options yet, so it cannot say what choosing one sends.`,
+        offer: "Replace it in Build, or wait until compositions can hold a choice between options.",
+        way: null,
+      };
     case "shared-ids": {
       const said: string[] = [];
       if (refusal.ids.length === 1) said.push(`More than one part of this screen has the id ${quoted(refusal.ids[0]!)}.`);
       if (refusal.ids.length > 1) said.push(`Parts of this screen share the ids ${listed(refusal.ids.map(quoted))}.`);
       for (const [a, b] of refusal.emittedAlike) said.push(`${quoted(a)} and ${quoted(b)} would be one id in a composition.`);
-      return { reason: `${said.join(" ")} A composition needs each id on one part only, so that an action or a typed field is found on exactly one.`, offer: "Open this screen. Nothing is renamed for you.", way: "screen" };
+      said.push("A composition needs each id on one part only, so that an action or a typed field is found on exactly one.");
+      said.push(refusal.tabs ? `${system}’s Tabs give each tab and its panel the same id by design, so Composer cannot make a composition from this screen as it stands.` : "Composer cannot make a composition from this screen as it stands.");
+      return { reason: said.join(" "), offer: null, way: null };
     }
     case "undrawn":
-      return { reason: `This screen’s ${listed(refusal.parts)} ${refusal.parts.length === 1 ? "is" : "are"} not drawn yet, so ${refusal.parts.length === 1 ? "its" : "their"} actions cannot be declared.`, offer: "Open this screen.", way: "screen" };
+      return { reason: `This screen’s ${listed(refusal.parts)} ${refusal.parts.length === 1 ? "is" : "are"} not drawn yet, so ${refusal.parts.length === 1 ? "its" : "their"} actions cannot be declared.`, offer: null, way: null };
   }
 }
 

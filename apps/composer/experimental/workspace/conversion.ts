@@ -17,6 +17,7 @@
  */
 import type { ExampleSource, ExampleSourceRead } from "@dspack-studio/composer-core";
 import {
+  attach,
   childRefs,
   CONVERSION_INPUT_LIMIT,
   conversionDigest,
@@ -27,6 +28,7 @@ import {
   recheck,
   versionKey,
   type CompositionDefinition,
+  type ConversionDraftStanding,
   type ConversionRefusal,
   type ConversionReport,
   type ConversionSender,
@@ -248,9 +250,20 @@ export type ConversionNeeds = Omit<ConversionWords, "carried">;
 
 /**
  * What is left to author in a draft made from a screen, read from the draft as it stands now, so that what the
- * designer has resolved is no longer listed (as a promoted draft's list does, promotion-panel.tsx). The draft's one
- * state is emitted as its first example shows it and read by the conversion's own rules; what the draft declares now
- * decides which typed fields and limits are still the conversion's.
+ * designer has resolved is no longer listed (as a promoted draft's list does, promotion-panel.tsx), and nothing is
+ * listed as resolved that is not.
+ *
+ * The draft's one state is emitted as its first example shows it. Two readings meet:
+ * - **What is drawn**, by the conversion's own rules (`convertScreen` on the draft's template): which parts send an
+ *   action, which typed fields are drawn, which controls are not sent. This reading is only of the drawing: what it
+ *   would declare is never taken as declared.
+ * - **What the draft declares**, from its own actions and typed fields, matched to what is drawn by the governed
+ *   attachment (composer-core's `attach`, the step every check and instance runs): each action declared for the state
+ *   has exactly one part that sends it, and every part that sends an action has an action declared for it.
+ *
+ * So a part given an id is still listed until its action is declared (S1), a declared action nothing sends is named, and
+ * each typed field is named on its own until an action carries it (S2). The checks line is the attachment's verdict, and
+ * the report is never more than a reading of it: the Checks tab, approval and agents decide.
  *
  * Null when there is nothing to say this way: an approved version, a draft whose designer has since given it another
  * state, or one whose state cannot be drawn (its Checks tab says why).
@@ -258,23 +271,59 @@ export type ConversionNeeds = Omit<ConversionWords, "carried">;
 export function conversionNeeds(governor: Governor, definition: CompositionDefinition, wireframed: ReadonlySet<string>): ConversionNeeds | null {
   if (definition.status !== "draft" || definition.states.length !== 1) return null;
   const scenario = definition.scenarios[0];
+  const state = definition.states[0]!;
   try {
-    const expanded = expandInstance(definition, { data: (scenario?.data ?? {}) as Json, ...(scenario?.state ? { state: scenario.state } : {}), reference: { name: String(governor.contract.name ?? "") } });
+    const data = (scenario?.data ?? {}) as Json;
+    const expanded = expandInstance(definition, { data, ...(scenario?.state ? { state: scenario.state } : {}), reference: { name: String(governor.contract.name ?? "") } });
     if (!expanded.ok) return null;
     const emitted = governor.emit(expanded.surface, "conversion-needs");
     if (!emitted.ok) return null;
-    const result = convertScreen(
+    const senders = sendersOf(emitted.messages);
+    // What is drawn, read by the conversion's rules. Its declarations are hypothetical and are not the draft's.
+    const drawn = convertScreen(
       { id: definition.id, name: definition.name, intent: expanded.state.purpose, description: definition.summary, surface: expanded.surface },
-      { contract: governor.contract, taken: [], rules: { ok: true }, block: null, sends: sendersOf(emitted.messages), wireframed: wireframesUsed(emitted.messages, wireframed), undrawn: [] },
+      { contract: governor.contract, taken: [], rules: { ok: true }, block: null, sends: senders, wireframed: wireframesUsed(emitted.messages, wireframed), undrawn: [] },
     );
-    if (!result.made) return null;
-    const declared = new Map(definition.inputs.map((i) => [i.node, i]));
+    if (!drawn.made) return null;
+    const R = drawn.report;
+
+    // What the draft declares for its state, and how many drawn parts send each.
+    const forState = definition.actions.filter((a) => a.states.includes(state.id));
+    const sending = new Map<string, number>();
+    for (const s of senders) sending.set(s.action, (sending.get(s.action) ?? 0) + 1);
+    const labelOf = (node: string) => R.actions.find((a) => a.node === node)?.label ?? R.silent.find((x) => x.node === node)?.label ?? node;
+    const attached = forState.filter((a) => (sending.get(a.name) ?? 0) > 0);
+    const declaredNames = new Set(forState.map((a) => a.name));
+    const declaredNodes = new Set(forState.map((a) => a.node));
+    const typed = new Map(definition.inputs.map((i) => [i.node, i]));
+
     const report: ConversionReport = {
-      ...result.report,
-      // Only the typed fields the draft still declares, and a limit is the conversion's only while it is still 120.
-      inputs: result.report.inputs.filter((i) => declared.has(i.node)).map((i) => ({ ...i, limit: i.limit === "conversion" && declared.get(i.node)!.maxLength === CONVERSION_INPUT_LIMIT ? "conversion" : "contract" })),
+      ...R,
+      // The draft's own typed fields that are drawn, by their own names; a limit is the conversion's only while it is still 120.
+      inputs: R.inputs.filter((i) => typed.has(i.node)).map((i) => {
+        const own = typed.get(i.node)!;
+        return { name: own.name, node: i.node, label: i.label, kind: own.kind === "date" ? "date" : "text", maxLength: own.maxLength ?? i.maxLength, limit: i.limit === "conversion" && own.maxLength === CONVERSION_INPUT_LIMIT ? "conversion" : "contract", private: !!own.sensitive };
+      }),
+      // The draft's own declared actions that a drawn part sends.
+      actions: attached.map((a) => ({ name: a.name, node: a.node, label: labelOf(a.node), consequential: !!a.consequential })),
+      // A part with an id that sends nothing and has no declaration; one with a declaration is named below instead.
+      silent: R.silent.filter((x) => !declaredNodes.has(x.node)),
     };
-    const { carried: _carried, ...needs } = conversionWords(report, { draft: { hasData: definition.data.length > 0, sendsTyped: definition.actions.some((a) => (a.carries ?? []).length > 0) } });
+    const verdict = attach(definition, state, emitted.messages as Json[], data);
+    const standing: ConversionDraftStanding = {
+      hasData: definition.data.length > 0,
+      // Parts with an id that send an action no declaration of this state names.
+      undeclared: R.actions.filter((a) => !declaredNames.has(a.name)).map((a) => ({ kind: a.consequential ? "confirmation" : "button", label: a.label })),
+      // Declarations of this state that no drawn part sends.
+      unsent: forState.filter((a) => (sending.get(a.name) ?? 0) === 0).map((a) => labelOf(a.node)),
+      // Typed fields drawn with an id and no typed field declared on them.
+      undeclaredFields: R.inputs.filter((i) => !typed.has(i.node)).map((i) => i.label),
+      // What the declared, sent actions carry.
+      carried: [...new Set(attached.flatMap((a) => a.carries ?? []))],
+      attach: verdict.ok ? { ok: true } : { ok: false, reason: verdict.reason },
+    };
+    report.checksCanPass = verdict.ok;
+    const { carried: _carried, ...needs } = conversionWords(report, { draft: standing });
     return needs;
   } catch {
     return null;
