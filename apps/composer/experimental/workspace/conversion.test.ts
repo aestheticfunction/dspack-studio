@@ -22,6 +22,7 @@ import shadcnContract from "../../shadcn-v3-project/shadcn-ui.dspack.json";
 import { approveVersion, discardDraftVersion, editDraft } from "./authoring";
 import { scopedStore, scopePrefix, type WorkspaceContext } from "./context";
 import {
+  conversionNeeds,
   conversionOf,
   conversionRecord,
   conversionsFrom,
@@ -33,6 +34,8 @@ import {
   type ConversionPlan,
   type ConvertibleScreen,
 } from "./conversion";
+import { madeFromScreen } from "./conversion-links";
+import { openConversion } from "./convert-run";
 import { applyInputChange, newAction } from "./interaction";
 import { blankComposition } from "./new-composition";
 import { wireframedNames } from "./registries";
@@ -562,5 +565,104 @@ describe("governance: a conversion makes a draft and a note, and nothing else (C
     const e = await evaluateEligibility({ definition: draft, host: undefined, check: undefined, governor: g, authority: { available: true }, record, approvalGeneration: undefined, promotionBlockers: [], packagedApproval: null as never });
     expect(e.eligible).toBe(false);
     expect(e.findings.map((f) => f.kind)).toContain("status");
+  });
+});
+
+describe("converting from Build's dialog: one read, then the draft and its record together (convert-run.ts)", () => {
+  const open = (store: Memory, screen: ConvertibleScreen, at = "2026-12-09T10:00:00.000Z") => openConversion({ context: ctx("astryx"), screen, accepted: { provenance: {}, examples: CONTRACT.astryx.examples as Json[] }, store, now: () => new Date(at) });
+
+  it("opening it reads and writes nothing; making it stores the draft and names the screen it came from", async () => {
+    const store = scopedStore(memory(), ctx("astryx")) as Memory;
+    const base = memory();
+    const scoped = scopedStore(base, ctx("astryx")) as KeyValueStore;
+    const screen = packaged("astryx", "ex.signup-basic");
+    const session = await openConversion({ context: ctx("astryx"), screen, accepted: { provenance: {}, examples: [] }, store: scoped, now: () => new Date("2026-12-09T10:00:00.000Z") });
+    expect(base.data.size).toBe(0);
+    expect(session.plan.outcome).toBe("made");
+    expect(session.words!.carried[0]).toMatch(/^The screen’s name, its purpose and its layout/);
+    expect(session.refusals).toEqual([]);
+    expect(session.already).toEqual([]);
+    expect(session.system).toBe("Astryx");
+    expect(madeFromScreen(ctx("astryx"), screen.id, scoped)).toEqual([]);
+    const made = await session.make();
+    expect(made).toEqual({ ok: true, id: "signup-name-and-email", version: 1 });
+    expect(madeFromScreen(ctx("astryx"), screen.id, scoped)).toEqual([{ id: "signup-name-and-email", version: 1, name: "Signup, name and email" }]);
+    expect(madeFromScreen(ctx("astryx"), "ex.another", scoped)).toEqual([]);
+    void store;
+  });
+
+  it("opened again for the same screen, it names the one already made, and another gets its own name and id", async () => {
+    const scoped = scopedStore(memory(), ctx("astryx")) as Memory;
+    const screen = packaged("astryx", "ex.signup-basic");
+    await (await open(scoped, screen)).make();
+    const again = await open(scoped, screen, "2026-12-10T10:00:00.000Z");
+    expect(again.already).toEqual([{ id: "signup-name-and-email", version: 1, name: "Signup, name and email", day: "9 Dec 2026" }]);
+    const p = made(again.plan);
+    expect(p.definition.name).toBe("Signup, name and email 2");
+    expect(p.definition.id).toBe("signup-name-and-email-2");
+    expect(again.words!.carried).toContain("It is named “Signup, name and email 2”, because another composition here already has the screen’s name.");
+    expect(await again.make()).toEqual({ ok: true, id: "signup-name-and-email-2", version: 1 });
+    expect(madeFromScreen(ctx("astryx"), screen.id, scoped).map((c) => c.id)).toEqual(["signup-name-and-email", "signup-name-and-email-2"]);
+    // Made twice from one open dialog: the second is refused, and nothing more is written.
+    expect((await again.make()).ok).toBe(false);
+    expect(readRecord("conversions", scoped).value.converted).toHaveLength(2);
+  });
+
+  it("a refused screen gives the reasons in words and makes nothing", async () => {
+    const base = memory();
+    const scoped = scopedStore(base, ctx("shadcn")) as KeyValueStore;
+    const session = await openConversion({ context: ctx("shadcn"), screen: packaged("shadcn", "ex.project-workspace-panels"), accepted: { provenance: {}, examples: [] }, store: scoped });
+    expect(session.plan.outcome).toBe("refused");
+    expect(session.words).toBeNull();
+    expect(session.refusals[0]!.reason).toMatch(/^Parts of this screen share the ids /);
+    expect(session.refusals[0]!.way).toBe("screen");
+    expect(await session.make()).toEqual({ ok: false, reason: "this screen is not converted" });
+    expect(base.data.size).toBe(0);
+  });
+
+  it("a malformed conversions record lists nothing for a screen", async () => {
+    const scoped = scopedStore(memory(), ctx("astryx")) as Memory;
+    const screen = packaged("astryx", "ex.signup-basic");
+    await (await open(scoped, screen)).make();
+    scoped.setItem(KEYS.conversions, "{not json");
+    expect(madeFromScreen(ctx("astryx"), screen.id, scoped)).toEqual([]);
+  });
+});
+
+describe("what a converted draft still leaves to its designer, read from the draft as it stands (its Inspector)", () => {
+  const drafted = async (system: "astryx" | "shadcn", id: string) => {
+    const g = await governor(system);
+    const screen = packaged(system, id);
+    const p = made(await plan(system, screen));
+    return { g, screen, p, wire: screen.wireframed };
+  };
+
+  it("says, for the draft as made, what the dialog said was left", async () => {
+    for (const [system, id] of [["astryx", "ex.signup-basic"], ["shadcn", "ex.delete-project-confirmation"], ["shadcn", "ex.order-detail-summary"], ["astryx", "ex.support-ticket-triage"]] as const) {
+      const { g, p, wire } = await drafted(system, id);
+      const said = conversionWords(p.report);
+      expect(conversionNeeds(g, p.definition, wire), id).toEqual({ notSent: said.notSent, authoring: said.authoring, wireframe: said.wireframe, approval: said.approval.slice(1) });
+    }
+  });
+
+  it("stops listing what the designer has resolved: a limit changed, a typed value an action now sends", async () => {
+    const { g, p, wire } = await drafted("astryx", "ex.signup-basic");
+    const before = conversionNeeds(g, p.definition, wire)!;
+    expect(before.authoring.some((l) => l.startsWith("Text fields limited to 120 characters by the conversion"))).toBe(true);
+    const edited = structuredClone(p.definition);
+    for (const i of edited.inputs) i.maxLength = 80;
+    edited.actions[0]!.carries = [edited.inputs[0]!.name];
+    const after = conversionNeeds(g, edited, wire)!;
+    expect(after.authoring.some((l) => /limited to 120 characters/.test(l))).toBe(false);
+    expect(after.authoring).not.toContain("No action sends what is typed yet. Choose what each action sends in Compositions.");
+    expect(after.authoring[0]).toMatch(/^Every text is fixed\./);
+  });
+
+  it("says nothing this way for an approved version, or once the draft has a second state", async () => {
+    const { g, p, wire } = await drafted("astryx", "ex.signup-basic");
+    expect(conversionNeeds(g, { ...structuredClone(p.definition), status: "approved" } as CompositionDefinition, wire)).toBeNull();
+    const two = structuredClone(p.definition);
+    two.states.push({ ...structuredClone(two.states[0]!), id: "another" });
+    expect(conversionNeeds(g, two, wire)).toBeNull();
   });
 });

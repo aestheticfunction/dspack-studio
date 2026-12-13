@@ -83,6 +83,23 @@ describe("what a kept screen maps to (CONVERSION.md section 2)", () => {
     expect(book().report.cut).toEqual({ name: false, summary: false });
   });
 
+  it("numbers a name another composition already has, so a second draft from one screen is told apart (section 5)", () => {
+    const again = made(convertScreen(example(astryx, "ex.book-consultation"), facts(astryx, { sends: SENDS["ex.book-consultation"], taken: ["book-a-consultation"], names: ["Book a consultation"] })));
+    expect(again.definition.name).toBe("Book a consultation 2");
+    expect(again.definition.id).toBe("book-a-consultation-2");
+    expect(again.report.renamed).toBe(true);
+    const third = made(convertScreen(example(astryx, "ex.book-consultation"), facts(astryx, { names: ["book a consultation", "Book a Consultation 2 "] })));
+    expect(third.definition.name).toBe("Book a consultation 3");
+    const long = "Quarterly review of every open account that has not been contacted since the start of the previous quarter";
+    const first = made(convertScreen(screen("astryx", { component: "card" }, { name: long }), facts(astryx)));
+    const second = made(convertScreen(screen("astryx", { component: "card" }, { name: long }), facts(astryx, { names: [first.definition.name] })));
+    expect(second.definition.name.length).toBeLessThanOrEqual(80);
+    expect(second.definition.name).toMatch(/ 2$/);
+    expect(second.definition.name).not.toBe(first.definition.name);
+    expect(book().report.renamed).toBe(false);
+    expect(conversionWords(again.report).carried).toContain("It is named “Book a consultation 2”, because another composition here already has the screen’s name.");
+  });
+
   it("takes the summary from the description, else the prompt, cut at 240", () => {
     const e = example(astryx, "ex.book-consultation");
     expect(book().definition.summary).toBe(e.description!.length <= 240 ? e.description : expect.any(String));
@@ -408,7 +425,7 @@ describe("made, with authoring needed (CONVERSION.md section 3)", () => {
     const r = made(convertScreen(example(astryx, "ex.signup-basic"), facts(astryx, { sends: SENDS["ex.signup-basic"], wireframed: ["Tabs", "Avatar"] })));
     expect(r.report.wireframed).toEqual(["Avatar", "Tabs"]);
     const w = conversionWords(r.report);
-    expect(w.authoring).toContain("Drawn as a wireframe: Avatar and Tabs. They are not yet what an agent’s renderer will show.");
+    expect(w.wireframe).toContain("Drawn as a wireframe: Avatar and Tabs. They are not yet what an agent’s renderer will show.");
     expect(w.authoring).toContain("Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.");
     expect(w.authoring).toContain("No action sends what is typed yet. Choose what each action sends in Compositions.");
   });
@@ -442,5 +459,29 @@ describe("the source surface's digest (CONVERSION.md section 4)", () => {
     const c = await conversionDigest({ root: { component: "card", id: "x" } });
     expect(a.sha256).not.toBe(b.sha256);
     expect(a.sha256).toBe(c.sha256);
+  });
+});
+
+describe("the same words for a draft as it stands later (its Inspector in Compositions)", () => {
+  const signup = () => made(convertScreen(example(astryx, "ex.signup-basic"), facts(astryx, { sends: SENDS["ex.signup-basic"] }))).report;
+
+  it("says as made what conversionWords says, without the line about making it", () => {
+    const made = conversionWords(signup());
+    const later = conversionWords(signup(), { draft: { hasData: false, sendsTyped: false } });
+    expect(later.authoring).toEqual(made.authoring);
+    expect(later.notSent).toEqual(made.notSent);
+    expect(made.approval[0]).toMatch(/^It is a draft, version 1\./);
+    expect(later.approval).toEqual(made.approval.slice(1));
+  });
+
+  it("drops what the designer has since resolved: typed values an action now sends", () => {
+    const later = conversionWords(signup(), { draft: { hasData: false, sendsTyped: true } });
+    expect(later.authoring).not.toContain("No action sends what is typed yet. Choose what each action sends in Compositions.");
+    expect(later.authoring[0]).toMatch(/^Every text is fixed\./);
+  });
+
+  it("drops the fixed-text line once the draft has a data field (A4; nothing in A3 can add one)", () => {
+    const later = conversionWords(signup(), { draft: { hasData: true, sendsTyped: false } });
+    expect(later.authoring.some((l) => l.startsWith("Every text is fixed"))).toBe(false);
   });
 });

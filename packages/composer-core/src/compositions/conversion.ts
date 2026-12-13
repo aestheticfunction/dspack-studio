@@ -54,6 +54,8 @@ export interface ConversionFacts {
   contract: Json;
   /** The composition ids the project already uses. */
   taken: Iterable<string>;
+  /** The names the project's compositions already have. A draft whose name is among them gets a number (section 5). */
+  names?: Iterable<string>;
   /** Whether the screen passes the design system's rules now, by the caller's own lint and emission. */
   rules: { ok: true } | { ok: false; reason: string; casualties: string[] };
   /** The block the project's own record proves the screen was built from, if any. */
@@ -78,6 +80,10 @@ export interface ConversionReport {
   /** How many parts the layout has. */
   parts: number;
   cut: { name: boolean; summary: boolean };
+  /** The screen's name was already a composition's, so this draft's name carries a number. */
+  renamed: boolean;
+  /** The draft's name. */
+  name: string;
   inputs: Array<{ name: string; node: string; label: string; kind: "text" | "date"; maxLength: number; limit: "contract" | "conversion"; private: boolean }>;
   actions: Array<{ name: string; node: string; label: string; consequential: boolean }>;
   /** Controls carried as they are drawn, whose value no action sends. `typedInputLater`: a text field that cannot take typed input in a composition yet (A3-I = I1). */
@@ -103,6 +109,8 @@ export interface ConversionWords {
   carried: string[];
   notSent: string[];
   authoring: string[];
+  /** What the workspace draws as a wireframe: not yet what an agent's renderer will show. */
+  wireframe: string[];
   approval: string[];
 }
 
@@ -195,6 +203,18 @@ function cutOnWord(text: string, max: number): { text: string; cut: boolean } {
   return { text: (at > 0 ? head.slice(0, at) : text.slice(0, max)).trimEnd(), cut: true };
 }
 
+/** A name no composition here has: the name itself, else the name and the first free number, still within 80 characters. */
+function uniqueName(name: string, names: Iterable<string>): { text: string; renamed: boolean } {
+  const same = (x: string) => x.trim().replace(/\s+/g, " ").toLowerCase();
+  const used = new Set([...names].map(same));
+  if (!used.has(same(name))) return { text: name, renamed: false };
+  for (let n = 2; ; n++) {
+    const suffix = ` ${n}`;
+    const text = `${cutOnWord(name, 80 - suffix.length).text}${suffix}`;
+    if (!used.has(same(text))) return { text, renamed: true };
+  }
+}
+
 /** The contract's own limit for a text field, where it declares one: the field's value, else the declared default. */
 function contractLimit(contract: Json, node: Json): number | null {
   const declared = contract.components?.[TYPED_FIELD]?.props?.maxLength;
@@ -283,7 +303,8 @@ export function convertScreen(screen: ConversionScreen, facts: ConversionFacts):
   if (facts.rules.ok && facts.undrawn.length > 0) refusals.push({ kind: "undrawn", parts: [...new Set(facts.undrawn.map((u) => u.part))] });
   if (refusals.length > 0) return { made: false, refusals };
 
-  const name = cutOnWord(screen.name.trim().replace(/\s+/g, " ") || screen.id, 80);
+  const kept = cutOnWord(screen.name.trim().replace(/\s+/g, " ") || screen.id, 80);
+  const name = { ...kept, ...uniqueName(kept.text, facts.names ?? []) };
   const described = str(screen.description) ?? str(screen.prompt);
   const summary = described ? cutOnWord(described, 240) : { text: cutOnWord(`${name.text}, made from a screen kept in Build.`, 240).text, cut: false };
   const state = stateIdFor(screen.intent);
@@ -292,7 +313,7 @@ export function convertScreen(screen: ConversionScreen, facts: ConversionFacts):
 
   const inputs: InputSpec[] = [];
   const actions: ActionSpec[] = [];
-  const report: ConversionReport = { parts: sites.length, cut: { name: name.cut, summary: summary.cut }, inputs: [], actions: [], notSent: [], undeclared: [], fieldsWithoutId: [], sameAction: [], silent: [], rows: rowsOf(sites), wireframed: [...new Set(facts.wireframed)].sort(), checksCanPass: true };
+  const report: ConversionReport = { parts: sites.length, cut: { name: name.cut, summary: summary.cut }, renamed: name.renamed, name: name.text, inputs: [], actions: [], notSent: [], undeclared: [], fieldsWithoutId: [], sameAction: [], silent: [], rows: rowsOf(sites), wireframed: [...new Set(facts.wireframed)].sort(), checksCanPass: true };
 
   for (const { node, parent } of sites) {
     const component = String(node.component);
@@ -365,17 +386,19 @@ const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? on
  * Until data fields can be added to a draft (A4), the report says the text is fixed and that a draft cannot be given
  * data fields yet: it never sends a designer to bind or repeat what cannot be bound or repeated today.
  */
-export function conversionWords(report: ConversionReport): ConversionWords {
+export function conversionWords(report: ConversionReport, options: { draft?: { hasData: boolean; sendsTyped: boolean } } = {}): ConversionWords {
+  const draft = options.draft;
   const carried = [`The screen’s name, its purpose and its layout: ${count(report.parts, "part")}, with their text, as they are.`];
   if (report.inputs.length > 0) carried.push(`${count(report.inputs.length, "typed field")}: ${listed(report.inputs.map((i) => quoted(i.label)))}.`);
   if (report.actions.length > 0) carried.push(`${count(report.actions.length, "action")}: ${listed(report.actions.map((a) => quoted(a.label)))}.`);
   carried.push(`One example, ${quoted(CONVERSION_EXAMPLE.title)}, so the draft can be checked at once.`);
+  if (report.renamed) carried.push(`It is named ${quoted(report.name)}, because another composition here already has the screen’s name.`);
   if (report.cut.name) carried.push("The name was cut to 80 characters, the longest a composition’s name can be.");
   if (report.cut.summary) carried.push("The summary was cut to 240 characters, the longest a composition’s summary can be.");
 
   const notSent = report.notSent.map((c) => `${quoted(c.label)} (${NOT_SENT[c.component]?.what ?? humanize(c.component)}): ${c.value} is not sent.${c.typedInputLater ? " A text field from this design system cannot take typed input in a composition yet." : ""}`);
 
-  const authoring = ["Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet."];
+  const authoring = draft?.hasData ? [] : ["Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet."];
   if (report.rows.length > 0) {
     const rows = report.rows.map((r) => (r.where === "layout" ? count(r.count, humanize(r.component)) : `${count(r.count, "row")} written into a ${humanize(r.component)}`));
     authoring.push(`Rows drawn one by one: ${listed(rows)}. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.`);
@@ -395,15 +418,17 @@ export function conversionWords(report: ConversionReport): ConversionWords {
   for (const s of report.silent) authoring.push(`${quoted(s.label)} has an id but sends nothing as it is drawn, so no action is declared for it.`);
   const limited = report.inputs.filter((i) => i.limit === "conversion");
   if (limited.length > 0) authoring.push(`${limited.length === 1 ? "A text field" : "Text fields"} limited to ${CONVERSION_INPUT_LIMIT} characters by the conversion: ${listed(limited.map((i) => quoted(i.label)))}. Change the limit in Compositions.`);
-  if (report.inputs.length > 0) authoring.push("No action sends what is typed yet. Choose what each action sends in Compositions.");
-  if (report.wireframed.length > 0) authoring.push(`Drawn as a wireframe: ${listed(report.wireframed)}. ${report.wireframed.length === 1 ? "It is" : "They are"} not yet what an agent’s renderer will show.`);
+  if (report.inputs.length > 0 && !draft?.sendsTyped) authoring.push("No action sends what is typed yet. Choose what each action sends in Compositions.");
+  const wireframe: string[] = [];
+  if (report.wireframed.length > 0) wireframe.push(`Drawn as a wireframe: ${listed(report.wireframed)}. ${report.wireframed.length === 1 ? "It is" : "They are"} not yet what an agent’s renderer will show.`);
 
-  const approval = ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen."];
+  // Said when it is made; a draft read later is already a draft, and its Inspector says so itself.
+  const approval = draft ? [] : ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen."];
   if (!report.checksCanPass) approval.push("Its checks cannot pass, so it cannot be approved, until every part that sends an action is declared.");
   for (const a of report.actions.filter((x) => x.consequential)) approval.push(`Agents cannot run ${quoted(a.label)} until its confirmation step is reviewed.`);
   for (const u of report.undeclared.filter((x) => x.kind === "confirmation")) approval.push(`Nothing can run the confirmation ${quoted(u.label)} until it is declared. Once it is, agents cannot run it until its confirmation step is reviewed.`);
   for (const i of report.inputs.filter((x) => x.private)) approval.push(`${quoted(i.label)} is drawn as a password, so what is typed in it is private: it is never recorded.`);
-  return { carried, notSent, authoring, approval };
+  return { carried, notSent, authoring, wireframe, approval };
 }
 
 /** Why a screen is not converted, and what to do instead: `way` is where the offer leads. */

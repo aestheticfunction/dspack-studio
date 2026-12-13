@@ -18,15 +18,19 @@
 import type { ExampleSource, ExampleSourceRead } from "@dspack-studio/composer-core";
 import {
   childRefs,
+  CONVERSION_INPUT_LIMIT,
   conversionDigest,
+  conversionWords,
   convertScreen,
   createLibrary,
+  expandInstance,
   recheck,
   versionKey,
   type CompositionDefinition,
   type ConversionRefusal,
   type ConversionReport,
   type ConversionSender,
+  type ConversionWords,
   type Governor,
 } from "@dspack-studio/composer-core/compositions";
 import { slotsOf } from "./honest-wireframe";
@@ -133,7 +137,7 @@ export type ConversionPlan =
  * lint and the screen's own emission; the draft is read back through the loader and checked by the same re-check a
  * draft gets in Compositions. Reads only.
  */
-export async function planConversion(input: { screen: ConvertibleScreen; binding: Binding; governor: Governor; taken: Iterable<string>; block: { id: string; name: string } | null }): Promise<ConversionPlan> {
+export async function planConversion(input: { screen: ConvertibleScreen; binding: Binding; governor: Governor; taken: Iterable<string>; names?: Iterable<string>; block: { id: string; name: string } | null }): Promise<ConversionPlan> {
   const { screen, binding, governor } = input;
   let rules: { ok: true } | { ok: false; reason: string; casualties: string[] } = { ok: true };
   if (!screen.drawn.ok) rules = { ok: false, reason: screen.drawn.reason, casualties: [...screen.drawn.casualties] };
@@ -145,7 +149,7 @@ export async function planConversion(input: { screen: ConvertibleScreen; binding
   const catalog = screen.drawn.ok ? screen.drawn.emitted.catalog : null;
   const result = convertScreen(
     { id: screen.id, name: screen.name, intent: screen.intent, ...(screen.prompt !== undefined ? { prompt: screen.prompt } : {}), ...(screen.description !== undefined ? { description: screen.description } : {}), surface: screen.surface },
-    { contract: binding.contract, taken: input.taken, rules, block: input.block, sends: sendersOf(messages), wireframed: wireframesUsed(messages, screen.wireframed), undrawn: undrawnParts(messages, catalog, screen.wireframed) },
+    { contract: binding.contract, taken: input.taken, names: input.names ?? [], rules, block: input.block, sends: sendersOf(messages), wireframed: wireframesUsed(messages, screen.wireframed), undrawn: undrawnParts(messages, catalog, screen.wireframed) },
   );
   if (!result.made) return { outcome: "refused", refusals: result.refusals };
   const v = await validated(result.definition, binding);
@@ -237,4 +241,42 @@ export async function sourceStanding(record: Conversion, examples: ReadonlyArray
 export function conversionDay(record: Conversion): string {
   const d = new Date(record.at);
   return Number.isNaN(d.getTime()) ? "an unknown date" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/** What a draft made from a screen still leaves to its designer, in the report's own words. */
+export type ConversionNeeds = Omit<ConversionWords, "carried">;
+
+/**
+ * What is left to author in a draft made from a screen, read from the draft as it stands now, so that what the
+ * designer has resolved is no longer listed (as a promoted draft's list does, promotion-panel.tsx). The draft's one
+ * state is emitted as its first example shows it and read by the conversion's own rules; what the draft declares now
+ * decides which typed fields and limits are still the conversion's.
+ *
+ * Null when there is nothing to say this way: an approved version, a draft whose designer has since given it another
+ * state, or one whose state cannot be drawn (its Checks tab says why).
+ */
+export function conversionNeeds(governor: Governor, definition: CompositionDefinition, wireframed: ReadonlySet<string>): ConversionNeeds | null {
+  if (definition.status !== "draft" || definition.states.length !== 1) return null;
+  const scenario = definition.scenarios[0];
+  try {
+    const expanded = expandInstance(definition, { data: (scenario?.data ?? {}) as Json, ...(scenario?.state ? { state: scenario.state } : {}), reference: { name: String(governor.contract.name ?? "") } });
+    if (!expanded.ok) return null;
+    const emitted = governor.emit(expanded.surface, "conversion-needs");
+    if (!emitted.ok) return null;
+    const result = convertScreen(
+      { id: definition.id, name: definition.name, intent: expanded.state.purpose, description: definition.summary, surface: expanded.surface },
+      { contract: governor.contract, taken: [], rules: { ok: true }, block: null, sends: sendersOf(emitted.messages), wireframed: wireframesUsed(emitted.messages, wireframed), undrawn: [] },
+    );
+    if (!result.made) return null;
+    const declared = new Map(definition.inputs.map((i) => [i.node, i]));
+    const report: ConversionReport = {
+      ...result.report,
+      // Only the typed fields the draft still declares, and a limit is the conversion's only while it is still 120.
+      inputs: result.report.inputs.filter((i) => declared.has(i.node)).map((i) => ({ ...i, limit: i.limit === "conversion" && declared.get(i.node)!.maxLength === CONVERSION_INPUT_LIMIT ? "conversion" : "contract" })),
+    };
+    const { carried: _carried, ...needs } = conversionWords(report, { draft: { hasData: definition.data.length > 0, sendsTyped: definition.actions.some((a) => (a.carries ?? []).length > 0) } });
+    return needs;
+  } catch {
+    return null;
+  }
 }
