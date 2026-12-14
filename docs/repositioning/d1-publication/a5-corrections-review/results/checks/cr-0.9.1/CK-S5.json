@@ -1,0 +1,82 @@
+{
+ "title": "CK-S5: the snapshot is the project's own authority record; a whole simulation leaves it and the project's records unchanged; a real change is detected",
+ "status": "passed",
+ "a2ui": "0.9.1",
+ "errors": [],
+ "record": {
+  "databases": [
+   "composer.experimental.workspace.project.b1cec7c7-6b30-4968-90af-75598a7c8110/authority"
+  ],
+  "helperBefore": [
+   [
+    "authorization",
+    {
+     "version": 2,
+     "generation": 0,
+     "withdrawn": [],
+     "history": [],
+     "approvals": [
+      {
+       "composition": "sign-up",
+       "version": 1,
+       "compositionSha256": "c28e9f05ef61e024ab4aba67ad5670f214c0e9c45966eb19a8499a5513ba27f3",
+       "messageVersion": "0.9.1",
+       "generation": 0,
+       "approvedAt": "2026-12-14T19:57:55.331Z"
+      },
+      {
+       "composition": "open-slots",
+       "version": 1,
+       "compositionSha256": "50ac49a7c676e97290b7e068398fe2135851b15a74a20e75aaa3d20c58681aa7",
+       "messageVersion": "0.9.1",
+       "generation": 0,
+       "approvedAt": "2026-12-14T19:57:55.964Z"
+      }
+     ]
+    }
+   ]
+  ],
+  "record": {
+   "version": 2,
+   "generation": 0,
+   "withdrawn": [],
+   "history": [],
+   "approvals": [
+    {
+     "composition": "sign-up",
+     "version": 1,
+     "compositionSha256": "c28e9f05ef61e024ab4aba67ad5670f214c0e9c45966eb19a8499a5513ba27f3",
+     "messageVersion": "0.9.1",
+     "generation": 0,
+     "approvedAt": "2026-12-14T19:57:55.331Z"
+    },
+    {
+     "composition": "open-slots",
+     "version": 1,
+     "compositionSha256": "50ac49a7c676e97290b7e068398fe2135851b15a74a20e75aaa3d20c58681aa7",
+     "messageVersion": "0.9.1",
+     "generation": 0,
+     "approvedAt": "2026-12-14T19:57:55.964Z"
+    }
+   ]
+  },
+  "unchanged": {
+   "helper": true,
+   "idb": true,
+   "local": true
+  },
+  "afterRealChange": {
+   "equal": false,
+   "generation": [
+    0,
+    1
+   ],
+   "withdrawn": [
+    {
+     "composition": "open-slots",
+     "version": 1
+    }
+   ]
+  }
+ }
+}

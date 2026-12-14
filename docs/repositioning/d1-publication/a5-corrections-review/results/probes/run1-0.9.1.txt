@@ -1,0 +1,106 @@
+
+Running 9 tests using 1 worker
+
+  ✘  1 [cr-0.9.1] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again (8.2s)
+  ✓  2 [cr-0.9.1] › e2e/cr-async.spec.ts:116:3 › A5 corrections review: lifecycle under controlled delays › CR2 (B1): rapid keyboard choosing while every answer is slow, released newest first: the last choice only (9.0s)
+  ✘  3 [cr-0.9.1] › e2e/cr-async.spec.ts:149:3 › A5 corrections review: lifecycle under controlled delays › CR3 (B2): a showing past its authorization read when the approval is withdrawn elsewhere is never drawn; repeated withdraw and restore (12.6s)
+  ✓  4 [cr-0.9.1] › e2e/cr-async.spec.ts:211:3 › A5 corrections review: lifecycle under controlled delays › CR4 (S1): out-of-order evaluations, both orders: the newer revision's answer stands (20.9s)
+  ✓  5 [cr-0.9.1] › e2e/cr-async.spec.ts:284:3 › A5 corrections review: lifecycle under controlled delays › CRA (advisor A): a withdrawal not yet received, then received but not yet evaluated (16.2s)
+  ✘  6 [cr-0.9.1] › e2e/cr-async.spec.ts:348:3 › A5 corrections review: lifecycle under controlled delays › CRB (advisor B): an older successful evaluation and a newer showing's refusal or failure, same epoch (7.0m)
+  ✓  7 [cr-0.9.1] › e2e/cr-async.spec.ts:400:3 › A5 corrections review: lifecycle under controlled delays › CRB2 (advisor B): an older successful evaluation and a newer showing's operational failure, same epoch (12.3s)
+  ✓  8 [cr-0.9.1] › e2e/cr-async.spec.ts:431:3 › A5 corrections review: lifecycle under controlled delays › CRC (advisor C): a press on an earlier-data surface whose replacement lands before the zero-delay note (10.5s)
+  ✘  9 [cr-0.9.1] › e2e/cr-async.spec.ts:476:3 › A5 corrections review: lifecycle under controlled delays › CRD (advisor D and S2): failures during checking and showing; stale rejection and stale completion; retry; leaving (6.9s)
+
+
+  1) [cr-0.9.1] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "sign-up-lgffoevu2dwz4tvoddtpmdjzb4-1"
+    Received: "sign-up-nvdmmnjzpuqwlwcitnr4zcafba-1"
+
+      104 |     expect(s2.description).toBe("Sign up");
+      105 |     expect(s2.technical).toContain(`${a} v1`);
+    > 106 |     expect(s2.surfaceId).toBe(surfaceA);
+          |                          ^
+      107 |     const adds = await addedSince(page, m2);
+      108 |     expect(adds.every((x: any) => x.surface === surfaceA && x.chosen === `${a}-1`)).toBe(true);
+      109 |     for (const f of await framesSince(page, m2)) {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-async.spec.ts:106:26
+
+    Error Context: test-results/cr-async-A5-corrections-re-32076-n-out-of-order-then-A-again-cr-0-9-1/error-context.md
+
+  2) [cr-0.9.1] › e2e/cr-async.spec.ts:149:3 › A5 corrections review: lifecycle under controlled delays › CR3 (B2): a showing past its authorization read when the approval is withdrawn elsewhere is never drawn; repeated withdraw and restore 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#cl-agents-title').or(getByTestId('agents-view'))
+    Expected: visible
+    Error: strict mode violation: locator('#cl-agents-title').or(getByTestId('agents-view')) resolved to 2 elements:
+        1) <section data-testid="agents-view" class="cl-agents cl-agents--page" aria-labelledby="cl-agents-title">…</section> aka getByTestId('agents-view')
+        2) <h1 tabindex="-1" id="cl-agents-title" class="ag-toolbar__title">Agents on this device</h1> aka getByRole('heading', { name: 'Agents on this device' })
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('#cl-agents-title').or(getByTestId('agents-view'))
+
+
+      204 |     }
+      205 |     await page.getByTestId("simulation-back").click();
+    > 206 |     await expect(page.locator("#cl-agents-title").or(page.getByTestId("agents-view"))).toBeVisible();
+          |                                                                                        ^
+      207 |     keep("focusAfterBack", await page.evaluate(() => ({ id: document.activeElement?.id, testid: document.activeElement?.getAttribute("data-testid"), tag: document.activeElement?.tagName })));
+      208 |     await other.close();
+      209 |   });
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-async.spec.ts:206:88
+
+    Error Context: test-results/cr-async-A5-corrections-re-f1d01-peated-withdraw-and-restore-cr-0-9-1/error-context.md
+
+  3) [cr-0.9.1] › e2e/cr-async.spec.ts:348:3 › A5 corrections review: lifecycle under controlled delays › CRB (advisor B): an older successful evaluation and a newer showing's refusal or failure, same epoch 
+
+    Test timeout of 420000ms exceeded.
+
+    Error: locator.click: Test timeout of 420000ms exceeded.
+    Call log:
+      - waiting for getByTestId('withdraw')
+
+
+       at a5r-common.ts:199
+
+      197 |   await b.getByTestId("version-option-1").click();
+      198 |   await openPublish(b);
+    > 199 |   await b.getByTestId("withdraw").click();
+          |                                   ^
+      200 |   await b.getByTestId("withdraw-confirm-button").click();
+      201 |   await expect(b.getByTestId("approval-withdrawn")).toBeVisible({ timeout: 20_000 });
+      202 | }
+        at withdrawIn (/tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/a5r-common.ts:199:35)
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-async.spec.ts:377:5
+
+    Error Context: test-results/cr-async-A5-corrections-re-b49a5-fusal-or-failure-same-epoch-cr-0-9-1/error-context.md
+
+  4) [cr-0.9.1] › e2e/cr-async.spec.ts:476:3 › A5 corrections review: lifecycle under controlled delays › CRD (advisor D and S2): failures during checking and showing; stale rejection and stale completion; retry; leaving 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Create account"
+    Received string:    "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Req"
+
+      527 |     keep("3.afterStaleRejection", { painted: s3, since: await cr.since(page, m3) });
+      528 |     expect(s3.unreadable).toBeNull();
+    > 529 |     expect(s3.surface).toContain("Create account");
+          |                        ^
+      530 |     expect((await cr.since(page, m3)).said).toEqual([]);
+      531 |
+      532 |     // 4. A stale completion must not end a newer busy state: A's Show it held; B chosen; B's Show it held; A's released.
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-async.spec.ts:529:24
+
+    Error Context: test-results/cr-async-A5-corrections-re-ce1d5-le-completion-retry-leaving-cr-0-9-1/error-context.md
+
+  4 failed
+    [cr-0.9.1] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again 
+    [cr-0.9.1] › e2e/cr-async.spec.ts:149:3 › A5 corrections review: lifecycle under controlled delays › CR3 (B2): a showing past its authorization read when the approval is withdrawn elsewhere is never drawn; repeated withdraw and restore 
+    [cr-0.9.1] › e2e/cr-async.spec.ts:348:3 › A5 corrections review: lifecycle under controlled delays › CRB (advisor B): an older successful evaluation and a newer showing's refusal or failure, same epoch 
+    [cr-0.9.1] › e2e/cr-async.spec.ts:476:3 › A5 corrections review: lifecycle under controlled delays › CRD (advisor D and S2): failures during checking and showing; stale rejection and stale completion; retry; leaving 
+  5 passed (8.7m)
+exit 1

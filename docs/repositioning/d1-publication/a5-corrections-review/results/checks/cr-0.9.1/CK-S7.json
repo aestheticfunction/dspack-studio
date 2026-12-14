@@ -1,0 +1,58 @@
+{
+ "title": "CK-S7: arrival, keyboard only, delayed theft, return and fallback",
+ "status": "passed",
+ "a2ui": "0.9.1",
+ "errors": [],
+ "record": {
+  "rounds": [
+   {
+    "r": 0,
+    "arrival": "cl-agents-title",
+    "moved": "agents-back",
+    "later": "agents-back",
+    "tabs": 6,
+    "inSim": "as-title",
+    "second": "simulation-back",
+    "back": "agents-try-sign-up-1",
+    "backLater": "agents-try-sign-up-1"
+   },
+   {
+    "r": 1,
+    "arrival": "cl-agents-title",
+    "moved": "agents-back",
+    "later": "agents-back",
+    "tabs": 6,
+    "inSim": "as-title",
+    "second": "simulation-back",
+    "back": "agents-try-sign-up-1",
+    "backLater": "agents-try-sign-up-1"
+   },
+   {
+    "r": 2,
+    "arrival": "cl-agents-title",
+    "moved": "agents-back",
+    "later": "agents-back",
+    "tabs": 6,
+    "inSim": "as-title",
+    "second": "simulation-back",
+    "back": "agents-try-sign-up-1",
+    "backLater": "agents-try-sign-up-1"
+   },
+   {
+    "r": 3,
+    "arrival": "cl-agents-title",
+    "moved": "agents-back",
+    "later": "agents-back",
+    "tabs": 6,
+    "inSim": "as-title",
+    "second": "simulation-back",
+    "back": "agents-try-sign-up-1",
+    "backLater": "agents-try-sign-up-1"
+   }
+  ],
+  "fallback": {
+   "focus": "cl-agents-title",
+   "tryCount": 0
+  }
+ }
+}

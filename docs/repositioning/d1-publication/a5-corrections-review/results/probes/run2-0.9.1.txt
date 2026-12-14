@@ -1,0 +1,31 @@
+
+Running 4 tests using 1 worker
+
+  ✘  1 [cr-0.9.1] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again (7.9s)
+  ✓  2 [cr-0.9.1] › e2e/cr-async.spec.ts:150:3 › A5 corrections review: lifecycle under controlled delays › CR3 (B2): a showing past its authorization read when the approval is withdrawn elsewhere is never drawn; repeated withdraw and restore (13.6s)
+  ✓  3 [cr-0.9.1] › e2e/cr-async.spec.ts:349:3 › A5 corrections review: lifecycle under controlled delays › CRB (advisor B): an older successful evaluation and a newer showing's refusal or failure, same epoch (15.1s)
+  ✓  4 [cr-0.9.1] › e2e/cr-async.spec.ts:478:3 › A5 corrections review: lifecycle under controlled delays › CRD (advisor D and S2): failures during checking and showing; stale rejection and stale completion; retry; leaving (9.5s)
+
+
+  1) [cr-0.9.1] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again 
+
+    Error: expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "Open slots"
+    Received string:        "open-slots-3336oriuwk32doh7akckym33uy-1: Open slots Tuesday 10:00 2 left Wednesday 14:00 5 "
+
+      109 |     expect(adds.filter((x: any) => x.id === "sim-surface").every((x: any) => x.surface?.startsWith(`${a}-`) && x.chosen === `${a}-1`)).toBe(true);
+      110 |     for (const f of await framesSince(page, m2)) {
+    > 111 |       expect(f.surface ?? "").not.toContain("Open slots");
+          |                                   ^
+      112 |       if (f.chosen === `${a}-1` && f.technical) expect(f.technical).not.toContain(`${b} v1`);
+      113 |     }
+      114 |     expect((await cr.since(page, m2)).said.map((x: any) => x.text)).not.toContainEqual(expect.stringMatching(/^Shown: Open slots/));
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-async.spec.ts:111:35
+
+    Error Context: test-results/cr-async-A5-corrections-re-32076-n-out-of-order-then-A-again-cr-0-9-1/error-context.md
+
+  1 failed
+    [cr-0.9.1] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again 
+  3 passed (47.7s)
+exit 1

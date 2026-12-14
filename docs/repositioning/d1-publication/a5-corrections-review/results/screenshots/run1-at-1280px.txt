@@ -1,0 +1,87 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 [cr-0.9.1] › e2e/cr-shots.spec.ts:26:3 › A5 corrections review: screenshots › SH1 (N1): a showing's refusal, then an older evaluation's answer, then the revision (5.0m)
+  ✘  2 [cr-0.9.1] › e2e/cr-shots.spec.ts:64:3 › A5 corrections review: screenshots › SH2: set aside with an earlier surface and with none; a failed showing; a press on earlier data (5.0m)
+
+
+  1) [cr-0.9.1] › e2e/cr-shots.spec.ts:26:3 › A5 corrections review: screenshots › SH1 (N1): a showing's refusal, then an older evaluation's answer, then the revision 
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Test timeout of 300000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-screen-ex.kept-signup')
+        - locator resolved to <button type="button" class="bw-item__go" data-testid="bw-screen-ex.kept-signup">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        558 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+       at a5r-common.ts:106
+
+      104 | }
+      105 | export async function openScreen(page: Page, id: string) {
+    > 106 |   await page.getByTestId(`bw-screen-${id}`).click();
+          |                                             ^
+      107 |   await expect(page.getByTestId(`bw-screen-${id}`)).toHaveAttribute("aria-current", "true");
+      108 | }
+      109 | export async function convert(page: Page) {
+        at openScreen (/tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/a5r-common.ts:106:45)
+        at twoApproved (/tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/a5r-common.ts:164:9)
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-shots.spec.ts:28:22
+
+    Error Context: test-results/cr-shots-A5-corrections-re-45f9f--s-answer-then-the-revision-cr-0-9-1/error-context.md
+
+  2) [cr-0.9.1] › e2e/cr-shots.spec.ts:64:3 › A5 corrections review: screenshots › SH2: set aside with an earlier surface and with none; a failed showing; a press on earlier data 
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Test timeout of 300000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-screen-ex.kept-signup')
+        - locator resolved to <button type="button" class="bw-item__go" data-testid="bw-screen-ex.kept-signup">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        559 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+       at a5r-common.ts:106
+
+      104 | }
+      105 | export async function openScreen(page: Page, id: string) {
+    > 106 |   await page.getByTestId(`bw-screen-${id}`).click();
+          |                                             ^
+      107 |   await expect(page.getByTestId(`bw-screen-${id}`)).toHaveAttribute("aria-current", "true");
+      108 | }
+      109 | export async function convert(page: Page) {
+        at openScreen (/tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/a5r-common.ts:106:45)
+        at twoApproved (/tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/a5r-common.ts:164:9)
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-shots.spec.ts:66:22
+
+    Error Context: test-results/cr-shots-A5-corrections-re-6fec8-ing-a-press-on-earlier-data-cr-0-9-1/error-context.md
+
+  2 failed
+    [cr-0.9.1] › e2e/cr-shots.spec.ts:26:3 › A5 corrections review: screenshots › SH1 (N1): a showing's refusal, then an older evaluation's answer, then the revision 
+    [cr-0.9.1] › e2e/cr-shots.spec.ts:64:3 › A5 corrections review: screenshots › SH2: set aside with an earlier surface and with none; a failed showing; a press on earlier data 
+exit 1

@@ -1,0 +1,45 @@
+== A5 corrections review: identities, first check ==
+Mon Dec 14 19:24:23 UTC 2026
+PR #191: state=open draft=true merged=false head=f89ab9e803169cb0d743a0f7a3bf406a63109391 head_ref=claude/zealous-newton-5ctvpm base=caae8dee134c3c8217b68485177b2aeeeb6dcba2 base_ref=main mergeable_state=clean updated_at=2026-12-14T17:52:42Z
+Revised candidate f89ab9e resolves to: f89ab9e803169cb0d743a0f7a3bf406a63109391
+remote claude/zealous-newton-5ctvpm: f89ab9e803169cb0d743a0f7a3bf406a63109391
+Previously reviewed 69b5c18: 69b5c1885c88b0f4abb3588cd827c07508cb78b6; ancestor of f89ab9e: yes
+remote main: caae8dee134c3c8217b68485177b2aeeeb6dcba2 (expected caae8dee134c3c8217b68485177b2aeeeb6dcba2)
+merge-base(origin/main, f89ab9e): caae8dee134c3c8217b68485177b2aeeeb6dcba2
+Independent review branch claude/zealous-cori-db01w0 (remote): be412f13d6d33670e839f60cffcad717b6657ca6 (original review be412f1: be412f13d6d33670e839f60cffcad717b6657ca6)
+Commits 69b5c18..f89ab9e:
+  f89ab9e803169cb0d743a0f7a3bf406a63109391 docs(a5): regression results and CI for the targeted corrections
+  ae8f7c42b44edf0da2148a8aa1ced9277cf4db9c fix(a5): say a set-aside showing while an earlier surface is still drawn
+  f8b6038dc10e8f598cf39ee4e43fb2aa13687475 docs(a5): the review's dispositions, the lifecycle strategy, evidence and R9's prerequisites
+  7e7a603f05002951946fff8c2a6df84d999e27f3 fix(a5): the simulation's lifecycle, failures, wording and arrival focus (B1, B2, S1 to S4, S6, S7, O1)
+  7feec00b63c494726960e2b6dc2cd471745f5201 test(a5): a held, already-failed operation is not an unhandled rejection while it waits
+  3395b5bc648a4c4ce3a6c7ec96ce0ee5365a1b79 test(a5): failing-first coverage for the review's B1, B2, S1 to S7 and O1
+  539ffb6aac25dad0ca41e36ce3c2e8761a608a37 docs(a5-review): preserve the independent acceptance review of A5, unedited
+CI run 49341844031: head_sha=f89ab9e803169cb0d743a0f7a3bf406a63109391 branch=claude/zealous-newton-5ctvpm event=pull_request status=completed conclusion=success attempt=1 updated_at=2026-12-14T17:51:20Z
+  job 151838994085 test: success
+  job 151838994465 protocol-p0: success
+  job 151838997110 production-hosted-ai-off: skipped
+Runs for the head:
+  run 49341844031 ci pull_request attempt=1 completed/success
+Check runs on head:
+  Workers Builds: dspack-studio-composer [cloudflare-workers-and-pages]: completed/success
+  production-hosted-ai-off [github-actions]: completed/skipped
+  protocol-p0 [github-actions]: completed/success
+  test [github-actions]: completed/success
+Toolchain declared at f89ab9e:
+  apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+  apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+pnpm-lock.yaml diff caae8de..f89ab9e: 0 lines; 69b5c18..f89ab9e: 0 lines
+packages/ diff caae8de..f89ab9e: 0 lines

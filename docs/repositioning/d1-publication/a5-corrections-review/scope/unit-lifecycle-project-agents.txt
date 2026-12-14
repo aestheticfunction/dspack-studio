@@ -1,0 +1,31 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/061037598912/scratchpad/wt-rev/apps/composer
+
+stderr | experimental/workspace/simulation-lifecycle.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/project-agents.test.ts (23 tests) 4094ms
+   ✓ A5: what an agent finds, in words > says the agent-facing description and nothing more: kinds, required, states and actions; no example values  532ms
+   ✓ A5: an own project's discovery > Astryx: a draft is excluded for being a draft; once approved at the A2UI version in use, the exact version is eligible  689ms
+   ✓ A5: an own project's discovery > shadcn/ui: the same, with its own binding; an unused data field is not a reason  411ms
+   ✓ A5: an own project's discovery > an approval at A2UI 0.9.1 does not make it eligible at 1.0, and the other way round (wrong-protocol approval)  1060ms
+   ✓ A5: an own project's discovery > several eligible compositions are all listed; another project's are not, even on the same device  460ms
+   ✓ A5: an own project's discovery > a withdrawal is reflected on the next evaluation; the exact reference is refused, and no other version is used  335ms
+ ✓ experimental/workspace/simulation-lifecycle.test.ts (16 tests) 5386ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 1. A's showing completes after B was chosen and drawn: it is set aside; B's surface, words and announcement stay  609ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 2. A's showing completes after B was authorized but before B was drawn: set aside, and B's pending showing is still pending  417ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 5. an older evaluation completing after a newer one changes nothing: the newer refusal and its reason stay (finding S1)  341ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 11. arrowing quickly to B and back to A: B's late answers change nothing, and A is shown once more for its new choosing  434ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > 3. a showing authorized before a withdrawal and delivered after it is never drawn; the refusal stays  360ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > 4. withdrawn and restored while a showing is pending: the earlier result is not revived, and the restoration still needs a re-check here  380ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > an authority change while a showing is pending sets that showing aside, says so, and lets it be shown again  329ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 7. the authority cannot be read while showing: the showing ends, the earlier surface is not left as if its standing were known, and retrying recovers  320ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 8. an older showing's failure delivered during a newer, successful showing changes nothing  355ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 9. an older showing delivered while a newer one is pending leaves the newer one pending  320ms
+
+ Test Files  2 passed (2)
+      Tests  39 passed (39)
+   Start at  20:05:54
+   Duration  7.47s (transform 1.10s, setup 0ms, collect 3.07s, tests 9.48s, environment 0ms, prepare 177ms)
+
+exit 0

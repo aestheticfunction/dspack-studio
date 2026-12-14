@@ -1,0 +1,90 @@
+FOCUS-J6 probe, A2UI 0.9.1, CPU 4x
+round 0: 1.5 s after Back, focus on agents-try-sign-up-1
+    52ms focusout create-draft -> toggle-library
+    52ms focusin toggle-library
+    120ms focusout toggle-library -> view-compositions
+    121ms focusin view-compositions
+    159ms focusout view-compositions -> project-agents-open-panel
+    159ms focusin project-agents-open-panel
+    174ms focusout project-agents-open-panel -> null
+    201ms focusin H1
+    262ms generation 0
+    311ms focusout H1 -> agents-try-sign-up-1
+    312ms focusin agents-try-sign-up-1
+    345ms focusout agents-try-sign-up-1 -> null
+    365ms focusin H1
+    368ms REMOVED agents-try-sign-up-1
+    478ms focusout H1 -> simulation-back
+    478ms focusin simulation-back
+    490ms focusout simulation-back -> null
+    552ms focusin agents-try-sign-up-1
+    557ms generation 0
+round 1: 1.5 s after Back, focus on agents-try-sign-up-1
+    2193ms focusin view-compositions
+    2247ms focusout view-compositions -> project-agents-open-panel
+    2248ms focusin project-agents-open-panel
+    2256ms focusout project-agents-open-panel -> null
+    2278ms focusin H1
+    2313ms generation 0
+    2365ms focusout H1 -> agents-try-sign-up-1
+    2367ms focusin agents-try-sign-up-1
+    2377ms focusout agents-try-sign-up-1 -> null
+    2391ms focusin H1
+    2395ms REMOVED agents-try-sign-up-1
+    2489ms focusout H1 -> simulation-back
+    2491ms focusin simulation-back
+    2507ms focusout simulation-back -> null
+    2570ms focusin agents-try-sign-up-1
+    2574ms generation 0
+round 2: 1.5 s after Back, focus on agents-try-sign-up-1
+    4227ms focusin view-compositions
+    4278ms focusout view-compositions -> project-agents-open-panel
+    4278ms focusin project-agents-open-panel
+    4286ms focusout project-agents-open-panel -> null
+    4304ms focusin H1
+    4343ms generation 0
+    4397ms focusout H1 -> agents-try-sign-up-1
+    4398ms focusin agents-try-sign-up-1
+    4410ms focusout agents-try-sign-up-1 -> null
+    4425ms focusin H1
+    4428ms REMOVED agents-try-sign-up-1
+    4561ms focusout H1 -> simulation-back
+    4561ms focusin simulation-back
+    4580ms focusout simulation-back -> null
+    4623ms focusin agents-try-sign-up-1
+    4628ms generation 0
+round 3: 1.5 s after Back, focus on agents-try-sign-up-1
+    6281ms focusin view-compositions
+    6325ms focusout view-compositions -> project-agents-open-panel
+    6325ms focusin project-agents-open-panel
+    6335ms focusout project-agents-open-panel -> null
+    6352ms focusin H1
+    6386ms generation 0
+    6432ms focusout H1 -> agents-try-sign-up-1
+    6435ms focusin agents-try-sign-up-1
+    6446ms focusout agents-try-sign-up-1 -> null
+    6459ms focusin H1
+    6461ms REMOVED agents-try-sign-up-1
+    6556ms focusout H1 -> simulation-back
+    6558ms focusin simulation-back
+    6567ms focusout simulation-back -> null
+    6623ms focusin agents-try-sign-up-1
+    6628ms generation 0
+round 4: 1.5 s after Back, focus on agents-try-sign-up-1
+    8265ms focusin view-compositions
+    8329ms focusout view-compositions -> project-agents-open-panel
+    8329ms focusin project-agents-open-panel
+    8338ms focusout project-agents-open-panel -> null
+    8356ms focusin H1
+    8392ms generation 0
+    8439ms focusout H1 -> agents-try-sign-up-1
+    8441ms focusin agents-try-sign-up-1
+    8453ms focusout agents-try-sign-up-1 -> null
+    8466ms focusin H1
+    8469ms REMOVED agents-try-sign-up-1
+    8551ms focusout H1 -> simulation-back
+    8552ms focusin simulation-back
+    8563ms focusout simulation-back -> null
+    8619ms focusin agents-try-sign-up-1
+    8624ms generation 0
+SUMMARY A2UI 0.9.1 CPU 4x: Enter on Try did not open the simulation: 0 of 5; focus not on Try after Back: 0 of 5

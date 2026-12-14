@@ -1,0 +1,25 @@
+# Wording in the built artifacts at f89ab9e (files containing each phrase)
+  [out] 0 : commits something
+  [out-experimental] 1 : commits something
+  [out-local] 1 : commits something
+  [out] 0 : asks for confirmation
+  [out-experimental] 2 : asks for confirmation
+  [out-local] 2 : asks for confirmation
+  [out] 0 : Consequential: an agent cannot commit this from a composition alone.
+  [out-experimental] 1 : Consequential: an agent cannot commit this from a composition alone.
+  [out-local] 1 : Consequential: an agent cannot commit this from a composition alone.
+  [out] 0 : An agent can’t commit this from a composition alone. A task decides it, after a confirmation step.
+  [out-experimental] 1 : An agent can’t commit this from a composition alone. A task decides it, after a confirmation step.
+  [out-local] 1 : An agent can’t commit this from a composition alone. A task decides it, after a confirmation step.
+  [out] 0 : agents are never offered a screen that asks for a private value
+  [out-experimental] 0 : agents are never offered a screen that asks for a private value
+  [out-local] 0 : agents are never offered a screen that asks for a private value
+  [out] 0 : Nothing in this project makes this version available to an authority’s agents. The authority does not offer compositions that request private values.
+  [out-experimental] 1 : Nothing in this project makes this version available to an authority’s agents. The authority does not offer compositions that request private values.
+  [out-local] 1 : Nothing in this project makes this version available to an authority’s agents. The authority does not offer compositions that request private values.
+  [out] 0 : This was pressed on the surface drawn with the earlier data, not the data in the form now.
+  [out-experimental] 1 : This was pressed on the surface drawn with the earlier data, not the data in the form now.
+  [out-local] 1 : This was pressed on the surface drawn with the earlier data, not the data in the form now.
+  [out] 0 : set by the composition, not supplied by an agent
+  [out-experimental] 1 : set by the composition, not supplied by an agent
+  [out-local] 1 : set by the composition, not supplied by an agent
