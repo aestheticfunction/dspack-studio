@@ -72,27 +72,74 @@ const kept = async (page: Page, id: string) => {
   const r = await records(page, id);
   return JSON.stringify({ drafts: r.drafts ?? null, versions: r.versions ?? null, approvals: r.approvals ?? null, conversions: r.conversions ?? null });
 };
-/** The device's authorization record for this project (IndexedDB), as text. */
-const authorityOf = (page: Page) =>
-  page.evaluate(async () => {
-    const names = (await indexedDB.databases()).map((d) => d.name!).filter((n) => n && n.includes("authority")).sort();
-    const out: Record<string, unknown> = {};
-    for (const name of names) {
+/**
+ * One IndexedDB database's store, read whole as [key, value] pairs, as text. It fails if the database or the store is
+ * not there, so a comparison of two readings can never be a comparison of two empty readings (A5 corrections, S5).
+ */
+async function storeDump(page: Page, database: string, store = "authority"): Promise<string> {
+  const r = await page.evaluate(
+    async ([name, storeName]) => {
+      if (!(await indexedDB.databases()).some((d) => d.name === name)) return { error: `no database ${name}` };
       const db = await new Promise<IDBDatabase>((ok, ko) => {
-        const r = indexedDB.open(name);
-        r.onsuccess = () => ok(r.result);
-        r.onerror = () => ko(r.error);
+        const q = indexedDB.open(name);
+        q.onsuccess = () => ok(q.result);
+        q.onerror = () => ko(q.error);
       });
-      for (const store of [...db.objectStoreNames]) {
-        out[`${name}/${store}`] = await new Promise((ok) => {
-          const q = db.transaction(store).objectStore(store).getAll();
-          q.onsuccess = () => ok(q.result);
-        });
+      try {
+        if (!db.objectStoreNames.contains(storeName)) return { error: `no store ${storeName} in ${name}` };
+        const read = <T,>(f: (os: IDBObjectStore) => IDBRequest<T>) =>
+          new Promise<T>((ok, ko) => {
+            const q = f(db.transaction(storeName).objectStore(storeName));
+            q.onsuccess = () => ok(q.result);
+            q.onerror = () => ko(q.error);
+          });
+        const keys = await read((os) => os.getAllKeys());
+        const values = await read((os) => os.getAll());
+        return { entries: keys.map((k, i) => [k, values[i]]) };
+      } finally {
+        db.close();
       }
-      db.close();
-    }
-    return JSON.stringify(out);
-  });
+    },
+    [database, store] as const,
+  );
+  if ("error" in r) throw new Error(String(r.error));
+  return JSON.stringify(r.entries);
+}
+/** This project's own authority: its database (named for the project) and the store named `authority` in it. */
+const authorityOf = (page: Page, id: string) => storeDump(page, `${PREFIX}project.${id}`);
+const authorityRecord = (dump: string) => (JSON.parse(dump) as Array<[string, Json]>).find(([k]) => k === "authorization")?.[1] as Json | undefined;
+/**
+ * The comparison detects a real difference: the same reading of an isolated copy (its own database, never the
+ * project's) equals the snapshot, and once the copy's record is changed it does not. No real record is touched.
+ */
+async function expectComparisonSensitive(page: Page, dump: string) {
+  const name = `a5-authority-control-${Date.now()}`;
+  const write = (entries: unknown) =>
+    page.evaluate(
+      async ([n, e]) => {
+        const db = await new Promise<IDBDatabase>((ok, ko) => {
+          const q = indexedDB.open(n, 1);
+          q.onupgradeneeded = () => q.result.createObjectStore("authority");
+          q.onsuccess = () => ok(q.result);
+          q.onerror = () => ko(q.error);
+        });
+        await new Promise<void>((ok, ko) => {
+          const tx = db.transaction("authority", "readwrite");
+          for (const [k, v] of e as Array<[IDBValidKey, unknown]>) tx.objectStore("authority").put(v, k);
+          tx.oncomplete = () => ok();
+          tx.onerror = () => ko(tx.error);
+        });
+        db.close();
+      },
+      [name, entries] as const,
+    );
+  const entries = JSON.parse(dump) as Array<[string, Json]>;
+  await write(entries);
+  expect(await storeDump(page, name)).toBe(dump);
+  await write(entries.map(([k, v]) => [k, k === "authorization" ? { ...v, generation: v.generation + 1 } : v]));
+  expect(await storeDump(page, name)).not.toBe(dump);
+  await page.evaluate((n) => new Promise<void>((ok) => { const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = () => ok(); }), name);
+}
 
 const canvas = (page: Page) => page.locator('[data-project-canvas="composer"]').first();
 const surface = (page: Page) => page.getByTestId("sim-surface");
@@ -224,6 +271,14 @@ async function openAgents(page: Page) {
   await expect(page.getByTestId("agents-view")).toBeVisible();
   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
 }
+/** Tab forward until `target` has focus: the order a keyboard user meets, never a jump. */
+async function tabTo(page: Page, target: Locator, most = 40) {
+  for (let i = 0; i < most; i++) {
+    if (await target.evaluate((e) => e === document.activeElement)) return;
+    await page.keyboard.press("Tab");
+  }
+  await expect(target).toBeFocused();
+}
 async function tryIt(page: Page, c: string, n: number) {
   await page.getByTestId(`agents-try-${c}-${n}`).click();
   await expect(page.getByTestId("agent-simulation")).toBeVisible();
@@ -339,7 +394,15 @@ test.describe("A5: an own project's Agents and its governed simulation", () => {
     await expect(page.getByTestId(`agents-thumb-${c}-1`)).toBeVisible();
     await shot(page, "j1-03-agents-could-use");
 
-    const before = { records: await kept(page, id), authority: await authorityOf(page) };
+    const before = { records: await kept(page, id), authority: await authorityOf(page, id) };
+    // A5 corrections (S5): the snapshot is this project's own authority record, holding the approval just made, and
+    // comparing two readings would show a difference if there were one.
+    const record = authorityRecord(before.authority);
+    // An approval is recorded at the record's current generation (it does not raise it), for one exact definition and
+    // one A2UI version.
+    expect(record).toMatchObject({ version: 2, generation: expect.any(Number), withdrawn: [] });
+    expect(record!.approvals).toContainEqual(expect.objectContaining({ composition: c, version: 1, messageVersion: version(), compositionSha256: expect.stringMatching(/^[0-9a-f]{64}$/) }));
+    await expectComparisonSensitive(page, before.authority);
     const requests = watchRequests(page);
 
     // Try it as an agent would.
@@ -407,7 +470,7 @@ test.describe("A5: an own project's Agents and its governed simulation", () => {
     requests.stop();
     expect(requests.outside()).toEqual([]);
     expect(await kept(page, id)).toBe(before.records);
-    expect(await authorityOf(page)).toBe(before.authority);
+    expect(await authorityOf(page, id)).toBe(before.authority);
     await page.getByTestId("simulation-back").click();
     await expect(page.getByTestId(`agents-try-${c}-1`)).toBeFocused();
   });
@@ -675,12 +738,15 @@ test.describe("A5: an own project's Agents and its governed simulation", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const { c } = await approvedSignup(page, "A5 layout");
     await openAgents(page);
-    // By keyboard: Try it, then back, then focus where it was.
-    await page.getByTestId(`agents-try-${c}-1`).focus();
+    // A5 corrections (S7): arriving, focus is on the page's heading; then the keyboard alone, with no wait for a timer.
+    await expect(page.locator("#cl-agents-title")).toBeFocused();
+    await tabTo(page, page.getByTestId(`agents-try-${c}-1`));
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { level: 1, name: "Try it as an agent would" })).toBeFocused();
-    await page.getByTestId("simulation-back").focus();
+    await page.keyboard.press("Tab");
+    await expect(page.getByTestId("simulation-back")).toBeFocused();
     await page.keyboard.press("Enter");
+    // Back on Agents, focus returns to the Try button the simulation was opened from.
     await expect(page.getByTestId(`agents-try-${c}-1`)).toBeFocused();
     for (const scheme of ["dark", "light"] as const) {
       // Composer's appearance is its own setting (the system's colour scheme alone leaves it dark), as V6d's spec does.

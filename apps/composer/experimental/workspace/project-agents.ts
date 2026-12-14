@@ -113,6 +113,18 @@ export function cardPath(reasons: readonly EligibilityReason[], status: "draft" 
 
 // ---- What an agent finds -------------------------------------------------------------------------------------------
 
+// A5 corrections (S3, S6, S2; A5.md section 13). STUBS, committed with the failing-first tests: empty until implemented.
+export const CONSEQUENTIAL_DESCRIBED = "";
+export const PARAMETERS_SET = "";
+export const PARAMETERS_IN_DATA = "";
+export const FORM_KNOWS_MORE = "";
+export const EXAMPLES_ARE_YOURS = "";
+export const NOT_A_WITHDRAWAL = "";
+export const UNREADABLE_CHECKING = "";
+export const UNREADABLE_SHOWING = "";
+export const SET_ASIDE = "";
+export const PRESSED_ON_EARLIER = "";
+
 export interface AgentFacing {
   title: string;
   purpose: string;
@@ -121,6 +133,8 @@ export interface AgentFacing {
   inputs: Array<{ name: string; label: string; kind: string; required: boolean; private: boolean }>;
   actions: Array<{ name: string; label: string; sends: string[]; carries: string[]; from: string[]; consequential: boolean }>;
   states: Array<{ id: string; label: string; purpose: string; when: string }>;
+  /** A5 corrections (S6): the composition's parameters, said apart from the data an agent supplies. */
+  parameters?: Array<{ name: string; label: string; kind: string }>;
 }
 
 /** The value language's types, as A4 names them (data-fields.ts KIND_LABEL); a list's item fields are not described. */
@@ -140,7 +154,7 @@ function whenWords(shownWhen: string): string {
  * The agent-facing description of an exact version, in a designer's words: exactly what `describeComposition` gives an
  * agent, and nothing more. Its synthetic examples, when the description carries them, are not part of what is said.
  */
-export function describedInWords(d: DiscoveredComposition): AgentFacing {
+export function describedInWords(d: DiscoveredComposition, _parameters: readonly string[] = []): AgentFacing {
   return {
     title: d.title,
     purpose: d.purpose,

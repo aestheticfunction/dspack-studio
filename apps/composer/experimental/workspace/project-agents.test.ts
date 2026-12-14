@@ -13,7 +13,7 @@ import { approveVersion } from "./authoring";
 import { memoryAuthority, sharedMemory } from "./authority";
 import { scopedStore, type WorkspaceContext } from "./context";
 import { authorizeReference, discover, resolve, type DiscoveryContext } from "./discovery";
-import { CONSEQUENTIAL, NO_MODEL, SIMULATION_BANNER, YOU_CHOOSE, cardPath, describedInWords, purposeBeyond, examplesOffered, fillIssues, madeFromWords, reasonPath, refusalSaid, wouldSend } from "./project-agents";
+import { CONSEQUENTIAL, CONSEQUENTIAL_DESCRIBED, EXAMPLES_ARE_YOURS, FORM_KNOWS_MORE, NOT_A_WITHDRAWAL, NO_MODEL, PARAMETERS_IN_DATA, PARAMETERS_SET, PRESSED_ON_EARLIER, SET_ASIDE, SIMULATION_BANNER, UNREADABLE_CHECKING, UNREADABLE_SHOWING, YOU_CHOOSE, cardPath, describedInWords, purposeBeyond, examplesOffered, fillIssues, madeFromWords, reasonPath, refusalSaid, wouldSend } from "./project-agents";
 import { bindingFor, checkVersion, governorFor, hostFor, loadLibrary, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { writeRecord, type KeyValueStore } from "./storage";
 import { withdrawApproval } from "./withdrawal";
@@ -182,13 +182,65 @@ describe("A5: where each reason is addressed", () => {
     // R22: a private value is not something a designer can fix for agents. No path is invented.
     const priv = reasonPath(r("safety", "It asks for a private value (member number). Agents can't be offered screens that do."), "approved");
     expect(priv.place).toBeNull();
-    expect(priv.words).toMatch(/Nothing in this project changes this/);
+    // A5 corrections (S4): device-local simulation and an authority's agents said apart; no masking advice (R22).
+    expect(priv.words).toBe("Nothing in this project makes this version available to an authority’s agents. The authority does not offer compositions that request private values.");
+    expect(priv.words).not.toMatch(/mask|hide|never offered a screen/i);
     expect(reasonPath(r("authority"), "approved").place).toBeNull();
   });
   it("a card's one way forward is the first reason with a place; none when no reason has one", () => {
     expect(cardPath([r("safety", "It asks for a private value (x). Agents can't be offered screens that do."), r("protocol")], "approved")).toMatchObject({ place: "checks" });
     expect(cardPath([r("authority")], "approved")).toBeNull();
     expect(cardPath([r("status"), r("intent")], "draft")?.label).toMatch(/Checks/);
+  });
+});
+
+describe("A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2)", () => {
+  it("S3: a consequential action is described without claiming a confirmation or a commitment", () => {
+    expect(CONSEQUENTIAL_DESCRIBED).toBe("Consequential: an agent cannot commit this from a composition alone.");
+    expect(CONSEQUENTIAL_DESCRIBED).not.toMatch(/asks for confirmation|commits something/);
+    // The press note's words are kept as they were (PROJECT-AGENTS 3.3).
+    expect(CONSEQUENTIAL).toBe("An agent can’t commit this from a composition alone. A task decides it, after a confirmation step.");
+  });
+
+  it("S6: parameters are said apart from the data an agent supplies; the machine-readable description is left as discovery gives it", () => {
+    const d = {
+      reference: { composition: "notice", version: 1, definitionSha256: "x" },
+      title: "Notice",
+      purpose: "A notice.",
+      compatibility: {},
+      data: [
+        { name: "title", type: "string", required: false },
+        { name: "headline", type: "string", required: true },
+      ],
+      inputs: [],
+      actions: [],
+      states: [{ id: "start", purpose: "status-feedback", shownWhen: "always" }],
+    } as never;
+    const words = describedInWords(d, ["title"]);
+    expect(words.data.map((f) => f.name)).toEqual(["headline"]);
+    expect(words.parameters).toEqual([{ name: "title", label: "Title", kind: "Text" }]);
+    // Without parameters, nothing is moved.
+    expect(describedInWords(d).data.map((f) => f.name)).toEqual(["title", "headline"]);
+    expect(describedInWords(d).parameters ?? []).toEqual([]);
+    expect(PARAMETERS_SET).toMatch(/not supplied by an agent/);
+    expect(PARAMETERS_SET).toMatch(/declared default/);
+    expect(PARAMETERS_IN_DATA).toMatch(/machine-readable description/);
+  });
+
+  it("S6: step 3 says the form knows the full definition, and that its examples are the designer's own", () => {
+    expect(FORM_KNOWS_MORE).toBe("This form uses your full composition definition, including item fields and value limits. An agent currently receives a more limited description, shown in step 1.");
+    expect(EXAMPLES_ARE_YOURS).toMatch(/your composition’s own examples/);
+    expect(EXAMPLES_ARE_YOURS).toMatch(/not part of what an agent receives/);
+  });
+
+  it("S2: an operational failure is said as one, never as a withdrawal or a refusal; a set-aside showing and a press on earlier data are said", () => {
+    expect(NOT_A_WITHDRAWAL).toMatch(/not a withdrawal or a refusal/);
+    expect(UNREADABLE_CHECKING).toMatch(/approvals could not be read/);
+    expect(UNREADABLE_SHOWING).toMatch(/could not be read/);
+    for (const w of [UNREADABLE_CHECKING, UNREADABLE_SHOWING]) expect(w).not.toMatch(/withdrawn|refused/i);
+    expect(SET_ASIDE).toMatch(/set aside/);
+    expect(SET_ASIDE).toMatch(/Show it again/);
+    expect(PRESSED_ON_EARLIER).toMatch(/earlier data/);
   });
 });
 
