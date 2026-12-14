@@ -1,0 +1,52 @@
+Reviewer's marker check, default artifact (out/) vs experimental (out-experimental/), candidate 53ac540
+default=0 experimental=1  :: not supported here yet
+default=0 experimental=1  :: Repeating elements with declared actions
+default=0 experimental=1  :: needs a value to be drawn
+default=0 experimental=1  :: gives no value for
+default=0 experimental=1  :: a value the example does not give
+default=0 experimental=1  :: It may be left out. Text that shows a number
+default=0 experimental=1  :: Only applied changes are included
+default=0 experimental=1  :: An unfinished data field has not been added
+default=0 experimental=1  :: To stop repeating
+default=0 experimental=1  :: Move to another container” in Structure
+default=0 experimental=1  :: approve-unfinished-field
+default=0 experimental=1  :: element-stop-repeating
+default=0 experimental=1  :: refusal-missing-value
+default=0 experimental=1  :: refusal-edit-example
+default=0 experimental=1  :: new-field-required-hint
+default=0 experimental=0  :: slotItemsItem
+default=0 experimental=1  :: is the name a repeat here gives each of its items
+
+Default artifact: candidate vs main (3f1bc85, built in the first review at another worktree path)
+files: candidate 30, main 30
+byte-identical under the same name: 22
+names only in candidate:
+./_next/static/H7VdQAF72-6IM0fcYz6K1/_buildManifest.js
+./_next/static/H7VdQAF72-6IM0fcYz6K1/_ssgManifest.js
+./_next/static/chunks/app/layout-c44a8ba1f96c42a5.js
+./_next/static/chunks/app/page-3b2317ac20ddf8e7.js
+./_next/static/chunks/main-app-344f6f13364f2d90.js
+names only in main:
+./_next/static/AXhmMMWoVwnpC58sLFZcD/_buildManifest.js
+./_next/static/AXhmMMWoVwnpC58sLFZcD/_ssgManifest.js
+./_next/static/chunks/app/layout-ce056a4dd64865bd.js
+./_next/static/chunks/app/page-9c3ffb2bf3fc0226.js
+./_next/static/chunks/main-app-2a5d74008f541dbd.js
+same name, different bytes:
+./404.html
+./index.html
+./index.txt
+
+The differing chunks (same role, different hashed names):
+  app/layout-c44a8ba1f96c42a5.js 1345 bytes vs app/layout-ce056a4dd64865bd.js 1345 bytes; equal after masking numbers: yes
+  app/page-3b2317ac20ddf8e7.js 3559 bytes vs app/page-9c3ffb2bf3fc0226.js 3559 bytes; equal after masking numbers: yes
+  main-app-344f6f13364f2d90.js 530 bytes vs main-app-2a5d74008f541dbd.js 530 bytes; equal after masking numbers: yes
+  _buildManifest.js equal after masking build id and hashes: yes
+  _ssgManifest.js byte-identical: yes
+  index.html equal after masking build id and chunk hashes: no
+  404.html equal after masking build id and chunk hashes: no
+  index.txt equal after masking build id and chunk hashes: no
+  index.html equal after also masking the per-build key (XkNCRUd4… vs _owgObnc…): yes
+  404.html equal after also masking the per-build key (XkNCRUd4… vs _owgObnc…): no (6 diff lines)
+  index.txt equal after also masking the per-build key (XkNCRUd4… vs _owgObnc…): yes
+  404.html: the remaining differences are the main-app chunk name, the build id and the page's own per-build key (character diff); no content difference.

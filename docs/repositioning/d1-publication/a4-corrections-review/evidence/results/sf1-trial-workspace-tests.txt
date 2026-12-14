@@ -1,0 +1,15 @@
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 0.9.1: declare, bind, and the example's value is what is drawn  514ms
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 1.0: declare, bind, and the example's value is what is drawn  371ms
+ ✓ experimental/workspace/conversion.test.ts (37 tests) 11264ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 0.9.1  1408ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 1.0  953ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 0.9.1  1784ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 1.0  1602ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > every control the emission draws is either declared or said: nothing a person can type into or switch is passed over  1476ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > opened again for the same screen, it names the one already made, and another gets its own name and id  472ms
+
+ Test Files  3 passed (3)
+      Tests  83 passed (83)
+   Start at  01:06:53
+   Duration  13.81s (transform 1.67s, setup 0ms, collect 6.83s, tests 21.90s, environment 0ms, prepare 261ms)
+

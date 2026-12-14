@@ -1,0 +1,14 @@
+diff --git a/apps/composer/experimental/workspace/conversion.ts b/apps/composer/experimental/workspace/conversion.ts
+index 69529ee..3957883 100644
+--- a/apps/composer/experimental/workspace/conversion.ts
++++ b/apps/composer/experimental/workspace/conversion.ts
+@@ -322,8 +322,8 @@ function optionalStanding(definition: CompositionDefinition): OptionalValueStand
+     const choice = selectState(definition, data, s.state);
+     if (!choice.ok) continue;
+     const title = s.title ?? s.id;
+-    for (const u of uses) if (u.state === choice.state.id && !u.item && absent(data, u.path)) add(id(u), title);
+     const x = expandInstance(definition, { data, ...(s.state ? { state: s.state } : {}), reference: { name: "" } });
++    if (!x.ok && x.stage === "expand") for (const u of uses) if (u.state === choice.state.id && !u.item && absent(data, u.path)) add(id(u), title);
+     const traced = !x.ok && x.stage === "expand" ? missingValueOf(definition, { data, ...(s.state ? { state: s.state } : {}) }, x.reason) : null;
+     if (traced) add(id(traced), title);
+   }
