@@ -7,20 +7,25 @@
  */
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import type { CompositionDefinition, StructureNode } from "@dspack-studio/composer-core/compositions";
-import { booleanValue, editableContent, fieldsInScope, fromParts, toParts, type Part, type PropControl } from "./template-editing";
+import { booleanValue, editableContent, fieldsInScope, fromParts, numericPaths, textFields, toParts, type Field, type Part, type PropControl } from "./template-editing";
 import { describeTemplateValue } from "./structure-panel";
 
 type Json = Record<string, any>;
 
 export interface ContentApi {
   set: (field: string, value: unknown, label: string) => Promise<string | null>;
+  /** A4: repeat this element for each item of a declared list. */
+  repeat?: (list: string) => Promise<string | null>;
+  /** A4 review S2: what these parts would need of a use that leaves an optional field out; null when nothing. */
+  optionalNote?: (field: string, value: unknown) => string | null;
   assignId: (id: string) => Promise<string | null>;
   renameId: (to: string) => Promise<string | null>;
 }
 
 export function ContentEditor({ definition, contract, node, states, api }: { definition: CompositionDefinition; contract: Json; node: StructureNode; states: string[]; api: ContentApi }) {
   const controls = editableContent(contract, node);
-  const fields = fieldsInScope(definition, node);
+  // What text can show: text, numbers and choices. A true-or-false field is not offered for text (A4).
+  const fields = textFields(fieldsInScope(definition, node));
   // The result of the latest change, said directly under the control that made it (F6).
   const [result, setResult] = useState<{ field: string; error: string | null; done: string | null } | null>(null);
   useEffect(() => setResult(null), [node.key]);
@@ -38,7 +43,7 @@ export function ContentEditor({ definition, contract, node, states, api }: { def
       {controls.map((c) => (
         <div key={`${node.key}-${c.name}-${definition.version}`} className="cl-content__control">
           {c.kind === "text" ? (
-            <PartsEditor control={c} value={current(c.name)} fields={fields} apply={(v) => set(c, v)} />
+            <PartsEditor control={c} value={current(c.name)} fields={fields} apply={(v) => set(c, v)} note={api.optionalNote} />
           ) : c.kind === "enum" ? (
             <EnumEditor control={c} value={current(c.name)} apply={(v) => set(c, v)} />
           ) : (
@@ -51,10 +56,12 @@ export function ContentEditor({ definition, contract, node, states, api }: { def
   );
 }
 
-function PartsEditor({ control, value, fields, apply }: { control: PropControl; value: unknown; fields: Array<{ path: string; label: string; source: string }>; apply: (v: unknown) => void }) {
+function PartsEditor({ control, value, fields, apply, note }: { control: PropControl; value: unknown; fields: Field[]; apply: (v: unknown) => void; note?: ContentApi["optionalNote"] }) {
   const initial = toParts(value);
   const [parts, setParts] = useState<Part[]>(initial ?? []);
   const id = useId();
+  // A number shown alone is written joined, so that it is drawn as text (template-editing.ts fromParts).
+  const numeric = numericPaths(fields);
   if (!initial) {
     return (
       <div className="cl-field">
@@ -66,7 +73,7 @@ function PartsEditor({ control, value, fields, apply }: { control: PropControl; 
   }
   const update = (i: number, p: Part) => setParts(parts.map((x, k) => (k === i ? p : x)));
   const remove = (i: number) => setParts(parts.filter((_, k) => k !== i));
-  const changed = JSON.stringify(fromParts(parts)) !== JSON.stringify(value === undefined ? "" : value);
+  const changed = JSON.stringify(fromParts(parts, numeric)) !== JSON.stringify(value === undefined ? "" : value);
   return (
     <fieldset className="cl-parts" data-testid={`content-${control.name}`}>
       <legend className="cl-field__label">{control.label}</legend>
@@ -74,10 +81,13 @@ function PartsEditor({ control, value, fields, apply }: { control: PropControl; 
       <ul className="cl-parts__list">
         {parts.map((p, i) => (
           <li key={i} className="cl-parts__row">
+            <span className="cl-parts__kind" data-testid={`content-${control.name}-kind-${i}`}>
+              {p.kind === "text" ? "Fixed text" : "Data field"}
+            </span>
             {p.kind === "text" ? (
               <input className="af-input cl-input" aria-label={`${control.label}: fixed text ${i + 1}`} value={p.value} onChange={(e) => update(i, { kind: "text", value: e.target.value })} data-testid={`content-${control.name}-text-${i}`} />
             ) : (
-              <select className="af-select cl-input" aria-label={`${control.label}: field ${i + 1}`} value={p.path} onChange={(e) => update(i, { kind: "field", path: e.target.value })} data-testid={`content-${control.name}-field-${i}`}>
+              <select className="af-select cl-input" aria-label={`${control.label}: data field ${i + 1}`} value={p.path} onChange={(e) => update(i, { kind: "field", path: e.target.value })} data-testid={`content-${control.name}-field-${i}`}>
                 {!fields.some((f) => f.path === p.path) && <option value={p.path}>{p.path} (not available here)</option>}
                 {fields.map((f) => (
                   <option key={f.path} value={f.path}>
@@ -101,11 +111,25 @@ function PartsEditor({ control, value, fields, apply }: { control: PropControl; 
             Add a field
           </button>
         )}
-        <button className="cl-tool cl-tool--primary" onClick={() => apply(fromParts(parts))} disabled={!changed} data-testid={`content-${control.name}-apply`}>
+        <button className="cl-tool cl-tool--primary" onClick={() => apply(fromParts(parts, numeric))} disabled={!changed} data-testid={`content-${control.name}-apply`}>
           Apply
         </button>
       </div>
-      <p className="cl-dim">Shows: {describeTemplateValue(fromParts(parts)) || "nothing"}</p>
+      <p className="cl-dim">Shows: {describeTemplateValue(fromParts(parts, numeric)) || "nothing"}</p>
+      {(() => {
+        // A4 review S2: a field optional in its declaration that this text needs, said where it is chosen.
+        const said = parts.some((p) => p.kind === "field") ? note?.(control.name, fromParts(parts, numeric)) : null;
+        return said ? (
+          <p className="cl-note" data-testid={`content-${control.name}-optional`}>
+            {said}
+          </p>
+        ) : null;
+      })()}
+      {!control.fixed && fields.length === 0 && (
+        <p className="cl-dim" data-testid={`content-${control.name}-no-fields`}>
+          This is fixed text: it is the same every time. To let an agent fill it, add a data field under Details, “Data fields”, then choose it here with “Add a field”.
+        </p>
+      )}
     </fieldset>
   );
 }

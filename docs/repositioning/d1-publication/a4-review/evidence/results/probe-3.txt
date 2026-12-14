@@ -1,0 +1,56 @@
+OBS  D2.astryx.0.9.1.settable: ["#title:text","#intro:text"]
+PASS D2.astryx.0.9.1.number-alone-zero: drawn
+PASS D2.astryx.0.9.1.number-concat: drawn
+PASS D2.astryx.0.9.1.two-fields: both drawn
+OBS  D2.astryx.0.9.1.optional-alone-absent: {"bind":null,"drawn":{"id":"intro","component":"Text","variant":"body"},"checks":"pass"}
+OBS  D2.astryx.0.9.1.optional-concat-absent: {"bind":null,"stored":"{\"$concat\":[\"By \",{\"$prop\":\"subtitle\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.1.text.$concat.1: a $concat part evaluated to nothing"},"checks":["template.children.1.text.$concat.1: a $concat part evaluated to nothing"],"report":[]}
+PASS D2.astryx.0.9.1.optional-concat-present: drawn
+OBS  D2.astryx.0.9.1.optional-number-alone-absent: {"bind":null,"stored":"{\"$concat\":[{\"$prop\":\"count\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.0.text.$concat.0: a $concat part evaluated to nothing"},"checks":["template.children.0.text.$concat.0: a $concat part evaluated to nothing"]}
+FAIL D2.astryx.0.9.1.fallback: {"p":null,"stored":"{\"$prop\":\"subtitle\",\"default\":\"Nobody\"}","drawn":{"ok":false,"stage":"expand","reason":"template.children.0.text.$concat.0: a $concat part evaluated to nothing"}}
+OBS  D2.astryx.1.0.settable: ["#title:text","#intro:text"]
+PASS D2.astryx.1.0.number-alone-zero: drawn
+PASS D2.astryx.1.0.number-concat: drawn
+PASS D2.astryx.1.0.two-fields: both drawn
+OBS  D2.astryx.1.0.optional-alone-absent: {"bind":null,"drawn":{"id":"intro","component":"Text","variant":"body"},"checks":"pass"}
+OBS  D2.astryx.1.0.optional-concat-absent: {"bind":null,"stored":"{\"$concat\":[\"By \",{\"$prop\":\"subtitle\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.1.text.$concat.1: a $concat part evaluated to nothing"},"checks":["template.children.1.text.$concat.1: a $concat part evaluated to nothing"],"report":[]}
+PASS D2.astryx.1.0.optional-concat-present: drawn
+OBS  D2.astryx.1.0.optional-number-alone-absent: {"bind":null,"stored":"{\"$concat\":[{\"$prop\":\"count\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.0.text.$concat.0: a $concat part evaluated to nothing"},"checks":["template.children.0.text.$concat.0: a $concat part evaluated to nothing"]}
+FAIL D2.astryx.1.0.fallback: {"p":null,"stored":"{\"$prop\":\"subtitle\",\"default\":\"Nobody\"}","drawn":{"ok":false,"stage":"expand","reason":"template.children.0.text.$concat.0: a $concat part evaluated to nothing"}}
+OBS  D2.shadcn.0.9.1.settable: ["record-collection@2.0.2.0:badge","record-collection@2.1.2.0:badge","record-collection@2.2.2.0:badge"]
+PASS D2.shadcn.0.9.1.number-alone-zero: drawn
+PASS D2.shadcn.0.9.1.number-concat: drawn
+PASS D2.shadcn.0.9.1.two-fields: both drawn
+OBS  D2.shadcn.0.9.1.optional-alone-absent: {"bind":null,"drawn":{"ok":false,"stage":"lint","reason":"S3 rule.badge-carries-text: 'badge' must carry non-empty direct text (its own `text` field — text in descendants does not count). Rationale: Badge is presentational: it renders an inline element with no role, no accessible name of its own, and no aria-label in this vocabulary. A badge that carries only variant=\"destructive\" reaches a screen-reader user as an empty element, so the record's status is conveyed by colour alone and the status column reads as blank."},"checks":["S3 rule.badge-carries-text: 'badge' must carry non-empty direct text (its own `text` field — text in descendants does not count). Rationale: Badge is presentational: it renders an inline element with no role, no accessible name of its own, and no aria-label in this vocabulary. A badge that carries only variant=\"destructive\" reaches a screen-reader user as an empty element, so the record's status is conveyed by colour alone and the status column reads as blank."]}
+OBS  D2.shadcn.0.9.1.optional-concat-absent: {"bind":null,"stored":"{\"$concat\":[\"By \",{\"$prop\":\"subtitle\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.2.children.1.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing"},"checks":["template.children.2.children.1.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing"],"report":[]}
+PASS D2.shadcn.0.9.1.optional-concat-present: drawn
+OBS  D2.shadcn.0.9.1.optional-number-alone-absent: {"bind":null,"stored":"{\"$concat\":[{\"$prop\":\"count\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.2.children.0.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing"},"checks":["template.children.2.children.0.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing"]}
+FAIL D2.shadcn.0.9.1.fallback: {"p":null,"stored":"{\"$prop\":\"subtitle\",\"default\":\"Nobody\"}","drawn":{"ok":false,"stage":"expand","reason":"template.children.2.children.0.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing"}}
+OBS  D2.shadcn.1.0.settable: ["record-collection@2.0.2.0:badge","record-collection@2.1.2.0:badge","record-collection@2.2.2.0:badge"]
+PASS D2.shadcn.1.0.number-alone-zero: drawn
+PASS D2.shadcn.1.0.number-concat: drawn
+PASS D2.shadcn.1.0.two-fields: both drawn
+OBS  D2.shadcn.1.0.optional-alone-absent: {"bind":null,"drawn":{"ok":false,"stage":"lint","reason":"S3 rule.badge-carries-text: 'badge' must carry non-empty direct text (its own `text` field — text in descendants does not count). Rationale: Badge is presentational: it renders an inline element with no role, no accessible name of its own, and no aria-label in this vocabulary. A badge that carries only variant=\"destructive\" reaches a screen-reader user as an empty element, so the record's status is conveyed by colour alone and the status column reads as blank."},"checks":["S3 rule.badge-carries-text: 'badge' must carry non-empty direct text (its own `text` field — text in descendants does not count). Rationale: Badge is presentational: it renders an inline element with no role, no accessible name of its own, and no aria-label in this vocabulary. A badge that carries only variant=\"destructive\" reaches a screen-reader user as an empty element, so the record's status is conveyed by colour alone and the status column reads as blank."]}
+OBS  D2.shadcn.1.0.optional-concat-absent: {"bind":null,"stored":"{\"$concat\":[\"By \",{\"$prop\":\"subtitle\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.2.children.1.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing"},"checks":["template.children.2.children.1.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing"],"report":[]}
+PASS D2.shadcn.1.0.optional-concat-present: drawn
+OBS  D2.shadcn.1.0.optional-number-alone-absent: {"bind":null,"stored":"{\"$concat\":[{\"$prop\":\"count\"}]}","drawn":{"ok":false,"stage":"expand","reason":"template.children.2.children.0.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing"},"checks":["template.children.2.children.0.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing"]}
+FAIL D2.shadcn.1.0.fallback: {"p":null,"stored":"{\"$prop\":\"subtitle\",\"default\":\"Nobody\"}","drawn":{"ok":false,"stage":"expand","reason":"template.children.2.children.0.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing"}}
+PASS D3.astryx.fallback: {"p":null,"p2":null,"r":true,"r2":true,"checks":true}
+PASS D3.shadcn.fallback: {"p":null,"p2":null,"r":true,"r2":true,"checks":true}
+OBS  F2.badge: {"component":"badge","props":{"variant":"error","label":"2 urgent"},"controls":["variant","label"]}
+PASS F2.bound: {"p":null,"field":"label","stored":"{\"variant\":\"error\",\"label\":{\"$concat\":[{\"$prop\":\"status.label\"},\" (\",{\"$prop\":\"status.count\"},\")\"]}}"}
+PASS F2.0.9.1.items-0: {"ids":[],"count":0}
+PASS F2.0.9.1.items-1: {"ids":["badge_urgent"],"count":1}
+PASS F2.0.9.1.items-3: {"ids":["badge_urgent","badge_urgent_2","badge_urgent_3"],"count":3}
+PASS F2.0.9.1.items-20: {"ids":["badge_urgent","badge_urgent_2","badge_urgent_3","badge_urgent_4"],"count":20}
+PASS F2.1.0.items-0: {"ids":[],"count":0}
+PASS F2.1.0.items-1: {"ids":["badge_urgent"],"count":1}
+PASS F2.1.0.items-3: {"ids":["badge_urgent","badge_urgent_2","badge_urgent_3"],"count":3}
+PASS F2.1.0.items-20: {"ids":["badge_urgent","badge_urgent_2","badge_urgent_3","badge_urgent_4"],"count":20}
+OBS  F3.undeclared-before-repeat: {"authoring":["The list “Slots” does not repeat anything yet. Select one row, choose “Repeat for each item”, then choose the item’s fields for the row’s text.","“Book” has an id, but no action is declared for it. Declare what it sends in Compositions."],"approval":["Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet."],"checks":"fail"}
+OBS  F3.undeclared-sending-control-repeated: {"repeated":null,"authoring":["Nothing reads “Label” of each item of “Slots” yet. Choose it for text inside the repeated row, or leave it if it is not meant to be shown."],"approval":[],"coverage":["This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn."],"drawn":false,"checks":["component 'book' dispatches 'book', which state 'scheduling' does not declare"]}
+OBS  F3.declare-without-list-id: This element cannot send an action: it is not in any state, or its repeat has no list with an id and no item field to tell items apart by.
+OBS  F3.declare-on-copy: {"added":{"name":"book","node":"book","states":["scheduling"],"repeat":{"list":"slots-list","each":"slots","as":"slot","witness":["slot.label"]}},"template":"{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"text\":\"Pick a slot\"},{\"$each\":\"slots\",\"as\":\"slot\",\"children\":[{\"component\":\"card\",\"id\":\"slot\",\"children\":[{\"component\":\"text\",\"text\":\"Monday 9:00\"},{\"component\":\"button\",\"id\":\"book\",\"props\":{\"label\":\"Book\"}}]}]}],\"id\":\"slots-list\"}"}
+OBS  F3.after-edit: {"de":"actions.0.repeat: 'slots-list' must hold exactly one $each and nothing else","actions":[]}
+FAIL F3.declared-again: {"assignId":null,"problem":null,"checks":["component 'book' dispatches 'book', which state 'scheduling' does not declare"],"bookIds":[]}
+PASS E2.ui-path-refuses-before-write: {"refused":true,"writes":0}
+OBS  E2.what-it-shows-reach: {"list:list@2.0.0:selectable-card":{"slots":["label"],"editable":["label","isSelected","isDisabled","variant"]},"list:list@2.0.0.0:metadata-list":{"slots":["items","items","items","items"],"editable":["orientation"]},"list:#choose:button":{"slots":["label"],"editable":["label","variant","size","isDisabled","isIconOnly","tooltip"]}}

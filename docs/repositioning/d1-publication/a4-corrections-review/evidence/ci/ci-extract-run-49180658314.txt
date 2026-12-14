@@ -1,0 +1,41 @@
+Exact-head CI run 49180658314 (pull_request, attempt 1, head 53ac540138005a8c097f0c2e805dbdeeef74b45c), read by the reviewer from the job logs.
+Fetched with: gh api repos/aestheticfunction/dspack-studio/actions/jobs/<id>/logs
+  sha256 bac702233e4c2d2ad330a388b43abccaf85787fc19d76e936d426d91d73b78a7  job-151292457632.log
+  sha256 e84f8d1361487ba16d6ffe1bac040ad2848c325f5e910f3968b38e0bd36e79f4  job-151292458092.log
+
+Job 151292457632 (test) — suite totals as printed:
+  packages/composer-core test:       Tests  1104 passed (1104)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:       Tests  1455 passed (1455)
+  Lockfile: Lockfile is up to date, resolution step is skipped
+  Run pnpm exec playwright test (web) :: Running 113 tests ->  4 skipped; 109 passed (1.3m);
+  Run pnpm exec playwright test --config playwright.composer-smoke.config.ts :: Running 120 tests ->  120 passed (1.4m);
+  Run pnpm exec playwright test --config playwright.composer-agent.config.ts :: Running 90 tests ->  90 passed (2.4m);
+  Run pnpm exec playwright test --config playwright.composer-experimental.config.ts :: Running 886 tests ->  5 skipped; 881 passed (21.0m);
+  Run pnpm exec playwright test --config playwright.composer-local.config.ts :: Running 59 tests ->  59 passed (3.3m);
+  Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts :: Running 10 tests ->  10 passed (54.5s);
+  check-default-artifact: 30 files clean of 112 markers
+  V5 budget ratio: "ratio":{"strip":1.0915934755338874,"overview":1.6555509527762116}
+
+Job 151292458092 (protocol-p0) — tail of the baseline section:
+  catalog-schema: controls ok; n/a 2, pass 2
+  spec-runner: controls ok; fail 65, pass 80
+  python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+  web-core: controls ok; pass 59
+  dart-a2ui-lint: controls ok; pass 6
+  mcp-transport: controls ok; pass 48
+  A2UI P0 conformance at upstream 36725eee042d
+    catalog-schema: controls ok; conformance: pass 2, n/a 2
+    spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+    python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+    web-core: controls ok; conformance: pass 59
+    dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+    mcp-transport: controls ok; conformance: pass 48
+  since the historical baseline baseline.json: 99 rows changed
+  since the historical baseline baseline.p1a.json: 64 rows changed
+  since the historical baseline baseline.p1b.json: 34 rows changed
+  baseline unchanged
+
+Job 151292458875 (production-hosted-ai-off): skipped (runs on push to main only). Not claimed as run.

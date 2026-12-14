@@ -1,0 +1,161 @@
+OBS  C1.if-unrelated-condition.uses: ["scheduling:scheduling@0.then.0:text:note:joined"]
+PASS C1.if-unrelated-condition.both.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C1.if-unrelated-condition.promo-only.claims-agree: {"runtime":"expand: template.children.0.children.0.text.$concat.1: a $concat part evaluated to nothing","claims":["note"]}
+PASS C1.if-unrelated-condition.promo-only.trace: {"at":"template.children.0.children.0.text.$concat.1","said":"“Note” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Note”, so it cannot be drawn. “Note” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C1.if-unrelated-condition.none.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C2.top-level-optional-inside-repeat.uses: ["scheduling:scheduling@0.0.1:text:venue:joined"]
+PASS C2.top-level-optional-inside-repeat.items-and-venue.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C2.top-level-optional-inside-repeat.items-no-venue.claims-agree: {"runtime":"expand: template.children.0.children.0.children.1.text.$concat.1: a $concat part evaluated to nothing","claims":["venue"]}
+PASS C2.top-level-optional-inside-repeat.items-no-venue.trace: {"at":"template.children.0.children.0.children.1.text.$concat.1","said":"“Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C2.top-level-optional-inside-repeat.no-items-no-venue.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C3.if-self-and-else.uses: ["scheduling:scheduling@0.else.0:text:subtitle:joined"]
+PASS C3.if-self-and-else.given.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C3.if-self-and-else.absent.claims-agree: {"runtime":"expand: template.children.0.else.0.text.$concat.1: a $concat part evaluated to nothing","claims":["subtitle"]}
+PASS C3.if-self-and-else.absent.trace: {"at":"template.children.0.else.0.text.$concat.1","said":"“Subtitle” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+OBS  C4.eq-literal-proves.uses: []
+PASS C4.eq-literal-proves.zero.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C4.eq-literal-proves.three.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C4.eq-literal-proves.absent.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C5.eq-with-default-proves-nothing.uses: ["scheduling:scheduling@0.then.0:text:seats:joined"]
+PASS C5.eq-with-default-proves-nothing.absent.claims-agree: {"runtime":"expand: template.children.0.children.0.text.$concat.0: a $concat part evaluated to nothing","claims":["seats"]}
+PASS C5.eq-with-default-proves-nothing.absent.trace: {"at":"template.children.0.children.0.text.$concat.0","said":"“Seats” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Seats”, so it cannot be drawn. “Seats” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C5.eq-with-default-proves-nothing.zero.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C5.eq-with-default-proves-nothing.two.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C6.guard-present.uses: []
+PASS C6.guard-present.given.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C6.guard-present.absent.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C7.guard-empty-proves-absence.uses: ["no-sub:no-sub@0:text:subtitle:joined"]
+PASS C7.guard-empty-proves-absence.absent.claims-agree: {"runtime":"expand: template.children.0.text.$concat.1: a $concat part evaluated to nothing","claims":["subtitle"]}
+PASS C7.guard-empty-proves-absence.absent.trace: {"at":"template.children.0.text.$concat.1","said":"“Subtitle” is optional, but the text of a text in the state “no sub” joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a text in the state “no sub” joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C7.guard-empty-proves-absence.given.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C8.guard-all-nested.uses: []
+PASS C8.guard-all-nested.both.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C8.guard-all-nested.one.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C9.two-optionals.uses: ["scheduling:scheduling@0:text:subtitle:joined","scheduling:scheduling@0:text:note:joined","scheduling:scheduling@1:text:seats:joined"]
+PASS C9.two-optionals.none.claims-agree: {"runtime":"expand: template.children.0.text.$concat.0: a $concat part evaluated to nothing","claims":["subtitle","note","seats"]}
+PASS C9.two-optionals.none.trace: {"at":"template.children.0.text.$concat.0","said":"“Subtitle” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C9.two-optionals.subtitle.claims-agree: {"runtime":"expand: template.children.0.text.$concat.2: a $concat part evaluated to nothing","claims":["note","seats"]}
+PASS C9.two-optionals.subtitle.trace: {"at":"template.children.0.text.$concat.2","said":"“Note” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Note”, so it cannot be drawn. “Note” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C9.two-optionals.subtitle-note.claims-agree: {"runtime":"expand: template.children.1.text.$concat.1: a $concat part evaluated to nothing","claims":["seats"]}
+PASS C9.two-optionals.subtitle-note.trace: {"at":"template.children.1.text.$concat.1","said":"“Seats” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Seats”, so it cannot be drawn. “Seats” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C9.two-optionals.all-zero.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C10.item-optional-in-repeat.uses: ["scheduling:scheduling@0.0:text:room.note:joined"]
+PASS C10.item-optional-in-repeat.noted.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C10.item-optional-in-repeat.unnoted.claims-agree: {"runtime":"expand: template.children.0.children.0.text.$concat.2: a $concat part evaluated to nothing","claims":["room.note"]}
+PASS C10.item-optional-in-repeat.unnoted.trace: {"at":"template.children.0.children.0.text.$concat.2","said":"“Note” of each item of “Rooms” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Note” of each item of “Rooms”, so it cannot be drawn. “Note” of each item of “Rooms” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C10.item-optional-in-repeat.empty.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C10.item-optional-in-repeat.second-unnoted.claims-agree: {"runtime":"expand: template.children.0.children.0.text.$concat.2: a $concat part evaluated to nothing","claims":["room.note"]}
+PASS C10.item-optional-in-repeat.second-unnoted.trace: {"at":"template.children.0.children.0.text.$concat.2","said":"“Note” of each item of “Rooms” is optional, but the text of a text joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Note” of each item of “Rooms”, so it cannot be drawn. “Note” of each item of “Rooms” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+OBS  C11.map-item-optional.uses: ["scheduling:scheduling@0:items:r.note:joined"]
+PASS C11.map-item-optional.noted.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C11.map-item-optional.unnoted.claims-agree: {"runtime":"expand: template.children.0.props.items.value.value.$concat.1: a $concat part evaluated to nothing","claims":["r.note"]}
+PASS C11.map-item-optional.unnoted.trace: {"at":"template.children.0.props.items.value.value.$concat.1","said":"“Note” of each item of “Rooms” is optional, but the items of a metadata list joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Note” of each item of “Rooms”, so it cannot be drawn. “Note” of each item of “Rooms” is optional, but the items of a metadata list joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS C11.map-item-optional.empty.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C12.nested-conditions.uses: []
+PASS C12.nested-conditions.none.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C12.nested-conditions.promo.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C12.nested-conditions.both.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C13.id-concat.uses: []
+OBS  C13.id-concat.absent.unclaimed-failure: {"runtime":"expand: template.children.0.id.$concat.1: a $concat part evaluated to nothing","said":null}
+OBS  C13.id-concat.absent.trace: {"at":"template.children.0.id.$concat.1","said":null,"checks":null}
+PASS C13.id-concat.given.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C14.case-in-concat.uses: []
+PASS C14.case-in-concat.absent.claims-agree: {"runtime":"expand: template.children.0.text.$concat.1: 'promo' is absent and $case has no default","claims":[]}
+PASS C14.case-in-concat.mapped.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C15.if-on-item-in-repeat.uses: []
+PASS C15.if-on-item-in-repeat.unnoted.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C15.if-on-item-in-repeat.noted.claims-agree: {"runtime":"drawn","claims":[]}
+OBS  C16.guard-shadowed-by-item-name.uses: ["with-room:with-room@0.0:text:room.note:joined"]
+PASS C16.guard-shadowed-by-item-name.room-given-note-absent.claims-agree: {"runtime":"expand: template.children.0.children.0.text.$concat.1: a $concat part evaluated to nothing","claims":["room.note"]}
+PASS C16.guard-shadowed-by-item-name.room-given-note-absent.trace: {"at":"template.children.0.children.0.text.$concat.1","said":"“Note” of each item of “Rooms” is optional, but the text of a text in the state “with room” joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Note” of each item of “Rooms”, so it cannot be drawn. “Note” of each item of “Rooms” is optional, but the text of a text in the state “with room” joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+OBS  C17.pinned-state.uses: ["loud:loud@0:text:subtitle:joined"]
+PASS C17.pinned-state.default-state.claims-agree: {"runtime":"drawn","claims":[]}
+PASS C17.pinned-state.pinned-loud.claims-agree: {"runtime":"expand: template.children.0.text.$concat.1: a $concat part evaluated to nothing","claims":["subtitle"]}
+PASS C17.pinned-state.pinned-loud.trace: {"at":"template.children.0.text.$concat.1","said":"“Subtitle” is optional, but the text of a text in the state “loud” joins it with other text, so it needs a value to be drawn","checks":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a text in the state “loud” joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS S2.sample.sample: 8 compositions, 26 examples: no optional-value use or claim
+PASS E.astryx.0.9.1.note-before-apply-joined: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+PASS E.astryx.0.9.1.note-before-apply-number: {"stored":{"$concat":[{"$prop":"seats"}]},"noteLone":"“Seats” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown."}
+OBS  E.astryx.0.9.1.note-before-apply-bare: “Subtitle” is optional. Where a use gives no value, this shows nothing, and a part that needs its text cannot be drawn then.
+PASS E.astryx.0.9.1.note-fallback-none: {"$concat":["Welcome ",{"$prop":"subtitle","default":"back"}]}
+PASS E.astryx.0.9.1.joined-absent: {"drawn":"expand: template.children.0.text.$concat.1: a $concat part evaluated to nothing","checks":{"pass":false,"rows":[{"id":"as-kept-from-build","matches":false,"stage":"expand","reason":"template.children.0.text.$concat.1: a $concat part evaluated to nothing"}]},"canvas":"“Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn","checksWords":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS E.astryx.0.9.1.report-joined-absent: {"approval":["The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”."],"coverage":["This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn."]}
+PASS E.astryx.0.9.1.no-required-or-fallback-promise: searched note, canvas, checks and report words
+PASS E.astryx.0.9.1.joined-given: {"approval":[],"authoring":["“Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value."]}
+PASS E.astryx.0.9.1.number-absent: {"drawn":"template.children.1.text.$concat.0: a $concat part evaluated to nothing","canvas":"“Seats” is optional, but the text of the text “intro” shows it as a number, so it needs a value to be drawn"}
+PASS E.astryx.0.9.1.number-zero: {"checks":true,"approval":[]}
+OBS  E.astryx.0.9.1.bare-absent: {"drawn":"drawn","listLines":[]}
+PASS E.astryx.0.9.1.fallback-silent: {"drawn":true,"lines":[]}
+OBS  E.astryx.0.9.1.description-unchanged: "subtitle","type":"string","required":false}
+PASS E.astryx.0.9.1.spec-not-required-no-default: {"name":"subtitle","type":"string","minLength":1,"maxLength":80}
+OBS  E.astryx.0.9.1.other-texts-untouched: {"changedBytesBeforeVsNow":-3}
+PASS E.astryx.1.0.note-before-apply-joined: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+PASS E.astryx.1.0.note-before-apply-number: {"stored":{"$concat":[{"$prop":"seats"}]},"noteLone":"“Seats” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown."}
+OBS  E.astryx.1.0.note-before-apply-bare: “Subtitle” is optional. Where a use gives no value, this shows nothing, and a part that needs its text cannot be drawn then.
+PASS E.astryx.1.0.note-fallback-none: {"$concat":["Welcome ",{"$prop":"subtitle","default":"back"}]}
+PASS E.astryx.1.0.joined-absent: {"drawn":"expand: template.children.0.text.$concat.1: a $concat part evaluated to nothing","checks":{"pass":false,"rows":[{"id":"as-kept-from-build","matches":false,"stage":"expand","reason":"template.children.0.text.$concat.1: a $concat part evaluated to nothing"}]},"canvas":"“Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn","checksWords":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS E.astryx.1.0.report-joined-absent: {"approval":["The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”."],"coverage":["This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn."]}
+PASS E.astryx.1.0.no-required-or-fallback-promise: searched note, canvas, checks and report words
+PASS E.astryx.1.0.joined-given: {"approval":[],"authoring":["“Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value."]}
+PASS E.astryx.1.0.number-absent: {"drawn":"template.children.1.text.$concat.0: a $concat part evaluated to nothing","canvas":"“Seats” is optional, but the text of the text “intro” shows it as a number, so it needs a value to be drawn"}
+PASS E.astryx.1.0.number-zero: {"checks":true,"approval":[]}
+OBS  E.astryx.1.0.bare-absent: {"drawn":"drawn","listLines":[]}
+PASS E.astryx.1.0.fallback-silent: {"drawn":true,"lines":[]}
+OBS  E.astryx.1.0.description-unchanged: "subtitle","type":"string","required":false}
+PASS E.astryx.1.0.spec-not-required-no-default: {"name":"subtitle","type":"string","minLength":1,"maxLength":80}
+OBS  E.astryx.1.0.other-texts-untouched: {"changedBytesBeforeVsNow":-3}
+PASS E.shadcn.0.9.1.note-before-apply-joined: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+PASS E.shadcn.0.9.1.note-before-apply-number: {"stored":{"$concat":[{"$prop":"seats"}]},"noteLone":"“Seats” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown."}
+OBS  E.shadcn.0.9.1.note-before-apply-bare: “Subtitle” is optional. Where a use gives no value, this shows nothing, and a part that needs its text cannot be drawn then.
+PASS E.shadcn.0.9.1.note-fallback-none: {"$concat":["Welcome ",{"$prop":"subtitle","default":"back"}]}
+PASS E.shadcn.0.9.1.joined-absent: {"drawn":"expand: template.children.2.children.0.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing","checks":{"pass":false,"rows":[{"id":"as-kept-from-build","matches":false,"stage":"expand","reason":"template.children.2.children.0.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing"}]},"canvas":"“Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn","checksWords":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS E.shadcn.0.9.1.report-joined-absent: {"approval":["The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”."],"coverage":["This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn."]}
+PASS E.shadcn.0.9.1.no-required-or-fallback-promise: searched note, canvas, checks and report words
+PASS E.shadcn.0.9.1.joined-given: {"approval":[],"authoring":["“Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value."]}
+PASS E.shadcn.0.9.1.number-absent: {"drawn":"template.children.2.children.1.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing","canvas":"“Seats” is optional, but the text of a badge shows it as a number, so it needs a value to be drawn"}
+PASS E.shadcn.0.9.1.number-zero: {"checks":true,"approval":[]}
+OBS  E.shadcn.0.9.1.bare-absent: {"drawn":"lint: S3 rule.badge-carries-text: 'badge' must carry non-empty direct text (its own `text` field — text in descendants does not count). Rationale: Badge is presentational: it renders an inline element with no role, no accessible name of its own, and no aria-label in this vocabulary. A badge that carries only variant=\"destructive\" reaches a screen-reader user as an empty element, so the record's status is conveyed by colour alone and the status column reads as blank.","listLines":[]}
+PASS E.shadcn.0.9.1.fallback-silent: {"drawn":true,"lines":[]}
+OBS  E.shadcn.0.9.1.description-unchanged: "subtitle","type":"string","required":false}
+PASS E.shadcn.0.9.1.spec-not-required-no-default: {"name":"subtitle","type":"string","minLength":1,"maxLength":80}
+OBS  E.shadcn.0.9.1.other-texts-untouched: {"changedBytesBeforeVsNow":-56}
+PASS E.shadcn.1.0.note-before-apply-joined: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+PASS E.shadcn.1.0.note-before-apply-number: {"stored":{"$concat":[{"$prop":"seats"}]},"noteLone":"“Seats” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown."}
+OBS  E.shadcn.1.0.note-before-apply-bare: “Subtitle” is optional. Where a use gives no value, this shows nothing, and a part that needs its text cannot be drawn then.
+PASS E.shadcn.1.0.note-fallback-none: {"$concat":["Welcome ",{"$prop":"subtitle","default":"back"}]}
+PASS E.shadcn.1.0.joined-absent: {"drawn":"expand: template.children.2.children.0.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing","checks":{"pass":false,"rows":[{"id":"as-kept-from-build","matches":false,"stage":"expand","reason":"template.children.2.children.0.children.2.children.0.text.$concat.1: a $concat part evaluated to nothing"}]},"canvas":"“Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn","checksWords":"This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”."}
+PASS E.shadcn.1.0.report-joined-absent: {"approval":["The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”."],"coverage":["This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn."]}
+PASS E.shadcn.1.0.no-required-or-fallback-promise: searched note, canvas, checks and report words
+PASS E.shadcn.1.0.joined-given: {"approval":[],"authoring":["“Subtitle” is optional, but the text of a badge joins it with other text, so it needs a value to be drawn. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value."]}
+PASS E.shadcn.1.0.number-absent: {"drawn":"template.children.2.children.1.children.2.children.0.text.$concat.0: a $concat part evaluated to nothing","canvas":"“Seats” is optional, but the text of a badge shows it as a number, so it needs a value to be drawn"}
+PASS E.shadcn.1.0.number-zero: {"checks":true,"approval":[]}
+OBS  E.shadcn.1.0.bare-absent: {"drawn":"lint: S3 rule.badge-carries-text: 'badge' must carry non-empty direct text (its own `text` field — text in descendants does not count). Rationale: Badge is presentational: it renders an inline element with no role, no accessible name of its own, and no aria-label in this vocabulary. A badge that carries only variant=\"destructive\" reaches a screen-reader user as an empty element, so the record's status is conveyed by colour alone and the status column reads as blank.","listLines":[]}
+PASS E.shadcn.1.0.fallback-silent: {"drawn":true,"lines":[]}
+OBS  E.shadcn.1.0.description-unchanged: "subtitle","type":"string","required":false}
+PASS E.shadcn.1.0.spec-not-required-no-default: {"name":"subtitle","type":"string","minLength":1,"maxLength":80}
+OBS  E.shadcn.1.0.other-texts-untouched: {"changedBytesBeforeVsNow":-56}
+PASS C2e.items-no-venue: {"drawn":"template.children.1.children.0.children.1.text.$concat.1: a $concat part evaluated to nothing","approval":["The example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”."]}
+PASS C2e.no-items-no-venue: {"drawn":"drawn","checksPass":true,"approvalLine":null,"coverage":[]}
+PASS O1e.aliases: {"asA":"slotItem","asB":"slotItemsItem"}
+PASS O1e.repeat-touches-nothing-else: data, inputs, actions, examples byte-identical across both repeats
+PASS O1e.move-refused: {"refusal":"“slotItem.label” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another"}
+PASS O1e.editDraft-guard-refuses: “slotItem.label” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another
+OBS  O1e.same-list-two-repeats: {"a":"slot","b":"slotsItem","moveBetween":"“slot.label” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another"}
+PASS O1e.inherited-not-renamed: {"planted":null,"newRepeat":null,"alias":"venue"}
+OBS  O1e.inherited-collision-still-retargets (acknowledged): {"move":"moved","unresolved":0,"drawsSuite":true}
+PASS O1e.map-alias-name-refused-editor-only: {"named":"“plan” is the name a repeat here gives each of its items; choose another","declared":"“plan” is the name a repeat here gives each of its items; choose another","loaderAcceptsPlanted":"accepted"}
+OBS  O1e.repeat-avoids-map-alias: {"itemNameFor_plans":"plansItem","itemNameFor_plan":"planItem","deterministic":true}
+PASS O1e.map-plant-setup: ok
+OBS  S1e.converted-actions: ["book_1@book-1","cancel_2@cancel-2"]
+PASS S1e.refusals: {"#slot-1":"this element contains a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet","#book-1":"this element is a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet","#slot-2":"this element contains a confirmation dialog (“Cancel this booking?”) with a declared action. Repeating elements with declared actions is not supported here yet","#cancel-2":"this element is a confirmation dialog (“Cancel this booking?”) with a declared action. Repeating elements with declared actions is not supported here yet"}
+OBS  S1e.shadcn-actions: []
+PASS O3e.undo-after-reload: nothing to undo
+PASS O3e.list-removal-refused-with-words: “Slots” is still used, so it was not removed. It is read by: a repeat (what is inside it is drawn once for each item); the text of a text. Select each one and choose other text under “What it shows”. To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure. Or remove the repeated element in Structure. Then remove the field.
+OBS  O3e.inspector-words: To stop repeating it, use Undo while it is offered. Otherwise, without losing it: choose fixed text or another field for any text in it that shows each slot’s fields, move the repeated element out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), then remove the empty repeat in Structure.
+PASS O3e.early-move-refused: “slot.time” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another
+PASS O3e.template-restored: {"moved":null,"ups":3,"removed":null,"same":true,"now":"{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"id\":\"heading\",\"text\":\"Available slots\"},{\"component\":\"card\",\"id\":\"slot-a\",\"children\":[{\"component\":\"text\",\"text\":\"Monday\"},{\"component\":\"badge\",\"props\":{\"label\":\"3\"}}]},{\"component\":\"card\",\"id\":\"slot-b\",\"children\":[{\"component\":\"text\",\"text\":\"Tues"}
+PASS O3e.list-removable-after: removed
+OBS  S1f.button-with-text-words: {"ok":false,"reason":"this element contains a button with a declared action. Repeating elements with declared actions is not supported here yet"}
+PASS G2.approve-with-guidance-line: {"line":"“Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.","checks":true,"approve":"approved"}
+PASS G2.host-given: shown
+PASS G2.host-schema-valid-but-unexpandable-refused: {"stage":"expand","reason":"template.children.0.text.$concat.1: a $concat part evaluated to nothing"}
+PASS G2.description-optional: "subtitle","type":"string","required":false}

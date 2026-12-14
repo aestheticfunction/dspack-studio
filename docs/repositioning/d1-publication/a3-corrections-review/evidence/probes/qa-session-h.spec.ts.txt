@@ -1,0 +1,108 @@
+/** INDEPENDENT REVIEW QA 3, the corrections (not part of the candidate). Observes and records; asserts little. */
+import type { Page } from "@playwright/test";
+import { writeFileSync } from "node:fs";
+import { expect, test } from "./a2ui-version";
+import { newProject, screen, seed, start } from "./v5";
+const OUT = process.env.REVIEW_OUT ?? "/tmp/review-out";
+const PREFIX = "composer.experimental.workspace.";
+const t = async (page: Page, id: string) => ((await page.getByTestId(id).count()) ? (await page.getByTestId(id).first().innerText()).replace(/\n+/g, " ⏎ ") : "(absent)");
+const dump = (page: Page, pid: string) => page.evaluate(([p]) => JSON.stringify(Object.keys(localStorage).filter((k) => k.startsWith(p!)).sort().map((k) => [k, localStorage.getItem(k)])), [`${PREFIX}project.${pid}.`]);
+const focusId = (page: Page) => page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return a ? `${a.tagName}:${a.getAttribute("data-testid") ?? ""}:${(a.textContent ?? "").trim().slice(0, 40)}` : "none"; });
+async function openScreen(page: Page, id: string) {
+  await page.getByTestId(`bw-screen-${id}`).click();
+  await expect(page.getByTestId(`bw-screen-${id}`)).toHaveAttribute("aria-current", "true");
+}
+async function openDialog(page: Page, outcome: string) {
+  await page.getByTestId("bw-make-composition").click();
+  await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", outcome, { timeout: 30_000 });
+}
+const PASSWORD = () => ({ id: "ex.kept-pw", name: "Sign in", intent: "data-collection", prompt: "sign in", surface: { dspackSurface: "0.1", system: "Astryx", intent: "data-collection", root: { component: "card", children: [
+  { component: "text", id: "title", props: { type: "display-3" }, text: "Sign in" },
+  { component: "text-input", id: "user", props: { label: "Email", placeholder: "you@example.com" } },
+  { component: "text-input", id: "secret", props: { label: "Password", type: "password", placeholder: "SENTINEL-LITERAL-7Q" } },
+  { component: "button", id: "go", props: { label: "Sign in", variant: "primary" } } ] } } });
+
+test("H1: Astryx sign-up and a password screen: dialog groups, draft Inspector, Parameters, approve dialog", async ({ page }) => {
+  test.setTimeout(240_000);
+  const notes: string[] = [];
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const pid = await newProject(page, "Review H1", "astryx");
+  await seed(page, pid, { screens: [screen("ex.signup-basic", "ex.kept-signup", "Sign up", "astryx"), PASSWORD() as never] });
+  await openScreen(page, "ex.kept-pw");
+  await openDialog(page, "made");
+  notes.push(`H1 password dialog: ${await t(page, "bw-convert-report")}`);
+  await page.screenshot({ path: `${OUT}/shots/H1-password-dialog.png` });
+  await page.keyboard.press("Escape");
+  await openScreen(page, "ex.kept-signup");
+  await openDialog(page, "made");
+  notes.push(`H1 signup dialog: ${await t(page, "bw-convert-report")}`);
+  const headings = await page.getByTestId("bw-convert").locator("h3,h4,[role=heading]").allInnerTexts();
+  notes.push(`H1 dialog headings: ${JSON.stringify(headings)}`);
+  await page.getByTestId("bw-convert-make").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft", { timeout: 30_000 });
+  if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+  await page.waitForTimeout(800);
+  notes.push(`H1 draft status: ${await t(page, "version-status")}`);
+  notes.push(`H1 conversion section: ${await t(page, "conversion-section")}`);
+  const params = await page.getByText("This composition declares no parameters").first().innerText().catch(() => "(not found)");
+  notes.push(`H1 Parameters: ${params.replace(/\n+/g, " ⏎ ")}`);
+  await page.screenshot({ path: `${OUT}/shots/H1-draft-inspector.png` });
+  const approve = page.getByTestId("draft-approve");
+  if (await approve.count()) {
+    await approve.first().click();
+    await page.waitForTimeout(500);
+    const dlg = page.getByRole("dialog").last();
+    notes.push(`H1 approve dialog: ${(await dlg.innerText()).replace(/\n+/g, " ⏎ ")}`);
+    await page.screenshot({ path: `${OUT}/shots/H1-approve-dialog.png` });
+    await page.keyboard.press("Escape");
+  } else notes.push("H1 approve not offered");
+  notes.push(`H1 approvals stored: ${(await dump(page, pid)).includes("approvals") }`);
+  writeFileSync(`${OUT}/H1.txt`, notes.join("\n") + "\n");
+});
+
+test("H2: shadcn refusals by keyboard, at desktop and phone width", async ({ page }) => {
+  test.setTimeout(240_000);
+  const notes: string[] = [];
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page);
+  const pid = await newProject(page, "Review H2", "shadcn");
+  await seed(page, pid, { screens: [screen("ex.project-workspace-panels", "ex.kept-tabs", "Workspace panels", "shadcn"), screen("ex.expense-report-form", "ex.kept-radio", "Expense report", "shadcn")] });
+  for (const [id, label] of [["ex.kept-tabs", "tabs"], ["ex.kept-radio", "radio"]] as const) {
+    await openScreen(page, id);
+    const before = await dump(page, pid);
+    await page.getByTestId("bw-make-composition").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "refused", { timeout: 30_000 });
+    notes.push(`H2 ${label} refusal: ${await t(page, "bw-convert-report")}`);
+    const buttons = await page.getByTestId("bw-convert").getByRole("button").allInnerTexts();
+    notes.push(`H2 ${label} buttons: ${JSON.stringify(buttons)} | open-screen button count=${await page.getByTestId("bw-convert-open-screen").count()} | C5c present=${(await t(page, "bw-convert")).includes("C5c")}`);
+    notes.push(`H2 ${label} focus on open: ${await focusId(page)}`);
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) { await page.keyboard.press("Tab"); seen.push(await focusId(page)); }
+    notes.push(`H2 ${label} Tab x4: ${JSON.stringify(seen)}`);
+    await page.screenshot({ path: `${OUT}/shots/H2-${label}.png` });
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("bw-convert")).toBeHidden();
+    notes.push(`H2 ${label} after Escape focus: ${await focusId(page)} | storage unchanged=${before === (await dump(page, pid))}`);
+  }
+  // phone: Tabs refusal and the made dialog of a convertible screen
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(400);
+  const listToggle = page.getByTestId("bw-toggle-list");
+  if (!(await page.getByTestId("bw-screen-ex.kept-tabs").isVisible()) && (await listToggle.count())) await listToggle.click();
+  await page.getByTestId("bw-screen-ex.kept-tabs").click();
+  if (!(await page.getByTestId("bw-make-composition").isVisible())) await page.getByTestId("bw-toggle-inspector").click();
+  await page.getByTestId("bw-make-composition").click();
+  await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "refused", { timeout: 30_000 });
+  const box = await page.getByTestId("bw-convert").boundingBox();
+  const close = await page.getByTestId("bw-convert").getByRole("button", { name: "Close" }).boundingBox();
+  const sideways = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  notes.push(`H2 phone tabs refusal: dialog=${JSON.stringify(box)} close=${JSON.stringify(close)} sideways scroll=${sideways}`);
+  await page.screenshot({ path: `${OUT}/shots/H2-phone-tabs.png` });
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  notes.push(`H2 phone Enter on Close: dialog visible=${await page.getByTestId("bw-convert").isVisible()} focus=${await focusId(page)}`);
+  writeFileSync(`${OUT}/H2.txt`, notes.join("\n") + "\n");
+});
+

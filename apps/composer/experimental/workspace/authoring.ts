@@ -19,6 +19,7 @@ import {
   promoteBlock,
   transitionIssues,
   editComposition,
+  introducedUnresolved,
   pinsFor,
   recheck,
   samePins,
@@ -26,6 +27,7 @@ import {
   versionKey,
   type Approval,
   type CompositionDefinition,
+  type DataReference,
   type Governor,
   type PromotionReport,
   type Scenario,
@@ -81,6 +83,11 @@ export async function editDraft(loaded: LoadedLibrary, id: string, version: numb
   if (!target || target.status !== "draft") return { ok: false, reason: "only a draft can be edited; create a draft first" };
   const r = editComposition(loaded.library, id, version, edit);
   if (!r.ok) return { ok: false, reason: r.reason };
+  // A4: an edit may not leave a new reference to a value the draft does not declare. The loader does not check a
+  // template's references (a reference that names nothing evaluates to nothing, without a refusal), so the editor
+  // does, here, for every edit: a binding, an undo, a move out of a repeat. What a draft already held is not counted.
+  const dangling = introducedUnresolved(target, r.draft);
+  if (dangling.length > 0) return { ok: false, reason: danglingReason(dangling) };
   const v = await validated(r.draft, loaded.binding);
   if (!v.ok) return { ok: false, reason: v.issues[0]! };
   // The draft is kept exactly as the loader reads it back, so it hashes the same in this session and after a
@@ -91,6 +98,15 @@ export async function editDraft(loaded: LoadedLibrary, id: string, version: numb
   const written = writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store);
   const origin = new Map(loaded.origin).set(keyOf(draft), "device");
   return { ok: true, loaded: withLibrary(loaded, library, { drafts }, origin), version, ...(written.ok ? {} : { warning: `This edit is kept for this session only: ${written.reason}.` }) };
+}
+
+/** Why an edit that would leave references naming nothing is refused, naming each once. */
+export function danglingReason(refs: readonly DataReference[]): string {
+  const paths = [...new Set(refs.map((r) => r.path))];
+  const through = refs.some((r) => r.path.includes(".") && r.field === null);
+  const named = paths.map((p) => `“${p}”`).join(", ");
+  if (paths.length === 1) return `${named} is not a data field of this composition${through ? ", or an item’s field that can be read from there" : ""}, so what reads it would show nothing. Add the data field first, or choose another`;
+  return `${named} are not data fields of this composition${through ? ", or items’ fields that can be read from there" : ""}, so what reads them would show nothing. Add the data fields first, or choose others`;
 }
 
 /** A1: discard a draft. A packaged draft is withdrawn on this device only; approved versions are untouched. */

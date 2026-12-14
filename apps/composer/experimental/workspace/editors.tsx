@@ -340,6 +340,11 @@ function ExampleEditor({ definition, scenario, edit, contract, ruleLabel, name, 
       </div>
       <fieldset className="cl-fieldset cl-fieldset--plain" data-testid="example-data">
         <legend>Data</legend>
+        {definition.data.length === 0 && (
+          <p className="cl-dim" data-testid="example-no-data">
+            This composition has no data fields, so every example shows the same thing. Add a data field under Details, “Data fields”, and its value is set here.
+          </p>
+        )}
         <DataForm specs={definition.data as Json[]} value={scenario.data as Json} onChange={(v) => void run((s) => void (s.data = v))} />
         <details className="cl-json-edit">
           <summary>Edit the data as JSON</summary>

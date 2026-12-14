@@ -99,8 +99,13 @@ export interface ConversionReport {
   sameAction: Array<{ action: string; label: string; count: number; buttons: boolean }>;
   /** Buttons with an id that send nothing as they are drawn: no action is declared for them. */
   silent: Array<{ node: string; label: string }>;
-  /** Rows written one by one: the same shape more than once under one part ("layout"), or a list written into a value. */
-  rows: Array<{ component: string; count: number; where: "layout" | "value" }>;
+  /**
+   * Rows written one by one: the same shape more than once under one part ("layout"), or a list written into a value.
+   * `texts`: the components in a layout row that hold their words as the node's own text. `fixedText`: those of them
+   * whose text the caller's template editor cannot set, so it cannot be chosen from data there (the caller's to say;
+   * absent, every text in the row can be).
+   */
+  rows: Array<{ component: string; count: number; where: "layout" | "value"; texts?: string[]; fixedText?: string[] }>;
   wireframed: string[];
   /** As far as the report can tell: nothing sends an undeclared action and no action has two senders. The draft's own checks decide. */
   checksCanPass: boolean;
@@ -133,8 +138,17 @@ export interface ConversionWords {
  * draft's.
  */
 export interface ConversionDraftStanding {
-  /** Whether the draft declares any data field. */
-  hasData: boolean;
+  /**
+   * The draft's data fields, one by one (A4): what each is, and whether anything reads it. For a list: whether anything
+   * is repeated for it, and which of its items' fields nothing reads. None: the draft declares no data field.
+   */
+  fields: DataFieldStanding[];
+  /** What reads a value the draft does not declare, in the caller's words for the place, with the path as written. */
+  dangling?: Array<{ where: string; path: string }>;
+  /** Examples whose values do not fit the declared fields, with why, in the caller's words. */
+  examples?: Array<{ title: string; problems: string[] }>;
+  /** Texts that need a value a use may leave out (A4 review S2), one per text and field, with the examples that give none. */
+  optional?: OptionalValueStanding[];
   /** Parts with an id that send an action no declaration of the draft's state claims (the governed attachment's rule). */
   undeclared: Array<{ kind: "button" | "confirmation"; label: string }>;
   /** Parts with an action declared on them that nothing sends as the draft is drawn. */
@@ -145,6 +159,18 @@ export interface ConversionDraftStanding {
   carried: string[];
   /** The governed attachment's verdict on the draft's state (bindings.ts `attach`). */
   attach: { ok: true } | { ok: false; reason: string };
+}
+
+/** One declared data field as a draft stands (data-fields.ts `dataFieldStanding`). */
+export interface DataFieldStanding {
+  name: string;
+  kind: "text" | "number" | "boolean" | "list" | "other";
+  /** Whether anything reads it: what an element shows, a repeat, when a state is shown, or what an action sends. */
+  used: boolean;
+  /** A list: whether an element is repeated for each of its items. */
+  repeated?: boolean;
+  /** A list that is repeated: the fields of its items that nothing reads. */
+  unread?: string[];
 }
 
 /**
@@ -287,20 +313,30 @@ const holdsControl = (n: Json): boolean => walk(n).some((s) => s.node.component 
 function rowsOf(sites: readonly Site[]): ConversionReport["rows"] {
   const out: ConversionReport["rows"] = [];
   for (const { node } of sites) {
-    const counted = new Map<string, { component: string; count: number }>();
+    const counted = new Map<string, { component: string; count: number; texts: Set<string> }>();
     for (const c of childrenOf(node)) {
       if (childrenOf(c).length === 0 || holdsControl(c)) continue;
       const shape = shapeOf(c);
-      const seen = counted.get(shape);
-      if (seen) seen.count += 1;
-      else counted.set(shape, { component: String(c.component), count: 1 });
+      const seen = counted.get(shape) ?? { component: String(c.component), count: 0, texts: new Set<string>() };
+      seen.count += 1;
+      for (const s of walk(c)) if (s.node.text !== undefined) seen.texts.add(String(s.node.component));
+      counted.set(shape, seen);
     }
-    for (const g of counted.values()) if (g.count >= 2) out.push({ ...g, where: "layout" });
+    for (const g of counted.values()) if (g.count >= 2) out.push({ component: g.component, count: g.count, where: "layout", texts: [...g.texts].sort() });
     for (const value of Object.values((node.props ?? {}) as Json)) {
       if (Array.isArray(value) && value.length >= 2 && value.every((v) => v && typeof v === "object" && !Array.isArray(v))) out.push({ component: String(node.component), count: value.length, where: "value" });
     }
   }
   return out;
+}
+
+/**
+ * The rows a draft's own templates still write one by one, in every state (A4). Read from the template, not from what
+ * an example draws: an element repeated for each item of a list is one row written once, however many items are drawn,
+ * and what is inside a repeat or a condition is not counted.
+ */
+export function templateRows(c: CompositionDefinition): ConversionReport["rows"] {
+  return c.states.flatMap((s) => (isNode(s.template) ? rowsOf(walk(s.template as unknown as Json)) : []));
 }
 
 /** What a part without an id is called from the action its emission sends: the part itself, else the words that named it. */
@@ -438,6 +474,104 @@ const ACTION_REFUSAL = /does not declare|expected exactly one dispatching compon
 /** "it" or "them", "is" or "are": the pronoun and verb for one or several things named. */
 const them = (n: number) => (n === 1 ? { it: "it", is: "is", has: "has", own: "its" } : { it: "them", is: "are", has: "have", own: "their" });
 
+/** "customerName" -> "Customer name": a declared field as a designer reads it, wherever it is named. */
+export const dataFieldWords = (name: string): string => {
+  const w = name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_.-]+/g, " ").toLowerCase();
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
+
+/**
+ * A text that shows a value a use may leave out, where nothing in its state or template ensures it is there (A4 review
+ * S2; data-fields.ts `optionalValueUses`). The field is optional in its declaration; this use of it is not: the
+ * expander refuses a join with a part that evaluates to nothing, so the surface cannot be drawn without the value.
+ */
+export interface OptionalValueStanding {
+  path: string;
+  field: string;
+  item?: string;
+  /** Where the text is, in the caller's words ("the text of the text “title”"). */
+  where: string;
+  /** "joined": with other text; "number": a number shown as text; "alone": a join of this one part. */
+  use: "joined" | "number" | "alone";
+  /** The examples that give no value for it, so cannot be drawn. */
+  missingIn: string[];
+}
+
+/** "“Subtitle”", "“Selection name”", "“Note” of each item of “Rooms”". */
+export function optionalValueName(o: { path: string; field: string; item?: string }): string {
+  if (o.item) return `${quoted(dataFieldWords(o.item))} of each item of ${quoted(dataFieldWords(o.field))}`;
+  const [head = "", ...rest] = o.path.split(".");
+  return quoted([dataFieldWords(head), ...rest.map((r) => dataFieldWords(r).toLowerCase())].join(" "));
+}
+
+const OPTIONAL_USE: Record<OptionalValueStanding["use"], string> = { joined: "joins it with other text", number: "shows it as a number", alone: "joins it into its text" };
+
+/** Optional in the declaration, needed by this use: "“Subtitle” is optional, but ‹where› joins it with other text, so it needs a value to be drawn". */
+export function optionalValueWhy(o: Pick<OptionalValueStanding, "path" | "field" | "item" | "where" | "use">): string {
+  return `${optionalValueName(o)} is optional, but ${o.where} ${OPTIONAL_USE[o.use]}, so it needs a value to be drawn`;
+}
+
+/** The one line a draft without data fields gets: its text is fixed, and where a data field is added. Guidance only. */
+export const CONVERSION_NO_DATA = "Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.";
+
+/**
+ * What a draft's data fields leave to author, field by field, and what its examples leave for the checks. Read from the
+ * definition alone, so it holds for a draft of any number of states.
+ */
+export function dataWords(standing: Pick<ConversionDraftStanding, "fields" | "dangling" | "examples" | "optional">): { authoring: string[]; approval: string[] } {
+  const authoring: string[] = [];
+  if (standing.fields.length === 0) authoring.push(CONVERSION_NO_DATA);
+  for (const f of standing.fields) {
+    const name = quoted(dataFieldWords(f.name));
+    if (f.kind === "list") {
+      if (!f.repeated) authoring.push(`The list ${name} does not repeat anything yet. Select one row, choose “Repeat for each item”, then choose the item’s fields for the row’s text.`);
+      else if ((f.unread ?? []).length > 0) {
+        const t = them(f.unread!.length);
+        authoring.push(`Nothing reads ${listed(f.unread!.map((u) => quoted(dataFieldWords(u))))} of each item of ${name} yet. Choose ${t.it} for text inside the repeated row, or leave ${t.it} if ${f.unread!.length === 1 ? "it is" : "they are"} not meant to be shown.`);
+      }
+    } else if (!f.used) {
+      if (f.kind === "boolean") authoring.push(`The data field ${name} is true or false, and nothing uses it yet. Text cannot show it; an action can send it, under “When pressed”.`);
+      else if (f.kind === "other") authoring.push(`The data field ${name} is not used anywhere yet.`);
+      else authoring.push(`The data field ${name} is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.`);
+    }
+  }
+  for (const d of standing.dangling ?? []) authoring.push(`${d.where.charAt(0).toUpperCase()}${d.where.slice(1)} reads ${quoted(d.path)}, which this draft does not declare, so nothing is shown there. Add the data field, or choose other text for it.`);
+  const approval = (standing.examples ?? []).map((e) => `The example ${quoted(e.title)} does not fit the data fields: ${e.problems.join("; ")}. Set its values in Examples; its checks cannot pass until they fit.`);
+  // A4 review S2: optional in the declaration, needed by this text. Where an example is refused for it, its checks cannot
+  // pass (said with them); otherwise a use that draws the text without one would be refused (said as authoring, and not
+  // of any example: one may draw without it, where the text is not drawn; the corrections review's SF1).
+  const said = new Set<string>();
+  for (const o of standing.optional ?? []) {
+    const why = optionalValueWhy(o);
+    const n = o.missingIn.length;
+    const line =
+      n === 0
+        ? `${why}. A use that draws that text without a value is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`
+        : `The ${n === 1 ? "example" : "examples"} ${listed(o.missingIn.map(quoted))} ${n === 1 ? "gives" : "give"} no value for ${optionalValueName(o)}, so ${n === 1 ? "it" : "they"} cannot be drawn. ${why}. Supply a value in ${n === 1 ? "that example" : "those examples"}, or change how the text uses this field under “What it shows”.`;
+    if (said.has(line)) continue;
+    said.add(line);
+    (n === 0 ? authoring : approval).push(line);
+  }
+  return { authoring, approval };
+}
+
+/** Rows written one by one, with what can be done about them today: never a promise the editor cannot keep. */
+function rowWords(rows: ConversionReport["rows"]): string[] {
+  const out: string[] = [];
+  const layout = rows.filter((r) => r.where === "layout");
+  const free = layout.filter((r) => !(r.fixedText ?? []).length);
+  const fixed = layout.filter((r) => (r.fixedText ?? []).length > 0);
+  const said = (rs: typeof layout) => listed(rs.map((r) => count(r.count, humanize(r.component))));
+  if (free.length > 0) out.push(`Rows drawn one by one: ${said(free)}. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows.`);
+  if (fixed.length > 0) {
+    const parts = [...new Set(fixed.flatMap((r) => r.fixedText!))].map((c) => `${humanize(c)}s`);
+    out.push(`Rows drawn one by one: ${said(fixed)}. A row can be repeated for each item of a List data field, but the words of its ${listed(parts)} cannot be chosen from data in Compositions yet, so every repeated row would show the same words there.`);
+  }
+  const value = rows.filter((r) => r.where === "value");
+  if (value.length > 0) out.push(`Rows written into a value: ${listed(value.map((r) => `${count(r.count, "row")} in a ${humanize(r.component)}`))}. They are that part’s own value, and cannot be repeated for each item of a list yet.`);
+  return out;
+}
+
 /**
  * The report in a designer's words, in the groups the dialog and the draft's Inspector show: what carried over, what is
  * drawn but not sent, what is left to author, what is drawn as a wireframe, what stands before checks and approval, and
@@ -447,8 +581,12 @@ const them = (n: number) => (n === 1 ? { it: "it", is: "is", has: "has", own: "i
  * actions and typed fields are the report's, and what is undeclared, unsent or not carried is said one by one. A line
  * goes only when what it names is true of the draft no longer.
  *
- * Until data fields can be added to a draft (A4), the report says the text is fixed and that a draft cannot be given
- * data fields yet: it never sends a designer to bind or repeat what cannot be bound or repeated today.
+ * Data fields (A4). A draft with none is told that its text is fixed and where a data field is added; that line is
+ * guidance, and text meant to stay the same needs nothing. With fields declared, each is read on its own: a field
+ * nothing reads is named until something does, a list until something is repeated for it, and a repeated list's item
+ * fields until something reads them. Declaring one field resolves nothing about another. An example whose values do not
+ * fit the declared fields is a matter for the checks, and is said with them. A text that needs a value its field's
+ * declaration lets a use leave out is said with the examples that give none (checks), or as authoring where all give one.
  */
 export function conversionWords(report: ConversionReport, options: { draft?: ConversionDraftStanding } = {}): ConversionWords {
   const draft = options.draft;
@@ -462,11 +600,8 @@ export function conversionWords(report: ConversionReport, options: { draft?: Con
 
   const notSent = report.notSent.map((c) => `${quoted(c.label)} (${NOT_SENT[c.component]?.what ?? humanize(c.component)}): ${c.value} is not sent.${c.typedInputLater ? " A text field from this design system cannot take typed input in a composition yet." : ""}`);
 
-  const authoring = draft?.hasData ? [] : ["Every text is fixed. Letting an agent fill it needs data fields, and a draft cannot be given data fields yet."];
-  if (report.rows.length > 0) {
-    const rows = report.rows.map((r) => (r.where === "layout" ? count(r.count, humanize(r.component)) : `${count(r.count, "row")} written into a ${humanize(r.component)}`));
-    authoring.push(`Rows drawn one by one: ${listed(rows)}. Repeating them for each item needs a list data field, and a draft cannot be given data fields yet.`);
-  }
+  const data = dataWords(draft ?? { fields: [] });
+  const authoring = [...data.authoring, ...rowWords(report.rows)];
   const without = (kind: "button" | "confirmation" | "other") => report.undeclared.filter((u) => u.kind === kind).map((u) => quoted(u.label));
   const buttons = without("button");
   if (buttons.length === 1) authoring.push(`A button without an id: ${buttons[0]}. Give it an id in Compositions, then declare its action.`);
@@ -504,6 +639,7 @@ export function conversionWords(report: ConversionReport, options: { draft?: Con
 
   // Said when it is made; a draft read later is already a draft, and its Inspector says so itself.
   const approval = draft ? [] : ["It is a draft, version 1. Nothing is approved by making it, and no approval or publication status comes from the screen."];
+  approval.push(...data.approval);
   if (draft ? !draft.attach.ok : !report.checksCanPass) approval.push(!draft || draft.attach.ok || ACTION_REFUSAL.test(draft.attach.reason) ? CONVERSION_CHECKS_FAIL : CHECKS_FAIL_OTHER);
 
   const agents: string[] = [];

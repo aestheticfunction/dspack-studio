@@ -1,0 +1,46 @@
+Default artifact at b6c6652 against main afe90c1 (built here, in two directories)
+
+files: 30
+identical path and bytes: 22
+revised only:
+  ./404.html
+  ./_next/static/VoeWU83p9KJv4y3SaKcSR/_buildManifest.js
+  ./_next/static/VoeWU83p9KJv4y3SaKcSR/_ssgManifest.js
+  ./_next/static/chunks/app/layout-b8059a518dff7269.js
+  ./_next/static/chunks/app/page-9ad307994238a12a.js
+  ./_next/static/chunks/main-app-205aeecfb4da8015.js
+  ./index.html
+  ./index.txt
+main only:
+  ./404.html
+  ./_next/static/chunks/app/layout-eed28328284515c6.js
+  ./_next/static/chunks/app/page-7a5cff89aa6aebad.js
+  ./_next/static/chunks/main-app-7ef770f66c60a6a9.js
+  ./_next/static/d5PL0d1SohYBNVveDQRGD/_buildManifest.js
+  ./_next/static/d5PL0d1SohYBNVveDQRGD/_ssgManifest.js
+  ./index.html
+  ./index.txt
+
+The three entry chunks at b6c6652 have the same content-hashed names as the reviewed head 7699d70 built in the same directory
+(app/page-9ad307994238a12a.js, app/layout-b8059a518dff7269.js, main-app-205aeecfb4da8015.js; see the original review's artifact-isolation.txt),
+so the corrections change nothing in the default artifact. Against main, built in another directory, those three differ in webpack module ids only.
+
+A3 and corrections strings in the default artifact (files containing each):
+  0 :: loader-json
+  0 :: composition from this screen
+  0 :: bw-make-composition
+  0 :: bw-convert
+  0 :: conversion-made-from
+  0 :: As kept from Build
+  0 :: From a screen
+  0 :: is not sent
+  0 :: Left for you to author
+  0 :: Make the draft
+  0 :: conversions
+  0 :: Checks and approval
+  0 :: When agents use it
+  0 :: approve-authoring-left
+  0 :: names another project
+  0 :: declares no data fields either
+  0 :: Tabs give each tab
+  0 :: experimental.workspace

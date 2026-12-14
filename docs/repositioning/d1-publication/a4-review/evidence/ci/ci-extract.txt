@@ -1,0 +1,74 @@
+# CI run 49161982038 (pull_request, head c9d4073f910fb13a3299f77beac3c3428a368535, attempt 1)
+# Logs fetched by the reviewer with gh api .../actions/jobs/{id}/logs on 2026-12-13; ANSI codes stripped.
+# sha256 of the fetched logs:
+3111166db8f74a07d6f41ea806364a9e09bbc8d1a2d262203c0b6273b6d7c63a  protocol-p0.log
+6f8ac6e10dfa21dd03edad32d09ffe9b4e4682f8ec2f8bba35be42d481d353d9  test.log
+
+## protocol-p0 (job 151232775944)
+catalog-schema: controls ok; n/a 2, pass 2
+spec-runner: controls ok; fail 65, pass 80
+python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+web-core: controls ok; pass 59
+dart-a2ui-lint: controls ok; pass 6
+mcp-transport: controls ok; pass 48
+A2UI P0 conformance at upstream 36725eee042d
+  catalog-schema: controls ok; conformance: pass 2, n/a 2
+  spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+  python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+  web-core: controls ok; conformance: pass 59
+  dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+  mcp-transport: controls ok; conformance: pass 48
+since the historical baseline baseline.json: 99 rows changed
+since the historical baseline baseline.p1a.json: 64 rows changed
+since the historical baseline baseline.p1b.json: 34 rows changed
+baseline unchanged
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+
+## test (job 151232776189): suite totals
+2026-12-13T20:49:37.4118461Z packages/a2ui-versions test:       Tests  2 passed (2)
+2026-12-13T20:49:39.9647720Z packages/contracts test:       Tests  2 passed (2)
+2026-12-13T20:49:40.1701028Z packages/agui-bridge test:       Tests  10 passed (10)
+2026-12-13T20:49:40.7728066Z packages/a2ui-ingest test:       Tests  24 passed (24)
+2026-12-13T20:50:05.0209306Z packages/composer-core test:       Tests  1094 passed (1094)
+2026-12-13T20:50:09.1449527Z packages/replay test:       Tests  25 passed (25)
+2026-12-13T20:50:13.5721290Z packages/wireframe-renderers test:       Tests  11 passed (11)
+2026-12-13T20:50:15.9578037Z packages/shadcn-renderers test:       Tests  107 passed (107)
+2026-12-13T20:50:54.9788895Z packages/worker-runtime test:       Tests  19 passed (19)
+2026-12-13T20:51:17.9400881Z packages/block-bench test:       Tests  305 passed (305)
+2026-12-13T20:52:05.7054959Z apps/authority test:       Tests  421 passed | 3 skipped (424)
+2026-12-13T20:52:07.0080609Z packages/scenarios test:       Tests  5 passed (5)
+2026-12-13T20:52:08.2778687Z packages/shadcn-form-renderers test:       Tests  37 passed (37)
+2026-12-13T20:52:17.9979667Z apps/composer-runner test:       Tests  35 passed (35)
+2026-12-13T20:52:19.3987856Z apps/web test:       Tests  6 passed (6)
+2026-12-13T20:52:40.3628379Z apps/agent test:       Tests  66 passed (66)
+2026-12-13T20:53:20.9670586Z apps/composer test:       Tests  1447 passed (1447)
+2026-12-13T20:53:21.1069254Z ##[group]Run pnpm -r typecheck
+2026-12-13T20:54:43.8155197Z ##[group]Run pnpm exec playwright install --with-deps chromium
+2026-12-13T20:55:07.1330165Z       Tests  4 passed (4)
+2026-12-13T20:55:07.2562706Z ##[group]Run pnpm exec playwright test
+2026-12-13T20:56:32.0176146Z   4 skipped
+2026-12-13T20:56:32.0176450Z   109 passed (1.4m)
+2026-12-13T20:56:32.0469496Z ##[group]Run pnpm --filter composer build
+2026-12-13T20:57:13.4767260Z check-default-artifact: 30 files clean of 112 markers
+2026-12-13T20:57:13.4954830Z ##[group]Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+2026-12-13T20:58:44.3835980Z   120 passed (1.5m)
+2026-12-13T20:58:44.4158338Z ##[group]Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+2026-12-13T21:01:25.8457608Z   90 passed (2.7m)
+2026-12-13T21:01:25.8762983Z ##[group]Run pnpm --filter composer build:experimental
+2026-12-13T21:02:10.6442003Z ##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+2026-12-13T21:24:20.3738464Z   5 skipped
+2026-12-13T21:24:20.4142527Z   871 passed (22.2m)
+2026-12-13T21:24:20.4175612Z ##[group]Run pnpm --filter composer build:local
+2026-12-13T21:25:02.7041746Z ##[group]Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+2026-12-13T21:25:02.7974466Z ##[group]Run pnpm exec playwright test --config playwright.composer-local.config.ts
+2026-12-13T21:28:45.1608744Z   59 passed (3.7m)
+2026-12-13T21:28:45.1947907Z ##[group]Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+2026-12-13T21:29:41.7272320Z   10 passed (55.8s)
+
+## V5 drawing budget (overview limit 2.1, strip limit 1.35, e2e/composer-v5-drawing.spec.ts:153, unchanged by A4)
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":55.9000000001397,"overview":351.95000000006985},"20":{"strip":63.050000000046566,"overview":570.1000000000931}},"ratio":{"strip":1.1279069767422003,"overview":1.619832362551442}}

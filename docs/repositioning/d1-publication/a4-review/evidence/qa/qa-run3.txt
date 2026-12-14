@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/a4-review-qa.spec.ts:437:3 › A4 independent review QA › QA6: a row whose button has a declared action
+  1 passed (5.3s)

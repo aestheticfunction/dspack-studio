@@ -1,0 +1,38 @@
+Locks and toolchain at the candidate 53ac540, against main 3f1bc85 (git diff --stat; empty means unchanged)
+packages/composer-core/src/compositions/load.ts:           unchanged
+packages/composer-core/src/compositions/schema.ts:         unchanged
+packages/composer-core/src/compositions/governance.ts:     unchanged
+packages/composer-core/src/blocks:                         unchanged
+apps/authority:                                            unchanged
+pnpm-lock.yaml:                                            unchanged
+.github:                                                   unchanged
+docs/repositioning/protocol-check:                          unchanged (0 diff lines)
+apps/authority/prepared-gates.lock.json:                    unchanged (0 diff lines)
+packages/worker-runtime/prepared-gates.lock.json:           unchanged (0 diff lines)
+package manifests (package.json) changed since main: 0
+JSON files changed outside docs/: 0
+files changed between the reviewed head c9d4073 and 53ac540, outside docs/ and e2e/:
+  apps/composer/experimental/workspace/content-editor.tsx
+  apps/composer/experimental/workspace/conversion.ts
+  apps/composer/experimental/workspace/data-fields-panel.tsx
+  apps/composer/experimental/workspace/data-fields.test.ts
+  apps/composer/experimental/workspace/data-fields.ts
+  apps/composer/experimental/workspace/element-inspector.tsx
+  apps/composer/experimental/workspace/library.tsx
+  apps/composer/experimental/workspace/template-editing.ts
+  packages/composer-core/src/compositions/conversion.ts
+  packages/composer-core/src/compositions/data-fields.test.ts
+  packages/composer-core/src/compositions/data-fields.ts
+COMPOSITIONS_RUNTIME_VERSION: COMPOSITIONS_RUNTIME_VERSION = "r1a-3"
+resolved (realpath of each package's node_modules link, the lockfile unchanged):
+  packages/composer-core -> dspack-emit 0.10.0, dspack-gen 0.7.1
+  apps/composer          -> dspack-emit 0.10.0, dspack-gen 0.7.1
+  packages/block-bench   -> dspack-emit 0.10.0, dspack-gen 0.7.1
+  (the pnpm store also holds older dspack-emit 0.7.0 and dspack-gen 0.6.0 entries from the unchanged lockfile; none of the packages above resolves to them)
+declared in manifests:
+  "@aestheticfunction/dspack-emit": "^0.10.0"
+  "@aestheticfunction/dspack-gen": "0.7.1"
+  "@aestheticfunction/dspack-gen": "^0.7.1"
+V5 performance budget limits (unchanged): LIMIT = { strip: 1.35, overview: 2.1 }
+
+Reviewer's probe error, corrected here: a first extraction of the generator version from the pnpm store directory name printed 3.25.76 (the zod peer suffix), not the package version.

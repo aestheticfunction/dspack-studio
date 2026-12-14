@@ -7,7 +7,7 @@
  * as everything else) and invalidates the draft's checks. Technical detail stays one disclosure deeper.
  */
 import { useEffect, useId, useState, type ReactNode } from "react";
-import type { CompositionDefinition, InputSpec, PayloadValue, StructureNode } from "@dspack-studio/composer-core/compositions";
+import { repeatableLists, type CompositionDefinition, type InputSpec, type PayloadValue, type StructureNode } from "@dspack-studio/composer-core/compositions";
 import type { Edit } from "./editors";
 import {
   actionProblem,
@@ -27,6 +27,7 @@ import {
 } from "./interaction";
 import { describeTemplateValue, elementName, elementSummary } from "./structure-panel";
 import { ContentEditor, EditResult, IdentityEditor, type ContentApi } from "./content-editor";
+import { stopRepeatingIn } from "./data-fields";
 
 type Json = Record<string, any>;
 
@@ -154,6 +155,13 @@ export function ElementInspector({
             </>
           ) : null}
           <strong>Changes here apply to every {words(loop.as).toLowerCase()}.</strong>
+          {editable && content ? ` Its text can show each ${words(loop.as).toLowerCase()}’s own fields: choose them under “What it shows”.` : ""}
+        </p>
+      )}
+      {/* A4 review O3: a repeat is stopped with the controls that exist, without losing what is repeated. */}
+      {loop && editable && (
+        <p className="cl-dim" data-testid="element-stop-repeating">
+          {stopRepeatingIn(words(loop.as).toLowerCase())}
         </p>
       )}
       {onCanvas === 0 && node.kind === "element" && (
@@ -182,6 +190,8 @@ export function ElementInspector({
           </Group>
         )
       )}
+
+      {editable && content?.repeat && node.kind === "element" && trail.length > 1 && !loop && <RepeatControl definition={definition} node={node} repeat={content.repeat} />}
 
       {editable && content && node.kind === "element" && (
         <Group title="Identity">
@@ -249,6 +259,67 @@ export function ElementInspector({
         {role.kind === "action" && role.action && <pre className="cl-pre">{JSON.stringify(role.action, null, 2)}</pre>}
       </details>
     </div>
+  );
+}
+
+/**
+ * A4: "Repeat for each item": the selected element is drawn once for each item of a declared list, and its text can
+ * then show each item's fields. The element itself is kept as it is; a refusal says why and changes nothing.
+ */
+function RepeatControl({ definition, node, repeat }: { definition: CompositionDefinition; node: StructureNode; repeat: (list: string) => Promise<string | null> }) {
+  const id = useId();
+  const lists = repeatableLists(definition);
+  const [list, setList] = useState(String(lists[0]?.name ?? ""));
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const chosen = lists.some((l) => l.name === list) ? list : String(lists[0]?.name ?? "");
+  return (
+    <Group title="Repeat for each item">
+      <div className="cl-repeat" data-testid="repeat-control">
+        {lists.length === 0 ? (
+          <p className="cl-dim" data-testid="repeat-no-lists">
+            To draw this {words(node.component ?? "element").toLowerCase()} once for each item of a list, first add a data field that holds a List of items, under Details, “Data fields”.
+          </p>
+        ) : (
+          <>
+            <p className="cl-dim">Draws this {words(node.component ?? "element").toLowerCase()} once for each item of a list, as it is designed here. Its text can then show each item’s fields.</p>
+            <div className="cl-repeat__row">
+              <div className="cl-field">
+                <label className="cl-field__label" htmlFor={id}>
+                  Repeat for each item in
+                </label>
+                <select id={id} className="af-select cl-input" value={chosen} onChange={(e) => (setError(null), setList(e.target.value))} data-testid="repeat-list">
+                  {lists.map((l) => (
+                    <option key={String(l.name)} value={String(l.name)}>
+                      {words(String(l.name))}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <button
+                type="button"
+                className="cl-tool cl-tool--primary"
+                disabled={busy}
+                aria-describedby={error ? `${id}-error` : undefined}
+                onClick={async () => {
+                  setBusy(true);
+                  setError(await repeat(chosen));
+                  setBusy(false);
+                }}
+                data-testid="repeat-apply"
+              >
+                Repeat
+              </button>
+            </div>
+            {error && (
+              <p className="cl-field__error" role="alert" id={`${id}-error`} data-testid="repeat-error">
+                Not repeated: {error}
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </Group>
   );
 }
 

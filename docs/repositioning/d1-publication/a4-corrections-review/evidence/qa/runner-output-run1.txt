@@ -1,0 +1,88 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [composer-experimental] › e2e/a4-corr-qa.spec.ts:266:3 › A4 corrections review QA › CQ1 S2: declaration hint, note before Apply, canvas, Checks, list, then a value
+  1) [composer-experimental] › e2e/a4-corr-qa.spec.ts:266:3 › A4 corrections review QA › CQ1 S2: declaration hint, note before Apply, canvas, Checks, list, then a value 
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Test timeout of 300000ms exceeded.
+    Call log:
+      - waiting for getByTestId('content-text-apply')
+        - locator resolved to <button class="cl-tool cl-tool--primary" data-testid="content-text-apply">Apply</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        571 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      292 |     note("CQ1.nothing-written-before-apply", (await everything(page)) === beforeBind);
+      293 |     await shot(page, "cq1-02-note-before-apply", page.getByTestId("element-inspector"));
+    > 294 |     await page.getByTestId("content-text-apply").click();
+          |                                                  ^
+      295 |     await expect(page.getByTestId("content-applied")).toBeVisible();
+      296 |     note("CQ1.applied-message", await text(page.getByTestId("content-applied")));
+      297 |     await expect(page.getByTestId("refusal-missing-value")).toBeVisible({ timeout: 30_000 });
+        at /tmp/claude-0/s/411229861748/scratchpad/cand/e2e/a4-corr-qa.spec.ts:294:50
+
+    Error Context: test-results/a4-corr-qa-A4-corrections--97b5a-as-Checks-list-then-a-value-composer-experimental/error-context.md
+
+
+[2/10] [composer-experimental] › e2e/a4-corr-qa.spec.ts:325:3 › A4 corrections review QA › CQ2 S1: the row and the button are refused, records unchanged
+[3/10] [composer-experimental] › e2e/a4-corr-qa.spec.ts:354:3 › A4 corrections review QA › CQ3 O3: the words, then the path after a reload, and the list removed
+[4/10] [composer-experimental] › e2e/a4-corr-qa.spec.ts:420:3 › A4 corrections review QA › CQ4 O4: the clarification, empty/closed/applied/unfinished, cancel, approve
+[5/10] [composer-experimental] › e2e/a4-corr-qa.spec.ts:495:3 › A4 corrections review QA › CQ5 phone and keyboard: 390 and 360
+[6/10] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa.spec.ts:266:3 › A4 corrections review QA › CQ1 S2: declaration hint, note before Apply, canvas, Checks, list, then a value
+  2) [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa.spec.ts:266:3 › A4 corrections review QA › CQ1 S2: declaration hint, note before Apply, canvas, Checks, list, then a value 
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Test timeout of 300000ms exceeded.
+    Call log:
+      - waiting for getByTestId('content-text-apply')
+        - locator resolved to <button class="cl-tool cl-tool--primary" data-testid="content-text-apply">Apply</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        572 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      292 |     note("CQ1.nothing-written-before-apply", (await everything(page)) === beforeBind);
+      293 |     await shot(page, "cq1-02-note-before-apply", page.getByTestId("element-inspector"));
+    > 294 |     await page.getByTestId("content-text-apply").click();
+          |                                                  ^
+      295 |     await expect(page.getByTestId("content-applied")).toBeVisible();
+      296 |     note("CQ1.applied-message", await text(page.getByTestId("content-applied")));
+      297 |     await expect(page.getByTestId("refusal-missing-value")).toBeVisible({ timeout: 30_000 });
+        at /tmp/claude-0/s/411229861748/scratchpad/cand/e2e/a4-corr-qa.spec.ts:294:50
+
+    Error Context: test-results/a4-corr-qa-A4-corrections--97b5a-as-Checks-list-then-a-value-composer-experimental-a2ui-1-0/error-context.md
+
+
+[7/10] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa.spec.ts:325:3 › A4 corrections review QA › CQ2 S1: the row and the button are refused, records unchanged
+[8/10] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa.spec.ts:354:3 › A4 corrections review QA › CQ3 O3: the words, then the path after a reload, and the list removed
+[9/10] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa.spec.ts:420:3 › A4 corrections review QA › CQ4 O4: the clarification, empty/closed/applied/unfinished, cancel, approve
+[10/10] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa.spec.ts:495:3 › A4 corrections review QA › CQ5 phone and keyboard: 390 and 360
+  2 failed
+    [composer-experimental] › e2e/a4-corr-qa.spec.ts:266:3 › A4 corrections review QA › CQ1 S2: declaration hint, note before Apply, canvas, Checks, list, then a value 
+    [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa.spec.ts:266:3 › A4 corrections review QA › CQ1 S2: declaration hint, note before Apply, canvas, Checks, list, then a value 
+  2 skipped
+  6 passed (10.8m)

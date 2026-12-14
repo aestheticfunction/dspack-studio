@@ -63,6 +63,8 @@ import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadL
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { A2UI_VERSION_KEY, conversionNeeds, conversionOf } from "./conversion";
 import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
+import { DATA_FIELDS_CSS, DataFieldsEditor, type DataEdit } from "./data-fields-panel";
+import { fieldLabel, missingValueSaid } from "./data-fields";
 import { skipSentence } from "./sample-world";
 import { approveVersion, createDraft, discardDraftVersion, editDraft, plainDataReason, promoteBlockDraft } from "./authoring";
 import { AcceptedList, BlockList, mapEdit, PromotionDetails, removeEdit } from "./promotion-panel";
@@ -82,11 +84,11 @@ import { Icon } from "./icons";
 import { checksClauseOf, standingOf as standingFor, versionStatus, type DraftFacts, type VersionFacts } from "./version-status";
 import { MoreTools, VersionMenu, type VersionAction } from "./version-menu";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
-import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
+import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, optionalNote, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
 import { FromBlockEmpty, NewCompositionDialog } from "./new-composition-form";
 import { CompositionGallery } from "./gallery-view";
-import { promotionIssues, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
+import { promotionIssues, repeatElement, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
 import { actionDiagnostic } from "./action-diagnostic";
@@ -423,6 +425,8 @@ export function LibraryWorkspace({
   // The approval dialog (D1.1a, item 9): approving a draft, or an approved version for the A2UI version in use. It
   // names that A2UI version in its title, its text and its button; focus returns to what opened it.
   const [approving, setApproving] = useState<{ kind: "draft" | "protocol"; busy: boolean } | null>(null);
+  // A4 review O4: a data field typed into the form but not added. Approval is of the stored draft: the dialog says so.
+  const [unfinishedField, setUnfinishedField] = useState(false);
   const approveOpener = useRef<HTMLElement | null>(null);
   const statusButton = useRef<HTMLButtonElement | null>(null);
   // Approval lifecycle on an approved version (decision 34): an open confirmation, and an operation in progress.
@@ -794,7 +798,7 @@ export function LibraryWorkspace({
         setShownKey(key);
         setPreviewing(true);
         setShowing(false);
-        setAnnounce(r.ok ? `Previewing ${what}, not checked yet.` : `${what} cannot be shown: ${plainRationale(r.reason) ?? r.stage}.`);
+        setAnnounce(r.ok ? `Previewing ${what}, not checked yet.` : `${what} cannot be shown: ${(r.stage === "expand" ? missingValueSaid(definition, input, r.reason)?.why : null) ?? plainRationale(r.reason) ?? r.stage}.`);
       });
       return;
     }
@@ -1896,6 +1900,18 @@ export function LibraryWorkspace({
     setEditStatus({ text: `${said} The checks need to run again.`, tone: "ok", n: Date.now() });
     return null;
   };
+  /**
+   * A4: one data-field edit (declare, remove): tried on a copy first, so a refusal is said in place and nothing
+   * changes, then applied as one edit through editDraft. Not an undo step: undo covers elements and what they do.
+   */
+  const runData: DataEdit = async (op) => {
+    const current = latestDraft();
+    if (!current || current.status !== "draft") return "Only a draft can be edited.";
+    const dry = op(structuredClone(current));
+    if (!dry.ok) return `${sentence(dry.reason)}.`;
+    const refused = await applyEdit((d) => void op(d));
+    return refused ? plainTemplateIssue(refused) : null;
+  };
   const contract = governor.contract as Json;
   const palette = paletteFor(binding.referenceId);
   /** What the insert list and its messages call a component: the Astryx names as before, the palette's own otherwise. */
@@ -1954,6 +1970,10 @@ export function LibraryWorkspace({
             setEditStatus({ text: `${label} changed. The checks need to run again.`, tone: "ok", n: Date.now() });
             return null;
           },
+          /** A4: draw the selected element once for each item of a declared list (composer-core repeatElement). */
+          repeat: (list: string) => runTemplate((d) => repeatElement(d, editState, selection.key, list), `Repeated for each item in ${fieldLabel(list)}.`),
+          /** A4 review S2: what these parts would need of a use that leaves an optional field out, before Apply. */
+          optionalNote: (field: string, value: unknown) => optionalNote(definition, editState, selection.key, field, value),
           assignId: (id: string) => runTemplate((d) => assignElementId(d, editState, selection.key, id), `It now has the id ${id}.`),
           renameId: (to: string) => {
             const from = selection.key.startsWith("#") ? selection.key.slice(1) : null;
@@ -2611,6 +2631,7 @@ export function LibraryWorkspace({
             shown={shown}
             definition={definition}
             scenario={scenario}
+            requestedState={prefs.state ?? undefined}
             outcome={outcome}
             onAction={onAction}
             catalog={governor.catalog(a2uiVersion)}
@@ -3113,16 +3134,24 @@ export function LibraryWorkspace({
             {definition.status === "draft" && (
               <p className="cl-dim cl-structure-note" data-testid="structure-note">To change, add, move or remove an element, or what a person types into it or what pressing it sends, select it on the canvas (Select) or in Structure.</p>
             )}
-            <Section title="Data it needs">
-              <ul className="cl-plain">
-                {[...definition.parameters, ...definition.data].map((p) => (
-                  <li key={String(p.name)}>
-                    <strong>{sentence(humanize(String(p.name)))}</strong>: {typeLabel(p as Json)}
-                    {(p as Json).required ? "" : ", optional"}
-                  </li>
-                ))}
-              </ul>
-            </Section>
+            {definition.status === "draft" ? (
+              <div id="cl-data-fields-section">
+                <Section title="Data fields">
+                  <DataFieldsEditor key={`${key}-data`} definition={definition} edit={runData} select={(k) => selectElement(k)} onUnfinished={setUnfinishedField} />
+                </Section>
+              </div>
+            ) : (
+              <Section title="Data it needs">
+                <ul className="cl-plain">
+                  {[...definition.parameters, ...definition.data].map((p) => (
+                    <li key={String(p.name)}>
+                      <strong>{sentence(humanize(String(p.name)))}</strong>: {typeLabel(p as Json)}
+                      {(p as Json).required ? "" : ", optional"}
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
             <Section title="States">
               <div id="cl-states-section" />
               <StatesEditor
@@ -3258,7 +3287,10 @@ export function LibraryWorkspace({
                           {!s.matches && definition.status === "draft" && checkCurrent && (
                             <>
                               <span className="cl-check-why" data-testid={`check-why-${s.id}`}>
-                                {whatToDo(s, ruleText)}
+                                {whatToDo(s, ruleText, (() => {
+                                  const example = definition.scenarios.find((x) => x.id === s.id);
+                                  return s.stage === "expand" && example ? missingValueSaid(definition, { data: (example.data ?? {}) as Json, ...(example.state ? { state: example.state } : {}) }, String(s.reason ?? ""))?.checks : null;
+                                })())}
                               </span>
                               <button className="cl-tool cl-check-edit" onClick={() => editExample(s.id)} data-testid={`edit-example-${s.id}`}>
                                 Edit this example
@@ -3678,6 +3710,7 @@ export function LibraryWorkspace({
           consequential={definition.actions.some((a) => a.consequential)}
           // A3 (the review's N1): a draft made from a screen whose report still lists something to author. Said, never a gate.
           authoringLeft={approving.kind === "draft" && !!conversion && (conversionNeeds(governor, definition, new Set(wireframedNames(binding.referenceId, governor.catalog(governor.messageVersion))))?.authoring.length ?? 0) > 0}
+          unfinishedField={approving.kind === "draft" && unfinishedField}
           busy={approving.busy}
           approve={() => void confirmApprove()}
           cancel={closeApprove}
@@ -3769,7 +3802,10 @@ function CanvasBody({
   selection,
   openRestore,
   restoredElsewhere,
+  requestedState,
 }: {
+  /** The state asked for on the canvas, if any: the state an expander's refusal is read in (A4 review S2). */
+  requestedState?: string;
   /** D1.3a: the design system the context is bound to; its registry and canvas scope draw the instance. */
   reference: "astryx" | "shadcn";
   /** For a version whose approval is withdrawn: open its restore confirmation in the inspector. */
@@ -3827,6 +3863,7 @@ function CanvasBody({
 
   const refusal = shown.refusal as Json;
   const rule = refusal.failures?.[0]?.rule as string | undefined;
+  const missing = refusal.stage === "expand" && scenario ? missingValueSaid(definition, { data: (scenario.data ?? {}) as Json, ...(requestedState ? { state: requestedState } : {}) }, String(refusal.reason)) : null;
   const technical = (
     <details className="cl-tech cl-tech--inline">
       <summary>Technical details</summary>
@@ -3914,6 +3951,25 @@ function CanvasBody({
     ) : (
       <p>What you can do: choose another example, or create a draft to change this one.</p>
     );
+  } else if (refusal.stage === "expand" && missing) {
+    // A4 review S2: the expander refused a join with a part this example gives no value for. Not a design rule: the
+    // field is optional in its declaration, and this text needs it. Said with the field and the text.
+    title = "Not shown: this text needs a value the example does not give";
+    body = (
+      <p className="cl-refusal__lead" data-testid="refusal-missing-value">
+        {missing.why}. This example gives none.
+      </p>
+    );
+    next = editExample ? (
+      <>
+        <p>What you can do: supply a value in this example, or change how the text uses this field under “What it shows”.</p>
+        <button className="cl-tool" onClick={editExample} data-testid="refusal-edit-example">
+          Edit this example
+        </button>
+      </>
+    ) : (
+      <p>What you can do: choose another example, or create a draft to change this one.</p>
+    );
   } else {
     // A rule judges what is drawn: the structure and the data together. A blank D1.3a draft is refused for what its
     // structure lacks, which no change to its data can supply.
@@ -3949,12 +4005,13 @@ function CanvasBody({
   );
 }
 
-/** What a designer can do about an example that did not behave as expected (A3). */
-function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refusedBy?: string; stage?: string; rules?: string[]; reason?: string }, ruleText: (rule: string | undefined) => { lead: string | null }): string {
+/** What a designer can do about an example that did not behave as expected (A3). `missing`: A4 review S2's words, where the expander refused a join for a value the example does not give. */
+function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refusedBy?: string; stage?: string; rules?: string[]; reason?: string }, ruleText: (rule: string | undefined) => { lead: string | null }, missing?: string | null): string {
   const rule = s.rules?.[0];
   if (s.expect === "ok") {
     if (s.stage === "data") return `Its data does not fit: ${plainDataReason(s.reason).join("; ") || "invalid data"}. Correct the data.`;
     if (s.stage === "state") return "Its state does not fit its data. Choose another state, or let the data choose it.";
+    if (s.stage === "expand" && missing) return missing;
     return `A design rule refuses it: ${ruleText(rule).lead ?? humanize(rule ?? s.stage ?? "a rule")} Add what the rule asks for in Structure, or change its data so the rule holds, or expect the rule to refuse it.`;
   }
   if (s.outcome === "ok") return `It is shown, but it should be refused${s.refusedBy ? ` by “${humanize(s.refusedBy)}”` : ""}. Change its data so the rule applies, or expect it to be shown.`;
@@ -4016,7 +4073,7 @@ function DiscardDialog({ version: v, packaged, discard, cancel }: { version: num
   );
 }
 
-function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, unfinishedField, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; unfinishedField: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -4061,6 +4118,8 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         {authoringLeft && (
           <li data-testid="approve-authoring-left">Passing checks does not mean every intended interaction is complete. Approval does not resolve the remaining authoring items or establish suitability for an agent task.</li>
         )}
+        {/* A4 review O4: approval is of the stored, checked draft; a field still in the form is not part of it. */}
+        {unfinishedField && <li data-testid="approve-unfinished-field">Only applied changes are included in this version. An unfinished data field has not been added and will not be included.</li>}
       </ul>
       <div className="cl-bar__actions">
         <button className="cl-tool cl-tool--primary" onClick={approve} disabled={busy} aria-disabled={busy || undefined} data-testid="approve-confirm-button">
@@ -4182,6 +4241,7 @@ function Frame({ layout, mode, top, open, paired = false, dest, sample, widths, 
     >
       <style>{CSS}</style>
       <style>{CONVERSION_PANEL_CSS}</style>
+      <style>{DATA_FIELDS_CSS}</style>
       {CONNECTED_CSS ? <style>{CONNECTED_CSS}</style> : null}
       {AGENTS_CSS ? <style>{AGENTS_CSS}</style> : null}
       <div className="cl-body">{children}</div>

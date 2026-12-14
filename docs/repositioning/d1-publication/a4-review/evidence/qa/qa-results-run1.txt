@@ -1,0 +1,14 @@
+0.9.1 QA1.approve-visible-while-form-open: {"visible":true,"enabled":true,"text":"Approve for A2UI 0.9.1…"}
+0.9.1 QA1.records-unchanged-by-typing: true
+0.9.1 QA1.dialog-text: Approve v1 on this device for A2UI 0.9.1? v1 becomes final: it can’t change. A further change needs a new draft. Recorded on this device only, for A2UI 0.9.1. A2UI 1.0 is approved separately. It stays in this browser, for this project. Nothing is published, and no agent gets anything. Passing checks does not mean every intended interaction is complete. Approval does not resolve the remaining authoring items or establish suitability for an agent task. Approve for A2UI 0.9.1 on this device Cancel
+0.9.1 QA1.dialog-mentions-unapplied: false
+0.9.1 QA1.form-present-under-dialog: 1
+0.9.1 QA1.after-cancel: {"form":1,"name":"Guest name","focus":"button#draft-approve:Approve for A2UI 0.9.1…"}
+0.9.1 QA1.invalid-error: Not added: “block” is a name the runtime keeps for itself; choose another.
+0.9.1 QA1.approve-while-invalid: {"visible":true,"enabled":true}
+0.9.1 QA1.after-approval: {"form":0,"approvedData":"\"data\":[]","containsGuest":false,"draftsBefore":"[[1,[]]]","draftsAfter":"[]","approvals":1}
+0.9.1 QA1b.after-declaration: {"checks":"unchecked","approve":"absent"}
+0.9.1 QA2.refusal: {"text":"“Customer name” is still used, so it was not removed. It is read by: the text of the text “heading”. Select each one and choose other text under “What it shows”. Then remove the field.","role":"alert","focus":"button#data-field-customerName-remove:Remove","inView":true}
+0.9.1 QA2.navigated: {"title":"Text: Consultation for ‹customer name›","focus":"body#:Skip to content\n.ab-leave { position: fixed; z-index: 60; to"}
+0.9.1 QA3.undo-after-reload: {"disabled":true}
+0.9.1 QA3.move-targets: ["Choose a container…","Card","  Each slot (it is here now; moves it to the end)","  Card","  Card"]

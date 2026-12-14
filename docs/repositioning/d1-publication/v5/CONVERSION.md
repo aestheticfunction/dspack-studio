@@ -3,8 +3,11 @@
 Status: **accepted as rules** by the product owner, subject to the V5 checkpoint review's seven changes (its section
 4.11), which are made below and listed in section 8, and to **two owner decisions made at A3's pre-implementation
 reconciliation, A3-I = I1 and A3-D = D1** (section 9; [../functional/A3.md](../functional/A3.md)). **Built as A3**, in
-the experimental workspace, and open for independent acceptance; section 10 says where the build made a rule more
-exact, and section 11 the owner's dispositions of the independent review, which change some of section 3's words. Its mapping is written against C5c's accepted input kinds even if it ships before
+the experimental workspace, independently accepted, merged (`3f1bc85`) and closed
+([../functional/A3.md](../functional/A3.md), section 20); not activated in production. Section 10 says where the build made a rule more
+exact, and section 11 the owner's dispositions of the independent review, which change some of section 3's words.
+**Section 12 is A4's amendment**: with data fields built, the fixed-text and rows lines of section 3 point at controls
+that exist. Its mapping is written against C5c's accepted input kinds even if it ships before
 C5c's renders, so that converted drafts never need converting again.
 
 The screen's **Reuse** section ([../v6/V6.0.md](../v6/V6.0.md), section 5) is the one place the conversion's control
@@ -234,3 +237,27 @@ section 3's table and section 9's D1 row where they differ. No rule about what i
 | **N5** | In a project's store, a conversion record naming another project is read as malformed (not shown, never a source) and refused before writing. The record's schema, digest form, storage layout and export are unchanged; portability is A6's |
 | Others | N4 and N6 corrected in the record; N3 and N7 to N9 deferred |
 
+## 12. A4's amendment: data fields exist
+
+A4 ([../functional/A4.md](../functional/A4.md)) builds data fields, bindings and "Repeat for each item" in the
+experimental workspace. The conversion itself is unchanged: what is converted, refused and declared, the record, and
+the dialog's groups are as sections 1 to 11 have them. What changes is what the report and the draft's list say about
+data, which section 3 wrote for a time when a draft could not be given a field. These supersede section 3's first two
+rows and section 9's words on them.
+
+| | As built in A4 |
+|---|---|
+| "Every text is fixed…" | "Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing." Said while the draft declares no data field. It is guidance: fixed text is allowed, and nothing asks that a text be bound |
+| Data fields, one by one | Once fields are declared, each is read on its own from the draft's references, in every state: a field nothing reads is named until something does; a list until something is repeated for it; a repeated list's item fields until something reads them. Declaring or binding one field changes no other line |
+| "Rows drawn one by one…" | Read from the draft's template as it stands, with what can be done today: "add a List data field, select one row and choose “Repeat for each item”, then remove the other rows." The line goes when the rows are no longer written one by one |
+| Rows whose words cannot be bound | A shadcn/ui table's cells, head and caption are not editable as text in Compositions. For such rows the report says a row can be repeated but every repeated row would show the same words there. It does not offer the repeat as a resolution |
+| Rows written into a value | A table's row data or a select's options are that part's own value: said as such, and not repeatable yet |
+| An example that does not fit the declared fields | Under "Checks and approval", never as authoring. An example expected to be refused for its data is not named |
+| A reference to nothing declared | Named, with where it is. The editor refuses an edit that would add one; the loader's acceptance is unchanged |
+| Coverage | Actions and typed fields are still read for a one-state draft as its first example draws it (section 11, S1 and S2). For any other draft the list holds its data lines and says, in a line of its own, that its actions and typed fields are not listed there |
+| **C1** | A typed field counts as carried only when exactly one part sends the carrying action, as the governed attachment counts it. With two dispatchers it is still named as not sent |
+| An optional field a text needs (the A4 review's S2) | A text that joins an optional field with other text, or shows an optional number, needs a value to be drawn. Where an example gives none, under "Checks and approval": "The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “heading” joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”." Otherwise, as authoring, ending "A use that draws that text without a value is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value." An example is named only where its expansion was refused for that value: an example that draws without it, because the text is in a repeat over no items or a branch not taken, is not named (the A4 corrections review's SF1). Not said where a fallback, the state's guard or a condition ensures the value. Before, such a draft got only the coverage line saying it cannot be drawn as its first example gives it |
+| A row whose button has a declared action (the A4 review's S1) | The rows line is as above. Repeating such a row is refused, and since the review the refusal says only that this is not supported yet: “This element contains a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet.” It no longer sends the designer to a control that does not exist. The list does not yet say this before the designer tries; that is recorded as a limit, not changed |
+| Unchanged | Section 11's per-action and per-input lines; N1's sentence in the approval dialog; N2's two groups; the record; every refusal |
+
+The list still explains and is no authority: no check and no approval rule reads it.

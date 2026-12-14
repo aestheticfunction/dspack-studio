@@ -1,0 +1,13 @@
+Preserved original review (docs/repositioning/d1-publication/a4-review/), checked 2026-12-14T01:10:05Z
+tree of docs/repositioning/d1-publication/a4-review at c353ce7: c1a85074fe737c318ade60fd98d0044619e191b2
+tree of docs/repositioning/d1-publication/a4-review at 53ac540138005a8c097f0c2e805dbdeeef74b45c: c1a85074fe737c318ade60fd98d0044619e191b2
+tree of docs/repositioning/d1-publication/a4-review at 9e926da: c1a85074fe737c318ade60fd98d0044619e191b2
+files under docs/repositioning/d1-publication/a4-review at c353ce7: 46
+files under docs/repositioning/d1-publication/a4-review at 53ac540: 46
+byte comparison of every file, c353ce7 vs 53ac540:
+identical (mode, blob hash and path for all files)
+SHA256SUMS (at docs/repositioning/d1-publication/a4-review/evidence/SHA256SUMS) entries: 44
+sha256sum -c in the candidate checkout at 53ac540 (run from docs/repositioning/d1-publication/a4-review/evidence):
+     44 OK
+sha256sum -c on the review branch (c353ce7):
+     44 OK

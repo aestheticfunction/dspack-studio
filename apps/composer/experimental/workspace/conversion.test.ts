@@ -13,7 +13,7 @@
  */
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { evaluateEligibility } from "@dspack-studio/composer-core/authority";
-import { compositionPins, conversionDigest, conversionWords, type CompositionDefinition, type Governor } from "@dspack-studio/composer-core/compositions";
+import { compositionPins, CONVERSION_NO_DATA, conversionDigest, conversionWords, type CompositionDefinition, type Governor } from "@dspack-studio/composer-core/compositions";
 import { exampleSourceOf } from "@dspack-studio/composer-core";
 import { browserEmit } from "../../app/validation";
 import astryxContract from "../../astryx-project/astryx.dspack.json";
@@ -643,7 +643,7 @@ describe("what a converted draft still leaves to its designer, read from the dra
     for (const [system, id] of [["astryx", "ex.signup-basic"], ["shadcn", "ex.delete-project-confirmation"], ["shadcn", "ex.order-detail-summary"], ["astryx", "ex.support-ticket-triage"]] as const) {
       const { g, p, wire } = await drafted(system, id);
       const said = conversionWords(p.report);
-      expect(conversionNeeds(g, p.definition, wire), id).toEqual({ notSent: said.notSent, authoring: said.authoring, wireframe: said.wireframe, approval: said.approval.slice(1), agents: said.agents });
+      expect(conversionNeeds(g, p.definition, wire), id).toEqual({ notSent: said.notSent, authoring: said.authoring, wireframe: said.wireframe, approval: said.approval.slice(1), agents: said.agents, coverage: [] });
     }
   });
 
@@ -658,14 +658,19 @@ describe("what a converted draft still leaves to its designer, read from the dra
     expect(after.authoring.some((l) => /limited to 120 characters/.test(l))).toBe(false);
     // Only the field now carried is dropped: the other is still named (the review's S2).
     expect(after.authoring.filter((l) => l.startsWith("No action sends what is typed in"))).toEqual(["No action sends what is typed in “Email address”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent."]);
-    expect(after.authoring[0]).toMatch(/^Every text is fixed\./);
+    expect(after.authoring[0]).toMatch(/^Every text is fixed, as it was kept\./);
   });
 
-  it("says nothing this way for an approved version, or once the draft has a second state", async () => {
+  it("says nothing this way for an approved version; once the draft has a second state, lists its data only and says what it leaves out (A4)", async () => {
     const { g, p, wire } = await drafted("astryx", "ex.signup-basic");
     expect(conversionNeeds(g, { ...structuredClone(p.definition), status: "approved" } as CompositionDefinition, wire)).toBeNull();
     const two = structuredClone(p.definition);
     two.states.push({ ...structuredClone(two.states[0]!), id: "another" });
-    expect(conversionNeeds(g, two, wire)).toBeNull();
+    // A3 said nothing here. A4 reads data fields from the definition, so they are listed for any number of states; the
+    // actions and typed fields of a draft with several states are still not read, and the list says so (A3.md 20.7).
+    const n = conversionNeeds(g, two, wire)!;
+    expect(n.authoring).toEqual([CONVERSION_NO_DATA]);
+    expect(n.coverage).toEqual(["This draft has 2 states. Its data fields are read in all of them. Its actions and typed fields are not listed here once a draft has more than one state: see “What actions do” and “What a person can type”, and its Checks tab."]);
+    expect([n.notSent, n.wireframe, n.approval, n.agents]).toEqual([[], [], [], []]);
   });
 });

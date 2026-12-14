@@ -1,0 +1,22 @@
+The candidate's own browser specs at b6c6652, on its experimental artifact built here, with the candidate's experimental config (only the browser path and trace: off added). Chromium.
+
+     12 composer-experimental composer-a3-conversion.spec.ts
+      6 composer-experimental composer-a3-corrections.spec.ts
+     17 composer-experimental composer-authoring.spec.ts
+      5 composer-experimental composer-promotion.spec.ts
+     36 composer-experimental composer-v5-journeys.spec.ts
+     12 composer-experimental-a2ui-1.0 composer-a3-conversion.spec.ts
+      6 composer-experimental-a2ui-1.0 composer-a3-corrections.spec.ts
+
+  ✓  48 [composer-experimental] › e2e/composer-v5-journeys.spec.ts:726:3 › V5: progressive disclosure (section 11) › 6: a draft's ids, timing and passed checks are under Technical details; the list says nothing of checks that pass (3.6s)
+  94 passed (3.1m)
+exit 0
+
+Unit suites and builds at b6c6652:
+  core:  Test Files  53 passed (53)
+  core:       Tests  1073 passed (1073)
+  composer (incl. 17 reviewer-probe tests; the 1 failure is probe 1 PROBE 7):  Test Files  1 failed | 91 passed (92)
+  composer (incl. 17 reviewer-probe tests; the 1 failure is probe 1 PROBE 7):       Tests  1 failed | 1438 passed (1439)
+  typecheck with reviewer probes parked outside the worktree: exit 0, 0 errors (with probe 3 present it failed on the probe's own typing only)
+  default build: check-default-artifact: 30 files clean of 104 markers
+  experimental build: exit 0

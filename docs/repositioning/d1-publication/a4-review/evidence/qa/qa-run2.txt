@@ -1,0 +1,14 @@
+
+Running 8 tests using 1 worker
+
+[1/8] [composer-experimental] › e2e/a4-review-qa.spec.ts:342:3 › A4 independent review QA › QA3: repeat, reload, and stopping the repeat without losing the row
+[2/8] [composer-experimental] › e2e/a4-review-qa.spec.ts:391:3 › A4 independent review QA › QA4: 360 px and 390 px: panel, list form and refusal fit
+[3/8] [composer-experimental] › e2e/a4-review-qa.spec.ts:419:3 › A4 independent review QA › QA5: an optional field with no example value, in a sentence
+[4/8] [composer-experimental] › e2e/a4-review-qa.spec.ts:437:3 › A4 independent review QA › QA6: a row whose button has a declared action
+[5/8] [composer-experimental-a2ui-1.0] › e2e/a4-review-qa.spec.ts:342:3 › A4 independent review QA › QA3: repeat, reload, and stopping the repeat without losing the row
+[6/8] [composer-experimental-a2ui-1.0] › e2e/a4-review-qa.spec.ts:391:3 › A4 independent review QA › QA4: 360 px and 390 px: panel, list form and refusal fit
+[7/8] [composer-experimental-a2ui-1.0] › e2e/a4-review-qa.spec.ts:419:3 › A4 independent review QA › QA5: an optional field with no example value, in a sentence
+[8/8] [composer-experimental-a2ui-1.0] › e2e/a4-review-qa.spec.ts:437:3 › A4 independent review QA › QA6: a row whose button has a declared action
+  3 skipped
+  5 passed (33.3s)
+exit 0
