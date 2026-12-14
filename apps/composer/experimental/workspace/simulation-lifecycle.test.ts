@@ -136,6 +136,9 @@ function heldOps() {
       counts[op]++;
       const result = real(...a);
       if (!holding.has(op)) return result;
+      // A held call that has already failed is not an unhandled rejection while it waits: its failure is delivered,
+      // unchanged, when the test releases it.
+      result.catch(() => undefined);
       return new Promise<R>((ok, ko) => held.push({ op, release: () => void result.then(ok, ko) }));
     };
   const ops: SimulationOps = { discover: wrap("discover", (c) => discover(c)), authorizeReference: wrap("authorizeReference", authorizeReference), resolve: wrap("resolve", resolve) };
