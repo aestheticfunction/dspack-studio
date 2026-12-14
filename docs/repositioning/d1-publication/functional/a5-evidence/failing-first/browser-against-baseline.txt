@@ -1,0 +1,220 @@
+
+Running 12 tests using 2 workers
+
+  ✘   2 [composer-experimental] › e2e/composer-a5-agents.spec.ts:258:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing (18.8s)
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:258:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing (18.8s)
+  ✘   3 [composer-experimental] › e2e/composer-a5-agents.spec.ts:400:3 › A5: an own project's Agents and its governed simulation › J2: shadcn/ui, from a screen kept in Build: text and number fields, a consequential action explained as a composition alone cannot commit it (21.7s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:400:3 › A5: an own project's Agents and its governed simulation › J2: shadcn/ui, from a screen kept in Build: text and number fields, a consequential action explained as a composition alone cannot commit it (21.5s)
+  ✘   5 [composer-experimental] › e2e/composer-a5-agents.spec.ts:453:3 › A5: an own project's Agents and its governed simulation › J3: Astryx list and optional value, carried from A4: a populated list, an empty list, and a slot without the optional venue refused by the expander (20.2s)
+  ✘   6 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:453:3 › A5: an own project's Agents and its governed simulation › J3: Astryx list and optional value, carried from A4: a populated list, an empty list, and a slot without the optional venue refused by the expander (20.0s)
+  ✘   7 [composer-experimental] › e2e/composer-a5-agents.spec.ts:507:3 › A5: an own project's Agents and its governed simulation › J4: a draft, the other A2UI version, a withdrawal in another tab while the simulation is open, Ask again, and two projects kept apart (18.5s)
+  ✓   9 [composer-experimental] › e2e/composer-a5-agents.spec.ts:570:3 › A5: an own project's Agents and its governed simulation › J5: the Sample's Agents is as it was: its segments, Resolve as a local agent and Test in Playground; nothing of a project's (2.0s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:507:3 › A5: an own project's Agents and its governed simulation › J4: a draft, the other A2UI version, a withdrawal in another tab while the simulation is open, Ask again, and two projects kept apart (18.5s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:570:3 › A5: an own project's Agents and its governed simulation › J5: the Sample's Agents is as it was: its segments, Resolve as a local agent and Test in Playground; nothing of a project's (1.8s)
+  ✘  10 [composer-experimental] › e2e/composer-a5-agents.spec.ts:587:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (18.2s)
+  ✘  12 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:587:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (18.4s)
+
+
+  1) [composer-experimental] › e2e/composer-a5-agents.spec.ts:258:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:273:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-9d22d--a-press-that-sends-nothing-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a5-agents.spec.ts:400:3 › A5: an own project's Agents and its governed simulation › J2: shadcn/ui, from a screen kept in Build: text and number fields, a consequential action explained as a composition alone cannot commit it 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:433:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-91c9a-tion-alone-cannot-commit-it-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a5-agents.spec.ts:453:3 › A5: an own project's Agents and its governed simulation › J3: Astryx list and optional value, carried from A4: a populated list, an empty list, and a slot without the optional venue refused by the expander 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:477:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-45003-nue-refused-by-the-expander-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a5-agents.spec.ts:507:3 › A5: an own project's Agents and its governed simulation › J4: a draft, the other A2UI version, a withdrawal in another tab while the simulation is open, Ask again, and two projects kept apart 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:513:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-ff303-and-two-projects-kept-apart-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a5-agents.spec.ts:587:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:591:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-ce9f4-re-it-should-no-axe-finding-composer-experimental/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:258:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:273:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-9d22d--a-press-that-sends-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:400:3 › A5: an own project's Agents and its governed simulation › J2: shadcn/ui, from a screen kept in Build: text and number fields, a consequential action explained as a composition alone cannot commit it 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:433:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-91c9a-tion-alone-cannot-commit-it-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:453:3 › A5: an own project's Agents and its governed simulation › J3: Astryx list and optional value, carried from A4: a populated list, an empty list, and a slot without the optional venue refused by the expander 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:477:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-45003-nue-refused-by-the-expander-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:507:3 › A5: an own project's Agents and its governed simulation › J4: a draft, the other A2UI version, a withdrawal in another tab while the simulation is open, Ask again, and two projects kept apart 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:513:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-ff303-and-two-projects-kept-apart-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:587:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('project-agents-open-panel')
+
+
+      208 |     if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
+      209 |     await page.getByTestId("view-compositions").click();
+    > 210 |     await page.getByTestId("project-agents-open-panel").click();
+          |                                                         ^
+      211 |   }
+      212 |   await expect(page.getByTestId("agents-view")).toBeVisible();
+      213 |   await expect(page.getByTestId("discovery")).toHaveAttribute("data-generation", /\d+/);
+        at openAgents (/home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:210:57)
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:591:5
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-ce9f4-re-it-should-no-axe-finding-composer-experimental-a2ui-1-0/error-context.md
+
+  10 failed
+    [composer-experimental] › e2e/composer-a5-agents.spec.ts:258:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing 
+    [composer-experimental] › e2e/composer-a5-agents.spec.ts:400:3 › A5: an own project's Agents and its governed simulation › J2: shadcn/ui, from a screen kept in Build: text and number fields, a consequential action explained as a composition alone cannot commit it 
+    [composer-experimental] › e2e/composer-a5-agents.spec.ts:453:3 › A5: an own project's Agents and its governed simulation › J3: Astryx list and optional value, carried from A4: a populated list, an empty list, and a slot without the optional venue refused by the expander 
+    [composer-experimental] › e2e/composer-a5-agents.spec.ts:507:3 › A5: an own project's Agents and its governed simulation › J4: a draft, the other A2UI version, a withdrawal in another tab while the simulation is open, Ask again, and two projects kept apart 
+    [composer-experimental] › e2e/composer-a5-agents.spec.ts:587:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:258:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:400:3 › A5: an own project's Agents and its governed simulation › J2: shadcn/ui, from a screen kept in Build: text and number fields, a consequential action explained as a composition alone cannot commit it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:453:3 › A5: an own project's Agents and its governed simulation › J3: Astryx list and optional value, carried from A4: a populated list, an empty list, and a slot without the optional venue refused by the expander 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:507:3 › A5: an own project's Agents and its governed simulation › J4: a draft, the other A2UI version, a withdrawal in another tab while the simulation is open, Ask again, and two projects kept apart 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:587:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding 
+  2 passed (2.0m)
+EXIT 1

@@ -1,0 +1,32 @@
+# A5 failing-first: the approval section's distinctions, squeezed (found from the j1-02 screenshot)
+# Build: out-experimental before the CSS fix (library.tsx .cl-kv.cl-distinctions). Command:
+#   A5_ACTION_TIMEOUT=15000 npx playwright test --config <scratch wrapper of playwright.composer-experimental.config.ts> composer-a5-agents.spec.ts --project composer-experimental --trace off -g J1
+# Real behavioural failure (not a stub): each <dd> was 8 px wide.
+
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-a5-agents.spec.ts:270:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing
+  1) [composer-experimental] › e2e/composer-a5-agents.spec.ts:270:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing 
+
+    Error: a distinction's words
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 160
+    Received:   8.359375
+
+      328 |     await expect(facts).toContainText("Suits every agent task");
+      329 |     // Each fact is one readable row: its words are never squeezed into a column narrower than a word.
+    > 330 |     for (const row of await facts.locator("dd").all()) expect((await row.boundingBox())!.width, "a distinction's words").toBeGreaterThan(160);
+          |                                                                                                                          ^
+      331 |     await shot(page, "j1-02-approval-eligibility", page.getByTestId("approval-section"));
+      332 |     await gate.getByTestId("agent-eligibility-agents").click();
+      333 |
+        at /home/user/dspack-studio/e2e/composer-a5-agents.spec.ts:330:122
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-9d22d--a-press-that-sends-nothing-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-a5-agents.spec.ts:270:3 › A5: an own project's Agents and its governed simulation › J1: Astryx, from a screen kept in Build to a simulated agent: discovery, the description, the designer's choice, filling, drawing, a refusal and a press that sends nothing 
