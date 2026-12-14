@@ -1,0 +1,97 @@
+PASS A.kind.text: {"declared":{"ok":true},"loader":"ok","everyExample":true,"spec":{"name":"headline","type":"string","required":true,"minLength":1,"maxLength":80}}
+PASS A.kind.number: {"declared":{"ok":true},"loader":"ok","everyExample":true,"spec":{"name":"seats","type":"integer","required":true,"minimum":0,"maximum":10}}
+PASS A.kind.boolean: {"declared":{"ok":true},"loader":"ok","everyExample":true,"spec":{"name":"confirmed","type":"boolean","required":true}}
+PASS A.kind.list: {"declared":{"ok":true},"loader":"ok","everyExample":true,"spec":{"name":"slots","type":"array","required":true,"maxItems":3,"items":{"type":"object","props":[{"name":"label","type":"string","required":true,"minLength":1,"maxLength":80},{"name":"count","type":"integer","required":true,"minimum":0,"maximum":1000000}]}}}
+PASS A.falsy-values: [{"flag":false,"zero":0},{"flag":false,"zero":0},{"flag":false,"zero":0},{"flag":false,"zero":0}]
+PASS A.required-order: {"before":["estimates*","selection","blocker"],"after":["estimates*","reqNew*","selection","blocker","optNew"],"loader":"ok"}
+PASS A.optional-no-example: examples byte-identical
+PASS A.optional-with-example: written to every example
+PASS A.refuse.bad-name-upper: a field’s name starts with a lowercase letter and uses letters and digits only, for example “customerName”
+PASS A.refuse.bad-name-digit: a field’s name starts with a lowercase letter and uses letters and digits only, for example “customerName”
+PASS A.refuse.bad-name-hyphen: a field’s name starts with a lowercase letter and uses letters and digits only, for example “customerName”
+PASS A.refuse.empty-name: a field’s name starts with a lowercase letter and uses letters and digits only, for example “customerName”
+PASS A.refuse.reserved-block: “block” is a name the runtime keeps for itself; choose another
+PASS A.refuse.reserved-v: “v” is a name the runtime keeps for itself; choose another
+PASS A.refuse.proto-constructor: “constructor” is a name the runtime keeps for itself; choose another
+PASS A.refuse.proto-toString: “toString” is a name the runtime keeps for itself; choose another
+PASS A.refuse.duplicate-data: this composition already has a data field named “blocker”
+PASS A.refuse.repeat-item-name: “estimate” is the name a repeat here gives each of its items; choose another
+PASS A.refuse.text-maxLength-0: the field’s longest length is a whole number, 1 or more
+PASS A.refuse.text-maxLength-fraction: the field’s longest length is a whole number, 1 or more
+PASS A.refuse.text-too-long: the example value does not fit the field: $.t: longer than 3
+PASS A.refuse.text-empty-required: the example value does not fit the field: $.t: shorter than 1
+PASS A.refuse.text-number-value: the example value does not fit the field: $.t: expected a string
+PASS A.refuse.required-no-example: every example must supply “t”, so it needs an example value
+PASS A.refuse.int-min-gt-max: the field’s smallest value is larger than its largest
+PASS A.refuse.int-fraction: the example value does not fit the field: $.n: expected an integer
+PASS A.refuse.int-out-of-bounds: the example value does not fit the field: $.n: above 10
+PASS A.refuse.int-string: the example value does not fit the field: $.n: expected an integer
+PASS A.refuse.bool-string: “b” is a name the runtime keeps for itself; choose another
+PASS A.refuse.list-no-items: a list’s items need at least one field, for example “name”
+PASS A.refuse.list-dup-item: the list’s items have two fields named “a”
+PASS A.refuse.list-bad-item-name: an item field’s name starts with a lowercase letter and uses letters and digits only, for example “name” (not “A b”)
+PASS A.refuse.list-proto-item: “constructor” is a name the runtime keeps for itself; choose another
+PASS A.refuse.list-bool-item: a list’s item fields are text or numbers
+PASS A.refuse.list-maxItems-0: the most items a list can hold is a whole number, 1 or more
+PASS A.refuse.list-over-max: the example value does not fit the field: $.l: more than 1 items
+PASS A.refuse.list-partial-item: the example value does not fit the field: $.l.0.b: required
+PASS A.refuse.list-extra-item-field: the example value does not fit the field: $.l.0.z: 'z' is not declared
+PASS A.refuse.list-empty-text-item: the example value does not fit the field: $.l.0.a: shorter than 1
+PASS A.refuse.list-not-array: the example value does not fit the field: $.l: expected an array
+PASS A.refuse.unknown-kind: a data field is text, a number, true or false, or a list
+OBS  A.item-name-block: {"declared":true,"loader":"ok"}
+PASS A.refuse.parameter-collision: this composition already has a parameter named “title”
+PASS A.list-at-max: {"ok":true}
+OBS  A.normalise: "Customer name" -> "customerName"; "customer NAME" -> "customerName"; "  customer   name  " -> "customerName"; "Customer-Name" -> "customerName"; "Total due (USD)" -> "totalDueUsd"; "ID" -> "id"; "Block" -> "block"; "Été" -> "eTe"; "2nd line" -> "field2ndLine"; "日本" -> ""; "To string" -> "toString"; "estimates" -> "estimates"; "Estimates" -> "estimates"
+PASS A.normalise-no-overwrite: {"problem":"This composition already has a data field called “Customer name”. Give this one another name.","second":{"ok":false,"reason":"this composition already has a data field named “customerName”"}}
+PASS A.normalise-existing-list: This composition already has a data field called “Estimates”. Give this one another name.
+PASS A.normalise-empty: Give the field a name: what you would call it, for example “Customer name”.
+PASS A.multi-example.same-value: [{"id":"three","expect":"ok","got":"Best value"},{"id":"two","expect":"ok","got":"Best value"},{"id":"one","expect":"refused","got":"Best value"},{"id":"none","expect":"ok","got":"Best value"},{"id":"confirm","expect":"ok","got":"Best value"}]
+PASS A.multi-example.validate: [{"id":"three","issues":[]},{"id":"two","issues":[]},{"id":"one","issues":[]},{"id":"none","issues":[]},{"id":"confirm","issues":[]}]
+OBS  B.refs: guard:g1=>g1, guard:L3=>L3, content:t1=>t1, content:t3=>t3, content:t4=>t4, content:n1=>n1, content:t2=>t2, content:L1=>L1, content:x.name(item name)=>L1, content:e1=>e1, repeat:L2=>L2, content:row.name(item name)=>L2, repeat:L4=>L4, content:r4.name(item name)=>L4, condition:b1=>b1, content:t5=>t5, content:t6=>t6, condition:n1=>n1, content:t7=>t7, content:sel.name=>sel, payload:p1=>p1, payload:sel.code=>sel, action-repeat:L4=>L4, action-repeat:r4.name(item name)=>L4, payload:r4.id(item id)=>L4
+PASS B.uses.t1: ["content"]
+PASS B.uses.t3: ["content"]
+PASS B.uses.t4: ["content"]
+PASS B.uses.n1: ["condition","content"]
+PASS B.uses.t2: ["content"]
+PASS B.uses.L1: ["content"]
+PASS B.uses.e1: ["content"]
+PASS B.uses.L2: ["content","repeat"]
+PASS B.uses.L4: ["action-repeat","content","payload","repeat"]
+PASS B.uses.b1: ["condition"]
+PASS B.uses.t5: ["content"]
+PASS B.uses.t6: ["content"]
+PASS B.uses.t7: ["content"]
+PASS B.uses.g1: ["guard"]
+PASS B.uses.L3: ["guard"]
+PASS B.uses.p1: ["payload"]
+PASS B.uses.sel: ["content","payload"]
+PASS B.unused.t9: []
+PASS B.unused.t8: []
+PASS B.unused.u1: []
+PASS B.no-unresolved: []
+PASS B.items.L1: ["name"]
+PASS B.items.L2: ["name"]
+PASS B.items.L4: ["id","name"]
+PASS B.diff.base-expands: {"selected":"alt","alt":{"dspackSurface":"0.1","system":"Astryx","intent":"p","root":{"component":"card","children":[{"component":"text","text":"alt"}]}},"main":{"dspackSurface":"0.1","system":"Astryx
+PASS B.diff.t1: used (1) and output changes
+PASS B.diff.t4: used (1) and output changes
+PASS B.diff.b1: used (1) and output changes
+PASS B.diff.n1: used (2) and output changes
+PASS B.diff.L1: used (2) and output changes
+PASS B.diff.L2: used (2) and output changes
+PASS B.diff.L4: used (5) and output changes
+PASS B.diff.t2: used (1) and output changes
+PASS B.diff.t3: used (1) and output changes
+PASS B.diff.t5: used (1) and output changes
+OBS  B.diff.t6: used (content) but no observable change for these variations
+PASS B.diff.t7: used (1) and output changes
+PASS B.diff.t8: unused, and output unchanged
+PASS B.diff.t9: unused, and output unchanged
+PASS B.diff.g1: used (1) and output changes
+PASS B.diff.p1: used (1) and output changes
+PASS B.diff.u1: unused, and output unchanged
+PASS B.diff.e1: used (1) and output changes
+PASS B.diff.L3: used (1) and output changes
+PASS B.diff.sel: used (2) and output changes
+PASS B.sample.differential: 87 valid single-field variations across the Sample; any miss is listed above as FAIL

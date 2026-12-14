@@ -1,0 +1,4 @@
+308c308
+<         rec(`${tag}.joined-given`, r2.ok && r2.text.includes("Welcome Ada") && c2.pass && !n2s?.approval.some((l) => l.includes("“Subtitle”")) && !!n2s?.authoring.some((l) => l.includes("“Subtitle” is optional") && l.includes("A use that gives none is refused")), { approval: n2s?.approval, authoring: n2s?.authoring.filter((l) => l.includes("Subtitle")) });
+---
+>         rec(`${tag}.joined-given`, r2.ok && r2.text.includes("Welcome Ada") && c2.pass && !n2s?.approval.some((l) => l.includes("“Subtitle”")) && !!n2s?.authoring.some((l) => l.includes("“Subtitle” is optional") && l.includes("A use that draws that text without a value is refused")), { approval: n2s?.approval, authoring: n2s?.authoring.filter((l) => l.includes("Subtitle")) });
