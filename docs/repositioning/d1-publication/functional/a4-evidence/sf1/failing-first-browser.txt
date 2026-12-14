@@ -1,0 +1,64 @@
+
+Running 2 tests using 2 workers
+
+  ✘  2 [composer-experimental] › e2e/composer-a4-data-fields.spec.ts:1239:3 › A4 corrections review SF1 › a repeated row that joins an optional venue: no items draws and is not named; an item without a venue is refused and named; a venue draws it (10.0s)
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-a4-data-fields.spec.ts:1239:3 › A4 corrections review SF1 › a repeated row that joins an optional venue: no items draws and is not named; an item without a venue is refused and named; a venue draws it (9.6s)
+
+
+  1) [composer-experimental] › e2e/composer-a4-data-fields.spec.ts:1239:3 › A4 corrections review SF1 › a repeated row that joins an optional venue: no items draws and is not named; an item without a venue is refused and named; a venue draws it 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('conversion-approval')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('conversion-approval')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      1272 |     await shot(page, "sf1-02-no-slots-drawn");
+      1273 |     // The list does not name the example; the general guidance about the text stays, as authoring.
+    > 1274 |     await expect(page.getByTestId("conversion-approval")).toHaveCount(0);
+           |                                                           ^
+      1275 |     await expect(section(page)).not.toContainText("gives no value for “Venue”");
+      1276 |     await expect(authoring(page)).toContainText(guidance);
+      1277 |     await expect(page.getByTestId("draft-approve")).toBeVisible();
+        at /home/user/dspack-studio/e2e/composer-a4-data-fields.spec.ts:1274:59
+
+    Error Context: ../../../tmp/claude-0/s/515796825212/scratchpad/pw/results-composer-experimental/composer-a4-data-fields-A4-08803--and-named-a-venue-draws-it-composer-experimental/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-a4-data-fields.spec.ts:1239:3 › A4 corrections review SF1 › a repeated row that joins an optional venue: no items draws and is not named; an item without a venue is refused and named; a venue draws it 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('conversion-approval')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('conversion-approval')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      1272 |     await shot(page, "sf1-02-no-slots-drawn");
+      1273 |     // The list does not name the example; the general guidance about the text stays, as authoring.
+    > 1274 |     await expect(page.getByTestId("conversion-approval")).toHaveCount(0);
+           |                                                           ^
+      1275 |     await expect(section(page)).not.toContainText("gives no value for “Venue”");
+      1276 |     await expect(authoring(page)).toContainText(guidance);
+      1277 |     await expect(page.getByTestId("draft-approve")).toBeVisible();
+        at /home/user/dspack-studio/e2e/composer-a4-data-fields.spec.ts:1274:59
+
+    Error Context: ../../../tmp/claude-0/s/515796825212/scratchpad/pw/results-composer-experimental/composer-a4-data-fields-A4-08803--and-named-a-venue-draws-it-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-a4-data-fields.spec.ts:1239:3 › A4 corrections review SF1 › a repeated row that joins an optional venue: no items draws and is not named; an item without a venue is refused and named; a venue draws it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a4-data-fields.spec.ts:1239:3 › A4 corrections review SF1 › a repeated row that joins an optional venue: no items draws and is not named; an item without a venue is refused and named; a venue draws it 

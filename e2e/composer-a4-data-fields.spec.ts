@@ -1230,3 +1230,78 @@ test.describe("A4 review corrections", () => {
     await shot(page, "phone-01-optional-hint");
   });
 });
+
+/* ------------------------------------ The A4 corrections review's SF1 ------------------------------------ */
+// docs/repositioning/d1-publication/a4-corrections-review/REVIEW.md, section 6.6; A4.md section 21. An example is named
+// as unable to be drawn only where it is refused for that value: a repeat over no items draws without it.
+
+test.describe("A4 corrections review SF1", () => {
+  test("a repeated row that joins an optional venue: no items draws and is not named; an item without a venue is refused and named; a venue draws it", async ({ page }) => {
+    test.setTimeout(300_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const id = await converted(page, "A4 SF1", "astryx", SLOTS());
+    await addField(page, { name: "Slots", kind: "list", items: [{ name: "Time", example: "Tuesday 10:00" }] }, "slots");
+    await addField(page, { name: "Venue", optional: true }, "venue");
+    await pick(page, "Card", 1);
+    await page.getByTestId("repeat-apply").click();
+    await expect(page.getByTestId("element-repeat")).toContainText("Repeated for each slot");
+    await pick(page, /Tuesday 10:00/);
+    await show(page, "text", [{ field: "slot.time" }, { text: " at " }, { field: "venue" }]);
+    const where = "the text of a text";
+    const why = `“Venue” is optional, but ${where} joins it with other text, so it needs a value to be drawn`;
+    const guidance = `${why}. A use that draws that text without a value is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`;
+    const named = `The example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. ${why}.`;
+
+    // One slot and no venue: refused, correctly, and said for the venue on the canvas.
+    await expect(page.getByTestId("refusal")).toHaveAttribute("data-stage", "expand");
+    await expect(page.getByTestId("refusal-missing-value")).toHaveText(`${why}. This example gives none.`);
+    await shot(page, "sf1-01-one-slot-refused");
+
+    // No slots, with the canvas's own "Edit this example": the repeat draws nothing, so the example draws.
+    await page.getByTestId("refusal-edit-example").click();
+    await expect(page.getByTestId("tabpanel-examples")).toBeVisible();
+    await page.getByTestId("data-slots-0-remove").click();
+    expect((await draftOf(page, id)).scenarios[0].data).toEqual({ slots: [] });
+    await expect(page.getByTestId("refusal")).toHaveCount(0);
+    await expect(canvas(page)).toContainText("Open slots");
+    await expect(canvas(page)).not.toContainText(" at ");
+    await runChecks(page, "pass");
+    await tab(page, "design");
+    await back(page);
+    await section(page).scrollIntoViewIfNeeded();
+    await shot(page, "sf1-02-no-slots-drawn");
+    // The list does not name the example; the general guidance about the text stays, as authoring.
+    await expect(page.getByTestId("conversion-approval")).toHaveCount(0);
+    await expect(section(page)).not.toContainText("gives no value for “Venue”");
+    await expect(authoring(page)).toContainText(guidance);
+    await expect(page.getByTestId("draft-approve")).toBeVisible();
+
+    // A slot again, still no venue: refused, named on the canvas, under checks and in the list.
+    await tab(page, "examples");
+    await page.getByTestId("data-slots-add").click();
+    await page.getByTestId("data-slots-0-time").fill("Friday 09:30");
+    await expect(page.getByTestId("refusal-missing-value")).toHaveText(`${why}. This example gives none.`);
+    await runChecks(page, "fail");
+    await tab(page, "design");
+    await expect(page.getByTestId("conversion-approval")).toContainText(named);
+    await shot(page, "sf1-03-slot-without-venue-named");
+
+    // A venue: drawn, the checks pass, nothing is named, the guidance stays.
+    await tab(page, "examples");
+    await page.getByTestId("data-venue").fill("Room 2");
+    await expect(canvas(page)).toContainText("Friday 09:30 at Room 2");
+    await runChecks(page, "pass");
+    await tab(page, "design");
+    await expect(page.getByTestId("conversion-approval")).toHaveCount(0);
+    await expect(authoring(page)).toContainText(guidance);
+    await shot(page, "sf1-04-venue-given");
+
+    // Approval is as it was: the stored, checked draft, byte for byte but for its status.
+    const stored = await draftOf(page, id);
+    await page.getByTestId("draft-approve").click();
+    await confirmApproval(page);
+    await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device", { timeout: 30_000 });
+    const approved = ((await records(page, id)).versions!.data.approved as Json[]).find((c) => c.id === stored.id && c.version === stored.version);
+    expect(JSON.stringify(approved)).toBe(JSON.stringify({ ...stored, status: "approved" }));
+  });
+});

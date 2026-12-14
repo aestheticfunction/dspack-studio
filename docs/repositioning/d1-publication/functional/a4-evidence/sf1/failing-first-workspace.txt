@@ -1,0 +1,53 @@
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > astryx, A2UI 0.9.1: declare, bind, and the example's value is what is drawn
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > astryx, A2UI 1.0: declare, bind, and the example's value is what is drawn
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 0.9.1: declare, bind, and the example's value is what is drawn
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 1.0: declare, bind, and the example's value is what is drawn
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > two fields are declared and bound independently, and binding one clears nothing else in the list
+   ✓ numbers, and true or false > a number shown as text is written with the template language's own joining, and drawn as its digits
+   ✓ numbers, and true or false > a true-or-false field is declared and kept in examples, but is not offered as text, and binding it to text is refused
+   ✓ the words a designer reads > a field's name is made from what the designer calls it, in the schema's own form
+   ✓ the words a designer reads > each declared shape has one plain name, and the value language's other shapes keep theirs
+   ✓ removing a data field > a field something shows is refused, naming what shows it and where to change it; the draft and its examples are untouched
+   ✓ removing a data field > an edit may not leave a new reference naming nothing: undo cannot bring back a binding to a field since removed
+   ✓ removing a data field > a draft that already holds a reference naming nothing is not held to it by other edits, and the list names it
+   ✓ repeating a row for each item of a list > astryx, A2UI 0.9.1: a kept screen's badge is repeated for a declared list and bound to each item's fields
+   ✓ repeating a row for each item of a list > shadcn/ui, A2UI 0.9.1: an alert is repeated for a declared list and its title and text bound to each item
+   ✓ repeating a row for each item of a list > astryx, A2UI 1.0: a kept screen's badge is repeated for a declared list and bound to each item's fields
+   ✓ repeating a row for each item of a list > shadcn/ui, A2UI 1.0: an alert is repeated for a declared list and its title and text bound to each item
+   ✓ repeating a row for each item of a list > a row whose button has a declared action is not repeated behind the designer's back: refused, and said as not supported yet
+   ✓ what is left to author, read from the draft (A3.md section 20.7) > rows written one by one are read from the template: said with what can be done, and gone once a list supplies them
+   ✓ what is left to author, read from the draft (A3.md section 20.7) > an example whose values no longer fit the declared fields is said under checks and approval, not as authoring
+   ✓ what is left to author, read from the draft (A3.md section 20.7) > a draft with more than one state still has its data fields read, in every state, and says what the list no longer covers
+   ✓ what is left to author, read from the draft (A3.md section 20.7) > C1: a typed field carried by an action that two parts send is still named as not sent
+   ✓ governance: drafts only, the same checks, and approval that never carries over > an approved version is never changed; a new draft from it takes the field, and needs its own check and approval
+   ✓ governance: drafts only, the same checks, and approval that never carries over > where it came from is a note that data authoring does not touch, and the screen it was made from is not changed
+   ✓ governance: drafts only, the same checks, and approval that never carries over > a confirmation stays consequential and still waits for its review; no approval rule asks that a field be used
+   ✓ A4 to A5: what an agent's side reads is the existing description and the existing host > a declared field is in the existing description, and the same data draws the same surface through the governed host
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > astryx, A2UI 0.9.1: optional text joined with fixed text, and an optional number shown alone, without and with a value
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > astryx, A2UI 1.0: optional text joined with fixed text, and an optional number shown alone, without and with a value
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > shadcn, A2UI 0.9.1: optional text joined with fixed text, and an optional number shown alone, without and with a value
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > shadcn, A2UI 1.0: optional text joined with fixed text, and an optional number shown alone, without and with a value
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > a fallback the draft already has, a field every use gives, and a state shown only when the field is there: nothing is said
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > the Sample compositions, packaged and added, give no such warning: their optional fields are joined only where a state requires them
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > A2UI 0.9.1: a repeat over no items draws without the venue, and is not named; with an item it is refused and named; a venue draws it
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > A2UI 1.0: a repeat over no items draws without the venue, and is not named; with an item it is refused and named; a venue draws it
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > each example is read for itself: the one with items and no venue is named, the one with no items is not
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > a branch not taken does not need its value; the branch taken is refused and named, traced to its text
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > a refusal for another field's value is named for that field alone, never for a value left out of a use not drawn
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > an optional number shown alone draws a zero, and is named only where it has no value
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > the general guidance says a value is needed where the text is drawn, not that every example or use without one is refused
+   ✓ A4 review O1: a repeat's item name is never one already in use, so a moved reference is not re-pointed > lists “slot” and “slotItems”: different item names, and moving a text bound to one into the other's repeat is refused
+   ✓ A4 review O3: stopping a repeat without losing the element, with the controls that exist > a list a repeat still reads says how to undo the repeat, and after a reload how to take the element out and remove the empty repeat
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(1) ] to deeply equal []
+ ❯ experimental/workspace/data-fields.test.ts:858:26
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+ ❯ experimental/workspace/data-fields.test.ts:878:31
+AssertionError: expected [ Array(1) ] to deeply equal []
+ ❯ experimental/workspace/data-fields.test.ts:900:31
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+ ❯ experimental/workspace/data-fields.test.ts:920:24
+AssertionError: expected '“Venue” is optional, but this text jo…' to be '“Venue” is optional, but this text jo…' // Object.is equality
+ ❯ experimental/workspace/data-fields.test.ts:953:70
+ Test Files  1 failed (1)
+      Tests  6 failed | 34 passed (40)

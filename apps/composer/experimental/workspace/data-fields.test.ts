@@ -813,6 +813,151 @@ describe("A4 review S2: an optional field that a text needs is said where it is 
   });
 });
 
+// ---- A4 corrections review SF1 (docs/repositioning/d1-publication/a4-corrections-review/REVIEW.md, section 6.6) -----
+// An example is named as unable to be drawn only where its expansion was refused, and the refusal traces back to that
+// use. A value left out of a use the example does not draw (a repeat over no items, a branch not taken) is not a claim
+// about that example; the general guidance about the use stays, worded for where the text is drawn.
+
+const venueWhy = (where: string) => `“Venue” is optional, but ${where} joins it with other text, so it needs a value to be drawn`;
+const venueClaim = (where: string, example = KEPT) =>
+  `The example “${example}” gives no value for “Venue”, so it cannot be drawn. ${venueWhy(where)}. Supply a value in that example, or change how the text uses this field under “What it shows”.`;
+const venueGuidance = (where: string) =>
+  `${venueWhy(where)}. A use that draws that text without a value is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`;
+
+/** A kept screen whose heading is repeated for each slot and reads the slot's label, “ at ” and an optional venue. */
+async function slotsWithVenue(version: Version) {
+  const b = await converted("astryx", "ex.signup-basic", version);
+  const state = draftOf(b).states[0]!.id;
+  expect(await edit(b, (d) => declareDataField(d, LIST_OF_LABELS("slots"), [{ label: "Tuesday 10:00" }]))).toBeNull();
+  expect(await edit(b, (d) => declareDataField(d, { name: "venue", kind: "text" }))).toBeNull();
+  expect(await edit(b, (d) => repeatElement(d, state, "#title", "slots"))).toBeNull();
+  const parts = fromParts([{ kind: "field", path: "slot.label" }, { kind: "text", value: " at " }, { kind: "field", path: "venue" }]);
+  expect(await setContent(b, "#title", "text", parts)).toBeNull();
+  return { b, state, parts, where: usesInWords(draftOf(b), "venue")[0]! };
+}
+/** The general guidance about a use, whatever its words: said of the field and the text, not of an example. */
+const guides = (lines: string[], why: string) => lines.some((l) => l.startsWith(`${why}. `));
+const setExample = (b: Bench, data: Json, i = 0) => edit(b, (d) => void (d.scenarios[i]!.data = data));
+const checksPass = async (b: Bench) => (await checkVersion(b.g, draftOf(b), b.store)).approval !== null;
+
+describe("A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value", () => {
+  for (const version of VERSIONS) {
+    it(`A2UI ${version}: a repeat over no items draws without the venue, and is not named; with an item it is refused and named; a venue draws it`, async () => {
+      const { b, where } = await slotsWithVenue(version);
+      // One item and no venue: the expander refuses the join, and the example is named, traced to that text.
+      expect(draftOf(b).scenarios[0]!.data).toEqual({ slots: [{ label: "Tuesday 10:00" }] });
+      expect(await instantiate(b.g, draftOf(b), { surfaceId: `${b.id}-sf1-1`, data: draftOf(b).scenarios[0]!.data as Json })).toMatchObject({ ok: false, stage: "expand" });
+      expect(needs(b).approval).toEqual([venueClaim(where)]);
+      expect(await checksPass(b)).toBe(false);
+
+      // No items: nothing reads the venue, so the example draws and its checks pass. It is not named; the guidance stays.
+      expect(await setExample(b, { slots: [] })).toBeNull();
+      expect(await drawn(b)).not.toContain(" at ");
+      expect(await checksPass(b)).toBe(true);
+      let n = needs(b);
+      expect(n.approval).toEqual([]);
+      expect([...n.authoring, ...n.approval].some((l) => l.includes("gives no value for “Venue”"))).toBe(false);
+      expect(guides(n.authoring, venueWhy(where))).toBe(true);
+
+      // An item again: refused, named, as before. A venue: drawn, the checks pass, the guidance stays.
+      expect(await setExample(b, { slots: [{ label: "Friday 09:30" }] })).toBeNull();
+      expect(needs(b).approval).toEqual([venueClaim(where)]);
+      expect(await setExample(b, { slots: [{ label: "Friday 09:30" }], venue: "Room 2" })).toBeNull();
+      expect(await drawn(b)).toContain("Friday 09:30 at Room 2");
+      expect(await checksPass(b)).toBe(true);
+      n = needs(b);
+      expect(n.approval).toEqual([]);
+      expect(guides(n.authoring, venueWhy(where))).toBe(true);
+    });
+  }
+
+  it("each example is read for itself: the one with items and no venue is named, the one with no items is not", async () => {
+    const { b, where } = await slotsWithVenue("0.9.1");
+    expect(await edit(b, (d) => void d.scenarios.push({ id: "no-slots", title: "No slots", data: { slots: [] }, expect: "ok" }))).toBeNull();
+    expect(draftOf(b).scenarios.map((s) => s.title ?? s.id)).toEqual([KEPT, "No slots"]);
+    expect(needs(b).approval).toEqual([venueClaim(where)]);
+    expect(needs(b).approval.join(" ")).not.toContain("“No slots”");
+  });
+
+  it("a branch not taken does not need its value; the branch taken is refused and named, traced to its text", async () => {
+    const b = await converted("astryx", "ex.signup-basic");
+    expect(await edit(b, (d) => declareDataField(d, { name: "promo", kind: "boolean" }))).toBeNull();
+    expect(await edit(b, (d) => declareDataField(d, { name: "note", kind: "text" }))).toBeNull();
+    // A condition on another field, as an inherited or hand-written definition may hold it (the editor writes no $if).
+    expect(
+      await edit(b, (d) => {
+        const children = d.states[0]!.template.children!;
+        const at = children.findIndex((c: any) => c.id === "intro");
+        children[at] = { $if: "promo", children: [{ ...(children[at] as Json), text: { $concat: ["Note: ", { $prop: "note" }] } }] } as any;
+      }),
+    ).toBeNull();
+    const where = usesInWords(draftOf(b), "note")[0]!;
+    const claim = `The example “${KEPT}” gives no value for “Note”, so it cannot be drawn. “Note” is optional, but ${where} joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”.`;
+    // No promotion and no note: the branch is not drawn; the example draws, its checks pass, and it is not named.
+    expect(draftOf(b).scenarios[0]!.data).toEqual({});
+    expect(await drawn(b)).not.toContain("Note: ");
+    expect(await checksPass(b)).toBe(true);
+    expect(needs(b).approval).toEqual([]);
+    expect(needs(b).authoring.some((l) => l.startsWith("“Note” is optional, but"))).toBe(true);
+    // A promotion and no note: the branch is drawn and refused, and the example is named.
+    expect(await setExample(b, { promo: true })).toBeNull();
+    expect(await checksPass(b)).toBe(false);
+    expect(needs(b).approval).toEqual([claim]);
+    // A note: drawn.
+    expect(await setExample(b, { promo: true, note: "two for one" })).toBeNull();
+    expect(await drawn(b)).toContain("Note: two for one");
+    expect(needs(b).approval).toEqual([]);
+  });
+
+  it("a refusal for another field's value is named for that field alone, never for a value left out of a use not drawn", async () => {
+    const { b, where } = await slotsWithVenue("0.9.1");
+    expect(await edit(b, (d) => declareDataField(d, { name: "subtitle", kind: "text" }))).toBeNull();
+    expect(await setContent(b, "#intro", "text", fromParts([{ kind: "text", value: "Welcome " }, { kind: "field", path: "subtitle" }]))).toBeNull();
+    const subtitleWhere = usesInWords(draftOf(b), "subtitle")[0]!;
+    // No items, so the venue's text is not drawn; the subtitle's is, and has no value. Only the subtitle is named.
+    expect(await setExample(b, { slots: [] })).toBeNull();
+    const n = needs(b);
+    expect(n.approval).toEqual([
+      `The example “${KEPT}” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but ${subtitleWhere} joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”.`,
+    ]);
+    expect(n.approval.join(" ")).not.toContain("“Venue”");
+    expect(guides(n.authoring, venueWhy(where))).toBe(true);
+    // The canvas and Checks name the same field, from the same refusal.
+    const row = (await checkVersion(b.g, draftOf(b), b.store)).scenarios[0]!;
+    expect(row).toMatchObject({ outcome: "refused", stage: "expand" });
+    expect(missingValueSaid(draftOf(b), { data: { slots: [] } }, String(row.reason))?.name).toBe("“Subtitle”");
+  });
+
+  it("an optional number shown alone draws a zero, and is named only where it has no value", async () => {
+    const b = await converted("astryx", "ex.signup-basic");
+    const state = draftOf(b).states[0]!.id;
+    expect(await edit(b, (d) => declareDataField(d, { name: "seats", kind: "number" }))).toBeNull();
+    const alone = fromParts([{ kind: "field", path: "seats" }], numericPaths(fieldsInScope(draftOf(b), find(draftOf(b), (x) => x.key === "#intro"))));
+    expect(await setContent(b, "#intro", "text", alone)).toBeNull();
+    // No value: refused, and named. Zero is a value: drawn as its digit, and not named.
+    expect(draftOf(b).scenarios[0]!.data).toEqual({});
+    expect(needs(b).approval).toEqual([
+      `The example “${KEPT}” gives no value for “Seats”, so it cannot be drawn. “Seats” is optional, but ${usesInWords(draftOf(b), "seats")[0]!} shows it as a number, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”.`,
+    ]);
+    expect(await setExample(b, { seats: 0 })).toBeNull();
+    expect(await drawn(b)).toContain('"0"');
+    expect(await checksPass(b)).toBe(true);
+    expect(needs(b).approval).toEqual([]);
+    expect(guides(needs(b).authoring, `“Seats” is optional, but ${usesInWords(draftOf(b), "seats")[0]!} shows it as a number, so it needs a value to be drawn`)).toBe(true);
+  });
+
+  it("the general guidance says a value is needed where the text is drawn, not that every example or use without one is refused", async () => {
+    const { b, state, parts, where } = await slotsWithVenue("0.9.1");
+    expect(await setExample(b, { slots: [] })).toBeNull();
+    // Before Apply, for the text being edited; and in the list, as authoring, beside an example that draws without it.
+    expect(optionalNote(draftOf(b), state, "#title", "text", parts)).toBe(
+      "“Venue” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that draws this text without a value cannot be shown.",
+    );
+    expect(needs(b).authoring).toContain(venueGuidance(where));
+    expect([...needs(b).authoring, ...needs(b).approval].join(" ")).not.toMatch(/A use that gives none is refused|An example or a use that gives none cannot be shown/);
+  });
+});
+
 describe("A4 review O1: a repeat's item name is never one already in use, so a moved reference is not re-pointed", () => {
   it("lists “slot” and “slotItems”: different item names, and moving a text bound to one into the other's repeat is refused", async () => {
     const b = await blank("shadcn", "status-feedback");
