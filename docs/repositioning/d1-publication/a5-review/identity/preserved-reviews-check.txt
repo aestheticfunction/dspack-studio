@@ -1,0 +1,8 @@
+== Preserved review checksums at 69b5c18 ==
+a3-review (a3-review/evidence/SHA256SUMS): 32 OK of 32 lines, non-OK lines: 0
+a3-corrections-review (a3-corrections-review/evidence/SHA256SUMS): 16 OK of 16 lines, non-OK lines: 0
+a4-review (a4-review/evidence/SHA256SUMS): 44 OK of 44 lines, non-OK lines: 0
+a4-corrections-review (a4-corrections-review/evidence/SHA256SUMS): 66 OK of 66 lines, non-OK lines: 0
+a4-sf1-review (a4-sf1-review/evidence/SHA256SUMS): 47 OK of 47 lines, non-OK lines: 0
+-- untracked/ignored files under review folders:
+(end)

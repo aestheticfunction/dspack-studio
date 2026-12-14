@@ -1,0 +1,114 @@
+FOCUS probe, A2UI 1.0, CPU 1x
+round 0: 2 s after focusing Try at once, focus is on H1
+round 0: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    33ms focusout create-draft -> toggle-library
+    34ms focusin toggle-library
+    66ms focusout toggle-library -> view-compositions
+    66ms focusin view-compositions
+    100ms focusout view-compositions -> project-agents-open-panel
+    100ms focusin project-agents-open-panel
+    102ms focusout project-agents-open-panel -> null
+    121ms generation 0
+    140ms MARK agents drawn (openAgents returned)
+    146ms focusin agents-try-sign-up-1
+    149ms MARK test focused Try
+    161ms focusout agents-try-sign-up-1 -> H1
+    161ms focusin H1
+    2160ms focusout H1 -> agents-try-sign-up-1
+    2160ms focusin agents-try-sign-up-1
+    2165ms focusout agents-try-sign-up-1 -> null
+    2169ms focusin H1
+    2170ms REMOVED agents-try-sign-up-1
+    2176ms MARK simulation open
+    2684ms focusout H1 -> simulation-back
+    2684ms focusin simulation-back
+    2686ms MARK test focused Back
+    2689ms focusout simulation-back -> null
+    2701ms focusin agents-try-sign-up-1
+    2702ms generation 0
+    2705ms MARK Try visible again
+round 1: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    5723ms focusout agents-try-sign-up-1 -> null
+    5726ms focusin H1
+    5726ms REMOVED agents-try-sign-up-1
+    5734ms MARK simulation open
+    6242ms focusout H1 -> simulation-back
+    6242ms focusin simulation-back
+    6243ms MARK test focused Back
+    6246ms focusout simulation-back -> null
+    6256ms focusin agents-try-sign-up-1
+    6257ms generation 0
+    6259ms MARK Try visible again
+round 2: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    9277ms focusout agents-try-sign-up-1 -> null
+    9281ms focusin H1
+    9281ms REMOVED agents-try-sign-up-1
+    9287ms MARK simulation open
+    9793ms focusout H1 -> simulation-back
+    9794ms focusin simulation-back
+    9797ms MARK test focused Back
+    9800ms focusout simulation-back -> null
+    9807ms focusin agents-try-sign-up-1
+    9808ms generation 0
+    9812ms MARK Try visible again
+round 3: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    12832ms focusout agents-try-sign-up-1 -> null
+    12835ms focusin H1
+    12835ms REMOVED agents-try-sign-up-1
+    12850ms MARK simulation open
+    13360ms focusout H1 -> simulation-back
+    13360ms focusin simulation-back
+    13363ms MARK test focused Back
+    13366ms focusout simulation-back -> null
+    13377ms focusin agents-try-sign-up-1
+    13378ms generation 0
+    13380ms MARK Try visible again
+round 4: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    16407ms focusout agents-try-sign-up-1 -> null
+    16410ms focusin H1
+    16411ms REMOVED agents-try-sign-up-1
+    16417ms MARK simulation open
+    16926ms focusout H1 -> simulation-back
+    16927ms focusin simulation-back
+    16929ms MARK test focused Back
+    16932ms focusout simulation-back -> null
+    16943ms focusin agents-try-sign-up-1
+    16944ms generation 0
+    16949ms MARK Try visible again
+round 5: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    19977ms focusout agents-try-sign-up-1 -> null
+    19980ms focusin H1
+    19981ms REMOVED agents-try-sign-up-1
+    20001ms MARK simulation open
+    20516ms focusout H1 -> simulation-back
+    20516ms focusin simulation-back
+    20520ms MARK test focused Back
+    20523ms focusout simulation-back -> null
+    20534ms focusin agents-try-sign-up-1
+    20535ms generation 0
+    20538ms MARK Try visible again
+round 6: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    23562ms focusout agents-try-sign-up-1 -> null
+    23566ms focusin H1
+    23566ms REMOVED agents-try-sign-up-1
+    23577ms MARK simulation open
+    24086ms focusout H1 -> simulation-back
+    24087ms focusin simulation-back
+    24089ms MARK test focused Back
+    24092ms focusout simulation-back -> null
+    24102ms focusin agents-try-sign-up-1
+    24103ms generation 0
+    24110ms MARK Try visible again
+round 7: after Back, focus at ~100 ms / ~1 s / ~3 s: agents-try-sign-up-1 / agents-try-sign-up-1 / agents-try-sign-up-1
+    27133ms focusout agents-try-sign-up-1 -> null
+    27137ms focusin H1
+    27137ms REMOVED agents-try-sign-up-1
+    27149ms MARK simulation open
+    27661ms focusout H1 -> simulation-back
+    27661ms focusin simulation-back
+    27664ms MARK test focused Back
+    27668ms focusout simulation-back -> null
+    27687ms focusin agents-try-sign-up-1
+    27688ms generation 0
+    27710ms MARK Try visible again
+SUMMARY A2UI 1.0 CPU 1x: focus lost after focusing Try at once: 1 of 1; focus not on Try 3 s after Back: 0 of 8

@@ -1,0 +1,25 @@
+F3: approved for one A2UI version only: the reason, its path, D7 (a switch on Agents), and a reload on Agents [0.9.1] passed
+A2UI selector while simulating: 0
+A2UI selector on Agents: {"count":1,"visible":true}
+after switching on Agents: still on Agents? simulation open?: {"agents":1,"simulation":0,"notice":"Now showing A2UI 1.0. New sessions started: nothing on screen was carried over from 0.9.1. Agents use a composition only in an A2UI version it is approved for.\nDismiss"}
+in A2UI 1.0: the card: Create your account
+
+Name and email is all it takes. You can add the rest later.
+
+Your name
+∙ Required
+Email address
+∙ Required
+We send a confirmation link, nothing else.
+Create account
+Sign up
+v1 · Not approved for A2UI 1.0
+
+A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.
+
+A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.
+In Checks: approve it for this A2UI version.
+Open its Checks (v1)
+followed: tab and primary action: {"tab":["Checks"],"primary":"Approve for A2UI 1.0…"}
+in A2UI 1.0 after approving for it: eligible?: 1
+after a reload on Agents: {"agents":0,"compositions":"page"}

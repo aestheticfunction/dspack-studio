@@ -1,0 +1,53 @@
+S5: withdraw and restore repeatedly while the simulation is open (natural timing), then the recovery path [1.0] passed
+cycle 1: {"withdrawn":{"unavailable":"Refused: Sign up v1 is no longer usable by agents on this device Its approval is withdrawn on this device. No other version is used in its p","surface":false},"restored":{"unavailable":"Refused: Sign up v1 is no longer usable by agents on this device It was withdrawn and restored since this tab checked it. Run its checks here. Its approval for ","surface":false,"show":null}}
+cycle 2: {"withdrawn":{"unavailable":"Refused: Sign up v1 is no longer usable by agents on this device Its approval is withdrawn on this device. No other version is used in its p","surface":false},"restored":{"unavailable":"Refused: Sign up v1 is no longer usable by agents on this device It was withdrawn and restored since this tab checked it. Run its checks here. Its approval for ","surface":false,"show":null}}
+cycle 3: {"withdrawn":{"unavailable":"Refused: Sign up v1 is no longer usable by agents on this device Its approval is withdrawn on this device. No other version is used in its p","surface":false},"restored":{"unavailable":"Refused: Sign up v1 is no longer usable by agents on this device It was withdrawn and restored since this tab checked it. Run its checks here. Its approval for ","surface":false,"show":null}}
+authority reads during three cycles: 66
+Agents: A's card: Withdrawn here
+Sign up
+v1 · Approval withdrawn
+
+A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.
+
+It was withdrawn and restored since this tab checked it. Run its checks here.
+In Checks: run its checks in this tab.
+Its approval for A2UI 1.0 ended when it was withdrawn. A person must approve it for A2UI 1.0 again.
+In Checks: approve it for this A2UI version.
+Open its Checks (v1)
+Agents: A's reason path place: null
+after following the link: selected tab: ["Checks"]
+after following the link: version status: {"standing":"withdrawn","text":"Approval withdrawn on this device"}
+after following the link: approval section: This version
+
+v1's approval is withdrawn on this device. v1 is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.
+
+v1 Approval withdrawn (shown)
+Restore approval…
+Approval
+
+Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.
+
+A2UI 0.9.1
+Withdrawn on this device
+A2UI 1.0
+Withdrawn on this device
+
+Each A2UI version is approved separately. v1 is approval withdrawn; that approval does not carry over.
+
+Approve v1 for A2UI 1.0…
+
+Simulated agents on this device: Not eligible for agents.
+
+It was withdrawn and restored since this tab checked it. Run its checks here.
+Its approval for A2UI 1.0 ended when it was withdrawn. A person must approve it for A2UI 1.0 again.
+Checks
+Pass under the current rules: evidence, not an approval
+Approved on this device
+Withdrawn
+Simulated agents here
+Can’t use it yet
+Suit
+a run-checks control on screen: 1
+after running checks here: {"standing":"device","checks":null}
+Agents after the recovery path: A eligible?: 1
+Try it again: drawn: true

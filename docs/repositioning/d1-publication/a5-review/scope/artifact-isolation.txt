@@ -1,0 +1,17 @@
+== Artifact isolation at 69b5c18 (reviewer's builds) ==
+Mon Dec 14 12:50:23 UTC 2026
+-- check-default-artifact (out):
+check-default-artifact: 30 files clean of 119 markers
+exit 0
+-- check-experimental-deploy --local-artifact:
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+-- A5's seven markers: files containing each, per artifact
+  "project-agents-open": default=0 experimental=1 local=1
+  "Try it as an agent would": default=0 experimental=1 local=1
+  "Agent simulation": default=0 experimental=1 local=1
+  "simulation-banner": default=0 experimental=1 local=1
+  "sim-surface": default=0 experimental=1 local=1
+  "agent-distinctions": default=0 experimental=1 local=1
+  "An agent would choose from these descriptions": default=0 experimental=1 local=1
+-- file counts: default 30, experimental 59, local 59

@@ -1,0 +1,44 @@
+== A5 independent review: identities, second check (before the verdict) ==
+Mon Dec 14 14:34:07 UTC 2026
+PR #191: state=open draft=true merged=false head=69b5c1885c88b0f4abb3588cd827c07508cb78b6 head_ref=claude/zealous-newton-5ctvpm base=caae8dee134c3c8217b68485177b2aeeeb6dcba2 base_ref=main mergeable_state=clean updated_at=2026-12-14T08:47:15Z
+Candidate 69b5c18 resolves to: 69b5c1885c88b0f4abb3588cd827c07508cb78b6
+remote claude/zealous-newton-5ctvpm: 69b5c1885c88b0f4abb3588cd827c07508cb78b6
+Implementation commit 75f9c3d resolves to: 75f9c3d9d9ea57d341aa054e40c9c2a12796b38f  subject: feat(a5): an own project's Agents and a governed simulation (experimental)
+remote main: caae8dee134c3c8217b68485177b2aeeeb6dcba2 (expected caae8dee134c3c8217b68485177b2aeeeb6dcba2)
+origin/main (fetched): caae8dee134c3c8217b68485177b2aeeeb6dcba2; origin/claude/zealous-newton-5ctvpm (fetched): 69b5c1885c88b0f4abb3588cd827c07508cb78b6
+merge-base(origin/main, 69b5c18): caae8dee134c3c8217b68485177b2aeeeb6dcba2
+Candidate tree: 6980a901e2d28b6fd4b4cafe85359ba998b0e183 (first check: 6980a901e2d28b6fd4b4cafe85359ba998b0e183)
+CI run 49239619966: head_sha=69b5c1885c88b0f4abb3588cd827c07508cb78b6 branch=claude/zealous-newton-5ctvpm event=pull_request status=completed conclusion=success attempt=1 updated_at=2026-12-14T08:45:57Z
+  job 151482700750 protocol-p0: success
+  job 151482700990 test: success
+  job 151482702590 production-hosted-ai-off: skipped
+Runs for the PR head (any newer run would appear here):
+  run 49239619966 ci pull_request attempt=1 completed/success
+Check runs on head:
+  Workers Builds: dspack-studio-composer [cloudflare-workers-and-pages]: completed/success
+  production-hosted-ai-off [github-actions]: completed/skipped
+  test [github-actions]: completed/success
+  protocol-p0 [github-actions]: completed/success
+Toolchain at candidate (worktree, installed):
+69b5c1885c88b0f4abb3588cd827c07508cb78b6
+  installed in the store (pnpm): dspack-emit 0.10.0 and 0.7.0 (the legacy alias); dspack-gen 0.7.1 (two zod peers) and 0.6.0 (the legacy alias)
+  (the first lookup above matched no path: the store directories are named @aestheticfunction+dspack-emit@0.10.0 etc.; listed here instead)
+  declared 24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  declared 25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  declared 34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  declared 28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  declared 17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  declared 18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  declared 27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  declared 18:    "@aestheticfunction/dspack-gen": "0.7.1",
+  declared 16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  declared 34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  declared 15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  declared 16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  declared 18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  declared 16:    "@aestheticfunction/dspack-gen": "0.7.1",
+pnpm-lock.yaml diff caae8de..69b5c18: 0 lines
+packages/ diff caae8de..69b5c18: 0 lines
+Candidate worktree status (tracked files; the reviewer's probes are untracked):
+  (end)
+All identities match the first check and the brief: candidate, branch head, implementation commit, main, CI run and toolchain.
