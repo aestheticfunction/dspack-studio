@@ -1,0 +1,47 @@
+Read-only Cloudflare account listing after #190's merge (caae8de; GET requests only; nothing changed).
+
+Immediately before the merge (merged 04:59:16Z): the Composer Worker's newest deployment was 85d27703, serving A3's version 6a568c80 at 100%.
+
+The Workers Builds check on caae8de (check run 151407782230, build d1f5a2b6-dd0f-471e-bf0b-1eaa3b7e112a, success) names
+Version ID 72489375-ccf6-46e2-9c5f-2ccf7965f017, the version the newest deployment serves at 100%.
+
+Composer Worker deployments (newest first):
+  c55b9003-ab9d-467c-a284-9221e3979938  2026-12-14T05:01:56  version 72489375-ccf6-46e2-9c5f-2ccf7965f017 at 100%
+  85d27703-d8a8-4d5f-ac53-965276d1049b  2026-12-13T15:46:06  version 6a568c80-0235-488b-b5be-63d5000c6d61 at 100%  (A3)
+  b683dca9-7d50-4ed1-8e92-10ed0b45d997  2026-12-13T03:05:43  version d3579040-6ead-4dd8-ae61-2069199b1b02 at 100%  (F2)
+Worker scripts:
+  af-site, dspack-studio, dspack-studio-composer, regular-superhero
+D1 databases:
+  none
+Durable Object namespaces:
+  af-site (P5Accounting)
+Workers routes (zone aesthetic-function.com):
+  none
+
+Active version 72489375 (created 2026-12-14T05:01:55Z by wrangler, annotation workers/triggered_by: version_upload), compared
+with the previous active version 6a568c80 (A3's), field by field:
+  bindings, identical: AI (ai), ASSETS (assets), BETA_OPERATOR_LOG (plain_text, "off"), HOSTED_AI (plain_text, "off"),
+    PROPOSE_RATE_LIMIT (ratelimit)
+  identical: assets, main module, compatibility date and flags, usage model, environment, startup time, author
+Custom domains: composer.aesthetic-function.com -> dspack-studio-composer (production); the other hostnames as before
+  (aesthetic-function.com, www and * -> af-site; studio.aesthetic-function.com -> dspack-studio; regularsuperhero.com
+  and www -> regular-superhero).
+The exhibits Worker (dspack-studio): newest deployment 2026-08-04T20:18:39Z, from its manual deploy-exhibit workflow
+  (last run 2026-08-04); nothing was deployed to it. The experimental workspace's deploy workflow last ran 2026-10-18
+  (workflow_dispatch) and did not run for this merge.
+#190 changes no Wrangler configuration, workflow, header or redirect file.
+
+Hosted AI on main (CI): production-hosted-ai-off (check run 151406768671, 04:59:24Z to 05:09:10Z, success):
+  verify-hosted-ai-off.mjs --public-only --watch 600, 20 rounds of both public checks (40 "ok" lines) spanning the
+  05:01:56Z deployment: GET /api/models ["scripted"]; POST /api/propose 503 "unavailable"; "Hosted generation is off."
+
+The repository's verifier, run here after the merge's deployment (config and public checks; Node's fetch through this
+session's proxy with NODE_USE_ENV_PROXY=1):
+ok   active (100%) 72489375-ccf6-46e2-9c5f-2ccf7965f017: HOSTED_AI "off"
+ok   latest upload (not deployed) a4aca9e0-9d84-41f7-be9a-0b1363fad10e: HOSTED_AI "off"
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.
+a4aca9e0 is the preview the Workers Build uploaded for the implementation branch's documentation commit 3d94f00 (alias
+claude-confident-babbage-5so4qr); a branch build uploads a version and does not deploy it. 40bd80bf is the review
+branch's preview (alias claude-epic-bell-carr1b). The newest deployment still serves 72489375 at 100%.
