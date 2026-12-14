@@ -7,7 +7,8 @@ the experimental workspace, independently accepted, merged (`3f1bc85`) and close
 ([../functional/A3.md](../functional/A3.md), section 20); not activated in production. Section 10 says where the build made a rule more
 exact, and section 11 the owner's dispositions of the independent review, which change some of section 3's words.
 **Section 12 is A4's amendment**: with data fields built, the fixed-text and rows lines of section 3 point at controls
-that exist. Its mapping is written against C5c's accepted input kinds even if it ships before
+that exist. A4 was independently accepted, merged (`caae8de`) and closed
+([../functional/A4.md](../functional/A4.md), section 22); not activated in production. Its mapping is written against C5c's accepted input kinds even if it ships before
 C5c's renders, so that converted drafts never need converting again.
 
 The screen's **Reuse** section ([../v6/V6.0.md](../v6/V6.0.md), section 5) is the one place the conversion's control
@@ -240,7 +241,8 @@ section 3's table and section 9's D1 row where they differ. No rule about what i
 ## 12. A4's amendment: data fields exist
 
 A4 ([../functional/A4.md](../functional/A4.md)) builds data fields, bindings and "Repeat for each item" in the
-experimental workspace. The conversion itself is unchanged: what is converted, refused and declared, the record, and
+experimental workspace; accepted after its corrections (S1, S2, SF1, O1, O3, O4), merged at `caae8de` and closed
+(A4.md, section 22). The conversion itself is unchanged: what is converted, refused and declared, the record, and
 the dialog's groups are as sections 1 to 11 have them. What changes is what the report and the draft's list say about
 data, which section 3 wrote for a time when a draft could not be given a field. These supersede section 3's first two
 rows and section 9's words on them.
