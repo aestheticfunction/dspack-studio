@@ -1,0 +1,14 @@
+ ❯ experimental/workspace/data-fields.test.ts (40 tests | 2 failed | 33 skipped) 1275ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > A2UI 0.9.1: a repeat over no items draws without the venue, and is not named; with an item it is refused and named; a venue draws it  477ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > A2UI 1.0: a repeat over no items draws without the venue, and is not named; with an item it is refused and named; a venue draws it  301ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > each example is read for itself: the one with items and no venue is named, the one with no items is not 102ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > a branch not taken does not need its value; the branch taken is refused and named, traced to its text 104ms
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > a refusal for another field's value is named for that field alone, never for a value left out of a use not drawn 108ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > an optional number shown alone draws a zero, and is named only where it has no value 94ms
+   × A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > the general guidance says a value is needed where the text is drawn, not that every example or use without one is refused 88ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+ ❯ experimental/workspace/data-fields.test.ts:920:24
+AssertionError: expected '“Venue” is optional, but this text jo…' to be '“Venue” is optional, but this text jo…' // Object.is equality
+ ❯ experimental/workspace/data-fields.test.ts:953:70
+      Tests  2 failed | 5 passed | 33 skipped (40)

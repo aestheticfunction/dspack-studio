@@ -1,0 +1,15 @@
+Preserved corrections review (docs/repositioning/d1-publication/a4-corrections-review/), checked 2026-12-14T02:45:17Z
+tree of docs/repositioning/d1-publication/a4-corrections-review at 0262839: 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+tree of docs/repositioning/d1-publication/a4-corrections-review at a5276b5: 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+tree of docs/repositioning/d1-publication/a4-corrections-review at 73a5b8f1db46fa167f44c6aef9f8bf75aa6e0cde: 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+files at 0262839: 68; at a5276b5: 68; at 73a5b8f: 68
+ls-tree -r (mode, blob, path) 0262839 vs a5276b5:
+  identical
+ls-tree -r 0262839 vs 73a5b8f:
+  identical
+a5276b5 changes only this folder: 0 files outside it; 68 inside
+a5276b5 parent: 53ac540138005a8c097f0c2e805dbdeeef74b45c (the previously reviewed head 53ac540? yes)
+SHA256SUMS entries: 66
+sha256sum -c in the candidate checkout at 73a5b8f:
+     66 OK
+sha256 of REVIEW.md at 0262839 and 73a5b8f: 79abc1daf944d855 79abc1daf944d855
