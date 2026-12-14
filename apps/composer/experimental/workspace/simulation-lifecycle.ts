@@ -19,7 +19,8 @@
  * - A revision of the workspace starts a new epoch: a showing still pending is set aside (and the page says so, so it
  *   can be shown again under the current approvals), and the chosen reference is evaluated again.
  * - A refusal, from an evaluation or from a showing's own authorization, clears what was drawn and sets aside anything
- *   pending. No other version is ever used in its place.
+ *   pending of either kind (N1: a showing's refusal or failure also sets aside an evaluation begun before it). No other
+ *   version is ever used in its place.
  * - An operational failure (the authority could not be read) ends the request, clears what was drawn and says its
  *   standing is unknown: it is not a withdrawal or a refusal. Checking again retries.
  *
@@ -236,6 +237,9 @@ export class SimulationLifecycle {
       resolution = await this.ops.resolve(ctx, reference, input);
     } catch {
       if (!this.current(t, this.showings)) return;
+      // N1: this current showing's failure is the newest word on the standing. An evaluation already pending (begun
+      // before it) is set aside, as an evaluation's own failure sets pending showings aside; a fresh one still decides.
+      this.evaluations++;
       // Its standing is unknown now: nothing earlier is left drawn as if it were known.
       this.set({ standing: { kind: "unreadable", during: "showing" }, shown: null, showing: false, note: null, said: `${UNREADABLE_SHOWING} ${NOT_A_WITHDRAWAL}` });
       return;
@@ -243,6 +247,8 @@ export class SimulationLifecycle {
     if (!this.current(t, this.showings)) return;
     if (!resolution.ok && resolution.code !== "refused") {
       // Its own authorization refused it (it stopped being usable before this tab heard): said as such, nothing drawn.
+      // N1: an evaluation already pending is set aside, so its older answer cannot make it usable again.
+      this.evaluations++;
       this.set({ standing: { kind: "refused", refusal: refusalOf(resolution as RefusalInput) }, shown: null, showing: false, note: null, said: `${resolution.reason}. No other version is used in its place.` });
       return;
     }

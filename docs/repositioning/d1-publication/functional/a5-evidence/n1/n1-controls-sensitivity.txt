@@ -1,0 +1,19 @@
+# A5 N1: the two controls are sensitive (run after the correction, then the correction restored)
+# Each wrong variant is the correction made too broadly; each is caught by its control, and nothing else fails.
+#   (a) setting pending evaluations aside BEFORE checking that the showing is current: control 3 fails
+#       (a stale showing's failure would set the current evaluation aside, so its refusal never applies).
+#   (b) setting them aside on EVERY refused resolution, the host's ordinary refusals included: control 5 fails
+#       (an expansion refusal would set a pending evaluation aside, so its new discovery answer never applies).
+# The correct variant (after the token check; only the showing's own authorization refusal and its failure):
+#   21 of 21.
+
+== variant a
+   × A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 3. a stale showing's failure, delivered while a newer evaluation is pending, does not set that evaluation aside 491ms
+     → expected 'ok' to be 'refused' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 20 passed (21)
+== variant b
+   × A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 5. control: the governed host's ordinary expansion refusal is not an authorization refusal; a pending evaluation still applies 421ms
+     → expected { …(6) } not to be { …(6) } // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 20 passed (21)
