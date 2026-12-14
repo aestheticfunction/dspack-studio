@@ -844,3 +844,58 @@ the emitter, the generator, a workflow or the Worker's configuration. Both revie
 
 **Next: A4,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
 paid inference, emitter or generator change, catalog expansion, C5c or native shadcn/ui typed input.
+
+## 21. A4 accepted, integrated and closed
+
+The owner accepted the final targeted review of SF1 (`e62cd19`, ACCEPT, no blocking or should-fix finding) and, with it,
+A4: designer-authored data fields and bindings in compositions ([../functional/A4.md](../functional/A4.md), sections 20
+to 22). The independent review (`c353ce7`) and the corrections review (`0262839`) had found S1, S2, SF1 and the optional
+O1 to O7; S1, S2, SF1, O1, O3 and O4 are corrected and accepted, O2, O5 and O7 deferred, and O6 retained for the
+accessibility validation. A3's C1 is fixed in A4 and held through every review.
+
+**Before merging:** #190 was still at the accepted head `73a5b8f1db46fa167f44c6aef9f8bf75aa6e0cde`, its base `main` at
+`3f1bc85`, mergeable and clean, with exact-head CI (run 49193867886) passed; `production-hosted-ai-off` skipped there, as
+on every pull request. No rulesets, reviews or review threads; nothing in its diff touches the authority's source, the
+schema, the loader, a runtime version, a manifest, the lockfile, a lock, the emitter, the generator, a workflow or the
+Worker's configuration. All three reviews' checksums verify (44, 66 and 47).
+
+**The merge.** aestheticfunction/dspack-studio#190 was marked ready and merged by merge commit
+`caae8dee134c3c8217b68485177b2aeeeb6dcba2`, pinned to the accepted head; its parents are `3f1bc85` and `73a5b8f`, and
+its tree (`42ab805`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a4-evidence/merge/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 49216089083) | Passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: composer-core 1,104, Composer 1,462, authority 421 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 883 (5 skipped) with A4's spec at A2UI 0.9.1 and 1.0, local-only 59, against the real agent 10. None failed or flaky. Protocol P0 inspected: “baseline unchanged”, its fail counts the recorded upstream conformance rows; the S3 interop validators pass |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `72489375`, and deployment `c55b9003` serves it at 100%, with bindings and settings identical to `6a568c80`'s |
+| Default artifact | A clean build of `caae8de`: 30 files clean of all 112 markers, byte-identical to `main`'s build apart from build-dependent files. Production serves 22 of them byte for byte, and its build manifests byte for byte under its own build id; the rest are the pages and entry chunks, the entry chunks the same as at F2's and A3's closures. No data-field authoring, conversion, experimental or local-runner marker in anything production serves |
+| Production smoke | 31 of 32, the one failure environmental: the beacon exception, with Chromium's own favicon request answering 404 |
+| Production rendering | 54 of 54: F2's button spec, canvas containment, dialog rendering and Badge rendering |
+| Hosted AI | Off: `production-hosted-ai-off` passed on `main`, `HOSTED_AI` is `off`, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+| Experimental workspace | Not activated; A4's behaviour is verified by the exact-head and main CI experimental suites at A2UI 0.9.1 and 1.0, not in production. It is not publicly available |
+| Performance watch | Strip 1.01, Overview 1.58, inside the 1.40 to 1.70 watch range and the 2.1 limit (the exact-head run's 1.74 was above the watch range, below the limit); counts exact; nothing recalibrated |
+
+**Recorded at the owner's direction:**
+
+1. **A4 is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.22) and in
+   A4.md section 22.
+2. **The final review is preserved unedited** under `../a4-sf1-review/`, its tree and 47 checksums verified; the two
+   earlier reviews remain byte-identical.
+3. **Carried, unchanged:** inherited repeat-item collisions; in-place editing of declared fields; a stop-repeating
+   control; fallback and conditional binding; repeating elements with declared actions or typed inputs; true or false
+   as text; shadcn/ui table text; native shadcn/ui typed inputs and their password safeguards; the inherited canvas
+   and Inspector wording (I1, I2); the deferred designer-experience findings; the responsive and performance watch;
+   broader component coverage.
+4. **Retained under O6 and A8:** the guidance before Apply is not announced to assistive technology; the sticky approval
+   bar obscures keyboard-focused controls at 360 and 390 px, **to be resolved and verified before Pilot A readiness**;
+   Safari, real iOS and VoiceOver.
+5. **For A5, recorded and not implemented:** agent-supplied data conforms to declared types and constraints; schema-valid
+   data does not guarantee expansion; missing optional data alone does not establish failure; governed expansion and
+   refusal are authoritative; an unused field is not a defect; checks and approval do not establish fitness for every
+   agent task; an authored draft is not thereby eligible; existing project, version and governance boundaries hold.
+   Native shadcn/ui typed input and shadcn/ui table text remain separate owner decisions before A5's scenarios are final.
+
+**Next: A5,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
+paid inference, emitter or generator change, catalog expansion, C5c or native shadcn/ui typed input.

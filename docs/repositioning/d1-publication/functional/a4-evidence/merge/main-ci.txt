@@ -1,0 +1,81 @@
+Main CI on the merge caae8dee134c3c8217b68485177b2aeeeb6dcba2: run 49216089083 (push), each job read from its log.
+
+Jobs:
+  test                      151406768954  04:59:23Z-05:35:12Z  success (every step success; the report upload skipped, as it runs only on failure)
+  protocol-p0               151406769004  04:59:23Z-05:04:51Z  success
+  production-hosted-ai-off  151406768671  04:59:24Z-05:09:10Z  success (ran on main; skipped on the pull request)
+  Workers Builds            151407782230  05:02:03Z            success (build d1f5a2b6, version 72489375)
+
+test, from its log:
+  in sync  astryx.dspack.json
+           upstream drift: main has moved (v3.2.0, 461381 bytes vs pinned 70040)
+  drift-check: contract vocabulary matches Astryx docs
+  drift-check: 2 unverifiable (type aliases)
+  packages/a2ui-versions test:       Tests  2 passed (2)
+  packages/contracts test:       Tests  2 passed (2)
+  packages/agui-bridge test:       Tests  10 passed (10)
+  packages/a2ui-ingest test:       Tests  24 passed (24)
+  packages/composer-core test:       Tests  1104 passed (1104)
+  packages/replay test:       Tests  25 passed (25)
+  packages/wireframe-renderers test:       Tests  11 passed (11)
+  packages/shadcn-renderers test:       Tests  107 passed (107)
+  packages/worker-runtime test:       Tests  19 passed (19)
+  packages/block-bench test:       Tests  305 passed (305)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  packages/scenarios test:       Tests  5 passed (5)
+  packages/shadcn-form-renderers test:       Tests  37 passed (37)
+  apps/composer-runner test:       Tests  35 passed (35)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:       Tests  1462 passed (1462)
+  Type checks (pnpm -r typecheck): step success
+  S3 interop (authority test/s3-interop.test.ts): Tests 4 passed (4)
+  Playwright, web: 109 passed, 4 skipped
+  check-default-artifact: 30 files clean of 112 markers
+  Playwright, composer smoke and product (default artifact): 120 passed
+  Playwright, composer agent mode: 90 passed
+  Playwright, composer experimental (projects composer-experimental at A2UI 0.9.1 and composer-experimental-a2ui-1.0;
+    composer-a4-data-fields.spec.ts is in both projects' testMatch, as are both A3 specs and F2's experimental spec):
+    883 passed, 5 skipped. The same totals as the exact-head run 49193867886.
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+  Playwright, local-only: 59 passed
+  Playwright, against the real local agent: 10 passed
+  No suite reported a failed or flaky test (the log's only "failed" words are in passing tests' names).
+
+  V5 performance budget, as logged:
+    V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":47.35000000009313,"overview":286.3499999998603},"20":{"strip":47.59999999997672,"overview":453.5}},"ratio":{"strip":1.0052798310429376,"overview":1.583726209185337}}
+    Ratios: strip 1.01, Overview 1.58. Limits 1.35 and 2.1, unchanged; the Overview watch range is 1.40 to 1.70.
+    Mounted counts exactly 6, 12, 6 and 20; stage elements 531, 831, 598 and 1,368, unchanged.
+    The exact-head run measured Overview 1.74, above the watch range and below the limit; nothing was recalibrated.
+
+protocol-p0, from its log (identical, line for line, to the exact-head run's result lines):
+  catalog-schema: controls ok; n/a 2, pass 2
+  spec-runner: controls ok; fail 65, pass 80
+  python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+  web-core: controls ok; pass 59
+  dart-a2ui-lint: controls ok; pass 6
+  mcp-transport: controls ok; pass 48
+  A2UI P0 conformance at upstream 36725eee042d
+    catalog-schema: controls ok; conformance: pass 2, n/a 2
+    spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+    python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+    web-core: controls ok; conformance: pass 59
+    dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+    mcp-transport: controls ok; conformance: pass 48
+  since the historical baseline baseline.json: 99 rows changed
+  since the historical baseline baseline.p1a.json: 64 rows changed
+  since the historical baseline baseline.p1b.json: 34 rows changed
+  baseline unchanged
+  s3-mcp: controls ok; n/a 1, pass 146
+  s3-a2ui: controls ok; pass 166
+  s3-agui: controls ok; pass 128
+  s3-mcp: controls ok (5); n/a 1, pass 146
+  s3-a2ui: controls ok (10); pass 166
+  s3-agui: controls ok (5); pass 128
+  The fail counts are the recorded upstream conformance rows of the baseline, not new failures; the validators do not
+  all pass. The gate is the comparison with the recorded baseline: "baseline unchanged".
+
+production-hosted-ai-off, from its log:
+  node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600
+  40 "ok" lines (20 rounds of: GET /api/models ["scripted"]; POST /api/propose 503 "unavailable")
+  spanning deployment c55b9003 at 05:01:56Z; "Hosted generation is off."

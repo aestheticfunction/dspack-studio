@@ -28,8 +28,10 @@ acceptance; it did not stop, changes no schema, loader rule, authority or lock, 
 (section 7.19; [A4.md](A4.md)). **Its independent review (`c353ce7`) was accepted as a basis for targeted revisions;
 the owner authorized S1, S2, O1, O3 and O4's corrections, which are made, with O2, O5, O6 and O7 deferred** (section
 7.20). **The targeted review of those corrections (`0262839`) accepted S1, O1, O3 and O4 and found one should-fix
-over-claim, SF1, which the owner authorized alone and which is corrected** (section 7.21). A4 is not yet accepted for
-merge, and is not closed. A5 receives its own authorization; it has not begun.
+over-claim, SF1, which the owner authorized alone and which is corrected** (section 7.21). **The final targeted review
+of SF1 (`e62cd19`) returned ACCEPT; #190 merged as `caae8de` and is verified on `main` and in production, where the
+default artifact is unchanged and A4's authoring absent. A4 is closed** (section 7.22; [A4.md](A4.md), section 22). A5
+receives its own authorization; it has not begun.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -105,7 +107,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | **A1** | **Structured provenance** · **closed** (`7c57bcd`) | `x-source` on example entries: copies and kept replays told apart, the source kept through every writer, unchanged copies not sent twice as model context | Nothing new | **Yes, small**: shared `composer-core` and the agent change what a kept replay stores; nothing visible changes in the default build (decision SP-1), apart from problem 5's correction | [STRUCTURED-PROVENANCE.md](STRUCTURED-PROVENANCE.md); as built, [A1.md](A1.md) |
 | **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **closed: merged at `afe90c1` and verified in production (section 7.14)** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
-| **A4** | **Data fields in compositions** (new) · **implemented, and corrected after its independent review; a draft pull request awaiting targeted acceptance of SF1 (sections 7.19 to 7.21)** | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3; as built, [A4.md](A4.md) |
+| **A4** | **Data fields in compositions** (new) · **closed: merged at `caae8de` and verified on `main` and in production (sections 7.19 to 7.22)** | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3; as built, [A4.md](A4.md) |
 | **A5** | **An own project's Agents view** (new; N-9) | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1 |
 | *(candidate)* | **P4, model-driven selection and filling** | A model chooses and fills one eligible composition from a designer's request, simulated on this device: eligible exact versions only, validated declared data, the governed host; nothing published or executed, no tools, no commitments | A5 (P1); A7's model-access decision (FR-7) | No. Experimental | Section 7.3. **Not authorized and not yet a prerequisite**: evaluated after A5 and A7, then decided |
 | **A6** | **Save and restore** a project with its compositions | One additive `compositions` section on format 0.1; restore as a new project; no approval transferred | A1 and A3 (their provenance travels as provenance); A2 (a real release difference to test). **A6a**, the default build's "this file has compositions" notice, ships one release earlier | **A6a: yes, small** | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
@@ -652,10 +654,24 @@ Recorded, not implemented:
 Safari, real iOS and VoiceOver remain unverified. The A5 consideration stands: schema-valid data does not guarantee
 expansion.
 
-**Next:** targeted independent acceptance of SF1 and its regression boundary. A4 is not closed. A5 receives its own
-authorization after A4's acceptance.
-
 Record: [A4.md](A4.md), section 21.
+
+### 7.22 A4 accepted, integrated and closed
+
+| | Decision or result |
+|---|---|
+| The final review | ACCEPT of `73a5b8f` (`e62cd19` on `claude/epic-bell-carr1b`): no blocking or should-fix finding; one optional observation on inherited S2 wording, needing no correction. Preserved unedited under `d1-publication/a4-sf1-review/`, 47 of 47 checksums. Both earlier reviews remain byte-identical |
+| Dispositions | S1, S2, SF1, O1, O3 and O4 corrected and accepted; O2, O5 and O7 deferred; O6 deferred and retained for the accessibility validation; A3's C1 fixed in A4 and held through every review |
+| The merge | #190 merged by merge commit `caae8de`, pinned to the accepted head `73a5b8f`; its tree (`42ab805`) is the accepted head's |
+| Main CI | Run 49216089083 passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: composer-core 1,104, Composer 1,462, authority 421 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 883 (5 skipped) with A4's spec at A2UI 0.9.1 and 1.0, local-only 59, against the real agent 10. None failed or flaky. Protocol P0 “baseline unchanged”, its fail counts the recorded upstream rows. Strip 1.01, Overview 1.58, inside the watch range; nothing recalibrated |
+| Production | Version `72489375`, the one the merge's Workers Build uploaded, serves 100%, with bindings and settings identical to `6a568c80`'s. The merged default build is byte-identical to `main`'s apart from build-dependent files; production serves the same entry chunks F2's and A3's closures recorded. Marker scan clean, A4's authoring absent; smoke 31 of 32 (the beacon and favicon exception); rendering 54 of 54; hosted AI off, only `scripted`; no authority database, namespace or routes |
+| A4 | **Closed.** In the experimental workspace only; not publicly available, not activated |
+| Carried, unchanged | Inherited repeat-item collisions; in-place field editing; a stop-repeating control; fallback and conditional binding; repeating declared actions or typed inputs; true or false as text; shadcn/ui table text; native shadcn/ui typed inputs and their password safeguards; I1 and I2; the deferred designer-experience findings; the responsive and performance watch; broader component coverage (Track C) |
+| Retained under O6 and A8 | N1, the guidance before Apply is not announced; I4, the sticky approval bar over keyboard focus at 360 and 390 px, **to be resolved and verified before Pilot A readiness**; Safari, real iOS and VoiceOver |
+| For A5 | Agent data conforms to declared types and constraints; schema-valid data does not guarantee expansion; missing optional data alone does not establish failure; governed expansion and refusal are authoritative; an unused field is not a defect; checks and approval do not establish fitness for every task; authored is not eligible; existing project, version and governance boundaries hold. Native shadcn/ui typed input and shadcn/ui table text remain **separate owner decisions before A5's scenarios are final** |
+| Next | A5 receives its own authorization; nothing in it has started |
+
+Record: [A4.md](A4.md), section 22; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 21.
 
 ## 8. Unchanged boundaries
 
