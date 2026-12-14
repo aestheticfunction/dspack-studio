@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/a4-corr-qa3.spec.ts:266:3 › A4 corrections review QA (3) › CQ5b phone: is the focused checkbox, and its new hint, hidden by the sticky approval bar
+[2/2] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa3.spec.ts:266:3 › A4 corrections review QA (3) › CQ5b phone: is the focused checkbox, and its new hint, hidden by the sticky approval bar
+  1 skipped
+  1 passed (12.0s)
+exit 0

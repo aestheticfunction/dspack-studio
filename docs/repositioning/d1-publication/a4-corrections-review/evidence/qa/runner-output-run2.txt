@@ -1,0 +1,52 @@
+
+Running 8 tests using 1 worker
+
+[1/8] [composer-experimental] › e2e/a4-corr-qa2.spec.ts:265:3 › A4 corrections review QA (2) › CQ2b S1: the project's records are unchanged by the four refusals (draft-only comparison)
+[2/8] [composer-experimental] › e2e/a4-corr-qa2.spec.ts:290:3 › A4 corrections review QA (2) › CQ4b O4: the approved definition is the applied draft, and nothing unapplied is anywhere
+[3/8] [composer-experimental] › e2e/a4-corr-qa2.spec.ts:326:3 › A4 corrections review QA (2) › CQ1b S2: after Apply: canvas, Checks, list; then a value through Edit this example
+[4/8] [composer-experimental] › e2e/a4-corr-qa2.spec.ts:373:3 › A4 corrections review QA (2) › CQ6 S2: a top-level optional field joined inside a repeat, with an example of no items
+[5/8] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa2.spec.ts:265:3 › A4 corrections review QA (2) › CQ2b S1: the project's records are unchanged by the four refusals (draft-only comparison)
+[6/8] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa2.spec.ts:290:3 › A4 corrections review QA (2) › CQ4b O4: the approved definition is the applied draft, and nothing unapplied is anywhere
+[7/8] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa2.spec.ts:326:3 › A4 corrections review QA (2) › CQ1b S2: after Apply: canvas, Checks, list; then a value through Edit this example
+  1) [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa2.spec.ts:326:3 › A4 corrections review QA (2) › CQ1b S2: after Apply: canvas, Checks, list; then a value through Edit this example 
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Test timeout of 300000ms exceeded.
+    Call log:
+      - waiting for getByTestId('tab-design')
+        - locator resolved to <button role="tab" tabindex="-1" class="cl-tab" id="cl-tab-design" aria-selected="false" data-testid="tab-design" aria-controls="cl-tabpanel-design">Details</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        571 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      72 | }
+      73 | async function tab(page: Page, name: "design" | "examples" | "checks") {
+    > 74 |   await page.getByTestId(`tab-${name}`).click();
+         |                                         ^
+      75 |   await expect(page.getByTestId(`tabpanel-${name}`)).toBeVisible();
+      76 | }
+      77 | async function runChecks(page: Page, expected: "pass" | "fail") {
+        at tab (/tmp/claude-0/s/411229861748/scratchpad/cand/e2e/a4-corr-qa2.spec.ts:74:41)
+        at /tmp/claude-0/s/411229861748/scratchpad/cand/e2e/a4-corr-qa2.spec.ts:356:11
+
+    Error Context: test-results/a4-corr-qa2-A4-corrections-3a831-e-through-Edit-this-example-composer-experimental-a2ui-1-0/error-context.md
+
+
+[8/8] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa2.spec.ts:373:3 › A4 corrections review QA (2) › CQ6 S2: a top-level optional field joined inside a repeat, with an example of no items
+  1 failed
+    [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa2.spec.ts:326:3 › A4 corrections review QA (2) › CQ1b S2: after Apply: canvas, Checks, list; then a value through Edit this example 
+  2 skipped
+  5 passed (5.6m)
+exit 1

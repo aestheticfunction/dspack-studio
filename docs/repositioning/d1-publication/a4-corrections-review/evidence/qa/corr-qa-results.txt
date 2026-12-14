@@ -1,0 +1,122 @@
+0.9.1 CQ1.hint-text: It may be left out. Text that shows it alone then shows nothing; text that joins it with other text cannot be drawn without it.
+0.9.1 CQ1.hint-number: It may be left out. Text that shows a number cannot be drawn without its value.
+0.9.1 CQ1.hint-boolean: It may be left out.
+0.9.1 CQ1.hint-described-by: «r2m»-required-hint
+0.9.1 CQ1.note-before-apply: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+0.9.1 CQ1.nothing-written-before-apply: false
+0.9.1 CQ2.refusals: {"row":"Not repeated: This element contains a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet.","button":"Not repeated: This element is a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet.","row-with-dialog":"Not repeated: This element contains a confirmation dialog (“Cancel this booking?”) with a declared action. Repeating elements with declared actions is not supported here yet.","dialog":"Not repeated: This element is a confirmation dialog (“Cancel this booking?”) with a declared action. Repeating elements with declared actions is not supported here yet."}
+0.9.1 CQ2.records-unchanged: false
+0.9.1 CQ2.tree: []
+0.9.1 CQ3.undo-after-reload-disabled: true
+0.9.1 CQ3.inspector-words: To stop repeating it, use Undo while it is offered. Otherwise, without losing it: choose fixed text or another field for any text in it that shows each slot’s fields, move the repeated element out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), then remove the empty repeat in Structure.
+0.9.1 CQ3.removal-refusal: “Slots” is still used, so it was not removed. It is read by: a repeat (what is inside it is drawn once for each item); the text of a text. Select each one and choose other text under “What it shows”. To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure. Or remove the repeated element in Structure. Then remove the field.
+0.9.1 CQ3.move-control-label: Move to another container
+0.9.1 CQ3.early-move: Not done: “slot.time” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another
+0.9.1 CQ3.moved: moved
+0.9.1 CQ3.selected-after-move: Card
+0.9.1 CQ3.up-control-label: Move up
+0.9.1 CQ3.remove-panel: Remove Each slot “from slots” from this state? Nothing else depends on it. Undo brings it back while you work on this draft. Remove it Keep it
+0.9.1 CQ3.restored: {"ups":2,"same":true}
+0.9.1 CQ3.list-removed: []
+0.9.1 CQ4.empty-form: null
+0.9.1 CQ4.unfinished: Only applied changes are included in this version. An unfinished data field has not been added and will not be included.
+0.9.1 CQ4.after-cancel: {"name":"Guest name","value":"Grace Hopper","focus":"button#draft-approve:Approve for A2UI 0.9.1…","recordsUnchanged":true}
+0.9.1 CQ4.escape-focus: button#draft-approve:Approve for A2UI 0.9.1…
+0.9.1 CQ4.closed-form: null
+0.9.1 CQ4.escape-closed-form: {"form":0,"clarification":null}
+0.9.1 CQ4.after-apply: null
+0.9.1 CQ4.unfinished-again: Only applied changes are included in this version. An unfinished data field has not been added and will not be included.
+0.9.1 CQ4.after-approval: {"form":0,"typedAnywhere":false,"storedDraftData":["guestName"],"approvedContainsGuest":true,"approvedText":"has approved","approvalRecordKeys":["records"]}
+0.9.1 CQ5.390: {"optional":true,"hint":"It may be left out. Text that shows it alone then shows nothing; text that joins it with other text cannot be drawn without it.","hintX":[53,363],"overflow":0,"axe":[]}
+0.9.1 CQ5.390.focus-after-add: button#add-data-field:Add a data field…
+0.9.1 CQ5.360: {"optional":true,"hint":"It may be left out. Text that shows it alone then shows nothing; text that joins it with other text cannot be drawn without it.","hintX":[53,333],"overflow":0,"axe":[]}
+0.9.1 CQ5.360.focus-after-add: button#add-data-field:Add a data field…
+1.0 CQ1.hint-text: It may be left out. Text that shows it alone then shows nothing; text that joins it with other text cannot be drawn without it.
+1.0 CQ1.hint-number: It may be left out. Text that shows a number cannot be drawn without its value.
+1.0 CQ1.hint-boolean: It may be left out.
+1.0 CQ1.hint-described-by: «r2m»-required-hint
+1.0 CQ1.note-before-apply: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+1.0 CQ1.nothing-written-before-apply: false
+0.9.1 CQ2b.project-records-unchanged: false
+0.9.1 CQ2b.record-keys: ["approvals","drafts","library","conversions"]
+0.9.1 CQ2b.undo-disabled: true
+0.9.1 CQ2b.tree-texts: Card Book a slot Card Tuesday 10:00 Book Card Friday 09:30 Cancel this booking?
+0.9.1 CQ4b.record-keys-before: ["drafts","conversions","approvals"]
+0.9.1 CQ4b.record-keys-after: ["drafts","conversions","approvals","versions"]
+0.9.1 CQ4b.definitions-found: [{"status":"approved","version":1}]
+0.9.1 CQ4b.approved-vs-stored-draft-differs-in: ["status"]
+0.9.1 CQ4b.approved-differences: {"status":{"approved":"approved","draft":"draft"}}
+0.9.1 CQ4b.unapplied-anywhere: {"value":false,"name":false}
+0.9.1 CQ4b.approvals: {"schema":"composer.experimental.workspace/approvals","version":1,"data":{"records":[{"composition":"booking-record","version":1,"compositionSha256":"bb89de303042bf3e84bbd562265a54c7abf2453063e13bd3d9ee5e181fefa7be","pins":{"contractSha256":"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889","profileSha256":"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9","toolchainSha256":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","interactionSha256":"d30850f4827d82dc647ccbef6cf83c79a7f3360d9ab791700e2a5929858b5c84","compositionSha256":"bb89de303042bf3e
+0.9.1 CQ4b.form-after-approval: 0
+0.9.1 CQ1b.note-before-apply: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+0.9.1 CQ1b.note-described: {"live":null,"role":null}
+0.9.1 CQ1b.draft-unchanged-before-apply: true
+0.9.1 CQ1b.applied-message: Text changed. The canvas shows it, and the checks need to run again.
+0.9.1 CQ1b.canvas: 
+0.9.1 CQ1b.inspector-unavailable: Not on the canvas with this example: it appears in the Data collection state.
+0.9.1 CQ1b.list: Made from the screen Sign up on 14 Dec 2026, on this device. The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval. Checks and approval The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”. This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn.
+0.9.1 CQ1b.checks-why: This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”.
+0.9.1 CQ1b.focus-after-edit-example: button#refusal-edit-example:Edit this example
+0.9.1 CQ1b.after-value: {"checks":"pass"}
+0.9.1 CQ1b.list-after-value: Made from the screen Sign up on 14 Dec 2026, on this device.The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval.Left for you to author“Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent.
+0.9.1 CQ1b.spec: {"name":"subtitle","type":"string","minLength":1,"maxLength":80}
+0.9.1 CQ6.canvas-with-item: 
+0.9.1 CQ6.list-with-item: Made from the screen Open slots on 14 Dec 2026, on this device. The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval. Left for you to author Rows drawn one by one: 2 cards. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows. Checks and approval The example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”. This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn.
+0.9.1 CQ6.example-data: [{"slots":[]}]
+0.9.1 CQ6.canvas-empty-list: Open slots Wednesday 14:00 5 left Friday 09:30 1 left
+0.9.1 CQ6.list-empty-list: Made from the screen Open slots on 14 Dec 2026, on this device.The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval.Left for you to authorRows drawn one by one: 2 cards. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows.Checks and approvalThe example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”.
+0.9.1 CQ6.approve-dialog: Approve v1 on this device for A2UI 0.9.1? v1 becomes final: it can’t change. A further change needs a new draft. Recorded on this device only, for A2UI 0.9.1. A2UI 1.0 is approved separately. It stays in this browser, for this project. Nothing is published, and no agent gets anything. Passing checks does not mean every intended interaction is complete. Approval does not resolve the remaining authoring items or establish suitability for an agent task. Approve for A2UI 0.9.1 on this device Cancel
+1.0 CQ1b.note-before-apply: “Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.
+1.0 CQ1b.note-described: {"live":null,"role":null}
+1.0 CQ1b.draft-unchanged-before-apply: true
+1.0 CQ1b.applied-message: Text changed. The canvas shows it, and the checks need to run again.
+1.0 CQ1b.canvas: 
+1.0 CQ1b.inspector-unavailable: Not on the canvas with this example: it appears in the Data collection state.
+1.0 CQ1b.list: Made from the screen Sign up on 14 Dec 2026, on this device. The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval. Checks and approval The example “As kept from Build” gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”. This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn.
+1.0 CQ1b.checks-why: This example gives no value for “Subtitle”, so it cannot be drawn. “Subtitle” is optional, but the text of the text “title” joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”.
+1.0 CQ2.refusals: {"row":"Not repeated: This element contains a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet.","button":"Not repeated: This element is a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet.","row-with-dialog":"Not repeated: This element contains a confirmation dialog (“Cancel this booking?”) with a declared action. Repeating elements with declared actions is not supported here yet.","dialog":"Not repeated: This element is a confirmation dialog (“Cancel this booking?”) with a declared action. Repeating elements with declared actions is not supported here yet."}
+1.0 CQ2.records-unchanged: false
+1.0 CQ2.tree: []
+1.0 CQ3.undo-after-reload-disabled: true
+1.0 CQ3.inspector-words: To stop repeating it, use Undo while it is offered. Otherwise, without losing it: choose fixed text or another field for any text in it that shows each slot’s fields, move the repeated element out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), then remove the empty repeat in Structure.
+1.0 CQ3.removal-refusal: “Slots” is still used, so it was not removed. It is read by: a repeat (what is inside it is drawn once for each item); the text of a text. Select each one and choose other text under “What it shows”. To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure. Or remove the repeated element in Structure. Then remove the field.
+1.0 CQ3.move-control-label: Move to another container
+1.0 CQ3.early-move: Not done: “slot.time” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another
+1.0 CQ3.moved: moved
+1.0 CQ3.selected-after-move: Card
+1.0 CQ3.up-control-label: Move up
+1.0 CQ3.remove-panel: Remove Each slot “from slots” from this state? Nothing else depends on it. Undo brings it back while you work on this draft. Remove it Keep it
+1.0 CQ3.restored: {"ups":2,"same":true}
+1.0 CQ3.list-removed: []
+1.0 CQ6.canvas-with-item: 
+1.0 CQ6.list-with-item: Made from the screen Open slots on 14 Dec 2026, on this device. The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval. Left for you to author Rows drawn one by one: 2 cards. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows. Checks and approval The example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”. This draft cannot be drawn as its first example gives it, so its actions and typed fields are not listed here. Its data fields are. Its Checks tab says why it cannot be drawn.
+1.0 CQ6.example-data: [{"slots":[]}]
+1.0 CQ6.canvas-empty-list: Open slots Wednesday 14:00 5 left Friday 09:30 1 left
+1.0 CQ6.list-empty-list: Made from the screen Open slots on 14 Dec 2026, on this device.The two are separate. Changing this composition never changes the screen, and nothing that happens to the screen comes here. This is a note of where it came from, not part of its approval.Left for you to authorRows drawn one by one: 2 cards. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows.Checks and approvalThe example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”.
+1.0 CQ6.approve-dialog: Approve v1 on this device for A2UI 1.0? v1 becomes final: it can’t change. A further change needs a new draft. Recorded on this device only, for A2UI 1.0. A2UI 0.9.1 is approved separately. It stays in this browser, for this project. Nothing is published, and no agent gets anything. Passing checks does not mean every intended interaction is complete. Approval does not resolve the remaining authoring items or establish suitability for an agent task. Approve for A2UI 1.0 on this device Cancel
+0.9.1 CQ2c.per-refusal: [{"element":"Card#1","byRefusal":[]},{"element":"/^Button/#0","byRefusal":[]},{"element":"Card#2","byRefusal":[]},{"element":"/onfirm|ialog/#0","byRefusal":[]}]
+0.9.1 CQ2c.whole-run-changed-keys: ["library"]
+0.9.1 CQ2c.drafts-approvals-conversions-unchanged: true
+0.9.1 CQ2c.library-record-before-after: {"before":null,"after":{"schema":"composer.experimental.workspace/library","version":1,"data":{"composition":"book-a-slot","version":1,"scenario":null,"state":null,"panel":"library","opened":"editor"}}}
+0.9.1 CQ1c.slot: text
+0.9.1 CQ1c.canvas-refusal: Not shown: this text needs a value the example does not give “Team” is optional, but the text of a card title joins it with other text, so it needs a value to be drawn. This example gives none. What you can do: supply a value in this example, or change how the text uses this field under “What it shows”. Edit this example Technical details
+0.9.1 CQ1c.checks-why: This example gives no value for “Team”, so it cannot be drawn. “Team” is optional, but the text of a card title joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”.
+1.0 CQ1c.slot: text
+1.0 CQ1c.canvas-refusal: Not shown: this text needs a value the example does not give “Team” is optional, but the text of a card title joins it with other text, so it needs a value to be drawn. This example gives none. What you can do: supply a value in this example, or change how the text uses this field under “What it shows”. Edit this example Technical details
+1.0 CQ1c.checks-why: This example gives no value for “Team”, so it cannot be drawn. “Team” is optional, but the text of a card title joins it with other text, so it needs a value to be drawn. Supply a value in this example, or change how the text uses this field under “What it shows”.
+0.9.1 CQ6b.visible-line: {"visible":true,"text":"The example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”.","checks":"pass","canvas":"Open slots Wednesday 14:00 5 left Friday 09:30 1 left","data":[{"slots":[]}]}
+1.0 CQ6b.visible-line: {"visible":true,"text":"The example “As kept from Build” gives no value for “Venue”, so it cannot be drawn. “Venue” is optional, but the text of a text joins it with other text, so it needs a value to be drawn. Supply a value in that example, or change how the text uses this field under “What it shows”.","checks":"pass","canvas":"Open slots Wednesday 14:00 5 left Friday 09:30 1 left","data":[{"slots":[]}]}
+0.9.1 CQ5b.390: {"reachedByTab":true,"optional":true,"viewport":844,"checkbox":{"top":802,"bottom":820,"left":27,"right":45},"checkboxPoints":["p.cl-bar__line","p.cl-bar__line","p.cl-bar__line"],"hint":{"top":823,"bottom":877,"left":53,"right":363},"hintPoints":["button.cl-tool","offscreen","offscreen"],"bar":null,"barPosition":null}
+0.9.1 CQ5b.390.next-focus: {"id":"new-field-example","top":483,"bottom":527,"viewport":844}
+0.9.1 CQ5b.360: {"reachedByTab":true,"optional":true,"viewport":800,"checkbox":{"top":770,"bottom":788,"left":27,"right":45},"checkboxPoints":["p.cl-bar__line","div.cl-bar","div.cl-bar"],"hint":{"top":791,"bottom":845,"left":53,"right":333},"hintPoints":["div.cl-bar","offscreen","offscreen"],"bar":null,"barPosition":null}
+0.9.1 CQ5b.360.next-focus: {"id":"new-field-example","top":451,"bottom":495,"viewport":800}
+0.9.1 CQ4b.record-keys-before: ["approvals","drafts","conversions"]
+0.9.1 CQ4b.record-keys-after: ["approvals","drafts","versions","conversions"]
+0.9.1 CQ4b.definitions-found: [{"status":"approved","version":1}]
+0.9.1 CQ4b.approved-vs-stored-draft-differs-in: ["status"]
+0.9.1 CQ4b.approved-differences: {"status":{"approved":"approved","draft":"draft"}}
+0.9.1 CQ4b.unapplied-anywhere: {"value":false,"name":false}
+0.9.1 CQ4b.approvals: {"schema":"composer.experimental.workspace/approvals","version":1,"data":{"records":[{"composition":"booking-record","version":1,"compositionSha256":"bb89de303042bf3e84bbd562265a54c7abf2453063e13bd3d9ee5e181fefa7be","pins":{"contractSha256":"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889","profileSha256":"221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9","toolchainSha256":"0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76","interactionSha256":"d30850f4827d82dc647ccbef6cf83c79a7f3360d9ab791700e2a5929858b5c84","compositionSha256":"bb89de303042bf3e
+0.9.1 CQ4b.form-after-approval: 0
+0.9.1 CQ4b.approval-records: {"count":1,"compositions":["booking-record@1"],"hasPins":true}

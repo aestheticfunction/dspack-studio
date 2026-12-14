@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/a4-corr-qa2.spec.ts:290:3 › A4 corrections review QA (2) › CQ4b O4: the approved definition is the applied draft, and nothing unapplied is anywhere
+[2/2] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa2.spec.ts:290:3 › A4 corrections review QA (2) › CQ4b O4: the approved definition is the applied draft, and nothing unapplied is anywhere
+  1 skipped
+  1 passed (9.1s)
+exit 0

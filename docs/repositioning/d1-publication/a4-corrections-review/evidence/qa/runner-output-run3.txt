@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [composer-experimental] › e2e/a4-corr-qa3.spec.ts:266:3 › A4 corrections review QA (3) › CQ2c S1: what each refusal itself writes, separated from what selecting writes
+[2/4] [composer-experimental] › e2e/a4-corr-qa3.spec.ts:295:3 › A4 corrections review QA (3) › CQ1c S2 shadcn/ui: a badge's optional field joined with text, in the browser
+[3/4] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa3.spec.ts:266:3 › A4 corrections review QA (3) › CQ2c S1: what each refusal itself writes, separated from what selecting writes
+[4/4] [composer-experimental-a2ui-1.0] › e2e/a4-corr-qa3.spec.ts:295:3 › A4 corrections review QA (3) › CQ1c S2 shadcn/ui: a badge's optional field joined with text, in the browser
+  1 skipped
+  3 passed (20.2s)
+exit 0

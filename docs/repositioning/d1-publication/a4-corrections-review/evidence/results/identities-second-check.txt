@@ -1,0 +1,12 @@
+Second identity check (before the verdict), 2026-12-14T01:11:09Z, via gh api (REST)
+PR #190: state=open draft=true merged=false mergeable=true mergeable_state=clean
+  head claude/confident-babbage-5so4qr 53ac540138005a8c097f0c2e805dbdeeef74b45c
+  base main 3f1bc85a5bfbb8a41fb76ad647c36c780fa6ad18
+main: 3f1bc85a5bfbb8a41fb76ad647c36c780fa6ad18
+implementation branch claude/confident-babbage-5so4qr: 53ac540138005a8c097f0c2e805dbdeeef74b45c
+review branch claude/epic-bell-carr1b: c353ce7000ea366a59c18bc3dcc8db001d0bc474
+run 49180658314: event=pull_request attempt=1 status=completed conclusion=success head_sha=53ac540138005a8c097f0c2e805dbdeeef74b45c
+  job 151292457632 test: completed/success
+  job 151292458092 protocol-p0: completed/success
+  job 151292458875 production-hosted-ai-off: completed/skipped
+runs for head 53ac540: 49180658314 pull_request success

@@ -1,0 +1,18 @@
+The first review's six probes (docs/repositioning/d1-publication/a4-review/evidence/probes/, unchanged), re-run against the candidate 53ac540.
+vitest: 6 files, 34 tests passed. Verdict per check compared with the first review's recorded output (same check ids):
+probe-1: first review PASS 93 FAIL 0 OBS 4 | at 53ac540 PASS 93 FAIL 0 OBS 4
+probe-2: first review PASS 108 FAIL 12 OBS 14 | at 53ac540 PASS 109 FAIL 12 OBS 13
+probe-3: first review PASS 28 FAIL 5 OBS 23 | at 53ac540 PASS 28 FAIL 5 OBS 23
+probe-4: first review PASS 2 FAIL 1 OBS 1 | at 53ac540 PASS 2 FAIL 1 OBS 1
+probe-5: first review PASS 5 FAIL 0 OBS 0 | at 53ac540 PASS 5 FAIL 0 OBS 0
+probe-6: first review PASS 4 FAIL 0 OBS 2 | at 53ac540 PASS 4 FAIL 0 OBS 2
+
+Every check id keeps its verdict except one:
+  G.item-name-collision: OBS at c9d4073 (aliases slotItem/slotItem, the move silently re-read the other list) -> PASS at 53ac540 (aliases slotItem/slotItemsItem, the move refused by the existing guard).
+
+The FAIL lines are the same ids as in the first review, each accounted for in its section 18: the D.shadcn.*, F.astryx.*.items-* and
+D2.*.fallback lines are probe-shape errors of mine (re-run correctly there); F3.declared-again and W.declared record S1's finding
+(the loader refuses a repeated row's re-declared action). They still fail here as expected: S1 was corrected in words, not with a new capability.
+C1 (a typed input carried by an action two buttons send is still reported as unsent):
+PASS C1.two-dispatchers: {"unsent":"No action sends what is typed in “Name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.","dup":"Two buttons send the same action, “Confirm”. Keep one, or give the other its ow
+PASS C1.one-dispatcher: {"rm":null,"lines":["Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.","A text field limited to 1
