@@ -414,7 +414,8 @@ export function AgentSimulation({
                   This shows the data from before your change. Show it again to see the change.
                 </p>
               )}
-              {s.setAside && usable && !visible && !s.showing && (
+              {/* Said whether or not an earlier surface is still drawn: the request the designer made was set aside. */}
+              {s.setAside && usable && !s.showing && (
                 <p className="cl-note" data-testid="sim-set-aside">
                   {SET_ASIDE}
                 </p>

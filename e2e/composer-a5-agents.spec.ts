@@ -520,6 +520,7 @@ test.describe("A5: an own project's Agents and its governed simulation", () => {
     // A5 corrections (S3): consequential, without claiming a confirmation or a commitment.
     await expect(page.getByTestId("sim-description")).toContainText("Consequential: an agent cannot commit this from a composition alone.");
     await expect(page.getByTestId("sim-description")).not.toContainText("asks for confirmation");
+    await shot(page, "j2-00-what-an-agent-finds", step(page, "find"));
     await expect(surface(page)).toContainText("Customer import");
     await expect(surface(page)).toContainText("312 rows were rejected");
     await page.getByTestId("data-sim-rowsRejected").fill("4");

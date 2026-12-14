@@ -275,6 +275,30 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
     await other.close();
   });
 
+  test("L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again", async ({ page, context }) => {
+    test.setTimeout(240_000);
+    const { a, b } = await twoApproved(page, "A5C L12");
+    const other = await otherTab(context, b);
+    await openAgents(page);
+    await tryIt(page, a);
+    await expect(surface(page)).toContainText("Create account");
+    await gate.mode(page, "hold");
+    await page.getByTestId("sim-show").click();
+    await gate.waitQueued(page);
+    await gate.mode(page, "pass");
+    // B is withdrawn in another tab: a revision of this workspace, while A stays usable.
+    await withdrawIn(other);
+    await expect(page.getByTestId("sim-set-aside")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("sim-show")).toHaveText("Show it");
+    await gate.drain(page);
+    await page.waitForTimeout(1000);
+    await expect(page.getByTestId("sim-set-aside")).toBeVisible();
+    await page.getByTestId("sim-show").click();
+    await expect(page.getByTestId("sim-set-aside")).toHaveCount(0);
+    await expect(surface(page)).toContainText("Create account");
+    await other.close();
+  });
+
   test("L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved", async ({ page }) => {
     test.setTimeout(240_000);
     await twoApproved(page, "A5C L10");

@@ -1,0 +1,65 @@
+# A5 corrections: L12, failing first on the first corrected build (7e7a603)
+# Found by the screenshot run, not by the review: a showing set aside while an earlier surface was still drawn was
+# not said (the note was drawn only when nothing was). L12 written, then run against that build: fails at both
+# A2UI versions for the intended reason (sim-set-aside never appears). Fixed in the render condition only.
+
+
+Running 2 tests using 2 workers
+
+[1/2] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again
+[2/2] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again
+  1) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('sim-set-aside')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 20000ms
+      - waiting for getByTestId('sim-set-aside')
+
+
+      289 |     // B is withdrawn in another tab: a revision of this workspace, while A stays usable.
+      290 |     await withdrawIn(other);
+    > 291 |     await expect(page.getByTestId("sim-set-aside")).toBeVisible({ timeout: 20_000 });
+          |                                                     ^
+      292 |     await expect(page.getByTestId("sim-show")).toHaveText("Show it");
+      293 |     await gate.drain(page);
+      294 |     await page.waitForTimeout(1000);
+        at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:291:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-7c397-l-drawn-Show-it-draws-again-composer-experimental/error-context.md
+
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('sim-set-aside')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 20000ms
+      - waiting for getByTestId('sim-set-aside')
+
+
+      289 |     // B is withdrawn in another tab: a revision of this workspace, while A stays usable.
+      290 |     await withdrawIn(other);
+    > 291 |     await expect(page.getByTestId("sim-set-aside")).toBeVisible({ timeout: 20_000 });
+          |                                                     ^
+      292 |     await expect(page.getByTestId("sim-show")).toHaveText("Show it");
+      293 |     await gate.drain(page);
+      294 |     await page.waitForTimeout(1000);
+        at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:291:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-7c397-l-drawn-Show-it-draws-again-composer-experimental-a2ui-1-0/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
