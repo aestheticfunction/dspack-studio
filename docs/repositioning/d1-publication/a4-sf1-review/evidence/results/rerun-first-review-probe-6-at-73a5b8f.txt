@@ -1,0 +1,6 @@
+PASS K.planted: ["content:tagline"]
+PASS K.second-place-refused: “tagline” is not a declared field of this composition.
+OBS  K.move-dangling: {"moved":null,"unresolved":["content:#a:tagline"]}
+PASS K.after-fixing-refused: {"fixed":null,"again":"“tagline” is not a declared field of this composition."}
+PASS K.after-remove-refused: {"rm":null,"bind":"“tagline” is not a declared field of this composition."}
+OBS  K.function-level-swap: {"introduced":0,"note":"a hand-made swap is not reported (kind:path count unchanged); no editor operation produces it"}

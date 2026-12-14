@@ -1,0 +1,134 @@
+PASS D.astryx.0.9.1.no-data-line: Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.
+PASS D.astryx.0.9.1.declare-text: [{"name":"headline","type":"string","required":true,"minLength":1,"maxLength":80}]
+PASS D.astryx.0.9.1.declare-number-zero: [{"headline":"Welcome, Ada","seats":0}]
+PASS D.astryx.0.9.1.bind-text: #title
+PASS D.astryx.0.9.1.only-slot-changed: states identical apart from the bound slot
+PASS D.astryx.0.9.1.literal-vs-bound-parts: [{"kind":"field","path":"headline"}]
+PASS D.astryx.0.9.1.drawn-bound: ok
+PASS D.astryx.0.9.1.example-change: ok
+PASS D.astryx.0.9.1.number-alone-written: {"$concat":[{"$prop":"seats"}]}
+PASS D.astryx.0.9.1.number-zero-drawn: drawn
+PASS D.astryx.0.9.1.number-concat: ok
+PASS D.astryx.0.9.1.boolean-not-offered: {"offered":["headline","seats"],"refused":"“Confirmed” is true or false, which text cannot show. Choose a text or number field, or fixed text."}
+PASS D.astryx.0.9.1.checks: approval possible
+PASS D.astryx.0.9.1.inputs-actions-untouched: inputs and actions byte-identical
+PASS D.astryx.1.0.no-data-line: Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.
+PASS D.astryx.1.0.declare-text: [{"name":"headline","type":"string","required":true,"minLength":1,"maxLength":80}]
+PASS D.astryx.1.0.declare-number-zero: [{"headline":"Welcome, Ada","seats":0}]
+PASS D.astryx.1.0.bind-text: #title
+PASS D.astryx.1.0.only-slot-changed: states identical apart from the bound slot
+PASS D.astryx.1.0.literal-vs-bound-parts: [{"kind":"field","path":"headline"}]
+PASS D.astryx.1.0.drawn-bound: ok
+PASS D.astryx.1.0.example-change: ok
+PASS D.astryx.1.0.number-alone-written: {"$concat":[{"$prop":"seats"}]}
+PASS D.astryx.1.0.number-zero-drawn: drawn
+PASS D.astryx.1.0.number-concat: ok
+PASS D.astryx.1.0.boolean-not-offered: {"offered":["headline","seats"],"refused":"“Confirmed” is true or false, which text cannot show. Choose a text or number field, or fixed text."}
+PASS D.astryx.1.0.checks: approval possible
+PASS D.astryx.1.0.inputs-actions-untouched: inputs and actions byte-identical
+PASS D.shadcn.0.9.1.no-data-line: Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.
+PASS D.shadcn.0.9.1.declare-text: [{"name":"headline","type":"string","required":true,"minLength":1,"maxLength":80}]
+PASS D.shadcn.0.9.1.declare-number-zero: [{"headline":"Welcome, Ada","seats":0}]
+PASS D.shadcn.0.9.1.bind-text: record-collection@2.0.2.0
+PASS D.shadcn.0.9.1.only-slot-changed: states identical apart from the bound slot
+PASS D.shadcn.0.9.1.literal-vs-bound-parts: [{"kind":"field","path":"headline"}]
+PASS D.shadcn.0.9.1.drawn-bound: ok
+PASS D.shadcn.0.9.1.example-change: ok
+PASS D.shadcn.0.9.1.number-alone-written: {"$concat":[{"$prop":"seats"}]}
+FAIL D.shadcn.0.9.1.number-zero-drawn: A table caption has no “text” to set here.
+FAIL D.shadcn.0.9.1.number-concat: ok
+PASS D.shadcn.0.9.1.boolean-not-offered: {"offered":["headline","seats"],"refused":"A table caption has no “text” to set here."}
+PASS D.shadcn.0.9.1.checks: approval possible
+OBS  D.shadcn.0.9.1.optional-text-absent: {"bind":"A table head has no “text” to set here.","drawn":"ok","checks":"pass"}
+OBS  D.shadcn.0.9.1.optional-number-absent: {"bind":"A table head has no “text” to set here.","stored":"Ticket","drawn":"ok","checks":"pass","needs":["The data field “Count” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field."]}
+FAIL D.shadcn.0.9.1.fallback: A table head has no “text” to set here.
+PASS D.shadcn.0.9.1.inputs-actions-untouched: inputs and actions byte-identical
+PASS D.shadcn.1.0.no-data-line: Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.
+PASS D.shadcn.1.0.declare-text: [{"name":"headline","type":"string","required":true,"minLength":1,"maxLength":80}]
+PASS D.shadcn.1.0.declare-number-zero: [{"headline":"Welcome, Ada","seats":0}]
+PASS D.shadcn.1.0.bind-text: record-collection@2.0.2.0
+PASS D.shadcn.1.0.only-slot-changed: states identical apart from the bound slot
+PASS D.shadcn.1.0.literal-vs-bound-parts: [{"kind":"field","path":"headline"}]
+PASS D.shadcn.1.0.drawn-bound: ok
+PASS D.shadcn.1.0.example-change: ok
+PASS D.shadcn.1.0.number-alone-written: {"$concat":[{"$prop":"seats"}]}
+FAIL D.shadcn.1.0.number-zero-drawn: A table caption has no “text” to set here.
+FAIL D.shadcn.1.0.number-concat: ok
+PASS D.shadcn.1.0.boolean-not-offered: {"offered":["headline","seats"],"refused":"A table caption has no “text” to set here."}
+PASS D.shadcn.1.0.checks: approval possible
+OBS  D.shadcn.1.0.optional-text-absent: {"bind":"A table head has no “text” to set here.","drawn":"ok","checks":"pass"}
+OBS  D.shadcn.1.0.optional-number-absent: {"bind":"A table head has no “text” to set here.","stored":"Ticket","drawn":"ok","checks":"pass","needs":["The data field “Count” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field."]}
+FAIL D.shadcn.1.0.fallback: A table head has no “text” to set here.
+PASS D.shadcn.1.0.inputs-actions-untouched: inputs and actions byte-identical
+PASS D.case.planted-and-parts: {"planted":null,"was":"{\"$case\":\"ok\",\"map\":{\"true\":\"Confirmed\",\"false\":\"Waiting\"}}"}
+PASS D.case.intact: {"now":"{\"$case\":\"ok\",\"map\":{\"true\":\"Confirmed\",\"false\":\"Waiting\"}}","drawn":true}
+PASS D.case.is-a-use: “Ok” is still used, so it was not removed. It is read by: the text of the text “title”. Select each one and choose other text under “What it shows”. Then remove the field.
+PASS G.undo-after-removal: {"removed":null,"undo":"“headline” is not a data field of this composition, so what reads it would show nothing. Add the data field first, or choose another"}
+PASS G.redo-after-removal: {"u":null,"rm":null,"redo":"“headline” is not a data field of this composition, so what reads it would show nothing. Add the data field first, or choose another"}
+PASS G.repeat: {"within":[{"each":"slots","as":"slot"}]}
+PASS G.move-out-of-repeat: “slot.label” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another
+PASS G.move-into-repeat-top-level: {"into":null,"within":[{"each":"slots","as":"slot"}]}
+PASS G.item-name-collision: {"asA":"slotItem","asB":"slotItemsItem","before":"from-slot","move":"“slotItem.label” is not a data field of this composition, or an item’s field that can be read from there, so what reads it would show nothing. Add the data field first, or choose another","afterDrawn":["{\"id\":\"text\",\"component\":\"Text\",\"text\":\"from-slot\"}"],"unresolved":0}
+PASS G.inherited-dangling-loads: ["slot.label","tagline"]
+PASS G.inherited-unrelated-edit: a declaration is allowed beside old dangling references
+OBS  G.repeat-captures-dangling: {"capture":null,"as":"slot","unresolvedNow":["tagline"]}
+OBS  G.declaration-captures-dangling: {"decl":null,"drawsCaptured":true,"unresolvedNow":[]}
+PASS E.estimate-review.estimates: {"refusal":"“Estimates” is still used, so it was not removed. It is read by: a repeat in the state “list” (what is inside it is drawn once for each item); the label of a selectable card in the state “list”; the items of a metadata list in the state “list”; the label of the button “choose”; the repeated action on “choose”; what the action on “choose” sends. Select each one and choose other text under “What it shows”. To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure. Or remove the repeated element in Structure. Change what the action sends, under “When pressed”. Then remove the field.","links":["a repeat in the state “list” (what is inside it is drawn once for each item) (no link)","the label of a selectable card in the state “list” (no link)","the items of a metadata list in the state “list” (no link)","the label of the button “choose” -> #choose","the repeated action on “choose” -> #choose","what the action on “choose” sends -> #choose"]}
+PASS E.estimate-review.selection: {"refusal":"“Selection” is still used, so it was not removed. It is read by: the text of a text in the state “blocked”; the items of a metadata list in the state “blocked”; when the state “blocked” is shown; the text of a text in the state “detail”; the items of a metadata list in the state “detail”; when the state “detail” is shown; what the action on “continue” sends. Select each one and choose other text under “What it shows”. Change when that state is shown, under States. Change what the action sends, under “When pressed”. Then remove the field.","links":["the text of a text in the state “blocked” (no link)","the items of a metadata list in the state “blocked” (no link)","when the state “blocked” is shown (no link)","the text of a text in the state “detail” (no link)","the items of a metadata list in the state “detail” (no link)","when the state “detail” is shown (no link)","what the action on “continue” sends -> #continue"]}
+PASS E.estimate-review.blocker: {"refusal":"“Blocker” is still used, so it was not removed. It is read by: the text of a text in the state “blocked”; when the state “blocked” is shown. Select each one and choose other text under “What it shows”. Change when that state is shown, under States. Then remove the field.","links":["the text of a text in the state “blocked” (no link)","when the state “blocked” is shown (no link)"]}
+PASS E.hotel-results.destination: {"refusal":"“Destination” is still used, so it was not removed. It is read by: the text of a text in the state “empty”; the text of a text in the state “ready”. Select each one and choose other text under “What it shows”. Then remove the field.","links":["the text of a text in the state “empty” (no link)","the text of a text in the state “ready” (no link)"]}
+PASS E.hotel-results.nights: {"refusal":"“Nights” is still used, so it was not removed. It is read by: the text of a text in the state “ready”. Select each one and choose other text under “What it shows”. Then remove the field.","links":["the text of a text in the state “ready” (no link)"]}
+PASS E.hotel-results.hotels: {"refusal":"“Hotels” is still used, so it was not removed. It is read by: when the state “empty” is shown; a repeat in the state “ready” (what is inside it is drawn once for each item); the label of a selectable card in the state “ready”; the items of a metadata list in the state “ready”; the label of the button “choose”; the repeated action on “choose”; what the action on “choose” sends. Select each one and choose other text under “What it shows”. To stop repeating, use Undo while it is offered. Otherwise, without losing the element: choose fixed text or another field for anything in it that shows the item’s fields, move it out of the repeat with “Move to another container” in Structure (“Move up” puts it back in its place), and remove the empty repeat in Structure. Or remove the repeated element in Structure. Change when that state is shown, under States. Change what the action sends, under “When pressed”. Then remove the field.","links":["when the state “empty” is shown (no link)","a repeat in the state “ready” (what is inside it is drawn once for each item) (no link)","the label of a selectable card in the state “ready” (no link)","the items of a metadata list in the state “ready” (no link)","the label of the button “choose” -> #choose","the repeated action on “choose” -> #choose","what the action on “choose” sends -> #choose"]}
+PASS E.hotel-results.selection: {"refusal":null,"links":[]}
+PASS E.hotel-results.confirmation: {"refusal":"“Confirmation” is still used, so it was not removed. It is read by: the text of a text in the state “confirm”; the items of a metadata list in the state “confirm”; the title of the alert dialog “reserve”; the description of the alert dialog “reserve”; the action label of the alert dialog “reserve”; when the state “confirm” is shown; what the action on “reserve” sends. Select each one and choose other text under “What it shows”. Change when that state is shown, under States. Change what the action sends, under “When pressed”. Then remove the field.","links":["the text of a text in the state “confirm” (no link)","the items of a metadata list in the state “confirm” (no link)","the title of the alert dialog “reserve” -> #reserve","the description of the alert dialog “reserve” -> #reserve","the action label of the alert dialog “reserve” -> #reserve","when the state “confirm” is shown (no link)","what the action on “reserve” sends -> #reserve"]}
+OBS  E.refused-writes-nothing: {"editDraftOk":true,"recordUnchanged":false}
+PASS E.unused-removed-five-examples: {"examples":5}
+PASS F.astryx.0.9.1.repeat-keeps-design: {"within":[{"each":"statuses","as":"status"}]}
+PASS F.astryx.0.9.1.bind-item-fields: null
+PASS F.astryx.0.9.1.items-0: {"emittedIds":[],"uniqueIds":0}
+FAIL F.astryx.0.9.1.items-1: {"emittedIds":[],"uniqueIds":0}
+FAIL F.astryx.0.9.1.items-3: {"emittedIds":[],"uniqueIds":0}
+FAIL F.astryx.0.9.1.items-20: {"emittedIds":[],"uniqueIds":0}
+PASS F.astryx.0.9.1.items-21: {"stage":"data","reason":"$.statuses: more than 20 items"}
+PASS F.astryx.0.9.1.checks: pass
+PASS F.astryx.0.9.1.item-scope: []
+PASS F.astryx.0.9.1.refusals: {"outermost":"the outermost element cannot be repeated; repeat something inside it","again":"it is already repeated for each item of “statuses”"}
+PASS F.astryx.0.9.1.recover-after-reload: {"outRefused":"“status.label”, “status.count” are not data fields of this composition, or items’ fields that can be read from there, so what reads them would show nothing. Add the data fields first, or choose others","outOk":null,"removeEmpty":null,"listStillUsed":0}
+PASS F.astryx.1.0.repeat-keeps-design: {"within":[{"each":"statuses","as":"status"}]}
+PASS F.astryx.1.0.bind-item-fields: null
+PASS F.astryx.1.0.items-0: {"emittedIds":[],"uniqueIds":0}
+FAIL F.astryx.1.0.items-1: {"emittedIds":[],"uniqueIds":0}
+FAIL F.astryx.1.0.items-3: {"emittedIds":[],"uniqueIds":0}
+FAIL F.astryx.1.0.items-20: {"emittedIds":[],"uniqueIds":0}
+PASS F.astryx.1.0.items-21: {"stage":"data","reason":"$.statuses: more than 20 items"}
+PASS F.astryx.1.0.checks: pass
+PASS F.astryx.1.0.item-scope: []
+PASS F.astryx.1.0.refusals: {"outermost":"the outermost element cannot be repeated; repeat something inside it","again":"it is already repeated for each item of “statuses”"}
+PASS F.astryx.1.0.recover-after-reload: {"outRefused":"“status.label”, “status.count” are not data fields of this composition, or items’ fields that can be read from there, so what reads them would show nothing. Add the data fields first, or choose others","outOk":null,"removeEmpty":null,"listStillUsed":0}
+OBS  F.fixture-declarations: {"actions":["book"],"inputs":["name"]}
+PASS F.refuse-declared-action: this element contains a button (“Book”) with a declared action. Repeating elements with declared actions is not supported here yet
+PASS F.refuse-typed-field: it holds the typed field “name”; a typed field holds one value, so it cannot be repeated for each item
+OBS  F.way-through: {"actionsBefore":["book"],"removeDecl":null,"repeated":null,"emittedBookIds":[],"newAction":null,"actionProblem":"This element cannot send an action: it is not in any state, or its repeat has no list with an id and no item field to tell items apart by.","redeclare":null,"needs":[]}
+OBS  F.shadcn-rows-lines: {"ex.support-ticket-queue":["Rows drawn one by one: 3 table rows. A row can be repeated for each item of a List data field, but the words of its table cells cannot be chosen from data in Compositions yet, so every repeated row would show the same words there."],"ex.order-detail-summary":["Rows drawn one by one: 2 table rows. A row can be repeated for each item of a List data field, but the words of its table cells cannot be chosen from data in Compositions yet, so every repeated row would show the same words there."],"ex.customer-context-sheet":["Rows drawn one by one: 3 cards. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows."],"ex.orders-table-loading":["Rows drawn one by one: 3 table rows, 4 table cells, 4 table cells and 4 table cells. To draw one for each item of a list instead, add a List data field, select one row and choose “Repeat for each item”, then remove the other rows."]}
+PASS H.two-declared-neither-bound: ["The data field “Headline” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.","The data field “Invited by” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.","Text fields limited to 120 characters by the conversion: “Your name” and “Email address”. Change the limit in Compositions.","No action sends what is typed in “Your name” and “Email address”. Choose what an action sends in Compositions, or leave them if they are not meant to be sent."]
+PASS H.one-bound: ["The data field “Invited by” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field."]
+PASS H.payload-only-is-used: {"panel":["what the action on “submit” sends"]}
+PASS H.boolean-and-list-lines: ["The data field “Vip” is true or false, and nothing uses it yet. Text cannot show it; an action can send it, under “When pressed”.","The list “Perks” does not repeat anything yet. Select one row, choose “Repeat for each item”, then choose the item’s fields for the row’s text."]
+PASS H.unfit-example-under-approval: ["The example “As kept from Build” does not fit the data fields: Headline: is longer than 80 characters. Set its values in Examples; its checks cannot pass until they fit."]
+PASS H.refused-example-not-named: []
+PASS H.refused-example-checks: checks pass with the refused example
+PASS H.fixed-text-allowed: no fixed-text line
+PASS H.guidance-not-a-gate: unused fields listed, checks still pass
+PASS C1.two-dispatchers: {"unsent":"No action sends what is typed in “Name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.","dup":"Two buttons send the same action, “Confirm”. Keep one, or give the other its own id.","approval":["Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet."],"buttons":2,"st":"scheduling"}
+PASS C1.one-dispatcher: {"rm":null,"lines":["Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.","A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions."]}
+PASS H.multi-state: {"notSent":[],"authoring":["The data field “Note” is not shown anywhere yet. Select the text it should fill and choose it under “What it shows”, or remove the field.","Rows written into a value: 3 rows in a metadata list and 4 rows in a metadata list. They are that part’s own value, and cannot be repeated for each item of a list yet."],"wireframe":[],"approval":[],"agents":[],"coverage":["This draft has 3 states. Its data fields are read in all of them. Its actions and typed fields are not listed here once a draft has more than one state: see “What actions do” and “What a person can type”, and its Checks tab."]}
+PASS I.approved-immutable: {"approvalsKey":false}
+PASS I.new-identity: {"draftVersion":3,"status":"draft"}
+OBS  I.approve-a4-draft: {"checks":"pass","approve":"approved"}
+PASS I.next-draft-not-approved: {"version":4}
+PASS I.description: [{"name":"title","type":"string","required":false},{"name":"promo","type":"string","required":true},{"name":"errors","type":"array","required":false}]
+OBS  I.host: {"sameDataSameExpansion":true,"unusedFieldSameExpansionForDifferentValue":true,"tooLong":"data","missingRequired":"data"}
+OBS  I.failed-write: {"ok":true,"warning":"This edit is kept for this session only: not saved (Error); kept for this session only.","inSession":["headline"],"afterReload":[]}
+PASS I.persist-after-reload: declared field is there after a reload
+PASS I.provenance-untouched: {"conversionKey":"composer.experimental.workspace.project.44444444-0b5e-4b8a-9f2c-1e7d4a5b6c04.conversions"}
+PASS I.project-isolation: {"otherEntries":[]}
