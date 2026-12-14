@@ -32,8 +32,10 @@ over-claim, SF1, which the owner authorized alone and which is corrected** (sect
 of SF1 (`e62cd19`) returned ACCEPT; #190 merged as `caae8de` and is verified on `main` and in production, where the
 default artifact is unchanged and A4's authoring absent. A4 is closed** (section 7.22; [A4.md](A4.md), section 22).
 **A5 is authorized and built, within P1 and PG-1 to PG-5. Its independent review (`be412f1`) required targeted revisions;
-the owner authorized B1, B2, S1 to S7 and O1, which are corrected, and A5 is stopped at its targeted independent
-acceptance checkpoint** on draft pull request #191; not merged (sections 7.23 and 7.24; [A5.md](A5.md), section 13).
+the owner authorized B1, B2, S1 to S7 and O1, which are corrected. The corrections review (`2fcc96d`) accepted them
+except N1, a residual of S1, which the owner authorized alone and which is corrected; A5 is stopped at its targeted
+review-ready checkpoint** on draft pull request #191; not merged (sections 7.23 to 7.25; [A5.md](A5.md), sections 13
+and 14).
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -73,7 +75,7 @@ The owner's direction for this page:
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion**, A3 | **Closed.** Built as A3, amended by the owner's decisions A3-I = I1 and A3-D = D1, independently reviewed (`bb07ca9`), corrected and accepted (`b1a0bc6`), merged at `3f1bc85` (aestheticfunction/dspack-studio#189), verified on `main` and in production. Experimental only: not activated in production | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md), sections 19 and 20 |
 | **Data fields**, A4 | **Closed.** Merged at `caae8de` (aestheticfunction/dspack-studio#190), verified on `main` and in production. Experimental only | [A4.md](A4.md), section 22 |
-| **An own project's Agents**, A5 | **Built, independently reviewed, corrected (B1, B2, S1 to S7, O1); at its targeted acceptance checkpoint, not merged.** P1 as adopted: a project's Agents view of discovery's answer, eligibility in the Approval section, and "Try it as an agent would", simulated on this device. No project Playground (PG-2), no model, no task, nothing published or run. Experimental only | [A5.md](A5.md); [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
+| **An own project's Agents**, A5 | **Built, independently reviewed, corrected (B1, B2, S1 to S7, O1), the corrections reviewed and N1 corrected; at its targeted review-ready checkpoint, not merged.** P1 as adopted: a project's Agents view of discovery's answer, eligibility in the Approval section, and "Try it as an agent would", simulated on this device. No project Playground (PG-2), no model, no task, nothing published or run. Experimental only | [A5.md](A5.md); [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
 | **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
 | **C5c**, collected values | Design note, revised for P1 to P4; **planning only**, on #176, awaiting architectural acceptance | #176, `c5c/C5C.md` |
 | Manual verification | Safari, VoiceOver and iOS scripts written; **none has been run** | [../v6/V6-SAFARI.md](../v6/V6-SAFARI.md), [../v6/V6-VOICEOVER.md](../v6/V6-VOICEOVER.md) |
@@ -111,7 +113,7 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **closed: merged at `afe90c1` and verified in production (section 7.14)** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) · **closed: merged at `caae8de` and verified on `main` and in production (sections 7.19 to 7.22)** | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3; as built, [A4.md](A4.md) |
-| **A5** | **An own project's Agents view** (new; N-9) · **built, reviewed, corrected; at its targeted acceptance checkpoint on a draft pull request, not merged (sections 7.23, 7.24)** | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1; as built, [A5.md](A5.md) |
+| **A5** | **An own project's Agents view** (new; N-9) · **built, reviewed, corrected, N1 corrected; at its targeted review-ready checkpoint on a draft pull request, not merged (sections 7.23 to 7.25)** | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1; as built, [A5.md](A5.md) |
 | *(candidate)* | **P4, model-driven selection and filling** | A model chooses and fills one eligible composition from a designer's request, simulated on this device: eligible exact versions only, validated declared data, the governed host; nothing published or executed, no tools, no commitments | A5 (P1); A7's model-access decision (FR-7); **a complete agent-facing input contract** (section 7.24, R9) | No. Experimental | Section 7.3. **Not authorized and not yet a prerequisite**: evaluated after A5 and A7, then decided |
 | **A6** | **Save and restore** a project with its compositions | One additive `compositions` section on format 0.1; restore as a new project; no approval transferred | A1 and A3 (their provenance travels as provenance); A2 (a real release difference to test). **A6a**, the default build's "this file has compositions" notice, ships one release earlier | **A6a: yes, small** | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
 | **A7** | **Model access for Pilot A** | The owner's decision on how participants reach a model (section 2.4); implementation only if the chosen option needs it | Nothing in A1 to A6 waits for it | Depends on the option | Section 2.4 |
@@ -706,9 +708,22 @@ Record: [A5.md](A5.md).
 | R9, for later decisions | A complete agent-facing input contract (scalar constraints, enum choices, list item schemas and limits, nested objects, parameters and defaults, action payloads) and project- or authority-scoped references, **before P4 and before any external consumption**. Not implemented; no contract change authorized |
 | Kept as classified | O2 to O7 deferred (optional); I1 to I4 inherited (O6/A8 with N1, I4-A4, Safari, iOS, VoiceOver); the review's D1 to D3 separate future decisions |
 | Not done | O2 to O7, I1 to I4, native shadcn/ui typed inputs, table text, repeated interactive authoring, P3, P4, C5c, catalog expansion, live execution, A6; a merge, deployment or activation |
-| Next | Targeted independent acceptance of the corrections |
+| Next | Targeted independent acceptance of the corrections: done, section 7.25 |
 
 Record: [A5.md](A5.md), section 13; [../a5-review/REVIEW.md](../a5-review/REVIEW.md).
+
+### 7.25 The corrections review, and N1
+
+| | Decision or result |
+|---|---|
+| The review | TARGETED REVISIONS REQUIRED (`2fcc96d`), of `f89ab9e`, with one should-fix finding, N1. Preserved unedited in `1339869`: 105 files, 104 of 104 checksums, tree equal to `2fcc96d`'s; the original A5 review and every earlier review unchanged |
+| The owner's decision | B1, B2, S2 to S7 and O1 accepted; S1 accepted except N1; L12 accepted. N1 alone authorized, with its regression evidence and records. Nothing reopened or broadened; no merge, deployment, activation, release, hosted AI, self-acceptance or A6 |
+| N1 | An evaluation already pending when a showing's own authorization refused the version, or failed to read the authority, could restore a usable standing with its older answer. Corrected as the review recommended: once the showing's own token is current, its refusal and its failure also set pending evaluations aside (`7461c16`). No change to discovery, authorization, resolution, the governed host or the authorization policy |
+| Evidence | Failing first (`af7e781`): 3 real unit failures and 2 controls passing; L13 and L14 4 of 4 real failures at both A2UI versions. Passing: units 21 of 21 and 44 of 44; L13 and L14 12 of 12 over three repeats; the lifecycle spec and J1 to J7 42 of 42; Composer 1,506 and `composer-core` 1,104; typecheck; local-only 59; isolation and the eleven markers. The two controls each catch an over-broad variant ([A5.md](A5.md), section 14) |
+| Retained as classified | OA (with D2), OB, OC, OD, N2 (O6/A8), OT, the shared `DiscoveryPanel` refresh; O2 to O7, I1 to I4, D1 to D3; R9's agent-facing contract before P4 and external consumption; the shadcn/ui typed-input and table-text decisions; O6/A8, including the sticky approval bar over focus at 360 and 390 px |
+| Next | Targeted independent acceptance of N1 and its immediate lifecycle regression boundary |
+
+Record: [A5.md](A5.md), section 14; [../a5-corrections-review/REVIEW.md](../a5-corrections-review/REVIEW.md).
 
 ## 8. Unchanged boundaries
 
