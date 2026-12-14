@@ -1,0 +1,24 @@
+Skill packs consulted for the A5 independent review: READ AS TEXT ONLY.
+Cloned with `git clone` into the reviewer's scratchpad. No script, binary, hook or installer in them was executed
+(gstack's bin/gstack-review-precision helper, named by blocker-gate.md, was NOT run). No model was called through them.
+
+gstack  https://github.com/garrytan/gstack.git  49d578f30f09ee5577d86009296d3c14a06ccb87  VERSION 1.111.3.0
+        (the implementer recorded 48c50b7 / 1.111.2.0; this is the next revision of the same pack)
+pstack  https://github.com/cursor/plugins.git (plugins/pstack)  0a7e681e52d45436846fd182ca728e7d5b5f7435  (same as the implementer's)
+tstack  https://github.com/t3dotgg/tstack.git  b4260d887cf22bd26617cdf86847138577d46414  (same as the implementer's)
+
+Files read (path, last commit touching it, first 16 hex of its sha256):
+  gstack/review/gate-integrity.md  49d578f  9813e8e007796492
+  gstack/review/references/blocker-gate.md  49d578f  7fe362dbf9a25e0d
+  gstack/review/checklist.md  49d578f  4ccf67e9a78d7ad3
+  gstack/review/design-checklist.md  49d578f  48bd9146e50113fb
+  gstack/qa-only/SKILL.md  49d578f  6745e6689c72b093
+  gstack/design-review/SKILL.md  49d578f  a56627bdd6e77c29
+  plugins/pstack/skills/principle-boundary-discipline/SKILL.md  0a7e681  c02c26cca3906bfd
+  plugins/pstack/skills/principle-experience-first/SKILL.md  0a7e681  58903529d733b1c1
+  plugins/pstack/skills/principle-attack-the-premise/SKILL.md  0a7e681  831e916c540f4b6b
+  plugins/pstack/skills/principle-test-behavior-not-implementation/SKILL.md  0a7e681  42afc1a2c7176363
+  plugins/pstack/skills/principle-prove-it-works/SKILL.md  0a7e681  3d6c482e341974cf
+  plugins/pstack/skills/blast-radius/SKILL.md  0a7e681  4248d03e22365207
+  plugins/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md  0a7e681  2e5625d686b657e0
+  tstack/skills/full-stop/SKILL.md  b4260d8  47845d55b7fadc34

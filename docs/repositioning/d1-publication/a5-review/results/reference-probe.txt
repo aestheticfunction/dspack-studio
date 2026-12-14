@@ -1,0 +1,30 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/061037598912/scratchpad/wt-cand/apps/composer
+
+stdout | experimental/workspace/a5r-reference-probe.test.ts > A5 review: references across projects and altered definitions > a reference from project P, used in project Q on the same device
+A5R-REF P's reference: {"composition":"open-slots","version":1,"definitionSha256":"034919170f59013e1ef698ab05c324c21d68d7bbb68dfdaa9754bf29f3a2081a"}
+
+stdout | experimental/workspace/a5r-reference-probe.test.ts > A5 review: references across projects and altered definitions > a reference from project P, used in project Q on the same device
+A5R-REF Q empty: authorizeReference: {"ok":false,"code":"unknown","reason":"there is no open-slots v1 here; no other version is used in its place"}
+
+stdout | experimental/workspace/a5r-reference-probe.test.ts > A5 review: references across projects and altered definitions > a reference from project P, used in project Q on the same device
+A5R-REF Q with a different open-slots v1, approved: authorizeReference: {"ok":false,"code":"altered","reason":"open-slots v1 here is not the definition this reference names"}
+
+stdout | experimental/workspace/a5r-reference-probe.test.ts > A5 review: references across projects and altered definitions > a byte-identical definition approved in another project resolves there under that project's own approval
+A5R-REF Q with the same definition as a draft: authorizeReference: {"ok":false,"code":"altered","reason":"open-slots v1 here is not the definition this reference names"}
+
+stdout | experimental/workspace/a5r-reference-probe.test.ts > A5 review: references across projects and altered definitions > a byte-identical definition approved in another project resolves there under that project's own approval
+A5R-REF Q with the same definition approved in Q: authorizeReference: {"ok":true}
+
+stdout | experimental/workspace/a5r-reference-probe.test.ts > A5 review: references across projects and altered definitions > a byte-identical definition approved in another project resolves there under that project's own approval
+A5R-REF Q: resolve P's reference: {"ok":true}
+
+ ✓ experimental/workspace/a5r-reference-probe.test.ts (2 tests) 2100ms
+   ✓ A5 review: references across projects and altered definitions > a reference from project P, used in project Q on the same device  991ms
+   ✓ A5 review: references across projects and altered definitions > a byte-identical definition approved in another project resolves there under that project's own approval  1107ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:53:45
+   Duration  3.81s (transform 912ms, setup 0ms, collect 1.43s, tests 2.10s, environment 0ms, prepare 72ms)
+
