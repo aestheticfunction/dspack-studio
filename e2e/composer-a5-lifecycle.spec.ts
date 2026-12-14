@@ -299,6 +299,92 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
     await other.close();
   });
 
+  /**
+   * A5 N1 (the corrections review's CRB and CRB2): an evaluation pending when a showing's own authorization refuses it,
+   * or fails to read the authority, must not restore a usable standing when it arrives. Hold points measured in the
+   * build under test; transient states read from the mutation records (gate.watchNodes), not only the settled page.
+   */
+  async function evaluationHeldAfterReads(page: Page, other: Page) {
+    // Measured: the reads this tab makes while a withdrawal of B (not the chosen A) reaches it, a revision only.
+    const reads = await readsWhileRestoring(page, () => withdrawIn(other), async () => {});
+    await restoreIn(other);
+    await page.waitForTimeout(1500);
+    // The same revision again: its evaluation reads the authority (A still approved) and is then held.
+    await gate.mode(page, "armed", reads, 0);
+    await withdrawIn(other);
+    await gate.waitQueued(page);
+    await gate.mode(page, "pass");
+  }
+  const WATCHED = ["sim-unavailable", "sim-unreadable", "sim-show", "sim-surface", "sim-action-note", "sim-technical", "sim-set-aside"];
+
+  test("L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing", async ({ page, context }) => {
+    test.setTimeout(300_000);
+    const { a, b } = await twoApproved(page, "A5N L13");
+    const other = await otherTab(context, b);
+    await openAgents(page);
+    await tryIt(page, a);
+    await expect(surface(page)).toContainText("Create account");
+    await evaluationHeldAfterReads(page, other);
+    // A is withdrawn in the other tab, and this tab is not told yet.
+    await gate.holdBroadcast(page, true);
+    if (await other.getByTestId("gallery-open").isVisible()) await other.getByTestId("gallery-open").click();
+    await other.getByTestId(`gallery-open-${a}`).click();
+    await expect(other.getByTestId("version-status")).toBeVisible();
+    await withdrawIn(other);
+    await expect.poll(() => gate.broadcastsHeld(page)).toBeGreaterThan(0);
+    // Show it: the showing's own authorization reads the record and refuses A.
+    await page.getByTestId("sim-show").click();
+    await expect(page.getByTestId("sim-unavailable")).toContainText("Its approval is withdrawn on this device.");
+    await expect(page.getByTestId("sim-show")).toHaveCount(0);
+    await expect(surface(page)).toHaveCount(0);
+    const mark = await gate.watch(page);
+    await gate.watchNodes(page, WATCHED);
+    // The older evaluation's answer (A usable, read before the withdrawal) arrives.
+    await gate.drain(page);
+    await page.waitForTimeout(1500);
+    expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+    await expect(page.getByTestId("sim-unavailable")).toContainText("Its approval is withdrawn on this device.");
+    await expect(page.getByTestId("sim-step-fill")).toContainText("Nothing to fill: it is not usable now.");
+    expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+    expect(await gate.drawnSince(page)).toBe(0);
+    // This tab is told now: it stays refused, with no other version used.
+    await gate.holdBroadcast(page, false);
+    await gate.deliver(page);
+    await page.waitForTimeout(1500);
+    await expect(page.getByTestId("sim-unavailable")).toContainText("withdrawn");
+    await expect(page.getByTestId("sim-show")).toHaveCount(0);
+    await expect(surface(page)).toHaveCount(0);
+    await other.close();
+  });
+
+  test("L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers", async ({ page, context }) => {
+    test.setTimeout(300_000);
+    const { a, b } = await twoApproved(page, "A5N L14");
+    const other = await otherTab(context, b);
+    await openAgents(page);
+    await tryIt(page, a);
+    await expect(surface(page)).toContainText("Create account");
+    await evaluationHeldAfterReads(page, other);
+    await gate.failTransactions(page, true);
+    await page.getByTestId("sim-show").click();
+    await expect(page.getByTestId("sim-unreadable")).toContainText("Couldn’t show it just now");
+    await gate.failTransactions(page, false);
+    await expect(page.getByTestId("sim-show")).toHaveCount(0);
+    const mark = await gate.watch(page);
+    await gate.watchNodes(page, WATCHED);
+    await gate.drain(page);
+    await page.waitForTimeout(1500);
+    expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+    await expect(page.getByTestId("sim-unreadable")).toContainText("not a withdrawal or a refusal");
+    expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+    // Checking again is a fresh evaluation: it decides the standing, and Show it draws.
+    await page.getByTestId("sim-retry").click();
+    await expect(page.getByTestId("sim-show")).toHaveText("Show it");
+    await page.getByTestId("sim-show").click();
+    await expect(surface(page)).toContainText("Create account");
+    await other.close();
+  });
+
   test("L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved", async ({ page }) => {
     test.setTimeout(240_000);
     await twoApproved(page, "A5C L10");

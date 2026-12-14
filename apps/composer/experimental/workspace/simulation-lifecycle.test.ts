@@ -92,15 +92,37 @@ const NOTICE = (): CompositionDefinition =>
     scenarios: [{ id: "closed", title: "Closed", data: { headline: "We are closed today" }, expect: "ok" }],
   }) as unknown as CompositionDefinition;
 
+/**
+ * Astryx, C (A5 N1's control): a headline joined with an optional place. Valid data without the place is refused by the
+ * expander (A4's case): an ordinary refusal from the governed host, not an authorization refusal.
+ */
+const LOCATED = (): CompositionDefinition =>
+  ({
+    id: "located-notice",
+    version: 1,
+    status: "draft",
+    name: "Located notice",
+    summary: "A short notice and where it applies.",
+    parameters: [],
+    data: [
+      { name: "headline", type: "string", required: true, minLength: 1, maxLength: 80 },
+      { name: "place", type: "string", maxLength: 80 },
+    ],
+    inputs: [],
+    actions: [],
+    states: [{ id: "start", purpose: "scheduling", guard: { always: true }, template: { component: "card", children: [{ component: "text", id: "title", props: { type: "display-3" }, text: { $concat: [{ $prop: "headline" }, " at ", { $prop: "place" }] } }] } }],
+    scenarios: [{ id: "lobby", title: "Lobby", data: { headline: "Closed", place: "the lobby" }, expect: "ok" }],
+  }) as unknown as CompositionDefinition;
+
 /** A project with A and B approved, its discovery context as its workspace builds it, and the device's authority. */
-async function project(): Promise<{ ctx: DiscoveryContext; loaded: LoadedLibrary; a: CompositionReference; b: CompositionReference; authority: Authority; failRead: (on: boolean) => void; shared: ReturnType<typeof sharedMemory> }> {
+async function project(): Promise<{ ctx: DiscoveryContext; loaded: LoadedLibrary; a: CompositionReference; b: CompositionReference; c: CompositionReference; authority: Authority; failRead: (on: boolean) => void; shared: ReturnType<typeof sharedMemory> }> {
   const store = scopedStore(memory(), PROJECT) as KeyValueStore;
   const shared = sharedMemory();
-  expect(writeRecord("drafts", { drafts: [SLOTS(), NOTICE()] as never }, store).ok).toBe(true);
+  expect(writeRecord("drafts", { drafts: [SLOTS(), NOTICE(), LOCATED()] as never }, store).ok).toBe(true);
   let loaded = await loadLibrary(store, { binding: bindingFor(PROJECT) });
   expect(loaded.issues).toEqual([]);
   const governor = await governorFor("none", undefined, "0.9.1", bindingFor(PROJECT));
-  for (const id of ["open-slots", "notice"]) {
+  for (const id of ["open-slots", "notice", "located-notice"]) {
     const r = await approveVersion(loaded, governor, id, 1, await checkVersion(governor, loaded.library.get(id, 1)!, null), store, memoryAuthority(shared));
     if (!r.ok) throw new Error(`${id}: ${r.reason}`);
     loaded = r.loaded;
@@ -119,7 +141,7 @@ async function project(): Promise<{ ctx: DiscoveryContext; loaded: LoadedLibrary
   const authority: Authority = { ...real, read: () => (failing ? Promise.reject(new Error("The database connection is closing.")) : real.read()) };
   const ctx: DiscoveryContext = { loaded, hosts, checks, governor, authority, approvalGen: new Map([...hosts.keys()].map((k) => [k, shared.record.generation])) };
   const refOf = async (id: string) => ({ composition: id, version: 1, definitionSha256: await shaOf(loaded.library.get(id, 1)!) });
-  return { ctx, loaded, a: await refOf("open-slots"), b: await refOf("notice"), authority, failRead: (on) => void (failing = on), shared };
+  return { ctx, loaded, a: await refOf("open-slots"), b: await refOf("notice"), c: await refOf("located-notice"), authority, failRead: (on) => void (failing = on), shared };
 }
 
 /**
@@ -182,15 +204,21 @@ const drawn = (s: SimulationState) => {
   return v && v.resolution.ok ? `${v.reference.composition}@${v.reference.version}` : null;
 };
 
-async function opened(start: "a" | "b" = "a") {
+async function opened(start: "a" | "b" | "c" = "a") {
   const p = await project();
   const h = heldOps();
-  const life = lifecycle(p.ctx, start === "a" ? p.a : p.b, h.ops);
+  const life = lifecycle(p.ctx, p[start], h.ops);
   life.revised();
   await settle();
   expect(life.state.standing.kind).toBe("ok");
-  expect(drawn(life.state)).toBe(start === "a" ? "open-slots@1" : "notice@1");
-  return { ...p, h, life };
+  expect(drawn(life.state)).toBe(`${p[start].composition}@1`);
+  // A withdrawal made in another tab that this tab has not been told about yet: the device's record changes, and
+  // `revised()` is not called (its broadcast is still on its way).
+  const withdrawElsewhere = async (ref: CompositionReference = p[start]) => {
+    const r = await withdrawApproval({ definition: p.loaded.library.get(ref.composition, ref.version)!, host: p.ctx.hosts.get(`${ref.composition}@${ref.version}`)!, authority: p.ctx.authority, origin: "device" });
+    expect(r.ok).toBe(true);
+  };
+  return { ...p, h, life, withdrawElsewhere };
 }
 
 describe("A5 corrections: a newer selection is never given an older result (B1)", () => {
@@ -462,5 +490,150 @@ describe("A5 corrections: what is drawn keeps its own reference, definition and 
     await settle();
     expect(h.counts.discover).toBe(before.discover);
     expect(h.counts.authorizeReference).toBe(before.authorizeReference);
+  });
+});
+
+describe("A5 N1: a showing's own refusal or failure is never undone by an older evaluation", () => {
+  it("1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing", async () => {
+    const { life, h, withdrawElsewhere } = await opened();
+    // A revision this tab received: its evaluation reads the authority (A approved) and is delivered late.
+    h.hold("discover", "authorizeReference");
+    life.revised();
+    await settle();
+    h.pass();
+    // A is withdrawn elsewhere, and this tab has not been told. Show it: its own authorization refuses it.
+    await withdrawElsewhere();
+    await life.show();
+    await settle();
+    expect(life.state.standing.kind).toBe("refused");
+    const refused = life.state;
+    // The older evaluation's answer (A usable, read before the withdrawal) arrives.
+    await h.release("discover");
+    await h.release("authorizeReference");
+    expect(life.state.standing).toEqual(refused.standing);
+    expect(JSON.stringify(life.state.standing)).toContain("withdrawn");
+    expect(drawn(life.state)).toBeNull();
+    expect(life.state.shown).toBeNull();
+    expect(life.state.note).toBeNull();
+    expect(life.state.showing).toBe(false);
+    expect(life.state.said).toBe(refused.said);
+    // Show it stays unavailable: a showing is not even started while it is refused.
+    const before = h.counts.resolve;
+    await life.show();
+    expect(h.counts.resolve).toBe(before);
+  });
+
+  it("2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown", async () => {
+    const { life, h, failRead } = await opened();
+    h.hold("discover", "authorizeReference");
+    life.revised();
+    await settle();
+    h.pass();
+    failRead(true);
+    await life.show();
+    await settle();
+    failRead(false);
+    expect(life.state.standing).toEqual({ kind: "unreadable", during: "showing" });
+    const failed = life.state;
+    await h.release("discover");
+    await h.release("authorizeReference");
+    expect(life.state.standing).toEqual({ kind: "unreadable", during: "showing" });
+    expect(drawn(life.state)).toBeNull();
+    expect(life.state.showing).toBe(false);
+    expect(life.state.said).toBe(failed.said);
+    const before = h.counts.resolve;
+    await life.show();
+    expect(h.counts.resolve).toBe(before);
+  });
+
+  it("3. a stale showing's failure, delivered while a newer evaluation is pending, does not set that evaluation aside", async () => {
+    const { life, h, failRead, withdrawElsewhere } = await opened();
+    // An older showing whose read fails, delivered late; a newer showing succeeds meanwhile.
+    h.hold("resolve");
+    failRead(true);
+    void life.show();
+    await settle();
+    failRead(false);
+    h.pass();
+    await life.show();
+    await settle();
+    expect(drawn(life.state)).toBe("open-slots@1");
+    // A is withdrawn elsewhere; Check again (a fresh evaluation, the current one) reads it, and is delivered late.
+    await withdrawElsewhere();
+    h.hold("discover", "authorizeReference");
+    void life.evaluate();
+    await settle();
+    h.pass();
+    // The stale showing's failure arrives first: it is not current, so it changes nothing and sets nothing aside.
+    await h.release("resolve");
+    expect(life.state.standing.kind).toBe("ok");
+    expect(drawn(life.state)).toBe("open-slots@1");
+    // The current evaluation's answer still applies.
+    await h.release("discover");
+    await h.release("authorizeReference");
+    expect(life.state.standing.kind).toBe("refused");
+    expect(drawn(life.state)).toBeNull();
+  });
+
+  it("4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path", async () => {
+    // Failure: the older evaluation changes nothing; checking again (a fresh evaluation) recovers, and Show it draws.
+    const f = await opened();
+    f.h.hold("discover", "authorizeReference");
+    f.life.revised();
+    await settle();
+    f.h.pass();
+    f.failRead(true);
+    await f.life.show();
+    await settle();
+    f.failRead(false);
+    await f.h.release("discover");
+    await f.h.release("authorizeReference");
+    expect(f.life.state.standing.kind).toBe("unreadable");
+    await f.life.evaluate();
+    await settle();
+    expect(f.life.state.standing.kind).toBe("ok");
+    await f.life.show();
+    await settle();
+    expect(drawn(f.life.state)).toBe("open-slots@1");
+    // Refusal: a fresh evaluation applies its own answer (still withdrawn here), with discovery's current list.
+    const r = await opened();
+    r.h.hold("discover", "authorizeReference");
+    r.life.revised();
+    await settle();
+    r.h.pass();
+    await r.withdrawElsewhere();
+    await r.life.show();
+    await settle();
+    await r.h.release("discover");
+    await r.h.release("authorizeReference");
+    await r.life.evaluate();
+    await settle();
+    expect(r.life.state.standing.kind).toBe("refused");
+    expect(r.life.state.found!.eligible.map((d) => d.reference.composition)).not.toContain("open-slots");
+  });
+
+  it("5. control: the governed host's ordinary expansion refusal is not an authorization refusal; a pending evaluation still applies", async () => {
+    const { life, h } = await opened("c");
+    h.hold("discover", "authorizeReference");
+    life.revised();
+    await settle();
+    h.pass();
+    const foundBefore = life.state.found;
+    // Valid data without the optional place: refused by the expander, drawn as that refusal.
+    life.setData({ headline: "Closed" });
+    await life.show();
+    await settle();
+    const v = visibleShown(life.state)!;
+    expect(v.resolution.ok).toBe(false);
+    expect((v.resolution as Json).code).toBe("refused");
+    expect((v.resolution as Json).stage).toBe("expand");
+    expect(life.state.standing.kind).toBe("ok");
+    // The pending evaluation is still current, and applies: a new discovery answer, the standing still usable, the
+    // host's refusal still shown.
+    await h.release("discover");
+    await h.release("authorizeReference");
+    expect(life.state.found).not.toBe(foundBefore);
+    expect(life.state.standing.kind).toBe("ok");
+    expect(visibleShown(life.state)?.resolution.ok).toBe(false);
   });
 });

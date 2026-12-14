@@ -73,6 +73,46 @@ const GATE = () => {
   new MutationObserver(() => {
     if (g.watching && document.querySelector('[data-testid="sim-surface"]')) g.drawn++;
   }).observe(document, { subtree: true, childList: true });
+  // A5 N1: the authority's cross-tab messages can be held (a tab that has not been told yet) and delivered later, as
+  // the corrections review's harness did (a5-corrections-review/probes/cr-gate.ts).
+  g.bcHold = false;
+  g.bcQueue = [] as Array<() => void>;
+  const bcDesc = Object.getOwnPropertyDescriptor(BroadcastChannel.prototype, "onmessage")!;
+  Object.defineProperty(BroadcastChannel.prototype, "onmessage", {
+    configurable: true,
+    get() {
+      return (this as any).__a5Fn ?? null;
+    },
+    set(fn: any) {
+      const ch = this as BroadcastChannel;
+      (ch as any).__a5Fn = fn;
+      bcDesc.set!.call(
+        ch,
+        fn
+          ? (e: MessageEvent) => {
+              if (g.bcHold && ch.name.endsWith(".authority")) return void g.bcQueue.push(() => fn.call(ch, e));
+              fn.call(ch, e);
+            }
+          : null,
+      );
+    },
+  });
+  // A5 N1: additions and removals of chosen test ids, read from the mutation records themselves, so a node added and
+  // removed within one batch is still seen (the corrections review's OT).
+  g.nodes = [] as string[];
+  g.nodeIds = [] as string[];
+  const testIdsIn = (n: Node): string[] => {
+    if (!(n instanceof Element)) return [];
+    const all = [n, ...n.querySelectorAll("[data-testid]")];
+    return all.map((e) => e.getAttribute("data-testid")).filter((t): t is string => !!t && g.nodeIds.includes(t));
+  };
+  new MutationObserver((records) => {
+    if (!g.nodeIds.length) return;
+    for (const r of records) {
+      for (const n of r.addedNodes) for (const t of testIdsIn(n)) g.nodes.push(`+${t}`);
+      for (const n of r.removedNodes) for (const t of testIdsIn(n)) g.nodes.push(`-${t}`);
+    }
+  }).observe(document, { subtree: true, childList: true });
   window.addEventListener("unhandledrejection", (e) => g.errors.push(`unhandled rejection: ${String((e.reason as Error)?.message ?? e.reason)}`));
   window.addEventListener("error", (e) => g.errors.push(`error: ${e.message}`));
 };
@@ -91,6 +131,13 @@ export const gate = {
   /** Record reads, digests and announcements with their times (for calibrating where to hold). */
   log: (page: Page, on: boolean) => page.evaluate((v) => ((window as any).__g.log = v), on),
   events: (page: Page) => page.evaluate(() => [...(window as any).__g.events] as string[]),
+  /** Hold, or stop holding, this tab's cross-tab authority messages; `deliver` hands over the held ones. */
+  holdBroadcast: (page: Page, on: boolean) => page.evaluate((v) => ((window as any).__g.bcHold = v), on),
+  broadcastsHeld: (page: Page) => page.evaluate(() => (window as any).__g.bcQueue.length as number),
+  deliver: (page: Page) => page.evaluate(() => { const q = (window as any).__g.bcQueue.splice(0); q.forEach((f: () => void) => f()); return q.length as number; }),
+  /** From now on, record every addition and removal of these test ids (from the mutation records). */
+  watchNodes: (page: Page, ids: string[]) => page.evaluate((list) => { const g = (window as any).__g; g.nodes = []; g.nodeIds = list; }, ids),
+  nodes: (page: Page) => page.evaluate(() => [...(window as any).__g.nodes] as string[]),
   failTransactions: (page: Page, on: boolean) => page.evaluate((v) => ((window as any).__g.failTx = v), on),
   waitQueued: async (page: Page, n = 1) => expect.poll(async () => (await gate.state(page)).queued, { timeout: 15_000 }).toBeGreaterThanOrEqual(n),
   /** Release everything held, then let the app finish what it does next (nothing is held after this). */
