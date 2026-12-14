@@ -108,7 +108,7 @@ export async function authorizeReference(ctx: DiscoveryContext, ref: Composition
 
 export type Resolution =
   | { ok: true; reference: CompositionReference; state: string; surfaceId: string; components: number; messages: Json[] }
-  | { ok: false; code: "unknown" | "altered" | "ineligible" | "refused"; reason: string; reasons?: EligibilityReason[] };
+  | { ok: false; code: "unknown" | "altered" | "ineligible" | "refused"; reason: string; reasons?: EligibilityReason[]; stage?: string; rule?: string };
 
 /**
  * Resolve an exact reference for a local agent, at this moment: the exact version (never another), only if its
@@ -124,7 +124,13 @@ export async function resolve(ctx: DiscoveryContext, ref: CompositionReference, 
   const approval = ctx.checks.get(keyOf(c))?.approval;
   if (!approval || !host.approve(c.id, approval).approved) return { ok: false, code: "ineligible", reason: "its current check could not authorize it" };
   const shown = await host.show(c.id, { data: input.data, ...(input.state ? { state: input.state } : {}) });
-  if (!shown.ok) return { ok: false, code: "refused", reason: (shown.refusal as Json).reason ?? String(shown.refusal.stage) };
+  if (!shown.ok) {
+    // A5 (R6): the host's own stage and first refusing rule, reported as it gave them, so a designer can be told what
+    // refused it. Informational only: nothing decides anything from them.
+    const refusal = shown.refusal as Json;
+    const rule = refusal.failures?.[0]?.rule;
+    return { ok: false, code: "refused", reason: refusal.reason ?? String(refusal.stage), stage: String(refusal.stage), ...(typeof rule === "string" ? { rule } : {}) };
+  }
   const components = shown.instance.messages.reduce((n, m) => n + (((m as Json).updateComponents?.components ?? []) as unknown[]).length, 0);
   return { ok: true, reference: ref, state: shown.instance.state, surfaceId: shown.instance.surfaceId, components, messages: shown.instance.messages as Json[] };
 }

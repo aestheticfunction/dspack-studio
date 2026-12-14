@@ -12,9 +12,10 @@
  * and a way to where they can be addressed. On the device-only build this is the Agents page itself, with its toolbar
  * and one sentence; connected (D1.2), it is the device's own evaluation, kept closed under the authority's answer.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { CompositionDefinition, Governor } from "@dspack-studio/composer-core/compositions";
 import { discover, resolve, type CompositionReference, type DiscoveryContext, type DiscoveryResult, type Resolution } from "./discovery";
+import { cardPath, purposeBeyond, reasonPath, type ReasonPlace } from "./project-agents";
 import { ActionMenu, SHELL_CSS } from "../shell/shell-ui";
 import { GALLERY_CSS, useCardPictures, type CardPicture } from "./gallery-view";
 import { Thumbnail, type ThumbnailContent } from "./thumbnail";
@@ -43,6 +44,21 @@ function withWords(p: CardPicture): ThumbnailContent {
   return { kind: "unavailable", words };
 }
 
+/**
+ * A5: what an own project's Agents page adds (A5.md, section 5). The Sample passes none of it, and its page is drawn as
+ * before. A project's eligible card offers "Try it as an agent would" in place of the Sample's More menu (it has no
+ * Playground, PG-2); each reason on a card that is not usable yet says where the project addresses it, or that nothing
+ * in the project changes it; and the toolbar has the way back to Compositions.
+ */
+export interface ProjectAgents {
+  tryIt: (ref: CompositionReference, title: string) => void;
+  /** Open an exact version where a reason is addressed. */
+  go: (composition: string, version: number, place: ReasonPlace) => void;
+  back: () => void;
+  /** The Try button to focus once the cards are drawn: the one the designer left the simulation from. */
+  returnTo?: string | null;
+}
+
 export function DiscoveryPanel({
   context,
   revision,
@@ -55,6 +71,7 @@ export function DiscoveryPanel({
   approvedWhere,
   pictures,
   page,
+  project,
 }: {
   context: () => DiscoveryContext | null;
   revision: unknown;
@@ -68,8 +85,20 @@ export function DiscoveryPanel({
   pictures: DiscoveryPictures;
   /** The Agents page itself (the device-only build): its toolbar holds this A2UI version control and Ask again. */
   page?: { protocol: ReactNode };
+  /** A5: an own project's page. */
+  project?: ProjectAgents;
 }) {
   const [result, setResult] = useState<DiscoveryResult | null>(null);
+  // A5: back from the simulation, focus returns to the Try button it was opened from, once the cards are drawn again.
+  const returned = useRef(false);
+  useEffect(() => {
+    if (!project?.returnTo || !result || returned.current) return;
+    const el = document.querySelector<HTMLElement>(`[data-testid="agents-try-${project.returnTo}"]`);
+    if (el) {
+      returned.current = true;
+      el.focus();
+    }
+  }, [result, project?.returnTo]);
   const [busy, setBusy] = useState(false);
 
   const refresh = async () => {
@@ -147,6 +176,11 @@ export function DiscoveryPanel({
 
   const groups = result && (
     <>
+      {project && result.eligible.length === 0 && result.excluded.length === 0 && (
+        <p className="ag-empty" data-testid="agents-empty">
+          This project has no compositions yet. Once one is approved on this device, a simulated agent here can use it, and you can try it as one would.
+        </p>
+      )}
       <section className="ag-group" aria-labelledby="ag-could-title" data-testid="agents-could">
         <Group className="ag-group__title" id="ag-could-title">
           Could use now · {result.eligible.length}
@@ -168,10 +202,16 @@ export function DiscoveryPanel({
                       {e.title} <span className="cl-badge cl-badge--ok">v{n}</span>
                     </Name>
                     <p className="ag-card__standing">{where === "sample" ? "Approved in the sample" : where === "device" ? "Approved on this device" : "Exact approved version"} · not published</p>
+                    {project && purposeBeyond(e.title, e.purpose) && <p className="ag-card__purpose">{e.purpose}</p>}
                     <div className="ag-card__actions">
                       <button className="cl-tool" aria-label={`Open ${e.title} v${n}`} onClick={() => open(c, n)} data-testid={`agents-open-${c}-${n}`}>
                         Open
                       </button>
+                      {project ? (
+                        <button className="cl-tool cl-tool--primary" aria-label={`Try ${e.title} v${n} as an agent would`} onClick={() => project.tryIt(e.reference, e.title)} data-testid={`agents-try-${c}-${n}`}>
+                          Try it as an agent would
+                        </button>
+                      ) : (
                       <ActionMenu
                         label={`More for ${e.title} v${n}`}
                         testId={`agents-more-${c}-${n}`}
@@ -182,6 +222,7 @@ export function DiscoveryPanel({
                           { id: `discovery-resolve-${c}-${n}`, label: "Resolve as a local agent", run: () => void run(e.reference, e.title) },
                         ]}
                       />
+                      )}
                     </div>
                   </div>
                 </li>
@@ -206,17 +247,29 @@ export function DiscoveryPanel({
                     {/* R17: the Library's own words for a version's standing, so a withdrawn version never reads "Approved". */}
                     {x.title} <span className="cl-badge">v{n} · {standing?.(c, n) || (x.status === "draft" ? "Draft" : "Approved")}</span>
                   </Name>
+                  {project && purposeBeyond(x.title, pictures.version(c, n)?.summary) && <p className="ag-card__purpose">{pictures.version(c, n)!.summary}</p>}
                   <ul className="cl-plain ag-card__reasons">
                     {x.reasons.map((r) => (
                       <li key={r.kind + r.text} data-kind={r.kind}>
                         {r.text}
+                        {/* A5: where the project addresses it, or that nothing in the project changes it. */}
+                        {project && reasonPath(r, x.status).words && (
+                          <span className="ag-card__path" data-testid="agents-reason-path" data-place={reasonPath(r, x.status).place ?? "none"}>
+                            {reasonPath(r, x.status).words}
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>
                   {/* T10: a version that is not eligible opens where its reasons can be addressed. */}
-                  <button className="cl-link ag-card__go" onClick={() => (openAny ?? open)(c, n)} data-testid={`discovery-open-${c}-${n}`}>
-                    Open v{n} in Compositions
-                  </button>
+                  {(() => {
+                    const path = project ? cardPath(x.reasons, x.status) : null;
+                    return (
+                      <button className="cl-link ag-card__go" onClick={() => (path ? project!.go(c, n, path.place) : (openAny ?? open)(c, n))} data-testid={`discovery-open-${c}-${n}`}>
+                        {path ? `${path.label} (v${n})` : `Open v${n} in Compositions`}
+                      </button>
+                    );
+                  })()}
                 </div>
               </li>
             );
@@ -246,11 +299,22 @@ export function DiscoveryPanel({
             Agents on this device
           </h1>
           <div className="ag-toolbar__end">
+            {project && (
+              <button className="cl-tool" onClick={project.back} data-testid="agents-back">
+                Back to compositions
+              </button>
+            )}
             {page.protocol}
             {refreshButton}
           </div>
         </div>
         <div className="ag-stage">
+          {project && (
+            <p className="ag-lead" data-testid="agents-lead">
+              Which of this project&rsquo;s compositions a simulated agent on this device could use now, and why the others can&rsquo;t yet. Try one as an agent
+              would: you choose it and its data, and the governed host draws it here.
+            </p>
+          )}
           <p className="ag-scope" data-testid="agents-scope">
             {AGENTS_SENTENCE}
           </p>
@@ -301,6 +365,11 @@ export const DISCOVERY_CSS = `
 .ag-card__standing { margin: 0; font-size: 13px; line-height: 1.45; color: var(--fg-dim); }
 .ag-card__actions { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
 .ag-card__reasons { margin: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.45; color: var(--fg-body); overflow-wrap: anywhere; }
+.ag-card__path { display: block; margin-top: 2px; color: var(--fg-dim); }
+.ag-card__purpose { margin: 0; font-size: 13px; line-height: 1.45; color: var(--fg-body); }
+.ag-card__actions { flex-wrap: wrap; }
+.ag-lead { margin: 0; max-width: 72ch; font-size: 15px; line-height: 1.55; color: var(--fg-body); }
+.ag-empty { margin: 0; max-width: 72ch; font-size: 14px; line-height: 1.5; color: var(--fg-body); }
 .ag-card__go { justify-self: start; text-align: left; margin-top: 2px; font-size: 13px; }
 .ag-card--not-yet .ag-thumb { opacity: 0.55; filter: grayscale(0.6); }
 /* The card's More menu opens past the card's edge, so the card does not clip; its picture keeps the card's corners. */
