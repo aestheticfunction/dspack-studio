@@ -1,0 +1,26 @@
+
+Running 20 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.5s)
+  ✓   2 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.7s)
+  ✓   3 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.5s)
+  ✓   4 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.9s)
+  ✓   5 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.7s)
+  ✓   6 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (14.0s)
+  ✓   7 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.7s)
+  ✓   8 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.8s)
+  ✓   9 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.9s)
+  ✓  10 [composer-experimental] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.9s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.5s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.7s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.9s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.8s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.5s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (13.7s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (14.0s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (14.0s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (14.2s)
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:742:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding (14.3s)
+
+  20 passed (2.7m)
+exit 0

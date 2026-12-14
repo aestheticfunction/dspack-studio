@@ -1,0 +1,97 @@
+P1: a private typed value, a consequential action, and everything this origin keeps or sends [1.0] passed
+editor: the consequential control's label and hint: Asks for confirmation (consequential)
+
+For actions that commit something, such as a payment or a booking.
+editor: consequential checked after a click: false
+editor: what the inspector and page say after the click: {"inspector":"Sign up\n› Button\nButton: Create account\nWhat it shows\nLabel\nFixed text\nRemove\nAdd text\nAdd a field\nApply\n\nShows: Create account\n\nThis is fixed text: it is the same every time. To let an agent fill it, add a data field under Details, “Data fields”, then choose it here with “Add a field”.\n\nVariant\nNot set (the default, primary)\nprimary\nsecondary\nghost\ndestructive\nSize\nNot set (the default, md)\nsm\nmd\nlg\nIs disabled\nIs icon only\nTooltip\n\nNot set.\n\nAdd text\nAdd a field\nApply\n\nShows: nothing\n\nThis is fixed text: it is the same every time. To let an agent fill it, add a data field under Details, “Data fields”, then choose it here with “Add a field”.\n\nRepeat for each item\n\nTo draw this button once for each item of a list, first add a data field that holds a List of items, under Details, “Data fields”.\n\nIdentity\n\nIts id is how typed fields and actions refer to it. Renaming updates every state and every declaration that uses it, in one step.\n\nId\nRename\nWhen pressed\nTrigger\nPressing it (“Create account”)\nAction\nSubmit\nShown in\nData collection\nWhat it sends\n\nNo values: only the action itself.\n\nAdd a value\nAlso sends what was typed in\nName input\nEmail input (private: sent once, never recorded)\nSafeguards\nAsks for confirmation (consequential)\n\nFor actions that commit something, such as a payment or a booking.\n\nPressing it in Compositions only shows what it would send. Nothing runs.\nA private field's value is sent once and replaced in anything recorded.\nTry it\n\nTurn off Select and press it ","alerts":["","","Not applied: A consequential action sends fixed values only, so what a person confirms is exactly what is sent. Stop sending typed fields first.",""]}
+editor: after marking it: Sign up
+› Button
+Button: Create account
+What it shows
+Label
+Fixed text
+Remove
+Add text
+Add a field
+Apply
+
+Shows: Create account
+
+This is fixed text: it is the same every time. To let an agent fill it, add a data field under Details, “Data fields”, then choose it here with “Add a field”.
+
+Variant
+Not set (the default, primary)
+primary
+secondary
+ghost
+destructive
+Size
+Not set (the default, md)
+sm
+md
+lg
+Is disabled
+Is icon only
+Tooltip
+
+Not set.
+
+Add text
+Add a field
+Apply
+
+Shows: nothing
+
+This is fixed text: it is the same every time. To let an agent fill it, add a data field under Details, “Data fields”, then choose it here with “Add a field”.
+
+Repeat for each item
+
+To draw this button once for each item of a list, first add a data field that holds a List of items, under Details, “Data fields”.
+
+Identity
+
+Its id is how typed fields and actions refer to it. Renaming updates every state and
+checks after marking: pass
+IndexedDB databases on this origin: ["composer.experimental.workspace","composer.experimental.workspace.project.3f35f38e-e17e-4360-bd95-05236a89f267"]
+of them, names containing 'authority' (the A5 spec's authorityOf filter): []
+step 1 in words: Sign up v1
+A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.
+
+DATA AN AGENT SUPPLIES
+
+None: an agent fills nothing in.
+
+TYPED ON SCREEN BY A PERSON
+Name input · Text · optional
+Email input · Text · optional · private: its value is never shown or kept
+WHAT IT CAN SEND
+Submit · with what is typed in name input and email input
+ITS ONE STATE
+Data collection · always shown
+machine-readable inputs: [{"name":"nameInput","kind":"text","required":false,"private":false},{"name":"emailInput","kind":"text","required":false,"private":true}]
+machine-readable actions: [{"name":"submit","sentFrom":["data-collection"],"sends":[],"carriesInputs":["nameInput","emailInput"],"consequential":false,"intendedNext":[]}]
+surface textboxes and their types: ["text","password"]
+the press note: Pressing “Create account” would send “submit” with name input and email input (private, not shown).
+
+Nothing was sent, and nothing ran.
+technical details: Technical details
+Exact reference
+sign-up v1 · 21a0197c74d2…
+State
+data-collection
+Components
+7
+Authorization record
+generation 0
+Would send (recordable form)
+{"nameInput":"Ada Lovelace 7c1f","emailInput":"[sensitive]"}
+where the private value is on the page: {"innerTextHasSecret":false,"outerHTMLHasSecret":true,"inputsHoldingIt":1,"innerTextHasName":true,"liveRegions":["Pressing “Create account” would send “submit” with name input and email input (private, not shown). Nothing was sent, and nothing ran.","Showing Sign up, version 1, with As kept from Build."]}
+the markup around each occurrence of the private value: ["uired=\"true\" class=\"x1lliihq x98rzlu xeuugli xc342km xng3xce x1717udv x9ynric xjm74w1 x6pjikd xw6l6zx x1tgivj0 xjbqb8w x1a2a7pz xeyghm5\" type=\"password\" value=\"ada.private.7c1f@example.com\" style=\"\"></div></d"]
+storage: private value anywhere after: false
+storage: typed name anywhere after: false
+storage: unchanged by the simulation (byte-identical dump): true
+requests made during the simulation: []
+requests carrying the private value or the name: 0
+console lines carrying the private value: 0
+URL: http://localhost:3397/
+storage keys mentioning commitment, session or task after: []

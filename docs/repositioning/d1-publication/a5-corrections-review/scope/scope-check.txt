@@ -1,0 +1,85 @@
+# Scope check: 69b5c18..f89ab9e (corrections) and caae8de..f89ab9e (whole candidate), 2026-12-14T19:55:02Z
+## 69b5c18..f89ab9e
+files changed: 173
+  packages/: 0
+  apps/authority/: 0
+  apps/agent/: 0
+  apps/composer-runner/: 0
+  apps/web/: 0
+  pnpm-lock.yaml: 0
+  package.json: 0
+  apps/composer/package.json: 0
+  .github/: 0
+  **/wrangler*: 0
+  **/*.schema.json: 0
+  **/baseline*.json: 0
+  **/prepared-gates*: 0
+  **/*.lock: 0
+  apps/composer/lib/: 0
+  apps/composer/experimental/workspace/authority.ts: 0
+  apps/composer/experimental/workspace/discovery.ts: 0
+  apps/composer/experimental/workspace/runtime.ts: 0
+  apps/composer/experimental/workspace/eligibility.ts: 0
+  apps/composer/experimental/workspace/withdrawal.ts: 0
+  apps/composer/experimental/workspace/authoring.ts: 0
+## caae8de..f89ab9e
+files changed: 257
+  packages/: 0
+  apps/authority/: 0
+  apps/agent/: 0
+  apps/composer-runner/: 0
+  apps/web/: 0
+  pnpm-lock.yaml: 0
+  package.json: 0
+  apps/composer/package.json: 0
+  .github/: 0
+  **/wrangler*: 0
+  **/*.schema.json: 0
+  **/baseline*.json: 0
+  **/prepared-gates*: 0
+  **/*.lock: 0
+  apps/composer/lib/: 0
+  apps/composer/experimental/workspace/authority.ts: 0
+  apps/composer/experimental/workspace/discovery.ts: 1
+  apps/composer/experimental/workspace/runtime.ts: 0
+  apps/composer/experimental/workspace/eligibility.ts: 0
+  apps/composer/experimental/workspace/withdrawal.ts: 0
+  apps/composer/experimental/workspace/authoring.ts: 0
+## non-doc files in the corrections
+ .../experimental/workspace/agent-simulation.tsx    | 266 ++++++------
+ .../experimental/workspace/discovery-panel.tsx     |  12 +-
+ apps/composer/experimental/workspace/library.tsx   |  14 +-
+ .../experimental/workspace/project-agents.test.ts  |  56 ++-
+ .../experimental/workspace/project-agents.ts       |  38 +-
+ .../workspace/simulation-lifecycle.test.ts         | 466 +++++++++++++++++++++
+ .../experimental/workspace/simulation-lifecycle.ts | 277 ++++++++++++
+ apps/composer/scripts/check-default-artifact.mjs   |   5 +
+ e2e/a5-gate.ts                                     | 222 ++++++++++
+ e2e/composer-a5-agents.spec.ts                     | 120 ++++--
+ e2e/composer-a5-lifecycle.spec.ts                  | 338 +++++++++++++++
+ playwright.composer-experimental.config.ts         |   4 +-
+ 12 files changed, 1641 insertions(+), 177 deletions(-)
+## discovery.ts in the whole candidate (A5 itself, reviewed before)
+ apps/composer/experimental/workspace/discovery.ts | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+## the corrections touch discovery.ts?
+0
+## glob pathspecs (corrected: ':(glob)' magic so ** matches)
+  69b5c18..f89ab9e **/wrangler*: 0
+  69b5c18..f89ab9e **/*.schema.json: 0
+  69b5c18..f89ab9e **/baseline*.json: 0
+  69b5c18..f89ab9e **/*prepared*: 0
+  69b5c18..f89ab9e **/*.lock*: 0
+  69b5c18..f89ab9e **/pnpm-lock.yaml: 0
+  69b5c18..f89ab9e **/package.json: 0
+  69b5c18..f89ab9e .github/**: 0
+  69b5c18..f89ab9e **/*.toml: 0
+  caae8de..f89ab9e **/wrangler*: 0
+  caae8de..f89ab9e **/*.schema.json: 0
+  caae8de..f89ab9e **/baseline*.json: 0
+  caae8de..f89ab9e **/*prepared*: 0
+  caae8de..f89ab9e **/*.lock*: 0
+  caae8de..f89ab9e **/pnpm-lock.yaml: 0
+  caae8de..f89ab9e **/package.json: 0
+  caae8de..f89ab9e .github/**: 0
+  caae8de..f89ab9e **/*.toml: 0

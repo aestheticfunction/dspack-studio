@@ -1,0 +1,81 @@
+{
+ "title": "CK-L12: a showing set aside is said with an earlier surface drawn and with none; Show it draws again",
+ "status": "passed",
+ "a2ui": "0.9.1",
+ "errors": [],
+ "record": {
+  "withSurface": {
+   "setAside": {
+    "chosen": "sign-up-1",
+    "surfaceId": "sign-up-5pzimpjzdjvyhnvu4at5sszmka-1",
+    "surface": "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Req",
+    "technical": "Technical detailsExact referencesign-up v1 · c28e9f05ef61…Statedata-collectionComponents7Authorization recordgeneration 1",
+    "description": "Sign up",
+    "fill": "3 Filling it It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives. Change it here as an agent’s data would differ. Nothing you cha",
+    "refusal": null,
+    "unavailable": null,
+    "unreadable": null,
+    "setAside": "This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show it again to draw it as things are now.",
+    "stale": false,
+    "note": null,
+    "show": "Show it",
+    "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task. This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show ",
+    "said": "Shown: Sign up v1, drawn by the governed host."
+   },
+   "afterDrain": {
+    "chosen": "sign-up-1",
+    "surfaceId": "sign-up-5pzimpjzdjvyhnvu4at5sszmka-1",
+    "surface": "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Req",
+    "technical": "Technical detailsExact referencesign-up v1 · c28e9f05ef61…Statedata-collectionComponents7Authorization recordgeneration 1",
+    "description": "Sign up",
+    "fill": "3 Filling it It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives. Change it here as an agent’s data would differ. Nothing you cha",
+    "refusal": null,
+    "unavailable": null,
+    "unreadable": null,
+    "setAside": "This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show it again to draw it as things are now.",
+    "stale": false,
+    "note": null,
+    "show": "Show it",
+    "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task. This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show ",
+    "said": "Shown: Sign up v1, drawn by the governed host."
+   },
+   "said": []
+  },
+  "withoutSurface": {
+   "setAside": {
+    "chosen": "sign-up-1",
+    "surfaceId": null,
+    "surface": null,
+    "technical": null,
+    "description": "Sign up",
+    "fill": "3 Filling it It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives. Change it here as an agent’s data would differ. Nothing you cha",
+    "refusal": null,
+    "unavailable": null,
+    "unreadable": null,
+    "setAside": "This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show it again to draw it as things are now.",
+    "stale": false,
+    "note": null,
+    "show": "Show it",
+    "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task. This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show ",
+    "said": "Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it. This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again."
+   },
+   "afterDrain": {
+    "chosen": "sign-up-1",
+    "surfaceId": null,
+    "surface": null,
+    "technical": null,
+    "description": "Sign up",
+    "fill": "3 Filling it It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives. Change it here as an agent’s data would differ. Nothing you cha",
+    "refusal": null,
+    "unavailable": null,
+    "unreadable": null,
+    "setAside": "This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show it again to draw it as things are now.",
+    "stale": false,
+    "note": null,
+    "show": "Show it",
+    "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task. This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show ",
+    "said": "Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it. This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again."
+   }
+  }
+ }
+}

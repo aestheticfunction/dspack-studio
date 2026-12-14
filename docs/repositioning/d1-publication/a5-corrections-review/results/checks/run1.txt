@@ -1,0 +1,82 @@
+
+Running 22 tests using 1 worker
+
+  ✓   1 [cr-0.9.1] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 1x) (34.1s)
+  ✓   2 [cr-0.9.1] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 4x) (35.3s)
+  ✓   3 [cr-0.9.1] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 1x) (11.8s)
+  ✓   4 [cr-0.9.1] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 4x) (13.3s)
+  ✓   5 [cr-0.9.1] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 8x) (15.2s)
+  ✓   6 [cr-0.9.1] › e2e/a5r-functional.spec.ts:72:3 › A5 review: privacy, consequential actions, records, and the designer's journeys › P1: a private typed value, a consequential action, and everything this origin keeps or sends (5.9s)
+  ✓   7 [cr-0.9.1] › e2e/cr-checks.spec.ts:88:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S5: the snapshot is the project's own authority record; a whole simulation leaves it and the project's records unchanged; a real change is detected (7.5s)
+  ✓   8 [cr-0.9.1] › e2e/cr-checks.spec.ts:138:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-O1: idle and resizing ask nothing; one Show it asks once; a change elsewhere still reaches the simulation (20.2s)
+  ✓   9 [cr-0.9.1] › e2e/cr-checks.spec.ts:176:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-L12: a showing set aside is said with an earlier surface drawn and with none; Show it draws again (19.9s)
+  ✓  10 [cr-0.9.1] › e2e/cr-checks.spec.ts:229:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-EARLIER: a press on the surface drawn with earlier data is said to be, apart from the form's current data (4.0s)
+  ✘  11 [cr-0.9.1] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback (37.2s)
+  ✓  12 [cr-1.0] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 1x) (34.1s)
+  ✓  13 [cr-1.0] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 4x) (35.2s)
+  ✓  14 [cr-1.0] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 1x) (11.7s)
+  ✓  15 [cr-1.0] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 4x) (13.4s)
+  ✓  16 [cr-1.0] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 8x) (15.2s)
+  ✓  17 [cr-1.0] › e2e/a5r-functional.spec.ts:72:3 › A5 review: privacy, consequential actions, records, and the designer's journeys › P1: a private typed value, a consequential action, and everything this origin keeps or sends (6.2s)
+  ✓  18 [cr-1.0] › e2e/cr-checks.spec.ts:88:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S5: the snapshot is the project's own authority record; a whole simulation leaves it and the project's records unchanged; a real change is detected (7.8s)
+  ✓  19 [cr-1.0] › e2e/cr-checks.spec.ts:138:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-O1: idle and resizing ask nothing; one Show it asks once; a change elsewhere still reaches the simulation (19.9s)
+  ✓  20 [cr-1.0] › e2e/cr-checks.spec.ts:176:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-L12: a showing set aside is said with an earlier surface drawn and with none; Show it draws again (19.8s)
+  ✓  21 [cr-1.0] › e2e/cr-checks.spec.ts:229:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-EARLIER: a press on the surface drawn with earlier data is said to be, apart from the form's current data (4.8s)
+  ✘  22 [cr-1.0] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback (37.7s)
+
+
+  1) [cr-0.9.1] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-unavailable')
+    Expected substring: "withdrawn"
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 20000ms
+      - waiting for getByTestId('sim-unavailable')
+
+
+      311 |     await expect(page.getByTestId("agent-simulation")).toBeVisible();
+      312 |     await withdrawIn(other);
+    > 313 |     await expect(page.getByTestId("sim-unavailable")).toContainText("withdrawn", { timeout: 20_000 });
+          |                                                       ^
+      314 |     await page.getByTestId("simulation-back").click();
+      315 |     await expect(page.getByTestId("agents-view")).toBeVisible();
+      316 |     await page.waitForTimeout(800);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-checks.spec.ts:313:55
+
+    Error Context: test-results/cr-checks-A5-corrections-r-21467-d-theft-return-and-fallback-cr-0-9-1/error-context.md
+
+  2) [cr-1.0] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-unavailable')
+    Expected substring: "withdrawn"
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 20000ms
+      - waiting for getByTestId('sim-unavailable')
+
+
+      311 |     await expect(page.getByTestId("agent-simulation")).toBeVisible();
+      312 |     await withdrawIn(other);
+    > 313 |     await expect(page.getByTestId("sim-unavailable")).toContainText("withdrawn", { timeout: 20_000 });
+          |                                                       ^
+      314 |     await page.getByTestId("simulation-back").click();
+      315 |     await expect(page.getByTestId("agents-view")).toBeVisible();
+      316 |     await page.waitForTimeout(800);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/cr-checks.spec.ts:313:55
+
+    Error Context: test-results/cr-checks-A5-corrections-r-21467-d-theft-return-and-fallback-cr-1-0/error-context.md
+
+  2 failed
+    [cr-0.9.1] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback 
+    [cr-1.0] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback 
+  20 passed (6.9m)
+exit 1

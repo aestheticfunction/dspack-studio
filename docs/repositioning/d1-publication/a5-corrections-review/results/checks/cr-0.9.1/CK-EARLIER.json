@@ -1,0 +1,62 @@
+{
+ "title": "CK-EARLIER: a press on the surface drawn with earlier data is said to be, apart from the form's current data",
+ "status": "passed",
+ "a2ui": "0.9.1",
+ "errors": [],
+ "record": {
+  "earlier": {
+   "stale": {
+    "chosen": "sign-up-1",
+    "surfaceId": "sign-up-au625px3zbwkkyokronbk4xn3q-1",
+    "surface": "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Req",
+    "technical": "Technical detailsExact referencesign-up v1 · d8f4d8db2a1d…Statedata-collectionComponents7Authorization recordgeneration 0",
+    "description": "Sign up",
+    "fill": "3 Filling it It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives. Change it here as an agent’s data would differ. Nothing you cha",
+    "refusal": null,
+    "unavailable": null,
+    "unreadable": null,
+    "setAside": null,
+    "stale": true,
+    "note": null,
+    "show": "Show it",
+    "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task. This shows the data from before your change. Show it again to see the change. Create your account Name and em",
+    "said": "Shown: Sign up v1, drawn by the governed host."
+   },
+   "press": {
+    "chosen": "sign-up-1",
+    "surfaceId": "sign-up-au625px3zbwkkyokronbk4xn3q-1",
+    "surface": "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Req",
+    "technical": "Technical detailsExact referencesign-up v1 · d8f4d8db2a1d…Statedata-collectionComponents7Authorization recordgeneration 0Would send (recordable form){}",
+    "description": "Sign up",
+    "fill": "3 Filling it It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives. Change it here as an agent’s data would differ. Nothing you cha",
+    "refusal": null,
+    "unavailable": null,
+    "unreadable": null,
+    "setAside": null,
+    "stale": true,
+    "note": "Pressing “Create account” would send “submit”, with nothing else. This was pressed on the surface drawn with the earlier data, not the data in the form now. Nothing was sent, and nothing ran.",
+    "show": "Show it",
+    "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task. This shows the data from before your change. Show it again to see the change. Create your account Name and em",
+    "said": "Pressing “Create account” would send “submit”, with nothing else. This was pressed on the surface drawn with the earlier data, not the data in the form now. Nothing was sent, and nothing ran."
+   },
+   "formValue": "Changed in the form"
+  },
+  "current": {
+   "chosen": "sign-up-1",
+   "surfaceId": "sign-up-3wzoi5n7cxanndwyy4pwwew6mi-1",
+   "surface": "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Req",
+   "technical": "Technical detailsExact referencesign-up v1 · d8f4d8db2a1d…Statedata-collectionComponents7Authorization recordgeneration 0Would send (recordable form){}",
+   "description": "Sign up",
+   "fill": "3 Filling it It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives. Change it here as an agent’s data would differ. Nothing you cha",
+   "refusal": null,
+   "unavailable": null,
+   "unreadable": null,
+   "setAside": null,
+   "stale": false,
+   "note": "Pressing “Create account” would send “submit”, with nothing else. Nothing was sent, and nothing ran.",
+   "show": "Show it",
+   "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task. Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email ad",
+   "said": "Pressing “Create account” would send “submit”, with nothing else. Nothing was sent, and nothing ran."
+  }
+ }
+}
