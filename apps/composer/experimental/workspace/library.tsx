@@ -486,12 +486,24 @@ export function LibraryWorkspace({
   const [simulating, setSimulating] = useState<CompositionReference | null>(null);
   const [simulationFrom, setSimulationFrom] = useState<string | null>(null);
   /** A5: a project's Agents, from Compositions; its heading takes focus, as another place's does. */
+  // A5 corrections (S7): arriving on a project's Agents, its heading takes focus once the view is drawn, and only if focus
+  // has not moved since the press (it is still on what was pressed, which is gone now, or nowhere). No timer: an effect
+  // of this arrival, which a later visit or a control the designer chose meanwhile is never overridden by.
+  const arriving = useRef<Element | null | false>(false);
   const openAgents = () => {
     setSimulating(null);
     setSimulationFrom(null);
+    arriving.current = document.activeElement;
     go("agents");
-    setTimeout(() => document.getElementById("cl-agents-title")?.focus(), 60);
   };
+  useEffect(() => {
+    if (destination !== "agents" || arriving.current === false) return;
+    const from = arriving.current;
+    arriving.current = false;
+    const now = document.activeElement;
+    if (now && now !== document.body && now !== from && now.isConnected) return;
+    document.getElementById("cl-agents-title")?.focus();
+  }, [destination]);
   // A5: the bar's Compositions, pressed on a project's Agents, returns to Compositions (Agents is a view of that place).
   const destinationRef = useRef(destination);
   destinationRef.current = destination;

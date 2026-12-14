@@ -15,11 +15,15 @@
  * The held reference is re-authorized whenever the workspace's revision changes (a withdrawal or restoration here or in
  * another tab, a lost approval): if it is no longer usable, the surface is cleared and the refusal said, and no other
  * version is used in its place.
+ *
+ * A5 corrections (B1, B2, S1, S2, O1): every asynchronous answer goes through SimulationLifecycle
+ * (simulation-lifecycle.ts), which applies it only while its request, selection and authority epoch are still current.
+ * This component draws that state and nothing else.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { A2uiClientAction } from "@dspack-studio/a2ui-ingest";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
-import { authorizeReference, discover, resolve, type CompositionReference, type DiscoveryContext, type DiscoveryResult, type Resolution } from "./discovery";
+import type { CompositionReference, DiscoveryContext } from "./discovery";
 import { SHELL_CSS } from "../shell/shell-ui";
 import { DataForm } from "./data-form";
 import { DISCOVERY_CSS } from "./discovery-panel";
@@ -30,30 +34,36 @@ import { shownSentence, useShownPress } from "./shown-note";
 import {
   purposeBeyond,
   CONSEQUENTIAL,
+  CONSEQUENTIAL_DESCRIBED,
   describedInWords,
+  EXAMPLES_ARE_YOURS,
   examplesOffered,
   fillIssues,
+  FORM_KNOWS_MORE,
   MADE_FROM_NOTE,
   madeFromWords,
   NO_MODEL,
   NO_TASK,
+  NOT_A_WITHDRAWAL,
   NOTHING_SENT,
+  PARAMETERS_IN_DATA,
+  PARAMETERS_SET,
+  PRESSED_ON_EARLIER,
   refusalSaid,
   SENDS_NOTHING,
+  SET_ASIDE,
   SIMULATION_BANNER,
-  wouldSend,
+  UNREADABLE_CHECKING,
+  UNREADABLE_SHOWING,
   YOU_CHOOSE,
   type RefusalInput,
 } from "./project-agents";
+import { sameRef, showsEarlierData, SimulationLifecycle, visibleShown } from "./simulation-lifecycle";
 
 type Json = Record<string, any>;
 
 const short = (sha: string) => `${sha.slice(0, 12)}…`;
-const sameRef = (a: CompositionReference, b: CompositionReference) => a.composition === b.composition && a.version === b.version && a.definitionSha256 === b.definitionSha256;
 const keyOf = (r: CompositionReference) => `${r.composition}-${r.version}`;
-
-/** What a press said, for the note under the surface. */
-type Note = { kind: "action"; words: string; consequential: boolean; context: Json } | { kind: "none"; label: string | null } | { kind: "shown"; press: ShownPress };
 
 export function AgentSimulation({
   context,
@@ -66,7 +76,7 @@ export function AgentSimulation({
   back,
 }: {
   context: () => DiscoveryContext | null;
-  /** The workspace's state: a new value re-evaluates discovery and re-authorizes the held reference. */
+  /** The workspace's state: a new value is a revision (approvals, a re-check), and the chosen reference is asked again. */
   revision: unknown;
   start: CompositionReference;
   a2uiVersion: "0.9.1" | "1.0";
@@ -76,106 +86,45 @@ export function AgentSimulation({
   ruleLead: (rule: string | undefined) => string | null;
   back: () => void;
 }) {
-  const [chosen, setChosen] = useState<CompositionReference>(start);
-  const [found, setFound] = useState<DiscoveryResult | null>(null);
-  /** The held reference as authorized now: null until asked; a refusal when it is no longer usable. */
-  const [standing, setStanding] = useState<{ ok: true } | { ok: false; refusal: RefusalInput } | null>(null);
-  const [example, setExample] = useState<string | null>(null);
-  const [data, setData] = useState<Json>({});
-  const [state, setState] = useState<string | undefined>(undefined);
-  const [shown, setShown] = useState<{ key: string; input: { data: Json; state?: string }; resolution: Resolution } | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState<Note | null>(null);
-  const [said, setSaid] = useState("");
+  // O1: the parent hands a new `context` function on every render. The lifecycle reads the latest one through a ref,
+  // and asks the authority only when chosen, revised (`revision`) or retried, never because the parent re-rendered.
+  const contextRef = useRef(context);
+  contextRef.current = context;
+  // B1, B2, S1, S2: every answer is applied only while its request is still current (simulation-lifecycle.ts).
+  const [life] = useState(() => new SimulationLifecycle(() => contextRef.current(), start));
+  const s = useSyncExternalStore(life.subscribe, () => life.state, () => life.state);
+  useEffect(() => {
+    life.attach();
+    return () => life.detach();
+  }, [life]);
+  useEffect(() => life.revised(), [revision, life]);
+
   const heading = useRef<HTMLHeadingElement>(null);
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
-  const autoShown = useRef<string | null>(null);
   const actionSeen = useRef(false);
+  const lastLabel = useRef<string | null>(null);
 
   useEffect(() => heading.current?.focus(), []);
 
-  const ctxNow = () => context();
-  const definition = ctxNow()?.loaded.library.get(chosen.composition, chosen.version);
-  const described = found?.eligible.find((d) => sameRef(d.reference, chosen)) ?? null;
+  const ctx = context();
+  const chosen = s.chosen;
+  const definition = ctx?.loaded.library.get(chosen.composition, chosen.version);
+  const described = s.found?.eligible.find((d) => sameRef(d.reference, chosen)) ?? null;
   const examples = useMemo(() => (definition ? examplesOffered(definition) : []), [definition]);
-  const current = JSON.stringify({ ref: chosen, data, state: state ?? null });
+  const usable = s.standing.kind === "ok";
+  const visible = visibleShown(s);
+  const stale = showsEarlierData(s);
 
-  /** Re-evaluate discovery and the held reference now, from the authority as it is. */
-  const evaluate = useCallback(async () => {
-    const ctx = context();
-    if (!ctx) return;
-    const [d, auth] = await Promise.all([discover(ctx), authorizeReference(ctx, chosen)]);
-    setFound(d);
-    if (auth.ok) setStanding({ ok: true });
-    else {
-      // Never another version in its place: what was drawn from it is cleared, and why is said.
-      setStanding({ ok: false, refusal: { code: auth.code, reason: auth.reason, ...(auth.reasons ? { reasons: auth.reasons } : {}) } });
-      setShown(null);
-      setNote(null);
-      setSaid(`${auth.reason}. No other version is used in its place.`);
-    }
-  }, [chosen, context]);
-  useEffect(() => void evaluate(), [revision, evaluate]);
-
-  /** Load one of the composition's own examples into the form. */
-  const load = (id: string | null) => {
-    const e = examples.find((x) => x.id === id) ?? examples.find((x) => x.expect === "ok") ?? examples[0];
-    setExample(e?.id ?? null);
-    setData(e ? e.data : {});
-    setState(e?.state);
-  };
-  // The first example of the version chosen, once it is known to be usable.
-  useEffect(() => {
-    if (standing?.ok && definition && example === null) load(null);
-  }, [standing, definition]);
-
-  /** Step 4: resolve the exact reference now, with this data, through the governed host. */
-  const showIt = async () => {
-    const ctx = context();
-    if (!ctx || !definition) return;
-    setBusy(true);
-    const input = { data, ...(state ? { state } : {}) };
-    const resolution = await resolve(ctx, chosen, input);
-    setNote(null);
-    if (!resolution.ok && resolution.code !== "refused") {
-      // It stopped being usable between the last evaluation and this one: said as such, nothing drawn.
-      setStanding({ ok: false, refusal: { code: resolution.code, reason: resolution.reason, ...(resolution.reasons ? { reasons: resolution.reasons } : {}) } });
-      setShown(null);
-    } else setShown({ key: current, input, resolution });
-    setSaid(resolution.ok ? `Shown: ${definition.name} v${definition.version}, drawn by the governed host.` : `Not shown: ${resolution.reason}`);
-    setBusy(false);
-  };
-  // Shown once when it opens with its example (decision D4); afterwards only Show it draws again.
-  useEffect(() => {
-    const k = keyOf(chosen);
-    if (standing?.ok && example !== null && autoShown.current !== k) {
-      autoShown.current = k;
-      void showIt();
-    }
-  }, [standing, example, chosen]);
-
-  const choose = (ref: CompositionReference) => {
-    setChosen(ref);
-    setStanding(null);
-    setShown(null);
-    setNote(null);
-    setExample(null);
-  };
-
-  // A press on the drawn surface: what would be sent, after redaction. Nothing is dispatched or recorded.
+  // A press on the drawn surface: what would be sent, after redaction, against that surface's own definition.
   const onAction = useCallback(
     (action: A2uiClientAction) => {
-      if (!definition) return;
       actionSeen.current = true;
       const a = action as unknown as { name: string; surfaceId: string; sourceComponentId: string; context?: Json };
       const pressed = frame?.querySelector(`[data-a2ui-id="${a.sourceComponentId}"]`)?.textContent?.trim() || lastLabel.current;
-      const w = wouldSend(definition, { name: a.name, surfaceId: a.surfaceId, sourceComponentId: a.sourceComponentId, context: a.context ?? {} }, pressed || null);
-      setNote({ kind: "action", words: w.words, consequential: w.consequential, context: w.context });
-      setSaid(`${w.words} ${w.consequential ? `${CONSEQUENTIAL} ` : ""}${NOTHING_SENT}`);
+      life.explain(a, pressed || null);
     },
-    [definition, frame],
+    [frame, life],
   );
-  const lastLabel = useRef<string | null>(null);
   /** A button that dispatches no action still says so (as the Library's canvas does). */
   const onClickCapture = (target: HTMLElement) => {
     const button = target.closest("button");
@@ -183,31 +132,31 @@ export function AgentSimulation({
     actionSeen.current = false;
     lastLabel.current = button.textContent?.trim() || null;
     setTimeout(() => {
-      if (actionSeen.current) return;
-      setNote({ kind: "none", label: lastLabel.current });
-      setSaid(`${lastLabel.current ?? "That button"} ${SENDS_NOTHING}`);
+      if (!actionSeen.current) life.noteNone(lastLabel.current);
     }, 0);
   };
-  const onShownPress = useCallback((press: ShownPress) => {
-    actionSeen.current = true;
-    setNote({ kind: "shown", press });
-    setSaid(shownSentence(press));
-  }, []);
+  const onShownPress = useCallback(
+    (press: ShownPress) => {
+      actionSeen.current = true;
+      life.noteShown(press);
+    },
+    [life],
+  );
   useShownPress(frame, onShownPress);
 
-  const ctx = ctxNow();
   const governor = ctx?.governor;
   const catalog = useMemo(() => governor?.catalog(a2uiVersion), [governor, a2uiVersion]);
   const registry = useMemo(() => (catalog ? registryFor(reference, catalog) : null), [reference, catalog]);
   const scope = canvasScopeFor(reference);
-  const words = described ? describedInWords(described) : null;
-  const issues = definition && standing?.ok ? fillIssues(definition, data) : [];
-  const stale = !!shown && shown.key !== current;
-  const unavailable = standing && !standing.ok ? standing.refusal : null;
+  const words = described ? describedInWords(described, (definition?.parameters ?? []).map((p) => String((p as Json).name))) : null;
+  const issues = definition && usable ? fillIssues(definition, s.data) : [];
+  const unavailable = s.standing.kind === "refused" ? s.standing.refusal : null;
+  const unreadable = s.standing.kind === "unreadable" ? s.standing : null;
   const made = madeFrom(chosen.composition);
-  const others = found?.eligible ?? [];
+  const others = s.found?.eligible ?? [];
+  const note = s.note;
 
-  const refusal = shown && !shown.resolution.ok && definition ? refusalSaid(definition, shown.input, shown.resolution as RefusalInput, ruleLead) : null;
+  const refusal = visible && !visible.resolution.ok ? refusalSaid(visible.definition, visible.input, visible.resolution as RefusalInput, ruleLead) : null;
 
   return (
     <section className="cl-discovery ag-page as" aria-labelledby="as-title" data-testid="agent-simulation" data-reference={keyOf(chosen)}>
@@ -233,7 +182,7 @@ export function AgentSimulation({
         {unavailable && definition && (
           <div className="cl-refusal cl-refusal--bad" role="alert" data-testid="sim-unavailable" data-code={unavailable.code}>
             {(() => {
-              const r = refusalSaid(definition, { data }, unavailable, ruleLead);
+              const r = refusalSaid(definition, { data: s.data }, unavailable, ruleLead);
               return (
                 <>
                   <p className="cl-refusal__title">{r.title}</p>
@@ -254,6 +203,16 @@ export function AgentSimulation({
             <p>No other version is used in its place.</p>
           </div>
         )}
+        {/* S2: an operational failure, said apart from a refusal or a withdrawal, with a way to try again here. */}
+        {unreadable && (
+          <div className="cl-refusal" role="alert" data-testid="sim-unreadable" data-during={unreadable.during}>
+            <p className="cl-refusal__title">{unreadable.during === "checking" ? UNREADABLE_CHECKING : UNREADABLE_SHOWING}</p>
+            <p>{NOT_A_WITHDRAWAL}</p>
+            <button className="cl-tool" onClick={() => void life.evaluate()} data-testid="sim-retry">
+              Check again
+            </button>
+          </div>
+        )}
 
         <ol className="as-steps">
           {/* 1. What an agent finds */}
@@ -262,9 +221,9 @@ export function AgentSimulation({
               <h2 className="as-step__title" id="as-find">
                 <span className="as-step__n">1</span> What an agent finds
               </h2>
-              {found && (
+              {s.found && (
                 <p className="cl-dim" data-testid="sim-found-count">
-                  An agent on this device would find {found.eligible.length === 1 ? "1 composition" : `${found.eligible.length} compositions`} it could use now. This is how it would
+                  An agent on this device would find {s.found.eligible.length === 1 ? "1 composition" : `${s.found.eligible.length} compositions`} it could use now. This is how it would
                   read this one.
                 </p>
               )}
@@ -292,6 +251,20 @@ export function AgentSimulation({
                       ))}
                     </ul>
                   )}
+                  {/* S6: parameters are set by the composition, not supplied by an agent; the description below is discovery's own. */}
+                  {(words.parameters ?? []).length > 0 && (
+                    <>
+                      <h3 className="as-desc__h">Set by the composition</h3>
+                      <ul className="cl-plain as-desc__list" data-testid="sim-parameters">
+                        {words.parameters!.map((p) => (
+                          <li key={p.name}>
+                            <strong>{p.label}</strong> · {p.kind} · {PARAMETERS_SET}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="cl-dim">{PARAMETERS_IN_DATA}</p>
+                    </>
+                  )}
                   {words.inputs.length > 0 && (
                     <>
                       <h3 className="as-desc__h">Typed on screen by a person</h3>
@@ -315,7 +288,7 @@ export function AgentSimulation({
                           <strong>{a.label}</strong>
                           {a.sends.length ? ` · sends ${a.sends.join(", ")}` : ""}
                           {a.carries.length ? ` · with what is typed in ${a.carries.map((x) => words!.inputs.find((i) => i.name === x)?.label.toLowerCase() ?? x).join(" and ")}` : ""}
-                          {a.consequential ? " · commits something: asks for confirmation" : ""}
+                          {a.consequential ? ` · ${CONSEQUENTIAL_DESCRIBED}` : ""}
                         </li>
                       ))}
                     </ul>
@@ -362,7 +335,7 @@ export function AgentSimulation({
                   <legend className="cl-sr">What an agent could use now</legend>
                   {others.map((d) => (
                     <label key={keyOf(d.reference)} className="as-choice">
-                      <input type="radio" name="as-choice" checked={sameRef(d.reference, chosen)} onChange={() => choose(d.reference)} data-testid={`sim-choice-${d.reference.composition}-${d.reference.version}`} />
+                      <input type="radio" name="as-choice" checked={sameRef(d.reference, chosen)} onChange={() => life.select(d.reference)} data-testid={`sim-choice-${d.reference.composition}-${d.reference.version}`} />
                       <span>
                         <strong>
                           {d.title} v{d.reference.version}
@@ -382,13 +355,18 @@ export function AgentSimulation({
               <h2 className="as-step__title" id="as-fill">
                 <span className="as-step__n">3</span> Filling it
               </h2>
-              {definition && standing?.ok ? (
+              {definition && usable ? (
                 <>
-                  <p>Its own example data, which you can change here as an agent&rsquo;s data would differ. Nothing you change is kept.</p>
+                  <p data-testid="sim-examples-yours">{EXAMPLES_ARE_YOURS} Change it here as an agent&rsquo;s data would differ. Nothing you change is kept.</p>
+                  {definition.data.length > 0 && (
+                    <p className="cl-dim" data-testid="sim-form-knows-more">
+                      {FORM_KNOWS_MORE}
+                    </p>
+                  )}
                   {examples.length > 1 && (
                     <label className="cl-label as-example">
                       Start from its example
-                      <select className="af-select cl-input" value={example ?? ""} onChange={(e) => load(e.target.value)} data-testid="sim-example">
+                      <select className="af-select cl-input" value={s.example ?? ""} onChange={(e) => life.loadExample(e.target.value)} data-testid="sim-example">
                         {examples.map((e) => (
                           <option key={e.id} value={e.id}>
                             {e.label}
@@ -397,7 +375,7 @@ export function AgentSimulation({
                       </select>
                     </label>
                   )}
-                  {definition.data.length === 0 ? <p className="cl-dim">It declares no data, so there is nothing to fill in.</p> : <DataForm specs={definition.data as Json[]} value={data} onChange={setData} path="sim" />}
+                  {definition.data.length === 0 ? <p className="cl-dim">It declares no data, so there is nothing to fill in.</p> : <DataForm specs={definition.data as Json[]} value={s.data} onChange={(v) => life.setData(v)} path="sim" />}
                   {issues.length > 0 && (
                     <div className="cl-note cl-note--warn" data-testid="sim-fill-issues">
                       <p>Its data checks say:</p>
@@ -410,13 +388,13 @@ export function AgentSimulation({
                     </div>
                   )}
                   <div className="as-actions">
-                    <button className="cl-tool cl-tool--primary" onClick={() => void (busy || showIt())} aria-disabled={busy || undefined} data-testid="sim-show">
-                      {busy ? "Showing…" : "Show it"}
+                    <button className="cl-tool cl-tool--primary" onClick={() => void (s.showing || life.show())} aria-disabled={s.showing || undefined} data-testid="sim-show">
+                      {s.showing ? "Showing…" : "Show it"}
                     </button>
                   </div>
                 </>
               ) : (
-                <p className="cl-dim">{unavailable ? "Nothing to fill: it is not usable now." : "Waiting for it to be authorized…"}</p>
+                <p className="cl-dim">{unavailable ? "Nothing to fill: it is not usable now." : unreadable ? "Nothing to fill until it can be checked." : "Waiting for it to be authorized…"}</p>
               )}
             </section>
           </li>
@@ -436,23 +414,29 @@ export function AgentSimulation({
                   This shows the data from before your change. Show it again to see the change.
                 </p>
               )}
-              {shown?.resolution.ok && catalog && registry ? (
+              {s.setAside && usable && !visible && !s.showing && (
+                <p className="cl-note" data-testid="sim-set-aside">
+                  {SET_ASIDE}
+                </p>
+              )}
+              {/* Drawn only while it is the chosen reference's and the latest evaluation allows it (B1, B2). */}
+              {visible?.resolution.ok && catalog && registry ? (
                 <div className={`cl-stage as-surface${stale ? " as-surface--stale" : ""}`}>
                   <div
                     {...scope.attrs}
                     className="cl-frame"
                     style={{ background: scope.background }}
                     data-project-canvas="simulation"
-                    data-surface={shown.resolution.surfaceId}
+                    data-surface={visible.resolution.surfaceId}
                     data-testid="sim-surface"
                     ref={setFrame}
                     onClickCapture={(e) => onClickCapture(e.target as HTMLElement)}
                   >
-                    <ProtocolCanvas key={`${shown.resolution.surfaceId}|${shown.key}`} a2uiVersion={a2uiVersion} catalog={catalog} registry={registry} messages={shown.resolution.messages as unknown[]} onAction={onAction} />
+                    <ProtocolCanvas key={`${visible.resolution.surfaceId}|${visible.key}`} a2uiVersion={a2uiVersion} catalog={catalog} registry={registry} messages={visible.resolution.messages as unknown[]} onAction={onAction} />
                   </div>
                 </div>
-              ) : refusal && shown && !shown.resolution.ok ? (
-                <div className="cl-refusal cl-refusal--bad" role="status" data-testid="sim-refusal" data-stage={shown.resolution.stage ?? shown.resolution.code} data-code={shown.resolution.code}>
+              ) : refusal && visible && !visible.resolution.ok ? (
+                <div className="cl-refusal cl-refusal--bad" role="status" data-testid="sim-refusal" data-stage={visible.resolution.stage ?? visible.resolution.code} data-code={visible.resolution.code}>
                   <p className="cl-refusal__title">{refusal.title}</p>
                   <ul className="cl-plain">
                     {refusal.lines.map((l) => (
@@ -462,24 +446,24 @@ export function AgentSimulation({
                   <details className="cl-tech cl-tech--inline">
                     <summary>Technical details</summary>
                     <p>
-                      Stage <code>{shown.resolution.stage ?? shown.resolution.code}</code>
-                      {shown.resolution.rule ? (
+                      Stage <code>{visible.resolution.stage ?? visible.resolution.code}</code>
+                      {visible.resolution.rule ? (
                         <>
                           {" "}
-                          · rule <code>{shown.resolution.rule}</code>
+                          · rule <code>{visible.resolution.rule}</code>
                         </>
                       ) : null}
                     </p>
                     <p>
-                      <code>{shown.resolution.reason}</code>
+                      <code>{visible.resolution.reason}</code>
                     </p>
                   </details>
                 </div>
-              ) : !unavailable ? (
-                <p className="cl-dim">{busy ? "Showing…" : "Not shown yet."}</p>
+              ) : !unavailable && !unreadable ? (
+                <p className="cl-dim">{s.showing ? "Showing…" : "Not shown yet."}</p>
               ) : null}
-              {note && (
-                <div className="cl-note as-note" data-testid="sim-action-note" data-kind={note.kind}>
+              {note && visible && (
+                <div className="cl-note as-note" data-testid="sim-action-note" data-kind={note.kind} data-earlier={note.earlier || undefined}>
                   {note.kind === "action" ? (
                     <>
                       <p>{note.words}</p>
@@ -496,31 +480,32 @@ export function AgentSimulation({
                   ) : (
                     <p>{shownSentence(note.press)}</p>
                   )}
+                  {note.earlier && <p data-testid="sim-earlier-press">{PRESSED_ON_EARLIER}</p>}
                   <p className="cl-dim">{NOTHING_SENT}</p>
                 </div>
               )}
-              {shown?.resolution.ok && (
+              {visible?.resolution.ok && (
                 <details className="cl-tech" data-testid="sim-technical">
                   <summary>Technical details</summary>
                   <dl className="cl-kv">
                     <div>
                       <dt>Exact reference</dt>
                       <dd>
-                        {chosen.composition} v{chosen.version} · {short(chosen.definitionSha256)}
+                        {visible.reference.composition} v{visible.reference.version} · {short(visible.reference.definitionSha256)}
                       </dd>
                     </div>
                     <div>
                       <dt>State</dt>
-                      <dd>{shown.resolution.state}</dd>
+                      <dd>{visible.resolution.state}</dd>
                     </div>
                     <div>
                       <dt>Components</dt>
-                      <dd>{shown.resolution.components}</dd>
+                      <dd>{visible.resolution.components}</dd>
                     </div>
-                    {found && (
+                    {s.found && (
                       <div>
                         <dt>Authorization record</dt>
-                        <dd>generation {found.authorizationGeneration}</dd>
+                        <dd>generation {s.found.authorizationGeneration}</dd>
                       </div>
                     )}
                     {note?.kind === "action" && (
@@ -538,7 +523,7 @@ export function AgentSimulation({
           </li>
         </ol>
         <div className="cl-sr" aria-live="polite" data-testid="sim-said">
-          {said}
+          {s.said}
         </div>
       </div>
       {/* The Agents page's own frame (its toolbar, stage and narrow-layout targets), then the simulation's steps. */}

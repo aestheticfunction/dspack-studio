@@ -433,7 +433,10 @@ test.describe("A5: an own project's Agents and its governed simulation", () => {
     await expect(json).not.toHaveAttribute("open", "");
     // 2. Choosing: the one eligible version, chosen.
     await expect(page.getByTestId(`sim-choice-${c}-1`)).toBeChecked();
-    // 3 and 4. Filled with its own example, and drawn by the governed host.
+    // 3 and 4. Filled with its own example, and drawn by the governed host. A5 corrections (S6): the form is said to know
+    // the whole definition, and its examples to be the designer's own.
+    await expect(page.getByTestId("sim-form-knows-more")).toHaveText("This form uses your full composition definition, including item fields and value limits. An agent currently receives a more limited description, shown in step 1.");
+    await expect(page.getByTestId("sim-examples-yours")).toContainText("not part of what an agent receives");
     await expect(page.getByTestId("data-sim-headline")).toHaveValue("Welcome back, Ada");
     await expect(surface(page)).toContainText("Welcome back, Ada");
     await expect(surface(page)).toContainText("Only 12 places left.");
@@ -514,7 +517,9 @@ test.describe("A5: an own project's Agents and its governed simulation", () => {
     await tryIt(page, c, 1);
     await expect(page.getByTestId("simulation-banner")).toHaveText(BANNER);
     await expect(page.getByTestId("sim-description")).toContainText("Retry rows");
-    await expect(page.getByTestId("sim-description")).toContainText("commits something");
+    // A5 corrections (S3): consequential, without claiming a confirmation or a commitment.
+    await expect(page.getByTestId("sim-description")).toContainText("Consequential: an agent cannot commit this from a composition alone.");
+    await expect(page.getByTestId("sim-description")).not.toContainText("asks for confirmation");
     await expect(surface(page)).toContainText("Customer import");
     await expect(surface(page)).toContainText("312 rows were rejected");
     await page.getByTestId("data-sim-rowsRejected").fill("4");

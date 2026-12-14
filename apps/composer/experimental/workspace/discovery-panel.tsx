@@ -91,13 +91,15 @@ export function DiscoveryPanel({
   const [result, setResult] = useState<DiscoveryResult | null>(null);
   // A5: back from the simulation, focus returns to the Try button it was opened from, once the cards are drawn again.
   const returned = useRef(false);
+  // A5 corrections (S7): once, when the cards are first drawn, and only while focus is nowhere (the Back button pressed is
+  // gone): never from a control the designer has chosen since. If that version can no longer be tried (it stopped being
+  // usable), its Try button is gone, and the page's heading takes focus instead.
   useEffect(() => {
     if (!project?.returnTo || !result || returned.current) return;
-    const el = document.querySelector<HTMLElement>(`[data-testid="agents-try-${project.returnTo}"]`);
-    if (el) {
-      returned.current = true;
-      el.focus();
-    }
+    returned.current = true;
+    const now = document.activeElement;
+    if (now && now !== document.body) return;
+    (document.querySelector<HTMLElement>(`[data-testid="agents-try-${project.returnTo}"]`) ?? document.getElementById("cl-agents-title"))?.focus();
   }, [result, project?.returnTo]);
   const [busy, setBusy] = useState(false);
 

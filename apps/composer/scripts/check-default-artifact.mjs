@@ -179,6 +179,11 @@ const markers = new Set([
   "sim-surface",
   "agent-distinctions",
   "An agent would choose from these descriptions",
+  // A5 corrections (A5.md section 13): the simulation's failure, set-aside and description-gap states.
+  "sim-unreadable",
+  "sim-set-aside",
+  "sim-form-knows-more",
+  "Consequential: an agent cannot commit this from a composition alone.",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

@@ -80,7 +80,9 @@ export function reasonPath(reason: EligibilityReason, status: "draft" | "approve
     case "promotion":
       return { place: "design", words: status === "draft" ? "In Design: resolve what the block it came from left open." : "In a new draft: resolve what the block left open. An approved version is not changed." };
     case "safety":
-      if (PRIVATE_VALUE.test(reason.text)) return { place: null, words: "Nothing in this project changes this: agents are never offered a screen that asks for a private value." };
+      // S4: the device-local simulation and an authority's agents said apart (R22). No masking advice: an authority does
+      // not offer a screen that asks for a private value, masked or not, and no change in a project makes it do so.
+      if (PRIVATE_VALUE.test(reason.text)) return { place: null, words: "Nothing in this project makes this version available to an authority’s agents. The authority does not offer compositions that request private values." };
       return { place: "design", words: status === "draft" ? "In Design: change the part it names." : "In a new draft: change the part it names. An approved version is not changed." };
     case "authority":
       return { place: null, words: "Nothing in this project changes this: this browser cannot keep approvals safely." };
@@ -113,17 +115,29 @@ export function cardPath(reasons: readonly EligibilityReason[], status: "draft" 
 
 // ---- What an agent finds -------------------------------------------------------------------------------------------
 
-// A5 corrections (S3, S6, S2; A5.md section 13). STUBS, committed with the failing-first tests: empty until implemented.
-export const CONSEQUENTIAL_DESCRIBED = "";
-export const PARAMETERS_SET = "";
-export const PARAMETERS_IN_DATA = "";
-export const FORM_KNOWS_MORE = "";
-export const EXAMPLES_ARE_YOURS = "";
-export const NOT_A_WITHDRAWAL = "";
-export const UNREADABLE_CHECKING = "";
-export const UNREADABLE_SHOWING = "";
-export const SET_ASIDE = "";
-export const PRESSED_ON_EARLIER = "";
+// A5 corrections (A5.md section 13).
+/**
+ * S3: a consequential action, as step 1 describes it. What an agent receives is only that the action is consequential;
+ * nothing says a confirmation is asked or that the composition commits anything (PROJECT-AGENTS 3.3).
+ */
+export const CONSEQUENTIAL_DESCRIBED = "Consequential: an agent cannot commit this from a composition alone.";
+/**
+ * S6: a parameter is set by the composition. Discovery's description lists it with the data (declarationsOf), and a
+ * resolution refuses it as data and uses its declared default (D8): said here, the description itself is left as it is.
+ */
+export const PARAMETERS_SET = "set by the composition, not supplied by an agent: its declared default is used";
+export const PARAMETERS_IN_DATA = "The machine-readable description below lists these with the data. Supplying one as data is refused, and its declared default is used.";
+/** S6: step 3's form is drawn from the whole definition; an agent receives only step 1's description. */
+export const FORM_KNOWS_MORE = "This form uses your full composition definition, including item fields and value limits. An agent currently receives a more limited description, shown in step 1.";
+export const EXAMPLES_ARE_YOURS = "It starts from your composition’s own examples: they are yours, for trying it here, and not part of what an agent receives.";
+/** S2: an operational failure, said apart from an authoritative refusal or withdrawal. */
+export const NOT_A_WITHDRAWAL = "This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again.";
+export const UNREADABLE_CHECKING = "Couldn’t check it just now: this device’s approvals could not be read, so nothing is drawn from it.";
+export const UNREADABLE_SHOWING = "Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it.";
+/** B2: a showing set aside because the workspace was revised while it ran. */
+export const SET_ASIDE = "This device’s approvals or compositions changed while it was being shown, so that result was set aside. Show it again to draw it as things are now.";
+/** D4: a press on a surface that shows data from before the designer's change. */
+export const PRESSED_ON_EARLIER = "This was pressed on the surface drawn with the earlier data, not the data in the form now.";
 
 export interface AgentFacing {
   title: string;
@@ -154,12 +168,16 @@ function whenWords(shownWhen: string): string {
  * The agent-facing description of an exact version, in a designer's words: exactly what `describeComposition` gives an
  * agent, and nothing more. Its synthetic examples, when the description carries them, are not part of what is said.
  */
-export function describedInWords(d: DiscoveredComposition, _parameters: readonly string[] = []): AgentFacing {
+export function describedInWords(d: DiscoveredComposition, parameters: readonly string[] = []): AgentFacing {
+  // S6: the definition's parameters (named by the caller, from the definition) are said apart; discovery lists them with
+  // the data, and the machine-readable description is shown as it is.
+  const isParameter = (name: string) => parameters.includes(name);
   return {
     title: d.title,
     purpose: d.purpose,
     version: d.reference.version,
-    data: d.data.map((f) => ({ name: f.name, label: label(f.name), kind: TYPE_WORDS[f.type] ?? "Value", required: f.required, ...(f.description ? { description: f.description } : {}) })),
+    data: d.data.filter((f) => !isParameter(f.name)).map((f) => ({ name: f.name, label: label(f.name), kind: TYPE_WORDS[f.type] ?? "Value", required: f.required, ...(f.description ? { description: f.description } : {}) })),
+    parameters: d.data.filter((f) => isParameter(f.name)).map((f) => ({ name: f.name, label: label(f.name), kind: TYPE_WORDS[f.type] ?? "Value" })),
     inputs: d.inputs.map((i) => ({ name: i.name, label: label(i.name), kind: INPUT_WORDS[i.kind] ?? sentence(i.kind), required: i.required, private: i.private })),
     actions: d.actions.map((a) => ({ name: a.name, label: label(a.name), sends: [...a.sends], carries: [...a.carriesInputs], from: [...a.sentFrom], consequential: a.consequential })),
     states: d.states.map((s) => ({ id: s.id, label: s.title ?? label(s.id), purpose: s.purpose, when: whenWords(s.shownWhen) })),
