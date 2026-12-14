@@ -1,0 +1,11 @@
+The first review's six probes (docs/repositioning/d1-publication/a4-review/evidence/probes/, unchanged; probe-5 run from a copy whose only change is its output path), re-run against the SF1 correction (working tree after 9c7ea0e).
+vitest: Tests 34 passed (34)
+probe-1: PASS 93 FAIL 0 OBS 4
+probe-2: PASS 109 FAIL 12 OBS 13
+probe-3: PASS 28 FAIL 5 OBS 23
+probe-4: PASS 2 FAIL 1 OBS 1
+probe-5: PASS 5 FAIL 0 OBS 0
+probe-6: PASS 4 FAIL 0 OBS 2
+Every check id has the same verdict as the corrections review's re-run at 53ac540 (evidence/results/rerun-first-review-probe-N-at-53ac540.txt): no difference in any of the six.
+PASS C1.two-dispatchers: {"unsent":"No action sends what is typed in “Name”. Choose what an action sends in Compositions, or leave it if it is not meant to be sent.","dup":"Two buttons send the same action, “Confirm”. Keep one, or give the other its own id.","approval":["Its checks cannot pass until each part that sends an action has its own declared action, so it cannot be approved yet."]
+PASS C1.one-dispatcher: {"rm":null,"lines":["Every text is fixed, as it was kept. To let an agent fill some of it, add a data field in Compositions, then choose it for the text it fills. Text that should stay the same needs nothing.","A text field limited to 120 characters by the conversion: “Name”. Change the limit in Compositions."]}

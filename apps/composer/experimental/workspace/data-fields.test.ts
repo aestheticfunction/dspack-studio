@@ -728,7 +728,7 @@ describe("A4 review S2: an optional field that a text needs is said where it is 
         expect(await edit(b, (d) => declareDataField(d, { name: "subtitle", kind: "text" }))).toBeNull();
         const joined = fromParts([{ kind: "text", value: "Welcome " }, { kind: "field", path: "subtitle" }]);
         // Where it is chosen, before Apply: optional in the declaration, needed by this use.
-        expect(optionalNote(draftOf(b), state, literal.key, s.field, joined)).toBe("“Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+        expect(optionalNote(draftOf(b), state, literal.key, s.field, joined)).toBe("“Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that draws this text without a value cannot be shown.");
         expect(await setContent(b, literal.key, s.field, joined)).toBeNull();
         const where = usesInWords(draftOf(b), "subtitle")[0]!;
         const why = `“Subtitle” is optional, but ${where} joins it with other text, so it needs a value to be drawn`;
@@ -754,14 +754,14 @@ describe("A4 review S2: an optional field that a text needs is said where it is 
         expect(await drawn(b)).toContain("Welcome back");
         n = needs(b);
         expect(n.approval).toEqual([]);
-        expect(n.authoring).toContain(`${why}. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`);
+        expect(n.authoring).toContain(`${why}. A use that draws that text without a value is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`);
         expect((await checkVersion(b.g, draftOf(b), b.store)).approval).not.toBeNull();
 
         // A number shown alone is joined (template-editing.ts fromParts), so it needs its value in the same way.
         expect(await edit(b, (d) => declareDataField(d, { name: "seats", kind: "number" }))).toBeNull();
         const alone = fromParts([{ kind: "field", path: "seats" }], numericPaths(fieldsInScope(draftOf(b), find(draftOf(b), (x) => x.key === literal.key))));
         expect(alone).toEqual({ $concat: [{ $prop: "seats" }] });
-        expect(optionalNote(draftOf(b), state, literal.key, s.field, alone)).toBe("“Seats” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+        expect(optionalNote(draftOf(b), state, literal.key, s.field, alone)).toBe("“Seats” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that draws this text without a value cannot be shown.");
         expect(await setContent(b, literal.key, s.field, alone)).toBeNull();
         const whyNumber = `“Seats” is optional, but ${usesInWords(draftOf(b), "seats")[0]!} shows it as a number, so it needs a value to be drawn`;
         expect(needs(b).approval).toEqual([`The example “${KEPT}” gives no value for “Seats”, so it cannot be drawn. ${whyNumber}. Supply a value in that example, or change how the text uses this field under “What it shows”.`]);

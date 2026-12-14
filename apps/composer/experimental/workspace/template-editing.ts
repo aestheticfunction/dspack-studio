@@ -581,5 +581,5 @@ export function optionalNote(c: CompositionDefinition, stateId: string, key: str
   const u = optionalValueUses(copy).find((x) => x.key === key && x.slot === field);
   if (!u) return null;
   if (u.use === "bare") return `${optionalValueName(u)} is optional. Where a use gives no value, this shows nothing, and a part that needs its text cannot be drawn then.`;
-  return `${optionalValueWhy({ ...u, where: "this text", use: optionalUse(copy, u as OptionalValueUse & { use: "joined" | "alone" }) })}. An example or a use that gives none cannot be shown.`;
+  return `${optionalValueWhy({ ...u, where: "this text", use: optionalUse(copy, u as OptionalValueUse & { use: "joined" | "alone" }) })}. An example or a use that draws this text without a value cannot be shown.`;
 }

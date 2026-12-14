@@ -294,20 +294,14 @@ export function dataStanding(definition: CompositionDefinition): Pick<Conversion
   return { fields: dataFieldStanding(definition), dangling, examples, optional: optionalStanding(definition) };
 }
 
-const absent = (data: Json, path: string) => {
-  let v: unknown = data;
-  for (const segment of path.split(".")) {
-    if (!v || typeof v !== "object" || Array.isArray(v) || !Object.hasOwn(v, segment)) return true;
-    v = (v as Json)[segment];
-  }
-  return v === undefined;
-};
-
 /**
  * A4 review S2: each text that needs a value a use may leave out (composer-core `optionalValueUses`), with the examples
- * that give none. An example gives none where its data has no value for the path in the state it is drawn in, or where
- * the expander's own refusal for it traces back to that text. Examples meant to be refused, and examples whose data
- * does not fit (said apart), are not read here. Shown alone, a value left out is the design system's matter: not listed.
+ * refused for it. An example is named only where the expander refused it and its refusal traces back to that text
+ * (`missingValueOf`): a value left out of a text the example does not draw (a repeat over no items, a branch not taken)
+ * is no claim about that example (the A4 corrections review's SF1), and a refusal for one value names that value alone.
+ * The expander stops at its first refusal, so an example missing two values is named for the second once the first is
+ * given. Examples meant to be refused, and examples whose data does not fit (said apart), are not read here. Shown
+ * alone, a value left out is the design system's matter: not listed.
  */
 function optionalStanding(definition: CompositionDefinition): OptionalValueStanding[] {
   const uses = optionalValueUses(definition).filter((u) => u.use !== "bare");
@@ -322,7 +316,6 @@ function optionalStanding(definition: CompositionDefinition): OptionalValueStand
     const choice = selectState(definition, data, s.state);
     if (!choice.ok) continue;
     const title = s.title ?? s.id;
-    for (const u of uses) if (u.state === choice.state.id && !u.item && absent(data, u.path)) add(id(u), title);
     const x = expandInstance(definition, { data, ...(s.state ? { state: s.state } : {}), reference: { name: "" } });
     const traced = !x.ok && x.stage === "expand" ? missingValueOf(definition, { data, ...(s.state ? { state: s.state } : {}) }, x.reason) : null;
     if (traced) add(id(traced), title);

@@ -1047,7 +1047,7 @@ test.describe("A4 review corrections", () => {
     await page.getByTestId("content-text-add-field").click();
     await page.getByTestId("content-text-field-1").selectOption("subtitle");
     const note = page.getByTestId("content-text-optional");
-    await expect(note).toHaveText("“Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+    await expect(note).toHaveText("“Subtitle” is optional, but this text joins it with other text, so it needs a value to be drawn. An example or a use that draws this text without a value cannot be shown.");
     await shot(page, "s2-02-note-before-apply", page.getByTestId("element-inspector"));
     await page.getByTestId("content-text-apply").click();
     await expect(page.getByTestId("content-applied")).toBeVisible();
@@ -1079,7 +1079,7 @@ test.describe("A4 review corrections", () => {
     expect((await draftOf(page, id)).scenarios[0].data).toEqual({ subtitle: "Ada Lovelace" });
     await tab(page, "design");
     await expect(page.getByTestId("conversion-approval")).toHaveCount(0);
-    await expect(authoring(page)).toContainText(`${SUBTITLE_WHY}. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`);
+    await expect(authoring(page)).toContainText(`${SUBTITLE_WHY}. A use that draws that text without a value is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`);
     await runChecks(page, "pass");
     await shot(page, "s2-06-value-given");
 
@@ -1090,7 +1090,7 @@ test.describe("A4 review corrections", () => {
     while ((await summary.getByRole("button", { name: /^Remove part/ }).count()) > 0) await summary.getByRole("button", { name: /^Remove part/ }).first().click();
     await page.getByTestId("content-text-add-field").click();
     await page.getByTestId("content-text-field-0").selectOption("guests");
-    await expect(page.getByTestId("content-text-optional")).toHaveText("“Guests” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that gives none cannot be shown.");
+    await expect(page.getByTestId("content-text-optional")).toHaveText("“Guests” is optional, but this text shows it as a number, so it needs a value to be drawn. An example or a use that draws this text without a value cannot be shown.");
   });
 
   test("O3: after a reload, a repeat is stopped without losing the row, with the steps the Inspector and the removal refusal give", async ({ page }) => {

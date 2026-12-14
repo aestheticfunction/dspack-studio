@@ -537,15 +537,16 @@ export function dataWords(standing: Pick<ConversionDraftStanding, "fields" | "da
   }
   for (const d of standing.dangling ?? []) authoring.push(`${d.where.charAt(0).toUpperCase()}${d.where.slice(1)} reads ${quoted(d.path)}, which this draft does not declare, so nothing is shown there. Add the data field, or choose other text for it.`);
   const approval = (standing.examples ?? []).map((e) => `The example ${quoted(e.title)} does not fit the data fields: ${e.problems.join("; ")}. Set its values in Examples; its checks cannot pass until they fit.`);
-  // A4 review S2: optional in the declaration, needed by this text. Where an example gives none, its checks cannot pass
-  // (said with them); where every example gives one, a use without one would still be refused (said as authoring).
+  // A4 review S2: optional in the declaration, needed by this text. Where an example is refused for it, its checks cannot
+  // pass (said with them); otherwise a use that draws the text without one would be refused (said as authoring, and not
+  // of any example: one may draw without it, where the text is not drawn; the corrections review's SF1).
   const said = new Set<string>();
   for (const o of standing.optional ?? []) {
     const why = optionalValueWhy(o);
     const n = o.missingIn.length;
     const line =
       n === 0
-        ? `${why}. A use that gives none is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`
+        ? `${why}. A use that draws that text without a value is refused. Change how the text uses this field under “What it shows”, or leave it if every use will give a value.`
         : `The ${n === 1 ? "example" : "examples"} ${listed(o.missingIn.map(quoted))} ${n === 1 ? "gives" : "give"} no value for ${optionalValueName(o)}, so ${n === 1 ? "it" : "they"} cannot be drawn. ${why}. Supply a value in ${n === 1 ? "that example" : "those examples"}, or change how the text uses this field under “What it shows”.`;
     if (said.has(line)) continue;
     said.add(line);
