@@ -215,3 +215,186 @@ test.describe("A6a: the default build's reader", () => {
     }
   });
 });
+
+/**
+ * A6a, review finding S1 (docs/repositioning/d1-publication/a6a-review/REVIEW.md, section 8.3): the disclosure is
+ * brought into view once for each import whose compositions are not kept, including a second one whose notice says the
+ * same words as the first; and only then. An ordinary import, a refused or cancelled one, opening a project, and a
+ * project whose name happens to contain the P4 sentence leave the page where an ordinary import leaves it.
+ */
+test.describe("A6a, S1: each import whose compositions are not kept brings its disclosure into view", () => {
+  const PHONES = [
+    [390, 844],
+    [320, 640],
+  ] as const;
+
+  /** Where the page is scrolled to, and how far it can scroll. */
+  const scroll = (page: Page) => page.evaluate(() => ({ y: Math.round(window.scrollY), max: document.documentElement.scrollHeight - window.innerHeight }));
+  /** Two frames, so that anything a render would do to the page's scroll has been done before it is measured. */
+  const frames = (page: Page) => page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+  const focusInNotice = (page: Page) => page.evaluate(() => !!document.activeElement?.closest('[data-testid="notice"]'));
+
+  /** Projects, scrolled to Import as a person reaches it. On a phone that is below the fold. Returns where the page is. */
+  async function toImport(page: Page, belowTheFold: boolean) {
+    await toProjects(page);
+    await page.getByTestId("import-project").scrollIntoViewIfNeeded();
+    const at = await scroll(page);
+    if (belowTheFold) expect(at.y).toBeGreaterThan(0);
+    return at;
+  }
+
+  async function opened(page: Page, name: string) {
+    await expect(page.getByTestId("build-prompt")).toBeVisible();
+    await expect(page.getByTestId("project-context")).toContainText(name);
+  }
+
+  /** Build opened with this import's disclosure wholly on screen, and focus was not taken. */
+  async function disclosedOnScreen(page: Page, name: string) {
+    await opened(page, name);
+    await expect(notice(page)).toHaveText(OPENED_WITHOUT(name));
+    await expect(notice(page)).toBeInViewport({ ratio: 1 });
+    await fitsWidth(page, "notice");
+    expect(await focusInNotice(page)).toBe(false);
+  }
+
+  /** Nothing brought the notice into view: Build opened where the page was, as far down as Build goes. */
+  async function leftWhereItWas(page: Page, at: { y: number }) {
+    await frames(page);
+    const now = await scroll(page);
+    expect(now.y).toBe(Math.min(at.y, now.max));
+  }
+
+  test("the same file imported twice: each import is a new project, and each opens Build with its disclosure on screen", async ({ page }) => {
+    test.setTimeout(90_000);
+    for (const [width, height] of [...PHONES, [1440, 900] as const]) {
+      const phone = width < 900;
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await page.evaluate(() => localStorage.clear());
+      await page.goto("/");
+      const file = asUpload("Checkout copy", projectFile("Checkout copy", { compositions: section([ITEM]) }));
+
+      let at = await toImport(page, phone);
+      const before = await snapshot(page);
+      await importThroughChooser(page, file);
+      await disclosedOnScreen(page, "Checkout copy");
+      // At a desktop's width Import and the notice are both on screen: nothing moves.
+      if (!phone) await leftWhereItWas(page, at);
+      const first = expectOnlyANewProject(before, await snapshot(page));
+
+      // Back to Projects, the first disclosure still the page's notice, and the very same file again.
+      at = await toImport(page, phone);
+      const between = await snapshot(page);
+      await importThroughChooser(page, file);
+      await disclosedOnScreen(page, "Checkout copy");
+      if (!phone) await leftWhereItWas(page, at);
+      const second = expectOnlyANewProject(between, await snapshot(page));
+      expect(second).not.toBe(first);
+      await nothingRestored(page, second);
+    }
+  });
+
+  test("two different files with compositions under the same project name: each says so, on screen, as its own project", async ({ page }) => {
+    test.setTimeout(90_000);
+    // The realistic case: a newer save of the same project, with more compositions in it.
+    const older = projectFile("Checkout copy", { compositions: section([ITEM]) });
+    const newer = projectFile("Checkout copy", { compositions: section([ITEM, { ...ITEM, definition: { ...ITEM.definition, id: "refund-summary" } }]) });
+    for (const [width, height] of PHONES) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await page.evaluate(() => localStorage.clear());
+      await page.goto("/");
+
+      await toImport(page, true);
+      const before = await snapshot(page);
+      await importThroughChooser(page, asUpload("Checkout copy", older));
+      await disclosedOnScreen(page, "Checkout copy");
+      const first = expectOnlyANewProject(before, await snapshot(page));
+
+      await toImport(page, true);
+      const between = await snapshot(page);
+      await importThroughChooser(page, asUpload("Checkout copy newer", newer));
+      await disclosedOnScreen(page, "Checkout copy");
+      const second = expectOnlyANewProject(between, await snapshot(page));
+      expect(second).not.toBe(first);
+      await nothingRestored(page, second);
+      const stored = await page.evaluate((i) => Object.keys(localStorage).filter((k) => k.includes(i)).map((k) => localStorage.getItem(k)!), second);
+      for (const v of stored) expect(v).not.toContain("refund-summary");
+    }
+  });
+
+  test("an ordinary import, and opening a project, after one with compositions: the page is left where an ordinary import leaves it", async ({ page }) => {
+    test.setTimeout(90_000);
+    for (const [width, height] of PHONES) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await page.evaluate(() => localStorage.clear());
+      await page.goto("/");
+
+      await toImport(page, true);
+      await importThroughChooser(page, asUpload("Checkout copy", projectFile("Checkout copy", { compositions: section([ITEM]) })));
+      await disclosedOnScreen(page, "Checkout copy");
+
+      // An ordinary file next: its own notice, and the scroll every ordinary import has (the inherited O6/A8 limit).
+      let at = await toImport(page, true);
+      await importThroughChooser(page, asUpload("Plain file", projectFile("Plain file")));
+      await opened(page, "Plain file");
+      await expect(notice(page)).toHaveText(OPENED("Plain file"));
+      await leftWhereItWas(page, at);
+
+      // Opening the earlier project from the list is not an import: its "Opened …" notice is left where it falls.
+      at = await toImport(page, true);
+      const id = await page.evaluate(() => (JSON.parse(localStorage.getItem("composer.projects.v1")!) as Array<{ id: string; name: string }>).find((p) => p.name === "Checkout copy")!.id);
+      await page.getByTestId(`project-open-${id}`).click();
+      await opened(page, "Checkout copy");
+      await expect(notice(page)).not.toContainText(NOT_KEPT);
+      await leftWhereItWas(page, at);
+    }
+  });
+
+  test("an ordinary file whose project name contains the P4 sentence is an ordinary import: nothing is brought into view", async ({ page }) => {
+    const name = `Copy notes: ${NOT_KEPT}`;
+    for (const [width, height] of PHONES) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await page.evaluate(() => localStorage.clear());
+      await page.goto("/");
+
+      const at = await toImport(page, true);
+      await importThroughChooser(page, asUpload("Copy notes", projectFile(name)));
+      await opened(page, "Copy notes");
+      await expect(notice(page)).toHaveText(OPENED(name));
+      await leftWhereItWas(page, at);
+    }
+  });
+
+  test("a refused or cancelled import after one with compositions moves nothing and writes nothing", async ({ page }) => {
+    for (const [width, height] of PHONES) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await page.evaluate(() => localStorage.clear());
+      await page.goto("/");
+
+      await toImport(page, true);
+      await importThroughChooser(page, asUpload("Checkout copy", projectFile("Checkout copy", { compositions: section([ITEM]) })));
+      await disclosedOnScreen(page, "Checkout copy");
+
+      // Back on Projects, at Import: the disclosure is still the page's notice, above the screen.
+      const at = await toImport(page, true);
+      const before = await snapshot(page);
+      await importThroughChooser(page, asUpload("Bad", JSON.stringify(projectFile("Bad", { compositions: section([ITEM]), composerProjectExport: "0.2" }))));
+      await expect(page.getByTestId("import-error")).toHaveText("Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1.");
+      await frames(page);
+      expect((await scroll(page)).y).toBe(at.y);
+      await expect(notice(page)).not.toBeInViewport();
+      expectUnchanged(before, await snapshot(page));
+
+      const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByTestId("import-project").click()]);
+      await chooser.setFiles([]);
+      await frames(page);
+      expect((await scroll(page)).y).toBe(at.y);
+      await expect(notice(page)).not.toBeInViewport();
+      expectUnchanged(before, await snapshot(page));
+    }
+  });
+});

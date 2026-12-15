@@ -214,4 +214,40 @@ test.describe("A6a: the experimental build's reader", () => {
       await fitsWidth(page, "notice-import-warning");
     }
   });
+
+  // A6a, review finding S1 is the default build's; this build's warning is raised per import already (a new id). Kept
+  // here so the default build's correction can be seen to leave this behaviour as it was: a second file with
+  // compositions under the same name, while the first warning still stands, raises a new warning, on screen.
+  test("S1, unchanged here: a second file with compositions under the same name raises the warning anew, on screen at a phone's width", async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await start(page);
+    for (const [width, height] of [
+      [390, 844],
+      [320, 640],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      const file = asUpload("Checkout copy", projectFile("Checkout copy", { compositions: section([ITEM]) }));
+      await toProjects(page);
+      await importThroughChooser(page, file);
+      await expect(page.getByTestId("notice-import-warning-text")).toHaveText(WARNING("Checkout copy"));
+      await expect(warning(page)).toBeInViewport({ ratio: 1 });
+      // Mark the warning that stands, so that a new one can be told from it.
+      await warning(page).evaluate((el) => el.setAttribute("data-first-warning", ""));
+
+      await toProjects(page);
+      await expect(warning(page)).toHaveCount(1);
+      const before = await snapshot(page);
+      await importThroughChooser(page, file);
+      await expect(page.getByTestId("project-context")).toContainText("Checkout copy");
+      await expect(page.locator('[data-testid="notice-import-warning"]:not([data-first-warning])')).toHaveCount(1);
+      await expect(warning(page)).toHaveCount(1);
+      await expect(page.getByTestId("notice-import-warning-text")).toHaveText(WARNING("Checkout copy"));
+      await expect(warning(page)).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => !!document.activeElement?.closest('[data-testid="notice-import-warning"]'))).toBe(false);
+      expectOnlyANewProject(before, await snapshot(page), NAVIGATION);
+    }
+  });
 });
