@@ -1,0 +1,216 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/review-probes
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  checkout has originOf / ownProject: ["function","function"]
+
+== Astryx project, the Sample's hotel-results@1 byte for byte
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin device (as loaded) · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin device (as loaded) · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin missing · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin missing · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin unexpected · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin unexpected · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin wrongly packaged · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["hotel-results@1"],"resolve":"ok"}
+  origin wrongly packaged · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  approved in ANOTHER project's authority record only · this project's own (empty) record at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  historical withdrawal, never approved · A2UI 0.9.1 · record after the withdrawal: {"ok":true,"approvals":[],"withdrawn":1,"generation":1}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    while withdrawn: {"discovered":[],"excludedReasons":["withdrawn"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    restoreApproval result: {"ok":true,"checksRan":5}
+    record after the restore (approvals, withdrawn): {"approvals":[{"messageVersion":"0.9.1","generation":2}],"withdrawn":0,"history":[["composition","version","compositionSha256","withdrawnGeneration","restoredGeneration"]]}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 0.9.1: {"discovered":["hotel-results@1"],"excludedReasons":null,"authorize":"ok","resolve":"ok","agentChose":"hotel-results"}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  historical withdrawal, never approved · A2UI 1.0 · record after the withdrawal: {"ok":true,"approvals":[],"withdrawn":1,"generation":1}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    while withdrawn: {"discovered":[],"excludedReasons":["withdrawn"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    restoreApproval result: {"ok":true,"checksRan":5}
+    record after the restore (approvals, withdrawn): {"approvals":[{"messageVersion":"1.0","generation":2}],"withdrawn":0,"history":[["composition","version","compositionSha256","withdrawnGeneration","restoredGeneration"]]}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 1.0: {"discovered":["hotel-results@1"],"excludedReasons":null,"authorize":"ok","resolve":"ok","agentChose":"hotel-results"}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+== shadcn/ui project, a finalized shadcn/ui composition
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin device (as loaded) · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin device (as loaded) · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin device (as loaded) · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin missing · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin missing · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin missing · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin unexpected · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin unexpected · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin unexpected · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · A2UI 0.9.1 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · A2UI 1.0 · empty authority · resolved origin=device · checks pass=true: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · approved for 0.9.1 only (recorded=true, entries=1) · at 0.9.1: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin wrongly packaged · approved for 0.9.1 only · at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  origin wrongly packaged · approved for 1.0 only (recorded=true, entries=1) · at 1.0: {"discovered":["notification-settings@1"],"resolve":"ok"}
+  origin wrongly packaged · approved for 1.0 only · at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  approved in ANOTHER project's authority record only · this project's own (empty) record at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  historical withdrawal, never approved · A2UI 0.9.1 · record after the withdrawal: {"ok":true,"approvals":[],"withdrawn":1,"generation":1}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    while withdrawn: {"discovered":[],"excludedReasons":["withdrawn"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    restoreApproval result: {"ok":true,"checksRan":1}
+    record after the restore (approvals, withdrawn): {"approvals":[{"messageVersion":"0.9.1","generation":2}],"withdrawn":0,"history":[["composition","version","compositionSha256","withdrawnGeneration","restoredGeneration"]]}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 0.9.1: {"discovered":["notification-settings@1"],"excludedReasons":null,"authorize":"ok","resolve":"ok","agentChose":"notification-settings"}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 1.0: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  historical withdrawal, never approved · A2UI 1.0 · record after the withdrawal: {"ok":true,"approvals":[],"withdrawn":1,"generation":1}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    while withdrawn: {"discovered":[],"excludedReasons":["withdrawn"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    restoreApproval result: {"ok":true,"checksRan":1}
+    record after the restore (approvals, withdrawn): {"approvals":[{"messageVersion":"1.0","generation":2}],"withdrawn":0,"history":[["composition","version","compositionSha256","withdrawnGeneration","restoredGeneration"]]}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 1.0: {"discovered":["notification-settings@1"],"excludedReasons":null,"authorize":"ok","resolve":"ok","agentChose":"notification-settings"}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+    after the restore, at 0.9.1: {"discovered":[],"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","agentChose":null}
+
+== Positive control: the genuine packaged Sample
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  Sample hotel-results@1 · A2UI 0.9.1 · empty authority · origin=packaged: {"hotelEligible":true,"excludedReasons":null,"authorize":"ok","resolve":"ok","entries":0}
+
+stdout | r1-origin.probe.test.mts > R1: own-project origin safety
+  Sample hotel-results@1 · A2UI 1.0 · empty authority · origin=packaged: {"hotelEligible":false,"excludedReasons":["protocol"],"authorize":"ineligible","resolve":"ineligible","entries":0}
+
+== ownProject / originOf boundary values (candidate only)
+  ownProject(Sample binding): false
+  ownProject(Astryx project binding): true
+  ownProject(shadcn project binding): true
+  ownProject({ binding: undefined }) (no production path constructs this): false
+  bindingFor(project with an unknown referenceId) (projectContext refuses it before this): undefined
+
+ ✓ r1-origin.probe.test.mts (1 test) 9850ms
+   ✓ R1: own-project origin safety  9840ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:38:39
+   Duration  10.14s (transform 511ms, setup 0ms, collect 38ms, tests 9.85s, environment 0ms, prepare 49ms)
+
+exit 0

@@ -1,0 +1,26 @@
+main: 30 files, build id Y7Cvhx7KVMdrYfGJUBHwI
+candidate: 30 files, build id KTjrjboImY2TdnD2JUEVO
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False
+      main 'esmhAwfW2a2sJebYlVZLH'  ->  candidate 'jjA1bd6BnApsPDofAgXck'
+  index.html: equal after normalising the build id: False
+      main 'JGUILGrfGFbkJOLzhEZdj'  ->  candidate 'pcTSqItQpNbauIe77Fovb'
+  index.txt: equal after normalising the build id: False
+      main 'JGUILGrfGFbkJOLzhEZdj'  ->  candidate 'pcTSqItQpNbauIe77Fovb'
+webpack runtime (main): ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+webpack runtime (candidate): ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+files containing 'addProjectEntry': candidate 0, main 0
+files containing 'did not read back as written': candidate 0, main 0
+files containing 'can’t be told': candidate 0, main 0
+files containing 'Finalized · not approved': candidate 0, main 0
+files containing 'kept as stored': candidate 0, main 0
+files containing 'finalOnly': candidate 0, main 0
+files containing 'approvalsUnread': candidate 0, main 0
+files containing 'not approved on this device': candidate 0, main 0
+files containing 'composer.experimental.workspace': candidate 0, main 0
+files containing 'Save project': candidate 0, main 0
+files containing 'Restore project': candidate 0, main 0
+files containing 'restore-journal': candidate 0, main 0
+files containing 'project-registry': candidate 0, main 0
+digest of the byte-identical set: 8ef3c096760da4d6

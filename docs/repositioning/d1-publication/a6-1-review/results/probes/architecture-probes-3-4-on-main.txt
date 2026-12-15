@@ -1,0 +1,125 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/probes-main
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+A. Two stored drafts; one fits this build's contract, one does not (schema-valid, contract-invalid)
+  write both drafts: {"ok":true}
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  load issues: ["draft notification-settings@1 on this device was left out: states.0.purpose: 'preference-settings' is not an intent of this contract"]
+  library: ["newsletter"]
+  stored.drafts as held in memory: ["newsletter"]
+  the misfit is still in storage after load: true
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  an ordinary edit of the OTHER draft: {"ok":true}
+  the misfit is still in storage after that edit: false
+  a .preserved copy of the earlier record exists: false
+  drafts record read status afterwards: ok
+B. The same for an approved (finalized) version that does not fit, when another draft is approved (a shadcn/ui project; the misfit is an Astryx definition)
+  write versions.approved = [misfit]: {"ok":true}
+  write drafts = [fitting draft]: {"ok":true}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+A. The legacy literal alone: a status-approved definition placed in a fresh project's `versions` record (what a naive restore would write)
+  write to versions.approved: {"ok":true}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  load issues: []
+  library status / origin: {"status":"approved","origin":"device"}
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  load issues: ["approved version newsletter@1 on this device was left out: states.0.purpose: 'data-collection' is not an intent of this contract"]
+  stored.approved as held in memory: []
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  the fitting draft's checks pass: true
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  approve the fitting draft: {"ok":true}
+  versions now stored (the misfit is kept: approval reads the stored record, not the validated subset): ["newsletter@1","notification-settings@1"]
+  authority record after the approval: [{"composition":"notification-settings","version":1,"compositionSha256":"2cdcbc0ea90b0261a72b30ae6b9cce90d7bc6e7ed6a94adec06c0bf725dfddd0","messageVersion":"0.9.1","generation":0,"approvedAt":"2026-12-15T19:34:47.994Z"}]
+C. A drafts record that is malformed, then an ordinary write
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  read status: {"drafts":"malformed","versions":"missing"}
+  library: []
+D. A drafts record under another envelope version, then an ordinary write
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  read status: {"drafts":"incompatible","versions":"ok"}
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  create a draft of the readable approved version: {"ok":true,"warning":"The draft is kept for this session only: a record written by another version (2) is kept; this build does not overwrite it."}
+  the newer-version drafts record is unchanged: true
+
+ ✓ p4-drafts.probe.test.mts (1 test) 1561ms
+   ✓ probe 4: a stored definition this build's rules refuse  1549ms
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  -- A2UI 0.9.1 --
+  checks ran at load and passed here: true
+  check evidence written by the load (approvals record entries): 1
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the host shows it (preview): true
+  authority record (this project, never approved here): {"version":2,"generation":0,"withdrawn":[],"history":[]}
+  protocolApproval, origin "device": {"approved":false,"messageVersion":"0.9.1","why":"none"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "device": {"eligible":false,"reasons":["protocol"],"headline":"Not eligible for agents."}
+  protocolApproval, origin "packaged": {"approved":true,"messageVersion":"0.9.1","generation":0,"id":"notification-settings@1#2cdcbc0ea90b A2UI 0.9.1 g0","source":"packaged"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "packaged": {"eligible":true,"reasons":[],"headline":"They can use this version. Not published: no agent outside this page can find it."}
+  standingOf (what the workspace would say today): {"kind":"not-here","short":"Not approved for A2UI 0.9.1","first":"Approved on this device · not for A2UI 0.9.1"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  -- A2UI 1.0 --
+  checks ran at load and passed here: true
+  check evidence written by the load (approvals record entries): 2
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the host shows it (preview): true
+  authority record (this project, never approved here): {"version":2,"generation":0,"withdrawn":[],"history":[]}
+  protocolApproval, origin "device": {"approved":false,"messageVersion":"1.0","why":"none"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "device": {"eligible":false,"reasons":["protocol"],"headline":"Not eligible for agents."}
+  protocolApproval, origin "packaged": {"approved":false,"messageVersion":"1.0","why":"none"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "packaged": {"eligible":false,"reasons":["protocol"],"headline":"Not eligible for agents."}
+  standingOf (what the workspace would say today): {"kind":"not-here","short":"Not approved for A2UI 1.0","first":"Approved on this device · not for A2UI 1.0"}
+B. The origin ternary used in library.tsx: x === "device" ? "device" : "packaged"
+  origin value "device" becomes: device
+  origin value "packaged" becomes: packaged
+  origin value "restored" becomes: packaged
+  origin value undefined becomes: packaged
+C. An own-project composition with the Sample's id, version and bytes (hotel-results@1)
+  write the Sample's hotel-results@1 into the project's versions record: {"ok":true}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  same compositionSha256 as the Sample's: true
+  origin in the project / in the Sample: ["device","packaged"]
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  project twin, its own empty authority record, origin device: {"eligible":false,"reasons":["protocol"]}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  an approval entry as recorded (no project, no contract, no toolchain in it): [{"composition":"hotel-results","version":1,"compositionSha256":"232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913","messageVersion":"1.0","generation":0,"approvedAt":"2026-12-15T19:34:48.571Z"}]
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the same twin evaluated against ANOTHER context's authority record that approved that hash (what per-project databases prevent): {"eligible":true,"reasons":[]}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the two contexts' authority databases: ["composer.experimental.workspace.project.6f1d9c3a-0b5e-4b8a-9f2c-1e7d4a5b6c12","composer.experimental.workspace"]
+  check-evidence keys written (scoped per project): ["composer.experimental.workspace.project.<id>.versions","composer.experimental.workspace.project.<id>.approvals","composer.experimental.workspace.project.<id>.versions","composer.experimental.workspace.project.<id>.approvals"]
+
+ ✓ p3-eligibility.probe.test.mts (1 test) 2741ms
+   ✓ probe 3: a finalized definition with no approval on this device  2736ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  19:34:46
+   Duration  3.09s (transform 752ms, setup 0ms, collect 95ms, tests 4.30s, environment 0ms, prepare 170ms)
+

@@ -1,0 +1,46 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/review-probes
+
+stdout | r5-malformed.probe.test.mts > R5: malformed and incompatible records under ordinary writes
+
+== drafts record is not JSON
+
+stdout | r5-malformed.probe.test.mts > R5: malformed and incompatible records under ordinary writes
+  status after load: {"drafts":"malformed","versions":"ok"}
+  issues: []
+  load wrote nothing: true
+
+stdout | r5-malformed.probe.test.mts > R5: malformed and incompatible records under ordinary writes
+  createDraft(fits): {"ok":true,"version":2}
+  stored afterwards: {"drafts":"{\"schema\":\"composer.experimental.workspace/drafts\",\"version\"… (492 chars)","drafts.preserved":"{not json","versions":"{\"schema\":\"composer.experimental.workspace/versions\",\"versio… (512 chars)"}
+
+== drafts record of another envelope version
+
+stdout | r5-malformed.probe.test.mts > R5: malformed and incompatible records under ordinary writes
+  status after load: {"drafts":"incompatible","versions":"ok"}
+  issues: []
+  load wrote nothing: true
+
+stdout | r5-malformed.probe.test.mts > R5: malformed and incompatible records under ordinary writes
+  createDraft(fits): {"ok":true,"warning":"The draft is kept for this session only: a record written by another version (99) is kept; this build does not overwrite it.","version":2}
+  stored afterwards: {"drafts":"{\"schema\":\"composer.experimental.workspace/drafts\",\"version\"… (99 chars)","versions":"{\"schema\":\"composer.experimental.workspace/versions\",\"versio… (512 chars)"}
+
+== versions record not in the expected form, a draft stored
+
+stdout | r5-malformed.probe.test.mts > R5: malformed and incompatible records under ordinary writes
+  status after load: {"drafts":"ok","versions":"malformed"}
+  issues: []
+  load wrote nothing: true
+
+stdout | r5-malformed.probe.test.mts > R5: malformed and incompatible records under ordinary writes
+  approveVersion(mine@1): {"ok":false,"reason":"the versions approved on this device could not be read, so nothing was approved"}
+  stored afterwards: {"approvals":"{\"schema\":\"composer.experimental.workspace/approvals\",\"versi… (777 chars)","drafts":"{\"schema\":\"composer.experimental.workspace/drafts\",\"version\"… (492 chars)","versions":"{\"schema\":\"composer.experimental.workspace/versions\",\"versio… (92 chars)"}
+
+ ✓ r5-malformed.probe.test.mts (1 test) 1473ms
+   ✓ R5: malformed and incompatible records under ordinary writes  1455ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:19:57
+   Duration  1.73s (transform 675ms, setup 0ms, collect 37ms, tests 1.47s, environment 0ms, prepare 52ms)
+

@@ -1,0 +1,27 @@
+
+Running 22 tests using 2 workers
+
+  ✓   2 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site (6.0s)
+  ✓   1 [a2ui-0.9.1] › ../review-browser/sample.rspec.ts:10:1 › R-S-1: the Sample — every composition and version, the Approval panel, and Agents (7.8s)
+  ✓   3 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:77:3 › R-G1-2 (shadcn): approve for the A2UI version in use; the other version; withdraw; restore (11.1s)
+  ✓   4 [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site (6.3s)
+  ✓   5 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:131:3 › R-G1-3 (shadcn): a withdrawal of a version that never held an approval entry (as main could record), then “Restore approval…” (9.0s)
+  ✓   6 [a2ui-1.0] › ../review-browser/g1.rspec.ts:77:3 › R-G1-2 (shadcn): approve for the A2UI version in use; the other version; withdraw; restore (11.0s)
+  ✓   7 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:177:3 › R-G1-4 (shadcn): authority that cannot be opened, and evidence that cannot be read — with a recorded withdrawal behind it (10.0s)
+  ✓   8 [a2ui-1.0] › ../review-browser/g1.rspec.ts:131:3 › R-G1-3 (shadcn): a withdrawal of a version that never held an approval entry (as main could record), then “Restore approval…” (8.9s)
+  ✓   9 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site (5.7s)
+  ✓  10 [a2ui-1.0] › ../review-browser/g1.rspec.ts:177:3 › R-G1-4 (shadcn): authority that cannot be opened, and evidence that cannot be read — with a recorded withdrawal behind it (10.1s)
+  ✓  11 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:77:3 › R-G1-2 (astryx): approve for the A2UI version in use; the other version; withdraw; restore (10.5s)
+  ✓  12 [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site (5.8s)
+  ✓  13 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:131:3 › R-G1-3 (astryx): a withdrawal of a version that never held an approval entry (as main could record), then “Restore approval…” (8.6s)
+  ✓  14 [a2ui-1.0] › ../review-browser/g1.rspec.ts:77:3 › R-G1-2 (astryx): approve for the A2UI version in use; the other version; withdraw; restore (10.5s)
+  ✓  15 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:177:3 › R-G1-4 (astryx): authority that cannot be opened, and evidence that cannot be read — with a recorded withdrawal behind it (9.3s)
+  ✓  16 [a2ui-1.0] › ../review-browser/g1.rspec.ts:131:3 › R-G1-3 (astryx): a withdrawal of a version that never held an approval entry (as main could record), then “Restore approval…” (8.9s)
+  ✓  17 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:234:1 › R-G1-5 (astryx): a finalized version that asks for a private value; then a new draft from finalized content (5.5s)
+  ✓  18 [a2ui-1.0] › ../review-browser/g1.rspec.ts:177:3 › R-G1-4 (astryx): authority that cannot be opened, and evidence that cannot be read — with a recorded withdrawal behind it (9.8s)
+  ✓  19 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content (6.6s)
+  ✓  20 [a2ui-1.0] › ../review-browser/g1.rspec.ts:234:1 › R-G1-5 (astryx): a finalized version that asks for a private value; then a new draft from finalized content (5.5s)
+  ✓  21 [a2ui-1.0] › ../review-browser/sample.rspec.ts:10:1 › R-S-1: the Sample — every composition and version, the Approval panel, and Agents (7.9s)
+  ✓  22 [a2ui-1.0] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content (6.5s)
+
+  22 passed (1.6m)

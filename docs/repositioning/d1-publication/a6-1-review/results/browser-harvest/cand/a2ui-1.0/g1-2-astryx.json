@@ -1,0 +1,320 @@
+{
+ "system": "astryx",
+ "a2ui": "1.0",
+ "other": "0.9.1",
+ "approveDialog": "Approve v1 on this device for A2UI 1.0? v1 doesn’t change. This records an approval of this exact version for A2UI 1.0. Recorded on this device only, for A2UI 1.0. A2UI 0.9.1 is approved separately. It stays in this browser, for this project. Nothing is published, and no agent gets anything. This screen commits something. This approval does not cover a review of its confirmation step. Approve for A2UI 1.0 on this device Cancel",
+ "afterApprove": {
+  "status": "Approved on this device for A2UI 1.0",
+  "standing": "device",
+  "thisVersion": "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+  "versions": "v1 Approved on this device for A2UI 1.0 (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1 Not approved",
+   "1.0 [device] A2UI 1.0 Approved on this device"
+  ],
+  "eligible": "true",
+  "eligibility": "Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.Try it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Yes, for A2UI 1.0: a person’s decision in this browser",
+   "Simulated agents here => Can use this exact version",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": true,
+   "restore": false,
+   "createDraft": true,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Approved on this device",
+   "Approved on this device for A2UI 1.0",
+   "v1 · Approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Approved on this device for A2UI 1.0: v1. Its approval for any other A2UI version is unchanged. Nothing is published.",
+   "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+   "v1 Approved on this device for A2UI 1.0 (shown)",
+   "Withdraw approval…",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Not approved",
+   "Approved on this device",
+   "Pass under the current rules: evidence, not an approval",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals."
+  ]
+ },
+ "afterApproveMenu": {
+  "text": "v1 Approved on this device Create draft from v1 Withdraw approval of v1…",
+  "items": [
+   "version-option-1",
+   "version-create-draft",
+   "version-withdraw"
+  ]
+ },
+ "authorityAfterApprove": {
+  "version": 2,
+  "generation": 0,
+  "withdrawn": [],
+  "history": [],
+  "approvals": [
+   {
+    "composition": "hotel-results",
+    "version": 1,
+    "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+    "messageVersion": "1.0",
+    "generation": 0,
+    "approvedAt": "2026-12-15T20:00:08.195Z"
+   }
+  ]
+ },
+ "agentsAfterApprove": {
+  "eligible": [
+   "discovery-eligible-hotel-results-1: Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9."
+  ],
+  "excluded": [],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "Approved on this device · not published"
+  ]
+ },
+ "simulation": "Try it as an agent would Back to Agents Agent simulation · on this device · nothing is sent. See what an agent’s request would find, fill and get back for Hotel results, in A2UI 1.0. Four steps, each the real one on this device. 1 What an agent finds An agent on this device would find 1 composition it could use now. This is how it would read this one. Hotel results v1 Compares the hotels a search found, lets the person choose one, and confirms the reservation. DATA AN AGENT SUPPLIES Destination ",
+ "atOther": {
+  "status": "Approved on this device for A2UI 1.0 · not for A2UI 0.9.1",
+  "standing": "not-here",
+  "thisVersion": "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+  "versions": "v1 Approved on this device for A2UI 1.0 (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1 Not approved",
+   "1.0 [device] A2UI 1.0 Approved on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Not for A2UI 0.9.1",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "enabled",
+   "primaryApprove": true,
+   "withdraw": true,
+   "restore": false,
+   "createDraft": false,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Now showing A2UI 0.9.1. New sessions started: nothing on screen was carried over from 1.0. Agents use a composition only in an A2UI version it is approved for.",
+   "Version v1, Not approved for A2UI 0.9.1",
+   "Approved on this device for A2UI 1.0 · not for A2UI 0.9.1",
+   "Approve for A2UI 0.9.1…",
+   "v1 · Not approved for A2UI 0.9.1",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+   "v1 Approved on this device for A2UI 1.0 (shown)",
+   "Withdraw approval…",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Not approved",
+   "Approved on this device",
+   "Each A2UI version is approved separately. v1 is approved on this device for A2UI 1.0; that approval does not carry over.",
+   "Approve v1 for A2UI 0.9.1…",
+   "A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.",
+   "Pass under the current rules: evidence, not an approval",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ },
+ "atOtherMenu": {
+  "text": "v1 Not approved for A2UI 0.9.1 Create draft from v1 Withdraw approval of v1…",
+  "items": [
+   "version-option-1",
+   "version-create-draft",
+   "version-withdraw"
+  ]
+ },
+ "agentsAtOther": {
+  "eligible": [],
+  "excluded": [
+   "discovery-excluded-hotel-results-1: Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Ch {kinds: protocol}"
+  ],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Now showing A2UI 0.9.1. New sessions started: nothing on screen was carried over from 1.0. Agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "v1 · Not approved for A2UI 0.9.1",
+   "A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.",
+   "In Checks: approve it for this A2UI version."
+  ]
+ },
+ "withdrawDialog": "Withdraw the approval of v1 on this device? v1 stays exactly as it is: its definition and its recorded checks do not change. Nothing may use it until its approval is restored: nothing new is shown from it, and nothing on a screen already shown runs. No other version is used in its place. It was approved on this device; the withdrawal is recorded here. Restoring it later needs your decision and checks that pass at that time. Withdraw approval of v1 Keep it approved",
+ "afterWithdraw": {
+  "status": "Approval withdrawn on this device",
+  "standing": "withdrawn",
+  "thisVersion": "v1's approval is withdrawn on this device. v1 is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.",
+  "versions": "v1 Approval withdrawn (shown)",
+  "byVersion": [
+   "0.9.1 [withdrawn] A2UI 0.9.1 Withdrawn on this device",
+   "1.0 [withdrawn] A2UI 1.0 Withdrawn on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.Its approval is withdrawn on this device.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Withdrawn",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": false,
+   "restore": true,
+   "createDraft": false,
+   "withdrawnNote": "Restore approval…"
+  },
+  "lines": [
+   "Now showing A2UI 1.0. New sessions started: nothing on screen was carried over from 0.9.1. Agents use a composition only in an A2UI version it is approved for.",
+   "Version v1, Approval withdrawn",
+   "Approval withdrawn on this device",
+   "Restore approval…",
+   "v1 · Approval withdrawn",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Hotel results v1 is unchanged, but its approval was withdrawn: nothing new is shown from it and nothing on a screen already shown runs. No other version is used in its place.",
+   "Approval of v1 withdrawn on this device. v1 itself is unchanged, and no other version is used in its place.",
+   "v1's approval is withdrawn on this device. v1 is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.",
+   "v1 Approval withdrawn (shown)",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Withdrawn on this device",
+   "Its approval is withdrawn on this device.",
+   "Pass under the current rules: evidence, not an approval",
+   "Approved on this device",
+   "Withdrawn",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "Hotel results, version 1, with Three hotels is not shown: its approval is withdrawn on this device."
+  ]
+ },
+ "afterWithdrawMenu": {
+  "text": "v1 Approval withdrawn Create draft from v1 Restore approval of v1…",
+  "items": [
+   "version-option-1",
+   "version-create-draft",
+   "version-restore"
+  ]
+ },
+ "authorityAfterWithdraw": {
+  "version": 2,
+  "generation": 1,
+  "withdrawn": [
+   {
+    "composition": "hotel-results",
+    "version": 1,
+    "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+    "origin": "device",
+    "generation": 1,
+    "withdrawnAt": "2026-12-15T20:00:14.614Z"
+   }
+  ],
+  "history": [],
+  "approvals": [
+   {
+    "composition": "hotel-results",
+    "version": 1,
+    "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+    "messageVersion": "1.0",
+    "generation": 0,
+    "approvedAt": "2026-12-15T20:00:08.195Z"
+   }
+  ]
+ },
+ "restoreDialog": "Restore the approval of v1 on this device? Its checks run again now; it is restored only if every example behaves as expected. v1 itself does not change. It is not published. Run checks and restore v1 Cancel",
+ "afterRestore": {
+  "status": "Approved on this device for A2UI 1.0",
+  "standing": "device",
+  "thisVersion": "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+  "versions": "v1 Approved on this device for A2UI 1.0 (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1 Not approved",
+   "1.0 [device] A2UI 1.0 Approved on this device"
+  ],
+  "eligible": "true",
+  "eligibility": "Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.Try it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Yes, for A2UI 1.0: a person’s decision in this browser",
+   "Simulated agents here => Can use this exact version",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": true,
+   "restore": false,
+   "createDraft": true,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Now showing A2UI 1.0. New sessions started: nothing on screen was carried over from 0.9.1. Agents use a composition only in an A2UI version it is approved for.",
+   "Version v1, Approved on this device",
+   "Approved on this device for A2UI 1.0",
+   "v1 · Approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Approval of v1 restored on this device: its checks pass now. It is approved for A2UI 1.0; any other A2UI version needs a person's approval again, and screens shown before the withdrawal stay unusable.",
+   "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+   "v1 Approved on this device for A2UI 1.0 (shown)",
+   "Withdraw approval…",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Not approved",
+   "Approved on this device",
+   "Pass under the current rules: evidence, not an approval",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals."
+  ]
+ },
+ "authorityAfterRestore": {
+  "version": 2,
+  "generation": 2,
+  "withdrawn": [],
+  "history": [
+   {
+    "composition": "hotel-results",
+    "version": 1,
+    "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+    "withdrawnGeneration": 1,
+    "restoredGeneration": 2
+   }
+  ],
+  "approvals": [
+   {
+    "composition": "hotel-results",
+    "version": 1,
+    "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+    "messageVersion": "1.0",
+    "generation": 2,
+    "approvedAt": "2026-12-15T20:00:15.448Z"
+   }
+  ]
+ }
+}

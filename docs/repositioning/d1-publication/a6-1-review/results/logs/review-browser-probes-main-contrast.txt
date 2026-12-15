@@ -1,0 +1,183 @@
+
+Running 8 tests using 2 workers
+
+  ✘  2 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site (6.1s)
+  ✓  1 [a2ui-0.9.1] › ../review-browser/sample.rspec.ts:10:1 › R-S-1: the Sample — every composition and version, the Approval panel, and Agents (8.1s)
+  ✘  3 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site (5.7s)
+  ✘  4 [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site (6.2s)
+  ✘  5 [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content (6.7s)
+  ✘  6 [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site (5.6s)
+  ✓  7 [a2ui-1.0] › ../review-browser/sample.rspec.ts:10:1 › R-S-1: the Sample — every composition and version, the Approval panel, and Agents (7.9s)
+  ✘  8 [a2ui-1.0] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content (6.5s)
+
+
+  1) [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Approved on this device|Approved in the sample|v\d+ was approved|v\d+ is approved on this device|It is approved for A2UI|Yes, for A2UI/
+    Received string:      "[\"Review settings Review settings A reviewer's own finalized version. v1 · Not approved for A2UI 0.9.1\",{\"status\":\"Approved on this device · not for A2UI 0.9.1\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1Not approved\",\"1.0 [none] A2UI 1.0Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 0.9.1\",\"Approved on this device · not for A2UI 0.9.1\",\"Approve for A2UI 0.9.1…\",\"A reviewer's own finalized version.\",\"v1 · Not approved for A2UI 0.9.1\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\"]},{\"text\":\"v1 Not approved for A2UI 0.9.1 Create draft from v1 Withdraw approval of v1…\",\"items\":[\"version-option-1\",\"version-create-draft\",\"version-withdraw\"]},{\"status\":\"Approved on this device · not for A2UI 0.9.1\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1 Not approved\",\"1.0 [none] A2UI 1.0 Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 0.9.1\",\"Approved on this device · not for A2UI 0.9.1\",\"Approve for A2UI 0.9.1…\",\"A reviewer's own finalized version.\",\"v1 · Not approved for A2UI 0.9.1\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"v1 Approved on this device (shown)\",\"Withdraw approval…\",\"Approval\",\"Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.\",\"Not approved\",\"Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.\",\"Approve v1 for A2UI 0.9.1…\",\"A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.\",\"Pass under the current rules: evidence, not an approval\",\"Not established: checks and approval don’t show that a screen fits every task\",\"Where this approval goes\",\"Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.\",\"The Approval section is open, in the inspector's Checks.\"]},\"Technical details Composition id review-settings Version v1 · approved Definition hash 058b2cd17b3f Contract shadcn/ui reference · 17f6d6d6d742 Toolchain lint 0.7.1 · emit 0.10.0 · runtime r1a-3 What runs The design system's rules (S1–S3) and the catalog gates (A1–A3) State start · preference settings Surface id review-settings-sexc3hoswfuzoi5zyv6hyyuj4u-1 Instantiation 0.9 ms in this browser Rules behind expected refusals none Action Payload\",{\"eligible\":[],\"excluded\":[\"discovery-excluded-review-settings-1: Review settings Review settings v1 · Not approved for A2UI 0.9.1 A reviewer's own finalized version. A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it. In Checks: approve it for this A2UI version. Open its Checks (v1) {kinds: protocol}\"],\"notYet\":true,\"lines\":[\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.\",\"v1 · Not approved for A2UI 0.9.1\",\"A reviewer's own finalized version.\",\"A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.\",\"In Checks: approve it for this A2UI version.\"]}]"
+
+      67 |     // Governing: the status literal alone never produces a device-approval claim, and no agent may use it.
+      68 |     const said = claims([out.galleryCard, out.opened, out.versionMenu, out.approval, out.technical, out.agents]);
+    > 69 |     expect.soft(said).not.toMatch(CLAIM);
+         |                           ^
+      70 |     expect.soft(approvalFact(out.approval)).not.toMatch(/=> Yes/);
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:69:27
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+    > 73 |     expect.soft(out.approval.offered.withdraw).toBe(false);
+         |                                                ^
+      74 |     expect.soft(out.authority?.approvals ?? []).toEqual([]);
+      75 |   });
+      76 |
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:73:48
+
+    Error Context: ../review-browser/test-results-main/g1.rspec.ts-R-G1-1-shadcn--677d1--approved-here-—-every-site-a2ui-0-9-1/error-context.md
+
+  2) [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Approved on this device|Approved in the sample|v\d+ was approved|v\d+ is approved on this device|It is approved for A2UI|Yes, for A2UI/
+    Received string:      "[\"Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Choose Lumen Chiado New search Hotel results Compares the hotels a search found, lets the person choose one, and confirms the reservation. v1 · Not approved for A2UI 0.9.1\",{\"status\":\"Approved on this device · not for A2UI 0.9.1\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1Not approved\",\"1.0 [none] A2UI 1.0Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 0.9.1\",\"Approved on this device · not for A2UI 0.9.1\",\"Approve for A2UI 0.9.1…\",\"v1 · Not approved for A2UI 0.9.1\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\"]},{\"text\":\"v1 Not approved for A2UI 0.9.1 Create draft from v1 Withdraw approval of v1…\",\"items\":[\"version-option-1\",\"version-create-draft\",\"version-withdraw\"]},{\"status\":\"Approved on this device · not for A2UI 0.9.1\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1 Not approved\",\"1.0 [none] A2UI 1.0 Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 0.9.1\",\"Approved on this device · not for A2UI 0.9.1\",\"Approve for A2UI 0.9.1…\",\"v1 · Not approved for A2UI 0.9.1\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"v1 Approved on this device (shown)\",\"Withdraw approval…\",\"Approval\",\"Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.\",\"Not approved\",\"Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.\",\"Approve v1 for A2UI 0.9.1…\",\"A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.\",\"Pass under the current rules: evidence, not an approval\",\"Not established: checks and approval don’t show that a screen fits every task\",\"Where this approval goes\",\"Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.\",\"The Approval section is open, in the inspector's Checks.\"]},\"Technical details Composition id hotel-results Version v1 · approved Definition hash 232a1fe4fced Contract Astryx reference · 4c6ce46dcdb2 Toolchain lint 0.7.1 · emit 0.10.0 · runtime r1a-3 What runs The design system's rules (S1–S3) and the catalog gates (A1–A3) State ready · Review before a transaction Surface id hotel-results-yipixlwzzh3timdnp5l4bzbaya-1 Instantiation 0.6 ms in this browser Rules behind expected refusals One hotel: rule.review-offers-alternatives Action Payload choose {\\\"hotelId\\\":\\\"h-101\\\"} choose {\\\"hotelId\\\":\\\"h-102\\\"} choose {\\\"hotelId\\\":\\\"h-103\\\"} new_search {}\",{\"eligible\":[],\"excluded\":[\"discovery-excluded-hotel-results-1: Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Ch {kinds: protocol}\"],\"notYet\":true,\"lines\":[\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.\",\"v1 · Not approved for A2UI 0.9.1\",\"A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.\",\"In Checks: approve it for this A2UI version.\"]}]"
+
+      67 |     // Governing: the status literal alone never produces a device-approval claim, and no agent may use it.
+      68 |     const said = claims([out.galleryCard, out.opened, out.versionMenu, out.approval, out.technical, out.agents]);
+    > 69 |     expect.soft(said).not.toMatch(CLAIM);
+         |                           ^
+      70 |     expect.soft(approvalFact(out.approval)).not.toMatch(/=> Yes/);
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:69:27
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+    > 73 |     expect.soft(out.approval.offered.withdraw).toBe(false);
+         |                                                ^
+      74 |     expect.soft(out.authority?.approvals ?? []).toEqual([]);
+      75 |   });
+      76 |
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:73:48
+
+    Error Context: ../review-browser/test-results-main/g1.rspec.ts-R-G1-1-astryx--b6c6c--approved-here-—-every-site-a2ui-0-9-1/error-context.md
+
+  3) [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Approved on this device|Approved in the sample|v\d+ was approved|v\d+ is approved on this device|It is approved for A2UI|Yes, for A2UI/
+    Received string:      "{\"status\":\"Approved on this device · not for A2UI 0.9.1\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1 Not approved\",\"1.0 [none] A2UI 1.0 Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 0.9.1\",\"Approved on this device · not for A2UI 0.9.1\",\"Approve for A2UI 0.9.1…\",\"v1 · Not approved for A2UI 0.9.1\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"v1 Approved on this device (shown)\",\"Withdraw approval…\",\"Approval\",\"Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.\",\"Not approved\",\"Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.\",\"Approve v1 for A2UI 0.9.1…\",\"A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.\",\"Pass under the current rules: evidence, not an approval\",\"Not established: checks and approval don’t show that a screen fits every task\",\"Where this approval goes\",\"Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.\",\"The Approval section is open, in the inspector's Checks.\"]}"
+
+      288 |   expect.soft(out.projectB.eligible).toBe("false");
+      289 |   expect.soft(out.projectBAgents.eligible).toEqual([]);
+    > 290 |   expect.soft(claims(out.projectB)).not.toMatch(CLAIM);
+          |                                         ^
+      291 | });
+      292 |
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:290:41
+
+    Error Context: ../review-browser/test-results-main/g1.rspec.ts-R-G1-6-astryx--959d3-same-id-version-and-content-a2ui-0-9-1/error-context.md
+
+  4) [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Approved on this device|Approved in the sample|v\d+ was approved|v\d+ is approved on this device|It is approved for A2UI|Yes, for A2UI/
+    Received string:      "[\"Review settings Review settings A reviewer's own finalized version. v1 · Not approved for A2UI 1.0\",{\"status\":\"Approved on this device · not for A2UI 1.0\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1Not approved\",\"1.0 [none] A2UI 1.0Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 1.0\",\"Approved on this device · not for A2UI 1.0\",\"Approve for A2UI 1.0…\",\"A reviewer's own finalized version.\",\"v1 · Not approved for A2UI 1.0\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\"]},{\"text\":\"v1 Not approved for A2UI 1.0 Create draft from v1 Withdraw approval of v1…\",\"items\":[\"version-option-1\",\"version-create-draft\",\"version-withdraw\"]},{\"status\":\"Approved on this device · not for A2UI 1.0\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1 Not approved\",\"1.0 [none] A2UI 1.0 Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 1.0\",\"Approved on this device · not for A2UI 1.0\",\"Approve for A2UI 1.0…\",\"A reviewer's own finalized version.\",\"v1 · Not approved for A2UI 1.0\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"v1 Approved on this device (shown)\",\"Withdraw approval…\",\"Approval\",\"Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.\",\"Not approved\",\"Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.\",\"Approve v1 for A2UI 1.0…\",\"A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.\",\"Pass under the current rules: evidence, not an approval\",\"Not established: checks and approval don’t show that a screen fits every task\",\"Where this approval goes\",\"Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.\",\"The Approval section is open, in the inspector's Checks.\"]},\"Technical details Composition id review-settings Version v1 · approved Definition hash 058b2cd17b3f Contract shadcn/ui reference · 17f6d6d6d742 Toolchain lint 0.7.1 · emit 0.10.0 · runtime r1a-3 What runs The design system's rules (S1–S3) and the catalog gates (A1–A3) State start · preference settings Surface id review-settings-ned6lykdqtbhnygdoi3zl5fk3u-1 Instantiation 0.8 ms in this browser Rules behind expected refusals none Action Payload\",{\"eligible\":[],\"excluded\":[\"discovery-excluded-review-settings-1: Review settings Review settings v1 · Not approved for A2UI 1.0 A reviewer's own finalized version. A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it. In Checks: approve it for this A2UI version. Open its Checks (v1) {kinds: protocol}\"],\"notYet\":true,\"lines\":[\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.\",\"v1 · Not approved for A2UI 1.0\",\"A reviewer's own finalized version.\",\"A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.\",\"In Checks: approve it for this A2UI version.\"]}]"
+
+      67 |     // Governing: the status literal alone never produces a device-approval claim, and no agent may use it.
+      68 |     const said = claims([out.galleryCard, out.opened, out.versionMenu, out.approval, out.technical, out.agents]);
+    > 69 |     expect.soft(said).not.toMatch(CLAIM);
+         |                           ^
+      70 |     expect.soft(approvalFact(out.approval)).not.toMatch(/=> Yes/);
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:69:27
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+    > 73 |     expect.soft(out.approval.offered.withdraw).toBe(false);
+         |                                                ^
+      74 |     expect.soft(out.authority?.approvals ?? []).toEqual([]);
+      75 |   });
+      76 |
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:73:48
+
+    Error Context: ../review-browser/test-results-main/g1.rspec.ts-R-G1-1-shadcn--677d1--approved-here-—-every-site-a2ui-1-0/error-context.md
+
+  5) [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Approved on this device|Approved in the sample|v\d+ was approved|v\d+ is approved on this device|It is approved for A2UI|Yes, for A2UI/
+    Received string:      "[\"Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Choose Lumen Chiado New search Hotel results Compares the hotels a search found, lets the person choose one, and confirms the reservation. v1 · Not approved for A2UI 1.0\",{\"status\":\"Approved on this device · not for A2UI 1.0\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1Not approved\",\"1.0 [none] A2UI 1.0Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 1.0\",\"Approved on this device · not for A2UI 1.0\",\"Approve for A2UI 1.0…\",\"v1 · Not approved for A2UI 1.0\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\"]},{\"text\":\"v1 Not approved for A2UI 1.0 Create draft from v1 Withdraw approval of v1…\",\"items\":[\"version-option-1\",\"version-create-draft\",\"version-withdraw\"]},{\"status\":\"Approved on this device · not for A2UI 1.0\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1 Not approved\",\"1.0 [none] A2UI 1.0 Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 1.0\",\"Approved on this device · not for A2UI 1.0\",\"Approve for A2UI 1.0…\",\"v1 · Not approved for A2UI 1.0\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"v1 Approved on this device (shown)\",\"Withdraw approval…\",\"Approval\",\"Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.\",\"Not approved\",\"Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.\",\"Approve v1 for A2UI 1.0…\",\"A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.\",\"Pass under the current rules: evidence, not an approval\",\"Not established: checks and approval don’t show that a screen fits every task\",\"Where this approval goes\",\"Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.\",\"The Approval section is open, in the inspector's Checks.\"]},\"Technical details Composition id hotel-results Version v1 · approved Definition hash 232a1fe4fced Contract Astryx reference · 4c6ce46dcdb2 Toolchain lint 0.7.1 · emit 0.10.0 · runtime r1a-3 What runs The design system's rules (S1–S3) and the catalog gates (A1–A3) State ready · Review before a transaction Surface id hotel-results-3nijptgfqthst7w5dakcqnsrbu-1 Instantiation 0.8 ms in this browser Rules behind expected refusals One hotel: rule.review-offers-alternatives Action Payload choose {\\\"hotelId\\\":\\\"h-101\\\"} choose {\\\"hotelId\\\":\\\"h-102\\\"} choose {\\\"hotelId\\\":\\\"h-103\\\"} new_search {}\",{\"eligible\":[],\"excluded\":[\"discovery-excluded-hotel-results-1: Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Ch {kinds: protocol}\"],\"notYet\":true,\"lines\":[\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.\",\"v1 · Not approved for A2UI 1.0\",\"A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.\",\"In Checks: approve it for this A2UI version.\"]}]"
+
+      67 |     // Governing: the status literal alone never produces a device-approval claim, and no agent may use it.
+      68 |     const said = claims([out.galleryCard, out.opened, out.versionMenu, out.approval, out.technical, out.agents]);
+    > 69 |     expect.soft(said).not.toMatch(CLAIM);
+         |                           ^
+      70 |     expect.soft(approvalFact(out.approval)).not.toMatch(/=> Yes/);
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:69:27
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      71 |     expect.soft(out.approval.eligible).toBe("false");
+      72 |     expect.soft(out.agents.eligible).toEqual([]);
+    > 73 |     expect.soft(out.approval.offered.withdraw).toBe(false);
+         |                                                ^
+      74 |     expect.soft(out.authority?.approvals ?? []).toEqual([]);
+      75 |   });
+      76 |
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:73:48
+
+    Error Context: ../review-browser/test-results-main/g1.rspec.ts-R-G1-1-astryx--b6c6c--approved-here-—-every-site-a2ui-1-0/error-context.md
+
+  6) [a2ui-1.0] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Approved on this device|Approved in the sample|v\d+ was approved|v\d+ is approved on this device|It is approved for A2UI|Yes, for A2UI/
+    Received string:      "{\"status\":\"Approved on this device · not for A2UI 1.0\",\"standing\":\"not-here\",\"thisVersion\":\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"versions\":\"v1 Approved on this device (shown)\",\"byVersion\":[\"0.9.1 [none] A2UI 0.9.1 Not approved\",\"1.0 [none] A2UI 1.0 Not approved\"],\"eligible\":\"false\",\"eligibility\":\"Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents\",\"offered\":{\"approveProtocol\":\"enabled\",\"primaryApprove\":true,\"withdraw\":true,\"restore\":false,\"createDraft\":false,\"withdrawnNote\":null},\"lines\":[\"Version v1, Not approved for A2UI 1.0\",\"Approved on this device · not for A2UI 1.0\",\"Approve for A2UI 1.0…\",\"v1 · Not approved for A2UI 1.0\",\"Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\",\"v1 was approved on this device. It can’t change; a further change needs a new draft.\",\"v1 Approved on this device (shown)\",\"Withdraw approval…\",\"Approval\",\"Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.\",\"Not approved\",\"Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.\",\"Approve v1 for A2UI 1.0…\",\"A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.\",\"Pass under the current rules: evidence, not an approval\",\"Not established: checks and approval don’t show that a screen fits every task\",\"Where this approval goes\",\"Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.\",\"The Approval section is open, in the inspector's Checks.\"]}"
+
+      288 |   expect.soft(out.projectB.eligible).toBe("false");
+      289 |   expect.soft(out.projectBAgents.eligible).toEqual([]);
+    > 290 |   expect.soft(claims(out.projectB)).not.toMatch(CLAIM);
+          |                                         ^
+      291 | });
+      292 |
+        at /tmp/claude-0/s/004649202193/scratchpad/review-browser/g1.rspec.ts:290:41
+
+    Error Context: ../review-browser/test-results-main/g1.rspec.ts-R-G1-6-astryx--959d3-same-id-version-and-content-a2ui-1-0/error-context.md
+
+  6 failed
+    [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site 
+    [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site 
+    [a2ui-0.9.1] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content 
+    [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (shadcn): finalized, never approved here — every site 
+    [a2ui-1.0] › ../review-browser/g1.rspec.ts:34:3 › R-G1-1 (astryx): finalized, never approved here — every site 
+    [a2ui-1.0] › ../review-browser/g1.rspec.ts:270:1 › R-G1-6 (astryx): an approval in one project is not an approval in another holding the same id, version and content 
+  2 passed (36.0s)

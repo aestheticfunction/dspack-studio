@@ -1,0 +1,38 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/review-probes
+
+stdout | r4-duplicate-consequence.probe.test.mts > R4: what the duplicate does next
+
+== (a) the Sample, three sessions: each approves a draft, then discards a packaged draft
+
+stdout | r4-duplicate-consequence.probe.test.mts > R4: what the duplicate does next
+  session 1: {"approved":true,"discarded":"estimate-review@1","discardOk":true,"storedVersions":{"elsewhere@1":2,"conversion-review@1":1},"retired":["conversion-review@1","estimate-review@1"],"read":"ok"}
+
+stdout | r4-duplicate-consequence.probe.test.mts > R4: what the duplicate does next
+  session 2: {"approved":true,"discarded":"project-setup@1","discardOk":true,"storedVersions":{"elsewhere@1":4,"conversion-review@1":1,"hotel-results@5":1},"retired":["conversion-review@1","estimate-review@1","project-setup@1"],"read":"ok"}
+
+stdout | r4-duplicate-consequence.probe.test.mts > R4: what the duplicate does next
+  session 3: no packaged draft left to discard: the versions write in discard can no longer run
+
+stdout | r4-duplicate-consequence.probe.test.mts > R4: what the duplicate does next
+  a fresh load at the end: issues naming the kept version: 4
+
+== (b) a versions record holding the same OPENABLE finalized definition twice (the Sample can open it)
+
+stdout | r4-duplicate-consequence.probe.test.mts > R4: what the duplicate does next
+  record status: ok
+  issues: ["kept-once-unopenable@1: kept-once-unopenable@1 is given twice"]
+  library entry: null
+  stored.approved / unopened.approved: [2,0]
+
+stdout | r4-duplicate-consequence.probe.test.mts > R4: what the duplicate does next
+  after approving a packaged draft: stored versions: {"ok":true,"stored":{"kept-once-unopenable@1":2,"conversion-review@1":1}}
+
+ ✓ r4-duplicate-consequence.probe.test.mts (1 test) 2017ms
+   ✓ R4: what the duplicate does next  1999ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:19:07
+   Duration  2.46s (transform 673ms, setup 0ms, collect 43ms, tests 2.02s, environment 0ms, prepare 93ms)
+
