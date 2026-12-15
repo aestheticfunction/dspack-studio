@@ -1,0 +1,12 @@
+node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact (out-local built at f3e8b026; out-experimental built at 0e3effe6, whose apps/ code is identical to f3e8b026: the later commits are a test file and documentation)
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+
+node apps/composer/scripts/check-experimental-deploy.mjs
+check-experimental-deploy: configs and artifact pass
+exit 0
+
+check-default-artifact (pnpm --filter composer build at f3e8b026):
+check-default-artifact: 30 files clean of 123 markers
+
+The experimental artifact carries A6.1's words (escaped middle dot): files containing 'not approved on this device': 2
