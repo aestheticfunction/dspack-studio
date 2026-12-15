@@ -8,10 +8,16 @@ and documentation and evidence. It stops for independent acceptance.
 **Not authorized:** a merge, a manual deployment, experimental activation, hosted AI, paid inference, a package release,
 authority provisioning, or any part of A6 proper (the composition saver and restorer).
 
-**Status: built, verified locally, and at the review-ready checkpoint** (section 14). Not merged or deployed. The
-reconciliation (section 4) found that a truthful disclosure needs no material change to the import interaction or to
-the format, so the work did not stop. A6 proper has not begun. It needs its own authorization after A6a is
-independently accepted, merged and verified in production.
+**Status: corrected for the independent review's finding S1, and at the targeted review-ready checkpoint**
+(sections 15 and 16). The independent review (`e85a527`, preserved unedited in
+[../a6a-review/](../a6a-review/REVIEW.md)) found TARGETED REVISIONS REQUIRED. The owner accepted every reviewed area but
+S1 and authorized S1's minimal correction, its focused regression evidence and documentation only. Not merged or
+deployed. The reconciliation (section 4) found that a truthful disclosure needs no material change to the import
+interaction or to the format, so the work did not stop. A6 proper has not begun. It needs its own authorization after
+A6a is independently accepted, merged and verified in production.
+
+Sections 1 to 14 record the candidate the review read (`3195e62`) and are left as they were, apart from pointers to
+section 15 where S1 changed what they describe.
 
 ## 1. Baseline
 
@@ -147,7 +153,7 @@ measured). axe (WCAG 2.2 AA tags) finds nothing in either.
 | D1 | An empty section is no compositions; a section this build cannot read is present | Section 4.2. The alternative, giving the notice for any `compositions` key, would tell a designer that a file with none "has compositions" |
 | D2 | The default build changes the import notice's own words in the compositions case, rather than adding a second notice | The default build has one notice slot, and the next notice replaces it. A second message would have had to be a new UI element. The words are the import's own outcome, so they belong in its notice. "Export again to move it on" is dropped only in this case |
 | D3 | The experimental build uses a separate standing warning, not its toast | The toast shows only its first sentence and leaves after six seconds, once per project per session, so it would hide the disclosure. A1's C-A1-2 set the precedent for a disclosure that must not leave on its own. The warning is keyed to each import, so importing the same file again announces it again |
-| D4 | **The default build brings this notice into view** when Build opens | On a phone the Projects page's Import button is below the fold: 1,303 px down at 390 × 844 and 1,448 px at 320 × 640. Build opens where the page was scrolled to, so the notice at the top of the page was clipped at 390 px and entirely above the screen at 320 px ([a6a-evidence/measure/before-scroll-fix.txt](a6a-evidence/measure/before-scroll-fix.txt)). A disclosure the designer cannot see has not been made. The notice's wrapper is scrolled into view with `block: "nearest"`, so nothing moves when it is already visible, and focus is not moved. **Only this notice does it.** An import without compositions lands exactly where it did (scroll 190 and 588 px, as at baseline), so the ordinary import is unchanged. The experimental build needed nothing: its Import is near the top, and the page never scrolls (section 8.5) |
+| D4 | **The default build brings this notice into view** when Build opens | On a phone the Projects page's Import button is below the fold: 1,303 px down at 390 × 844 and 1,448 px at 320 × 640. Build opens where the page was scrolled to, so the notice at the top of the page was clipped at 390 px and entirely above the screen at 320 px ([a6a-evidence/measure/before-scroll-fix.txt](a6a-evidence/measure/before-scroll-fix.txt)). A disclosure the designer cannot see has not been made. The notice's wrapper is scrolled into view with `block: "nearest"`, so nothing moves when it is already visible, and focus is not moved. **Only this notice does it.** An import without compositions lands exactly where it did (scroll 190 and 588 px, as at baseline), so the ordinary import is unchanged. The experimental build needed nothing: its Import is near the top, and the page never scrolls (section 8.5). **Revised for S1** (section 15.4): the step now follows each such import, not the notice's text |
 | D5 | Said on import only; nothing is stored | Storing a disclosure would be a new record, and an import report that survives a reload is A6's (SAVE-AND-RESTORE.md section 3.2). After a reload the project opens with its ordinary notice. The designer's file still has the compositions |
 | D6 | Nothing of the section is validated, read into the result, or stored | "Do not attempt to restore composition definitions." The reader inspects only whether the section holds anything |
 
@@ -323,6 +329,9 @@ Each commit after `286e442` changes only `docs/`. Its own exact-head CI is repor
   existing behaviour and is unchanged (D4 brings only the disclosure into view). It is recorded for O6/A8.
 - An unreadable section is said to be compositions (D1). That can be an over-statement for a file that is broken in
   that one place. It is never a silent loss.
+- *Added after the independent review (its O1, section 5.2 there):* a section whose `items` is an empty list reads as
+  empty even when other keys beside it hold content, so the reader says nothing for such a file. A6a's own files and
+  PORTABILITY.md's format keep composition content in `items`; the constraint this puts on A6 is in section 12.1.
 
 **Discrepancies found and how they were treated** (none is material to A6a):
 
@@ -361,6 +370,25 @@ the disagreement is recorded, not resolved.
 | 11 | **Failure recovery and new-project storage consistency** | `importProject` rolls a failed vocabulary or flows write back (`rmStoredProject`). Block provenance is imported asynchronously, with errors swallowed. A project's compositions live in scoped workspace records and a per-project IndexedDB database; delete removes the project entry first, so an interruption leaves only unreachable records | A restore writes to several stores. It needs a stated order and rollback, so that a listed project is never missing compositions the report says arrived. The block-provenance pattern should not be copied |
 | 12 | **Whether the conversion record can supply what the older plan expects** | SAVE-AND-RESTORE.md section 3.1 expects the conversion record to carry "the source screen, its digest and the conversion report". The record carries the screen's identity and digest, but **no report**: A3 re-derives it and never stores it | Either the report travels as a re-derived copy (only an opinion, like `unresolved`), or it is re-derived on the receiving device from the kept screen, which travels in the contract's examples, or it is omitted. **The record as it stands does not meet the plan's expectation.** A6 decides |
 
+### 12.1 Qualifications from the independent review (recorded, not implemented)
+
+The independent review checked the table above against the code (its section 11). It found all twelve rows accurate as
+far as they go and qualified several. The owner directed that these be recorded for A6. None is implemented, and
+nothing here reconciles one specification with another.
+
+| # | Qualification | Bears on |
+|---|---|---|
+| Q1 | **`status` is part of the current composition content hash.** Changing a definition's `status` changes its `compositionSha256` (and not its `interactionSha256`). Separating finalized content from device approval and deciding what content identity is are therefore one decision, to be reconciled together: if the travelling form drops or rewrites `status`, its hash is not the hash existing approvals pin | Rows 1 and 6 |
+| Q2 | **The hash is taken over the parser's output, not the file's text.** The parser rebuilds each declared object in its schema's key order and fills defaults. Reordering a definition's top-level keys in a file does not change its hash; reordering keys inside the free-form parts (parameters, data and below) can. The hash therefore depends on the schema's shape and the parsing library: a new defaulted field or a reordered schema changes the hash of an unchanged definition. Row 6's "reordered keys read as tampered" is true only in part | Row 6 |
+| Q3 | **Adding a field to a version-1 stored record is not necessarily backward-compatible.** An older build classifies the record as malformed, and on its next write copies it once to `<key>.preserved` and then overwrites it, so the new field is lost from the live record. A changed envelope version takes another path: the record reads as incompatible, is never overwritten, and that kind cannot be saved in the older build. A6 chooses per record kind | Row 3 |
+| Q4 | **All portable composition content must stay inside `compositions.items`** under the adopted format. The released A6a reader says nothing for a section whose `items` is empty, whatever else the section holds (section 11). A different structure needs a compatibility decision, such as a format version | The format; D1 |
+| Q5 | **The default reader's inherited block-provenance loss remains to be addressed separately.** A file that passes through a default build loses its block provenance with no notice (section 11). A6 decides whether that loss deserves a disclosure like A6a's | Section 11's discrepancy |
+
+The review also qualified rows 8 and 11. A single conversion entry naming another project makes every conversion in that
+project read as malformed, so a restore must rewrite `project` on every entry before its first write. The block
+provenance import is not awaited and is not part of the rollback, so a restore report must not be composed in the step
+that raises A6a's notice. Its section 11 and its findings say so in full; they are carried here unchanged.
+
 ## 13. Deferrals carried unchanged
 
 - R9's agent-facing input contract, before P4 and external consumption.
@@ -375,6 +403,8 @@ the disagreement is recorded, not resolved.
 
 ## 14. The review-ready checkpoint
 
+*The checkpoint the independent review read. The current one is section 16.*
+
 A6a is built, verified locally and green in exact-head CI, as draft pull request #192 from
 `claude/gallant-archimedes-shjhtg`. It waits for independent acceptance. It is not self-accepted, merged or deployed,
 and A6 proper has not begun.
@@ -386,3 +416,234 @@ The reviewer may want to look first at:
 - D4, bringing the default notice into view on a phone, which is the one behaviour beyond words;
 - the default-artifact comparison (section 9);
 - the material gaps recorded for A6 (section 12, items 1, 6 and 12).
+
+## 15. The independent review, and the S1 correction
+
+### 15.1 Authorization and identities
+
+The independent review returned **TARGETED REVISIONS REQUIRED**, with one "should fix" finding, S1, and nothing
+blocking. The owner accepted that verdict and every reviewed area other than S1. The owner authorized **S1's minimal
+correction, focused regression evidence and documentation only**. Not authorized: reopening A6a's architecture,
+redesigning the legacy interface, A6 proper, a merge, a manual deployment, experimental activation, hosted AI, a package
+release or self-acceptance. The optional observation O3 (the experimental warning beside a later ordinary import) was
+named as not to be implemented.
+
+Verified before any change ([a6a-evidence/s1/isolation/scope.txt](a6a-evidence/s1/isolation/scope.txt) for the head):
+
+| | |
+|---|---|
+| Draft pull request | #192, from `claude/gallant-archimedes-shjhtg`; working tree clean |
+| Reviewed candidate | `3195e62f5a4ccbb76986e812800407579756cca3`, the branch's head on the remote and locally |
+| `main` | `4e634939c8ece0b92caf88f51d32eb8d93fca369`, as expected |
+| Independent review | `e85a5273a0324c667041961d7a1a1da8cccb8747` on `claude/peaceful-gates-jjh9v8`; its parent is `main`; 103 files, all under `d1-publication/a6a-review/` |
+| Reviewed-head CI | Run 49459583717 (the review read it; its section 9.4) |
+| Toolchain and runtime | Emitter `^0.10.0`, generator `^0.7.1`, runtime `r1a-3`; unchanged at the corrected head |
+
+### 15.2 The review, preserved
+
+`e85a527` was cherry-picked onto the branch as **`fdfaaa9`**, documentation only, its message saying where it came from.
+
+- **103 files tracked** under `a6a-review/`, none untracked, no path outside the folder.
+- **102 of 102 checksums pass** (`sha256sum -c SHA256SUMS`, run on an extract of the commit).
+- **The folder's tree equals `e85a527`'s** (`81affcbc…`).
+- **Every earlier review is unchanged:** the 31 earlier review folders are tree-identical to `3195e62`'s. All 21 earlier
+  checksum files verify in full, each from the folder its paths are written against, as at A6a's baseline (16/16 to
+  129/129). [a6a-evidence/s1/isolation/preserved-reviews.txt](a6a-evidence/s1/isolation/preserved-reviews.txt)
+
+### 15.3 S1 reproduced
+
+The review's own probe, `probes/s1-repro.spec.ts`, was run with its `lib.ts` and `review.config.ts` as its README
+says, against the default artifact built from `3195e62`'s code. The copies were placed in `e2e/` and the root for the
+run and removed afterwards; none was committed. Its records equal the review's (the 390 px record is identical
+field for field). [a6a-evidence/s1/reproduction/](a6a-evidence/s1/reproduction/)
+
+| Second import, while the first disclosure is still the notice | 320 × 640 | 390 × 844 |
+|---|---|---|
+| The same file again | −466.5 to −312, ratio 0 | −119.5 to −4, ratio 0 |
+| A different file under the same project name | −466.5 to −312, ratio 0 | −119.5 to −4, ratio 0 |
+| A populated file under another name | 11.5 to 166, ratio 1 | 11.5 to 127, ratio 1 |
+| The same file after an ordinary import came between | 11.5 to 166, ratio 1 | 11.5 to 127, ratio 1 |
+
+The cause is as the review states. The step that brought the disclosure into view depended on `state.notice`. A
+second populated import under the same name sets the notice to the same string, so the dependency does not change
+and the step does not run. Build opens where Projects was scrolled to, with the disclosure above the screen.
+
+### 15.4 The correction
+
+The review's proposed approach, as the owner directed: an explicit identity for each disclosure, and the step keyed
+on it.
+
+| File | Change |
+|---|---|
+| `apps/composer/app/state.tsx` | `importDisclosure: number` in the context. It is a count of the default build's imports whose compositions were not kept, raised by one in the same step that sets the disclosure notice (`setImportDisclosure((n) => n + 1)`). It is React state only: never stored, back to 0 on a reload. The experimental build never raises it |
+| `apps/composer/app/composer.tsx` | The step runs once for each new value of `importDisclosure`: `useEffect(…, [state.importDisclosure])`, acting only when the value differs from the last one acted on. A ref starts at the value the view mounts with, so an earlier disclosure is never acted on by a later view. The step no longer reads the notice's text, and `COMPOSITIONS_NOT_KEPT` is no longer imported here. `scrollIntoView({ block: "nearest" })` on the same wrapper, focus untouched, as before |
+
+Commits: **`c1285e9`** (tests, failing first), **`0caeb3b`** (the correction: 2 files, +22/−4).
+
+What it does not change:
+- the wording, the styling, the notice's role and live region;
+- which notice the default build shows, and when it is replaced;
+- the experimental warning and its own `importWarnings` id;
+- the reader, the writer, the format (0.1);
+- every refusal, the project's new identity, and every stored record.
+
+Nothing is persisted: A6a still has no import report.
+
+**Decisions made without explicit guidance**
+
+| # | Decision | Why, and the alternative |
+|---|---|---|
+| S1-a | A count in the context, not the open project's id | The review offered both. The project's id also changes when an existing project is opened, which is not an import; the count changes only for a disclosure. Raising it where the notice is set ties the identity to the import that caused the notice, not to its words |
+| S1-b | Not shared with the experimental build's `importWarnings` | The owner allowed sharing only if it left the experimental behaviour as accepted. Sharing would mean the experimental branch raising, or the default build reading, an identity it does not today. `importWarning`'s own contract says the default build never sets it. Kept apart, the experimental source is unchanged (`apps/composer/experimental/` and the experimental branch of `importProject` are byte-identical to `3195e62`'s) |
+| S1-c | The step's ref starts at the value the view mounts with | A view that mounts after a disclosure (a remount, in any future layout) must not scroll for it. This is the owner's "an earlier disclosure event must not scroll a later unrelated page or notice", made structural rather than left to timing |
+| S1-d | The live region is not made to re-announce identical words | The review records that a notice set to the text it already has does not change the live region. This is inherited by every default notice (its section 8.4), and it is for A8. S1 concerns what is on screen, and the authorization is S1's minimal correction. Re-announcing would mean remounting or altering the notice element, a change to the notice mechanism. Recorded as a limitation (section 15.10) |
+| S1-e | "Left where an ordinary import leaves it" is measured, not assumed | On a phone, Build opens at the smaller of the scroll at the click and Build's own maximum scroll (an ordinary import: 258 of 258 at 390, 623 of 623 at 320, before and after). The tests assert exactly that for every case that must not move |
+
+### 15.5 Failing first, then passing
+
+New tests, in the existing specs, using A6a's helpers and the browser's own file chooser throughout.
+**Default build**, a new describe block, at 390 × 844 and 320 × 640, with Projects scrolled to Import first, as a
+person reaches it (the test asserts it is below the fold):
+
+| # | Test | On `3195e62`'s code | Corrected |
+|---|---|---|---|
+| 7 | The same file imported twice (and at 1440 × 900): each a new project, each opening Build with its disclosure wholly on screen, focus not taken; at the desktop width nothing moves | **Fails**: second import, viewport ratio 0 | Passes |
+| 8 | Two different files with compositions under one project name (a newer save, with more compositions): each says so, on screen, as its own project; nothing of either section is stored | **Fails**: second import, viewport ratio 0 | Passes |
+| 9 | An ordinary import, and then opening an existing project, after a populated import: the page is left where an ordinary import leaves it | Passes (a guard) | Passes |
+| 10 | An ordinary file whose project name contains the P4 sentence: nothing is brought into view (review O2) | **Fails**: page at 218 of 310 | Passes |
+| 11 | A refused import (format 0.2, with a populated section) and a cancelled chooser, after a populated import: the page does not move, the standing disclosure stays above the screen, nothing is written | Passes (a guard) | Passes |
+
+**Experimental build**, one guard: a second same-name populated import, while the first warning still stands, raises
+a new warning (a different element), on screen at both phone widths. Focus is not taken, and only a new project is
+written. Passes on `3195e62`'s code and after.
+
+Runs: [failing-first/](a6a-evidence/s1/failing-first/) (default: 3 failed, 8 passed; experimental: 7 passed),
+[after/default-spec.txt](a6a-evidence/s1/after/default-spec.txt) (11 of 11) and
+[after/experimental-spec.txt](a6a-evidence/s1/after/experimental-spec.txt) (7 of 7). No earlier assertion was
+changed or weakened; the six earlier default tests and six earlier experimental tests are untouched. The review's
+probe on the corrected build: every row of section 15.3 at ratio 1, focus on the page body
+([after/probe/](a6a-evidence/s1/after/probe/)).
+
+**The owner's twelve behaviours, and where each is shown**
+
+| # | Behaviour | Evidence |
+|---|---|---|
+| 1 | The first populated import shows its disclosure | Tests 6, 7, 8; measurements below |
+| 2 | The same file again shows it again | Test 7; the probe's `sameFileAgain` |
+| 3 | A different file under the same name shows it | Test 8; the probe's `newerSaveSameName` |
+| 4 | Separate project identities | Tests 7 and 8 (`expectOnlyANewProject`, and the two ids differ) |
+| 5 | Fully visible at 320 × 640 and 390 × 844 | Tests 7 and 8 (`toBeInViewport({ ratio: 1 })`, and it fits the width); measurements |
+| 6 | Desktop appropriate | Test 7 at 1440 × 900: on screen, and the page does not move; measurements (page at 0 of 0) |
+| 7 | Focus not stolen | Tests 7 and 8; measurements (focus never in the notice); the probe (focus on the body) |
+| 8 | Ordinary imports keep their scroll | Test 9; measurements (an ordinary import lands at 258 of 258 and 623 of 623, before and after) |
+| 9 | A name containing the sentence does not scroll | Test 10; measurements (before: 218 of 310 and 255 of 675; after: 310 of 310 and 675 of 675) |
+| 10 | Cancel and refusal do not trigger it | Test 11 |
+| 11 | The experimental warning unchanged | Its source is byte-identical to `3195e62`'s; its spec 7 of 7 before and after, the new guard included; the experimental import and export specs (section 15.8) |
+| 12 | Other projects, the Sample and authority records unchanged | Tests 7, 8 (every earlier entry and every other record byte-identical) and 11 (nothing written); the experimental guard (IndexedDB included); the earlier tests 3 (default) and 2 (experimental: the Sample and another project) |
+
+The event is transient (S1-c, and a reload resets it: the earlier test 3 reloads and sees the ordinary notice). An
+earlier event moves no later page: tests 9 and 11.
+
+### 15.6 Measurements and screenshots
+
+[a6a-evidence/s1/shoot-s1.cjs](a6a-evidence/s1/shoot-s1.cjs) imports through the page's own Import button and the
+browser's file chooser. It runs at 1440 × 900, 390 × 844 and 320 × 640, each case in a fresh browser context at device
+scale factor 2. Records: [before/before.txt](a6a-evidence/s1/before/before.txt) (built from `3195e62`'s code) and
+[after/after.txt](a6a-evidence/s1/after/after.txt) (corrected). Notice positions are its top and bottom in the viewport; "page at" is the scroll
+once Build opens, of Build's maximum.
+
+| Second import | 390 × 844, before | 390 × 844, after | 320 × 640, before | 320 × 640, after |
+|---|---|---|---|---|
+| The same file again | page 316 of 316; notice −119.5 to −4, **0 on screen** | page 185 of 316; notice 11.5 to 127, **wholly on screen** | page 734 of 734; notice −466.5 to −312, **0** | page 256 of 734; notice 11.5 to 166, **whole** |
+| A newer save, same name | as above, **0** | as above, **whole** | as above, **0** | as above, **whole** |
+| An ordinary file after a populated one | page 258 of 258; notice above the screen | **the same** | page 623 of 623; notice above the screen | **the same** |
+| *First import only:* an ordinary file named with the sentence | page **218** of 310 (moved) | page 310 of 310 (not moved) | page **255** of 675 (moved) | page 675 of 675 (not moved) |
+
+At 1440 × 900 every case is unchanged: Build cannot scroll (0 of 0) and the notice is at 109, wholly on screen. Focus is
+never in the notice, before or after.
+
+Screenshots, first import and then the same file again, at each width:
+[before/](a6a-evidence/s1/before/) (`before-390-2-same-file-again.png` and `before-320-…` show Build with no notice
+on screen) and [after/](a6a-evidence/s1/after/) (the disclosure at the top of the screen both times). The review's
+probe also saved its own pair at each phone width: [reproduction/](a6a-evidence/s1/reproduction/) and
+[after/probe/](a6a-evidence/s1/after/probe/).
+
+### 15.7 Scope and isolation
+
+| Check | Result |
+|---|---|
+| Paths changed since `3195e62`, outside `docs/` | 4: `state.tsx`, `composer.tsx` and the two A6a specs ([scope.txt](a6a-evidence/s1/isolation/scope.txt)) |
+| Nothing foundational | 0 files under `packages/`, the lockfile, every manifest, `.github`, `apps/authority`, `apps/agent`, `apps/web`, `apps/composer/lib` and `scripts`, the Wrangler configs and the prepared-gates locks, since `3195e62` and since `main`. The protocol baselines are unchanged since `main`. No schema, loader, runtime, toolchain, dependency, workflow, approval, discovery, eligibility, governed-host or authority change |
+| The reader and the writer | `project-portability.ts` is byte-identical to `3195e62`'s: format `0.1`, the writer writes no compositions, nothing of a section is read into the result. The export assertion in test 3 passes |
+| The default artifact, against `3195e62`'s | A rebuild of `3195e62` reproduced its recorded chunks byte for byte. Against it, the corrected artifact is the same 30 files, and one application chunk changed (`414.*.js`, +110 bytes). The webpack runtime differs only in that chunk's name; the pages differ only in per-build identifiers and the two chunk names. **No string literal is added or removed.** The property names added are `importDisclosure`, `useState`, `useRef` and `current`; those removed are the step's `notice` and `includes`. The P4 sentence is carried once, as before ([default-artifact-diff.md](a6a-evidence/s1/isolation/default-artifact-diff.md)) |
+| The scan | 30 files clean of all 123 markers, unchanged and unweakened |
+| The experimental warning stays out of the default artifact | Its words, its test ids and its Dismiss label: 0 files. The shared `importWarning` context key is carried once, as in the reviewed candidate |
+| Experimental and local-only | `check-experimental-deploy.mjs`: configs and artifact pass. `--local-artifact`: out-local carries all 4 runner markers; out-experimental carries none ([checks.txt](a6a-evidence/s1/isolation/checks.txt)) |
+
+### 15.8 Regression suites and exact-head CI
+
+**Locally**, on the corrected head's code:
+
+| Suite | Result |
+|---|---|
+| Portability units (`project-portability.test.ts`) | 21 of 21 |
+| Composer units | 1,517 of 1,517 (see section 15.10 for a first run with one failure under load) |
+| Composer typecheck | Exit 0 |
+| Builds | Default (scan clean), experimental and local-only: exit 0 |
+| A6a specs | Default 11 of 11; experimental 7 of 7 |
+| Composer smoke and product | **131 passed** (smoke 32, product 99), none failed or flaky: the reviewed 126 and the 5 new tests. The default import and export journeys pass unchanged: "a project exports to a portable file and imports back", "a built surface … reload → export", "flows … round-trip through export/import", "a default build ignores and drops block provenance" ([after/suite-composer-smoke.txt](a6a-evidence/s1/after/suite-composer-smoke.txt)) |
+| Composer experimental, the specs that import or export projects | **110 passed**, none failed or flaky. They are `composer-a6a-experimental`, `composer-blocks-provenance`, `composer-blocks`, `composer-beta`, `composer-v4`, `composer-v5-journeys` and `composer-v6a` ([after/suite-composer-experimental-import-export.txt](a6a-evidence/s1/after/suite-composer-experimental-import-export.txt)). The whole experimental suite is CI's |
+| Local-only demonstration (`playwright.composer-local.config.ts`) | Running as this commit is made; recorded with the CI below |
+
+**Exact-head CI**: read from the logs of this commit's run and recorded in the documentation-only commit that follows it.
+
+### 15.9 The review's observations and qualifications, retained
+
+| Item | Treatment in this round |
+|---|---|
+| D1 to D6 | Retained, as accepted and qualified by the review. D4 is revised for S1 only: its step now follows the import (section 15.4) |
+| O1 (`items: []` beside unknown content reads as empty) | Recorded: section 11 (the limit) and section 12.1, Q4 (the constraint on A6). No unit case was added and the reader is unchanged; neither is in S1's authorization |
+| O2 (the disclosure recognized by its text) | Resolved by S1's correction, as the review anticipated: the step reads no text. Test 10 |
+| O3 (the experimental warning beside a later same-named ordinary project) | **Not implemented**, as the owner directed. Left for A6's per-project report |
+| O4 (the keyboard test does not detect the step being off) | Unchanged; that test is not edited. The step is covered by test 6 and by tests 7 and 8, which fail when it does not run (section 15.5) |
+| O5 (records cited the earlier CI run) | This section records the corrected head's own CI, in A6a.md itself |
+| Inherited: an ordinary import's notice above the screen on a phone | Unchanged (test 9 pins it as it is). O6/A8 |
+| Inherited: a notice set to the text it already has does not change the live region | Unchanged. A8 (S1-d) |
+| Inherited: no IndexedDB in the default build; two scan markers the experimental artifact no longer carries; block provenance dropped silently by the default build | Unchanged. Block provenance is Q5 |
+| A6 qualifications | Section 12.1, Q1 to Q5, and the review's qualifications of rows 8 and 11. None implemented: no canonical hashing, storage migration, finalized-version separation, composition binding or provenance restoration |
+
+**Carried forward unchanged:** R9; the native shadcn/ui decisions; P3 and P5; O6/A8; real-device validation (Safari,
+real iOS, VoiceOver); the Overview performance watch; and every deferral in section 13.
+
+### 15.10 Errors, discrepancies, limitations
+
+- **A screen reader may not announce the second identical disclosure.** It is on screen now, but its live region does
+  not change when the words are the same (S1-d). This is inherited, unverified with assistive technology, and A8's.
+  A different file under another name changes the words, and so the region.
+- **My first full Composer unit run had one failure** while the local-only build ran beside it on the same machine. I
+  cut that run's output to its last lines, so the failing test is not recorded. Re-run alone, with nothing beside it:
+  1,517 of 1,517. CI's run is the record (section 15.8). I do not claim to know which test failed or why.
+- **The preservation commit's message was reworded before it was pushed** (`f15e88f` → `fdfaaa9`), to say where it came
+  from. Its tree is unchanged, and nothing had been pushed.
+- **My first re-check of the earlier reviews' checksums looked only for a `SHA256SUMS` at each folder's top** and so
+  verified 4 files. The full check, of all 22 checksum files from the base each is written against, is the record
+  (section 15.2).
+- **Harness, not repository:** my first measurement run used the scratch browser path made for the repository's
+  Playwright and could not launch the session's own browser. It was re-run with the system browser, with no change to
+  the script. My first comparison of the default pages masked identifiers in the wrong order and reported a false
+  difference. With the masks in order, the pages match.
+- **Not run locally:** the full experimental suite, the web and agent-mode suites, S3 interop, protocol P0 and the S3
+  validators. They are CI's.
+- Chromium only, at emulated sizes, with reduced motion, as for all of A6a.
+
+## 16. The targeted review-ready checkpoint
+
+S1 is corrected, on draft pull request #192 from `claude/gallant-archimedes-shjhtg`. The next independent review is to
+accept S1 and its immediate regression boundary only:
+- the counter and the step (section 15.4);
+- the five default tests and the experimental guard (section 15.5);
+- the measurements (section 15.6);
+- the default-artifact comparison against `3195e62` (section 15.7);
+- the corrected head's CI (section 15.8).
+
+It is not self-accepted, merged or deployed, the pull request remains a draft, and A6 proper has not begun.

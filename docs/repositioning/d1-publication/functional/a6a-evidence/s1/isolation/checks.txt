@@ -1,0 +1,16 @@
+# A6a, S1: isolation checks on the corrected candidate's three artifacts (local builds)
+
+check-default-artifact: 30 files clean of 123 markers
+check-experimental-deploy: configs and artifact pass
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+Experimental-only strings in the default artifact (files carrying each):
+  notice-import-warning: 0
+  This version of Composer imported “: 0
+  Dismiss: : 0
+  importWarning (the shared context key, carried by the reviewed candidate as well): 1
+
+The counter in each artifact (files carrying it):
+  out: 1
+  out-experimental: 1
+  out-local: 1

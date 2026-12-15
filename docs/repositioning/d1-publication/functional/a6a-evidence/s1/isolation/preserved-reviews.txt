@@ -1,0 +1,57 @@
+# Preserved reviews at the corrected candidate (git archive of HEAD), checked 2026-12-15T11:43:55Z
+## Tree of every review folder at HEAD against 3195e62
+same docs/repositioning/d1-publication/173-l1-l4-review c62a019012352db01ec64e839530f48528756887
+same docs/repositioning/d1-publication/177-178-review 58878872994ee43c47e15dcc80635061ee33d895
+same docs/repositioning/d1-publication/a1-c-a1-1-review 650bdc96acb1ba29f7625b474e54a8f7750f5464
+same docs/repositioning/d1-publication/a1-c-a1-2-review 2db2a9c30a13339f06934c4f5a059aad57b3afd7
+same docs/repositioning/d1-publication/a1-review 2d3904ed8bb4edb2160d2d7af199dfa3005e926c
+same docs/repositioning/d1-publication/a3-corrections-review 1f7c494302ca4e169a7b78a9ae94f953b265e295
+same docs/repositioning/d1-publication/a3-review 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151
+same docs/repositioning/d1-publication/a4-corrections-review 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+same docs/repositioning/d1-publication/a4-review c1a85074fe737c318ade60fd98d0044619e191b2
+same docs/repositioning/d1-publication/a4-sf1-review 74f35c5903841b1da58898a65c9b3bc5c6f90939
+same docs/repositioning/d1-publication/a5-corrections-review 198273687d7928251dd46d14c42d400ee30207fb
+same docs/repositioning/d1-publication/a5-n1-review 4aebe45cac380845222bcdfe1c5472e12c817c66
+same docs/repositioning/d1-publication/a5-review a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4
+new  docs/repositioning/d1-publication/a6a-review 81affcbca74545b834644bf1e3852152c4670634 (3195e62: absent; e85a527: 81affcbca74545b834644bf1e3852152c4670634)
+same docs/repositioning/d1-publication/d11a-review c839a3f9a05cf67a5a37a7b5d3ec5e813bd6953e
+same docs/repositioning/d1-publication/d11b-review 33ea5cc003c1851d4d476bea2cda0c96da8e170f
+same docs/repositioning/d1-publication/d12-review 22eb7680aaf509a3dfc37968aa00b71f0233ffa4
+same docs/repositioning/d1-publication/d13a-remediation-review 185f1c21e6e0471096954d20aab29c1a798d2377
+same docs/repositioning/d1-publication/d13a-review d14d4a5043a10846c9f1b47e035e6794ec63b010
+same docs/repositioning/d1-publication/f2-composer-acceptance-review b4f2295a1ade5a6fdf541c72bec69de1fc980900
+same docs/repositioning/d1-publication/f2-emitter-rc-review f54f0d0e7e2a3d82cd904104be4a0cc308c964de
+same docs/repositioning/d1-publication/f2-g1-generator-review e08bace923886fb74cf3db28e0c2d261d931c17b
+same docs/repositioning/d1-publication/f2-s1-review d7a98113805894aea1aa46ff7c15f1e888d639a6
+same docs/repositioning/d1-publication/v1-v3-review 0b780dca9d73e6674582924852017cae2cbce887
+same docs/repositioning/d1-publication/v4-review 5cc628f120e19e3d3e9a578b4bd6653d15d8c6f0
+same docs/repositioning/d1-publication/v41-c5-review bf8a9d76d2c45fcb59f11064f5b2f5c43189b85f
+same docs/repositioning/d1-publication/v5-final-review 01129ffebc74214f7f696af43c690af37f5fa3bf
+same docs/repositioning/d1-publication/v5-review 87282da1ad86fd15579ddefc01a55706ad29e790
+same docs/repositioning/d1-publication/v6-c1-review e3abac7c9bcd4ed6f4d99c856dd2c607b845c1d9
+same docs/repositioning/d1-publication/v6-final-review 90af9653b7353b540dee0fe839789b505b0c2069
+same docs/repositioning/d1-publication/v6b-m1-review 9c8538fb528da7db444dca214b1c0df411f8a1b9
+same docs/repositioning/d1-publication/v6b-review 6728ac05ccc964c409e3e32e657912639e5fe36a
+## Checksum files: each verified from the review folder, then from its own folder; the base that verifies is named
+177-178-review/evidence/screens.sha256 16/16 (paths from review folder)
+a1-c-a1-1-review/evidence/SHA256SUMS 41/41 (paths from review folder)
+a1-c-a1-2-review/evidence/SHA256SUMS 51/51 (paths from review folder)
+a1-review/evidence/SHA256SUMS 41/41 (paths from review folder)
+a3-corrections-review/evidence/SHA256SUMS 16/16 (paths from evidence)
+a3-review/evidence/SHA256SUMS 32/32 (paths from evidence)
+a4-corrections-review/evidence/SHA256SUMS 66/66 (paths from evidence)
+a4-review/evidence/SHA256SUMS 44/44 (paths from evidence)
+a4-sf1-review/evidence/SHA256SUMS 47/47 (paths from evidence)
+a5-corrections-review/SHA256SUMS 104/104 (paths from review folder)
+a5-n1-review/SHA256SUMS 52/52 (paths from review folder)
+a5-review/SHA256SUMS 125/125 (paths from review folder)
+a6a-review/SHA256SUMS 102/102 (paths from review folder)
+f2-composer-acceptance-review/evidence/SHA256SUMS 129/129 (paths from evidence)
+f2-emitter-rc-review/evidence/SHA256SUMS 36/36 (paths from review folder)
+f2-g1-generator-review/evidence/SHA256SUMS 50/50 (paths from evidence)
+f2-s1-review/evidence/SHA256SUMS 38/38 (paths from evidence)
+v5-final-review/evidence/SHA256SUMS 49/49 (paths from review folder)
+v6-c1-review/evidence/SHA256SUMS 20/20 (paths from review folder)
+v6-final-review/evidence/SHA256SUMS 91/91 (paths from review folder)
+v6b-m1-review/evidence/SHA256SUMS 28/28 (paths from review folder)
+v6b-review/evidence/SHA256SUMS 96/96 (paths from review folder)

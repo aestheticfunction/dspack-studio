@@ -1,0 +1,29 @@
+# A6a, S1: scope of the correction
+
+## Paths changed since the reviewed candidate (3195e62), outside docs/
+     apps/composer/app/composer.tsx        |  12 ++-
+     apps/composer/app/state.tsx           |  14 ++-
+     e2e/composer-a6a-default.spec.ts      | 183 ++++++++++++++++++++++++++++++++++
+     e2e/composer-a6a-experimental.spec.ts |  36 +++++++
+     4 files changed, 241 insertions(+), 4 deletions(-)
+
+## Foundational paths changed (docs/ excluded): packages, lockfile, manifests, .github, apps/authority, apps/agent, apps/web, apps/composer/lib, apps/composer/scripts, Wrangler configs, prepared-gates locks
+    since 3195e62: 0
+    since 4e63493: 0
+
+## Unchanged since 3195e62
+    apps/composer/app/project-portability.ts (the reader, the writer, PROJECT_EXPORT_VERSION "0.1"): unchanged
+    apps/composer/experimental/ (the experimental warning and its shell): unchanged
+    protocol P0 baselines and docs/blocks/baseline.json, since main: unchanged
+
+## Identities at the corrected head
+    6ceae105…  pnpm-lock.yaml
+    192d8a82…  apps/authority/prepared-gates.lock.json
+    192d8a82…  packages/worker-runtime/prepared-gates.lock.json
+    f9d40244…  docs/repositioning/protocol-check/p0/baseline.json
+    ec0499f9…  docs/repositioning/protocol-check/p0/baseline.p1a.json
+    5e85ef72…  docs/repositioning/protocol-check/p0/baseline.p1b.json
+    08247d37…  docs/repositioning/protocol-check/p0/baseline.p2b.json
+    apps/composer: "@aestheticfunction/dspack-gen": "^0.7.1",
+    apps/composer: "@aestheticfunction/dspack-emit": "^0.10.0",
+    export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
