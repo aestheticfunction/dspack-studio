@@ -1,0 +1,90 @@
+/**
+ * A6.1 (G3; docs/repositioning/d1-publication/functional/A6.1.md; A6-ARCHITECTURE.md, W2 and M7): add one project to
+ * the project list, and say truthfully whether it is listed.
+ *
+ * Unlike createProject (projects.ts), whose write is a convenience that may fail silently, this reports success only
+ * when the list was written and reads back exactly as written. It never overwrites a list it cannot read, keeps every
+ * existing entry exactly as stored (one this build does not understand included, in its place), and refuses an id
+ * already listed.
+ *
+ * Nothing imports this module yet: the import paths keep createProject until a later increment is authorized (A6.3).
+ * It is a module of its own, not an export of projects.ts, so that neither build's module graph changes until then
+ * (an unused export added to projects.ts changed the default build's webpack runtime, by its minified names only).
+ * It reads the same list as projects.ts: the same key, and the same test of an entry the list can hold.
+ */
+import type { StoredProject } from "./projects";
+
+/** projects.ts's key for the project list. */
+const KEY = "composer.projects.v1";
+
+/** As projects.ts: no window or a refused localStorage is no storage. */
+function storage(): Storage | null {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return null;
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+/** projects.ts's test of an entry the project list can hold (its isValidProject). */
+function holdable(p: unknown): p is StoredProject {
+  if (!p || typeof p !== "object") return false;
+  const r = p as Record<string, unknown>;
+  return (
+    typeof r.id === "string" &&
+    typeof r.name === "string" &&
+    !!r.source &&
+    typeof r.source === "object" &&
+    (["reference", "agent", "imported"] as const).includes((r.source as { kind?: string }).kind as never)
+  );
+}
+
+export type AddProjectResult =
+  | { ok: true; project: StoredProject }
+  | { ok: false; code: "unavailable" | "unreadable" | "invalid" | "duplicate" | "not-written" | "not-listed"; reason: string };
+
+export function addProjectEntry(project: StoredProject): AddProjectResult {
+  const s = storage();
+  if (!s) return { ok: false, code: "unavailable", reason: "this browser keeps no local storage here" };
+  if (!holdable(project)) return { ok: false, code: "invalid", reason: "the project is not one the project list can hold" };
+  let raw: string | null;
+  try {
+    raw = s.getItem(KEY);
+  } catch (e) {
+    return { ok: false, code: "unavailable", reason: `the project list could not be read (${errorText(e)})` };
+  }
+  let existing: unknown[] = [];
+  if (raw !== null) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return { ok: false, code: "unreadable", reason: "the project list is not readable, so it was left as it is" };
+    }
+    if (!Array.isArray(parsed)) return { ok: false, code: "unreadable", reason: "the project list is not a list, so it was left as it is" };
+    existing = parsed;
+  }
+  if (existing.some((e) => !!e && typeof e === "object" && (e as { id?: unknown }).id === project.id)) {
+    return { ok: false, code: "duplicate", reason: `a project with id ${project.id} is already listed` };
+  }
+  const next = JSON.stringify([project, ...existing]);
+  try {
+    s.setItem(KEY, next);
+  } catch (e) {
+    return { ok: false, code: "not-written", reason: `the project list could not be written (${errorText(e)})` };
+  }
+  let back: string | null;
+  try {
+    back = s.getItem(KEY);
+  } catch (e) {
+    return { ok: false, code: "not-listed", reason: `the project list could not be read back (${errorText(e)})` };
+  }
+  if (back !== next) return { ok: false, code: "not-listed", reason: "the project list did not read back as written" };
+  return { ok: true, project };
+}
+
+function errorText(e: unknown): string {
+  if (e instanceof Error || (typeof DOMException !== "undefined" && e instanceof DOMException)) return [e.name, e.message].filter(Boolean).join(": ");
+  return "unknown error";
+}

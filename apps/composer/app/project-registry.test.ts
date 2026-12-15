@@ -9,7 +9,8 @@
  * write is characterized at the end as the behavior A6.1 leaves in place.
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { addProjectEntry, createProject, listProjects, type StoredProject } from "./projects";
+import { addProjectEntry } from "./project-registry";
+import { createProject, listProjects, type StoredProject } from "./projects";
 
 const KEY = "composer.projects.v1";
 
@@ -139,6 +140,21 @@ describe("A6.1 G3: addProjectEntry reports whether the project was listed", () =
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.code).toBe("invalid");
     expect(store.map.has(KEY)).toBe(false);
+  });
+});
+
+describe("A6.1 G3: the module reads the list projects.ts reads", () => {
+  it("an entry it adds is listed by projects.ts, and an entry projects.ts lists is a duplicate to it", () => {
+    for (const kind of ["reference", "agent", "imported"] as const) {
+      const source = kind === "reference" ? { kind, referenceId: "astryx" } : kind === "agent" ? { kind, path: "/repo" } : { kind };
+      const r = addProjectEntry({ ...project(`p-${kind}`), source } as StoredProject);
+      expect(r.ok, kind).toBe(true);
+    }
+    expect(listProjects().map((p) => p.id).sort()).toEqual(["p-agent", "p-imported", "p-reference"]);
+    const made = createProject({ name: "Made", source: { kind: "reference", referenceId: "shadcn" } });
+    const again = addProjectEntry(made);
+    expect(again.ok).toBe(false);
+    if (!again.ok) expect(again.code).toBe("duplicate");
   });
 });
 
