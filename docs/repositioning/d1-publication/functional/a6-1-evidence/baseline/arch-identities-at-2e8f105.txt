@@ -1,0 +1,48 @@
+Tue Dec 15 16:26:04 UTC 2026
+HEAD: 2e8f1058e28577860e630dd525586b5612c45b41  branch: claude/hopeful-planck-aq8byu
+origin/main: 1f44d45da86ffbfd03ed718382764ec550b4c27b  expected: 1f44d45da86ffbfd03ed718382764ec550b4c27b
+main's parents: 4e634939c8ece0b92caf88f51d32eb8d93fca369 88f686e9fb2671806a1230b793448ee8de67fa46  (the second is the accepted A6a head, expected 88f686e9fb2671806a1230b793448ee8de67fa46)
+tree of main: 4e29e97131522d938a888d5057f44e101ce11e19  tree of the accepted head: 4e29e97131522d938a888d5057f44e101ce11e19
+closure commits: e5f75dc=e5f75dc25a8594ac78123d94ee960e3f8990ff15 (parent 1f44d45da86ffbfd03ed718382764ec550b4c27b)  6c67cad=6c67cad4716ed5d2f8106436754677cbe8c7d47f (parent e5f75dc25a8594ac78123d94ee960e3f8990ff15)
+origin/claude/gallant-archimedes-shjhtg: 6c67cad4716ed5d2f8106436754677cbe8c7d47f
+final review e73be0a: e73be0af34fb328960c9c7d355adbcb485ac655b (parent e85a5273a0324c667041961d7a1a1da8cccb8747)
+is main an ancestor of HEAD: yes
+paths changed main..HEAD outside docs/: 0  (total 130)
+paths changed 6c67cad..HEAD outside the architecture record and its evidence: 0  (total 23)
+== toolchain and runtime (unchanged files; compared with main) ==
+pnpm-lock.yaml: d9a22c165b75 same-as-main
+apps/authority/prepared-gates.lock.json: be5568f04182 same-as-main
+packages/worker-runtime/prepared-gates.lock.json: be5568f04182 same-as-main
+packages/composer-core/src/compositions/governance.ts: bea0ae6950bc same-as-main
+packages/composer-core/src/compositions/schema.ts: fc347716f154 same-as-main
+apps/composer/experimental/workspace/storage.ts: 39c47079eb8d same-as-main
+apps/composer/app/project-portability.ts: e3a263df681d same-as-main
+56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+647:  '@aestheticfunction/dspack-emit@0.10.0':
+651:  '@aestheticfunction/dspack-emit@0.7.0':
+660:  '@aestheticfunction/dspack-gen@0.6.0':
+665:  '@aestheticfunction/dspack-gen@0.7.1':
+2862:  '@aestheticfunction/dspack-emit@0.10.0':
+2867:  '@aestheticfunction/dspack-emit@0.7.0':
+2885:  '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+2895:  '@aestheticfunction/dspack-gen@0.7.1(zod@3.25.76)':
+2905:  '@aestheticfunction/dspack-gen@0.7.1(zod@4.4.3)':
+== main CI run 49564063998 ==
+head_sha 1f44d45da86ffbfd03ed718382764ec550b4c27b event push branch main attempt 1 status completed conclusion success
+job production-hosted-ai-off: success
+job protocol-p0: success
+job test: success

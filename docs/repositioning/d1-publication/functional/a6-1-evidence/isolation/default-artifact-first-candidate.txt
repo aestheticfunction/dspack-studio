@@ -1,0 +1,32 @@
+First candidate (e3f035b0, addProjectEntry exported from app/projects.ts): default artifact against the baseline
+webpack runtime: baseline webpack-b009adc2ee9eca3e.js 3587 bytes; candidate webpack-2bc31581cb845b77.js 3587 bytes
+chunk filename maps equal: True
+statement count equal: True
+differing statements (minified local names only): 12
+  - var d=n()
+  + var s=n()
+  - void 0!==d&&(t=d)}}return t}})()
+  + void 0!==s&&(t=s)}}return t}})()
+  - d=0
+  + s=0
+  - d<c.length
+  + s<c.length
+  - d++){var f=c[d]
+  + s++){var d=c[s]
+  - if(f.getAttribute("src")==o||f.getAttribute("data-webpack")==t+a){u=f
+  + if(d.getAttribute("src")==o||d.getAttribute("data-webpack")==t+a){u=d
+  - var s=(t
+  + var f=(t
+  - p=setTimeout(s.bind(null
+  + p=setTimeout(f.bind(null
+  - u.onerror=s.bind(null
+  + u.onerror=f.bind(null
+  - u.onload=s.bind(null
+  + u.onload=f.bind(null
+  - if(l)var d=l(r)}for(t&&t(o)
+  + if(l)var s=l(r)}for(t&&t(o)
+  - return r.O(d)}
+  + return r.O(s)}
+Every other script and stylesheet: byte-identical. Pages: build id, render key and the runtime's name.
+Isolation rebuild with only app/projects.ts restored to main's: runtime webpack-b009adc2ee9eca3e.js (the baseline's, the name production serves).
+Resolution (later commit): the operation moved to app/project-registry.ts, imported by nothing until A6.3.

@@ -1,0 +1,66 @@
+Protected boundaries at f0b30a5730be3f9246a1e4a8613073fd03cca8df against main 1f44d45da86ffbfd03ed718382764ec550b4c27b (2026-12-15T17:21Z)
+
+== Paths changed outside docs/
+ apps/composer/app/project-registry.test.ts         | 169 +++++++++++
+ apps/composer/app/project-registry.ts              |  90 ++++++
+ .../experimental/workspace/a6-1-drafts.test.ts     | 310 +++++++++++++++++++++
+ .../experimental/workspace/a6-1-origin.test.ts     | 154 ++++++++++
+ .../experimental/workspace/a6-1-records.test.ts    |  70 +++++
+ .../experimental/workspace/a6-1-standing.test.ts   |  84 ++++++
+ .../experimental/workspace/a6-1-unread.test.ts     |  64 +++++
+ apps/composer/experimental/workspace/authoring.ts  |  53 ++--
+ apps/composer/experimental/workspace/conversion.ts |   9 +-
+ .../composer/experimental/workspace/convert-run.ts |   4 +-
+ .../experimental/workspace/discovery-panel.tsx     |   7 +-
+ apps/composer/experimental/workspace/discovery.ts  |   4 +-
+ .../experimental/workspace/element-inspector.tsx   |   7 +-
+ .../composer/experimental/workspace/eligibility.ts |  13 +-
+ .../experimental/workspace/gallery-view.tsx        |   4 +-
+ apps/composer/experimental/workspace/gallery.ts    |   9 +-
+ apps/composer/experimental/workspace/library.tsx   | 101 ++++---
+ .../experimental/workspace/new-composition.ts      |   6 +-
+ .../experimental/workspace/project-agents.ts       |   6 +-
+ .../experimental/workspace/promotion-panel.tsx     |   4 +-
+ apps/composer/experimental/workspace/runtime.ts    |  69 ++++-
+ .../experimental/workspace/version-status.ts       |  25 +-
+ e2e/composer-a6-1.spec.ts                          | 260 +++++++++++++++++
+ playwright.composer-experimental.config.ts         |   4 +-
+ 24 files changed, 1445 insertions(+), 81 deletions(-)
+
+== Must be unchanged
+pnpm-lock.yaml                                                         same-as-main
+package.json                                                           same-as-main
+apps/composer/package.json                                             same-as-main
+apps/authority/prepared-gates.lock.json                                same-as-main
+packages/worker-runtime/prepared-gates.lock.json                       same-as-main
+packages/composer-core/src/compositions/governance.ts                  same-as-main
+packages/composer-core/src/compositions/schema.ts                      same-as-main
+packages/composer-core/src/compositions/load.ts                        same-as-main
+apps/composer/experimental/workspace/storage.ts                        same-as-main
+apps/composer/experimental/workspace/authority.ts                      same-as-main
+apps/composer/experimental/workspace/withdrawal.ts                     same-as-main
+apps/composer/app/project-portability.ts                               same-as-main
+apps/composer/app/projects.ts                                          same-as-main
+apps/composer/scripts/check-default-artifact.mjs                       same-as-main
+apps/composer/scripts/check-experimental-deploy.mjs                    same-as-main
+packages/                                                              0 files changed
+apps/authority/                                                        0 files changed
+apps/composer-runner/                                                  0 files changed
+apps/agent/                                                            0 files changed
+apps/web/                                                              0 files changed
+docs/repositioning/protocol-check/                                     0 files changed
+docs/repositioning/s3/                                                 0 files changed
+.github/                                                               0 files changed
+every package.json: 0 changed
+
+== Runtime and toolchain
+packages/composer-core/src/compositions/governance.ts:56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+    "@aestheticfunction/dspack-gen": "^0.7.1",
+    "@aestheticfunction/dspack-emit": "^0.10.0",
+
+== The architecture record and the earlier reviews, against 2e8f105
+docs/repositioning/d1-publication/functional/A6-ARCHITECTURE.md and a6-architecture-evidence/: 0 files changed
+every review folder under docs/repositioning/: 0 files changed
+(the review paths matched: 40 distinct folders at the fourth path level whose name contains 'review')
+a6-architecture-evidence/SHA256SUMS at head: 21 OK of 21
+a6a-corrections-review/SHA256SUMS at head: 86 OK of 86

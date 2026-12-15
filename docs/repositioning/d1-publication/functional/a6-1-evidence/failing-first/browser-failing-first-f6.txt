@@ -1,0 +1,102 @@
+
+Running 2 tests using 2 workers
+
+  ✘  1 [composer-experimental] › e2e/composer-a6-1.spec.ts:221:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept (8.3s)
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:221:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept (8.5s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-1.spec.ts:221:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.cl-issues')
+    Expected substring: "draft from-elsewhere@1 on this device was left out of the library and kept as stored"
+    Received string:    "1 stored version(s) could not be loadeddraft from-elsewhere@1 on this device was left out: states.0.purpose: 'structured-editing' is not an intent of this contract"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "soft toContainText" with timeout 5000ms
+      - waiting for locator('.cl-issues')
+        14 × locator resolved to <details open="" class="cl-issues">…</details>
+           - unexpected value "1 stored version(s) could not be loadeddraft from-elsewhere@1 on this device was left out: states.0.purpose: 'structured-editing' is not an intent of this contract"
+
+
+      230 |     if (!(await issues.isVisible())) await page.getByTestId("toggle-library").click();
+      231 |     await issues.locator("summary").click();
+    > 232 |     await expect.soft(issues).toContainText("draft from-elsewhere@1 on this device was left out of the library and kept as stored");
+          |                               ^
+      233 |     // An ordinary write: a new draft of the finalized version, from the version menu.
+      234 |     await openVersionMenu(page);
+      235 |     await page.getByTestId("version-create-draft").click();
+        at /home/user/dspack-studio/e2e/composer-a6-1.spec.ts:232:31
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "from-elsewhere@1",
+        "notification-settings@2",
+      ]
+
+      236 |     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft", { timeout: 30_000 });
+      237 |     const drafts = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), `${PREFIX}project.${id}.drafts`);
+    > 238 |     expect(drafts.data.drafts.map((d: Json) => `${d.id}@${d.version}`).sort()).toEqual(["from-elsewhere@1", "notification-settings@2"]);
+          |                                                                                ^
+      239 |     expect(JSON.stringify(drafts.data.drafts.find((d: Json) => d.id === "from-elsewhere"))).toBe(JSON.stringify(ASTRYX_DRAFT));
+      240 |   });
+      241 |
+        at /home/user/dspack-studio/e2e/composer-a6-1.spec.ts:238:80
+
+    Error Context: test-results/composer-a6-1-A6-1-truthfu-90f8b-load-report-says-it-is-kept-composer-experimental/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:221:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.cl-issues')
+    Expected substring: "draft from-elsewhere@1 on this device was left out of the library and kept as stored"
+    Received string:    "1 stored version(s) could not be loadeddraft from-elsewhere@1 on this device was left out: states.0.purpose: 'structured-editing' is not an intent of this contract"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "soft toContainText" with timeout 5000ms
+      - waiting for locator('.cl-issues')
+        14 × locator resolved to <details open="" class="cl-issues">…</details>
+           - unexpected value "1 stored version(s) could not be loadeddraft from-elsewhere@1 on this device was left out: states.0.purpose: 'structured-editing' is not an intent of this contract"
+
+
+      230 |     if (!(await issues.isVisible())) await page.getByTestId("toggle-library").click();
+      231 |     await issues.locator("summary").click();
+    > 232 |     await expect.soft(issues).toContainText("draft from-elsewhere@1 on this device was left out of the library and kept as stored");
+          |                               ^
+      233 |     // An ordinary write: a new draft of the finalized version, from the version menu.
+      234 |     await openVersionMenu(page);
+      235 |     await page.getByTestId("version-create-draft").click();
+        at /home/user/dspack-studio/e2e/composer-a6-1.spec.ts:232:31
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "from-elsewhere@1",
+        "notification-settings@2",
+      ]
+
+      236 |     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft", { timeout: 30_000 });
+      237 |     const drafts = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), `${PREFIX}project.${id}.drafts`);
+    > 238 |     expect(drafts.data.drafts.map((d: Json) => `${d.id}@${d.version}`).sort()).toEqual(["from-elsewhere@1", "notification-settings@2"]);
+          |                                                                                ^
+      239 |     expect(JSON.stringify(drafts.data.drafts.find((d: Json) => d.id === "from-elsewhere"))).toBe(JSON.stringify(ASTRYX_DRAFT));
+      240 |   });
+      241 |
+        at /home/user/dspack-studio/e2e/composer-a6-1.spec.ts:238:80
+
+    Error Context: test-results/composer-a6-1-A6-1-truthfu-90f8b-load-report-says-it-is-kept-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-a6-1.spec.ts:221:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:221:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept 

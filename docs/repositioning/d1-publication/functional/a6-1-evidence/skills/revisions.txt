@@ -1,0 +1,42 @@
+Skills consulted as text only for A6.1 (read 2026-12-15T17:21Z). Shallow clones; nothing installed, nothing executed, no other model invoked.
+
+== https://github.com/garrytan/gstack @ 50daeaf698ca61f85972067f7f2e70dd08824123
+
+== https://github.com/cursor/plugins @ f99500fad55ea7f3fd1e54fc392364c0762321bc
+
+== https://github.com/t3dotgg/tstack @ b4260d887cf22bd26617cdf86847138577d46414
+
+gstack VERSION: 1.111.7.0
+cursor/plugins pstack version: 	"version": "0.15.51",
+
+== Files read (sha256, first 16 hex)
+4b417e5c7afc2cc2  gstack/plan-eng-review/SKILL.md
+4ccf67e9a78d7ad3  gstack/review/checklist.md
+9813e8e007796492  gstack/review/gate-integrity.md
+b6fd9eb229002ea5  gstack/review/specialists/data-migration.md
+7ebce51ab1a981f0  gstack/review/specialists/state-machines.md
+f6201fd8f631639c  gstack/review/specialists/reliability.md
+4248d03e22365207  plugins/harness/pstack/claude-code/skills/blast-radius/SKILL.md
+79afd7e67d895120  plugins/harness/pstack/claude-code/skills/principle-fix-root-causes/SKILL.md
+8ccf6a8f4fd5ff94  plugins/harness/pstack/claude-code/skills/principle-type-system-discipline/SKILL.md
+eeb868e2dfebee52  plugins/harness/pstack/claude-code/skills/tdd/SKILL.md
+4248d03e22365207  plugins/pstack/skills/blast-radius/SKILL.md
+79afd7e67d895120  plugins/pstack/skills/principle-fix-root-causes/SKILL.md
+9cd1ce345bc9d666  plugins/pstack/skills/principle-type-system-discipline/SKILL.md
+eeb868e2dfebee52  plugins/pstack/skills/tdd/SKILL.md
+6981b0a0aac2cbe6  tstack/skills/babysit-pr/SKILL.md
+da480666b63dcb37  tstack/skills/catch-up/SKILL.md
+44c72131c024e50e  tstack/skills/council/SKILL.md
+0d4e9394e0002494  tstack/skills/file-pr/SKILL.md
+c5881d9f60e16119  tstack/skills/full-send/SKILL.md
+47845d55b7fadc34  tstack/skills/full-stop/SKILL.md
+ea7bb2e542d7eff5  tstack/skills/leaving-pr-comments/SKILL.md
+7b721c6c4b73ea12  tstack/skills/modernize/SKILL.md
+b3e54c63e2652fca  tstack/skills/sol-loop/SKILL.md
+9f00a7c67bf82603  tstack/skills/takeover/SKILL.md
+
+Read and used: gstack plan-eng-review, review/checklist.md, gate-integrity.md, data-migration.md, state-machines.md,
+reliability.md (the same contents the architecture read); pstack tdd, principle-fix-root-causes,
+principle-type-system-discipline (plugins/pstack/skills; the harness copy of type-system-discipline differs and was not
+used), blast-radius (its multi-model "arena" not used); tstack full-stop (the owner's stop governs). The other tstack
+files are listed because they were present in the clone, not because they were used.

@@ -1,0 +1,51 @@
+Tue Dec 15 16:26:05 UTC 2026
+candidate: 2e8f1058e28577860e630dd525586b5612c45b41   main: 1f44d45da86ffbfd03ed718382764ec550b4c27b
+== A6a closure carry-forward ==
+e73be0a = e73be0af34fb328960c9c7d355adbcb485ac655b; e5f75dc = e5f75dc25a8594ac78123d94ee960e3f8990ff15; 6c67cad = 6c67cad4716ed5d2f8106436754677cbe8c7d47f
+parent of e5f75dc: 1f44d45da86ffbfd03ed718382764ec550b4c27b (main is 1f44d45da86ffbfd03ed718382764ec550b4c27b)
+is e5f75dc an ancestor of candidate: yes; 6c67cad: yes
+paths in e5f75dc outside docs/repositioning/d1-publication/a6a-corrections-review/: 0  inside: 87
+paths in 6c67cad outside docs/: 0  inside docs/: 20
+paths main..6c67cad: total 107, outside docs/ 0
+patch-id e73be0a: 8b03cd0641af1488157f19f417f34362f94460c9
+patch-id e5f75dc: 8b03cd0641af1488157f19f417f34362f94460c9
+== The final A6a review (a6a-corrections-review) ==
+tree of docs/repositioning/d1-publication/a6a-corrections-review at e73be0a: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f  tracked files: 87
+tree of docs/repositioning/d1-publication/a6a-corrections-review at e5f75dc: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f  tracked files: 87
+tree of docs/repositioning/d1-publication/a6a-corrections-review at 6c67cad: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f  tracked files: 87
+tree of docs/repositioning/d1-publication/a6a-corrections-review at HEAD: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f  tracked files: 87
+== Clean extract of the candidate, every review folder's checksums ==
+173-l1-l4-review: 13 files; no checksum file; tree identical to main
+177-178-review: 73 files; evidence/screens.sha256 16/16 (exit 0; paths from /docs/repositioning/d1-publication/177-178-review/); tree identical to main
+a1-c-a1-1-review: 43 files; evidence/SHA256SUMS 41/41 (exit 0; paths from /docs/repositioning/d1-publication/a1-c-a1-1-review/); tree identical to main
+a1-c-a1-2-review: 53 files; evidence/SHA256SUMS 51/51 (exit 0; paths from /docs/repositioning/d1-publication/a1-c-a1-2-review/); tree identical to main
+a1-review: 43 files; evidence/SHA256SUMS 41/41 (exit 0; paths from /docs/repositioning/d1-publication/a1-review/); tree identical to main
+a3-corrections-review: 18 files; evidence/SHA256SUMS 16/16 (exit 0; paths from /docs/repositioning/d1-publication/a3-corrections-review/evidence/); tree identical to main
+a3-review: 34 files; evidence/SHA256SUMS 32/32 (exit 0; paths from /docs/repositioning/d1-publication/a3-review/evidence/); tree identical to main
+a4-corrections-review: 68 files; evidence/SHA256SUMS 66/66 (exit 0; paths from /docs/repositioning/d1-publication/a4-corrections-review/evidence/); tree identical to main
+a4-review: 46 files; evidence/SHA256SUMS 44/44 (exit 0; paths from /docs/repositioning/d1-publication/a4-review/evidence/); tree identical to main
+a4-sf1-review: 49 files; evidence/SHA256SUMS 47/47 (exit 0; paths from /docs/repositioning/d1-publication/a4-sf1-review/evidence/); tree identical to main
+a5-corrections-review: 105 files; SHA256SUMS 104/104 (exit 0; paths from /docs/repositioning/d1-publication/a5-corrections-review/); tree identical to main
+a5-n1-review: 53 files; SHA256SUMS 52/52 (exit 0; paths from /docs/repositioning/d1-publication/a5-n1-review/); tree identical to main
+a5-review: 126 files; SHA256SUMS 125/125 (exit 0; paths from /docs/repositioning/d1-publication/a5-review/); tree identical to main
+a6a-corrections-review: 87 files; SHA256SUMS 86/86 (exit 0; paths from /docs/repositioning/d1-publication/a6a-corrections-review/); tree differs from main (absent-at-main)
+a6a-review: 103 files; SHA256SUMS 102/102 (exit 0; paths from /docs/repositioning/d1-publication/a6a-review/); tree identical to main
+d11a-review: 42 files; no checksum file; tree identical to main
+d11b-review: 24 files; no checksum file; tree identical to main
+d12-review: 18 files; no checksum file; tree identical to main
+d13a-remediation-review: 19 files; no checksum file; tree identical to main
+d13a-review: 21 files; no checksum file; tree identical to main
+f2-composer-acceptance-review: 131 files; evidence/SHA256SUMS 129/129 (exit 0; paths from /docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence/); tree identical to main
+f2-emitter-rc-review: 37 files; evidence/SHA256SUMS 36/36 (exit 0; paths from /docs/repositioning/d1-publication/f2-emitter-rc-review/); tree identical to main
+f2-g1-generator-review: 52 files; evidence/SHA256SUMS 50/50 (exit 0; paths from /docs/repositioning/d1-publication/f2-g1-generator-review/evidence/); tree identical to main
+f2-s1-review: 40 files; evidence/SHA256SUMS 38/38 (exit 0; paths from /docs/repositioning/d1-publication/f2-s1-review/evidence/); tree identical to main
+v1-v3-review: 28 files; no checksum file; tree identical to main
+v4-review: 34 files; no checksum file; tree identical to main
+v41-c5-review: 83 files; no checksum file; tree identical to main
+v5-final-review: 52 files; evidence/SHA256SUMS 49/49 (exit 0; paths from /docs/repositioning/d1-publication/v5-final-review/); tree identical to main
+v5-review: 187 files; no checksum file; tree identical to main
+v6-c1-review: 22 files; evidence/SHA256SUMS 20/20 (exit 0; paths from /docs/repositioning/d1-publication/v6-c1-review/); tree identical to main
+v6-final-review: 93 files; evidence/SHA256SUMS 91/91 (exit 0; paths from /docs/repositioning/d1-publication/v6-final-review/); tree identical to main
+v6b-m1-review: 30 files; evidence/SHA256SUMS 28/28 (exit 0; paths from /docs/repositioning/d1-publication/v6b-m1-review/); tree identical to main
+v6b-review: 99 files; evidence/SHA256SUMS 96/96 (exit 0; paths from /docs/repositioning/d1-publication/v6b-review/); tree identical to main
+review folders: 33; checksum files: 23

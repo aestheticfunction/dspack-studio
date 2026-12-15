@@ -1,0 +1,8 @@
+baseline default artifact (main-identical source): 30 files, build id TDW82FirOqN-iYBq7i6eY
+candidate default artifact (A6.1 head): 30 files, build id jX4NKzpH7_zGfzPdkiN1u
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising build id: False; and the per-build render key: True
+  index.html: equal after normalising build id: False; and the per-build render key: True
+  index.txt: equal after normalising build id: False; and the per-build render key: True
+webpack runtime: _next/static/chunks/webpack-b009adc2ee9eca3e.js

@@ -1,0 +1,66 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/workspace/a6-1-unread.test.ts (6 tests | 3 failed) 1330ms
+   × A6.1 G1: the gallery card of a project whose approvals can't be read > says the record can't be read, never that the approval is withdrawn 12ms
+     → expected { version: { …(11) }, …(3) } to match object { draw: false, state: 'unreadable' }
+(13 matching properties omitted from actual)
+   ✓ A6.1 G1: the gallery card of a project whose approvals can't be read > control: without the fact, a withdrawn version reads as before, and a draft is drawn as before 1ms
+   × A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays 428ms
+     → expected 'This browser cannot keep authorizatio…' not to match /A person has not approved/
+   ✓ A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > control: without `own` (the Sample's callers) the words are as they were 254ms
+   × A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays 329ms
+     → expected 'This browser cannot keep authorizatio…' not to match /A person has not approved/
+   ✓ A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > control: without `own` (the Sample's callers) the words are as they were  304ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-1-unread.test.ts > A6.1 G1: the gallery card of a project whose approvals can't be read > says the record can't be read, never that the approval is withdrawn
+AssertionError: expected { version: { …(11) }, …(3) } to match object { draw: false, state: 'unreadable' }
+(13 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "draw": false,
+-   "state": "unreadable",
++   "state": "withdrawn",
+  }
+
+ ❯ experimental/workspace/a6-1-unread.test.ts:26:18
+     24|   it("says the record can't be read, never that the approval is withdr…
+     25|     const plan = cardPlan(hotelResults(), { withdrawn: true, checksPas…
+     26|     expect(plan).toMatchObject({ draw: false, state: "unreadable" });
+       |                  ^
+     27|     expect(thumbNote(plan.state)).toBe("Not shown: this device’s appro…
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  experimental/workspace/a6-1-unread.test.ts > A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays
+ FAIL  experimental/workspace/a6-1-unread.test.ts > A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays
+AssertionError: expected 'This browser cannot keep authorizatio…' not to match /A person has not approved/
+
+- Expected: 
+/A person has not approved/
+
++ Received: 
+"This browser cannot keep authorization safely (the authorization store could not be opened (test)), so nothing is eligible here. A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it."
+
+ ❯ experimental/workspace/a6-1-unread.test.ts:53:37
+     51|         const texts = e.reasons.map((r) => r.text);
+     52|         expect(e.reasons.some((r) => r.kind === "authority")).toBe(tru…
+     53|         expect(texts.join(" ")).not.toMatch(/A person has not approved…
+       |                                     ^
+     54|         expect(texts.join(" ")).not.toMatch(/withdrawn and restored/);
+     55|         expect(texts).toContain(`Whether a person approved it for A2UI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  17:08:22
+   Duration  2.57s (transform 664ms, setup 0ms, collect 1.00s, tests 1.33s, environment 0ms, prepare 61ms)
+
