@@ -20,15 +20,27 @@ class MemoryStorage {
   full = false;
   /** Accept a write and keep nothing: a write that is lost. */
   lose = false;
+  /** S-1: once a write has been accepted, every read throws (the read-back fails, the write stands). */
+  readsThrowAfterWrite = false;
+  /** S-1: another writer, acting just after this write is accepted and before it is read back. */
+  afterWrite: ((map: Map<string, string>) => void) | null = null;
+  writes = 0;
+  removals = 0;
   getItem(k: string): string | null {
+    if (this.readsThrowAfterWrite && this.writes > 0) throw new DOMException("The operation failed for an unknown transient reason.", "UnknownError");
     return this.map.has(k) ? this.map.get(k)! : null;
   }
   setItem(k: string, v: string): void {
     if (this.full) throw new DOMException("The quota has been exceeded.", "QuotaExceededError");
+    this.writes++;
     if (this.lose) return;
     this.map.set(k, String(v));
+    const other = this.afterWrite;
+    this.afterWrite = null;
+    other?.(this.map);
   }
   removeItem(k: string): void {
+    this.removals++;
     this.map.delete(k);
   }
   get length(): number {
@@ -81,11 +93,11 @@ describe("A6.1 G3: addProjectEntry reports whether the project was listed", () =
     expect(listProjects().map((p) => p.id)).toEqual(["p-1"]);
   });
 
-  it("a write that is accepted but not kept: reported as not listed", () => {
+  it("a write that is accepted but not kept: reported as unconfirmed, not as listed (S-1: formerly not-listed)", () => {
     store.lose = true;
     const r = addProjectEntry(project("p-new"));
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.code).toBe("not-listed");
+    if (!r.ok) expect(r.code).toBe("commit-unconfirmed");
     expect(listProjects()).toEqual([]);
   });
 
@@ -140,6 +152,73 @@ describe("A6.1 G3: addProjectEntry reports whether the project was listed", () =
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.code).toBe("invalid");
     expect(store.map.has(KEY)).toBe(false);
+  });
+});
+
+/**
+ * S-1 (a6-1-review/REVIEW.md, section 6 and finding S-1; probe R3 cases 8, 9b and 9d): once the store has accepted the
+ * write, a read-back that throws or differs cannot tell whether the project is listed. The result says the commit could
+ * not be confirmed; it does not say the project is absent. Nothing is written again, retried, rolled back or removed.
+ */
+describe("A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent", () => {
+  const entries = () => (JSON.parse(store.map.get(KEY) ?? "[]") as Array<{ id: string }>).map((p) => p.id);
+  const unconfirmed = (r: ReturnType<typeof addProjectEntry>) => {
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.code).toBe("commit-unconfirmed");
+    // The reason says what is known: written, not confirmed, possibly listed. It does not assert absence.
+    expect(r.reason).toMatch(/could not be confirmed/);
+    expect(r.reason).toMatch(/may (already )?be listed/);
+    expect(r.reason).not.toMatch(/\bnot listed\b|\bis absent\b|\bwas not (added|listed|written)\b/);
+    // Exactly one write, and nothing taken back.
+    expect(store.writes).toBe(1);
+    expect(store.removals).toBe(0);
+  };
+
+  it("the write is accepted and the read-back throws: unconfirmed, and the project is in fact listed", () => {
+    store.map.set(KEY, JSON.stringify([project("p-1", "One")]));
+    store.readsThrowAfterWrite = true;
+    const r = addProjectEntry(project("p-new"));
+    unconfirmed(r);
+    if (!r.ok) expect(r.reason).toMatch(/could not be read back/);
+    store.readsThrowAfterWrite = false;
+    expect(entries()).toEqual(["p-new", "p-1"]);
+  });
+
+  it("the read-back differs because another writer added a project after this write: unconfirmed, and the project is listed", () => {
+    store.map.set(KEY, JSON.stringify([project("p-1", "One")]));
+    store.afterWrite = (map) => map.set(KEY, JSON.stringify([project("p-other", "Other tab"), ...JSON.parse(map.get(KEY)!)]));
+    const r = addProjectEntry(project("p-new"));
+    unconfirmed(r);
+    expect(entries()).toEqual(["p-other", "p-new", "p-1"]);
+    expect(listProjects().map((p) => p.id)).toContain("p-new");
+  });
+
+  it("the read-back differs because another writer overwrote the list from an older copy: unconfirmed, and the project is not listed", () => {
+    store.map.set(KEY, JSON.stringify([project("p-1", "One")]));
+    store.afterWrite = (map) => map.set(KEY, JSON.stringify([project("p-other", "Other tab"), project("p-1", "One")]));
+    const r = addProjectEntry(project("p-new"));
+    unconfirmed(r);
+    expect(entries()).toEqual(["p-other", "p-1"]);
+  });
+
+  it("the store returns the same list in different bytes: unconfirmed, and the project is listed", () => {
+    store.afterWrite = (map) => map.set(KEY, JSON.stringify(JSON.parse(map.get(KEY)!), null, 1));
+    const r = addProjectEntry(project("p-new"));
+    unconfirmed(r);
+    expect(entries()).toEqual(["p-new"]);
+  });
+
+  it("the codes keep their meaning: ok is a write read back as written; the definite failures write nothing", () => {
+    expect(addProjectEntry(project("p-a")).ok).toBe(true);
+    expect(store.writes).toBe(1);
+    const dup = addProjectEntry(project("p-a"));
+    if (!dup.ok) expect(dup.code).toBe("duplicate");
+    store.full = true;
+    const full = addProjectEntry(project("p-b"));
+    if (!full.ok) expect(full.code).toBe("not-written");
+    expect(store.writes).toBe(1);
+    expect(entries()).toEqual(["p-a"]);
   });
 });
 

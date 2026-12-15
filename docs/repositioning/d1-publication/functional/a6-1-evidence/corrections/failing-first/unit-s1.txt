@@ -1,0 +1,121 @@
+S-1 failing first: apps/composer/app/project-registry.test.ts (one assertion adapted, five tests added) against the unchanged source of the reviewed candidate 0fe84d9.
+Command: cd apps/composer && vitest run app/project-registry.test.ts
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ app/project-registry.test.ts (16 tests | 5 failed) 29ms
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > an ordinary write: listed, read back, and reported as such 3ms
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > keeps every existing entry exactly as stored, one this build does not understand included 1ms
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > a full store: reported as not written, and nothing is listed 1ms
+   × A6.1 G3: addProjectEntry reports whether the project was listed > a write that is accepted but not kept: reported as unconfirmed, not as listed (S-1: formerly not-listed) 14ms
+     → expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > storage that cannot be used: reported as unavailable 0ms
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > a list it cannot read is never overwritten: not JSON, or not a list 2ms
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > a list whose reading throws is reported as unavailable, and nothing is written 0ms
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > a duplicate id is refused, and the existing entry is unchanged 0ms
+   ✓ A6.1 G3: addProjectEntry reports whether the project was listed > an entry the list could not hold is refused before anything is written 0ms
+   × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the write is accepted and the read-back throws: unconfirmed, and the project is in fact listed 1ms
+     → expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+   × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer added a project after this write: unconfirmed, and the project is listed 1ms
+     → expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+   × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer overwrote the list from an older copy: unconfirmed, and the project is not listed 1ms
+     → expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+   × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the store returns the same list in different bytes: unconfirmed, and the project is listed 1ms
+     → expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+   ✓ A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the codes keep their meaning: ok is a write read back as written; the definite failures write nothing 0ms
+   ✓ A6.1 G3: the module reads the list projects.ts reads > an entry it adds is listed by projects.ts, and an entry projects.ts lists is a duplicate to it 1ms
+   ✓ A6.1 G3: what A6.1 leaves in place (characterization, not changed) > createProject still returns a project when its registry write fails (W2): the import path is not moved to addProjectEntry before A6.3 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > a write that is accepted but not kept: reported as unconfirmed, not as listed (S-1: formerly not-listed)
+AssertionError: expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+
+Expected: "commit-unconfirmed"
+Received: "not-listed"
+
+ ❯ app/project-registry.test.ts:100:31
+     98|     const r = addProjectEntry(project("p-new"));
+     99|     expect(r.ok).toBe(false);
+    100|     if (!r.ok) expect(r.code).toBe("commit-unconfirmed");
+       |                               ^
+    101|     expect(listProjects()).toEqual([]);
+    102|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the write is accepted and the read-back throws: unconfirmed, and the project is in fact listed
+AssertionError: expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+
+Expected: "commit-unconfirmed"
+Received: "not-listed"
+
+ ❯ unconfirmed app/project-registry.test.ts:168:20
+    166|     expect(r.ok).toBe(false);
+    167|     if (r.ok) return;
+    168|     expect(r.code).toBe("commit-unconfirmed");
+       |                    ^
+    169|     // The reason says what is known: written, not confirmed, possibly…
+    170|     expect(r.reason).toMatch(/could not be confirmed/);
+ ❯ app/project-registry.test.ts:182:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer added a project after this write: unconfirmed, and the project is listed
+AssertionError: expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+
+Expected: "commit-unconfirmed"
+Received: "not-listed"
+
+ ❯ unconfirmed app/project-registry.test.ts:168:20
+    166|     expect(r.ok).toBe(false);
+    167|     if (r.ok) return;
+    168|     expect(r.code).toBe("commit-unconfirmed");
+       |                    ^
+    169|     // The reason says what is known: written, not confirmed, possibly…
+    170|     expect(r.reason).toMatch(/could not be confirmed/);
+ ❯ app/project-registry.test.ts:192:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer overwrote the list from an older copy: unconfirmed, and the project is not listed
+AssertionError: expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+
+Expected: "commit-unconfirmed"
+Received: "not-listed"
+
+ ❯ unconfirmed app/project-registry.test.ts:168:20
+    166|     expect(r.ok).toBe(false);
+    167|     if (r.ok) return;
+    168|     expect(r.code).toBe("commit-unconfirmed");
+       |                    ^
+    169|     // The reason says what is known: written, not confirmed, possibly…
+    170|     expect(r.reason).toMatch(/could not be confirmed/);
+ ❯ app/project-registry.test.ts:201:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the store returns the same list in different bytes: unconfirmed, and the project is listed
+AssertionError: expected 'not-listed' to be 'commit-unconfirmed' // Object.is equality
+
+Expected: "commit-unconfirmed"
+Received: "not-listed"
+
+ ❯ unconfirmed app/project-registry.test.ts:168:20
+    166|     expect(r.ok).toBe(false);
+    167|     if (r.ok) return;
+    168|     expect(r.code).toBe("commit-unconfirmed");
+       |                    ^
+    169|     // The reason says what is known: written, not confirmed, possibly…
+    170|     expect(r.reason).toMatch(/could not be confirmed/);
+ ❯ app/project-registry.test.ts:208:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 11 passed (16)
+   Start at  21:45:47
+   Duration  602ms (transform 223ms, setup 0ms, collect 341ms, tests 29ms, environment 0ms, prepare 58ms)
+
