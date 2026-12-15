@@ -595,7 +595,18 @@ probe also saved its own pair at each phone width: [reproduction/](a6a-evidence/
 | Composer experimental, the specs that import or export projects | **110 passed**, none failed or flaky. They are `composer-a6a-experimental`, `composer-blocks-provenance`, `composer-blocks`, `composer-beta`, `composer-v4`, `composer-v5-journeys` and `composer-v6a` ([after/suite-composer-experimental-import-export.txt](a6a-evidence/s1/after/suite-composer-experimental-import-export.txt)). The whole experimental suite is CI's |
 | Local-only demonstration (`playwright.composer-local.config.ts`) | **59 passed**, as at the reviewed candidate, none failed or flaky. Finished after `6749298` was made, on the same code ([after/suite-composer-local.txt](a6a-evidence/s1/after/suite-composer-local.txt)) |
 
-**Exact-head CI**: read from the logs of this commit's run and recorded in the documentation-only commit that follows it.
+**Exact-head CI.** Draft pull request #192 at **`6749298`**, the corrected candidate: the correction `0caeb3b` and its
+records. Run **49532327810**, read from the job logs
+([a6a-evidence/s1/ci/](a6a-evidence/s1/ci/)):
+
+| Job | Outcome |
+|---|---|
+| `test` | **Success**, every step; no failed, flaky or did-not-run line in the log. **Units:** composer-core 1,104; Composer 1,517 (92 files); authority 421 (3 skipped); block-bench 305; shadcn renderers 107; agent 66; every other package passes; typecheck clean. **S3 interop:** the independent agent, 2 A2UI versions, 8 journeys, 190 of 190 checks. **Browser:** web 109 (4 skipped); **smoke and product 131** (the reviewed 126 and the 5 new); agent mode 90; **experimental 932 (5 skipped)** (the reviewed 931 and the 1 new guard), at A2UI 0.9.1 and 1.0; local-only 59; against the real agent 10. **Isolation:** "check-default-artifact: 30 files clean of 123 markers"; "out-local carries all 4 runner markers; out-experimental carries none". **V5 budget:** strip 1.02 (limit 1.35); **Overview 1.73** (limit 2.1), its counts exactly as recorded. That is above the 1.40 to 1.70 watch range and below its limit. The figure moves between runners: 1.65 at the reviewed head, and 1.59 to 1.77 across A5's runs. A6a's correction touches the default build's import notice, which this measure does not exercise. The watch is kept, nothing recalibrated, and the run was not repeated for a better figure |
+| `protocol-p0` | **Success, "baseline unchanged".** Its known upstream rows remain and are not regressions: spec-runner conformance 66 pass and 33 fail (diagnostic 14 pass, 32 fail); python-a2ui-core 35 pass, 17 fail, 8 n/a; the other suites pass with controls ok. **The S3 validators**, controls ok: MCP 146 pass (1 n/a); A2UI 166 pass; AG-UI 128 pass |
+| `production-hosted-ai-off` | **Skipped**, by design on a pull request. Skipped is not passed |
+| Workers Builds | **Success**: build `ccb4ea04` uploaded version `c96ca80d` under the branch's alias, and did not deploy it. Production still serves A5's version `a38036ec` at 100% (deployment `3b60f0df`), read from the Worker's deployments after the run |
+
+Each commit after `6749298` changes only `docs/`. Its own exact-head CI is reported on the pull request.
 
 ### 15.9 The review's observations and qualifications, retained
 
@@ -638,7 +649,7 @@ real iOS, VoiceOver); the Overview performance watch; and every deferral in sect
 
 ## 16. The targeted review-ready checkpoint
 
-S1 is corrected, on draft pull request #192 from `claude/gallant-archimedes-shjhtg`. The next independent review is to
+S1 is corrected, verified locally and green in exact-head CI at `6749298` (run 49532327810), on draft pull request #192 from `claude/gallant-archimedes-shjhtg`. The next independent review is to
 accept S1 and its immediate regression boundary only:
 - the counter and the step (section 15.4);
 - the five default tests and the experimental guard (section 15.5);
