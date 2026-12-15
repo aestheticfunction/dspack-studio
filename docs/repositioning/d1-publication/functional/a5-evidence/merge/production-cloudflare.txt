@@ -1,0 +1,49 @@
+Read-only Cloudflare account listing after #191's merge (4e63493; GET requests only; nothing changed).
+
+The API answered only "Please wait and consider throttling your request speed" (code 971) before the merge and for
+some time after it, so production immediately before the merge is read from the deployment history below: deployment
+c55b9003 (2026-12-14T05:01:56Z) served A4's version 72489375 at 100% until the merge's deployment.
+
+The Workers Builds check on 4e63493 (check run 152160707551, build 6e6a8620-486e-462c-a579-f0cd47fb0156, success) names
+Version ID a38036ec-e614-4eee-92a1-bdfeaf368e1f, the version the newest deployment serves at 100%.
+
+Composer Worker deployments (newest first):
+  3b60f0df-8f87-44b7-95b1-d4aecf054729  2026-12-15T00:48:05Z  version a38036ec-e614-4eee-92a1-bdfeaf368e1f at 100%  (A5)
+  c55b9003-ab9d-467c-a284-9221e3979938  2026-12-14T05:01:56Z  version 72489375-ccf6-46e2-9c5f-2ccf7965f017 at 100%  (A4)
+  85d27703-d8a8-4d5f-ac53-965276d1049b  2026-12-13T15:46:06Z  version 6a568c80-0235-488b-b5be-63d5000c6d61 at 100%  (A3)
+  b683dca9-7d50-4ed1-8e92-10ed0b45d997  2026-12-13T03:05:43Z  version d3579040-6ead-4dd8-ae61-2069199b1b02 at 100%  (F2)
+The merge was made at 2026-12-15T00:45:58Z; the deployment followed 2 minutes later, from the existing integration.
+Nothing was deployed by hand and no Cloudflare setting was changed.
+
+Worker scripts: af-site, dspack-studio, dspack-studio-composer, regular-superhero
+D1 databases: none
+Durable Object namespaces: af-site (P5Accounting) only
+Workers routes (zone aesthetic-function.com): none
+Custom domains: composer.aesthetic-function.com -> dspack-studio-composer (production); aesthetic-function.com, www and
+  * -> af-site; studio.aesthetic-function.com -> dspack-studio; regularsuperhero.com and www -> regular-superhero.
+  As at A4's closure.
+
+Active version a38036ec (created 2026-12-15T00:48:04Z, annotation workers/triggered_by: version_upload), compared with
+the previous active version 72489375 (A4's), field by field:
+  bindings, identical: AI (ai), ASSETS (assets), BETA_OPERATOR_LOG (plain_text, "off"), HOSTED_AI (plain_text, "off"),
+    PROPOSE_RATE_LIMIT (ratelimit)
+  identical: script (handlers), script runtime, compatibility date and flags
+#191 changes no Wrangler configuration (wrangler*.jsonc last changed 2026-11-28), workflow, header or redirect file.
+
+Newest uploaded versions: a38036ec (the merge, deployed); 582d4ce5 and d7b95d7c (alias claude-zealous-cori-db01w0, the
+review branch's previews); 60db6100, ab8bf74f and 29b8fedf (alias claude-zealous-newton-5ctvpm, this branch's
+previews). A branch build uploads a version and does not deploy it.
+The exhibits Worker (dspack-studio): newest deployment e41c206e, 2026-08-04T20:18:39Z; nothing deployed to it.
+Workflows: deploy-composer-experimental.yml last ran 2026-10-18 (workflow_dispatch) and did not run for this merge;
+deploy-exhibit.yml last ran 2026-08-04; deploy-composer.yml has no runs.
+
+Hosted AI on main (CI): production-hosted-ai-off (check run 152159582463, 00:46:06Z to 00:56:02Z, success):
+  verify-hosted-ai-off.mjs --public-only --watch 600: 20 rounds, 40 "ok" lines spanning the 00:48:05Z deployment:
+  GET /api/models ["scripted"] (20); POST /api/propose 503 "unavailable" (20); "Hosted generation is off."
+
+The repository's verifier, run here after the merge's deployment (config and public checks; NODE_USE_ENV_PROXY=1):
+ok   active (100%) a38036ec-e614-4eee-92a1-bdfeaf368e1f: HOSTED_AI "off"
+ok   latest upload a38036ec-e614-4eee-92a1-bdfeaf368e1f is the active version
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.

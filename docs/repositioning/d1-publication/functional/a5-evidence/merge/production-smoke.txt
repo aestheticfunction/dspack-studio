@@ -1,0 +1,71 @@
+Production smoke after #191's merge: the repository's composer-prod-smoke.spec.ts against https://composer.aesthetic-function.com
+(version a38036ec), from a scratch config (not committed) that differs from playwright.composer-production.config.ts only
+in the browser's path and in running the rendering specs alongside (production-rendering.txt). Retries 1, as configured.
+Hosted turns are stubbed in the browser; no model is called.
+
+Result: 31 of 32. The one failure is the clean-load test, the environmental exception recorded at A3's and A4's closures:
+this session's proxy refused the Cloudflare analytics beacon (static.cloudflareinsights.com: 20 connections refused with
+HTTP 403 during the run), logged as "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED", in both attempts and as
+the only unexpected entry. This time Chromium's favicon 404 message did not appear among them (production still answers
+/favicon.ico with 404; Composer has never shipped a favicon). A5 changes no page head, header or asset.
+
+  ✘   2 [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean (1.3s)
+  ✘   3 [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean (retry #1) (945ms)
+  ✓   5 [smoke] › e2e/composer-prod-smoke.spec.ts:70:1 › create a named project from shadcn, then goal-first BUILD renders a governed surface (1.7s)
+  ✓   7 [smoke] › e2e/composer-prod-smoke.spec.ts:86:1 › every turn states what it cost: scripted makes no model call; a failed hosted turn still shows its tokens (1.8s)
+  ✓   9 [smoke] › e2e/composer-prod-smoke.spec.ts:135:1 › a hosted flow plan that falls back to the deterministic outline says so, and never claims no model call (1.3s)
+  ✓  11 [smoke] › e2e/composer-prod-smoke.spec.ts:165:1 › the saved project appears on the hub and reopens (1.8s)
+  ✓  13 [smoke] › e2e/composer-prod-smoke.spec.ts:176:1 › a project exports to a portable file and imports back, ready to keep building (1.8s)
+  ✓  15 [smoke] › e2e/composer-prod-smoke.spec.ts:204:1 › a built surface becomes first-class project content: accept → Preview default → Surfaces → reload → export (3.4s)
+  ✓  19 [smoke] › e2e/composer-prod-smoke.spec.ts:255:1 › a fresh project's Preview is honest: no project surfaces yet, references labeled as references (2.3s)
+  ✓  21 [smoke] › e2e/composer-prod-smoke.spec.ts:271:1 › first run: the project previews as ITSELF, the user's work leads with a human label, and Flows is one click away (2.2s)
+  ✓  23 [smoke] › e2e/composer-prod-smoke.spec.ts:328:1 › a demo replay names what it replays, adds no duplicate, and a scripted edit of it is saved under that sample (2.0s)
+  ✓  25 [smoke] › e2e/composer-prod-smoke.spec.ts:401:1 › a model's refinement of a demo replay keeps the replay ancestry, is not called a replay, and never records the typed request (1.9s)
+  ✓  27 [smoke] › e2e/composer-prod-smoke.spec.ts:437:1 › a generated build is titled and saved under the request that produced it (1.7s)
+  ✓  29 [smoke] › e2e/composer-prod-smoke.spec.ts:461:1 › with only the scripted twin, the hub and Build say generation is unavailable before anyone types (1.5s)
+  ✓  31 [smoke] › e2e/composer-prod-smoke.spec.ts:495:1 › a passing hosted build separates rule checks from doing what was asked, and no availability warning shows (1.7s)
+  ✓  33 [smoke] › e2e/composer-prod-smoke.spec.ts:530:1 › every working view has one h1, the navigation marks the current view, and a skip link reaches the content (2.5s)
+  ✓  35 [smoke] › e2e/composer-prod-smoke.spec.ts:573:1 › Checks does not scroll the page sideways at 390 px (1.1s)
+  ✓  37 [smoke] › e2e/composer-prod-smoke.spec.ts:588:1 › Checks: distinct region names, a tab stop only where it scrolls, and no axe violations (3.2s)
+  ✓  39 [smoke] › e2e/composer-prod-smoke.spec.ts:615:1 › Examples are teaching material: separate section, ephemeral read-only workspace, duplicate to keep (2.1s)
+  ✓  41 [smoke] › e2e/composer-prod-smoke.spec.ts:643:1 › project lifecycle: rename, duplicate, switch, and remove — as first-class objects (1.6s)
+  ✓  43 [smoke] › e2e/composer-prod-smoke.spec.ts:680:1 › design-system neutrality: Astryx traverses the SAME product with its own vocabulary (1.6s)
+  ✓  45 [smoke] › e2e/composer-prod-smoke.spec.ts:694:1 › Settings states provider options honestly and the appearance control applies (1.3s)
+  ✓  46 [smoke] › e2e/composer-prod-smoke.spec.ts:719:1 › with no agent running, Local AI is honestly unavailable rather than a dead-looking form (857ms)
+  ✓  48 [smoke] › e2e/composer-prod-smoke.spec.ts:744:1 › flows: create, walk, advance, persist, and round-trip through export/import (5.7s)
+  ✓  51 [smoke] › e2e/composer-prod-smoke.spec.ts:854:1 › build a flow: plan deterministically, edit the plan, create the pending flow, build steps, walk it (P4 Phase C) (2.5s)
+  ✓  54 [smoke] › e2e/composer-prod-smoke.spec.ts:920:1 › client traffic carries no private hosts, local paths, or key material (1.6s)
+  ✓  55 [smoke] › e2e/composer-prod-smoke.spec.ts:943:1 › a seeded experimental preference changes nothing in the default build: no block row, no Settings section, today's plan request (1.3s)
+  ✓  57 [smoke] › e2e/composer-prod-smoke.spec.ts:982:1 › the Catalog export is today's: the catalog and each surface's messages, and no action manifest, even with the experimental preference seeded (2.8s)
+  ✓  59 [smoke] › e2e/composer-prod-smoke.spec.ts:1007:1 › a default build ignores and drops block provenance: an imported file's provenance is never stored, and no Blocks catalog or provenance line appears (1.7s)
+  ✓  61 [smoke] › e2e/composer-prod-smoke.spec.ts:1039:1 › the default build has no beta receipt and no diagnostics export, and its hosted requests name no operation (1.8s)
+  ✓  63 [smoke] › e2e/composer-prod-smoke.spec.ts:1073:1 › the default build ships no interface-block code (docs/BLOCKS.md: blocks stay out of default builds) (117ms)
+  ✓  64 [smoke] › e2e/composer-prod-smoke.spec.ts:1107:3 › an unbound astryx text field keeps what is typed and dispatches nothing (1.5s)
+  ✓  65 [smoke] › e2e/composer-prod-smoke.spec.ts:1107:3 › an unbound shadcn text field keeps what is typed and dispatches nothing (1.3s)
+  1) [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean 
+  1 failed
+    [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean 
+  85 passed (1.7m)
+
+  1) [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    + ]
+
+      64 |   await expect(page.getByTestId("projects-empty")).toBeVisible();
+      65 |
+    > 66 |   expect(consoleErrors.filter((e) => !expected(e))).toEqual([]);
+         |                                                     ^
+      67 |   expect(failed.filter((f) => !expected(f))).toEqual([]);
+      68 | });
+      69 |
+        at /home/user/dspack-studio/e2e/composer-prod-smoke.spec.ts:66:53
+
+    Error Context: test-results/composer-prod-smoke-first--4d671-ects-hub-and-it-loads-clean-smoke/error-context.md
