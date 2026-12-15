@@ -3560,7 +3560,8 @@ export function LibraryWorkspace({
           )}
           {(ready.loaded.stored.status.drafts === "malformed" || ready.loaded.stored.status.versions === "malformed" || ready.loaded.stored.status.drafts === "incompatible" || ready.loaded.stored.status.versions === "incompatible") && (
             <p className="cl-notice cl-notice--warn" data-testid="authoring-storage-note">
-              Drafts or approvals saved on this device could not be read, so they are not shown. They are kept as they are.
+              {/* A6.1 (G1): in a project the versions record holds finalized versions, not approvals. */}
+              Drafts or {isSample ? "approvals" : "finalized versions"} saved on this device could not be read, so they are not shown. They are kept as they are.
             </p>
           )}
           {/* V4.0 (C3): no authoring foot; the toolbar owns the status, Run checks and Approve. On a phone the inspector
