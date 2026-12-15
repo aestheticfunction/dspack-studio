@@ -1,11 +1,24 @@
 /**
  * A6.1 (G3; docs/repositioning/d1-publication/functional/A6.1.md; A6-ARCHITECTURE.md, W2 and M7): add one project to
- * the project list, and say truthfully whether it is listed.
+ * the project list, and say truthfully what is known of the write.
  *
  * Unlike createProject (projects.ts), whose write is a convenience that may fail silently, this reports success only
  * when the list was written and reads back exactly as written. It never overwrites a list it cannot read, keeps every
  * existing entry exactly as stored (one this build does not understand included, in its place), and refuses an id
  * already listed.
+ *
+ * Three outcomes (S-1, a6-1-review/REVIEW.md):
+ * - Nothing was written: `unavailable`, `invalid`, `unreadable`, `duplicate` (before the write) and `not-written` (the
+ *   store refused the write).
+ * - Written and confirmed: `ok`, the list read back exactly as written.
+ * - Written, not confirmed: `commit-unconfirmed`. The store accepted the write, but the read-back threw or differed (a
+ *   write the store did not keep, another writer between the write and the read-back, or the same list in other
+ *   bytes). The project may be listed or not; this result says neither. Nothing is written again, retried, rolled back
+ *   or removed.
+ *
+ * For A6.3, its first caller (a prerequisite, not implemented here): an unconfirmed commit never by itself authorizes
+ * deleting staged project content. The caller establishes the registry's current state by project id, accounts for
+ * concurrent writers, and defines a safe recovery for a state that stays unreadable.
  *
  * Nothing imports this module yet: the import paths keep createProject until a later increment is authorized (A6.3).
  * It is a module of its own, not an export of projects.ts, so that neither build's module graph changes until then
@@ -42,7 +55,9 @@ function holdable(p: unknown): p is StoredProject {
 
 export type AddProjectResult =
   | { ok: true; project: StoredProject }
-  | { ok: false; code: "unavailable" | "unreadable" | "invalid" | "duplicate" | "not-written" | "not-listed"; reason: string };
+  | { ok: false; code: "unavailable" | "unreadable" | "invalid" | "duplicate" | "not-written"; reason: string }
+  /** Written, but not confirmed: the project may be listed or not (S-1). Never read as absent. */
+  | { ok: false; code: "commit-unconfirmed"; reason: string };
 
 export function addProjectEntry(project: StoredProject): AddProjectResult {
   const s = storage();
@@ -78,9 +93,9 @@ export function addProjectEntry(project: StoredProject): AddProjectResult {
   try {
     back = s.getItem(KEY);
   } catch (e) {
-    return { ok: false, code: "not-listed", reason: `the project list could not be read back (${errorText(e)})` };
+    return { ok: false, code: "commit-unconfirmed", reason: `the project list was written but could not be read back (${errorText(e)}), so the write could not be confirmed: the project may be listed` };
   }
-  if (back !== next) return { ok: false, code: "not-listed", reason: "the project list did not read back as written" };
+  if (back !== next) return { ok: false, code: "commit-unconfirmed", reason: "the project list was written but read back differently, so the write could not be confirmed: the project may be listed" };
   return { ok: true, project };
 }
 

@@ -156,8 +156,18 @@ export const unopenedOf = (loaded: Pick<LoadedLibrary, "stored">): { drafts: rea
 /** A6.1 (G2): the drafts record to write: every stored draft this build cannot open, as stored, then `drafts`. */
 export const draftsToStore = (loaded: Pick<LoadedLibrary, "stored">, drafts: readonly CompositionDefinition[]): CompositionDefinition[] => [...unopenedOf(loaded).drafts, ...drafts];
 
-/** A6.1 (G2): the approved list of the versions record to write: every stored version this build cannot open, then `approved`. */
-export const approvedToStore = (loaded: Pick<LoadedLibrary, "stored">, approved: readonly CompositionDefinition[]): CompositionDefinition[] => [...unopenedOf(loaded).approved, ...approved];
+/**
+ * A6.1 (G2): the approved list of the versions record to write: every stored version this build cannot open, then
+ * `approved`. F-1: an approval re-reads the record, kept versions included, and that list becomes the session's
+ * `stored.approved`; so a kept version may already be in `approved`. One there with identical content is the same
+ * definition and is not written again. A differing definition at the same id and version is never taken for it: both
+ * are written, as stored, and the loader's rules decide what a later build makes of them. Copies a record already held
+ * stay as they were; nothing here repairs a record.
+ */
+export function approvedToStore(loaded: Pick<LoadedLibrary, "stored">, approved: readonly CompositionDefinition[]): CompositionDefinition[] {
+  const listed = new Set(approved.map((c) => JSON.stringify(c)));
+  return [...unopenedOf(loaded).approved.filter((c) => !listed.has(JSON.stringify(c))), ...approved];
+}
 
 /**
  * A6.1 (G2): every composition id this context holds: each the library shows, and each held only by a stored definition
