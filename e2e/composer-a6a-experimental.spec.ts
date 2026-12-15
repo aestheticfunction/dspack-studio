@@ -195,4 +195,23 @@ test.describe("A6a: the experimental build's reader", () => {
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(24);
     }
   });
+
+  test("imported at a phone's width from the start, the warning is on screen once Build opens", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await start(page);
+    for (const [width, height] of [
+      [390, 844],
+      [320, 640],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      await toProjects(page);
+      const name = `Phone copy ${width}`;
+      await importThroughChooser(page, asUpload(name, projectFile(name, { compositions: section([ITEM]) })));
+      await expect(page.getByTestId("notice-import-warning-text")).toHaveText(WARNING(name));
+      await expect(warning(page)).toBeInViewport({ ratio: 1 });
+      await fitsWidth(page, "notice-import-warning");
+    }
+  });
 });

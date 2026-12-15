@@ -194,4 +194,24 @@ test.describe("A6a: the default build's reader", () => {
       await fitsWidth(page, "notice");
     }
   });
+
+  test("at a phone's width, where Import sits below the fold, the notice is on screen once Build opens", async ({ page }) => {
+    // Build opens where the Projects page was scrolled to, and on a phone the Import button is below the fold, so the
+    // notice at the top of the page would be above the screen. A disclosure the designer cannot see has not been made.
+    for (const [width, height] of [
+      [390, 844],
+      [320, 640],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await toProjects(page);
+      const name = `Phone copy ${width}`;
+      await importThroughChooser(page, asUpload(name, projectFile(name, { compositions: section([ITEM]) })));
+      await expect(notice(page)).toHaveText(OPENED_WITHOUT(name));
+      await expect(notice(page)).toBeInViewport({ ratio: 1 });
+      await fitsWidth(page, "notice");
+      // A status still: bringing it into view moves the page, not focus.
+      expect(await page.evaluate(() => !!document.activeElement?.closest('[data-testid="notice"]'))).toBe(false);
+    }
+  });
 });
