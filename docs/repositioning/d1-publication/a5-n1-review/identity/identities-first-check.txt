@@ -1,0 +1,49 @@
+Mon Dec 14 23:30:54 UTC 2026
+PR #191: state=open draft=true merged=false head=4c1f2d9541c63a98a0b780dd565058ab17ab14d8 head_ref=claude/zealous-newton-5ctvpm base=caae8dee134c3c8217b68485177b2aeeeb6dcba2 base_ref=main mergeable_state=clean
+remote claude/zealous-newton-5ctvpm: 4c1f2d9541c63a98a0b780dd565058ab17ab14d8
+remote main: caae8dee134c3c8217b68485177b2aeeeb6dcba2
+remote claude/zealous-cori-db01w0: 2fcc96dfba0963bd51bdf3fe2e36b04a5cc37443
+4c1f2d9 resolves to 4c1f2d9541c63a98a0b780dd565058ab17ab14d8
+f89ab9e resolves to f89ab9e803169cb0d743a0f7a3bf406a63109391
+2fcc96d resolves to 2fcc96dfba0963bd51bdf3fe2e36b04a5cc37443
+1339869 resolves to 1339869358b4b741206b5569800a1e669a9008b5
+af7e781 resolves to af7e781623f11bc0c29cc3350b0799a2cbe78b7e
+7461c16 resolves to 7461c16a906e988e07818b6627e3844410105237
+Commits f89ab9e..4c1f2d9:
+  4c1f2d9541c63a98a0b780dd565058ab17ab14d8 docs(a5): CI for the N1 correction, read from the logs
+  e73a543a9d17f1f0d22dd88b24dda50740dc9bb2 docs(a5): N1's disposition, evidence, regression and retained observations
+  7461c16a906e988e07818b6627e3844410105237 fix(a5): N1, a showing's own refusal or failure sets pending evaluations aside
+  af7e781623f11bc0c29cc3350b0799a2cbe78b7e test(a5): failing-first coverage for N1, a showing's refusal or failure undone by an older evaluation
+  1339869358b4b741206b5569800a1e669a9008b5 docs(a5-corrections-review): preserve the targeted independent acceptance of the A5 corrections, unedited
+f89ab9e ancestor of 4c1f2d9: yes
+merge-base(main, 4c1f2d9): caae8dee134c3c8217b68485177b2aeeeb6dcba2
+CI run 49403288757: head_sha=4c1f2d9541c63a98a0b780dd565058ab17ab14d8 branch=claude/zealous-newton-5ctvpm event=pull_request completed/success attempt=1
+  job 152058646646 test: success
+  job 152058647106 protocol-p0: success
+  job 152058648815 production-hosted-ai-off: skipped
+Runs for the head:
+  run 49403288757 ci pull_request attempt=1 completed/success
+Toolchain declared at 4c1f2d9:
+  apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+  apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+Resolved in the lockfile:
+    '@aestheticfunction/dspack-emit@0.10.0':
+    '@aestheticfunction/dspack-emit@0.7.0':
+    '@aestheticfunction/dspack-gen@0.6.0':
+    '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+    '@aestheticfunction/dspack-gen@0.7.1':
+    '@aestheticfunction/dspack-gen@0.7.1(zod@3.25.76)':
+    '@aestheticfunction/dspack-gen@0.7.1(zod@4.4.3)':
+lockfile diff caae8de..4c1f2d9: 0 lines; packages/: 0 lines

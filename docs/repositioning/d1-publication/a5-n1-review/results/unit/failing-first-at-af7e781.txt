@@ -1,0 +1,110 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/061037598912/scratchpad/wt-ff1/apps/composer
+
+stderr | experimental/workspace/simulation-lifecycle.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ❯ experimental/workspace/simulation-lifecycle.test.ts (21 tests | 3 failed) 7747ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 1. A's showing completes after B was chosen and drawn: it is set aside; B's surface, words and announcement stay  507ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 2. A's showing completes after B was authorized but before B was drawn: set aside, and B's pending showing is still pending  336ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 5. an older evaluation completing after a newer one changes nothing: the newer refusal and its reason stay (finding S1)  451ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 11. arrowing quickly to B and back to A: B's late answers change nothing, and A is shown once more for its new choosing  460ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > 3. a showing authorized before a withdrawal and delivered after it is never drawn; the refusal stays  393ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > 4. withdrawn and restored while a showing is pending: the earlier result is not revived, and the restoration still needs a re-check here  454ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > an authority change while a showing is pending sets that showing aside, says so, and lets it be shown again  391ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 6. the authority cannot be read while checking: its standing is unknown, nothing is drawn, and checking again recovers  327ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 7. the authority cannot be read while showing: the showing ends, the earlier surface is not left as if its standing were known, and retrying recovers  338ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 8. an older showing's failure delivered during a newer, successful showing changes nothing  357ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 9. an older showing delivered while a newer one is pending leaves the newer one pending  332ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 10. data changed while its showing is pending: the surface is the earlier data's, said to be, and a press on it says so 276ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > an action is explained against the drawn surface's own definition, only while it may be shown 224ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 12. leaving while a showing is pending: nothing is delivered to the closed simulation 286ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 13. a new simulation (an A2UI switch remounts it) is untouched by the earlier one's pending work  351ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 17 (O1). the lifecycle asks the authority only when chosen, revised or retried: no evaluation of its own otherwise 210ms
+   × A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing 381ms
+     → expected { kind: 'ok' } to deeply equal { kind: 'refused', refusal: { …(3) } }
+   × A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown 397ms
+     → expected { kind: 'ok' } to deeply equal { kind: 'unreadable', …(1) }
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 3. a stale showing's failure, delivered while a newer evaluation is pending, does not set that evaluation aside  442ms
+   × A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path 436ms
+     → expected 'ok' to be 'unreadable' // Object.is equality
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 5. control: the governed host's ordinary expansion refusal is not an authorization refusal; a pending evaluation still applies  392ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing
+AssertionError: expected { kind: 'ok' } to deeply equal { kind: 'refused', refusal: { …(3) } }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "kind": "refused",[39m
+[32m-   "refusal": {[39m
+[32m-     "code": "ineligible",[39m
+[32m-     "reason": "Open slots v1 is not eligible for agents now",[39m
+[32m-     "reasons": [[39m
+[32m-       {[39m
+[32m-         "kind": "withdrawn",[39m
+[32m-         "text": "Its approval is withdrawn on this device.",[39m
+[32m-       },[39m
+[32m-     ],[39m
+[32m-   },[39m
+[31m+   "kind": "ok",[39m
+[2m  }[22m
+
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:513:33
+    511|     await h.release("discover");
+    512|     await h.release("authorizeReference");
+    513|     expect(life.state.standing).toEqual(refused.standing);
+       |                                 ^
+    514|     expect(JSON.stringify(life.state.standing)).toContain("withdrawn");
+    515|     expect(drawn(life.state)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown
+AssertionError: expected { kind: 'ok' } to deeply equal { kind: 'unreadable', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "during": "showing",[39m
+[32m-   "kind": "unreadable",[39m
+[31m+   "kind": "ok",[39m
+[2m  }[22m
+
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:540:33
+    538|     await h.release("discover");
+    539|     await h.release("authorizeReference");
+    540|     expect(life.state.standing).toEqual({ kind: "unreadable", during: …
+       |                                 ^
+    541|     expect(drawn(life.state)).toBeNull();
+    542|     expect(life.state.showing).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path
+AssertionError: expected 'ok' to be 'unreadable' // Object.is equality
+
+Expected: [32m"unreadable"[39m
+Received: [31m"ok"[39m
+
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:591:40
+    589|     await f.h.release("discover");
+    590|     await f.h.release("authorizeReference");
+    591|     expect(f.life.state.standing.kind).toBe("unreadable");
+       |                                        ^
+    592|     await f.life.evaluate();
+    593|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 18 passed (21)
+   Start at  23:34:07
+   Duration  9.49s (transform 934ms, setup 0ms, collect 1.47s, tests 7.75s, environment 0ms, prepare 72ms)
+
+exit 1

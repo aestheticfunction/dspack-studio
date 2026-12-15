@@ -1,0 +1,43 @@
+{
+ "title": "CK-O1: idle and resizing ask nothing; one Show it asks once; a change elsewhere still reaches the simulation",
+ "status": "passed",
+ "a2ui": "1.0",
+ "errors": [],
+ "record": {
+  "measurements": {
+   "idle": {
+    "reads": 0,
+    "digests": 0
+   },
+   "resize": {
+    "reads": 0,
+    "digests": 0
+   },
+   "showIt": {
+    "reads": 1,
+    "digests": 12
+   },
+   "changeElsewhere": {
+    "reads": 5,
+    "digests": 30
+   }
+  },
+  "chosenWithdrawn": {
+   "chosen": "sign-up-1",
+   "surfaceId": null,
+   "surface": null,
+   "technical": null,
+   "description": null,
+   "fill": "3 Filling it Nothing to fill: it is not usable now.",
+   "refusal": null,
+   "unavailable": "Refused: Sign up v1 is no longer usable by agents on this device Its approval is withdrawn on this device. No other version is used in its place. Nothing is drawn from it here. Back on Agents, it is l",
+   "unreadable": null,
+   "setAside": null,
+   "stale": false,
+   "note": null,
+   "show": null,
+   "step4": "4 Showing it Drawn by the governed host for exactly this version and this data. What it draws, or refuses, is the answer: passing checks and an approval don’t mean it suits every agent task.",
+   "said": "Sign up v1 is not eligible for agents now. No other version is used in its place."
+  }
+ }
+}

@@ -1,0 +1,45 @@
+# A5 markers (11) — files containing each, per artifact, at 4c1f2d9
+marker                                                                           out  out-exp out-local
+project-agents-open                                                                0        1        1
+Try it as an agent would                                                           0        1        1
+Agent simulation                                                                   0        1        1
+simulation-banner                                                                  0        1        1
+sim-surface                                                                        0        1        1
+agent-distinctions                                                                 0        1        1
+An agent would choose from these descriptions                                      0        1        1
+sim-unreadable                                                                     0        1        1
+sim-set-aside                                                                      0        1        1
+sim-form-knows-more                                                                0        1        1
+Consequential: an agent cannot commit this from a composition alone.               0        1        1
+
+# check-default-artifact on the default artifact
+check-default-artifact: 30 files clean of 123 markers
+exit 0
+
+# negative control: the experimental artifact put in the default artifact's place
+check-default-artifact: the default build carries interface-block code:
+  out/_next/static/chunks/105.3e201f59922104ab.js contains blocksSidecar
+  out/_next/static/chunks/105.3e201f59922104ab.js contains disable-actions-until-complete
+  out/_next/static/chunks/105.3e201f59922104ab.js contains reference-not-in-beta
+  out/_next/static/chunks/105.3e201f59922104ab.js contains beta-switch-
+exit 1
+restored: 4 entries
+check-default-artifact: 30 files clean of 123 markers
+exit after restore 0
+
+# local-only
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+
+# A5 markers named by the negative control (lines reporting each)
+project-agents-open                                                      1
+Try it as an agent would                                                 1
+Agent simulation                                                         1
+simulation-banner                                                        1
+sim-surface                                                              1
+agent-distinctions                                                       1
+An agent would choose from these descriptions                            1
+sim-unreadable                                                           1
+sim-set-aside                                                            1
+sim-form-knows-more                                                      1
+Consequential: an agent cannot commit this from a composition alone.     1

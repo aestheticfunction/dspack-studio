@@ -1,0 +1,136 @@
+check-default-artifact: the default build carries interface-block code:
+  out/_next/static/chunks/105.3e201f59922104ab.js contains blocksSidecar
+  out/_next/static/chunks/105.3e201f59922104ab.js contains disable-actions-until-complete
+  out/_next/static/chunks/105.3e201f59922104ab.js contains reference-not-in-beta
+  out/_next/static/chunks/105.3e201f59922104ab.js contains beta-switch-
+  out/_next/static/chunks/105.3e201f59922104ab.js contains composer-beta-diagnostics
+  out/_next/static/chunks/105.3e201f59922104ab.js contains records-table
+  out/_next/static/chunks/105.3e201f59922104ab.js contains auth-form
+  out/_next/static/chunks/105.3e201f59922104ab.js contains guide-steps
+  out/_next/static/chunks/146.3bd88477ada40a0e.js contains disable-actions-until-complete
+  out/_next/static/chunks/146.3bd88477ada40a0e.js contains reference-not-in-beta
+  out/_next/static/chunks/146.3bd88477ada40a0e.js contains provenanceVerdicts
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains blocks-catalog
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains preview-provenance
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains preview-host-owned
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains provenanceVerdicts
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains build-beta-receipt
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains diagnostics-export
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains composer-beta-diagnostics
+  out/_next/static/chunks/176.02c341d57fd195c6.js contains x-composer-operation
+  out/_next/static/chunks/208.64954edb5e9d7a8c.js contains composer.experimental.workspace.
+  out/_next/static/chunks/208.64954edb5e9d7a8c.js contains composer-workspace-appearance
+  out/_next/static/chunks/208.64954edb5e9d7a8c.js contains Shown as designed
+  out/_next/static/chunks/244.66d25715090fe8ed.js contains composer.experimental.workspace.
+  out/_next/static/chunks/244.66d25715090fe8ed.js contains person-here
+  out/_next/static/chunks/244.66d25715090fe8ed.js contains private-unmasked
+  out/_next/static/chunks/244.66d25715090fe8ed.js contains password-not-private
+  out/_next/static/chunks/244.66d25715090fe8ed.js contains password-undeclared
+  out/_next/static/chunks/244.66d25715090fe8ed.js contains is still used, so it was not removed
+  out/_next/static/chunks/244.66d25715090fe8ed.js contains is not a data field of this composition
+  out/_next/static/chunks/272.6b32d7400106ea4f.js contains probe.spinner
+  out/_next/static/chunks/272.6b32d7400106ea4f.js contains probe.skeleton
+  out/_next/static/chunks/305.09d07fa1ba5fa093.js contains composer-workspace-appearance
+  out/_next/static/chunks/31.74a6b164f77e4a79.js contains composer.experimental.workspace.
+  out/_next/static/chunks/37.79fe068c1d89bf63.js contains compositionsSidecar
+  out/_next/static/chunks/37.79fe068c1d89bf63.js contains NEXT_PUBLIC_COMPOSER_TOOLCHAIN
+  out/_next/static/chunks/37.79fe068c1d89bf63.js contains draft-below
+  out/_next/static/chunks/441.459a99da15213e52.js contains composer-workspace-appearance
+  out/_next/static/chunks/560.d30b5caa7dc644d2.js contains blocksSidecar
+  out/_next/static/chunks/560.d30b5caa7dc644d2.js contains composer.experimental.workspace.
+  out/_next/static/chunks/560.d30b5caa7dc644d2.js contains compositionsSidecar
+  out/_next/static/chunks/560.d30b5caa7dc644d2.js contains As kept from Build
+  out/_next/static/chunks/560.d30b5caa7dc644d2.js contains sha256:loader-json/1
+  out/_next/static/chunks/560.d30b5caa7dc644d2.js contains Repeat for each item
+  out/_next/static/chunks/727.ef4550e099316e27.js contains projects-library-entry
+  out/_next/static/chunks/727.ef4550e099316e27.js contains projects-playground-entry
+  out/_next/static/chunks/727.ef4550e099316e27.js contains bw-make-composition
+  out/_next/static/chunks/727.ef4550e099316e27.js contains Make a composition from this screen
+  out/_next/static/chunks/727.ef4550e099316e27.js contains bw-convert
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains compositionsSidecar
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains composition-library
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains create-draft
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains structure-panel
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains element-inspector
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains select-layer
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains withdraw-confirm
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains approval-withdrawn
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains template-tools
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains content-editor
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains identity-editor
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains edit-announce
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains tt-status
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains the elements changed another way since
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains cl-picker
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains structure-keys
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains version-menu
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains panels-both
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains draft-run-checks
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains promotion-details
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains promote-confirm
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains block-list
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains action-flow-intent-note
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains agent-eligibility
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains restored-elsewhere
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains pending-commitments
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains composer.local-discovery/
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains discovery-resolution
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains composer.playground-trace/
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains pg-agent-says
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains states-editor
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains action-flow
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains edit-states
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains a2ui-version-select
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains version-switch-notice
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Reference corpus at A2UI
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains corpus-reference
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains __a2uiActionMessages
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains approve-protocol
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains ended when it was withdrawn
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains does not approve it
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Now showing A2UI
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains private-unmasked
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains This device only
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Publishing needs a connected authority
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains publication-note
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains publish-this-version
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains version-bar
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains sample-skipped
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains agent-eligibility-private
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Approved in the sample
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains corpus-shown
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains conversion-made-from
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains add-data-field
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Add a data field
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains data-fields-said
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains repeat-control
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Repeat for each item
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains conversion-coverage
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains project-agents-open
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Try it as an agent would
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Agent simulation
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains simulation-banner
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains sim-surface
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains agent-distinctions
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains An agent would choose from these descriptions
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains sim-unreadable
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains sim-set-aside
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains sim-form-knows-more
+  out/_next/static/chunks/728.1e9a247156cd4993.js contains Consequential: an agent cannot commit this from a composition alone.
+  out/_next/static/chunks/736.7a9778191335d0f9.js contains theme-direction-compiler@
+  out/_next/static/chunks/736.7a9778191335d0f9.js contains workspace-appearance@
+  out/_next/static/chunks/808.85803f00866f1441.js contains "data-slot":"spinner"
+  out/_next/static/chunks/808.85803f00866f1441.js contains "data-slot":"skeleton"
+  out/_next/static/chunks/808.85803f00866f1441.js contains size-4 animate-spin motion-reduce:animate-none
+  out/_next/static/chunks/808.85803f00866f1441.js contains bg-accent animate-pulse motion-reduce:animate-none
+  out/_next/static/chunks/808.85803f00866f1441.js contains dspack:shown-press
+  out/_next/static/chunks/808.85803f00866f1441.js contains "data-slot":"radio-group"
+  out/_next/static/chunks/808.85803f00866f1441.js contains "data-slot":"switch-thumb"
+  out/_next/static/chunks/808.85803f00866f1441.js contains sf:aspect-square sf:h-4 sf:w-4 sf:shrink-0 sf:cursor-default sf:rounded-full
+  out/_next/static/chunks/808.85803f00866f1441.js contains data-shown-component
+  out/_next/static/chunks/808.85803f00866f1441.js contains Presented(Select)
+  out/_next/static/chunks/855.fa5eb257d9ee3f54.js contains This device only
+  out/_next/static/chunks/907.a451b15414ccae1a.js contains blocksSidecar
+  out/_next/static/chunks/907.a451b15414ccae1a.js contains disable-actions-until-complete
+  out/_next/static/css/679cd51588ff6826.css contains .sf\:translate-x-4{
+exit 1
