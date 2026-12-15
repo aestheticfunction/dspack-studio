@@ -1,0 +1,101 @@
+# Preserved reviews at the closure commit e5f75dc (git archive), checked 2026-12-15T14:39:25Z
+## The final review (e73be0a): a6a-corrections-review
+files: 87; tracked: 87
+checksums: 86 of 86 OK
+tree at HEAD: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f; at e73be0a: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f
+## Every other review folder: tree at HEAD against the merge 1f44d45 (and a6a-review against e85a527)
+same docs/repositioning/d1-publication/173-l1-l4-review c62a019012352db01ec64e839530f48528756887
+same docs/repositioning/d1-publication/177-178-review 58878872994ee43c47e15dcc80635061ee33d895
+same docs/repositioning/d1-publication/a1-c-a1-1-review 650bdc96acb1ba29f7625b474e54a8f7750f5464
+same docs/repositioning/d1-publication/a1-c-a1-2-review 2db2a9c30a13339f06934c4f5a059aad57b3afd7
+same docs/repositioning/d1-publication/a1-review 2d3904ed8bb4edb2160d2d7af199dfa3005e926c
+same docs/repositioning/d1-publication/a3-corrections-review 1f7c494302ca4e169a7b78a9ae94f953b265e295
+same docs/repositioning/d1-publication/a3-review 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151
+same docs/repositioning/d1-publication/a4-corrections-review 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+same docs/repositioning/d1-publication/a4-review c1a85074fe737c318ade60fd98d0044619e191b2
+same docs/repositioning/d1-publication/a4-sf1-review 74f35c5903841b1da58898a65c9b3bc5c6f90939
+same docs/repositioning/d1-publication/a5-corrections-review 198273687d7928251dd46d14c42d400ee30207fb
+same docs/repositioning/d1-publication/a5-n1-review 4aebe45cac380845222bcdfe1c5472e12c817c66
+same docs/repositioning/d1-publication/a5-review a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4
+same docs/repositioning/d1-publication/a6a-review 81affcbca74545b834644bf1e3852152c4670634
+same docs/repositioning/d1-publication/d11a-review c839a3f9a05cf67a5a37a7b5d3ec5e813bd6953e
+same docs/repositioning/d1-publication/d11b-review 33ea5cc003c1851d4d476bea2cda0c96da8e170f
+same docs/repositioning/d1-publication/d12-review 22eb7680aaf509a3dfc37968aa00b71f0233ffa4
+same docs/repositioning/d1-publication/d13a-remediation-review 185f1c21e6e0471096954d20aab29c1a798d2377
+same docs/repositioning/d1-publication/d13a-review d14d4a5043a10846c9f1b47e035e6794ec63b010
+same docs/repositioning/d1-publication/f2-composer-acceptance-review b4f2295a1ade5a6fdf541c72bec69de1fc980900
+same docs/repositioning/d1-publication/f2-emitter-rc-review f54f0d0e7e2a3d82cd904104be4a0cc308c964de
+same docs/repositioning/d1-publication/f2-g1-generator-review e08bace923886fb74cf3db28e0c2d261d931c17b
+same docs/repositioning/d1-publication/f2-s1-review d7a98113805894aea1aa46ff7c15f1e888d639a6
+same docs/repositioning/d1-publication/v1-v3-review 0b780dca9d73e6674582924852017cae2cbce887
+same docs/repositioning/d1-publication/v4-review 5cc628f120e19e3d3e9a578b4bd6653d15d8c6f0
+same docs/repositioning/d1-publication/v41-c5-review bf8a9d76d2c45fcb59f11064f5b2f5c43189b85f
+same docs/repositioning/d1-publication/v5-final-review 01129ffebc74214f7f696af43c690af37f5fa3bf
+same docs/repositioning/d1-publication/v5-review 87282da1ad86fd15579ddefc01a55706ad29e790
+same docs/repositioning/d1-publication/v6-c1-review e3abac7c9bcd4ed6f4d99c856dd2c607b845c1d9
+same docs/repositioning/d1-publication/v6-final-review 90af9653b7353b540dee0fe839789b505b0c2069
+same docs/repositioning/d1-publication/v6b-m1-review 9c8538fb528da7db444dca214b1c0df411f8a1b9
+same docs/repositioning/d1-publication/v6b-review 6728ac05ccc964c409e3e32e657912639e5fe36a
+a6a-review at e85a527: 81affcbca74545b834644bf1e3852152c4670634
+## Checksum files
+177-178-review/evidence/screens.sha256 16/16 (paths from review folder)
+a1-c-a1-1-review/evidence/SHA256SUMS 41/41 (paths from review folder)
+a1-c-a1-2-review/evidence/SHA256SUMS 51/51 (paths from review folder)
+a1-review/evidence/SHA256SUMS 41/41 (paths from review folder)
+a3-corrections-review/evidence/SHA256SUMS 16/16 (paths from evidence)
+a3-review/evidence/SHA256SUMS 32/32 (paths from evidence)
+a4-corrections-review/evidence/SHA256SUMS 66/66 (paths from evidence)
+a4-review/evidence/SHA256SUMS 44/44 (paths from evidence)
+a4-sf1-review/evidence/SHA256SUMS 47/47 (paths from evidence)
+a5-corrections-review/SHA256SUMS 104/104 (paths from review folder)
+a5-n1-review/SHA256SUMS 52/52 (paths from review folder)
+a5-review/SHA256SUMS 125/125 (paths from review folder)
+a6a-corrections-review/SHA256SUMS 86/86 (paths from review folder)
+a6a-review/SHA256SUMS 102/102 (paths from review folder)
+f2-composer-acceptance-review/evidence/SHA256SUMS 129/129 (paths from evidence)
+f2-emitter-rc-review/evidence/SHA256SUMS 36/36 (paths from review folder)
+f2-g1-generator-review/evidence/SHA256SUMS 50/50 (paths from evidence)
+f2-s1-review/evidence/SHA256SUMS 38/38 (paths from evidence)
+v5-final-review/evidence/SHA256SUMS 49/49 (paths from review folder)
+v6-c1-review/evidence/SHA256SUMS 20/20 (paths from review folder)
+v6-final-review/evidence/SHA256SUMS 91/91 (paths from review folder)
+v6b-m1-review/evidence/SHA256SUMS 28/28 (paths from review folder)
+v6b-review/evidence/SHA256SUMS 96/96 (paths from review folder)
+
+## Every review folder's tree across the commits (first 8 hex digits; - where the folder is not in that commit), 2026-12-15T14:44:19Z
+4e63493 is main before the merge; 88f686e the accepted head; e73be0a the final review; 1f44d45 the merge; e5f75dc the preservation commit.
+a5-n1-review is not in 4e63493 or e73be0a: it entered the branch with A5's closure records (b4edc43) and main with the merge.
+same 173-l1-l4-review c62a0190 c62a0190 c62a0190 c62a0190 c62a0190
+same 177-178-review 58878872 58878872 58878872 58878872 58878872
+same a1-c-a1-1-review 650bdc96 650bdc96 650bdc96 650bdc96 650bdc96
+same a1-c-a1-2-review 2db2a9c3 2db2a9c3 2db2a9c3 2db2a9c3 2db2a9c3
+same a1-review 2d3904ed 2d3904ed 2d3904ed 2d3904ed 2d3904ed
+same a3-corrections-review 1f7c4943 1f7c4943 1f7c4943 1f7c4943 1f7c4943
+same a3-review 1e2fd7e7 1e2fd7e7 1e2fd7e7 1e2fd7e7 1e2fd7e7
+same a4-corrections-review 765e98ac 765e98ac 765e98ac 765e98ac 765e98ac
+same a4-review c1a85074 c1a85074 c1a85074 c1a85074 c1a85074
+same a4-sf1-review 74f35c59 74f35c59 74f35c59 74f35c59 74f35c59
+same a5-corrections-review 19827368 19827368 19827368 19827368 19827368
+same a5-n1-review - 4aebe45c - 4aebe45c 4aebe45c
+same a5-review a37cd109 a37cd109 a37cd109 a37cd109 a37cd109
+same a6a-corrections-review - - 5b9ec55d - 5b9ec55d
+same a6a-review - 81affcbc 81affcbc 81affcbc 81affcbc
+same d11a-review c839a3f9 c839a3f9 c839a3f9 c839a3f9 c839a3f9
+same d11b-review 33ea5cc0 33ea5cc0 33ea5cc0 33ea5cc0 33ea5cc0
+same d12-review 22eb7680 22eb7680 22eb7680 22eb7680 22eb7680
+same d13a-remediation-review 185f1c21 185f1c21 185f1c21 185f1c21 185f1c21
+same d13a-review d14d4a50 d14d4a50 d14d4a50 d14d4a50 d14d4a50
+same f2-composer-acceptance-review b4f2295a b4f2295a b4f2295a b4f2295a b4f2295a
+same f2-emitter-rc-review f54f0d0e f54f0d0e f54f0d0e f54f0d0e f54f0d0e
+same f2-g1-generator-review e08bace9 e08bace9 e08bace9 e08bace9 e08bace9
+same f2-s1-review d7a98113 d7a98113 d7a98113 d7a98113 d7a98113
+same v1-v3-review 0b780dca 0b780dca 0b780dca 0b780dca 0b780dca
+same v4-review 5cc628f1 5cc628f1 5cc628f1 5cc628f1 5cc628f1
+same v41-c5-review bf8a9d76 bf8a9d76 bf8a9d76 bf8a9d76 bf8a9d76
+same v5-final-review 01129ffe 01129ffe 01129ffe 01129ffe 01129ffe
+same v5-review 87282da1 87282da1 87282da1 87282da1 87282da1
+same v6-c1-review e3abac7c e3abac7c e3abac7c e3abac7c e3abac7c
+same v6-final-review 90af9653 90af9653 90af9653 90af9653 90af9653
+same v6b-m1-review 9c8538fb 9c8538fb 9c8538fb 9c8538fb 9c8538fb
+same v6b-review 6728ac05 6728ac05 6728ac05 6728ac05 6728ac05
+33 folders, each a single tree wherever it exists.

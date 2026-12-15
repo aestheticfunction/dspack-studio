@@ -8,16 +8,17 @@ and documentation and evidence. It stops for independent acceptance.
 **Not authorized:** a merge, a manual deployment, experimental activation, hosted AI, paid inference, a package release,
 authority provisioning, or any part of A6 proper (the composition saver and restorer).
 
-**Status: corrected for the independent review's finding S1, and at the targeted review-ready checkpoint**
-(sections 15 and 16). The independent review (`e85a527`, preserved unedited in
-[../a6a-review/](../a6a-review/REVIEW.md)) found TARGETED REVISIONS REQUIRED. The owner accepted every reviewed area but
-S1 and authorized S1's minimal correction, its focused regression evidence and documentation only. Not merged or
-deployed. The reconciliation (section 4) found that a truthful disclosure needs no material change to the import
-interaction or to the format, so the work did not stop. A6 proper has not begun. It needs its own authorization after
-A6a is independently accepted, merged and verified in production.
+**Status: closed** (section 17). The independent review (`e85a527`, preserved unedited in
+[../a6a-review/](../a6a-review/REVIEW.md)) found TARGETED REVISIONS REQUIRED; the owner authorized S1's correction
+alone (sections 15 and 16). The final targeted review (`e73be0a`, preserved unedited in
+[../a6a-corrections-review/](../a6a-corrections-review/REVIEW.md)) returned ACCEPT. #192 merged as `1f44d45`, pinned to
+the accepted head `88f686e`, and is verified on `main` and in production (version `ce724afc`), where the default
+artifact changes only as A6a intends. **The notice shipped before A6's writer (PA-4).** The reconciliation (section 4)
+found that a truthful disclosure needs no material change to the import interaction or to the format. A6 proper has not
+begun; it starts with a separate, read-only architectural reconciliation under its own authorization.
 
-Sections 1 to 14 record the candidate the review read (`3195e62`) and are left as they were, apart from pointers to
-section 15 where S1 changed what they describe.
+Sections 1 to 14 record the candidate the first review read (`3195e62`), with pointers to section 15 where S1 changed
+what they describe; sections 15 and 16 record the S1 round. Both are left as they were.
 
 ## 1. Baseline
 
@@ -658,3 +659,172 @@ accept S1 and its immediate regression boundary only:
 - the corrected head's CI (section 15.8).
 
 It is not self-accepted, merged or deployed, the pull request remains a draft, and A6 proper has not begun.
+
+## 17. A6a accepted, integrated and closed
+
+### 17.1 Acceptance
+
+The owner accepted the final targeted independent review and, with it, A6a, and authorized the merge of #192 at its
+exact accepted head, its verification on `main` and in production, and A6a's closure. The authorization does not
+extend to A6 proper, experimental activation, hosted AI, paid inference, authority provisioning or package publication.
+
+| Review | Commit (branch `claude/peaceful-gates-jjh9v8`) | Verdict |
+|---|---|---|
+| The independent review | `e85a527` | TARGETED REVISIONS REQUIRED: one should-fix, S1; optional O1 to O5; qualifications of the A6 inputs |
+| The final targeted review of S1 | `e73be0a` | **ACCEPT**, ready for product-owner merge authorization: S1 resolved; no blocking or should-fix finding |
+
+### 17.2 Before merging
+
+| Check | Result (directly verified unless marked) |
+|---|---|
+| The pull request | #192 at `88f686e9fb2671806a1230b793448ee8de67fa46`, the accepted head; base `main` at `4e634939c8ece0b92caf88f51d32eb8d93fca369`, the expected baseline; open, draft, mergeable and `clean`; no reviews and no review threads; one comment, the Cloudflare bot's preview notice |
+| Exact-head CI | Run 49539439323, completed with success. Its `protocol-p0` log, read again: "baseline unchanged" (spec-runner conformance 66 and 33, diagnostic 14 and 32; python-a2ui-core 35, 17, 8 n/a; the S3 validators MCP 146 with 1 n/a, A2UI 166, AG-UI 128). `production-hosted-ai-off` skipped there, as on every pull request |
+| The final review | `e73be0a` adds only `d1-publication/a6a-corrections-review/`: 87 files, all tracked; 86 of 86 checksums |
+| The original review | `a6a-review/`'s tree is `81affcbc` at `e85a527`, at `e73be0a` and at the accepted head: byte-identical |
+| Every earlier review | Each of the 31 earlier review folders has one tree wherever it exists: at `main`, at the accepted head and at `e73be0a`. The 30 on `main` are in all three; `a5-n1-review`, carried in with A5's closure records, is at the accepted head and not on the review branch ([a6a-evidence/closure/preserved-reviews.txt](a6a-evidence/closure/preserved-reviews.txt)) |
+| Scope | `4e63493..88f686e` changes nothing under `packages/`, the lockfile, any `package.json`, `.github`, Wrangler configuration, the authority, the runner, the protocol baselines or the performance thresholds. Emitter 0.10.0, generator 0.7.1, runtime `r1a-3` |
+| Production | Immediately before the merge (14:32:01Z), deployment `3b60f0df` served A5's version `a38036ec` at 100% |
+
+The final review was not added to the candidate before merging, and no commit was made to the candidate after its
+acceptance, so the merged tree is the tree the review accepted.
+
+### 17.3 The merge
+
+#192 was marked ready and merged by merge commit **`1f44d45da86ffbfd03ed718382764ec550b4c27b`**
+(2026-12-15T14:32:09Z), pinned to the accepted head (`sha` given to the merge call).
+
+| | |
+|---|---|
+| Parents | `4e634939c8ece0b92caf88f51d32eb8d93fca369` (`main`) and `88f686e9fb2671806a1230b793448ee8de67fa46` (the accepted head) |
+| Tree | `4e29e97131522d938a888d5057f44e101ce11e19`, the accepted head's tree. No change entered with the merge |
+
+### 17.4 Main CI
+
+Run 49564063998 on the merge passed every check, each read from its log
+([a6a-evidence/closure/main-ci.txt](a6a-evidence/closure/main-ci.txt)).
+
+| Check | Result |
+|---|---|
+| Contracts | Catalogs built; the sync check in sync for Astryx, with the pinned shadcn/ui contract's inherited note (#48), as before; the drift check report-only |
+| Unit tests | composer-core 1,104; Composer 1,517 (92 files); authority 421 (3 skipped); block-bench 305; shadcn-renderers 107; agent 66; every other package passing. S3 interop 4 of 4; the independent agent 190 of 190 checks |
+| Types | `pnpm -r typecheck` passed; the prepared gates artifact matches its lock |
+| Browser suites | web 109 (4 skipped); **smoke and product 131**, A6a's default spec (11 tests) among them; agent mode 90; **experimental 932 passed, 5 skipped (937)**, A6a's experimental spec (7 tests) among them; local-only 59; against the real agent 10. None failed or flaky. The same totals as the exact head. The reporter gives counts, so the A6a specs are attributed from the configurations and the counts |
+| Default artifact | 30 files clean of 123 markers |
+| Local-only isolation | Only `out-local` carries the 4 runner markers; `out-experimental` carries none |
+| Protocol P0 | Every control ok; spec-runner conformance 66 pass and 33 fail (diagnostic 14 and 32), python-a2ui-core 35 pass, 17 fail, 8 n/a: the recorded upstream rows, identical to the exact head's, not regressions; "baseline unchanged". S3 validators: MCP 146 (1 n/a), A2UI 166, AG-UI 128 |
+| Hosted AI off | **Ran on `main` and passed:** 20 rounds from 14:32:32Z to 14:42:07Z, spanning the deployment at 14:35:12Z; `/api/models` offered only `scripted` and `/api/propose` was refused before any provider call every time |
+| Workers Builds | Passed: build `d874ae9a`, version `ce724afc` |
+| Performance watch | Strip 1.13 (limit 1.35), **Overview 1.66** (limit 2.1); counts exactly as at the exact head. Inside the 1.40 to 1.70 watch range on this run; the accepted head's run measured 1.73, above it and below the limit. The figure moves between runners; the watch is kept, nothing recalibrated, no run repeated |
+| Other | The `copilot-pull-request-reviewer` check ran on the merge and passed, as on A5's; it is not a job of the repository's workflow |
+
+### 17.5 Production
+
+Unlike A3 to A5, A6a changes the public default artifact on purpose: the reader's disclosure and the step that brings
+it into view. Production is therefore compared with a default build of the merged tree, not with A5's artifact.
+
+| Check | Result (directly verified, read-only) |
+|---|---|
+| Deployment | The Workers Builds check on `1f44d45` (build `d874ae9a`) names version **`ce724afc-43b9-4232-aea2-70d40c3381de`**. Deployment `00a28c84` (14:35:12Z, three minutes after the merge) serves it at 100%, made by the existing integration; nothing was deployed by hand and no setting changed. Its bindings (`HOSTED_AI` and `BETA_OPERATOR_LOG` "off", `AI`, `ASSETS`, `PROPOSE_RATE_LIMIT`), compatibility date and flags and handlers are identical to `a38036ec`'s |
+| The served artifact | A default build of the merged tree: 30 files clean of 123 markers; every chunk byte-identical to the corrected candidate's build (section 15.6). Production serves 22 of them byte for byte, among them chunk 414 (`414.d6a2a8d6f591cf58.js`, the reader and the disclosure) and the webpack runtime that names it (`webpack-b009adc2ee9eca3e.js`), and its build manifests byte for byte under its own build id. Its entry chunks are the names recorded at F2's, A3's, A4's and A5's closures; a build here names them differently, as before. `index.txt` equals the local build once the build id, the entry-chunk names and the head's per-build key are masked; `index.html` and `/404` equal it once the edge's analytics beacon is also removed. Against A5's production, only chunk 414 and the webpack runtime change name: **the deployed default artifact is the merged default build, and changes from A5's only where A6a intends** |
+| A6a's change, present | The P4 sentence and the disclosure counter (`importDisclosure`) are served in chunk 414 and nowhere else |
+| Isolation | The repository's marker scan, unmodified, over production's 29 served files: clean of all 123 markers. Counted alone, the experimental import warning (`notice-import-warning`, its sentence, `importWarnings`), the experimental workspace namespace, A5's "Try it as an agent would" and the local runner's markers are in none of them. The experimental deploy workflow did not run (last run 2026-10-18) |
+| Production smoke | 31 of 32. The one failure is the clean-load test, the recorded environmental exception: this session's proxy refuses Cloudflare's analytics beacon, logged as `net::ERR_TUNNEL_CONNECTION_FAILED` in both attempts and as the only unexpected entry. The import and export journeys pass: "a project exports to a portable file and imports back", "flows … round-trip through export/import", "a default build ignores and drops block provenance" |
+| Production rendering | 54 of 54: F2's button spec, canvas containment, dialog rendering and Badge rendering |
+| **A6a in production** | A6a's default spec against the live site: **11 of 11**, none retried. It walks the five journeys the authorization names, with synthetic files in fresh browser contexts: an ordinary 0.1 import (and an empty section), with no disclosure; a populated section, with the disclosure, a new project identity, nothing else changed, and no claim of restoring; the same file again, and a different file under the same name, at 390 × 844 and 320 × 640, each disclosure on screen; an ordinary import, a refusal and a cancellation after a populated one, which move nothing; and the export of the imported project, `composerProjectExport` 0.1 with no `compositions` section. Measured with the S1 probe at 1440, 390 and 320 px, every repeat and newer import's disclosure is wholly on screen, focus is never in the notice, and the ordinary and named cases land where an ordinary import does; with screenshots |
+| Hosted AI | Off: `production-hosted-ai-off` ran and passed on `main`; the repository's verifier, run afterwards: `HOSTED_AI` is `off` on `ce724afc`, the latest upload is the active version, `/api/models` offers only `scripted`, `/api/propose` refuses before any provider call |
+| Authority | Absent: no D1 database; the only Durable Object namespace is `af-site`'s; no Worker routes on the zone; `composer.aesthetic-function.com` is a custom domain of `dspack-studio-composer` alone, and no authority script exists |
+| Previews | The branches' commits uploaded preview versions under their aliases (`claude-gallant-archimedes-shjhtg`, `claude-peaceful-gates-jjh9v8`) that are not deployed |
+
+Evidence: [a6a-evidence/closure/](a6a-evidence/closure/) (`main-ci.txt`, `production-cloudflare.txt`,
+`production-served.txt`, `production-smoke.txt`, `production-rendering.txt`, `production-a6a.txt`,
+`production-shots/`, `preserved-reviews.txt`).
+
+### 17.6 Final dispositions
+
+| Finding | Disposition |
+|---|---|
+| **S1** A repeated same-name import's disclosure left off screen on a phone | **Corrected** (`0caeb3b`; section 15.4), accepted in `e73be0a`, and verified in production (section 17.5) |
+| **O2** The disclosure recognized by its text | **Resolved by S1** |
+| **O5** Records cited the earlier CI run | **Met** |
+| **O1** `items: []` beside unknown content reads as empty | Optional; recorded (section 11; Q4) |
+| **O3** The experimental warning beside a later same-named ordinary project | Optional; **not implemented**, by the owner's direction; left to A6's per-project report |
+| **O4** The keyboard test does not detect the step being off | Optional; unchanged. The step is covered by tests 6, 7 and 8 |
+| Inherited | Unchanged: an ordinary import's notice above the screen on a phone (O6/A8); a notice set to the text it already has does not change the live region; no IndexedDB in the default build; two scan markers no longer carried by the experimental artifact; block provenance dropped silently by the default build (Q5) |
+| **Repeated identical disclosure announcement** | **Unverified.** The second identical disclosure is on screen; whether a screen reader announces it is not established. A8 |
+| **The implementer's unidentified unit failure** (section 15.10) | **Remains disclosed and unidentified.** The final review identified a cause of its own unit failure (a copy of an experimental build placed inside `apps/composer`) and offered it as a lead only. It is not assumed to be the cause of mine |
+| D1 to D6 | Retained, as accepted and qualified by the reviews |
+
+No further correction cycle was started.
+
+### 17.7 A6a is closed
+
+A6a, the reader's compatibility notice (PORTABILITY.md P4), is complete and in production. A project file with a
+populated `compositions` section, opened in the public default build, says "This file has compositions; this build does
+not keep them.", says that the project was imported without them, that the file still has them and that an export will
+not include them, and brings that disclosure into view for every such import. The experimental reader says the same in
+its standing warning. Nothing of the section is read, stored or restored; the writer still writes no compositions and
+the format is still 0.1; no approval or authority information travels.
+
+**PA-4 is met: the notice shipped in production (version `ce724afc`) before A6's writer exists.** A6's exporter may
+write the section only in a release after this one, under its own authorization.
+
+### 17.8 Carried into A6 proper, and every deferral, unchanged
+
+Nothing below was resolved, dropped or rescheduled by the closure.
+
+- **A6 qualifications** (section 12.1), not implemented: **Q1**, `status` is inside the current composition content
+  hash, so finalized-state separation and content identity are one decision; **Q2**, the hash is over the parser's
+  output, so top-level key order in a file does not change it and nested key order can; **Q3**, a new field on a
+  version-1 stored record is read as malformed by an older build, which preserves a copy once and then overwrites it;
+  **Q4**, all portable composition content must stay inside `compositions.items` under the adopted format; **Q5**, the
+  default reader's inherited block-provenance loss.
+- **A3's conversion record as it is**: `composition`, `screen` (`id`, `name`), `project`, `at`, `surface` (`form`,
+  `sha256`) and `source`. It holds no conversion report. Its `project` names the project it was made in, and the
+  validator refuses an entry naming another project, so a restore must rewrite `project` on every entry before its
+  first write (section 12, rows 8 and 12, and the review's qualification).
+- Section 12's twelve considerations, with the material gaps in rows 1, 6 and 12.
+- **R9:** a complete agent-facing input contract, a prerequisite for P4 (model-driven simulation) and any external
+  consumption.
+- **Native shadcn/ui typed input and table-text binding:** separate owner decisions.
+- **P3 and P5:** deferred.
+- **O6 and A8:** the sticky approval bar over keyboard focus at 360 and 390 px, to be resolved and verified before
+  Pilot A readiness; unannounced guidance and the live region after recovery; the repeated identical disclosure's
+  announcement; Safari, real iOS and VoiceOver, none of which was performed.
+- **Every A5 and earlier optional, inherited and deferred finding:** the shared `DiscoveryPanel` refresh; OA (with D2),
+  OB, OC, OD, N2, OT, NO1, NO2; O2 to O7, I1 to I4 and D1 to D3 of A5's review.
+- **The Overview performance watch.**
+
+**A6 proper begins with a separate, read-only architectural reconciliation, which is not authorized by this closure.**
+Nothing in it has started.
+
+### 17.9 Discrepancies, errors and decisions
+
+- **Production's first S1 click position differs from the local run's, with the same outcome.** In the probe's first
+  repeat import at 390 px, the page was at 775 when Import was pressed in production and at 901 in the local build
+  (`a6a-evidence/s1/after/`); the newer-file case pressed at 901 in both. Every disclosure still landed wholly on
+  screen at 11.5 to 127, and every other line of the two measurement records is identical. Not explained; recorded
+  as observed.
+- **The analytics beacon.** The clean-load smoke test fails, as at A3's, A4's and A5's closures, because this session's
+  proxy refuses `static.cloudflareinsights.com`. The edge inserts the beacon; A6a changes no page head or asset.
+  Environmental, not a new failure.
+- **Harness errors of mine, each corrected before the results above.** The repository's hosted-AI verifier first
+  stopped with "fetch failed" (exit 2): this session's Node does not route `fetch` through the proxy unless
+  `NODE_USE_ENV_PROXY=1` is set. With it set, the verifier passed; the script was not changed. My first masked
+  comparison of production's pages missed the per-build key in the page's head and matched the beacon tag in the
+  wrong form, and so reported differences; with both masked, the pages match (`production-served.txt` records the
+  final comparison and the masks).
+- **The review branch does not carry `a5-n1-review`.** `e73be0a` and `e85a527` sit on a branch that does not include
+  A5's closure records, so that folder is absent there; it is unchanged wherever it exists (section 17.2).
+- **The implementer's unidentified unit failure** (section 15.10) stays as disclosed. It is not attributed to the cause
+  the final review identified for its own failure.
+- **Not verified:** a screen reader announcing a repeated identical disclosure; Safari, real iOS and VoiceOver; a real
+  person's keyboard. Chromium only, at emulated sizes, with reduced motion.
+- **The `copilot-pull-request-reviewer` check** ran on the merge and passed, as on A5's. It is not a job of the
+  repository's workflow; recorded, not relied on.
+- **Decision:** the closure records follow A3's to A5's pattern: documentation-only commits on the implementation
+  branch after the merge, with no new pull request. The final review is preserved in the first of them (`e5f75dc`),
+  unedited.
+
+**Next: A6 proper**, which begins with a separate, read-only architectural reconciliation under its own authorization.
+Nothing in it has started; no experimental activation, hosted AI, authority provisioning, package publication or paid
+inference.

@@ -1,0 +1,45 @@
+A6a's default-build spec (e2e/composer-a6a-default.spec.ts, as merged) against the live site: the five journeys the
+closure authorization names, through the public reader.
+Run at 2026-12-15 about 14:36-14:38Z against https://composer.aesthetic-function.com, after deployment 00a28c84 (version ce724afc)
+was serving 100%. A scratch config (not committed) pointed the repository's specs at the live site: three projects,
+smoke (composer-prod-smoke.spec.ts), production (the rendering specs) and a6a (composer-a6a-default.spec.ts), run
+together, 97 tests on 2 workers, Chromium. It differs from playwright.composer-production.config.ts in running the
+rendering and A6a specs alongside and in a 90 s test timeout (30 s there). Retries 1, as configured. Hosted turns are
+stubbed in the browser; no model is called. Each test runs in Playwright's own fresh browser context, so no real
+designer work is present, and every project file imported is synthetic, written by the spec.
+Whole run: 96 passed, 1 failed (the clean-load test below), 0 flaky, 0 skipped.
+
+Result: 11 of 11, none retried.
+
+The five journeys, and the tests that walk them:
+  1. An ordinary 0.1 import with no compositions: "a 0.1 file with no compositions imports as before, through the
+     browser's own file chooser" (ordinary file chooser; no disclosure; the ordinary notice), and "an empty
+     compositions section is no compositions".
+  2. A file with a populated compositions section: "a file with compositions says this build does not keep them; the
+     rest arrives, under a new identity, and nothing else changes" (the P4 sentence; no claim of restoring; other
+     projects and the Sample byte-identical; a new project id).
+  3. The same file imported again under the same name at phone width: "the same file imported twice: each import is
+     a new project, and each opens Build with its disclosure on screen" (390 x 844 and 320 x 640), and "two different
+     files with compositions under the same project name".
+  4. An ordinary import after a populated one: "an ordinary import, and opening a project, after one with
+     compositions: the page is left where an ordinary import leaves it"; also the named negative control and the
+     refused and cancelled imports after a populated one.
+  5. Export of the imported project: test 3 exports the project made from the populated file and asserts the file
+     written is composerProjectExport 0.1 with no compositions section.
+Keyboard and phone-width presentation: "by keyboard alone, at desktop and phone widths, the notice is read as a
+status and fits" and "at a phone's width, where Import sits below the fold, the notice is on screen once Build opens".
+
+  ✓  64 [a6a] › e2e/composer-a6a-default.spec.ts:72:3 › A6a: the default build's reader › a 0.1 file with no compositions imports as before, through the browser's own file chooser (1.5s)
+  ✓  66 [a6a] › e2e/composer-a6a-default.spec.ts:88:3 › A6a: the default build's reader › an empty compositions section is no compositions: the notice is the ordinary one (1.7s)
+  ✓  68 [a6a] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes (4.4s)
+  ✓  71 [a6a] › e2e/composer-a6a-default.spec.ts:144:3 › A6a: the default build's reader › refused and cancelled imports write nothing and say nothing about compositions (1.3s)
+  ✓  73 [a6a] › e2e/composer-a6a-default.spec.ts:173:3 › A6a: the default build's reader › by keyboard alone, at desktop and phone widths, the notice is read as a status and fits (1.7s)
+  ✓  75 [a6a] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens (2.1s)
+  ✓  77 [a6a] › e2e/composer-a6a-default.spec.ts:267:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › the same file imported twice: each import is a new project, and each opens Build with its disclosure on screen (5.3s)
+  ✓  80 [a6a] › e2e/composer-a6a-default.spec.ts:297:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › two different files with compositions under the same project name: each says so, on screen, as its own project (4.3s)
+  ✓  84 [a6a] › e2e/composer-a6a-default.spec.ts:326:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › an ordinary import, and opening a project, after one with compositions: the page is left where an ordinary import leaves it (4.4s)
+  ✓  86 [a6a] › e2e/composer-a6a-default.spec.ts:355:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › an ordinary file whose project name contains the P4 sentence is an ordinary import: nothing is brought into view (3.4s)
+  ✓  89 [a6a] › e2e/composer-a6a-default.spec.ts:371:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › a refused or cancelled import after one with compositions moves nothing and writes nothing (3.8s)
+
+Viewport measurements and screenshots of the same journeys against production: production-shots/ (shoot-s1.cjs, the
+probe recorded at a6a-evidence/s1/).

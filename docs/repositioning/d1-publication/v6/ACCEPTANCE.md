@@ -950,3 +950,53 @@ its tree (`4b6585b4`) equals the accepted head's.
 
 **Next: A6,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
 authority provisioning, package publication or paid inference.
+
+## 23. A6a accepted, integrated and closed
+
+After A5's closure the owner took save and restore's decisions PA-1 to PA-4 and authorized A6a alone: the reader's
+compatibility notice, PORTABILITY.md's P4 ([../functional/A6a.md](../functional/A6a.md)). Its independent review
+(`e85a527`) required one targeted revision, S1: a second import with compositions under the same project name left the
+default build's disclosure off screen on a phone. The owner authorized S1's minimal correction alone. The final targeted
+review (`e73be0a`, ACCEPT, no blocking or should-fix finding) accepted it, and with it A6a.
+
+**Before merging:** #192 was still at the accepted head `88f686e9fb2671806a1230b793448ee8de67fa46`, its base `main` at
+`4e63493`, mergeable and clean, with no review threads and exact-head CI (run 49539439323) passed, protocol P0
+"baseline unchanged"; `production-hosted-ai-off` skipped there, as on every pull request. Nothing in its diff touches
+`packages/`, the lockfile, a manifest, a workflow, the Worker's configuration, the authority, the protocol baselines or
+the performance thresholds. The final review's 87 files and 86 checksums verify; the original review is byte-identical
+to `e85a527`, and every earlier review is unchanged.
+
+**The merge.** aestheticfunction/dspack-studio#192 was marked ready and merged by merge commit
+`1f44d45da86ffbfd03ed718382764ec550b4c27b`, pinned to the accepted head; its parents are `4e63493` and `88f686e`, and
+its tree (`4e29e971`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a6a-evidence/closure/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 49564063998) | Passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: composer-core 1,104, Composer 1,517, authority 421 (3 skipped); typecheck passed. Browser suites: web 109 (4 skipped), smoke and product 131 with A6a's default spec, agent mode 90, experimental 932 (5 skipped) with A6a's experimental spec, local-only 59, against the real agent 10. None failed or flaky. Default artifact clean of 123 markers; local-only isolation holds. Protocol P0 inspected: "baseline unchanged", its fail counts the recorded upstream conformance rows; the S3 interop validators pass. Strip 1.13, Overview 1.66, inside the watch range (the exact head's 1.73 was above it, below the limit); nothing recalibrated |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `ce724afc`, and deployment `00a28c84` serves it at 100%, with bindings and settings identical to `a38036ec`'s |
+| Default artifact | **Changed, as A6a intends.** Production serves the merged tree's default build: chunk 414 (the reader and the disclosure) and the webpack runtime that names it are new; every other file name is as at A5, the entry chunks included. Its pages equal the local build's apart from build-dependent values and the edge's analytics beacon. The P4 sentence is served in chunk 414 alone. No experimental, A3, A4, A5 or local-runner marker in anything production serves; the scan is clean of all 123 markers |
+| A6a in production | A6a's default spec against the live site, 11 of 11, with synthetic files: an ordinary import without a disclosure; a populated section disclosed, under a new identity, with nothing else changed and no claim of restoring; the disclosure on screen after repeated same-name imports at 390 and 320 px; an ordinary import after a populated one moving nothing; an export still without compositions |
+| Production smoke | 31 of 32, the one failure environmental: the proxy refuses Cloudflare's analytics beacon |
+| Production rendering | 54 of 54 |
+| Hosted AI | Off: `production-hosted-ai-off` ran and passed on `main`, `HOSTED_AI` is `off`, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+| Experimental workspace | Not activated; the experimental warning is verified by the exact-head and main CI experimental suites, not in production |
+
+**Recorded at the owner's direction:**
+
+1. **A6a is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.29) and in
+   A6a.md section 17. **Its notice shipped before A6's writer (PA-4).**
+2. **The final review is preserved unedited** under `../a6a-corrections-review/`, its tree and 86 checksums verified;
+   the earlier reviews remain byte-identical.
+3. **Carried into A6, not implemented:** A6a.md section 12 and its qualifications Q1 to Q5; A3's conversion record as
+   it is, and the rewriting of its `project` on restore.
+4. **Carried, unchanged:** R9 before P4 and external consumption; the native shadcn/ui typed-input and table-text
+   decisions; P3 and P5; O6/A8, including the sticky approval bar at 360 and 390 px, screen-reader announcements (the
+   repeated identical disclosure among them), Safari, real iOS and VoiceOver; every A5 and earlier optional, inherited
+   and deferred finding; the Overview performance watch.
+
+**Next: A6 proper,** which begins with a separate, read-only architectural reconciliation under its own authorization.
+Nothing in it has started; no experimental activation, hosted AI, authority provisioning, package publication or paid
+inference.
