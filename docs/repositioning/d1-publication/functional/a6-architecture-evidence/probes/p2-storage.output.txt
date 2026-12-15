@@ -1,0 +1,75 @@
+
+ RUN  v3.2.7 <probes>
+
+stdout | p2-storage.probe.test.mts > probe 2: stored records and the registry
+A. A version-1 `versions` record with a field this build does not know (Q3)
+  read status: malformed
+  reason: versions: not the versions shape
+  value used: {"approved":[],"retired":[]}
+  an ordinary write by this build: {"ok":true}
+  live record now carries the unknown field: false
+  <key>.preserved equals the original bytes: true
+  after a SECOND such record is overwritten, .preserved holds the second original: false
+  … or still the first: true
+
+B. The same record under another envelope version (2)
+  read status: incompatible
+  found: 2
+  value used: {"approved":[],"retired":[]}
+  an ordinary write by this build: {"ok":false,"reason":"a record written by another version (2) is kept; this build does not overwrite it"}
+  live record unchanged: true
+  a .preserved copy exists: false
+
+C. A definition whose status is not the record's (a finalized or approved definition in `drafts`, a draft in `versions`)
+  write an approved-status definition to drafts: {"ok":false,"reason":"refused before writing: drafts: only drafts are stored here; approved versions are packaged and immutable"}
+  write a draft-status definition to versions.approved: {"ok":false,"reason":"refused before writing: versions: only approved versions are kept here; drafts have their own record"}
+  write a definition with an unknown status to versions.approved: {"ok":false,"reason":"refused before writing: versions: compositions.0.status: Invalid enum value. Expected 'draft' | 'approved', received 'finalized'"}
+
+D. A record kind this build does not know, under a project's scope
+  after this build wrote drafts, versions and promotions in that project, the unknown record is byte-identical: true
+  keys in the base store: ["…project.11111111-2222-4333-8444-555555555555.finalized","…project.11111111-2222-4333-8444-555555555555.drafts","…project.11111111-2222-4333-8444-555555555555.versions","…project.11111111-2222-4333-8444-555555555555.promotions"]
+  projectKeys() (what Delete removes) includes the unknown kind: true
+  the scoped store's own listing includes it (mapped back): true
+
+E. projectContext for an imported project (the gate in front of every composition record)
+  source {kind: imported}: {"ok":false,"reason":"source"}
+  source {kind: imported, compositions: {reference: shadcn, …}} (an unknown field on source): {"ok":false,"reason":"source"}
+  source {kind: reference, referenceId: shadcn}: {"ok":true,"context":{"kind":"project","id":"11111111-2222-4333-8444-555555555555","name":"P","referenceId":"shadcn"}}
+
+F. The project registry (composer.projects.v1): an unknown field, and an unknown source kind
+
+stdout | p2-storage.probe.test.mts > probe 2: stored records and the registry
+  listProjects() ids: ["a"]
+  after touch + rename of A: entries stored: ["a"]
+  A keeps its unknown top-level field: true
+  A keeps its unknown field inside source: true
+  B (unknown source kind) is still stored: false
+  a duplicate of A carries A's source object, unknown field included: {"kind":"imported","binding":{"reference":"shadcn"}}
+  a duplicate of A carries A's unknown top-level field: false
+
+G. createProject when the registry write fails (quota)
+
+stdout | p2-storage.probe.test.mts > probe 2: stored records and the registry
+  createProject returned a project: {"id":"string","name":"Never listed"}
+  it is in the registry: false
+  saveVocab for it reports: true
+  keys now stored: ["composer.project.vocab.<id>"]
+
+H. The released A6a reader (compositionsInFile) on candidate section shapes
+
+stdout | p2-storage.probe.test.mts > probe 2: stored records and the registry
+  items: one per composition, versions inside: present
+  items: one per version: present
+  items: [] with section metadata beside it (madeWith, hashForm): empty
+  items: [] with CONTENT beside it (Q4: what must not be written): empty
+  no items key, content under another key: present
+  a format 0.2 file: {"ok":false,"error":"Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1."}
+
+ ✓ p2-storage.probe.test.mts (1 test)
+   ✓ probe 2: stored records and the registry 
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at <time>
+   Duration <omitted>
+

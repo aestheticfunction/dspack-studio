@@ -1,0 +1,4 @@
+checked (UTC): 2026-12-15T15:42:10Z
+script: dspack-studio-composer (read-only query of the deployments list; nothing changed)
+current deployment: 00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50 created 2026-12-15T14:35:12.986175Z
+  serves version ce724afc-43b9-4232-aea2-70d40c3381de at 100 %

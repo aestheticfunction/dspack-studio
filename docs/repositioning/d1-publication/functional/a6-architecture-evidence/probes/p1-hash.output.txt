@@ -1,0 +1,30 @@
+reference fixture
+  compositionSha256  a4913da89ebd945f73dd34e9af3978a13071c1d8d6a07e5828479798999df30d
+  interactionSha256  ba5170a1bb9c4cd1ad47b4e89274189173b7124e474a5766e583178e8c65f295
+  top-level key order of the parser's output: id,version,status,name,summary,parameters,data,inputs,actions,states,scenarios
+
+variation of the input                                                     hash of the parser's output
+1  unchanged, re-serialized with other whitespace                          composition SAME     interaction SAME   
+2  top-level keys reversed                                                 composition SAME     interaction SAME   
+3  keys reversed inside a declared (strict) object: a state                composition SAME     interaction SAME   
+4  keys reversed inside a declared (strict) object: a scenario             composition SAME     interaction SAME   
+5  keys reversed inside a free-form part: a parameter spec                 composition CHANGED  interaction SAME   
+6  keys reversed inside a free-form part: a data spec                      composition CHANGED  interaction CHANGED
+7  keys reversed inside a free-form part: a state's template               composition CHANGED  interaction SAME   
+8  keys reversed inside a free-form part: a scenario's data                composition CHANGED  interaction SAME   
+9  an array reordered: template children                                   composition CHANGED  interaction SAME   
+10 a defaulted field omitted: inputs                                       composition SAME     interaction SAME   
+11 a defaulted field omitted: actions                                      composition SAME     interaction SAME   
+12 status draft instead of approved                                        composition CHANGED  interaction SAME   
+13 status omitted                                                          REFUSED by the parser: compositions.0.status: Required
+14 an unknown status literal: finalized                                    REFUSED by the parser: compositions.0.status: Invalid enum value. Expected 'draft' | 'approved', received 'finalized'
+15 version 2 instead of 1                                                  composition CHANGED  interaction SAME   
+16 an unknown top-level key added: finalized: true                         REFUSED by the parser: compositions.0: Unrecognized key(s) in object: 'finalized'
+17 an unknown key added inside a free-form part (a parameter spec)         REFUSED by the parser: compositions.0.parameters.0: Unrecognized key(s) in object: 'zzz'
+18 an optional field present as undefined: a state's title                 composition SAME     interaction SAME   
+19 a scenario's title removed (authored content changed)                   composition CHANGED  interaction SAME   
+20 name changed (authored content changed)                                 composition CHANGED  interaction SAME   
+21 a data field's bound changed (interaction contract)                     composition CHANGED  interaction CHANGED
+
+the parser's output parsed again: SAME hash (idempotent)
+status removed, then restored as a LAST key, parsed: SAME hash as the runtime identity
