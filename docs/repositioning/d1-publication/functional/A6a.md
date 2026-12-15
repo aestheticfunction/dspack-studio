@@ -593,7 +593,7 @@ probe also saved its own pair at each phone width: [reproduction/](a6a-evidence/
 | A6a specs | Default 11 of 11; experimental 7 of 7 |
 | Composer smoke and product | **131 passed** (smoke 32, product 99), none failed or flaky: the reviewed 126 and the 5 new tests. The default import and export journeys pass unchanged: "a project exports to a portable file and imports back", "a built surface … reload → export", "flows … round-trip through export/import", "a default build ignores and drops block provenance" ([after/suite-composer-smoke.txt](a6a-evidence/s1/after/suite-composer-smoke.txt)) |
 | Composer experimental, the specs that import or export projects | **110 passed**, none failed or flaky. They are `composer-a6a-experimental`, `composer-blocks-provenance`, `composer-blocks`, `composer-beta`, `composer-v4`, `composer-v5-journeys` and `composer-v6a` ([after/suite-composer-experimental-import-export.txt](a6a-evidence/s1/after/suite-composer-experimental-import-export.txt)). The whole experimental suite is CI's |
-| Local-only demonstration (`playwright.composer-local.config.ts`) | Running as this commit is made; recorded with the CI below |
+| Local-only demonstration (`playwright.composer-local.config.ts`) | **59 passed**, as at the reviewed candidate, none failed or flaky. Finished after `6749298` was made, on the same code ([after/suite-composer-local.txt](a6a-evidence/s1/after/suite-composer-local.txt)) |
 
 **Exact-head CI**: read from the logs of this commit's run and recorded in the documentation-only commit that follows it.
 
