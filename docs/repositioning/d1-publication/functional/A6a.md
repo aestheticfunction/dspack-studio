@@ -173,7 +173,7 @@ measured). axe (WCAG 2.2 AA tags) finds nothing in either.
 
 | | Result | Record |
 |---|---|---|
-| Against the baseline code (`140e6b7`) | **7 failed, 14 passed** (21). All seven failures are A6a's tests, and the passing 14 include its writer tests. Four are real assertion failures: the reading is `undefined` where `absent`, `empty` or `present` was expected. Three fail because the texts they test did not exist yet. The writer tests pass at baseline, as they must: the writer is not to change | [a6a-evidence/failing-first/unit-against-baseline.txt](a6a-evidence/failing-first/unit-against-baseline.txt) |
+| Against the baseline code (`140e6b7`) | **7 failed, 14 passed** (21). The 7 failures are all A6a's. Four are real assertion failures: the reading is `undefined` where `absent`, `empty` or `present` was expected. Three fail because the texts they test did not exist yet. The 14 that pass are the file's 10 earlier tests and 4 of A6a's that must hold at baseline: nothing else the import keeps changes, no definition is read, refusals keep their words, and the writer writes no `compositions` | [a6a-evidence/failing-first/unit-against-baseline.txt](a6a-evidence/failing-first/unit-against-baseline.txt) |
 | At the candidate | 21 of 21. Composer 1,517 (1,506 + 11), `composer-core` 1,104, every other package as before; typecheck clean | [a6a-evidence/after/unit-all.txt](a6a-evidence/after/unit-all.txt), [typecheck.txt](a6a-evidence/after/typecheck.txt) |
 
 The unit tests cover:
@@ -296,7 +296,17 @@ CI's (section 10.2), and A6a changes nothing they exercise outside Composer's im
 
 ### 10.2 Exact-head CI
 
-Read from the logs of the pull request's run on the candidate head, and recorded in the commit that follows it (section 14).
+Draft pull request #192, head `286e442` (the candidate: the implementation `4cda6ba` and its records). CI run
+**49453374772**, read from the job logs ([a6a-evidence/ci/](a6a-evidence/ci/)):
+
+| Job | Outcome |
+|---|---|
+| `test` | **Success**, every step; none failed, none flaky. **Units:** composer-core 1,104; Composer 1,517; authority 421 (3 skipped); block-bench 305; every other package passes; typecheck clean. **S3 interop:** the independent agent, 2 A2UI versions, 8 journeys, 190 of 190 checks. **Browser:** web 109 (4 skipped); smoke and product 126; agent mode 90; **experimental 931 (5 skipped)**, A6a's spec included; local-only 59; against the real agent 10. **Isolation:** the default artifact is clean of 123 markers in 30 files; out-local carries all 4 runner markers and out-experimental none. **V5 budget:** strip 0.99 (limit 1.35); Overview 1.65 (limit 2.1), inside its 1.40–1.70 watch range. Nothing was recalibrated, and CI was not re-run for a better number |
+| `protocol-p0` | **Success, "baseline unchanged".** Its known upstream rows remain and are not regressions: spec-runner conformance 66 pass and 33 fail (diagnostic 14 pass, 32 fail); python-a2ui-core 35 pass, 17 fail, 8 n/a. **The S3 validators**, controls ok: MCP 146 pass (1 n/a); A2UI 166 pass; AG-UI 128 pass |
+| `production-hosted-ai-off` | **Skipped**, by design on a pull request. Skipped is not passed |
+| Workers Builds | **Success**: build `e6058851`, which uploaded version `06e28a05` and did not deploy it. Production still serves A5's version `a38036ec` at 100% (deployment `3b60f0df`), read from the Worker's deployments. Nothing was deployed |
+
+Each commit after `286e442` changes only `docs/`. Its own exact-head CI is reported on the pull request.
 
 ## 11. Limitations, discrepancies and observations
 
@@ -365,8 +375,9 @@ the disagreement is recorded, not resolved.
 
 ## 14. The review-ready checkpoint
 
-A6a is built and verified locally, as a draft pull request from `claude/gallant-archimedes-shjhtg`. It waits for
-independent acceptance. It is not self-accepted, merged or deployed, and A6 proper has not begun.
+A6a is built, verified locally and green in exact-head CI, as draft pull request #192 from
+`claude/gallant-archimedes-shjhtg`. It waits for independent acceptance. It is not self-accepted, merged or deployed,
+and A6 proper has not begun.
 
 The reviewer may want to look first at:
 
