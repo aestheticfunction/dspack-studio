@@ -1,0 +1,387 @@
+﻿2026-12-15T18:18:33.4769384Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {6e07d443-c4bb-4407-92e0-a298e96dc0f6}
+Region: centralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Complete job name: protocol-p0
+##[group]Run actions/checkout@v4
+with:
+  repository: aestheticfunction/dspack-studio
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: aestheticfunction/dspack-studio
+##[group]Getting Git version info
+Working directory is '/home/runner/work/dspack-studio/dspack-studio'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/fa815f92-8e68-4b3d-81f6-c067c2bbd841' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspack-studio/dspack-studio
+Deleting the contents of '/home/runner/work/dspack-studio/dspack-studio'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/dspack-studio/dspack-studio
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/dspack-studio/dspack-studio/.git/
+[command]/usr/bin/git remote add origin https://github.com/aestheticfunction/dspack-studio
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +be4a833d845a8368fe935e9fb5fca70d384a6caf:refs/remotes/pull/193/merge
+From https://github.com/aestheticfunction/dspack-studio
+ * [new ref]         be4a833d845a8368fe935e9fb5fca70d384a6caf -> pull/193/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/193/merge
+Updating files:  72% (4279/5891)
+Updating files:  73% (4301/5891)
+Updating files:  74% (4360/5891)
+Updating files:  75% (4419/5891)
+Updating files:  76% (4478/5891)
+Updating files:  77% (4537/5891)
+Updating files:  78% (4595/5891)
+Updating files:  79% (4654/5891)
+Updating files:  80% (4713/5891)
+Updating files:  81% (4772/5891)
+Updating files:  82% (4831/5891)
+Updating files:  83% (4890/5891)
+Updating files:  84% (4949/5891)
+Updating files:  85% (5008/5891)
+Updating files:  86% (5067/5891)
+Updating files:  87% (5126/5891)
+Updating files:  88% (5185/5891)
+Updating files:  89% (5243/5891)
+Updating files:  90% (5302/5891)
+Updating files:  91% (5361/5891)
+Updating files:  92% (5420/5891)
+Updating files:  93% (5479/5891)
+Updating files:  94% (5538/5891)
+Updating files:  95% (5597/5891)
+Updating files:  96% (5656/5891)
+Updating files:  97% (5715/5891)
+Updating files:  98% (5774/5891)
+Updating files:  99% (5833/5891)
+Updating files: 100% (5891/5891)
+Updating files: 100% (5891/5891), done.
+Note: switching to 'refs/remotes/pull/193/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at be4a833 Merge 0fe84d925a773d9e2fe363e555e568c68ad361d2 into 1f44d45da86ffbfd03ed718382764ec550b4c27b
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+be4a833d845a8368fe935e9fb5fca70d384a6caf
+##[group]Run pnpm/action-setup@v4
+with:
+  dest: ~/setup-pnpm
+  run_install: null
+  cache: false
+  cache_dependency_path: pnpm-lock.yaml
+  package_json_file: package.json
+  standalone: false
+##[endgroup]
+##[group]Running self-installer...
+(node:2129) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 0, downloaded 1, added 1, done
+
+dependencies:
++ pnpm 10.25.0 (12.29.0 is available)
+
+Done in 720ms
+##[endgroup]
+Installation Completed!
+##[group]Run actions/setup-node@v4
+with:
+  node-version: 22
+  cache: pnpm
+  always-auth: false
+  check-latest: false
+  token: ***
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+##[endgroup]
+Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+(node:2144) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+##[group]Environment details
+node: v22.23.5
+npm: 10.9.9
+yarn: 1.22.22
+##[endgroup]
+[command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+/home/runner/setup-pnpm/node_modules/.bin/store/v10
+Cache hit for: node-cache-Linux-x64-pnpm-a05651a66df331eadcea19830d6357b0fac53a3bbde6c4bb4644a98f22855154
+(node:2144) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Received 134217728 of 280261616 (47.9%), 127.9 MBs/sec
+Received 280261616 of 280261616 (100.0%), 143.0 MBs/sec
+Cache Size: ~267 MB (280261616 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/8824361e-2b94-4587-b915-f861e9bc3c1d/cache.tzst -P -C /home/runner/work/dspack-studio/dspack-studio --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: node-cache-Linux-x64-pnpm-a05651a66df331eadcea19830d6357b0fac53a3bbde6c4bb4644a98f22855154
+##[group]Run actions/setup-python@v5
+with:
+  python-version: 3.13
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+##[endgroup]
+##[group]Installed versions
+(node:2198) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Successfully set up CPython (3.13.18)
+##[endgroup]
+##[group]Run pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+##[endgroup]
+Scope: all 20 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +323
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 323, reused 321, downloaded 0, added 323, done
+
+devDependencies:
++ @axe-core/playwright 4.12.1
++ @playwright/test 1.61.1
+
+packages/contracts prepare$ pnpm run build:catalogs
+packages/contracts prepare: > @dspack-studio/contracts@0.1.0 build:catalogs /home/runner/work/dspack-studio/dspack-studio/packages/contracts
+packages/contracts prepare: > tsx src/build.ts
+packages/contracts prepare:   [surface warn] surface-id-deduplicated: $.root.children[1]: node id 'text' already used; emitted as 'text_2'.
+packages/contracts prepare:   [surface warn] surface-prop-dropped: $.root.children[1]: prop 'as' on 'text' has no A2UI projection; dropped.
+packages/contracts prepare:   [surface warn] surface-synthesized-action: $.root.children[2]: A2UI requires a declarative action on Button; synthesized event 'button'.
+packages/contracts prepare:   [surface warn] surface-synthesized-action: $.root.children[3]: A2UI requires a declarative action on AlertDialog; synthesized event 'alert_dialog'.
+packages/contracts prepare:   [surface warn] surface-synthesized-wrap: $.root: 4 children wrapped in a synthesized Column ('root_col') — the target slot takes a single child.
+packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[4]: A2UI requires a declarative action on Button; synthesized event 'slot_0900'.
+packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[5]: A2UI requires a declarative action on Button; synthesized event 'slot_1030'.
+packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[6]: A2UI requires a declarative action on Button; synthesized event 'slot_1400'.
+packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[7]: A2UI requires a declarative action on Button; synthesized event 'confirm'.
+packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[8]: A2UI requires a declarative action on Button; synthesized event 'cancel'.
+packages/contracts prepare:   [appointment-booking warn] surface-synthesized-wrap: $.root: 9 children wrapped in a synthesized Column ('root_col') — the target slot takes a single child.
+packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[3]: A2UI requires a declarative action on Button; synthesized event 'servings_down'.
+packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[4]: A2UI requires a declarative action on Button; synthesized event 'servings_up'.
+packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[9]: A2UI requires a declarative action on Button; synthesized event 'apply_constraint'.
+packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[11]: A2UI requires a declarative action on Button; synthesized event 'regenerate'.
+packages/contracts prepare:   [recipe-creator warn] surface-synthesized-wrap: $.root: 12 children wrapped in a synthesized Column ('root_col') — the target slot takes a single child.
+packages/contracts prepare: A2UI 0.9.1:
+packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal and resolves.
+packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the A2UI v0.9.1 catalog-shape meta-schema.
+packages/contracts prepare:   [PASS] instance — All 6 surface component instance(s) validate against #/$defs/anyComponent.
+packages/contracts prepare: A2UI 1.0:
+packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal or a listed common_types.json type, and resolves.
+packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the official A2UI v1.0 catalog definition and dspack's v1.0 invariants.
+packages/contracts prepare:   [shadcn surface warn] ex.delete-account-confirmation surface-composition-flattened: $.root.children[0]: compound 'alert-dialog' subtree flattened onto emitted props (documented casualty; nested props beyond text are not carried).
+packages/contracts prepare:   [shadcn surface warn] ex.delete-account-confirmation surface-synthesized-action: $.root.children[0]: A2UI requires a declarative action on AlertDialog; synthesized event 'delete_account'.
+packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-table-cell-flattened: $.root.children.children.children: nested 'badge' flattened to cell text; component structure and props are not carried by the synthesized table shape.
+packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-table-cell-flattened: $.root.children.children.children: nested 'badge' flattened to cell text; component structure and props are not carried by the synthesized table shape.
+packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-table-cell-flattened: $.root.children.children.children: nested 'badge' flattened to cell text; component structure and props are not carried by the synthesized table shape.
+packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-composition-flattened: $.root: compound 'table' subtree consumed into the synthesized table shape (documented casualty; cell content beyond text is not carried).
+packages/contracts prepare: A2UI 0.9.1 (shadcn contract):
+packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal and resolves.
+packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the A2UI v0.9.1 catalog-shape meta-schema.
+packages/contracts prepare:   [PASS] instance — All 2 surface component instance(s) validate against #/$defs/anyComponent.
+packages/contracts prepare: A2UI 1.0 (shadcn contract):
+packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal or a listed common_types.json type, and resolves.
+packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the official A2UI v1.0 catalog definition and dspack's v1.0 invariants.
+packages/contracts prepare:   [shadcn-v3 casualty] ex.workspace-members-directory: component 'pagination' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and cannot be consumed into 'card': Page-by-page navigation built from anchor links; same missing anchor vocabulary as breadcrumb (blocked upstream on A2UI). (at $.root.children[2].children[0])
+packages/contracts prepare:   [shadcn-v3 casualty] ex.docs-article-trail: component 'breadcrumb' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and cannot be consumed into 'card': A trail of anchor links with aria-current; A2UI has openUrl but no anchor/href/nav-landmark vocabulary, so the link semantics cannot be represented (blocked upstream on A2UI). (at $.root.children[0].children[0])
+packages/contracts prepare:   [shadcn-v3 casualty] ex.usage-help-affordances: component 'tooltip' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and cannot be consumed into 'card': Hover/focus-revealed label; A2UI names no hover or visibility event in client_to_server, so two renderers could not agree which event reveals it (blocked upstream on A2UI). (at $.root.children[1].children[1])
+packages/contracts prepare: A2UI 0.9.1 (shadcn-v3 production contract): 27 components, 3 casualty examples
+packages/contracts prepare: A2UI 1.0 (shadcn-v3 production contract): 27 components, 3 casualty examples
+packages/contracts prepare: contracts build clean
+packages/contracts prepare: Done
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @parcel/watcher@2.5.1, esbuild@0.28.1,              │
+│   sharp@0.34.5, workerd@1.20261113.1.                                        │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 2.5s using pnpm v10.25.0
+##[group]Run bash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"
+bash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+##[endgroup]
+upstream 36725eee042d: 28 pinned files verified
+mcp 1f91d4918d3a: schema verified
+dart.zip: OK
+validators ready in /home/runner/work/_temp/p0
+##[group]Run bash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"
+bash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+##[endgroup]
+catalog-schema: controls ok; n/a 2, pass 2
+spec-runner: controls ok; fail 65, pass 80
+python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+web-core: controls ok; pass 59
+dart-a2ui-lint: controls ok; pass 6
+mcp-transport: controls ok; pass 48
+A2UI P0 conformance at upstream 36725eee042d
+  catalog-schema: controls ok; conformance: pass 2, n/a 2
+  spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+  python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+  web-core: controls ok; conformance: pass 59
+  dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+  mcp-transport: controls ok; conformance: pass 48
+since the historical baseline baseline.json: 99 rows changed
+since the historical baseline baseline.p1a.json: 64 rows changed
+since the historical baseline baseline.p1b.json: 34 rows changed
+baseline unchanged
+##[group]Run bash docs/repositioning/s3/interop/validate/run.sh "$RUNNER_TEMP/p0"
+bash docs/repositioning/s3/interop/validate/run.sh "$RUNNER_TEMP/p0"
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+##[endgroup]
+s3-mcp: controls ok; n/a 1, pass 146
+s3-a2ui: controls ok; pass 166
+s3-agui: controls ok; pass 128
+s3-mcp: controls ok (5); n/a 1, pass 146
+s3-a2ui: controls ok (10); pass 166
+s3-agui: controls ok (5); pass 128
+Post job cleanup.
+(node:8507) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Post job cleanup.
+(node:8516) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-a05651a66df331eadcea19830d6357b0fac53a3bbde6c4bb4644a98f22855154, not saving cache.
+Post job cleanup.
+Pruning is unnecessary.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/824c4258-f14f-4550-9dd2-73ec372685bd' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspack-studio/dspack-studio
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,31 @@
+main: 30 files, build id gQA0swftbBUuX_VYyTOqU
+candidate: 30 files, build id 8CLjQAP6AlEOcqg7Y6l6G
+same paths after normalising the build id directory: False
+byte-identical: 24; differing: 3
+  404.html: equal after normalising the build id: False
+      main '/_next/static/chunks/main-app-21fe940f42347ec5.js'  ->  candidate '/_next/static/chunks/main-app-967fe69b7e6df2e2.js'
+      main 'L8Jld3DP1E4HcSSfQUstL'  ->  candidate 'ggUziyTNmfn99BObJN7ef'
+  index.html: equal after normalising the build id: False
+      main '/_next/static/chunks/main-app-21fe940f42347ec5.js'  ->  candidate '/_next/static/chunks/main-app-967fe69b7e6df2e2.js'
+      main '/_next/static/chunks/app/page-78c465a46d89cc86.js'  ->  candidate '/_next/static/chunks/app/page-862f4c8fb91fcab5.js'
+      main 'static/chunks/app/page-78c465a46d89cc86.js'  ->  candidate 'static/chunks/app/page-862f4c8fb91fcab5.js'
+      main '3jsBxuVf0p8bALzVrWg-u'  ->  candidate 'UnmgtTpQkwcQDI7Zw6mRG'
+  index.txt: equal after normalising the build id: False
+      main 'static/chunks/app/page-78c465a46d89cc86.js'  ->  candidate 'static/chunks/app/page-862f4c8fb91fcab5.js'
+      main '3jsBxuVf0p8bALzVrWg-u'  ->  candidate 'UnmgtTpQkwcQDI7Zw6mRG'
+webpack runtime (main): ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+webpack runtime (candidate): ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+files containing 'addProjectEntry': candidate 0, main 0
+files containing 'did not read back as written': candidate 0, main 0
+files containing 'can’t be told': candidate 0, main 0
+files containing 'Finalized · not approved': candidate 0, main 0
+files containing 'kept as stored': candidate 0, main 0
+files containing 'finalOnly': candidate 0, main 0
+files containing 'approvalsUnread': candidate 0, main 0
+files containing 'not approved on this device': candidate 0, main 0
+files containing 'composer.experimental.workspace': candidate 0, main 0
+files containing 'Save project': candidate 0, main 0
+files containing 'Restore project': candidate 0, main 0
+files containing 'restore-journal': candidate 0, main 0
+files containing 'project-registry': candidate 0, main 0
+digest of the byte-identical set: f9007a1becaf1594

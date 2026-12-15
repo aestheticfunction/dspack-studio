@@ -1,0 +1,716 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/wt-main/apps/composer
+
+ ❯ app/project-registry.test.ts (10 tests | 9 failed) 16ms
+   × A6.1 G3: addProjectEntry reports whether the project was listed > an ordinary write: listed, read back, and reported as such 8ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > keeps every existing entry exactly as stored, one this build does not understand included 1ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > a full store: reported as not written, and nothing is listed 0ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > a write that is accepted but not kept: reported as not listed 0ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > storage that cannot be used: reported as unavailable 0ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > a list it cannot read is never overwritten: not JSON, or not a list 0ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > a list whose reading throws is reported as unavailable, and nothing is written 0ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > a duplicate id is refused, and the existing entry is unchanged 0ms
+     → (0 , addProjectEntry) is not a function
+   × A6.1 G3: addProjectEntry reports whether the project was listed > an entry the list could not hold is refused before anything is written 0ms
+     → (0 , addProjectEntry) is not a function
+   ✓ A6.1 G3: what A6.1 leaves in place (characterization, not changed) > createProject still returns a project when its registry write fails (W2): the import path is not moved to addProjectEntry before A6.3 1ms
+ ❯ experimental/workspace/a6-1-standing.test.ts (19 tests | 6 failed) 12ms
+   × A6.1 G1, an own project at A2UI 0.9.1 > a finalized version with no approval recorded on this device reads “Finalized · not approved on this device” 6ms
+     → expected { kind: 'not-here', …(2) } to deeply equal { kind: 'not-here', …(2) }
+   ✓ A6.1 G1, an own project at A2UI 0.9.1 > it is immutable: its next step is a new draft, or, when approval is all it lacks, a person’s approval for this A2UI version 1ms
+   ✓ A6.1 G1, an own project at A2UI 0.9.1 > an approval recorded for this A2UI version reads as before 0ms
+   ✓ A6.1 G1, an own project at A2UI 0.9.1 > an approval recorded only for the other A2UI version says so, and that it is not for this one (as before) 0ms
+   ✓ A6.1 G1, an own project at A2UI 0.9.1 > a withdrawal reads as before 0ms
+   × A6.1 G1, an own project at A2UI 0.9.1 > an authority that could not be read is not proof that nothing is approved: it says the approvals can’t be read, and offers no approval 1ms
+     → expected { kind: 'not-here', …(2) } to deeply equal { kind: 'unknown', …(2) }
+   × A6.1 G1, an own project at A2UI 0.9.1 > U6: a finalized version that asks for a private value says it is finalized and not approved, and that it asks for a private value; no approval is offered 1ms
+     → expected { kind: 'private', …(2) } to deeply equal { kind: 'private', …(2) }
+   ✓ A6.1 G1, an own project at A2UI 0.9.1 > a draft still says only that it is a draft 0ms
+   × A6.1 G1, an own project at A2UI 1.0 > a finalized version with no approval recorded on this device reads “Finalized · not approved on this device” 1ms
+     → expected { kind: 'not-here', …(2) } to deeply equal { kind: 'not-here', …(2) }
+   ✓ A6.1 G1, an own project at A2UI 1.0 > it is immutable: its next step is a new draft, or, when approval is all it lacks, a person’s approval for this A2UI version 0ms
+   ✓ A6.1 G1, an own project at A2UI 1.0 > an approval recorded for this A2UI version reads as before 0ms
+   ✓ A6.1 G1, an own project at A2UI 1.0 > an approval recorded only for the other A2UI version says so, and that it is not for this one (as before) 0ms
+   ✓ A6.1 G1, an own project at A2UI 1.0 > a withdrawal reads as before 0ms
+   × A6.1 G1, an own project at A2UI 1.0 > an authority that could not be read is not proof that nothing is approved: it says the approvals can’t be read, and offers no approval 0ms
+     → expected { kind: 'not-here', …(2) } to deeply equal { kind: 'unknown', …(2) }
+   × A6.1 G1, an own project at A2UI 1.0 > U6: a finalized version that asks for a private value says it is finalized and not approved, and that it asks for a private value; no approval is offered 0ms
+     → expected { kind: 'private', …(2) } to deeply equal { kind: 'private', …(2) }
+   ✓ A6.1 G1, an own project at A2UI 1.0 > a draft still says only that it is a draft 0ms
+   ✓ A6.1 G1, the Sample reads exactly as before (no project input) > a packaged version approved in the sample 0ms
+   ✓ A6.1 G1, the Sample reads exactly as before (no project input) > a version approved on this device, at each A2UI version 0ms
+   ✓ A6.1 G1, the Sample reads exactly as before (no project input) > withdrawn, and private, as before 0ms
+stderr | experimental/workspace/a6-1-drafts.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts (27 tests | 23 failed) 744ms
+   ✓ A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > reproduces the set-up: the unopenable draft is left out of the library and reported, and its record still reads 28ms
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > editing another draft keeps it, byte for byte 22ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > creating a draft of another composition keeps it 6ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > promoting a block keeps it 21ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record) 279ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > discarding another draft keeps it 8ms
+     → expected [] to deeply equal [ 'from-elsewhere' ]
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > making a new composition keeps it 10ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > storing a composition made from a screen keeps it 7ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > a hidden draft is never replaced by a new draft of the same composition: creating one is refused, and nothing is written 6ms
+     → expected true to be false // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > a new draft is numbered above every stored version, not only the versions this build opened 6ms
+     → above v2, which is stored but not opened: expected 2 to be 3 // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > a composition id held only by a stored definition is taken: a new composition, a conversion or a promotion does not reuse it 8ms
+     → expected true to be false // Object.is equality
+   × A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > discarding a draft keeps the provenance of a stored version of the same composition that this build cannot open; unrelated provenance is untouched 11ms
+     → provenance of the stored v1 is kept: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+   ✓ A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > control: a malformed drafts record keeps its own rule (copied once to .preserved), and validation is not weakened 6ms
+   ✓ A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > reproduces the set-up: the unopenable draft is left out of the library and reported, and its record still reads 14ms
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > editing another draft keeps it, byte for byte 6ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > creating a draft of another composition keeps it 2ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > promoting a block keeps it 17ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record) 240ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > discarding another draft keeps it 5ms
+     → expected [] to deeply equal [ 'from-elsewhere' ]
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > making a new composition keeps it 5ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > storing a composition made from a screen keeps it 7ms
+     → expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > a hidden draft is never replaced by a new draft of the same composition: creating one is refused, and nothing is written 2ms
+     → expected true to be false // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > a new draft is numbered above every stored version, not only the versions this build opened 4ms
+     → above v2, which is stored but not opened: expected 2 to be 3 // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > a composition id held only by a stored definition is taken: a new composition, a conversion or a promotion does not reuse it 3ms
+     → expected true to be false // Object.is equality
+   × A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > discarding a draft keeps the provenance of a stored version of the same composition that this build cannot open; unrelated provenance is untouched 2ms
+     → provenance of the stored v1 is kept: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+   ✓ A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > control: a malformed drafts record keeps its own rule (copied once to .preserved), and validation is not weakened 2ms
+   × A6.1 G2, the Sample: discarding a packaged draft keeps a stored finalized version this build cannot open > the versions record keeps it when the discard records the packaged draft as withdrawn 15ms
+     → expected undefined to be '{"name":"Elsewhere","summary":"A synt…' // Object.is equality
+ ❯ experimental/workspace/a6-1-origin.test.ts (13 tests | 4 failed) 3541ms
+   ✓ A6.1 origin safety: the negative control is the Sample's own composition, byte for byte > the project's twin has the Sample's composition id, version and content hash 56ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin as loaded (device): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 284ms
+   × A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin missing: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 291ms
+     → expected [ 'hotel-results' ] to deeply equal []
+   × A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin unexpected ("restored"): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 197ms
+     → expected [ 'hotel-results' ] to deeply equal []
+   × A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin wrongly packaged: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 178ms
+     → expected [ 'hotel-results' ] to deeply equal []
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  1216ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > origin as loaded (device): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 145ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > origin missing: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 129ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > origin unexpected ("restored"): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 132ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > origin wrongly packaged: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it 124ms
+   × A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says 490ms
+     → missing: not at the other A2UI version: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+   ✓ A6.1 origin safety, positive control: the Sample's genuine packaged approval is unchanged > Hotel results v1 in the Sample is eligible at A2UI 0.9.1 with no record entry, resolves through the governed host, and is chosen by the simulated agent 158ms
+   ✓ A6.1 origin safety, positive control: the Sample's genuine packaged approval is unchanged > at A2UI 1.0 the packaged approval does not reach: Hotel results v1 needs a person's approval there (unchanged) 139ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 42 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > an ordinary write: listed, read back, and reported as such
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:54:15
+     52| describe("A6.1 G3: addProjectEntry reports whether the project was lis…
+     53|   it("an ordinary write: listed, read back, and reported as such", () …
+     54|     const r = addProjectEntry(project("p-new"));
+       |               ^
+     55|     expect(r).toEqual({ ok: true, project: project("p-new") });
+     56|     expect(listProjects().map((p) => p.id)).toEqual(["p-new"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > keeps every existing entry exactly as stored, one this build does not understand included
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:63:12
+     61|     const raw = JSON.stringify(existing);
+     62|     store.map.set(KEY, raw);
+     63|     expect(addProjectEntry(project("p-new")).ok).toBe(true);
+       |            ^
+     64|     const after = JSON.parse(store.map.get(KEY)!) as unknown[];
+     65|     expect(after).toHaveLength(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > a full store: reported as not written, and nothing is listed
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:73:15
+     71|     const before = store.map.get(KEY);
+     72|     store.full = true;
+     73|     const r = addProjectEntry(project("p-new"));
+       |               ^
+     74|     expect(r.ok).toBe(false);
+     75|     if (!r.ok) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > a write that is accepted but not kept: reported as not listed
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:85:15
+     83|   it("a write that is accepted but not kept: reported as not listed", …
+     84|     store.lose = true;
+     85|     const r = addProjectEntry(project("p-new"));
+       |               ^
+     86|     expect(r.ok).toBe(false);
+     87|     if (!r.ok) expect(r.code).toBe("not-listed");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > storage that cannot be used: reported as unavailable
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:93:15
+     91|   it("storage that cannot be used: reported as unavailable", () => {
+     92|     delete (globalThis as { window?: unknown }).window;
+     93|     const r = addProjectEntry(project("p-new"));
+       |               ^
+     94|     expect(r.ok).toBe(false);
+     95|     if (!r.ok) expect(r.code).toBe("unavailable");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > a list it cannot read is never overwritten: not JSON, or not a list
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:109:17
+    107|     for (const raw of ["{not json", JSON.stringify({ projects: [] }), …
+    108|       store.map.set(KEY, raw);
+    109|       const r = addProjectEntry(project("p-new"));
+       |                 ^
+    110|       expect(r.ok, raw).toBe(false);
+    111|       if (!r.ok) expect(r.code, raw).toBe("unreadable");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > a list whose reading throws is reported as unavailable, and nothing is written
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:122:15
+    120|     };
+    121|     (globalThis as { window?: unknown }).window = { localStorage: thro…
+    122|     const r = addProjectEntry(project("p-new"));
+       |               ^
+    123|     expect(r.ok).toBe(false);
+    124|     if (!r.ok) expect(r.code).toBe("unavailable");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > a duplicate id is refused, and the existing entry is unchanged
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:131:15
+    129|     store.map.set(KEY, JSON.stringify([project("p-1", "One")]));
+    130|     const before = store.map.get(KEY);
+    131|     const r = addProjectEntry(project("p-1", "Another"));
+       |               ^
+    132|     expect(r.ok).toBe(false);
+    133|     if (!r.ok) expect(r.code).toBe("duplicate");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/42]⎯
+
+ FAIL  app/project-registry.test.ts > A6.1 G3: addProjectEntry reports whether the project was listed > an entry the list could not hold is refused before anything is written
+TypeError: (0 , addProjectEntry) is not a function
+ ❯ app/project-registry.test.ts:138:15
+    136| 
+    137|   it("an entry the list could not hold is refused before anything is w…
+    138|     const r = addProjectEntry({ ...project("p-new"), source: { kind: "…
+       |               ^
+    139|     expect(r.ok).toBe(false);
+    140|     if (!r.ok) expect(r.code).toBe("invalid");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > editing another draft keeps it, byte for byte
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > editing another draft keeps it, byte for byte
+AssertionError: expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+
+- Expected: 
+"{\"name\":\"From elsewhere\",\"summary\":\"Made where this design system's rules were different.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"structured-editing\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"props\":{\"type\":\"display-3\"},\"text\":\"Newsletter\"}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}],\"id\":\"from-elsewhere\",\"version\":1,\"status\":\"draft\"}"
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:133:84
+    131|       const r = await editDraft(loaded, "fits-draft", 1, (d) => void (…
+    132|       expect(r.ok).toBe(true);
+    133|       expect(bytes(find(storedList(base, system, "drafts"), "from-else…
+       |                                                                                    ^
+    134|       expect(find(storedList(base, system, "drafts"), "fits-draft", 1)…
+    135|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > creating a draft of another composition keeps it
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > creating a draft of another composition keeps it
+AssertionError: expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+
+- Expected: 
+"{\"name\":\"From elsewhere\",\"summary\":\"Made where this design system's rules were different.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"structured-editing\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"props\":{\"type\":\"display-3\"},\"text\":\"Newsletter\"}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}],\"id\":\"from-elsewhere\",\"version\":1,\"status\":\"draft\"}"
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:142:84
+    140|       const r = await createDraft(loaded, "fits-final", store);
+    141|       expect(r.ok).toBe(true);
+    142|       expect(bytes(find(storedList(base, system, "drafts"), "from-else…
+       |                                                                                    ^
+    143|       expect(find(storedList(base, system, "drafts"), "fits-final", 2)…
+    144|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > promoting a block keeps it
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > promoting a block keeps it
+AssertionError: expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+
+- Expected: 
+"{\"name\":\"From elsewhere\",\"summary\":\"Made where this design system's rules were different.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"structured-editing\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"props\":{\"type\":\"display-3\"},\"text\":\"Newsletter\"}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}],\"id\":\"from-elsewhere\",\"version\":1,\"status\":\"draft\"}"
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:152:84
+    150|       const r = await promoteBlockDraft(loaded, block, binding.label, …
+    151|       expect(r.ok).toBe(true);
+    152|       expect(bytes(find(storedList(base, system, "drafts"), "from-else…
+       |                                                                                    ^
+    153|     });
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)
+AssertionError: expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+
+- Expected: 
+"{\"name\":\"From elsewhere\",\"summary\":\"Made where this design system's rules were different.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"structured-editing\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"props\":{\"type\":\"display-3\"},\"text\":\"Newsletter\"}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}],\"id\":\"from-elsewhere\",\"version\":1,\"status\":\"draft\"}"
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:161:84
+    159|       const r = await approveDraftHere(loaded, store, binding, "fits-d…
+    160|       expect(r.ok).toBe(true);
+    161|       expect(bytes(find(storedList(base, system, "drafts"), "from-else…
+       |                                                                                    ^
+    162|       expect(bytes(find(storedList(base, system, "versions"), "final-f…
+    163|       expect(find(storedList(base, system, "drafts"), "fits-draft", 1)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > discarding another draft keeps it
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > discarding another draft keeps it
+AssertionError: expected [] to deeply equal [ 'from-elsewhere' ]
+
+- Expected
++ Received
+
+- [
+-   "from-elsewhere",
+- ]
++ []
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:171:67
+    169|       const r = await discardDraftVersion(loaded, "fits-draft", 1, sto…
+    170|       expect(r.ok).toBe(true);
+    171|       expect(storedList(base, system, "drafts").map((d) => d.id)).toEq…
+       |                                                                   ^
+    172|       expect(bytes(find(storedList(base, system, "drafts"), "from-else…
+    173|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > making a new composition keeps it
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > making a new composition keeps it
+AssertionError: expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+
+- Expected: 
+"{\"name\":\"From elsewhere\",\"summary\":\"Made where this design system's rules were different.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"structured-editing\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"props\":{\"type\":\"display-3\"},\"text\":\"Newsletter\"}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}],\"id\":\"from-elsewhere\",\"version\":1,\"status\":\"draft\"}"
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:181:84
+    179|       const r = await createComposition(loaded, made, store);
+    180|       expect(r.ok).toBe(true);
+    181|       expect(bytes(find(storedList(base, system, "drafts"), "from-else…
+       |                                                                                    ^
+    182|     });
+    183| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > storing a composition made from a screen keeps it
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > storing a composition made from a screen keeps it
+AssertionError: expected undefined to be '{"name":"From elsewhere","summary":"M…' // Object.is equality
+
+- Expected: 
+"{\"name\":\"From elsewhere\",\"summary\":\"Made where this design system's rules were different.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"structured-editing\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"props\":{\"type\":\"display-3\"},\"text\":\"Newsletter\"}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}],\"id\":\"from-elsewhere\",\"version\":1,\"status\":\"draft\"}"
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:191:84
+    189|       const r = await storeConversion(loaded, made, record, store);
+    190|       expect(r.ok).toBe(true);
+    191|       expect(bytes(find(storedList(base, system, "drafts"), "from-else…
+       |                                                                                    ^
+    192|     });
+    193| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > a hidden draft is never replaced by a new draft of the same composition: creating one is refused, and nothing is written
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > a hidden draft is never replaced by a new draft of the same composition: creating one is refused, and nothing is written
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:202:20
+    200|       const before = rawOf(base, system, "drafts");
+    201|       const r = await createDraft(loaded, "settings", store);
+    202|       expect(r.ok).toBe(false);
+       |                    ^
+    203|       expect(rawOf(base, system, "drafts"), "the drafts record is unch…
+    204|       expect(storedList(base, system, "drafts").filter((d) => d.id ===…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > a new draft is numbered above every stored version, not only the versions this build opened
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > a new draft is numbered above every stored version, not only the versions this build opened
+AssertionError: above v2, which is stored but not opened: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:215:69
+    213|       expect(r.ok).toBe(true);
+    214|       if (!r.ok) return;
+    215|       expect(r.version, "above v2, which is stored but not opened").to…
+       |                                                                     ^
+    216|       expect(storedList(base, system, "drafts").map((d) => `${d.id}@${…
+    217|       expect(bytes(find(storedList(base, system, "versions"), "setting…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > a composition id held only by a stored definition is taken: a new composition, a conversion or a promotion does not reuse it
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > a composition id held only by a stored definition is taken: a new composition, a conversion or a promotion does not reuse it
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:227:66
+    225|       expect(named.id).toBe("from-elsewhere");
+    226|       const before = rawOf(base, system, "drafts");
+    227|       expect((await createComposition(loaded, named, store)).ok).toBe(…
+       |                                                                  ^
+    228|       const record = await conversionRecord(named, { id: "ex.kept", na…
+    229|       expect((await storeConversion(loaded, named, record, store)).ok)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > discarding a draft keeps the provenance of a stored version of the same composition that this build cannot open; unrelated provenance is untouched
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > discarding a draft keeps the provenance of a stored version of the same composition that this build cannot open; unrelated provenance is untouched
+AssertionError: provenance of the stored v1 is kept: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+
+Expected: "{"schema":"composer.experimental.workspace/promotions","version":1,"data":{"promoted":[{"composition":"settings","block":"some-block","version":1,"reference":"Elsewhere"},{"composition":"unrelated","block":"other-block","version":3,"reference":"Elsewhere"}]}}"
+Received: "{"schema":"composer.experimental.workspace/promotions","version":1,"data":{"promoted":[{"composition":"unrelated","block":"other-block","version":3,"reference":"Elsewhere"}]}}"
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:264:88
+    262|       const r = await discardDraftVersion(loaded, "settings", 2, store…
+    263|       expect(r.ok).toBe(true);
+    264|       expect(rawOf(base, system, "promotions"), "provenance of the sto…
+       |                                                                                        ^
+    265|       expect(rawOf(base, system, "conversions"), "provenance of the st…
+    266|       expect(bytes(find(storedList(base, system, "versions"), "setting…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/42]⎯
+
+ FAIL  experimental/workspace/a6-1-drafts.test.ts > A6.1 G2, the Sample: discarding a packaged draft keeps a stored finalized version this build cannot open > the versions record keeps it when the discard records the packaged draft as withdrawn
+AssertionError: expected undefined to be '{"name":"Elsewhere","summary":"A synt…' // Object.is equality
+
+- Expected: 
+"{\"name\":\"Elsewhere\",\"summary\":\"A synthetic composition.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Notification settings\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}],\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\"}"
+
++ Received: 
+undefined
+
+ ❯ experimental/workspace/a6-1-drafts.test.ts:297:78
+    295|     const versions = JSON.parse(base.data.get("composer.experimental.w…
+    296|     expect(versions.retired).toContain(`${packagedDraft!.id}@${package…
+    297|     expect(bytes(versions.approved.find((c: Json) => c.id === "elsewhe…
+       |                                                                              ^
+    298|   });
+    299| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/42]⎯
+
+ FAIL  experimental/workspace/a6-1-origin.test.ts > A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin missing: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it
+ FAIL  experimental/workspace/a6-1-origin.test.ts > A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin unexpected ("restored"): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it
+ FAIL  experimental/workspace/a6-1-origin.test.ts > A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin wrongly packaged: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it
+AssertionError: expected [ 'hotel-results' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "hotel-results",
++ ]
+
+ ❯ experimental/workspace/a6-1-origin.test.ts:99:64
+     97|         expect(ctx.checks.get("hotel-results@1")!.approval, "its check…
+     98|         const d = await discover(ctx);
+     99|         expect(d.eligible.map((e) => e.reference.composition)).toEqual…
+       |                                                                ^
+    100|         const excluded = d.excluded.find((x) => x.reference.compositio…
+    101|         expect(excluded.reasons.map((r) => r.kind)).toEqual(["protocol…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/42]⎯
+
+ FAIL  experimental/workspace/a6-1-origin.test.ts > A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says
+AssertionError: missing: not at the other A2UI version: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "actions": [
++       {
++         "carriesInputs": [],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "choose",
++         "sends": [
++           "hotelId",
++         ],
++         "sentFrom": [
++           "ready",
++         ],
++       },
++       {
++         "carriesInputs": [],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "new_search",
++         "sends": [],
++         "sentFrom": [
++           "ready",
++         ],
++       },
++       {
++         "carriesInputs": [
++           "destination",
++         ],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "search_again",
++         "sends": [],
++         "sentFrom": [
++           "empty",
++         ],
++       },
++       {
++         "carriesInputs": [],
++         "consequential": true,
++         "intendedNext": [],
++         "name": "reserve",
++         "sends": [
++           "hotelId",
++         ],
++         "sentFrom": [
++           "confirm",
++         ],
++       },
++       {
++         "carriesInputs": [],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "back",
++         "sends": [],
++         "sentFrom": [
++           "confirm",
++         ],
++       },
++     ],
++     "compatibility": {
++       "compositionsSidecar": "0.2",
++       "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
++       "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0",
++       "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
++       "toolchainSha256": "0ae459ed78f7c6dd84b74d5d712490ecf3283fa915cb8f9451c2ae0889263a76",
++     },
++     "data": [
++       {
++         "name": "destination",
++         "required": true,
++         "type": "string",
++       },
++       {
++         "name": "nights",
++         "required": true,
++         "type": "integer",
++       },
++       {
++         "name": "hotels",
++         "required": true,
++         "type": "array",
++       },
++       {
++         "name": "selection",
++         "required": false,
++         "type": "object",
++       },
++     ],
++     "inputs": [
++       {
++         "kind": "text",
++         "name": "destination",
++         "private": false,
++         "required": true,
++       },
++     ],
++     "purpose": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
++     "reference": {
++       "composition": "hotel-results",
++       "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
++       "version": 1,
++     },
++     "states": [
++       {
++         "id": "confirm",
++         "purpose": "destructive-action",
++         "shownWhen": "'selection' is present",
++       },
++       {
++         "id": "empty",
++         "purpose": "data-collection",
++         "shownWhen": "'hotels' is empty",
++       },
++       {
++         "id": "ready",
++         "purpose": "transactional-review",
++         "shownWhen": "always",
++       },
++     ],
++     "title": "Hotel results",
++   },
++ ]
+
+ ❯ experimental/workspace/a6-1-origin.test.ts:129:99
+    127|         expect(r.ok, o.label).toBe(true);
+    128|         const elsewhere = await contextFor(loaded, line === "1.0" ? "0…
+    129|         expect((await discover(elsewhere)).eligible, `${o.label}: not …
+       |                                                                                                   ^
+    130|       }
+    131|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/42]⎯
+
+ FAIL  experimental/workspace/a6-1-standing.test.ts > A6.1 G1, an own project at A2UI 0.9.1 > a finalized version with no approval recorded on this device reads “Finalized · not approved on this device”
+ FAIL  experimental/workspace/a6-1-standing.test.ts > A6.1 G1, an own project at A2UI 1.0 > a finalized version with no approval recorded on this device reads “Finalized · not approved on this device”
+AssertionError: expected { kind: 'not-here', …(2) } to deeply equal { kind: 'not-here', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "first": "Finalized · not approved on this device",
++   "first": "Approved on this device · not for A2UI 0.9.1",
+    "kind": "not-here",
+-   "short": "Finalized · not approved on this device",
++   "short": "Not approved for A2UI 0.9.1",
+  }
+
+ ❯ experimental/workspace/a6-1-standing.test.ts:23:17
+     21|     it("a finalized version with no approval recorded on this device r…
+     22|       const s = standingOf(own(), protocol);
+     23|       expect(s).toEqual({ kind: "not-here", short: FINAL_NOT_APPROVED,…
+       |                 ^
+     24|       expect(status(own(), protocol).sentence).toBe(FINAL_NOT_APPROVED…
+     25|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/42]⎯
+
+ FAIL  experimental/workspace/a6-1-standing.test.ts > A6.1 G1, an own project at A2UI 0.9.1 > an authority that could not be read is not proof that nothing is approved: it says the approvals can’t be read, and offers no approval
+ FAIL  experimental/workspace/a6-1-standing.test.ts > A6.1 G1, an own project at A2UI 1.0 > an authority that could not be read is not proof that nothing is approved: it says the approvals can’t be read, and offers no approval
+AssertionError: expected { kind: 'not-here', …(2) } to deeply equal { kind: 'unknown', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "first": "Finalized · approvals on this device can’t be read",
+-   "kind": "unknown",
+-   "short": "Approvals can’t be read",
++   "first": "Approved on this device · not for A2UI 0.9.1",
++   "kind": "not-here",
++   "short": "Not approved for A2UI 0.9.1",
+  }
+
+ ❯ experimental/workspace/a6-1-standing.test.ts:47:17
+     45|     it("an authority that could not be read is not proof that nothing …
+     46|       const s = standingOf(own({}, false), protocol);
+     47|       expect(s).toEqual({ kind: "unknown", short: "Approvals can’t be …
+       |                 ^
+     48|       // Whatever the facts would otherwise say: an approval it holds,…
+     49|       expect(standingOf(own({ approvals: { [protocol]: "device" } }, f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/42]⎯
+
+ FAIL  experimental/workspace/a6-1-standing.test.ts > A6.1 G1, an own project at A2UI 0.9.1 > U6: a finalized version that asks for a private value says it is finalized and not approved, and that it asks for a private value; no approval is offered
+ FAIL  experimental/workspace/a6-1-standing.test.ts > A6.1 G1, an own project at A2UI 1.0 > U6: a finalized version that asks for a private value says it is finalized and not approved, and that it asks for a private value; no approval is offered
+AssertionError: expected { kind: 'private', …(2) } to deeply equal { kind: 'private', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "first": "Finalized · not approved on this device",
++   "first": "Approved on this device",
+    "kind": "private",
+    "short": "Asks for a private value",
+  }
+
+ ❯ experimental/workspace/a6-1-standing.test.ts:57:39
+     55|     it("U6: a finalized version that asks for a private value says it …
+     56|       const v = own({ asksPrivate: true });
+     57|       expect(standingOf(v, protocol)).toEqual({ kind: "private", short…
+       |                                       ^
+     58|       expect(status(v, protocol).sentence).toBe(`${FINAL_NOT_APPROVED}…
+     59|       expect(status(v, protocol).primary?.id).not.toBe("primary-approv…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/42]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  42 failed | 27 passed (69)
+   Start at  19:42:48
+   Duration  5.07s (transform 1.54s, setup 0ms, collect 3.99s, tests 4.31s, environment 1ms, prepare 407ms)
+
+exit 1

@@ -1,0 +1,132 @@
+{
+ "a2ui": "1.0",
+ "projectA": {
+  "status": "Approved on this device for A2UI 1.0",
+  "authority": {
+   "version": 2,
+   "generation": 0,
+   "withdrawn": [],
+   "history": [],
+   "approvals": [
+    {
+     "composition": "hotel-results",
+     "version": 1,
+     "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+     "messageVersion": "1.0",
+     "generation": 0,
+     "approvedAt": "2026-12-15T20:00:42.994Z"
+    }
+   ]
+  }
+ },
+ "galleryCardB": "Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Choose Lumen Chiado New search Hotel results Compares the hotels a search found, lets the person choose one, and confirms the reservation. v1 · Finalized · not approved on this device",
+ "projectB": {
+  "status": "Finalized · not approved on this device",
+  "standing": "not-here",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+  "versions": "v1 Finalized · not approved on this device (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1 Not approved",
+   "1.0 [none] A2UI 1.0 Not approved"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Not for A2UI 1.0",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "enabled",
+   "primaryApprove": true,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": false,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Finalized · not approved on this device",
+   "Finalized · not approved on this device",
+   "Approve for A2UI 1.0…",
+   "v1 · Finalized · not approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+   "v1 Finalized · not approved on this device (shown)",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Not approved",
+   "Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.",
+   "Approve v1 for A2UI 1.0…",
+   "A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.",
+   "Pass under the current rules: evidence, not an approval",
+   "Approved on this device",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ },
+ "projectBAuthority": {
+  "version": 2,
+  "generation": 0,
+  "withdrawn": [],
+  "history": []
+ },
+ "projectBAgents": {
+  "eligible": [],
+  "excluded": [
+   "discovery-excluded-hotel-results-1: Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Ch {kinds: protocol}"
+  ],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "v1 · Finalized · not approved on this device",
+   "A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.",
+   "In Checks: approve it for this A2UI version."
+  ]
+ },
+ "sampleAuthority": {
+  "version": 2,
+  "generation": 0,
+  "withdrawn": [],
+  "history": [],
+  "approvals": [
+   {
+    "composition": "hotel-results",
+    "version": 4,
+    "compositionSha256": "1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26",
+    "messageVersion": "1.0",
+    "generation": 0,
+    "approvedAt": "2026-12-15T19:59:22.481Z"
+   },
+   {
+    "composition": "hotel-results",
+    "version": 3,
+    "compositionSha256": "f58f9c98aa9de8a2a908515dfe10ed6c71999d1132ecf23e30454fae62dfd38e",
+    "messageVersion": "1.0",
+    "generation": 0,
+    "approvedAt": "2026-12-15T19:59:22.796Z"
+   },
+   {
+    "composition": "hotel-results",
+    "version": 1,
+    "compositionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
+    "messageVersion": "1.0",
+    "generation": 0,
+    "approvedAt": "2026-12-15T19:59:23.130Z"
+   },
+   {
+    "composition": "hotel-search",
+    "version": 2,
+    "compositionSha256": "fdd8c0e84890ef47c3985cf9ddce73e0cf4431eae95db44e7559819951cde7d8",
+    "messageVersion": "1.0",
+    "generation": 0,
+    "approvedAt": "2026-12-15T19:59:23.362Z"
+   }
+  ]
+ }
+}

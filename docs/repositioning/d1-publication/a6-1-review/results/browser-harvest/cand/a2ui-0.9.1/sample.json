@@ -1,0 +1,400 @@
+{
+ "a2ui": "0.9.1",
+ "versions": {
+  "conversion-review": {
+   "menu": {
+    "text": "v1 Draft Discard draft v1…",
+    "items": [
+     "version-option-1",
+     "version-discard"
+    ]
+   },
+   "v1": {
+    "status": "Draft · checks pass",
+    "standing": "draft",
+    "thisVersion": "v1 is a draft in the sample. Passing checks does not approve it.",
+    "versions": "v1 Draft (shown)",
+    "byVersion": [
+     "0.9.1 [draft] A2UI 0.9.1 Not approved: a draft",
+     "1.0 [draft] A2UI 1.0 Not approved: a draft"
+    ],
+    "eligible": "false",
+    "eligibility": "Simulated agents on this device: Not eligible for agents: it is a draft.Only an approved version can be used by agents; this is a draft.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": false,
+     "restore": false,
+     "createDraft": false,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Approve for A2UI 0.9.1…",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "v1 is a draft in the sample. Passing checks does not approve it.",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Not approved: a draft",
+     "Only an approved version can be used by agents; this is a draft.",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample.",
+     "This screen commits something. A connected authority lets agents run it only from a confirmation step that engineering has reviewed, outside Composer. Composer can’t show whether this one has been, and approval here doesn’t cover it."
+    ]
+   }
+  },
+  "estimate-review": {
+   "menu": {
+    "text": "v1 Draft Discard draft v1…",
+    "items": [
+     "version-option-1",
+     "version-discard"
+    ]
+   },
+   "v1": {
+    "status": "Draft · checks pass",
+    "standing": "draft",
+    "thisVersion": "v1 is a draft in the sample. Passing checks does not approve it.",
+    "versions": "v1 Draft (shown)",
+    "byVersion": [
+     "0.9.1 [draft] A2UI 0.9.1 Not approved: a draft",
+     "1.0 [draft] A2UI 1.0 Not approved: a draft"
+    ],
+    "eligible": "false",
+    "eligibility": "Simulated agents on this device: Not eligible for agents: it is a draft.Only an approved version can be used by agents; this is a draft.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": false,
+     "restore": false,
+     "createDraft": false,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Approve for A2UI 0.9.1…",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "An approved estimate",
+     "An estimate awaiting approval",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "Approved",
+     "Awaiting approval",
+     "v1 is a draft in the sample. Passing checks does not approve it.",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Not approved: a draft",
+     "Only an approved version can be used by agents; this is a draft.",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample."
+    ]
+   }
+  },
+  "hotel-results": {
+   "menu": {
+    "text": "v4 Approved in the sample v3 Approved in the sample v1 Approved in the sample Create draft from v4 Withdraw approval of v4…",
+    "items": [
+     "version-option-4",
+     "version-option-3",
+     "version-option-1",
+     "version-create-draft",
+     "version-withdraw"
+    ]
+   },
+   "v4": {
+    "status": "Approved in the sample",
+    "standing": "sample",
+    "thisVersion": "v4 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+    "versions": "v4 Approved in the sample for A2UI 0.9.1 (shown) v3 Approved in the sample for A2UI 0.9.1 v1 Approved in the sample for A2UI 0.9.1",
+    "byVersion": [
+     "0.9.1 [sample] A2UI 0.9.1 Approved in the sample",
+     "1.0 [none] A2UI 1.0 Not approved"
+    ],
+    "eligible": "true",
+    "eligibility": "Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": true,
+     "restore": false,
+     "createDraft": true,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Version v4, Approved in the sample",
+     "Approved in the sample",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "v4 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+     "v4 Approved in the sample for A2UI 0.9.1 (shown)",
+     "v3 Approved in the sample for A2UI 0.9.1",
+     "v1 Approved in the sample for A2UI 0.9.1",
+     "Withdraw approval…",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Not approved",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample.",
+     "This screen commits something. A connected authority lets agents run it only from a confirmation step that engineering has reviewed, outside Composer. Composer can’t show whether this one has been, and approval here doesn’t cover it."
+    ]
+   },
+   "v3": {
+    "status": "Approved in the sample",
+    "standing": "sample",
+    "thisVersion": "v3 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+    "versions": "v4 Approved in the sample for A2UI 0.9.1 v3 Approved in the sample for A2UI 0.9.1 (shown) v1 Approved in the sample for A2UI 0.9.1",
+    "byVersion": [
+     "0.9.1 [sample] A2UI 0.9.1 Approved in the sample",
+     "1.0 [none] A2UI 1.0 Not approved"
+    ],
+    "eligible": "true",
+    "eligibility": "Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": true,
+     "restore": false,
+     "createDraft": true,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Version v3, Approved in the sample",
+     "Approved in the sample",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "v3 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+     "v4 Approved in the sample for A2UI 0.9.1",
+     "v3 Approved in the sample for A2UI 0.9.1 (shown)",
+     "v1 Approved in the sample for A2UI 0.9.1",
+     "Withdraw approval…",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Not approved",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample.",
+     "This screen commits something. A connected authority lets agents run it only from a confirmation step that engineering has reviewed, outside Composer. Composer can’t show whether this one has been, and approval here doesn’t cover it."
+    ]
+   },
+   "v1": {
+    "status": "Approved in the sample",
+    "standing": "sample",
+    "thisVersion": "v1 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+    "versions": "v4 Approved in the sample for A2UI 0.9.1 v3 Approved in the sample for A2UI 0.9.1 v1 Approved in the sample for A2UI 0.9.1 (shown)",
+    "byVersion": [
+     "0.9.1 [sample] A2UI 0.9.1 Approved in the sample",
+     "1.0 [none] A2UI 1.0 Not approved"
+    ],
+    "eligible": "true",
+    "eligibility": "Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": true,
+     "restore": false,
+     "createDraft": true,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Version v1, Approved in the sample",
+     "Approved in the sample",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "v1 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+     "v4 Approved in the sample for A2UI 0.9.1",
+     "v3 Approved in the sample for A2UI 0.9.1",
+     "v1 Approved in the sample for A2UI 0.9.1 (shown)",
+     "Withdraw approval…",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Not approved",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample.",
+     "This screen commits something. A connected authority lets agents run it only from a confirmation step that engineering has reviewed, outside Composer. Composer can’t show whether this one has been, and approval here doesn’t cover it."
+    ]
+   }
+  },
+  "hotel-search": {
+   "menu": {
+    "text": "v2 Approved in the sample v1 Asks for a private value Create draft from v2 Withdraw approval of v2…",
+    "items": [
+     "version-option-2",
+     "version-option-1",
+     "version-create-draft",
+     "version-withdraw"
+    ]
+   },
+   "v2": {
+    "status": "Approved in the sample",
+    "standing": "sample",
+    "thisVersion": "v2 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+    "versions": "v2 Approved in the sample for A2UI 0.9.1 (shown) v1 Approved in the sample for A2UI 0.9.1 · asks for a private value",
+    "byVersion": [
+     "0.9.1 [sample] A2UI 0.9.1 Approved in the sample",
+     "1.0 [none] A2UI 1.0 Not approved"
+    ],
+    "eligible": "true",
+    "eligibility": "Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": true,
+     "restore": false,
+     "createDraft": true,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Version v2, Approved in the sample",
+     "Approved in the sample",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "v2 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+     "v2 Approved in the sample for A2UI 0.9.1 (shown)",
+     "v1 Approved in the sample for A2UI 0.9.1 · asks for a private value",
+     "Withdraw approval…",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Not approved",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample."
+    ]
+   },
+   "v1": {
+    "status": "Approved in the sample · asks for a private value",
+    "standing": "private",
+    "thisVersion": "v1 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+    "versions": "v2 Approved in the sample for A2UI 0.9.1 v1 Approved in the sample for A2UI 0.9.1 · asks for a private value (shown)",
+    "byVersion": [
+     "0.9.1 [sample] A2UI 0.9.1 Approved in the sample",
+     "1.0 [none] A2UI 1.0 Not approved"
+    ],
+    "eligible": "false",
+    "eligibility": "Simulated agents on this device: Not usable by agents: it asks for a private value.It asks for a private value (member number). Agents can't be offered screens that do.v1 is unchanged and can still be previewed here.A version that doesn’t ask for a private value can be offered to agents.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": true,
+     "restore": false,
+     "createDraft": true,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Approved in the sample · asks for a private value",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "v1 came with the sample, approved in the sample. It can’t change; a further change needs a new draft.",
+     "v2 Approved in the sample for A2UI 0.9.1",
+     "v1 Approved in the sample for A2UI 0.9.1 · asks for a private value (shown)",
+     "Withdraw approval…",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Approved in the sample",
+     "Not approved",
+     "Simulated agents on this device: Not usable by agents: it asks for a private value.",
+     "It asks for a private value (member number). Agents can't be offered screens that do.",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample."
+    ]
+   }
+  },
+  "project-setup": {
+   "menu": {
+    "text": "v1 Draft Discard draft v1…",
+    "items": [
+     "version-option-1",
+     "version-discard"
+    ]
+   },
+   "v1": {
+    "status": "Draft · checks pass",
+    "standing": "draft",
+    "thisVersion": "v1 is a draft in the sample. Passing checks does not approve it.",
+    "versions": "v1 Draft (shown)",
+    "byVersion": [
+     "0.9.1 [draft] A2UI 0.9.1 Not approved: a draft",
+     "1.0 [draft] A2UI 1.0 Not approved: a draft"
+    ],
+    "eligible": "false",
+    "eligibility": "Simulated agents on this device: Not eligible for agents: it is a draft.Only an approved version can be used by agents; this is a draft.Technical details",
+    "facts": [],
+    "offered": {
+     "approveProtocol": "absent",
+     "primaryApprove": false,
+     "withdraw": false,
+     "restore": false,
+     "createDraft": false,
+     "withdrawnNote": null
+    },
+    "lines": [
+     "Approve for A2UI 0.9.1…",
+     "Lists the estimates a person can act on, shows one estimate's business details and approval status, and says when it cannot be converted.",
+     "v1 · Approved in the sample",
+     "v3 · Approved in the sample",
+     "v4 · Approved in the sample",
+     "v2 · Approved in the sample",
+     "Collects what a new project needs from an approved estimate: its name, owner and start date.",
+     "From an approved estimate",
+     "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+     "v1 is a draft in the sample. Passing checks does not approve it.",
+     "Approval",
+     "Approval here is on this device only. It lets the Playground use a version; it is not an authority’s approval.",
+     "Not approved: a draft",
+     "Only an approved version can be used by agents; this is a draft.",
+     "Not published. Publishing needs a connected authority: the server that approves and publishes versions for agents. This workspace isn’t connected to one. Nothing here is published, and no agent outside this page can find or use a version.",
+     "Approving a version on this device does not publish it, and neither does a version approved in the sample."
+    ]
+   }
+  }
+ },
+ "items": [
+  "conversion-review",
+  "estimate-review",
+  "hotel-results",
+  "hotel-search",
+  "project-setup"
+ ],
+ "authority": {
+  "generation": 0,
+  "withdrawn": 0,
+  "approvals": []
+ }
+}

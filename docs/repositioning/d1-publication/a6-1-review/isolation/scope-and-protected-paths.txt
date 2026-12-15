@@ -1,0 +1,104 @@
+A6.1 review: scope of the candidate against main (git diff 1f44d45da86ffbfd03ed718382764ec550b4c27b 0fe84d925a773d9e2fe363e555e568c68ad361d2), run in an isolated worktree
+
+== files changed, by area
+     22 apps/composer
+    158 docs/repositioning
+      1 e2e/composer-a6-1.spec.ts
+      1 playwright.composer-experimental.config.ts/
+
+== every changed file outside docs/
+ apps/composer/app/project-registry.test.ts         | 169 +++++++++++
+ apps/composer/app/project-registry.ts              |  90 ++++++
+ .../experimental/workspace/a6-1-drafts.test.ts     | 310 +++++++++++++++++++++
+ .../experimental/workspace/a6-1-origin.test.ts     | 154 ++++++++++
+ .../experimental/workspace/a6-1-records.test.ts    |  70 +++++
+ .../experimental/workspace/a6-1-standing.test.ts   |  84 ++++++
+ .../experimental/workspace/a6-1-unread.test.ts     |  64 +++++
+ apps/composer/experimental/workspace/authoring.ts  |  53 ++--
+ apps/composer/experimental/workspace/conversion.ts |   9 +-
+ .../composer/experimental/workspace/convert-run.ts |   4 +-
+ .../experimental/workspace/discovery-panel.tsx     |   7 +-
+ apps/composer/experimental/workspace/discovery.ts  |   4 +-
+ .../experimental/workspace/element-inspector.tsx   |   7 +-
+ .../composer/experimental/workspace/eligibility.ts |  13 +-
+ .../experimental/workspace/gallery-view.tsx        |   4 +-
+ apps/composer/experimental/workspace/gallery.ts    |   9 +-
+ apps/composer/experimental/workspace/library.tsx   | 101 ++++---
+ .../experimental/workspace/new-composition.ts      |   6 +-
+ .../experimental/workspace/project-agents.ts       |   6 +-
+ .../experimental/workspace/promotion-panel.tsx     |   4 +-
+ apps/composer/experimental/workspace/runtime.ts    |  69 ++++-
+ .../experimental/workspace/version-status.ts       |  25 +-
+ e2e/composer-a6-1.spec.ts                          | 260 +++++++++++++++++
+ playwright.composer-experimental.config.ts         |   4 +-
+ 24 files changed, 1445 insertions(+), 81 deletions(-)
+
+== protected paths: git diff --name-only over each (an empty list means unchanged)
+  packages: 0 changed
+  apps/authority: 0 changed
+  apps/agent: 0 changed
+  apps/web: 0 changed
+  apps/composer-runner: 0 changed
+  .github: 0 changed
+  pnpm-lock.yaml: 0 changed
+  package.json: 0 changed
+  pnpm-workspace.yaml: 0 changed
+  apps/composer/package.json: 0 changed
+  apps/composer/next.config.mjs: 0 changed
+  apps/composer/scripts: 0 changed
+  apps/composer/experimental/compositions: 0 changed
+  apps/composer/experimental/workspace/storage.ts: 0 changed
+  apps/composer/experimental/workspace/context.ts: 0 changed
+  apps/composer/experimental/workspace/authority.ts: 0 changed
+  apps/composer/experimental/workspace/withdrawal.ts: 0 changed
+  apps/composer/experimental/workspace/project-records.ts: 0 changed
+  apps/composer/experimental/workspace/device-data.ts: 0 changed
+  apps/composer/app/projects.ts: 0 changed
+  docs/repositioning/protocol-check: 0 changed
+  e2e/a2ui-version.ts: 0 changed
+  e2e/composer-v6d.spec.ts: 0 changed
+  e2e/composer-v5-drawing.spec.ts: 0 changed
+
+== existing test or config files modified (not added)
+playwright.composer-experimental.config.ts
+
+== the one modified config: lines changed
+--- a/playwright.composer-experimental.config.ts
++++ b/playwright.composer-experimental.config.ts
+-  projects: [{ name: "composer-experimental", testMatch: [" … omposer-a5-lifecycle.spec.ts", "composer-a6a-experimental.spec.ts"] },
++  projects: [{ name: "composer-experimental", testMatch: [" … .ts", "composer-a6a-experimental.spec.ts", "composer-a6-1.spec.ts"] },
+-      testMatch: ["composer-playground.spec.ts", "composer- … c.ts", "composer-a5-agents.spec.ts", "composer-a5-lifecycle.spec.ts"],
++      testMatch: ["composer-playground.spec.ts", "composer- … s.spec.ts", "composer-a5-lifecycle.spec.ts", "composer-a6-1.spec.ts"],
+
+== added skip/only/pragmas/placeholders/environment reads outside docs (expect none)
+(end)
+
+== catch blocks added outside tests (each returns a coded failure; all in app/project-registry.ts)
+5:+++ b/apps/composer/app/project-registry.ts
+31:+  } catch {
+60:+  } catch (e) {
+68:+    } catch {
+80:+  } catch (e) {
+86:+  } catch (e) {
+
+== importers of app/project-registry
+apps/composer/app/project-registry.test.ts:12:import { addProjectEntry } from "./project-registry";
+
+== commits after f3e8b02 (the last to touch code or tests): files outside docs/
+  b33bcec: 0 outside docs
+  0fe84d9: 0 outside docs
+
+== toolchain identity
+56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+  page (technical details, review browser probe): Toolchain lint 0.7.1 · emit 0.10.0 · runtime r1a-3
+
+== save/restore surface added outside docs (expect none)
+(end)
+
+== 99d5396 (registry module relocation)
+99d539639166e764dac739546725da74b57bed9f A6.1: keep the registry write in a module of its own
+
+ apps/composer/app/project-registry.test.ts | 18 +++++-
+ apps/composer/app/project-registry.ts      | 90 ++++++++++++++++++++++++++++++
+ apps/composer/app/projects.ts              | 57 -------------------
+ 3 files changed, 107 insertions(+), 58 deletions(-)

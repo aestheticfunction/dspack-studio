@@ -1,0 +1,52 @@
+M1 originOf: no own-project rule (the old ternary)
+    -> DETECTED · 4 failed | 74 passed (78) · a6-1-origin.test.ts: 4 of 13
+M2 ownProject: always false
+    -> DETECTED · 4 failed | 74 passed (78) · a6-1-origin.test.ts: 4 of 13
+M3 discovery: the old origin ternary at the one discovery site
+    -> DETECTED · 4 failed | 74 passed (78) · a6-1-origin.test.ts: 4 of 13
+M4 draftsToStore: drops the kept drafts
+    -> DETECTED · 18 failed | 60 passed (78) · a6-1-records.test.ts: 2 of 2; a6-1-drafts.test.ts: 16 of 27
+M5 approvedToStore: drops the kept finalized versions
+    -> DETECTED · 1 failed | 77 passed (78) · a6-1-drafts.test.ts: 1 of 27
+M6 createDraft: a hidden draft no longer refuses a new one
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-drafts.test.ts: 2 of 27
+M7 createDraft: numbering ignores hidden finalized versions
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-drafts.test.ts: 2 of 27
+M8 takenIds: only the ids the library shows
+    -> DETECTED · 4 failed | 74 passed (78) · a6-1-drafts.test.ts: 4 of 27
+M9 discard: provenance removed although a hidden version remains
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-drafts.test.ts: 2 of 27
+M10 loadLibrary: does not record what it left out
+    -> DETECTED · 25 failed | 53 passed (78) · a6-1-records.test.ts: 2 of 2; a6-1-drafts.test.ts: 23 of 27
+M11 standing: finalized-with-no-approval falls through to the old words
+    -> DETECTED · 4 failed | 74 passed (78) · a6-1-standing.test.ts: 4 of 19
+M12 standing: an unread authority falls through
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-standing.test.ts: 2 of 19
+M13 standing: withdrawn outranks unread
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-standing.test.ts: 2 of 19
+M14 eligibility words: an unread authority is said as not approved
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-unread.test.ts: 2 of 6
+M15 gallery: an unread authority draws as before
+    -> DETECTED · 1 failed | 77 passed (78) · a6-1-unread.test.ts: 1 of 6
+M16 registry: ok without reading back
+    -> DETECTED · 1 failed | 77 passed (78) · project-registry.test.ts: 1 of 11
+M17 registry: a duplicate id is accepted
+    -> DETECTED · 2 failed | 76 passed (78) · project-registry.test.ts: 2 of 11
+M18 registry: an unreadable list is treated as empty and overwritten
+    -> DETECTED · 1 failed | 77 passed (78) · project-registry.test.ts: 1 of 11
+M19 registry: existing entries filtered to those this build understands
+    -> DETECTED · 1 failed | 77 passed (78) · project-registry.test.ts: 1 of 11
+M20 registry: a quota failure reported as written
+    -> DETECTED · 1 failed | 77 passed (78) · project-registry.test.ts: 1 of 11
+M21 registry: reads another key than projects.ts
+    -> DETECTED · 5 failed | 73 passed (78) · project-registry.test.ts: 5 of 11
+M22 approveVersion: the drafts cleanup drops the kept drafts
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-drafts.test.ts: 2 of 27
+M23 storeConversion: the drafts write drops the kept drafts
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-drafts.test.ts: 2 of 27
+M24 createComposition: the drafts write drops the kept drafts
+    -> DETECTED · 2 failed | 76 passed (78) · a6-1-drafts.test.ts: 2 of 27
+  (M25 replaced 7 call sites)
+M25 library.tsx: every originIn(...) call site back to the old ternary (the UI sites)
+    -> NOT DETECTED · 78 passed (78)
+worktree after: clean

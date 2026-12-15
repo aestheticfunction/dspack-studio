@@ -1,0 +1,235 @@
+{
+ "system": "shadcn",
+ "a2ui": "0.9.1",
+ "recordBehind": {
+  "approvals": 1,
+  "withdrawn": 1,
+  "generation": 1
+ },
+ "unreadableGallery": null,
+ "unreadable": {
+  "status": "Finalized · approvals on this device can’t be read",
+  "standing": "unknown",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. Whether it is approved on this device can’t be told: this device’s approvals can’t be read.",
+  "versions": "v1 Finalized · approvals on this device can’t be read (shown)",
+  "byVersion": [
+   "0.9.1 [unknown] A2UI 0.9.1Can’t be read on this device",
+   "1.0 [unknown] A2UI 1.0Can’t be read on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.This browser cannot keep authorization safely (the stored authorization record is not in the expected form, so nothing is changed or authorized), so nothing is eligible here.Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Can’t be told: this device’s approvals can’t be read",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": true,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Approvals can’t be read",
+   "Finalized · approvals on this device can’t be read",
+   "A reviewer's own finalized version.",
+   "v1 · Approvals can’t be read",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Approval withdrawn on this device",
+   "Review settings v1 is unchanged, but its approval was withdrawn: nothing new is shown from it and nothing on a screen already shown runs. No other version is used in its place.",
+   "Restore approval…",
+   "Review settings, version 1, with Example is not shown: its approval is withdrawn on this device."
+  ]
+ },
+ "unreadableMenu": {
+  "text": "v1 Approvals can’t be read Create draft from v1",
+  "items": [
+   "version-option-1",
+   "version-create-draft"
+  ]
+ },
+ "unreadableApproval": {
+  "status": "Finalized · approvals on this device can’t be read",
+  "standing": "unknown",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. Whether it is approved on this device can’t be told: this device’s approvals can’t be read.",
+  "versions": "v1 Finalized · approvals on this device can’t be read (shown)",
+  "byVersion": [
+   "0.9.1 [unknown] A2UI 0.9.1 Can’t be read on this device",
+   "1.0 [unknown] A2UI 1.0 Can’t be read on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.This browser cannot keep authorization safely (the stored authorization record is not in the expected form, so nothing is changed or authorized), so nothing is eligible here.Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Can’t be told: this device’s approvals can’t be read",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": true,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Approvals can’t be read",
+   "Finalized · approvals on this device can’t be read",
+   "A reviewer's own finalized version.",
+   "v1 · Approvals can’t be read",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Approval withdrawn on this device",
+   "Review settings v1 is unchanged, but its approval was withdrawn: nothing new is shown from it and nothing on a screen already shown runs. No other version is used in its place.",
+   "Restore approval…",
+   "v1 is finalized: it can’t change, and a further change needs a new draft. Whether it is approved on this device can’t be told: this device’s approvals can’t be read.",
+   "v1 Finalized · approvals on this device can’t be read (shown)",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Can’t be read on this device",
+   "Approvals on this device cannot be used: the stored authorization record is not in the expected form, so nothing is changed or authorized. Nothing is eligible for agents and nothing can be restored until it can be read.",
+   "Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.",
+   "Pass under the current rules: evidence, not an approval",
+   "Approved on this device",
+   "Can’t be told: this device’s approvals can’t be read",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ },
+ "unreadableAgents": {
+  "eligible": [],
+  "excluded": [
+   "discovery-excluded-review-settings-1: Not drawn Review settings v1 · Approvals can’t be read A reviewer's own finalized version. This browser cannot keep authorization safely (the stored authorization record is not in the expected form, so nothing is changed or authorized), so nothing is eligible here. Nothing in this project changes th {kinds: authority,protocol}"
+  ],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "v1 · Approvals can’t be read",
+   "A reviewer's own finalized version.",
+   "Nothing in this project changes this: this browser cannot keep approvals safely.",
+   "Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.",
+   "In Checks: approve it for this A2UI version."
+  ]
+ },
+ "unreadableRecordKept": {
+  "version": 3,
+  "note": "not a record this build understands"
+ },
+ "unavailableGallery": null,
+ "unavailable": {
+  "status": "Finalized · approvals on this device can’t be read",
+  "standing": "unknown",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. Whether it is approved on this device can’t be told: this device’s approvals can’t be read.",
+  "versions": "v1 Finalized · approvals on this device can’t be read (shown)",
+  "byVersion": [
+   "0.9.1 [unknown] A2UI 0.9.1Can’t be read on this device",
+   "1.0 [unknown] A2UI 1.0Can’t be read on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.This browser cannot keep authorization safely (the authorization store could not be opened (The operation is not supported.)), so nothing is eligible here.Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Can’t be told: this device’s approvals can’t be read",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": true,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Approvals can’t be read",
+   "Finalized · approvals on this device can’t be read",
+   "A reviewer's own finalized version.",
+   "v1 · Approvals can’t be read",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for."
+  ]
+ },
+ "unavailableMenu": {
+  "text": "v1 Approvals can’t be read Create draft from v1",
+  "items": [
+   "version-option-1",
+   "version-create-draft"
+  ]
+ },
+ "unavailableApproval": {
+  "status": "Finalized · approvals on this device can’t be read",
+  "standing": "unknown",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. Whether it is approved on this device can’t be told: this device’s approvals can’t be read.",
+  "versions": "v1 Finalized · approvals on this device can’t be read (shown)",
+  "byVersion": [
+   "0.9.1 [unknown] A2UI 0.9.1 Can’t be read on this device",
+   "1.0 [unknown] A2UI 1.0 Can’t be read on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.This browser cannot keep authorization safely (the authorization store could not be opened (The operation is not supported.)), so nothing is eligible here.Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Can’t be told: this device’s approvals can’t be read",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": true,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Approvals can’t be read",
+   "Finalized · approvals on this device can’t be read",
+   "A reviewer's own finalized version.",
+   "v1 · Approvals can’t be read",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "v1 is finalized: it can’t change, and a further change needs a new draft. Whether it is approved on this device can’t be told: this device’s approvals can’t be read.",
+   "v1 Finalized · approvals on this device can’t be read (shown)",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Can’t be read on this device",
+   "Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.",
+   "Pass under the current rules: evidence, not an approval",
+   "Approved on this device",
+   "Can’t be told: this device’s approvals can’t be read",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ },
+ "unavailableAgents": {
+  "eligible": [],
+  "excluded": [
+   "discovery-excluded-review-settings-1: Not drawn Review settings v1 · Approvals can’t be read A reviewer's own finalized version. This browser cannot keep authorization safely (the authorization store could not be opened (The operation is not supported.)), so nothing is eligible here. Nothing in this project changes this: this browser ca {kinds: authority,protocol}"
+  ],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "v1 · Approvals can’t be read",
+   "A reviewer's own finalized version.",
+   "Nothing in this project changes this: this browser cannot keep approvals safely.",
+   "Whether a person approved it for A2UI 0.9.1 can’t be told: this device’s approvals can’t be read.",
+   "In Checks: approve it for this A2UI version."
+  ]
+ }
+}

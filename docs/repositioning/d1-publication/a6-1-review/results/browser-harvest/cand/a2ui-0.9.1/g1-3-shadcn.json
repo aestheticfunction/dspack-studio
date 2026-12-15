@@ -1,0 +1,258 @@
+{
+ "system": "shadcn",
+ "a2ui": "0.9.1",
+ "seeded": {
+  "version": 2,
+  "generation": 1,
+  "withdrawn": [
+   {
+    "composition": "review-settings",
+    "version": 1,
+    "compositionSha256": "058b2cd17b3f5aa3237c25387df2aead9a66ccdcb585c8a53bcfb5bfe7e80c2c",
+    "origin": "device",
+    "generation": 1,
+    "withdrawnAt": "2026-11-01T10:00:00.000Z"
+   }
+  ],
+  "history": []
+ },
+ "galleryCard": null,
+ "opened": {
+  "status": "Approval withdrawn on this device",
+  "standing": "withdrawn",
+  "thisVersion": "v1's approval is withdrawn on this device. v1 is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.",
+  "versions": "v1 Approval withdrawn (shown)",
+  "byVersion": [
+   "0.9.1 [withdrawn] A2UI 0.9.1Withdrawn on this device",
+   "1.0 [withdrawn] A2UI 1.0Withdrawn on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.Its approval is withdrawn on this device.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Withdrawn",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": false,
+   "restore": true,
+   "createDraft": false,
+   "withdrawnNote": "Restore approval…"
+  },
+  "lines": [
+   "Version v1, Approval withdrawn",
+   "Approval withdrawn on this device",
+   "Restore approval…",
+   "A reviewer's own finalized version.",
+   "v1 · Approval withdrawn",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Review settings v1 is unchanged, but its approval was withdrawn: nothing new is shown from it and nothing on a screen already shown runs. No other version is used in its place.",
+   "Review settings, version 1, with Example is not shown: its approval is withdrawn on this device."
+  ]
+ },
+ "menu": {
+  "text": "v1 Approval withdrawn Create draft from v1 Restore approval of v1…",
+  "items": [
+   "version-option-1",
+   "version-create-draft",
+   "version-restore"
+  ]
+ },
+ "approval": {
+  "status": "Approval withdrawn on this device",
+  "standing": "withdrawn",
+  "thisVersion": "v1's approval is withdrawn on this device. v1 is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.",
+  "versions": "v1 Approval withdrawn (shown)",
+  "byVersion": [
+   "0.9.1 [withdrawn] A2UI 0.9.1 Withdrawn on this device",
+   "1.0 [withdrawn] A2UI 1.0 Withdrawn on this device"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.Its approval is withdrawn on this device.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Withdrawn",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": false,
+   "restore": true,
+   "createDraft": false,
+   "withdrawnNote": "Restore approval…"
+  },
+  "lines": [
+   "Version v1, Approval withdrawn",
+   "Approval withdrawn on this device",
+   "Restore approval…",
+   "A reviewer's own finalized version.",
+   "v1 · Approval withdrawn",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Review settings v1 is unchanged, but its approval was withdrawn: nothing new is shown from it and nothing on a screen already shown runs. No other version is used in its place.",
+   "v1's approval is withdrawn on this device. v1 is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.",
+   "v1 Approval withdrawn (shown)",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Withdrawn on this device",
+   "Its approval is withdrawn on this device.",
+   "Pass under the current rules: evidence, not an approval",
+   "Approved on this device",
+   "Withdrawn",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ },
+ "agents": {
+  "eligible": [],
+  "excluded": [
+   "discovery-excluded-review-settings-1: Withdrawn here Review settings v1 · Approval withdrawn A reviewer's own finalized version. Its approval is withdrawn on this device. In Checks: restore its approval, if it should be used again. Open its Checks (v1) {kinds: withdrawn}"
+  ],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "Withdrawn here",
+   "v1 · Approval withdrawn",
+   "A reviewer's own finalized version.",
+   "Its approval is withdrawn on this device.",
+   "In Checks: restore its approval, if it should be used again."
+  ]
+ },
+ "restoreOffered": true,
+ "restoreButton": "Restore approval…",
+ "restoreDialog": "Restore the approval of v1 on this device? Its checks run again now; it is restored only if every example behaves as expected. v1 itself does not change. It is not published. Run checks and restore v1 Cancel",
+ "afterRestore": {
+  "status": "Approved on this device for A2UI 0.9.1",
+  "standing": "device",
+  "thisVersion": "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+  "versions": "v1 Approved on this device for A2UI 0.9.1 (shown)",
+  "byVersion": [
+   "0.9.1 [device] A2UI 0.9.1 Approved on this device",
+   "1.0 [none] A2UI 1.0 Not approved"
+  ],
+  "eligible": "true",
+  "eligibility": "Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.Try it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Yes, for A2UI 0.9.1: a person’s decision in this browser",
+   "Simulated agents here => Can use this exact version",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "absent",
+   "primaryApprove": false,
+   "withdraw": true,
+   "restore": false,
+   "createDraft": true,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Approved on this device",
+   "Approved on this device for A2UI 0.9.1",
+   "A reviewer's own finalized version.",
+   "v1 · Approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Approval of v1 restored on this device: its checks pass now. It is approved for A2UI 0.9.1; any other A2UI version needs a person's approval again, and screens shown before the withdrawal stay unusable.",
+   "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+   "v1 Approved on this device for A2UI 0.9.1 (shown)",
+   "Withdraw approval…",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Approved on this device",
+   "Not approved",
+   "Pass under the current rules: evidence, not an approval",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals."
+  ]
+ },
+ "authorityAfterRestore": {
+  "version": 2,
+  "generation": 2,
+  "withdrawn": [],
+  "history": [
+   {
+    "composition": "review-settings",
+    "version": 1,
+    "compositionSha256": "058b2cd17b3f5aa3237c25387df2aead9a66ccdcb585c8a53bcfb5bfe7e80c2c",
+    "withdrawnGeneration": 1,
+    "restoredGeneration": 2
+   }
+  ],
+  "approvals": [
+   {
+    "composition": "review-settings",
+    "version": 1,
+    "compositionSha256": "058b2cd17b3f5aa3237c25387df2aead9a66ccdcb585c8a53bcfb5bfe7e80c2c",
+    "messageVersion": "0.9.1",
+    "generation": 2,
+    "approvedAt": "2026-12-15T19:59:36.513Z"
+   }
+  ]
+ },
+ "afterRestoreAtOther": {
+  "status": "Approved on this device for A2UI 0.9.1 · not for A2UI 1.0",
+  "standing": "not-here",
+  "thisVersion": "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+  "versions": "v1 Approved on this device for A2UI 0.9.1 (shown)",
+  "byVersion": [
+   "0.9.1 [device] A2UI 0.9.1 Approved on this device",
+   "1.0 [none] A2UI 1.0 Not approved"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Not for A2UI 1.0",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "enabled",
+   "primaryApprove": true,
+   "withdraw": true,
+   "restore": false,
+   "createDraft": false,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Now showing A2UI 1.0. New sessions started: nothing on screen was carried over from 0.9.1. Agents use a composition only in an A2UI version it is approved for.",
+   "Version v1, Not approved for A2UI 1.0",
+   "Approved on this device for A2UI 0.9.1 · not for A2UI 1.0",
+   "Approve for A2UI 1.0…",
+   "A reviewer's own finalized version.",
+   "v1 · Not approved for A2UI 1.0",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "v1 was approved on this device. It can’t change; a further change needs a new draft.",
+   "v1 Approved on this device for A2UI 0.9.1 (shown)",
+   "Withdraw approval…",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Approved on this device",
+   "Not approved",
+   "Each A2UI version is approved separately. v1 is approved on this device for A2UI 0.9.1; that approval does not carry over.",
+   "Approve v1 for A2UI 1.0…",
+   "A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.",
+   "Pass under the current rules: evidence, not an approval",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ }
+}

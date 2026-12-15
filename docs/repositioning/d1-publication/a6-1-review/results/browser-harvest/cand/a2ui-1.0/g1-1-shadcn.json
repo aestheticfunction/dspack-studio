@@ -1,0 +1,145 @@
+{
+ "system": "shadcn",
+ "a2ui": "1.0",
+ "galleryCard": "Review settings Review settings A reviewer's own finalized version. v1 · Finalized · not approved on this device",
+ "opened": {
+  "status": "Finalized · not approved on this device",
+  "standing": "not-here",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+  "versions": "v1 Finalized · not approved on this device (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1Not approved",
+   "1.0 [none] A2UI 1.0Not approved"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Not for A2UI 1.0",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "enabled",
+   "primaryApprove": true,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": false,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Finalized · not approved on this device",
+   "Finalized · not approved on this device",
+   "Approve for A2UI 1.0…",
+   "A reviewer's own finalized version.",
+   "v1 · Finalized · not approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for."
+  ]
+ },
+ "versionMenu": {
+  "text": "v1 Finalized · not approved on this device Create draft from v1",
+  "items": [
+   "version-option-1",
+   "version-create-draft"
+  ]
+ },
+ "approval": {
+  "status": "Finalized · not approved on this device",
+  "standing": "not-here",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+  "versions": "v1 Finalized · not approved on this device (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1 Not approved",
+   "1.0 [none] A2UI 1.0 Not approved"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Not for A2UI 1.0",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "enabled",
+   "primaryApprove": true,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": false,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Finalized · not approved on this device",
+   "Finalized · not approved on this device",
+   "Approve for A2UI 1.0…",
+   "A reviewer's own finalized version.",
+   "v1 · Finalized · not approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+   "v1 Finalized · not approved on this device (shown)",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Not approved",
+   "Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.",
+   "Approve v1 for A2UI 1.0…",
+   "A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.",
+   "Pass under the current rules: evidence, not an approval",
+   "Approved on this device",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ },
+ "technical": "Technical details Composition id review-settings Version v1 · finalized Definition hash 058b2cd17b3f Contract shadcn/ui reference · 17f6d6d6d742 Toolchain lint 0.7.1 · emit 0.10.0 · runtime r1a-3 What runs The design system's rules (S1–S3) and the catalog gates (A1–A3) State start · preference settings Surface id review-settings-3dinywne62xyfkbcfdiftpy4w4-1 Instantiation 1.2 ms in this browser Rules behind expected refusals none Action Payload",
+ "approveDialog": "Approve v1 on this device for A2UI 1.0? v1 doesn’t change. This records an approval of this exact version for A2UI 1.0. Recorded on this device only, for A2UI 1.0. A2UI 0.9.1 is approved separately. It stays in this browser, for this project. Nothing is published, and no agent gets anything. Approve for A2UI 1.0 on this device Cancel",
+ "withInspector": [
+  "Version v1, Finalized · not approved on this device",
+  "Finalized · not approved on this device",
+  "Approve for A2UI 1.0…",
+  "A reviewer's own finalized version.",
+  "v1 · Finalized · not approved on this device",
+  "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+  "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+  "v1 Finalized · not approved on this device (shown)",
+  "Approval",
+  "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+  "Not approved",
+  "Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.",
+  "Approve v1 for A2UI 1.0…",
+  "A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.",
+  "Pass under the current rules: evidence, not an approval",
+  "Approved on this device",
+  "Not established: checks and approval don’t show that a screen fits every task",
+  "Where this approval goes",
+  "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+  "v1 · finalized",
+  "The Approval section is open, in the inspector's Checks."
+ ],
+ "authority": {
+  "version": 2,
+  "generation": 0,
+  "withdrawn": [],
+  "history": []
+ },
+ "agents": {
+  "eligible": [],
+  "excluded": [
+   "discovery-excluded-review-settings-1: Review settings Review settings v1 · Finalized · not approved on this device A reviewer's own finalized version. A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it. In Checks: approve it for this A2UI version. Open its Checks (v1) {kinds: protocol}"
+  ],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "v1 · Finalized · not approved on this device",
+   "A reviewer's own finalized version.",
+   "A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it.",
+   "In Checks: approve it for this A2UI version."
+  ]
+ },
+ "versionsRecordUnchanged": true
+}
