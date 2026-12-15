@@ -1,0 +1,12 @@
+{
+ "scrollY": 256,
+ "notice": {
+  "top": 11.5,
+  "bottom": 166,
+  "left": 20,
+  "right": 300,
+  "ratio": 1
+ },
+ "warning": null,
+ "dismiss": null
+}

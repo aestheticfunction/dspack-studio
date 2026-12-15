@@ -1,0 +1,211 @@
+{
+ "build": "baseline",
+ "viewport": [
+  768,
+  1024
+ ],
+ "ordinary": {
+  "clickedAt": {
+   "scrollY": 0,
+   "buttonTop": 936
+  },
+  "scrollY": 0,
+  "notice": {
+   "text": "Opened “Plain phone”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 185,
+    "bottom": 222.5,
+    "left": 38.4,
+    "right": 729.6,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "populated": {
+  "clickedAt": {
+   "scrollY": 0,
+   "buttonTop": 936
+  },
+  "scrollY": 0,
+  "notice": {
+   "text": "Opened “Phone copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 185,
+    "bottom": 222.5,
+    "left": 38.4,
+    "right": 729.6,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "afterScrollingInBuild": {
+  "scrollY": 0
+ },
+ "noticeOnProjectsBeforeRepeat": "Opened “Phone copy”. This project was imported; it works in this browser. Export again to move it on.",
+ "populatedAgain": {
+  "clickedAt": {
+   "scrollY": 607,
+   "buttonTop": 1099
+  },
+  "scrollY": 0,
+  "notice": {
+   "text": "Opened “Phone copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 185,
+    "bottom": 222.5,
+    "left": 38.4,
+    "right": 729.6,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "ordinaryAfterPopulated": {
+  "clickedAt": {
+   "scrollY": 607,
+   "buttonTop": 1099
+  },
+  "scrollY": 0,
+  "notice": {
+   "text": "Opened “Plain phone”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 185,
+    "bottom": 222.5,
+    "left": 38.4,
+    "right": 729.6,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "ordinaryNamedAsTheSentence": {
+  "clickedAt": {
+   "scrollY": 0,
+   "buttonTop": 936
+  },
+  "scrollY": 0,
+  "notice": {
+   "text": "Opened “This file has compositions; this build does not keep them.”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 337,
+    "bottom": 394,
+    "left": 38.4,
+    "right": 729.6,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "unreadable": {
+  "clickedAt": {
+   "scrollY": 0,
+   "buttonTop": 936
+  },
+  "scrollY": 0,
+  "notice": {
+   "text": "Opened “Unreadable phone”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 261,
+    "bottom": 298.5,
+    "left": 38.4,
+    "right": 729.6,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "keyboard": {
+  "reached": true,
+  "scrollAtKey": 0,
+  "scrollY": 0,
+  "notice": {
+   "text": "Opened “Keyboard copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 223,
+    "bottom": 260.5,
+    "left": 38.4,
+    "right": 729.6,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  }
+ }
+}

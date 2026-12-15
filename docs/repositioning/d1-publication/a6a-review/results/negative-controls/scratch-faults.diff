@@ -1,0 +1,33 @@
+diff --git a/apps/composer/app/composer.tsx b/apps/composer/app/composer.tsx
+index 1e94f44..a8a7ddb 100644
+--- a/apps/composer/app/composer.tsx
++++ b/apps/composer/app/composer.tsx
+@@ -147,7 +147,8 @@ function Shell() {
+   const noticeRef = useRef<HTMLDivElement>(null);
+   useEffect(() => {
+     if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") return;
+-    if (state.notice?.includes(COMPOSITIONS_NOT_KEPT)) noticeRef.current?.scrollIntoView({ block: "nearest" });
++    // REVIEW NEGATIVE CONTROL (scratch only): D4 switched off.
++    if (state.notice?.includes(COMPOSITIONS_NOT_KEPT)) void noticeRef.current;
+   }, [state.notice]);
+ 
+   // Follow the project lifecycle: opening a project lands on Build; closing (or
+diff --git a/apps/composer/app/state.tsx b/apps/composer/app/state.tsx
+index 2e17b2a..7fb91e7 100644
+--- a/apps/composer/app/state.tsx
++++ b/apps/composer/app/state.tsx
+@@ -772,6 +772,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
+       }
+       setProjects(listProjects());
+       openProject(p.id);
++      // REVIEW NEGATIVE CONTROL (scratch only, never committed): an import that also touches records it must not.
++      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
++        const k = "composer.experimental.workspace.drafts";
++        const v = localStorage.getItem(k);
++        if (v !== null) localStorage.setItem(k, `${v} `);
++      } else {
++        for (const k of Object.keys(localStorage)) if (k.startsWith("composer.project.") && !k.includes(p.id)) localStorage.setItem(k, `${localStorage.getItem(k)} `);
++      }
+       // A6a (P4): no build keeps a file's compositions yet, so the import says so rather than dropping them in silence.
+       // The default build says it in the import's own notice, in place of the "Opened …" one just given; the
+       // experimental build, whose "Opened …" toast shows one sentence and leaves, in a warning that stays.

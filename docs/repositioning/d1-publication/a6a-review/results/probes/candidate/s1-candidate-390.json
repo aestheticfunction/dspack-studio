@@ -1,0 +1,82 @@
+{
+ "build": "candidate",
+ "viewport": [
+  390,
+  844
+ ],
+ "first": {
+  "clickedAt": 901,
+  "scrollY": 185,
+  "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This ve",
+  "box": {
+   "top": 11.5,
+   "bottom": 127,
+   "left": 20,
+   "right": 370,
+   "ratio": 1
+  },
+  "wouldPass": true,
+  "liveRegionMutations": 0,
+  "focus": "body"
+ },
+ "sameFileAgain": {
+  "clickedAt": 1110,
+  "scrollY": 316,
+  "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This ve",
+  "box": {
+   "top": -119.5,
+   "bottom": -4,
+   "left": 20,
+   "right": 370,
+   "ratio": 0
+  },
+  "wouldPass": false,
+  "liveRegionMutations": 0,
+  "focus": "body"
+ },
+ "newerSaveSameName": {
+  "clickedAt": 1110,
+  "scrollY": 316,
+  "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This ve",
+  "box": {
+   "top": -119.5,
+   "bottom": -4,
+   "left": 20,
+   "right": 370,
+   "ratio": 0
+  },
+  "wouldPass": false,
+  "liveRegionMutations": 0,
+  "focus": "body"
+ },
+ "otherName": {
+  "clickedAt": 1110,
+  "scrollY": 185,
+  "text": "Opened “Refund copy”. This file has compositions; this build does not keep them. This vers",
+  "box": {
+   "top": 11.5,
+   "bottom": 127,
+   "left": 20,
+   "right": 370,
+   "ratio": 1
+  },
+  "wouldPass": true,
+  "liveRegionMutations": 1,
+  "focus": "body"
+ },
+ "sameFileAfterAnotherNotice": {
+  "clickedAt": 1052,
+  "scrollY": 185,
+  "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This ve",
+  "box": {
+   "top": 11.5,
+   "bottom": 127,
+   "left": 20,
+   "right": 370,
+   "ratio": 1
+  },
+  "wouldPass": true,
+  "liveRegionMutations": 1,
+  "focus": "body"
+ }
+}

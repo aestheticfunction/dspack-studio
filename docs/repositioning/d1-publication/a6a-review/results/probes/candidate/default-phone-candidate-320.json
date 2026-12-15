@@ -1,0 +1,211 @@
+{
+ "build": "candidate",
+ "viewport": [
+  320,
+  640
+ ],
+ "ordinary": {
+  "clickedAt": {
+   "scrollY": 1148,
+   "buttonTop": 1448
+  },
+  "scrollY": 656,
+  "notice": {
+   "text": "Opened “Plain phone”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": -388.5,
+    "bottom": -312,
+    "left": 20,
+    "right": 300,
+    "ratio": 0
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "populated": {
+  "clickedAt": {
+   "scrollY": 1148,
+   "buttonTop": 1448
+  },
+  "scrollY": 256,
+  "notice": {
+   "text": "Opened “Phone copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 11.5,
+    "bottom": 166,
+    "left": 20,
+    "right": 300,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "afterScrollingInBuild": {
+  "scrollY": 300
+ },
+ "noticeOnProjectsBeforeRepeat": "Opened “Phone copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+ "populatedAgain": {
+  "clickedAt": {
+   "scrollY": 1467,
+   "buttonTop": 1767
+  },
+  "scrollY": 734,
+  "notice": {
+   "text": "Opened “Phone copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": -466.5,
+    "bottom": -312,
+    "left": 20,
+    "right": 300,
+    "ratio": 0
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "ordinaryAfterPopulated": {
+  "clickedAt": {
+   "scrollY": 1467,
+   "buttonTop": 1767
+  },
+  "scrollY": 656,
+  "notice": {
+   "text": "Opened “Plain phone”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": -388.5,
+    "bottom": -312,
+    "left": 20,
+    "right": 300,
+    "ratio": 0
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "ordinaryNamedAsTheSentence": {
+  "clickedAt": {
+   "scrollY": 1148,
+   "buttonTop": 1448
+  },
+  "scrollY": 255,
+  "notice": {
+   "text": "Opened “This file has compositions; this build does not keep them.”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 12,
+    "bottom": 108,
+    "left": 20,
+    "right": 300,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "unreadable": {
+  "clickedAt": {
+   "scrollY": 1148,
+   "buttonTop": 1448
+  },
+  "scrollY": 256,
+  "notice": {
+   "text": "Opened “Unreadable phone”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 11.5,
+    "bottom": 166,
+    "left": 20,
+    "right": 300,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "keyboard": {
+  "reached": true,
+  "scrollAtKey": 1002,
+  "scrollY": 256,
+  "notice": {
+   "text": "Opened “Keyboard copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 11.5,
+    "bottom": 166,
+    "left": 20,
+    "right": 300,
+    "ratio": 1
+   }
+  },
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  }
+ }
+}

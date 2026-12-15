@@ -1,0 +1,82 @@
+{
+ "build": "baseline",
+ "viewport": [
+  320,
+  640
+ ],
+ "first": {
+  "clickedAt": 1148,
+  "scrollY": 656,
+  "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again ",
+  "box": {
+   "top": -388.5,
+   "bottom": -312,
+   "left": 20,
+   "right": 300,
+   "ratio": 0
+  },
+  "wouldPass": false,
+  "liveRegionMutations": 0,
+  "focus": "body"
+ },
+ "sameFileAgain": {
+  "clickedAt": 1389,
+  "scrollY": 656,
+  "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again ",
+  "box": {
+   "top": -388.5,
+   "bottom": -312,
+   "left": 20,
+   "right": 300,
+   "ratio": 0
+  },
+  "wouldPass": false,
+  "liveRegionMutations": 0,
+  "focus": "body"
+ },
+ "newerSaveSameName": {
+  "clickedAt": 1389,
+  "scrollY": 656,
+  "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again ",
+  "box": {
+   "top": -388.5,
+   "bottom": -312,
+   "left": 20,
+   "right": 300,
+   "ratio": 0
+  },
+  "wouldPass": false,
+  "liveRegionMutations": 0,
+  "focus": "body"
+ },
+ "otherName": {
+  "clickedAt": 1389,
+  "scrollY": 656,
+  "text": "Opened “Refund copy”. This project was imported; it works in this browser. Export again to",
+  "box": {
+   "top": -388.5,
+   "bottom": -312,
+   "left": 20,
+   "right": 300,
+   "ratio": 0
+  },
+  "wouldPass": false,
+  "liveRegionMutations": 1,
+  "focus": "body"
+ },
+ "sameFileAfterAnotherNotice": {
+  "clickedAt": 1356,
+  "scrollY": 656,
+  "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again ",
+  "box": {
+   "top": -388.5,
+   "bottom": -312,
+   "left": 20,
+   "right": 300,
+   "ratio": 0
+  },
+  "wouldPass": false,
+  "liveRegionMutations": 1,
+  "focus": "body"
+ }
+}

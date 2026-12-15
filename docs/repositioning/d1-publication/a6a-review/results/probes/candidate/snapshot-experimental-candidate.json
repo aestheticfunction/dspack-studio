@@ -1,0 +1,99 @@
+{
+ "build": "candidate",
+ "coverage": {
+  "theirLocalKeys": 11,
+  "myLocalKeys": 11,
+  "sameLocalKeysAndValues": true,
+  "theirIdbStores": [
+   "composer.experimental.workspace/authority",
+   "composer.experimental.workspace.project.<project>/authority"
+  ],
+  "myIdbStores": [
+   "composer.experimental.workspace/authority",
+   "composer.experimental.workspace.project.<project>/authority"
+  ],
+  "theirIdbBytes": {
+   "composer.experimental.workspace/authority": 76,
+   "composer.experimental.workspace.project.<project>/authority": 76
+  },
+  "theirIdbHoldsRecords": true,
+  "opaqueValues": 0,
+  "sampleRecords": [
+   "composer.experimental.workspace.approvals: 7033 bytes",
+   "composer.experimental.workspace.library: 182 bytes",
+   "composer.experimental.workspace.drafts: 7638 bytes"
+  ],
+  "projectRecords": [
+   "composer.experimental.workspace.project.<project>.library: 179 bytes",
+   "composer.experimental.workspace.project.<project>.drafts: 612 bytes"
+  ],
+  "shape": {
+   "localKeys": 11,
+   "localBytes": 16219,
+   "localByPrefix": {
+    "composer.experimental.workspace.project.<id>.library": 1,
+    "composer.experimental.workspace.approvals": 1,
+    "composer.experimental.workspace.context": 1,
+    "composer.experimental.workspace.library": 1,
+    "composer.appearance.v1": 1,
+    "composer.experimental.workspace.view": 1,
+    "composer.experimental.workspace.project.<id>.drafts": 1,
+    "composer.experimental.workspace.drafts": 1,
+    "composer.projects.v1": 1,
+    "composer.lastProject.v1": 1,
+    "composer.experimental.workspace.onboarding": 1
+   },
+   "idbCounts": {
+    "composer.experimental.workspace/authority": 1,
+    "composer.experimental.workspace.project.<id>/authority": 1
+   },
+   "idbOpaque": {
+    "composer.experimental.workspace/authority": 0,
+    "composer.experimental.workspace.project.<id>/authority": 0
+   },
+   "digest": "e78c567321377630"
+  }
+ },
+ "control": {
+  "threw": false,
+  "message": null
+ },
+ "tampers": {
+  "the Sample's drafts, one space appended": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.experimental.workspace.drafts\", | + ]"
+  },
+  "the Sample's library record, one space appended": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.experimental.workspace.library\", | + ]"
+  },
+  "the Sample's approvals, one space appended": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.experimental.workspace.approvals\", | + ]"
+  },
+  "another project's drafts (its composition), one space appended": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.experimental.workspace.project.a0251fc9-8c66-413a-8d3f-c5b27e6af95d.drafts\", | + ]"
+  },
+  "another project's composition library, removed": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.experimental.workspace.project.a0251fc9-8c66-413a-8d3f-c5b27e6af95d.library\", | + ]"
+  },
+  "the Sample's authority record in IndexedDB, one field added": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.experimental.workspace/authority\", | + ]"
+  },
+  "another project's authority record in IndexedDB, one field added": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.experimental.workspace.project.a0251fc9-8c66-413a-8d3f-c5b27e6af95d/authority\", | + ]"
+  },
+  "(allowed by design) the workspace's own 'where am I' record": {
+   "threw": false,
+   "message": null
+  }
+ },
+ "controlAgain": {
+  "threw": false,
+  "message": null
+ }
+}

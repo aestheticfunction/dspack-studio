@@ -1,0 +1,40 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:76:3 › A6a: the experimental build's reader › no section, or an empty one: the toast as before, and no warning (2.1s)
+  ✘  2 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:92:3 › A6a: the experimental build's reader › a file with compositions: a standing warning says so; the rest arrives under a new identity; the Sample and other projects are untouched (3.4s)
+  ✓  3 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:142:3 › A6a: the experimental build's reader › the export writer writes no compositions, from a project that has one (2.3s)
+  ✓  4 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:156:3 › A6a: the experimental build's reader › refused and cancelled imports write nothing, and raise no warning (810ms)
+  ✓  5 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:178:3 › A6a: the experimental build's reader › by keyboard, at desktop and phone widths: the warning fits, its Dismiss is a real target, and axe finds nothing (1.5s)
+  ✓  6 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens (2.3s)
+
+
+  1) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:92:3 › A6a: the experimental build's reader › a file with compositions: a standing warning says so; the rest arrives under a new identity; the Sample and other projects are untouched 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "composer.experimental.workspace.drafts",
+    + ]
+
+       at a6a.ts:131
+
+      129 |   const changed = (a: Record<string, string>, b: Record<string, string>) =>
+      130 |     [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).sort();
+    > 131 |   expect(changed(before.local, after.local).filter((k) => !allowed(k))).toEqual([]);
+          |                                                                         ^
+      132 |   expect(changed(before.idb, after.idb).filter((k) => !k.includes(id))).toEqual([]);
+      133 |   return id;
+      134 | }
+        at expectOnlyANewProject (<scratch>/cand/e2e/a6a.ts:131:73)
+        at <scratch>/cand/e2e/composer-a6a-experimental.spec.ts:117:16
+
+    Error Context: test-results/composer-a6a-experimental--58f54-ther-projects-are-untouched-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:92:3 › A6a: the experimental build's reader › a file with compositions: a standing warning says so; the rest arrives under a new identity; the Sample and other projects are untouched 
+  5 passed (13.7s)

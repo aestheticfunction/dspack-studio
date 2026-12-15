@@ -1,0 +1,108 @@
+{
+ "build": "candidate",
+ "noticeBefore": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+ "beforeShape": {
+  "localKeys": 5,
+  "localBytes": 369754,
+  "localByPrefix": {
+   "composer.appearance.v1": 1,
+   "composer.project.vocab.<id>": 1,
+   "composer.project.flows.<id>": 1,
+   "composer.projects.v1": 1,
+   "composer.lastProject.v1": 1
+  },
+  "idbCounts": {},
+  "idbOpaque": {},
+  "digest": "3ef93af8eb8979d4"
+ },
+ "rows": [
+  {
+   "label": "not JSON",
+   "error": "That file isn’t valid JSON.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "format 0.2",
+   "error": "Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "format missing",
+   "error": "Unrecognized project format. This build reads composerProjectExport 0.1.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "a JSON list",
+   "error": "That file isn’t a Composer project export.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "no contract",
+   "error": "The file has no project contract.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "contract without components",
+   "error": "The project’s contract declares no components — nothing to build from.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "no profile",
+   "error": "The file has no mapping profile.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "profile that does not load",
+   "error": "The mapping profile is invalid: profile does not conform to any supported profile schema (1 issue): /profileVersion: unknown profile version undefined — this loader speaks \"1\" (surface-plan directives) and \"2\" (the primitive language)",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "flows not a list",
+   "error": "The file's flows field is malformed (not a list) — re-export the project and try again.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "a malformed journey",
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  },
+  {
+   "label": "cancelled chooser",
+   "error": null,
+   "stillOnProjects": true,
+   "sentenceOnPage": false,
+   "notice": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "storageIdentical": true
+  }
+ ]
+}
