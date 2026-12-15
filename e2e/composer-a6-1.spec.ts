@@ -236,7 +236,8 @@ test.describe("A6.1: truthful and safe states that exist today", () => {
     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft", { timeout: 30_000 });
     const drafts = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), `${PREFIX}project.${id}.drafts`);
     expect(drafts.data.drafts.map((d: Json) => `${d.id}@${d.version}`).sort()).toEqual(["from-elsewhere@1", "notification-settings@2"]);
-    expect(JSON.stringify(drafts.data.drafts.find((d: Json) => d.id === "from-elsewhere"))).toBe(JSON.stringify(ASTRYX_DRAFT));
+    // Its content, exactly: the writer stores a definition as the strict composition parser reads it (keys in its order).
+    expect(drafts.data.drafts.find((d: Json) => d.id === "from-elsewhere")).toEqual(ASTRYX_DRAFT);
   });
 
   test("F7: the Sample is as it was", async ({ page }) => {

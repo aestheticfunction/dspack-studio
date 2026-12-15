@@ -90,8 +90,18 @@ async function setUp(system: System, records: { drafts?: CompositionDefinition[]
   if (records.converted) expect(writeRecord("conversions", { converted: records.converted as never }, store).ok).toBe(true);
   const binding = bindingFor(project(system));
   const loaded = await loadLibrary(store, { world: "sample", binding });
-  return { base, store, binding, loaded };
+  // The records as this build stored them, before anything else is done: what every later write must keep, byte for
+  // byte. (The writer stores each definition as the composition parser reads it back, its keys in the parser's order.)
+  const before = { drafts: storedList(base, system, "drafts"), versions: storedList(base, system, "versions") };
+  return { base, store, binding, loaded, before };
 }
+
+/** The stored bytes of one definition, as it was before the operation; never undefined (the case would be vacuous). */
+const was = (list: Json[], id: string, version: number) => {
+  const c = find(list, id, version);
+  expect(c, `${id}@${version} was stored before the operation`).toBeDefined();
+  return bytes(c);
+};
 
 /** The unopenable definition, as it was written: the exact bytes of its JSON. */
 const bytes = (c: Json | undefined) => (c === undefined ? undefined : JSON.stringify(c));
@@ -127,68 +137,68 @@ for (const system of ["shadcn", "astryx"] as const) {
 
     it("editing another draft keeps it, byte for byte", async () => {
       const { finalized, draft, unopenable } = world(system);
-      const { base, loaded, store } = await setUp(system, { drafts: [unopenable, draft], approved: [finalized] });
+      const { base, loaded, store, before } = await setUp(system, { drafts: [unopenable, draft], approved: [finalized] });
       const r = await editDraft(loaded, "fits-draft", 1, (d) => void (d.summary = "Edited."), store);
       expect(r.ok).toBe(true);
-      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(bytes(unopenable));
+      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(was(before.drafts, "from-elsewhere", 1));
       expect(find(storedList(base, system, "drafts"), "fits-draft", 1)!.summary).toBe("Edited.");
     });
 
     it("creating a draft of another composition keeps it", async () => {
       const { finalized, unopenable } = world(system);
-      const { base, loaded, store } = await setUp(system, { drafts: [unopenable], approved: [finalized] });
+      const { base, loaded, store, before } = await setUp(system, { drafts: [unopenable], approved: [finalized] });
       const r = await createDraft(loaded, "fits-final", store);
       expect(r.ok).toBe(true);
-      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(bytes(unopenable));
+      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(was(before.drafts, "from-elsewhere", 1));
       expect(find(storedList(base, system, "drafts"), "fits-final", 2)).toBeDefined();
     });
 
     it("promoting a block keeps it", async () => {
       const { unopenable } = world(system);
-      const { base, loaded, store, binding } = await setUp(system, { drafts: [unopenable] });
+      const { base, loaded, store, binding, before } = await setUp(system, { drafts: [unopenable] });
       const block = (await promotableBlocks(binding))[0]!;
       const r = await promoteBlockDraft(loaded, block, binding.label, store);
       expect(r.ok).toBe(true);
-      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(bytes(unopenable));
+      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(was(before.drafts, "from-elsewhere", 1));
     });
 
     it("approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)", async () => {
       const { draft, unopenable } = world(system);
       const unopenableFinal = definition(other(system), { id: "final-from-elsewhere", version: 1, status: "approved" });
-      const { base, loaded, store, binding } = await setUp(system, { drafts: [unopenable, draft], approved: [unopenableFinal] });
+      const { base, loaded, store, binding, before } = await setUp(system, { drafts: [unopenable, draft], approved: [unopenableFinal] });
       const r = await approveDraftHere(loaded, store, binding, "fits-draft", 1);
       expect(r.ok).toBe(true);
-      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(bytes(unopenable));
-      expect(bytes(find(storedList(base, system, "versions"), "final-from-elsewhere", 1))).toBe(bytes(unopenableFinal));
+      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(was(before.drafts, "from-elsewhere", 1));
+      expect(bytes(find(storedList(base, system, "versions"), "final-from-elsewhere", 1))).toBe(was(before.versions, "final-from-elsewhere", 1));
       expect(find(storedList(base, system, "drafts"), "fits-draft", 1), "the approved draft's own copy is removed").toBeUndefined();
     });
 
     it("discarding another draft keeps it", async () => {
       const { draft, unopenable } = world(system);
-      const { base, loaded, store } = await setUp(system, { drafts: [unopenable, draft] });
+      const { base, loaded, store, before } = await setUp(system, { drafts: [unopenable, draft] });
       const r = await discardDraftVersion(loaded, "fits-draft", 1, store);
       expect(r.ok).toBe(true);
       expect(storedList(base, system, "drafts").map((d) => d.id)).toEqual(["from-elsewhere"]);
-      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(bytes(unopenable));
+      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(was(before.drafts, "from-elsewhere", 1));
     });
 
     it("making a new composition keeps it", async () => {
       const { unopenable } = world(system);
-      const { base, loaded, store, binding } = await setUp(system, { drafts: [unopenable] });
+      const { base, loaded, store, binding, before } = await setUp(system, { drafts: [unopenable] });
       const made = blankComposition(binding, { name: "Brand new", purpose: PURPOSE[system] }, loaded.library.entries.map((e) => e.id));
       const r = await createComposition(loaded, made, store);
       expect(r.ok).toBe(true);
-      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(bytes(unopenable));
+      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(was(before.drafts, "from-elsewhere", 1));
     });
 
     it("storing a composition made from a screen keeps it", async () => {
       const { unopenable } = world(system);
-      const { base, loaded, store, binding } = await setUp(system, { drafts: [unopenable] });
+      const { base, loaded, store, binding, before } = await setUp(system, { drafts: [unopenable] });
       const made = blankComposition(binding, { name: "From a screen", purpose: PURPOSE[system] }, loaded.library.entries.map((e) => e.id));
       const record = await conversionRecord(made, { id: "ex.kept", name: "Kept", surface: { root: TEMPLATE[system] } as never, source: undefined }, ID[system], new Date("2026-12-15T00:00:00.000Z"));
       const r = await storeConversion(loaded, made, record, store);
       expect(r.ok).toBe(true);
-      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(bytes(unopenable));
+      expect(bytes(find(storedList(base, system, "drafts"), "from-elsewhere", 1))).toBe(was(before.drafts, "from-elsewhere", 1));
     });
 
     it("a hidden draft is never replaced by a new draft of the same composition: creating one is refused, and nothing is written", async () => {
@@ -207,14 +217,14 @@ for (const system of ["shadcn", "astryx"] as const) {
     it("a new draft is numbered above every stored version, not only the versions this build opened", async () => {
       const v1 = definition(system, { id: "settings", version: 1, status: "approved" });
       const hiddenV2 = definition(other(system), { id: "settings", version: 2, status: "approved" });
-      const { base, loaded, store } = await setUp(system, { approved: [v1, hiddenV2] });
+      const { base, loaded, store, before } = await setUp(system, { approved: [v1, hiddenV2] });
       expect(loaded.library.entry("settings")!.versions.map((v) => v.version)).toEqual([1]);
       const r = await createDraft(loaded, "settings", store);
       expect(r.ok).toBe(true);
       if (!r.ok) return;
       expect(r.version, "above v2, which is stored but not opened").toBe(3);
       expect(storedList(base, system, "drafts").map((d) => `${d.id}@${d.version}`)).toEqual(["settings@3"]);
-      expect(bytes(find(storedList(base, system, "versions"), "settings", 2))).toBe(bytes(hiddenV2));
+      expect(bytes(find(storedList(base, system, "versions"), "settings", 2))).toBe(was(before.versions, "settings", 2));
     });
 
     it("a composition id held only by a stored definition is taken: a new composition, a conversion or a promotion does not reuse it", async () => {
@@ -240,7 +250,7 @@ for (const system of ["shadcn", "astryx"] as const) {
       expect(again.ok).toBe(true);
       if (!again.ok) return;
       expect(again.id).not.toBe(plain.id);
-      expect(bytes(find(storedList(busy.base, system, "drafts"), plain.id, 1))).toBe(bytes(held));
+      expect(bytes(find(storedList(busy.base, system, "drafts"), plain.id, 1))).toBe(was(busy.before.drafts, plain.id, 1));
     });
 
     it("discarding a draft keeps the provenance of a stored version of the same composition that this build cannot open; unrelated provenance is untouched", async () => {
@@ -254,7 +264,7 @@ for (const system of ["shadcn", "astryx"] as const) {
         { composition: "settings", screen: { id: "ex.a", name: "A" }, project: ID[system], at: "2026-12-01T00:00:00.000Z", surface: { form: CONVERSION_DIGEST_FORM, sha256: "a".repeat(64) } },
         { composition: "unrelated", screen: { id: "ex.b", name: "B" }, project: ID[system], at: "2026-12-01T00:00:00.000Z", surface: { form: CONVERSION_DIGEST_FORM, sha256: "b".repeat(64) } },
       ];
-      const { base, loaded, store } = await setUp(system, { drafts: [draft], approved: [hiddenFinal], promoted, converted });
+      const { base, loaded, store, before } = await setUp(system, { drafts: [draft], approved: [hiddenFinal], promoted, converted });
       const promotionsBefore = rawOf(base, system, "promotions");
       const conversionsBefore = rawOf(base, system, "conversions");
       expect(promotionsBefore, "the promotions record was written").toBeDefined();
@@ -263,7 +273,7 @@ for (const system of ["shadcn", "astryx"] as const) {
       expect(r.ok).toBe(true);
       expect(rawOf(base, system, "promotions"), "provenance of the stored v1 is kept").toBe(promotionsBefore);
       expect(rawOf(base, system, "conversions"), "provenance of the stored v1 is kept").toBe(conversionsBefore);
-      expect(bytes(find(storedList(base, system, "versions"), "settings", 1))).toBe(bytes(hiddenFinal));
+      expect(bytes(find(storedList(base, system, "versions"), "settings", 1))).toBe(was(before.versions, "settings", 1));
     });
 
     it("control: a malformed drafts record keeps its own rule (copied once to .preserved), and validation is not weakened", async () => {
@@ -287,6 +297,7 @@ describe("A6.1 G2, the Sample: discarding a packaged draft keeps a stored finali
     // A version approved on this device under different rules: a shadcn/ui template, which the Sample's Astryx refuses.
     const hidden = definition("shadcn", { id: "elsewhere", version: 1, status: "approved" });
     expect(writeRecord("versions", { approved: [hidden], retired: [] }, store).ok).toBe(true);
+    const stored = JSON.parse(base.data.get("composer.experimental.workspace.versions")!).data.approved as Json[];
     const loaded = await loadLibrary(store);
     const packagedDraft = loaded.library.entries.flatMap((e) => e.versions).find((v) => v.status === "draft" && loaded.origin.get(`${v.id}@${v.version}`) === "packaged");
     expect(packagedDraft, "the packaged sidecar has a draft").toBeDefined();
@@ -294,6 +305,6 @@ describe("A6.1 G2, the Sample: discarding a packaged draft keeps a stored finali
     expect(r.ok).toBe(true);
     const versions = JSON.parse(base.data.get("composer.experimental.workspace.versions")!).data;
     expect(versions.retired).toContain(`${packagedDraft!.id}@${packagedDraft!.version}`);
-    expect(bytes(versions.approved.find((c: Json) => c.id === "elsewhere"))).toBe(bytes(hidden));
+    expect(bytes(versions.approved.find((c: Json) => c.id === "elsewhere"))).toBe(was(stored, "elsewhere", 1));
   });
 });
