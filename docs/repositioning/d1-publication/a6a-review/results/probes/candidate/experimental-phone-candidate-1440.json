@@ -1,0 +1,103 @@
+{
+ "build": "candidate",
+ "viewport": [
+  1440,
+  900
+ ],
+ "populated": {
+  "clickedAt": {
+   "scrollY": 0,
+   "buttonTop": 440
+  },
+  "scrollY": 0,
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Phone copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": "warning",
+   "tag": "div",
+   "box": {
+    "top": 69,
+    "bottom": 136.7,
+    "left": 146,
+    "right": 1294,
+    "ratio": 1
+   },
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "text": "Dismiss",
+    "box": {
+     "top": 78,
+     "bottom": 110,
+     "left": 1217.5,
+     "right": 1285,
+     "ratio": 1
+    },
+    "w": 68,
+    "h": 32
+   }
+  },
+  "toast": {
+   "text": "Opened “Phone copy”Project details",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": "fact",
+   "tag": "div"
+  },
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "dismissHit": {
+  "topmostIsButton": true,
+  "topmost": "notice-import-warning-dismiss"
+ },
+ "warningHeight": 68,
+ "afterDismiss": {
+  "warning": null,
+  "focus": {
+   "tag": "main",
+   "id": "main-content",
+   "testid": null,
+   "insideNotice": false
+  },
+  "scrollY": 0
+ },
+ "populatedAgain": {
+  "scrollY": 0,
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Phone copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": "warning",
+   "tag": "div",
+   "box": {
+    "top": 69,
+    "bottom": 136.7,
+    "left": 146,
+    "right": 1294,
+    "ratio": 1
+   },
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "text": "Dismiss",
+    "box": {
+     "top": 78,
+     "bottom": 110,
+     "left": 1217.5,
+     "right": 1285,
+     "ratio": 1
+    },
+    "w": 68,
+    "h": 32
+   }
+  }
+ }
+}

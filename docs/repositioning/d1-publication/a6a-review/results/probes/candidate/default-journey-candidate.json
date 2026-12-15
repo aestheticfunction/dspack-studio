@@ -1,0 +1,403 @@
+{
+ "build": "candidate",
+ "ordinaryImport": {
+  "notice": {
+   "text": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Earlier importImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "beforeShape": {
+  "localKeys": 7,
+  "localBytes": 372075,
+  "localByPrefix": {
+   "composer.appearance.v1": 1,
+   "composer.project.flows.<id>": 1,
+   "composer.projects.v1": 1,
+   "composer.lastProject.v1": 1,
+   "composer.providers.v1": 1,
+   "composer.project.examples.<id>": 1,
+   "composer.project.vocab.<id>": 1
+  },
+  "idbCounts": {},
+  "idbOpaque": {},
+  "digest": "07e578f1f84e569b"
+ },
+ "populatedImport": {
+  "notice": {
+   "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 166,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Checkout copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": true
+ },
+ "populatedDiff": {
+  "local": {
+   "added": [
+    "composer.project.flows.84ad3f1d-bb2d-4771-bfef-ce7908a5de7a",
+    "composer.project.vocab.84ad3f1d-bb2d-4771-bfef-ce7908a5de7a"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ]
+  },
+  "idb": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "projectsBefore": 2,
+  "projectsAfter": 3,
+  "newProjects": [
+   {
+    "id": "84ad3f1d-bb2d-4771-bfef-ce7908a5de7a",
+    "name": "Checkout copy",
+    "source": {
+     "kind": "imported"
+    }
+   }
+  ],
+  "earlierEntriesByteIdentical": true,
+  "identical": false
+ },
+ "populatedLeaks": [],
+ "populatedNewKeys": {
+  "composer.project.flows.<new>": 234,
+  "composer.project.vocab.<new>": 369042
+ },
+ "axeNotice": [],
+ "axePage": [],
+ "afterNavigation": {
+  "nav-surfaces": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+  "nav-preview": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+  "nav-flows": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+  "nav-inventory": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+  "nav-create": "not on screen"
+ },
+ "keptScreenStored": true,
+ "journeyStored": true,
+ "afterOpeningAnother": {
+  "notice": {
+   "text": "Opened “Other work”. This project works in your browser; connect the local agent to work on real files.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Other workshadcn/ui",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "sameFileAgain": {
+  "notice": {
+   "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 166,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Checkout copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": true
+ },
+ "sameFileAgainDiff": {
+  "local": {
+   "added": [
+    "composer.project.flows.520fa4e7-f9d1-43d1-971f-4c97813f952b",
+    "composer.project.vocab.520fa4e7-f9d1-43d1-971f-4c97813f952b"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ]
+  },
+  "idb": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "projectsBefore": 3,
+  "projectsAfter": 4,
+  "newProjects": [
+   {
+    "id": "520fa4e7-f9d1-43d1-971f-4c97813f952b",
+    "name": "Checkout copy",
+    "source": {
+     "kind": "imported"
+    }
+   }
+  ],
+  "earlierEntriesByteIdentical": true,
+  "identical": false
+ },
+ "twoIdentities": {
+  "first": "84ad3f1d-bb2d-4771-bfef-ce7908a5de7a",
+  "second": "520fa4e7-f9d1-43d1-971f-4c97813f952b",
+  "distinct": true,
+  "sameNameTwice": 2
+ },
+ "twoImportsStoredTheSame": true,
+ "beforePlainTwin": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+ "plainTwin": {
+  "notice": {
+   "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Checkout copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "plainTwinDiff": {
+  "local": {
+   "added": [
+    "composer.project.flows.e98e512a-bc01-4b54-a37e-e454192a51c5",
+    "composer.project.vocab.e98e512a-bc01-4b54-a37e-e454192a51c5"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ]
+  },
+  "idb": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "projectsBefore": 4,
+  "projectsAfter": 5,
+  "newProjects": [
+   {
+    "id": "e98e512a-bc01-4b54-a37e-e454192a51c5",
+    "name": "Checkout copy",
+    "source": {
+     "kind": "imported"
+    }
+   }
+  ],
+  "earlierEntriesByteIdentical": true,
+  "identical": false
+ },
+ "sectionChangesNothingStored": true,
+ "secondPopulated": {
+  "notice": {
+   "text": "Opened “Second copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 166,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Second copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": true
+ },
+ "export": {
+  "filename": "checkout-copy.composerproject.json",
+  "version": "0.1",
+  "keys": [
+   "composerProjectExport",
+   "exportedAt",
+   "name",
+   "description",
+   "previewRegistry",
+   "contract",
+   "profile",
+   "flows"
+  ],
+  "hasCompositionsKeyAnywhere": false,
+  "tokens": [],
+  "flowsEqual": true,
+  "keptScreen": true,
+  "noticeAfterExport": "Opened “Second copy”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+  "originalHadSection": true
+ },
+ "edgeSections": {
+  "unreadable: a string": "Opened “Edge 1”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+  "unreadable: items is not a list": "Opened “Edge 2”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+  "items: [] beside drafts": "Opened “Edge 3”. This project was imported; it works in this browser. Export again to move it on.",
+  "intended shape, items: []": "Opened “Edge 4”. This project was imported; it works in this browser. Export again to move it on.",
+  "null": "Opened “Edge 5”. This project was imported; it works in this browser. Export again to move it on."
+ },
+ "leaksAtEnd": [],
+ "afterReload": {
+  "notice": {
+   "text": "Opened “Edge 5”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Edge 5Imported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ }
+}

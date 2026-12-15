@@ -1,0 +1,18 @@
+{
+ "scrollY": 0,
+ "notice": null,
+ "warning": {
+  "top": 69,
+  "bottom": 136.7,
+  "left": 146,
+  "right": 1294,
+  "ratio": 1
+ },
+ "dismiss": {
+  "top": 78,
+  "bottom": 110,
+  "left": 1217.5,
+  "right": 1285,
+  "ratio": 1
+ }
+}

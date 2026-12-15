@@ -1,0 +1,139 @@
+Tue Dec 15 10:43:32 UTC 2026
+== 1. Scope: paths changed main..candidate ==
+total 121; under docs/ 111; outside docs/ 10
+  13	1	apps/composer/app/composer.tsx
+  116	1	apps/composer/app/project-portability.test.ts
+  50	1	apps/composer/app/project-portability.ts
+  29	3	apps/composer/app/state.tsx
+  32	2	apps/composer/experimental/shell/notices.tsx
+  151	0	e2e/a6a.ts
+  217	0	e2e/composer-a6a-default.spec.ts
+  217	0	e2e/composer-a6a-experimental.spec.ts
+  1	1	playwright.composer-experimental.config.ts
+  1	1	playwright.composer-smoke.config.ts
+  changed under packages: 0
+  changed under pnpm-lock.yaml: 0
+  changed under pnpm-workspace.yaml: 0
+  changed under package.json: 0
+  changed under apps/*/package.json: 0
+  changed under packages/*/package.json: 0
+  changed under .github: 0
+  changed under apps/authority: 0
+  changed under apps/agent: 0
+  changed under apps/web: 0
+  changed under apps/composer/scripts: 0
+  changed under apps/composer/lib: 0
+  changed under apps/composer/worker: 0
+  changed under apps/composer/next.config.mjs: 0
+  changed under apps/composer-runner: 0
+  changed under wrangler*.jsonc: 0
+  changed under tsconfig.base.json: 0
+  changed under acceptance: 0
+  changed under apps/composer/experimental/workspace: 0
+  changed under apps/composer/experimental/blocks: 0
+  changed under apps/composer/experimental/blocks-runtime*: 0
+  files named *baseline*.json or *.lock.json changed: 0
+  prepared-gates lock: apps/authority/prepared-gates.lock.json packages/worker-runtime/prepared-gates.lock.json  changed: 0
+  protocol baselines: docs/blocks/baseline.json docs/repositioning/protocol-check/p0/baseline.json docs/repositioning/protocol-check/p0/baseline.p1a.json docs/repositioning/protocol-check/p0/baseline.p1b.json docs/repositioning/protocol-check/p0/baseline.p2b.json 
+    apps/authority/prepared-gates.lock.json main=192d8a82 cand=192d8a82
+    docs/blocks/baseline.json main=0e46f3c2 cand=0e46f3c2
+    docs/repositioning/protocol-check/p0/baseline.json main=f9d40244 cand=f9d40244
+    docs/repositioning/protocol-check/p0/baseline.p1a.json main=ec0499f9 cand=ec0499f9
+    docs/repositioning/protocol-check/p0/baseline.p1b.json main=5e85ef72 cand=5e85ef72
+    docs/repositioning/protocol-check/p0/baseline.p2b.json main=08247d37 cand=08247d37
+    packages/worker-runtime/prepared-gates.lock.json main=192d8a82 cand=192d8a82
+  commit messages with [skip ci]/[ci skip]/--no-verify: 0
+  test files changed outside docs: apps/composer/app/project-portability.test.ts e2e/a6a.ts e2e/composer-a6a-default.spec.ts e2e/composer-a6a-experimental.spec.ts 
+  removed lines in test, spec and config files (gate integrity; every one listed):
+    -import { PROJECT_EXPORT_VERSION, buildProjectExport, parseProjectImport } from "./project-portability";
+    -  projects: [{ name: "composer-experimental", testMatch: ["composer-blocks.spec.ts", "composer-blocks-provenance.spec.ts", "composer-blocks-receipts.spec.ts", 
+    -      testMatch: ["composer-surfaces.spec.ts", "composer-flows.spec.ts", "composer-governance.spec.ts", "composer-p2b-default.spec.ts", "composer-layer-order.s
+  .skip/.only/.fixme/retries/timeout additions in A6a's test files:
+    369:+    test.setTimeout(90_000);
+    540:+const settled = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+    546:+  await expect(gallery.or(page.getByTestId("empty-open-list")).or(page.getByTestId("toggle-library")).first()).toBeVisible({ timeout: 30_000 });
+    581:+    test.setTimeout(150_000);
+    631:+    test.setTimeout(120_000);
+
+== 2. The default artifact: main's against the candidate's (both built here, clean) ==
+main out: 30 files, digest 93353a1bef240b90; candidate out: 30 files, digest a2e73b91d10d40da
+file names equal after normalizing content hashes and the build id: yes
+files byte-identical under the same name: 20 of 23 same-named
+same-named files that differ:
+  ./404.html (10065 -> 10065 bytes)
+  ./index.html (7891 -> 7891 bytes)
+  ./index.txt (4507 -> 4507 bytes)
+names only in main's:
+  ./_next/static/0p3wZkZdoIoquNOr1QMoX/_buildManifest.js (505 bytes)
+  ./_next/static/0p3wZkZdoIoquNOr1QMoX/_ssgManifest.js (80 bytes)
+  ./_next/static/chunks/414.0aa0a706907b97ff.js (692377 bytes)
+  ./_next/static/chunks/app/layout-11189da73da8d234.js (1345 bytes)
+  ./_next/static/chunks/app/page-4f59eb2ee886347b.js (3559 bytes)
+  ./_next/static/chunks/main-app-e2d2b02a392eda17.js (530 bytes)
+  ./_next/static/chunks/webpack-2ee2d2716100a2d3.js (3587 bytes)
+names only in the candidate's:
+  ./_next/static/KvCJmP82bDjtUcrRMvGF5/_buildManifest.js (505 bytes)
+  ./_next/static/KvCJmP82bDjtUcrRMvGF5/_ssgManifest.js (80 bytes)
+  ./_next/static/chunks/414.8068f9662df289e1.js (693332 bytes)
+  ./_next/static/chunks/app/layout-10255991fc9e9505.js (1345 bytes)
+  ./_next/static/chunks/app/page-2fb6f62c3277c5d6.js (3559 bytes)
+  ./_next/static/chunks/main-app-84b2a15ec2442850.js (530 bytes)
+  ./_next/static/chunks/webpack-68a7400203d7724b.js (3587 bytes)
+string literals: main 18733, candidate 18739
+only in the candidate's (7, plus 1 per-build ids and hashes):
+  + "This file has compositions; this build does not keep them."
+  + "present"
+  + "”. "
+  + " This version of Composer imported the project without them; it works in this browser. "
+  + "The file you imported still has them; an export from this project will not include them."
+  + "/g))a.add(t[1]);return[...a]}(e),calls:t}:n))},S={path:D,prompt:p?e.goal:s.restated,intent:f,modelRef:e.modelRef,...nL?{provider:nL}:{},...p?{conversation:[{role:\"user\",content:p.prompt},{role:\"assistant\",content:JSON.stringify(p.progress.surface)}]}:{}},T=(e,…"
+  + "nearest"
+only in main's (1, plus 1 per-build ids and hashes):
+  - "/g))a.add(t[1]);return[...a]}(e),calls:t}:n))},S={path:D,prompt:p?e.goal:s.restated,intent:f,modelRef:e.modelRef,...nF?{provider:nF}:{},...p?{conversation:[{role:\"user\",content:p.prompt},{role:\"assistant\",content:JSON.stringify(p.progress.surface)}]}:{}},T=(e,…"
+
+== 3. The marker scan ==
+scan script changed main..candidate: 0 files; sha256 main=5dfa770b254ead68 cand=5dfa770b254ead68
+check-default-artifact: 30 files clean of 123 markers
+  exit 0
+negative control: one marker written into a scratch file in the artifact, scanned, removed:
+  marker blocksSidecar -> exit 1: check-default-artifact: the default build carries interface-block code:   out/zz-review-negative-control.js contains blocksSidecar 
+  marker composer.experimental.workspace. -> exit 1: check-default-artifact: the default build carries interface-block code:   out/zz-review-negative-control.js contains composer.experimental.workspace. 
+  marker /runner/v1/ -> exit 1: check-default-artifact: the default build carries interface-block code:   out/zz-review-negative-control.js contains /runner/v1/ 
+  marker composition-library -> exit 1: check-default-artifact: the default build carries interface-block code:   out/zz-review-negative-control.js contains composition-library 
+  marker withdraw-confirm -> exit 1: check-default-artifact: the default build carries interface-block code:   out/zz-review-negative-control.js contains withdraw-confirm 
+after removing the scratch file: 30 files, digest a2e73b91d10d40da
+check-default-artifact: 30 files clean of 123 markers
+  exit 0
+
+== 4. What each artifact carries (files containing the string) ==
+string                                                               main  default   exper.    local
+This file has compositions; this build does not keep them.              0        1        1        1
+This version of Composer imported the project without them              0        1        0        0
+The file you imported still has them                                    0        1        1        1
+Export again to move it on                                              1        1        1        1
+notice-import-warning                                                   0        0        1        1
+notice-import-warning-dismiss                                           0        0        1        1
+imported “                                                            0        0        1        1
+Dismiss:                                                                0        0        1        1
+importWarning                                                           0        1        2        2
+dismissImportWarning                                                    0        1        2        2
+sourceWarning                                                           1        1        2        2
+compositions-unavailable                                                0        0        1        1
+composition-gallery                                                     0        0        1        1
+new-composition-open                                                    0        0        1        1
+sim-show                                                                0        0        1        1
+agents-view                                                             0        0        1        1
+composer.experimental.workspace.                                        0        0        4        5
+/runner/v1/                                                             0        0        0        1
+X-Composer-Runner                                                       0        0        0        1
+X-Runner-Instance                                                       0        0        0        1
+Local test authority (synthetic)                                        0        0        0        1
+scrollIntoView                                                          2        3        4        4
+nearest                                                                 2        2        4        4
+
+== 5. Experimental and local-only checks ==
+check-experimental-deploy: configs and artifact pass
+  exit 0
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+  exit 0
+artifact digests: out a2e73b91d10d40da out-experimental 6ed9597a51761fa7 out-local ec90e06ed6e96176

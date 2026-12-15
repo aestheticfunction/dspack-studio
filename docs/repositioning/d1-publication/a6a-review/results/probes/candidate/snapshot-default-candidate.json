@@ -1,0 +1,72 @@
+{
+ "build": "candidate",
+ "coverage": {
+  "theirLocalKeys": 7,
+  "myLocalKeys": 7,
+  "sameLocalKeysAndValues": true,
+  "theirIdbStores": [],
+  "myIdbStores": [],
+  "shape": {
+   "localKeys": 7,
+   "localBytes": 372075,
+   "localByPrefix": {
+    "composer.appearance.v1": 1,
+    "composer.project.vocab.<id>": 1,
+    "composer.project.flows.<id>": 1,
+    "composer.projects.v1": 1,
+    "composer.lastProject.v1": 1,
+    "composer.project.examples.<id>": 1,
+    "composer.providers.v1": 1
+   },
+   "idbCounts": {},
+   "idbOpaque": {},
+   "digest": "8fd0843511423d46"
+  }
+ },
+ "control": {
+  "threw": false,
+  "message": null
+ },
+ "tampers": {
+  "another project's kept screens (examples), one space appended": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.project.examples.d0fcc42b-aaa2-40da-a761-6d7356fb4c0d\", | + ]"
+  },
+  "an earlier import's vocabulary, one space appended": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.project.vocab.7329f027-4991-4c3c-8214-386e228eeb18\", | + ]"
+  },
+  "an earlier import's journeys, removed": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.project.flows.7329f027-4991-4c3c-8214-386e228eeb18\", | + ]"
+  },
+  "an earlier project renamed in the project list": {
+   "threw": true,
+   "message": "expect(received).toBe(expected) // Object.is equality | Expected: \"{\\\"id\\\":\\\"d0fcc42b-aaa2-40da-a761-6d7356fb4c0d\\\",\\\"name\\\":\\\"Other work\\\",\\\"description\\\":\\\"\\\",\\\"source\\\":{\\\"kind\\\":\\\"reference\\\",\\\"referenceId\\\":\\\"shadcn\\\"},\\\"createdAt\\\":1797331077557,\\\"updatedAt\\\":1797331077557,\\\"lastOpenedAt\\\":1797331077557}\" | Received: \"{\\\"id\\\":\\\"d0fcc42b-aaa2-40da-a761-6d7356fb4c0d\\\",\\\"name\\\":\\\"Other work!\\\",\\\"description\\\":\\\"\\\",\\\"source\\\":{\\\"kind\\\":\\\"reference\\\",\\\"referenceId\\\":\\\"shadcn\\\"},\\\"createdAt\\\":1797331077557,\\\"updatedAt\\\":1797331077557,\\\"lastOpenedAt\\\":1797331077557}\""
+  },
+  "an earlier project removed from the project list": {
+   "threw": true,
+   "message": "expect(received).toHaveLength(expected) | Expected length: 3 | Received length: 2 | Received array:  [{\"createdAt\": 1797331078970, \"description\": \"From another device.\", \"id\": \"0dc48e4c-ef8b-49fb-a575-ff40b816ae3d\", \"lastOpenedAt\": 1797331078973, \"name\": \"Checkout copy\", \"source\": {\"kind\": \"imported\"}, \"updatedAt\": 1797331078970}, {\"createdAt\": 1797331078656, \"description\": \"From another device.\", \"id\": \"7329f027-4991-4c3c-8214-386e228eeb18\", \"lastOpenedAt\": 1797331078660, \"name\": \"Earlier import\", \"source\": {\"kind\": \"imported\"}, \"updatedAt\": 1797331078656}]"
+  },
+  "an unrelated record added (a stray composition store)": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.rv.stray\", | + ]"
+  },
+  "the appearance preference changed": {
+   "threw": true,
+   "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 3 | - Array [] | + Array [ | +   \"composer.appearance.v1\", | + ]"
+  }
+ },
+ "controlAgain": {
+  "threw": false,
+  "message": null
+ },
+ "unchangedControl": {
+  "threw": false,
+  "message": null
+ },
+ "unchangedTamper": {
+  "threw": true,
+  "message": "expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 1 | @@ -3,9 +3,9 @@ |     \"composer.lastProject.v1\": \"0dc48e4c-ef8b-49fb-a575-ff40b816ae3d\", |     \"composer.project.examples.d0fcc42b-aaa2-40da-a761-6d7356fb4c0d\": \"[{\\\"id\\\":\\\"ex.chat-1\\\",\\\"intent\\\":\\\"destructive-action\\\",\\\"name\\\":\\\"Delete project confirmation (demo replay)\\\",\\\"prompt\\\":\\\"a danger zone panel for deleting a project, with a confirmation step\\\",\\\"surface\\\":{\\\"dspackSurface\\\":\\\"0.1\\\",\\\"system\\\":\\\"shadcn/ui\\\",\\\"intent\\\":\\\"destructive-action\\\",\\\"root\\\":{\\\"component\\\":\\\"card\\\",\\\"children\\\":[{\\\"component\\\":\\\"card-header\\\",\\\"children\\\":[{\\\"component\\\":\\\"card-title\\\",\\\"text\\\":\\\"Danger zone (refined)"
+ }
+}

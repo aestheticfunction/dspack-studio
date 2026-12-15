@@ -1,0 +1,89 @@
+{
+ "build": "candidate",
+ "beforeShape": {
+  "localKeys": 7,
+  "localBytes": 15128,
+  "localByPrefix": {
+   "composer.appearance.v1": 1,
+   "composer.experimental.workspace.view": 1,
+   "composer.experimental.workspace.drafts": 1,
+   "composer.experimental.workspace.approvals": 1,
+   "composer.experimental.workspace.onboarding": 1,
+   "composer.experimental.workspace.context": 1,
+   "composer.experimental.workspace.library": 1
+  },
+  "idbCounts": {
+   "composer.experimental.workspace/authority": 1
+  },
+  "idbOpaque": {
+   "composer.experimental.workspace/authority": 0
+  },
+  "digest": "30e5ce807bc917cc"
+ },
+ "rows": [
+  {
+   "label": "not JSON",
+   "error": "That file isn’t valid JSON.",
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  },
+  {
+   "label": "format 0.2",
+   "error": "Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1.",
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  },
+  {
+   "label": "no contract",
+   "error": "The file has no project contract.",
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  },
+  {
+   "label": "no profile",
+   "error": "The file has no mapping profile.",
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  },
+  {
+   "label": "profile that does not load",
+   "error": "The mapping profile is invalid: profile does not conform to any supported profile schema (1 issue): /profileVersion: unknown profile version undefined — this loader speaks \"1\" (surface-plan directives) and \"2\" (the primitive language)",
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  },
+  {
+   "label": "flows not a list",
+   "error": "The file's flows field is malformed (not a list) — re-export the project and try again.",
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  },
+  {
+   "label": "a malformed journey",
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  },
+  {
+   "label": "cancelled chooser",
+   "error": null,
+   "stillOnProjects": true,
+   "warning": null,
+   "sentenceOnPage": false,
+   "storageIdentical": true
+  }
+ ]
+}

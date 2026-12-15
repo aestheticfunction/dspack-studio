@@ -1,0 +1,1031 @@
+{
+ "sections": [
+  {
+   "label": "(no key)",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "null",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "[]",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: []}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "intended shape, items: []",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "intended shape, one item",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "intended shape, two items",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [item]} (no reference)",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [], drafts: [item]}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [], definitions: {a: item}}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [], conversions: [{composition: 'x'}]}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [], compositions: [item]}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [], reference: 'a6a-probe-material'}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [], note: 'x'}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "string",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "empty string",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "number 3",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "number 0",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "true",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "false",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "[item] (bare list)",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "[null]",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "[[]]",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: 'all'}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: null}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: {}}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: {a: item}}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: null, reference, baseSha256}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{reference, baseSha256} (no items)",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{Items: [item]} (wrong case)",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [null]}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [{}]}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: [[]]}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{items: ['']}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{definitions: []}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  },
+  {
+   "label": "{version: 2}",
+   "ok": true,
+   "reading": "(no such key in the result)",
+   "restKeys": [
+    "description",
+    "flows",
+    "name",
+    "ok",
+    "vocab"
+   ],
+   "restSha": "ecdfa7bf594abca4",
+   "leaks": false
+  }
+ ],
+ "refusals": [
+  {
+   "label": "format 0.2",
+   "how": "without a section",
+   "ok": false,
+   "error": "Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format 0.2",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format 0.2",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format missing",
+   "how": "without a section",
+   "ok": false,
+   "error": "Unrecognized project format. This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format missing",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "Unrecognized project format. This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format missing",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "Unrecognized project format. This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format number 0.1",
+   "how": "without a section",
+   "ok": false,
+   "error": "Unrecognized project format. This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format number 0.1",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "Unrecognized project format. This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "format number 0.1",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "Unrecognized project format. This build reads composerProjectExport 0.1.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "top level is a list",
+   "how": "without a section",
+   "ok": false,
+   "error": "That file isn’t a Composer project export.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "top level is a list",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "That file isn’t a Composer project export.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "top level is a list",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "That file isn’t a Composer project export.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "top level is null",
+   "how": "without a section",
+   "ok": false,
+   "error": "That file isn’t a Composer project export.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "top level is null",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "That file isn’t a Composer project export.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "top level is null",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "That file isn’t a Composer project export.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract missing",
+   "how": "without a section",
+   "ok": false,
+   "error": "The file has no project contract.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract missing",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The file has no project contract.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract missing",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The file has no project contract.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract a string",
+   "how": "without a section",
+   "ok": false,
+   "error": "The file has no project contract.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract a string",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The file has no project contract.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract a string",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The file has no project contract.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract without components",
+   "how": "without a section",
+   "ok": false,
+   "error": "The project’s contract declares no components — nothing to build from.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract without components",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The project’s contract declares no components — nothing to build from.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "contract without components",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The project’s contract declares no components — nothing to build from.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile missing",
+   "how": "without a section",
+   "ok": false,
+   "error": "The file has no mapping profile.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile missing",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The file has no mapping profile.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile missing",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The file has no mapping profile.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile a list",
+   "how": "without a section",
+   "ok": false,
+   "error": "The file has no mapping profile.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile a list",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The file has no mapping profile.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile a list",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The file has no mapping profile.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile that does not load",
+   "how": "without a section",
+   "ok": false,
+   "error": "The mapping profile is invalid: profile does not conform to any supported profile schema (1 issue): /profileVersion: unknown profile version undefined — this loader speaks \"1\" (surface-plan directives) and \"2\" (the primitive language)",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile that does not load",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The mapping profile is invalid: profile does not conform to any supported profile schema (1 issue): /profileVersion: unknown profile version undefined — this loader speaks \"1\" (surface-plan directives) and \"2\" (the primitive language)",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "profile that does not load",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The mapping profile is invalid: profile does not conform to any supported profile schema (1 issue): /profileVersion: unknown profile version undefined — this loader speaks \"1\" (surface-plan directives) and \"2\" (the primitive language)",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows not a list",
+   "how": "without a section",
+   "ok": false,
+   "error": "The file's flows field is malformed (not a list) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows not a list",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The file's flows field is malformed (not a list) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows not a list",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The file's flows field is malformed (not a list) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows with a malformed flow",
+   "how": "without a section",
+   "ok": false,
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows with a malformed flow",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows with a malformed flow",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows with a step missing surfaceId",
+   "how": "without a section",
+   "ok": false,
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows with a step missing surfaceId",
+   "how": "with a populated section",
+   "ok": false,
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  },
+  {
+   "label": "flows with a step missing surfaceId",
+   "how": "with an unreadable section",
+   "ok": false,
+   "error": "The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again.",
+   "keys": [
+    "error",
+    "ok"
+   ]
+  }
+ ],
+ "notJson": [
+  {
+   "ok": false,
+   "error": "That file isn’t valid JSON."
+  },
+  {
+   "ok": false,
+   "error": "That file isn’t valid JSON."
+  },
+  {
+   "ok": false,
+   "error": "That file isn’t valid JSON."
+  },
+  {
+   "ok": false,
+   "error": "That file isn’t a Composer project export."
+  },
+  {
+   "ok": false,
+   "error": "That file isn’t a Composer project export."
+  }
+ ],
+ "writer": {
+  "version": "0.1",
+  "fullKeys": [
+   "composerProjectExport",
+   "exportedAt",
+   "name",
+   "description",
+   "previewRegistry",
+   "contract",
+   "profile",
+   "flows",
+   "blockProvenance"
+  ],
+  "fullSha": "37a92e32373aeafa",
+  "handedKeys": [
+   "composerProjectExport",
+   "exportedAt",
+   "name",
+   "description",
+   "previewRegistry",
+   "contract",
+   "profile",
+   "flows"
+  ],
+  "handedSha": "63e7e18f6aa8a5f2",
+  "bareKeys": [
+   "composerProjectExport",
+   "exportedAt",
+   "name",
+   "description",
+   "previewRegistry",
+   "contract",
+   "profile"
+  ],
+  "bareSha": "78c108d97d4bb4a1",
+  "anyCompositionsKey": false
+ },
+ "roundTrip": {
+  "keys": [
+   "composerProjectExport",
+   "exportedAt",
+   "name",
+   "description",
+   "previewRegistry",
+   "contract",
+   "profile",
+   "flows"
+  ],
+  "hasCompositions": false,
+  "mentionsProbe": false,
+  "equalsTheSameFileWithoutASection": true,
+  "sha": "9ca8cc0dcd0bec5c"
+ },
+ "exports": [
+  "PROJECT_EXPORT_VERSION",
+  "buildProjectExport",
+  "downloadProjectExport",
+  "exportFilename",
+  "parseProjectImport"
+ ],
+ "texts": {
+  "sentence": null,
+  "notice": null,
+  "warning": null
+ }
+}
