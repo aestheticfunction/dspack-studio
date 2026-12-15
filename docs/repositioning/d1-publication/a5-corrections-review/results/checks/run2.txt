@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [cr-0.9.1] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback (18.4s)
+  ✓  2 [cr-0.9.1] › e2e/cr-checks.spec.ts:328:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-PANEL: the shared Agents panel's refresh, with two revisions inside one discovery (the implementer's observation) (12.6s)
+  ✓  3 [cr-1.0] › e2e/cr-checks.spec.ts:262:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-S7: arrival, keyboard only, delayed theft, return and fallback (18.3s)
+  ✓  4 [cr-1.0] › e2e/cr-checks.spec.ts:328:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-PANEL: the shared Agents panel's refresh, with two revisions inside one discovery (the implementer's observation) (12.5s)
+
+  4 passed (1.1m)
+exit 0

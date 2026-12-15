@@ -1,0 +1,22 @@
+# Preserved independent review (be412f1), checked 2026-12-14T14:47:52Z
+review commit: be412f13d6d33670e839f60cffcad717b6657ca6
+preserving commit: 539ffb6aac25dad0ca41e36ce3c2e8761a608a37
+tree at be412f1: a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4
+tree preserved:  a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4
+tracked files: 126
+untracked or ignored in it: 0 ignored, 0 untracked
+checksums:
+    125 OK
+REVIEW.md sha256: 61ec556a267027995d371b50339991dbe8ad695816d4b7267544c2c0b94c6c02
+paths outside the folder in the preserving commit: 0
+earlier reviews (tree at caae8de or as recorded / now):
+  a3-review 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151
+  a3-corrections-review 1f7c494302ca4e169a7b78a9ae94f953b265e295 1f7c494302ca4e169a7b78a9ae94f953b265e295
+  a4-review c1a85074fe737c318ade60fd98d0044619e191b2 c1a85074fe737c318ade60fd98d0044619e191b2
+  a4-corrections-review 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+  a4-sf1-review (recorded 74f35c59…) 74f35c5903841b1da58898a65c9b3bc5c6f90939
+  a3-review checksums (evidence/SHA256SUMS): 32/32 OK
+  a3-corrections-review checksums (evidence/SHA256SUMS): 16/16 OK
+  a4-review checksums (evidence/SHA256SUMS): 44/44 OK
+  a4-corrections-review checksums (evidence/SHA256SUMS): 66/66 OK
+  a4-sf1-review checksums (evidence/SHA256SUMS): 47/47 OK

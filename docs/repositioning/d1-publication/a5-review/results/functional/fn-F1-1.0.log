@@ -1,0 +1,26 @@
+F1: an empty project: where Agents is, what it says, and where it leads [1.0] passed
+on Build: anything named Agents: ["A composition is a screen an agent fills with data. It lives in Compositions, and each version is approved before agents use it.","Newest first. Statuses update as agents respond."]
+on Compositions: the Agents entry points: {"gallery":1,"panel":0,"text":["Agents on this device","A composition is a screen made to be reused: an agent fills it with different data, and each version is checked against Astryx’s rules and approved before agents use it. Start one blank, with a name and what its first screen is for, or from a block you accepted in Build. Its checks run as it opens, and nothing is approved until you approve it."]}
+Agents, empty: Agents on this device
+Back to compositions
+A2UI
+0.9.1 (default)
+1.0 (experimental)
+Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.
+Ask again
+
+Which of this project’s compositions a simulated agent on this device could use now, and why the others can’t yet. Try one as an agent would: you choose it and its data, and the governed host draws it here.
+
+Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.
+
+This project has no compositions yet. Once one is approved on this device, a simulated agent here can use it, and you can try it as one would.
+
+COULD USE NOW · 0
+
+Nothing is eligible now.
+
+NOT YET · 0
+Machine-readable result
+focus on arrival: H1 id=cl-agents-title text=Agents on this device
+axe on empty Agents: []
+after Back: where: {"compositions":"page","focus":"BODY testid=null text=Skip to content\n.ab-leave { position: fi"}

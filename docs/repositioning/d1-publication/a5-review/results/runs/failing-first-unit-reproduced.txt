@@ -1,0 +1,241 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/061037598912/scratchpad/wt-cand/apps/composer
+
+ ❯ experimental/workspace/project-agents.test.ts (19 tests | 13 failed) 4113ms
+   × A5: the simulation's fixed words > names itself an agent simulation on this device that sends nothing, and says the designer chooses (PROJECT-AGENTS 3.3) 8ms
+     → expected '' to be 'Agent simulation · on this device · n…' // Object.is equality
+   × A5: where each reason is addressed > a reason the project can address opens where it is addressed; one it cannot has no path, and says so 1ms
+     → A5 stub
+   × A5: where each reason is addressed > a card's one way forward is the first reason with a place; none when no reason has one 0ms
+     → A5 stub
+   × A5: a card's purpose line > is the purpose, unless it only repeats the name 0ms
+     → A5 stub
+   × A5: what an agent finds, in words > says the agent-facing description and nothing more: kinds, required, states and actions; no example values 569ms
+     → A5 stub
+   × A5: what an agent finds, in words > an action by name, what it sends and whether it is consequential; a private input by name and kind, never a value 0ms
+     → A5 stub
+   × A5: filling it with the composition's own examples > offers every example of the composition, and names one expected to be refused 0ms
+     → A5 stub
+   × A5: filling it with the composition's own examples > valid declared data has no issue; data that does not fit is said in the data checks' own words 2ms
+     → A5 stub
+   × A5: a refusal, in the Library's words > data that does not fit, a text that needs a missing optional value, a design rule, and a reference no longer usable 1ms
+     → A5 stub
+   × A5: what an action would send > says the action and what it carries; a private value is replaced before anything is said 0ms
+     → A5 stub
+   × A5: what an action would send > a consequential action says a composition alone cannot commit it 0ms
+     → A5 stub
+   × A5: where it came from is the designer's own note > names the screen and the day, and says agents are not told it 0ms
+     → A5 stub
+   ✓ A5: an own project's discovery > Astryx: a draft is excluded for being a draft; once approved at the A2UI version in use, the exact version is eligible  698ms
+   ✓ A5: an own project's discovery > shadcn/ui: the same, with its own binding; an unused data field is not a reason  318ms
+   ✓ A5: an own project's discovery > an approval at A2UI 0.9.1 does not make it eligible at 1.0, and the other way round (wrong-protocol approval)  893ms
+   ✓ A5: an own project's discovery > several eligible compositions are all listed; another project's are not, even on the same device  534ms
+   ✓ A5: an own project's discovery > a withdrawal is reflected on the next evaluation; the exact reference is refused, and no other version is used  362ms
+   ✓ A5: resolving an exact version with declared data, through the governed host > valid data is drawn; a populated and an empty list both draw; nothing about the approvals or the definitions changes  366ms
+   × A5: resolving an exact version with declared data, through the governed host > schema-valid data that the expander cannot draw, and data that does not fit, are refused with their stage 356ms
+     → expected { ok: false, code: 'refused', …(1) } to match object { ok: false, code: 'refused', …(1) }
+(1 matching property omitted from actual)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: the simulation's fixed words > names itself an agent simulation on this device that sends nothing, and says the designer chooses (PROJECT-AGENTS 3.3)
+AssertionError: expected '' to be 'Agent simulation · on this device · n…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Agent simulation · on this device · nothing is sent.[39m
+
+ ❯ experimental/workspace/project-agents.test.ts:161:31
+    159| describe("A5: the simulation's fixed words", () => {
+    160|   it("names itself an agent simulation on this device that sends nothi…
+    161|     expect(SIMULATION_BANNER).toBe("Agent simulation · on this device …
+       |                               ^
+    162|     expect(YOU_CHOOSE).toBe("In this simulation you choose. An agent w…
+    163|     expect(NO_MODEL).toMatch(/No model/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: where each reason is addressed > a reason the project can address opens where it is addressed; one it cannot has no path, and says so
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ reasonPath experimental/workspace/project-agents.ts:22:67
+ ❯ experimental/workspace/project-agents.test.ts:172:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: where each reason is addressed > a card's one way forward is the first reason with a place; none when no reason has one
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ cardPath experimental/workspace/project-agents.ts:24:58
+ ❯ experimental/workspace/project-agents.test.ts:189:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: a card's purpose line > is the purpose, unless it only repeats the name
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ purposeBeyond experimental/workspace/project-agents.ts:23:76
+ ❯ experimental/workspace/project-agents.test.ts:199:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: what an agent finds, in words > says the agent-facing description and nothing more: kinds, required, states and actions; no example values
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ describedInWords experimental/workspace/project-agents.ts:25:65
+ ❯ experimental/workspace/project-agents.test.ts:214:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: what an agent finds, in words > an action by name, what it sends and whether it is consequential; a private input by name and kind, never a value
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ describedInWords experimental/workspace/project-agents.ts:25:65
+ ❯ experimental/workspace/project-agents.test.ts:238:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: filling it with the composition's own examples > offers every example of the composition, and names one expected to be refused
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ examplesOffered experimental/workspace/project-agents.ts:27:58
+ ❯ experimental/workspace/project-agents.test.ts:253:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: filling it with the composition's own examples > valid declared data has no issue; data that does not fit is said in the data checks' own words
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ fillIssues experimental/workspace/project-agents.ts:28:65
+ ❯ experimental/workspace/project-agents.test.ts:265:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: a refusal, in the Library's words > data that does not fit, a text that needs a missing optional value, a design rule, and a reference no longer usable
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ refusalSaid experimental/workspace/project-agents.ts:29:79
+ ❯ experimental/workspace/project-agents.test.ts:280:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: what an action would send > says the action and what it carries; a private value is replaced before anything is said
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ wouldSend experimental/workspace/project-agents.ts:30:68
+ ❯ experimental/workspace/project-agents.test.ts:295:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: what an action would send > a consequential action says a composition alone cannot commit it
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ wouldSend experimental/workspace/project-agents.ts:30:68
+ ❯ experimental/workspace/project-agents.test.ts:302:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: where it came from is the designer's own note > names the screen and the day, and says agents are not told it
+Error: A5 stub
+ ❯ stub experimental/workspace/project-agents.ts:20:35
+     18| export interface AgentFacing { [k: string]: any }
+     19| export interface RefusalInput { [k: string]: any }
+     20| const stub = (): never => { throw new Error("A5 stub"); };
+       |                                   ^
+     21| export function words(_n: string): string { return stub(); }
+     22| export function reasonPath(_r: any, _s: any): ReasonPath { return stub…
+ ❯ madeFromWords experimental/workspace/project-agents.ts:31:72
+ ❯ experimental/workspace/project-agents.test.ts:310:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: resolving an exact version with declared data, through the governed host > schema-valid data that the expander cannot draw, and data that does not fit, are refused with their stage
+AssertionError: expected { ok: false, code: 'refused', …(1) } to match object { ok: false, code: 'refused', …(1) }
+(1 matching property omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "code": "refused",[22m
+[2m    "ok": false,[22m
+[32m-   "stage": "expand",[39m
+[2m  }[22m
+
+ ❯ experimental/workspace/project-agents.test.ts:415:15
+    413|     expect(validateInstanceInput(loaded.library.get("open-slots", 1)!,…
+    414|     const r = await resolve(ctx, found!.reference, { data });
+    415|     expect(r).toMatchObject({ ok: false, code: "refused", stage: "expa…
+       |               ^
+    416|     // Said in A4's words, from the host's own refusal.
+    417|     const said = refusalSaid(loaded.library.get("open-slots", 1)!, { d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 6 passed (19)
+   Start at  13:52:47
+   Duration  5.67s (transform 821ms, setup 0ms, collect 1.20s, tests 4.11s, environment 0ms, prepare 73ms)
+

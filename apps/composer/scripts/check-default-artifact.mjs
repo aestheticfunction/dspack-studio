@@ -168,6 +168,22 @@ const markers = new Set([
   "Repeat for each item",
   "is not a data field of this composition",
   "conversion-coverage",
+  // A5 (docs/repositioning/d1-publication/functional/A5.md): an own project's Agents and its agent simulation are
+  // experimental only. Each marker is present in the experimental artifact: the project's way into Agents, the
+  // simulation's head and banner, its surface, the approval section's eligibility distinctions and a step's words.
+  "project-agents-open",
+  "Try it as an agent would",
+  // ASCII only: the bundler writes "·" as \xb7, so a marker with it would never match.
+  "Agent simulation",
+  "simulation-banner",
+  "sim-surface",
+  "agent-distinctions",
+  "An agent would choose from these descriptions",
+  // A5 corrections (A5.md section 13): the simulation's failure, set-aside and description-gap states.
+  "sim-unreadable",
+  "sim-set-aside",
+  "sim-form-knows-more",
+  "Consequential: an agent cannot commit this from a composition alone.",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

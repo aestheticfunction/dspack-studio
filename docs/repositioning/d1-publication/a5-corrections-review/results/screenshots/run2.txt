@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [cr-0.9.1] › e2e/cr-shots.spec.ts:27:3 › A5 corrections review: screenshots › SH1 (N1): a showing's refusal, then an older evaluation's answer, then the revision (15.0s)
+  ✓  2 [cr-0.9.1] › e2e/cr-shots.spec.ts:65:3 › A5 corrections review: screenshots › SH2: set aside with an earlier surface and with none; a failed showing; a press on earlier data (15.0s)
+
+  2 passed (30.9s)
+exit 0

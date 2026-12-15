@@ -1,0 +1,42 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/a4-sf1-qa.spec.ts:279:3 › A4 SF1 review QA › SF1: repeated row, optional venue, through ordinary controls; report, checks, canvas and approval at each step
+  1) [composer-experimental] › e2e/a4-sf1-qa.spec.ts:279:3 › A4 SF1 review QA › SF1: repeated row, optional venue, through ordinary controls; report, checks, canvas and approval at each step 
+
+    Test timeout of 360000ms exceeded.
+
+    Error: locator.click: Test timeout of 360000ms exceeded.
+    Call log:
+      - waiting for getByTestId('tab-design')
+        - locator resolved to <button role="tab" tabindex="0" id="cl-tab-design" aria-selected="true" data-testid="tab-design" class="cl-tab cl-tab--on" aria-controls="cl-tabpanel-design">Details</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        683 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      73 | }
+      74 | async function tab(page: Page, name: "design" | "examples" | "checks") {
+    > 75 |   await page.getByTestId(`tab-${name}`).click();
+         |                                         ^
+      76 |   await expect(page.getByTestId(`tabpanel-${name}`)).toBeVisible();
+      77 | }
+      78 | async function runChecks(page: Page, expected: "pass" | "fail") {
+        at tab (/tmp/claude-0/s/411229861748/scratchpad/cand/e2e/a4-sf1-qa.spec.ts:75:41)
+        at design (/tmp/claude-0/s/411229861748/scratchpad/cand/e2e/a4-sf1-qa.spec.ts:256:9)
+        at /tmp/claude-0/s/411229861748/scratchpad/cand/e2e/a4-sf1-qa.spec.ts:328:11
+
+    Error Context: test-results/a4-sf1-qa-A4-SF1-review-QA-2515c-s-and-approval-at-each-step-composer-experimental/error-context.md
+
+
+[2/2] [composer-experimental-a2ui-1.0] › e2e/a4-sf1-qa.spec.ts:279:3 › A4 SF1 review QA › SF1: repeated row, optional venue, through ordinary controls; report, checks, canvas and approval at each step

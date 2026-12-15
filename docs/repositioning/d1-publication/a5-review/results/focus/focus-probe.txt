@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [a5r-0.9.1] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 1x) (34.1s)
+  ✓  2 [a5r-0.9.1] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 4x) (34.9s)
+  ✓  3 [a5r-1.0] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 1x) (33.6s)
+  ✓  4 [a5r-1.0] › e2e/a5r-focus.spec.ts:48:3 › FOCUS: the Agents page's Try button keeps keyboard focus after the cards are drawn (CPU 4x) (35.0s)
+
+  4 passed (2.4m)
+exit 0

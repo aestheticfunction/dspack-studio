@@ -1,0 +1,12 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [a5r-0.9.1] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 1x) (11.9s)
+  ✓  2 [a5r-0.9.1] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 4x) (13.2s)
+  ✓  3 [a5r-0.9.1] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 8x) (16.0s)
+  ✓  4 [a5r-1.0] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 1x) (11.8s)
+  ✓  5 [a5r-1.0] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 4x) (14.3s)
+  ✓  6 [a5r-1.0] › e2e/a5r-focus.spec.ts:113:3 › FOCUS-J6: J6's sequence at once, from a fresh arrival each round (CPU 8x) (15.6s)
+
+  6 passed (1.4m)
+exit 0

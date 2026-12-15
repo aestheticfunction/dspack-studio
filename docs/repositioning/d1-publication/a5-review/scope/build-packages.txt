@@ -1,0 +1,7 @@
+
+> dspack-studio@0.1.0 build /tmp/claude-0/s/061037598912/scratchpad/wt-cand
+> pnpm -r --filter './packages/**' build
+
+Scope: 14 of 20 workspace projects
+None of the selected packages has a "build" script
+exit 0

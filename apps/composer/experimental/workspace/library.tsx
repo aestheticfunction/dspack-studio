@@ -61,7 +61,7 @@ import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
-import { A2UI_VERSION_KEY, conversionNeeds, conversionOf } from "./conversion";
+import { A2UI_VERSION_KEY, conversionDay, conversionNeeds, conversionOf } from "./conversion";
 import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
 import { DATA_FIELDS_CSS, DataFieldsEditor, type DataEdit } from "./data-fields-panel";
 import { fieldLabel, missingValueSaid } from "./data-fields";
@@ -98,6 +98,8 @@ import { safetyIssues } from "@dspack-studio/composer-core/authority";
 import { declarationsOf } from "@dspack-studio/composer-core/discovery";
 import { DiscoveryPanel, type LastResolution } from "./discovery-panel";
 import type { CompositionReference } from "./discovery";
+import { AgentSimulation } from "./agent-simulation";
+import type { ReasonPlace } from "./project-agents";
 import { newKeep, PlaygroundView, type PlaygroundKeep, type PlaygroundLaunch } from "./playground";
 import { acceptedBeforeWithdrawal, keptCommitments, type ListableStore } from "./commitments";
 import { applyAuthority, restoreApproval, shaOf, withdrawApproval } from "./withdrawal";
@@ -450,7 +452,8 @@ export function LibraryWorkspace({
   const [selection, setSelection] = useState<{ key: string; item: number | null } | null>(null);
   const [leftView, setLeftView] = useState<"compositions" | "structure">("compositions");
   // The workspace destination (Interactive Playground): the Library, or the Playground, in the same frame.
-  const [destination, setDestination] = useState<Destination>(isSample ? start : "library");
+  // A5: a project has Compositions and, within the same place, Agents (A5.md, decision D1); never a Playground or the Corpus.
+  const [destination, setDestination] = useState<Destination>(isSample ? start : start === "agents" ? "agents" : "library");
   useEffect(() => onDestination?.(destination), [destination, onDestination]);
   // After a version switch (N3): focus goes back to the selector the person used, and the change is shown and said
   // once the new workspace is ready (a live region that exists before its text changes).
@@ -473,10 +476,49 @@ export function LibraryWorkspace({
     // Another destination opens at its own top (V1.11): the bar is sticky, so on a narrow layout, where the page
     // scrolls, it can be pressed far down the last one.
     if (to !== destination) window.scrollTo(0, 0);
+    // A5: a simulation belongs to the Agents it was opened from.
+    if (to !== "agents") setSimulating(null);
     setDestination(to);
   };
   // The last reference a simulated agent resolved: kept while the designer works elsewhere, so it can be asked again.
   const [discoveryLast, setDiscoveryLast] = useState<LastResolution>(null);
+  // A5: "Try it as an agent would", on a project's Agents: the exact reference it was opened for, and the card to return to.
+  const [simulating, setSimulating] = useState<CompositionReference | null>(null);
+  const [simulationFrom, setSimulationFrom] = useState<string | null>(null);
+  /** A5: a project's Agents, from Compositions; its heading takes focus, as another place's does. */
+  // A5 corrections (S7): arriving on a project's Agents, its heading takes focus once the view is drawn, and only if focus
+  // has not moved since the press (it is still on what was pressed, which is gone now, or nowhere). No timer: an effect
+  // of this arrival, which a later visit or a control the designer chose meanwhile is never overridden by.
+  const arriving = useRef<Element | null | false>(false);
+  const openAgents = () => {
+    setSimulating(null);
+    setSimulationFrom(null);
+    arriving.current = document.activeElement;
+    go("agents");
+  };
+  useEffect(() => {
+    if (destination !== "agents" || arriving.current === false) return;
+    const from = arriving.current;
+    arriving.current = false;
+    const now = document.activeElement;
+    if (now && now !== document.body && now !== from && now.isConnected) return;
+    document.getElementById("cl-agents-title")?.focus();
+  }, [destination]);
+  // A5: the bar's Compositions, pressed on a project's Agents, returns to Compositions (Agents is a view of that place).
+  const destinationRef = useRef(destination);
+  destinationRef.current = destination;
+  const goRef = useRef(go);
+  goRef.current = go;
+  useEffect(() => {
+    if (isSample) return;
+    const onPlace = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== "compositions" || destinationRef.current !== "agents") return;
+      setSimulating(null);
+      goRef.current("library");
+    };
+    document.addEventListener("ab:place", onPlace);
+    return () => document.removeEventListener("ab:place", onPlace);
+  }, []);
   const [selectMode, setSelectMode] = useState(false);
   // V2: whether an element has been picked on the canvas since Select was turned on. Until then the stage's line
   // says what Select does, even when something is already selected from Structure.
@@ -2114,6 +2156,12 @@ export function LibraryWorkspace({
       </label>
       <input id="cl-filter" className="af-input" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Name or purpose" />
       <div className="cl-new">{newButton("panel")}</div>
+      {/* A5: a project's Agents, beside its compositions (A5.md, decision D1). */}
+      {!isSample && (
+        <button className="cl-link cl-agents-open" onClick={openAgents} data-testid="project-agents-open-panel">
+          What agents on this device could use
+        </button>
+      )}
       {entries.length === 0 ? (
         <Empty title="No composition matches">Clear the search to see all {ready.loaded.library.entries.length}.</Empty>
       ) : (
@@ -2875,6 +2923,68 @@ export function LibraryWorkspace({
                   </button>
                 </div>
               )}
+              {/* A5: a project's own line for simulated agents on this device, with the distinctions said apart (PROJECT-AGENTS
+                  3.4): checks, approval here, use by simulated agents here, suitability for a task, publication and execution. */}
+              {!isSample && eligibility?.key === key && (
+                <div className={`cl-eligibility${eligibility.value.eligible ? " cl-eligibility--ok" : ""}`} data-testid="agent-eligibility" data-eligible={eligibility.value.eligible}>
+                  <p className="cl-eligibility__headline">
+                    <strong>Simulated agents on this device:</strong> {eligibility.value.headline}
+                  </p>
+                  {eligibility.value.reasons.length > 0 && (
+                    <ul className="cl-plain" data-testid="agent-eligibility-reasons">
+                      {eligibility.value.reasons.map((r) => (
+                        <li key={r.kind + r.text} data-kind={r.kind}>
+                          {r.text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {definition.inputs.some((i) => i.sensitive) && (
+                    <p className="cl-dim" data-testid="agent-eligibility-private">
+                      {eligibility.value.eligible
+                        ? "It asks for a private value. Simulated agents on this device may use it here; an authority never offers agents a screen that asks for one."
+                        : "A version that doesn’t ask for a private value can be offered to agents."}
+                    </p>
+                  )}
+                  <dl className="cl-kv cl-distinctions" data-testid="agent-distinctions">
+                    <div data-fact="checks">
+                      <dt>Checks</dt>
+                      <dd>{check?.approval && checkCurrent ? "Pass under the current rules: evidence, not an approval" : "Don’t pass under the current rules yet"}</dd>
+                    </div>
+                    <div data-fact="approval">
+                      <dt>Approved on this device</dt>
+                      <dd>
+                        {definition.status !== "approved"
+                          ? "No: it is a draft"
+                          : isWithdrawn(definition)
+                            ? "Withdrawn"
+                            : approvalSource(definition, a2uiVersion)
+                              ? `Yes, for A2UI ${a2uiVersion}: a person’s decision in this browser`
+                              : `Not for A2UI ${a2uiVersion}`}
+                      </dd>
+                    </div>
+                    <div data-fact="eligibility">
+                      <dt>Simulated agents here</dt>
+                      <dd>{eligibility.value.eligible ? "Can use this exact version" : "Can’t use it yet"}</dd>
+                    </div>
+                    <div data-fact="suitability">
+                      <dt>Suits every agent task</dt>
+                      <dd>Not established: checks and approval don’t show that a screen fits every task</dd>
+                    </div>
+                    <div data-fact="publication">
+                      <dt>Published</dt>
+                      <dd>No: nothing in a project is published, and no agent outside this page can find it</dd>
+                    </div>
+                    <div data-fact="execution">
+                      <dt>Run by an agent</dt>
+                      <dd>Never here: trying it shows what would be sent, and nothing runs</dd>
+                    </div>
+                  </dl>
+                  <button className="cl-link" onClick={openAgents} data-testid="agent-eligibility-agents">
+                    {eligibility.value.eligible ? "Try it in Agents" : "See it in Agents"}
+                  </button>
+                </div>
+              )}
               {isSample && eligibility?.key === key && (
                 <div className={`cl-eligibility${eligibility.value.eligible ? " cl-eligibility--ok" : ""}`} data-testid="agent-eligibility" data-eligible={eligibility.value.eligible}>
                   <p className="cl-eligibility__headline">
@@ -3455,6 +3565,23 @@ export function LibraryWorkspace({
       </Frame>
     );
 
+  /** What discovery reads, each time it is asked: the workspace's latest state and its authority (the Sample's and a project's alike). */
+  const discoveryContext = () => {
+    const current = readyRef.current ?? ready;
+    const authority = authorityRef.current;
+    return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen } : null;
+  };
+  /** A5: open an exact version of a project's composition where a reason is addressed: its Checks (with its Approval section), Design or Examples. */
+  const openWhere = (composition: string, version: number, place: ReasonPlace) => {
+    persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector", opened: "editor" });
+    setLeftView("compositions");
+    setTab(place);
+    setSimulating(null);
+    setDestination("library");
+    setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
+    if (place === "checks") setTimeout(() => document.getElementById("cl-approval-section")?.scrollIntoView({ block: "start" }), 120);
+  };
+
   if (destination === "agents")
     return (
       <Frame layout={layout} mode={frameMode} top={headerHeight} sample={isSample} open={{ library: false, inspector: false }} dest="agents">
@@ -3490,15 +3617,31 @@ export function LibraryWorkspace({
           {/* V6d: on the device-only build, the evaluation is the page itself: its toolbar holds the A2UI version it is
               for (approvals are per A2UI version) and Ask again; the sentence says what it is. */}
           <DeviceEvaluation connected={connectedOn && !!connection && !!cstate} a2uiVersion={a2uiVersion}>
+          {!isSample && simulating ? (
+            // A5: "Try it as an agent would" for one exact version, in place of the list it was opened from.
+            <AgentSimulation
+              key={`${simulating.composition}@${simulating.version}`}
+              context={discoveryContext}
+              revision={ready}
+              start={simulating}
+              a2uiVersion={a2uiVersion}
+              reference={binding.referenceId}
+              madeFrom={(composition) => {
+                const record = conversionOf((readyRef.current ?? ready).loaded, composition);
+                return record ? { screen: record.screen.name, day: conversionDay(record) } : null;
+              }}
+              ruleLead={(rule) => ruleText(rule).lead}
+              back={() => {
+                setSimulating(null);
+                window.scrollTo(0, 0);
+              }}
+            />
+          ) : (
           <DiscoveryPanel
             last={discoveryLast}
             setLast={setDiscoveryLast}
             revision={ready}
-            context={() => {
-              const current = readyRef.current ?? ready;
-              const authority = authorityRef.current;
-              return current && authority ? { loaded: current.loaded, hosts: current.hosts, checks: current.checks.get("none")!, governor: current.governors.get("none")!, authority, approvalGen: current.approvalGen } : null;
-            }}
+            context={discoveryContext}
             approvedWhere={(composition, version) => {
               const v = ready.loaded.library.get(composition, version);
               return v ? approvalSource(v, a2uiVersion) : null;
@@ -3513,17 +3656,22 @@ export function LibraryWorkspace({
               setDestination("library");
             }}
             openAny={(composition, version) => {
-              // Where its reasons can be addressed: the Publish panel of that exact version (T10).
+              // Where its reasons can be addressed: the Publish panel of that exact version (T10); a project's Checks (A5).
+              if (!isSample) return openWhere(composition, version, "checks");
               persist({ ...prefs, composition, version, scenario: null, state: null, panel: "inspector", opened: "editor" });
               setLeftView("compositions");
               setTab("publish");
               setDestination("library");
               setOpen(layout === "wide" ? { library: true, inspector: true } : { library: false, inspector: true });
             }}
-            test={(composition, version) => {
-              const v = ready.loaded.library.get(composition, version);
-              if (v) void testInPlayground(v);
-            }}
+            test={
+              isSample
+                ? (composition, version) => {
+                    const v = ready.loaded.library.get(composition, version);
+                    if (v) void testInPlayground(v);
+                  }
+                : undefined
+            }
             pictures={{
               version: (composition, version) => ready.loaded.library.get(composition, version),
               facts: (v) => {
@@ -3535,7 +3683,22 @@ export function LibraryWorkspace({
               reference: binding.referenceId,
             }}
             page={connectedOn && connection && cstate ? undefined : { protocol: protocolControl("A2UI") }}
+            project={
+              isSample
+                ? undefined
+                : {
+                    tryIt: (ref) => {
+                      setSimulationFrom(`${ref.composition}-${ref.version}`);
+                      setSimulating(ref);
+                      window.scrollTo(0, 0);
+                    },
+                    go: openWhere,
+                    back: () => go("library"),
+                    returnTo: simulationFrom,
+                  }
+            }
           />
+          )}
           </DeviceEvaluation>
         </section>
         <div className="cl-sr" aria-live="polite">
@@ -3644,7 +3807,19 @@ export function LibraryWorkspace({
             ))
           }
           open={openFromGallery}
-          newButton={newButton("gallery")}
+          newButton={
+            isSample ? (
+              newButton("gallery")
+            ) : (
+              <>
+                {/* A5: a project's Agents, beside New composition (A5.md, decision D1). */}
+                <button className="sh-btn" onClick={openAgents} data-testid="project-agents-open">
+                  Agents on this device
+                </button>
+                {newButton("gallery")}
+              </>
+            )
+          }
           heading="All compositions"
           intro={
             isSample
@@ -4619,6 +4794,12 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl-eligibility { display: grid; gap: 6px; padding: 10px 12px; margin: 8px 0; border: 1px solid var(--line); border-left: 3px solid var(--warn, #c9a35a); border-radius: 4px; }
 .cl-eligibility--ok { border-left-color: var(--green-deep); }
 .cl-eligibility__headline { margin: 0; font-size: 14px; color: var(--fg-body); }
+/* A5: the distinctions a project's eligibility line keeps apart, one to a row, each label above its words (the inspector
+   is a narrow column at every width). Two classes, so .cl-kv's two columns, later in this sheet, do not apply. */
+.cl-kv.cl-distinctions { grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 2px 0 0; font-size: 13px; }
+.cl-kv.cl-distinctions > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; min-width: 0; }
+.cl-kv.cl-distinctions dt { font-weight: 600; }
+.cl-agents-open { justify-self: start; margin: 2px 0 6px; font-size: 13px; }
 .cl-tech summary { cursor: pointer; font-size: 13px; color: var(--fg-dim); }
 .cl-flow__evidence { display: block; margin-top: 4px; font-size: 13px; }
 .cl-promo__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }

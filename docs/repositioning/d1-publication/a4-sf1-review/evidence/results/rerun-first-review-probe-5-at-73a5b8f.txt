@@ -1,0 +1,5 @@
+PASS A.bool.string: {"ok":false,"reason":"the example value does not fit the field: $.flagB: expected a boolean"}
+PASS A.bool.number: {"ok":false,"reason":"the example value does not fit the field: $.flagB: expected a boolean"}
+PASS A.bool.null: {"ok":false,"reason":"the example value does not fit the field: $.flagB: expected a boolean"}
+PASS A.bool.true: {"ok":true}
+PASS A.bool.false: {"ok":true}

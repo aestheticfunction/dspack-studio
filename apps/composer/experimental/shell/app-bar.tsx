@@ -98,7 +98,11 @@ export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExp
   }, [place]);
   const current = (id: string) => (view === id ? ("page" as const) : undefined);
   const link = (d: BarDestination) => (
-    <button key={d.id} className="ab__link" aria-current={d.current ? "page" : undefined} onClick={() => onNavigate(d.to)} data-testid={`nav-${d.id}`}>
+    <button key={d.id} className="ab__link" aria-current={d.current ? "page" : undefined} onClick={() => {
+          // A5: which place was pressed, even the one already shown, so a view inside it (a project's Agents) can return to its start.
+          document.dispatchEvent(new CustomEvent("ab:place", { detail: d.to }));
+          onNavigate(d.to);
+        }} data-testid={`nav-${d.id}`}>
       {d.label}
     </button>
   );

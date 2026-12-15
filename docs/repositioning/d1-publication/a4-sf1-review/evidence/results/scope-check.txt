@@ -1,0 +1,65 @@
+Scope check: files changed 53ac540..73a5b8f (SF1 pass) and 3f1bc85..73a5b8f (whole A4) on protected surfaces
+
+== 53ac540..73a5b8f, all files ==
+ .../shots/cq1b-02-canvas-and-applied-0.9.1.png     |  Bin 0 -> 371462 bytes
+ .../shots/cq1b-02-canvas-and-applied-1.0.png       |  Bin 0 -> 371954 bytes
+ .../evidence/shots/cq1b-03-checks-0.9.1.png        |  Bin 0 -> 196680 bytes
+ .../evidence/shots/cq1b-04-value-given-0.9.1.png   |  Bin 0 -> 321755 bytes
+ .../evidence/shots/cq1c-01-shadcn-canvas-0.9.1.png |  Bin 0 -> 412415 bytes
+ .../evidence/shots/cq1c-01-shadcn-canvas-1.0.png   |  Bin 0 -> 412873 bytes
+ .../evidence/shots/cq2-01-row-refused-0.9.1.png    |  Bin 0 -> 115924 bytes
+ .../evidence/shots/cq2-02-dialog-refused-0.9.1.png |  Bin 0 -> 40548 bytes
+ .../shots/cq3-01-inspector-words-0.9.1.png         |  Bin 0 -> 143481 bytes
+ .../shots/cq3-02-removal-refusal-0.9.1.png         |  Bin 0 -> 171742 bytes
+ .../evidence/shots/cq3-03-restored-0.9.1.png       |  Bin 0 -> 264089 bytes
+ .../evidence/shots/cq3-03-restored-1.0.png         |  Bin 0 -> 264546 bytes
+ .../shots/cq4-01-dialog-unfinished-0.9.1.png       |  Bin 0 -> 116801 bytes
+ .../evidence/shots/cq4-02-after-approval-0.9.1.png |  Bin 0 -> 317001 bytes
+ .../evidence/shots/cq5-360-01-hint-0.9.1.png       |  Bin 0 -> 147133 bytes
+ .../evidence/shots/cq5-390-01-hint-0.9.1.png       |  Bin 0 -> 157426 bytes
+ .../shots/cq5b-360-01-focus-and-hint-0.9.1.png     |  Bin 0 -> 149651 bytes
+ .../shots/cq5b-390-01-focus-and-hint-0.9.1.png     |  Bin 0 -> 170015 bytes
+ .../evidence/shots/cq6-02-approve-dialog-0.9.1.png |  Bin 0 -> 98782 bytes
+ ...b-01-details-line-beside-drawn-canvas-0.9.1.png |  Bin 0 -> 368300 bytes
+ ...q6b-01-details-line-beside-drawn-canvas-1.0.png |  Bin 0 -> 368229 bytes
+ docs/repositioning/d1-publication/functional/A4.md |  204 +-
+ .../d1-publication/functional/ROADMAP.md           |   41 +-
+ .../sf1/after/sf1-01-one-slot-refused.png          |  Bin 0 -> 416955 bytes
+ .../sf1/after/sf1-02-no-slots-drawn.png            |  Bin 0 -> 354128 bytes
+ .../sf1/after/sf1-03-slot-without-venue-named.png  |  Bin 0 -> 417235 bytes
+ .../a4-evidence/sf1/after/sf1-04-venue-given.png   |  Bin 0 -> 380298 bytes
+ .../sf1/before/sf1-01-one-slot-refused.png         |  Bin 0 -> 413487 bytes
+ .../sf1/before/sf1-02-no-slots-drawn.png           |  Bin 0 -> 365972 bytes
+ .../a4-evidence/sf1/failing-first-browser.txt      |   64 +
+ .../a4-evidence/sf1/failing-first-workspace.txt    |   53 +
+ .../sf1/first-review-probes-after-sf1.txt          |   11 +
+ .../review-probe-after-sf1-new-guidance-words.txt  |  161 ++
+ .../a4-evidence/sf1/review-probe-after-sf1.txt     |  161 ++
+ .../a4-evidence/sf1/review-probe-at-53ac540.txt    |  161 ++
+ .../sf1/reviewer-trial-guard-against-sf1-tests.txt |   13 +
+ docs/repositioning/d1-publication/v5/CONVERSION.md |    2 +-
+ e2e/composer-a4-data-fields.spec.ts                |   81 +-
+ .../composer-core/src/compositions/conversion.ts   |    7 +-
+ 89 files changed, 8099 insertions(+), 34 deletions(-)
+
+== 53ac540..73a5b8f on protected paths (empty = unchanged) ==
+(end)
+== 3f1bc85..73a5b8f on protected paths (empty = unchanged) ==
+(end)
+
+== runtime version constant at 73a5b8f ==
+packages/composer-core/src/compositions/governance.ts:56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+
+== SF1 code diff touches only these files ==
+apps/composer/experimental/workspace/conversion.ts
+apps/composer/experimental/workspace/data-fields.test.ts
+apps/composer/experimental/workspace/template-editing.ts
+docs/repositioning/d1-publication/a4-corrections-review/evidence/probes/a4-corr-probe-1.test.ts
+docs/repositioning/d1-publication/a4-corrections-review/evidence/qa/a4-corr-qa.spec.ts
+docs/repositioning/d1-publication/a4-corrections-review/evidence/qa/a4-corr-qa2.spec.ts
+docs/repositioning/d1-publication/a4-corrections-review/evidence/qa/a4-corr-qa3.spec.ts
+docs/repositioning/d1-publication/a4-corrections-review/evidence/qa/playwright.a4-corr.config.ts
+docs/repositioning/d1-publication/a4-corrections-review/evidence/qa/playwright.a4-corr2.config.ts
+docs/repositioning/d1-publication/a4-corrections-review/evidence/qa/playwright.a4-corr3.config.ts
+e2e/composer-a4-data-fields.spec.ts
+packages/composer-core/src/compositions/conversion.ts

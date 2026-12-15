@@ -1,0 +1,13 @@
+S1n: natural timing, no gate: Show it on A then at once choose B, under 6x CPU slowdown, ten times [0.9.1] passed
+round 1 (sign-up -> open-slots) settled: {"chosen":"open-slots-1","surface":"Open slots Tuesday 10:00 2 left Wednesda","stale":false}
+round 2 (open-slots -> sign-up) settled: {"chosen":"sign-up-1","surface":"Create your account Name and email is al","stale":false}
+round 3 (sign-up -> open-slots) settled: {"chosen":"open-slots-1","surface":"Open slots Tuesday 10:00 2 left Wednesda","stale":false}
+round 4 (open-slots -> sign-up) settled: {"chosen":"sign-up-1","surface":"Create your account Name and email is al","stale":false}
+round 5 (sign-up -> open-slots) settled: {"chosen":"open-slots-1","surface":"Open slots Tuesday 10:00 2 left Wednesda","stale":false}
+round 6 (open-slots -> sign-up) settled: {"chosen":"sign-up-1","surface":"Create your account Name and email is al","stale":false}
+round 7 (sign-up -> open-slots) settled: {"chosen":"open-slots-1","surface":"Open slots Tuesday 10:00 2 left Wednesda","stale":false}
+round 8 (open-slots -> sign-up) settled: {"chosen":"sign-up-1","surface":"Create your account Name and email is al","stale":false}
+round 9 (sign-up -> open-slots) settled: {"chosen":"open-slots-1","surface":"Open slots Tuesday 10:00 2 left Wednesda","stale":false}
+round 10 (open-slots -> sign-up) settled: {"chosen":"sign-up-1","surface":"Create your account Name and email is al","stale":false}
+settled rounds showing another composition's surface: 0
+transient moments a surface did not belong to the chosen composition: []

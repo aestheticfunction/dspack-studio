@@ -1,0 +1,17 @@
+Default-artifact isolation at 73a5b8f (built by the reviewer: pnpm build; pnpm build:experimental)
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 112 markers
+
+marker "draws that text without a value": default out/ files=0 ; out-experimental/ files=1
+marker "draws this text without a value": default out/ files=0 ; out-experimental/ files=1
+marker "A use that draws": default out/ files=0 ; out-experimental/ files=1
+marker "gives no value for": default out/ files=0 ; out-experimental/ files=1
+marker "missingValueOf": default out/ files=0 ; out-experimental/ files=0
+marker "conversion-approval": default out/ files=0 ; out-experimental/ files=0
+marker "refusal-missing-value": default out/ files=0 ; out-experimental/ files=1
+marker "Left for you to author": default out/ files=0 ; out-experimental/ files=2
+marker "A use that gives none": default out/ files=0 ; out-experimental/ files=0
+marker "Stop repeating": default out/ files=0 ; out-experimental/ files=0
+marker "approve-unfinished-field": default out/ files=0 ; out-experimental/ files=1
+
+file counts: out=30 out-experimental=59

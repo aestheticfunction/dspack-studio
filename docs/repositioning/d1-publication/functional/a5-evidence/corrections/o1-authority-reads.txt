@@ -1,0 +1,62 @@
+# A5 corrections, O1: how often the simulation asks the authority, before and after
+# Measured in the page with e2e/a5-gate.ts (authority reads: IndexedDB gets on the store named "authority"; digests:
+# crypto.subtle.digest calls). Same journey both times: two approved Astryx compositions, the simulation open on one.
+
+## Before (the reviewed candidate's build)
+four window resizes (1200, 1440, 1024, 1440 px): 24 authority reads, 216 digests, at A2UI 0.9.1 and 1.0
+  (L11 against the candidate, lifecycle-browser-against-candidate.txt; the review measured the same: C0)
+a restoration in another tab reaching this tab: 11 authority reads, 88 digests at 0.9.1 (calibration run,
+  every parent re-render starting another evaluation)
+one Show it: 1 authority read, 12 digests (the review's C0)
+
+## After (this correction)
+{
+ "0.9.1": {
+  "idle 5 s": {
+   "reads": 0,
+   "digests": 0
+  },
+  "four resizes": {
+   "reads": 0,
+   "digests": 0
+  },
+  "one Show it": {
+   "reads": 1,
+   "digests": 12
+  },
+  "a withdrawal reaching this tab": {
+   "reads": 5,
+   "digests": 34
+  },
+  "a restoration reaching this tab": {
+   "reads": 5,
+   "digests": 34
+  }
+ },
+ "1.0": {
+  "idle 5 s": {
+   "reads": 0,
+   "digests": 0
+  },
+  "four resizes": {
+   "reads": 0,
+   "digests": 0
+  },
+  "one Show it": {
+   "reads": 1,
+   "digests": 12
+  },
+  "a withdrawal reaching this tab": {
+   "reads": 5,
+   "digests": 34
+  },
+  "a restoration reaching this tab": {
+   "reads": 5,
+   "digests": 34
+  }
+ }
+}
+
+The resize pattern is gone (0 and 0); idle stays at 0; a Show it asks as before; a withdrawal or restoration elsewhere
+is still read, once by the workspace's own synchronization and once by the simulation's evaluation (L2, L3, L9 and J4
+show it is still reflected without a reload).

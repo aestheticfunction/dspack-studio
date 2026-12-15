@@ -1,0 +1,46 @@
+== A5 corrections review: identities, second check ==
+Mon Dec 14 20:32:53 UTC 2026
+PR #191: state=open draft=true merged=false head=f89ab9e803169cb0d743a0f7a3bf406a63109391 head_ref=claude/zealous-newton-5ctvpm base=caae8dee134c3c8217b68485177b2aeeeb6dcba2 base_ref=main mergeable_state=clean updated_at=2026-12-14T17:52:42Z
+remote claude/zealous-newton-5ctvpm: f89ab9e803169cb0d743a0f7a3bf406a63109391
+remote main: caae8dee134c3c8217b68485177b2aeeeb6dcba2 (expected caae8dee134c3c8217b68485177b2aeeeb6dcba2)
+remote review branch claude/zealous-cori-db01w0: be412f13d6d33670e839f60cffcad717b6657ca6 (expected be412f13d6d33670e839f60cffcad717b6657ca6 before this commit)
+f89ab9e resolves to: f89ab9e803169cb0d743a0f7a3bf406a63109391
+69b5c18 resolves to: 69b5c1885c88b0f4abb3588cd827c07508cb78b6; ancestor of f89ab9e: yes
+merge-base(origin/main, f89ab9e): caae8dee134c3c8217b68485177b2aeeeb6dcba2
+CI run 49341844031: head_sha=f89ab9e803169cb0d743a0f7a3bf406a63109391 event=pull_request status=completed conclusion=success attempt=1
+  job 151838994085 test: success
+  job 151838994465 protocol-p0: success
+  job 151838997110 production-hosted-ai-off: skipped
+Runs for the head:
+  run 49341844031 ci pull_request attempt=1 completed/success
+Toolchain declared at f89ab9e (emitter, generator):
+  apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+  apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/a2ui-ingest/package.json:5:  "description": "Generic A2UI catalog ingestion: turns an emitted A2UI catalog JSON plus a visual registry into a renderable Catalog. Extracted from dspack-emit's demo; names no components. All @a2ui/* imports in dspack-studio are confined to this package and @dspack-studio/astryx-renderers.",
+  packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+pnpm-lock.yaml diff caae8de..f89ab9e: 0 lines; packages/: 0 lines
+a5-review tree at be412f1 / f89ab9e: a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4 / a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4
+a5-review tree in this checkout's HEAD: a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4; working-tree diff: 0 lines
+  a3-review tree at HEAD: 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151; working-tree diff: 0 lines
+  a3-corrections-review tree at HEAD: 1f7c494302ca4e169a7b78a9ae94f953b265e295; working-tree diff: 0 lines
+  a4-review tree at HEAD: c1a85074fe737c318ade60fd98d0044619e191b2; working-tree diff: 0 lines
+  a4-corrections-review tree at HEAD: 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac; working-tree diff: 0 lines
+  '@aestheticfunction/dspack-emit@0.10.0':
+  '@aestheticfunction/dspack-emit@0.7.0':
+  '@aestheticfunction/dspack-gen@0.6.0':
+  '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+  '@aestheticfunction/dspack-gen@0.7.1':
+  '@aestheticfunction/dspack-gen@0.7.1(zod@3.25.76)':
+  '@aestheticfunction/dspack-gen@0.7.1(zod@4.4.3)':
+Note: the older entries are an aliased dependency, dspack-gen-theme = npm:@aestheticfunction/dspack-gen@0.6.0 (importer  apps/composer:), whose own dependency is dspack-emit 0.7.0. They were present at caae8de too, where the same lines appear 6 times, and the lockfile is unchanged since then (0 lines). The declared and resolved emitter and generator are 0.10.0 and 0.7.1.

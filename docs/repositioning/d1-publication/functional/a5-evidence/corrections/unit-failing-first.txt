@@ -1,0 +1,430 @@
+# A5 corrections, failing first: unit tests before the implementation
+# simulation-lifecycle.test.ts against the stub module (every method throws): 16 of 16 fail at the stub. These are
+# stub failures; the same orderings are reproduced as real behavioural failures in the browser (see
+# lifecycle-browser-against-candidate.txt). The fixtures (a real project, approvals, checks, hosts) load and approve
+# before each test reaches the stub.
+# project-agents.test.ts: 5 fail. Real behavioural failures of the candidate's code: S4 (the private-value path's
+# sentence) and S6 (parameters listed as data an agent supplies). Stub failures (empty constants): S3, S6's step-3
+# words, S2's words. The candidate's other 18 tests pass.
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/workspace/simulation-lifecycle.test.ts (16 tests | 16 failed) 3475ms
+   × A5 corrections: a newer selection is never given an older result (B1) > 1. A's showing completes after B was chosen and drawn: it is set aside; B's surface, words and announcement stay 465ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: a newer selection is never given an older result (B1) > 2. A's showing completes after B was authorized but before B was drawn: set aside, and B's pending showing is still pending 323ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: a newer selection is never given an older result (B1) > 5. an older evaluation completing after a newer one changes nothing: the newer refusal and its reason stay (finding S1) 229ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: a newer selection is never given an older result (B1) > 11. arrowing quickly to B and back to A: B's late answers change nothing, and A is shown once more for its new choosing 241ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: a withdrawal is never undone by an earlier request (B2) > 3. a showing authorized before a withdrawal and delivered after it is never drawn; the refusal stays 241ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: a withdrawal is never undone by an earlier request (B2) > 4. withdrawn and restored while a showing is pending: the earlier result is not revived, and the restoration still needs a re-check here 212ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: a withdrawal is never undone by an earlier request (B2) > an authority change while a showing is pending sets that showing aside, says so, and lets it be shown again 236ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: failures end, are said, and can be retried (finding S2) > 6. the authority cannot be read while checking: its standing is unknown, nothing is drawn, and checking again recovers 172ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: failures end, are said, and can be retried (finding S2) > 7. the authority cannot be read while showing: the showing ends, the earlier surface is not left as if its standing were known, and retrying recovers 158ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: failures end, are said, and can be retried (finding S2) > 8. an older showing's failure delivered during a newer, successful showing changes nothing 150ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: failures end, are said, and can be retried (finding S2) > 9. an older showing delivered while a newer one is pending leaves the newer one pending 158ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: what is drawn keeps its own reference, definition and data > 10. data changed while its showing is pending: the surface is the earlier data's, said to be, and a press on it says so 181ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: what is drawn keeps its own reference, definition and data > an action is explained against the drawn surface's own definition, only while it may be shown 189ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: what is drawn keeps its own reference, definition and data > 12. leaving while a showing is pending: nothing is delivered to the closed simulation 179ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: what is drawn keeps its own reference, definition and data > 13. a new simulation (an A2UI switch remounts it) is untouched by the earlier one's pending work 175ms
+     → A5 corrections stub: subscribe
+   × A5 corrections: what is drawn keeps its own reference, definition and data > 17 (O1). the lifecycle asks the authority only when chosen, revised or retried: no evaluation of its own otherwise 163ms
+     → A5 corrections stub: subscribe
+ ❯ experimental/workspace/project-agents.test.ts (23 tests | 5 failed) 5046ms
+   ✓ A5: the simulation's fixed words > names itself an agent simulation on this device that sends nothing, and says the designer chooses (PROJECT-AGENTS 3.3) 2ms
+   × A5: where each reason is addressed > a reason the project can address opens where it is addressed; one it cannot has no path, and says so 14ms
+     → expected 'Nothing in this project changes this:…' to be 'Nothing in this project makes this ve…' // Object.is equality
+   ✓ A5: where each reason is addressed > a card's one way forward is the first reason with a place; none when no reason has one 1ms
+   × A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S3: a consequential action is described without claiming a confirmation or a commitment 2ms
+     → expected '' to be 'Consequential: an agent cannot commit…' // Object.is equality
+   × A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S6: parameters are said apart from the data an agent supplies; the machine-readable description is left as discovery gives it 3ms
+     → expected [ 'title', 'headline' ] to deeply equal [ 'headline' ]
+   × A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S6: step 3 says the form knows the full definition, and that its examples are the designer's own 1ms
+     → expected '' to be 'This form uses your full composition …' // Object.is equality
+   × A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S2: an operational failure is said as one, never as a withdrawal or a refusal; a set-aside showing and a press on earlier data are said 1ms
+     → expected '' to match /not a withdrawal or a refusal/
+   ✓ A5: a card's purpose line > is the purpose, unless it only repeats the name 2ms
+   ✓ A5: what an agent finds, in words > says the agent-facing description and nothing more: kinds, required, states and actions; no example values  724ms
+   ✓ A5: what an agent finds, in words > an action by name, what it sends and whether it is consequential; a private input by name and kind, never a value 1ms
+   ✓ A5: filling it with the composition's own examples > offers every example of the composition, and names one expected to be refused 1ms
+   ✓ A5: filling it with the composition's own examples > valid declared data has no issue; data that does not fit is said in the data checks' own words 2ms
+   ✓ A5: a refusal, in the Library's words > data that does not fit, a text that needs a missing optional value, a design rule, and a reference no longer usable 1ms
+   ✓ A5: what an action would send > says the action and what it carries; a private value is replaced before anything is said 1ms
+   ✓ A5: what an action would send > a consequential action says a composition alone cannot commit it 0ms
+   ✓ A5: where it came from is the designer's own note > names the screen and the day, and says agents are not told it 0ms
+   ✓ A5: an own project's discovery > Astryx: a draft is excluded for being a draft; once approved at the A2UI version in use, the exact version is eligible  1020ms
+   ✓ A5: an own project's discovery > shadcn/ui: the same, with its own binding; an unused data field is not a reason  498ms
+   ✓ A5: an own project's discovery > an approval at A2UI 0.9.1 does not make it eligible at 1.0, and the other way round (wrong-protocol approval)  1103ms
+   ✓ A5: an own project's discovery > several eligible compositions are all listed; another project's are not, even on the same device  537ms
+   ✓ A5: an own project's discovery > a withdrawal is reflected on the next evaluation; the exact reference is refused, and no other version is used  375ms
+   ✓ A5: resolving an exact version with declared data, through the governed host > valid data is drawn; a populated and an empty list both draw; nothing about the approvals or the definitions changes  354ms
+   ✓ A5: resolving an exact version with declared data, through the governed host > schema-valid data that the expander cannot draw, and data that does not fit, are refused with their stage  399ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5: where each reason is addressed > a reason the project can address opens where it is addressed; one it cannot has no path, and says so
+AssertionError: expected 'Nothing in this project changes this:…' to be 'Nothing in this project makes this ve…' // Object.is equality
+
+Expected: "Nothing in this project makes this version available to an authority’s agents. The authority does not offer compositions that request private values."
+Received: "Nothing in this project changes this: agents are never offered a screen that asks for a private value."
+
+ ❯ experimental/workspace/project-agents.test.ts:186:24
+    184|     expect(priv.place).toBeNull();
+    185|     // A5 corrections (S4): device-local simulation and an authority's…
+    186|     expect(priv.words).toBe("Nothing in this project makes this versio…
+       |                        ^
+    187|     expect(priv.words).not.toMatch(/mask|hide|never offered a screen/i…
+    188|     expect(reasonPath(r("authority"), "approved").place).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S3: a consequential action is described without claiming a confirmation or a commitment
+AssertionError: expected '' to be 'Consequential: an agent cannot commit…' // Object.is equality
+
+- Expected
++ Received
+
+- Consequential: an agent cannot commit this from a composition alone.
+
+ ❯ experimental/workspace/project-agents.test.ts:199:37
+    197| describe("A5 corrections: what the simulation says about consequence, …
+    198|   it("S3: a consequential action is described without claiming a confi…
+    199|     expect(CONSEQUENTIAL_DESCRIBED).toBe("Consequential: an agent cann…
+       |                                     ^
+    200|     expect(CONSEQUENTIAL_DESCRIBED).not.toMatch(/asks for confirmation…
+    201|     // The press note's words are kept as they were (PROJECT-AGENTS 3.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S6: parameters are said apart from the data an agent supplies; the machine-readable description is left as discovery gives it
+AssertionError: expected [ 'title', 'headline' ] to deeply equal [ 'headline' ]
+
+- Expected
++ Received
+
+  [
++   "title",
+    "headline",
+  ]
+
+ ❯ experimental/workspace/project-agents.test.ts:220:43
+    218|     } as never;
+    219|     const words = describedInWords(d, ["title"]);
+    220|     expect(words.data.map((f) => f.name)).toEqual(["headline"]);
+       |                                           ^
+    221|     expect(words.parameters).toEqual([{ name: "title", label: "Title",…
+    222|     // Without parameters, nothing is moved.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S6: step 3 says the form knows the full definition, and that its examples are the designer's own
+AssertionError: expected '' to be 'This form uses your full composition …' // Object.is equality
+
+- Expected
++ Received
+
+- This form uses your full composition definition, including item fields and value limits. An agent currently receives a more limited description, shown in step 1.
+
+ ❯ experimental/workspace/project-agents.test.ts:231:29
+    229| 
+    230|   it("S6: step 3 says the form knows the full definition, and that its…
+    231|     expect(FORM_KNOWS_MORE).toBe("This form uses your full composition…
+       |                             ^
+    232|     expect(EXAMPLES_ARE_YOURS).toMatch(/your composition’s own example…
+    233|     expect(EXAMPLES_ARE_YOURS).toMatch(/not part of what an agent rece…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  experimental/workspace/project-agents.test.ts > A5 corrections: what the simulation says about consequence, parameters and what an agent is told (S3, S6, S2) > S2: an operational failure is said as one, never as a withdrawal or a refusal; a set-aside showing and a press on earlier data are said
+AssertionError: expected '' to match /not a withdrawal or a refusal/
+
+- Expected: 
+/not a withdrawal or a refusal/
+
++ Received: 
+""
+
+ ❯ experimental/workspace/project-agents.test.ts:237:30
+    235| 
+    236|   it("S2: an operational failure is said as one, never as a withdrawal…
+    237|     expect(NOT_A_WITHDRAWAL).toMatch(/not a withdrawal or a refusal/);
+       |                              ^
+    238|     expect(UNREADABLE_CHECKING).toMatch(/approvals could not be read/);
+    239|     expect(UNREADABLE_SHOWING).toMatch(/could not be read/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: a newer selection is never given an older result (B1) > 1. A's showing completes after B was chosen and drawn: it is set aside; B's surface, words and announcement stay
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:195:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: a newer selection is never given an older result (B1) > 2. A's showing completes after B was authorized but before B was drawn: set aside, and B's pending showing is still pending
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:216:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: a newer selection is never given an older result (B1) > 5. an older evaluation completing after a newer one changes nothing: the newer refusal and its reason stay (finding S1)
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:235:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: a newer selection is never given an older result (B1) > 11. arrowing quickly to B and back to A: B's late answers change nothing, and A is shown once more for its new choosing
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:256:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: a withdrawal is never undone by an earlier request (B2) > 3. a showing authorized before a withdrawal and delivered after it is never drawn; the refusal stays
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:277:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: a withdrawal is never undone by an earlier request (B2) > 4. withdrawn and restored while a showing is pending: the earlier result is not revived, and the restoration still needs a re-check here
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:297:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: a withdrawal is never undone by an earlier request (B2) > an authority change while a showing is pending sets that showing aside, says so, and lets it be shown again
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:316:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: failures end, are said, and can be retried (finding S2) > 6. the authority cannot be read while checking: its standing is unknown, nothing is drawn, and checking again recovers
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:336:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: failures end, are said, and can be retried (finding S2) > 7. the authority cannot be read while showing: the showing ends, the earlier surface is not left as if its standing were known, and retrying recovers
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:350:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: failures end, are said, and can be retried (finding S2) > 8. an older showing's failure delivered during a newer, successful showing changes nothing
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:367:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: failures end, are said, and can be retried (finding S2) > 9. an older showing delivered while a newer one is pending leaves the newer one pending
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:383:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: what is drawn keeps its own reference, definition and data > 10. data changed while its showing is pending: the surface is the earlier data's, said to be, and a press on it says so
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:400:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: what is drawn keeps its own reference, definition and data > an action is explained against the drawn surface's own definition, only while it may be shown
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:414:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: what is drawn keeps its own reference, definition and data > 12. leaving while a showing is pending: nothing is delivered to the closed simulation
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:423:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: what is drawn keeps its own reference, definition and data > 13. a new simulation (an A2UI switch remounts it) is untouched by the earlier one's pending work
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:440:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/21]⎯
+
+ FAIL  experimental/workspace/simulation-lifecycle.test.ts > A5 corrections: what is drawn keeps its own reference, definition and data > 17 (O1). the lifecycle asks the authority only when chosen, revised or retried: no evaluation of its own otherwise
+Error: A5 corrections stub: subscribe
+ ❯ stub experimental/workspace/simulation-lifecycle.ts:55:9
+     53| 
+     54| const stub = (what: string): never => {
+     55|   throw new Error(`A5 corrections stub: ${what}`);
+       |         ^
+     56| };
+     57| 
+ ❯ SimulationLifecycle.subscribe experimental/workspace/simulation-lifecycle.ts:68:56
+ ❯ lifecycle experimental/workspace/simulation-lifecycle.test.ts:169:8
+ ❯ opened experimental/workspace/simulation-lifecycle.test.ts:185:16
+ ❯ experimental/workspace/simulation-lifecycle.test.ts:455:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/21]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  21 failed | 18 passed (39)
+   Start at  15:09:55
+   Duration  6.53s (transform 926ms, setup 0ms, collect 2.38s, tests 8.52s, environment 0ms, prepare 145ms)
+

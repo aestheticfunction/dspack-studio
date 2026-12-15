@@ -1,0 +1,355 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/061037598912/scratchpad/wt-cand/apps/composer
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > a list's item fields, constraints and limits: declared, described, said, drawn and accepted
+
+### approval issues (expect none)
+[]
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > a list's item fields, constraints and limits: declared, described, said, drawn and accepted
+
+### eligible
+[
+  "rich-slots@1"
+]
+
+### 1. designer-authored definition: data
+[
+  {
+    "name": "heading",
+    "type": "string",
+    "required": true,
+    "minLength": 1,
+    "maxLength": 80,
+    "description": "Shown at the top"
+  },
+  {
+    "name": "seatsLeft",
+    "type": "integer",
+    "required": true,
+    "minimum": 0,
+    "maximum": 99
+  },
+  {
+    "name": "remote",
+    "type": "boolean"
+  },
+  {
+    "name": "slots",
+    "type": "array",
+    "required": true,
+    "maxItems": 3,
+    "items": {
+      "type": "object",
+      "props": [
+        {
+          "name": "time",
+          "type": "string",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 20
+        },
+        {
+          "name": "seats",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        }
+      ]
+    }
+  },
+  {
+    "name": "venue",
+    "type": "string",
+    "maxLength": 40
+  }
+]
+
+### 2. discovery's machine-readable description (what an agent receives): data
+[
+  {
+    "name": "heading",
+    "type": "string",
+    "required": true,
+    "description": "Shown at the top"
+  },
+  {
+    "name": "seatsLeft",
+    "type": "integer",
+    "required": true
+  },
+  {
+    "name": "remote",
+    "type": "boolean",
+    "required": false
+  },
+  {
+    "name": "slots",
+    "type": "array",
+    "required": true
+  },
+  {
+    "name": "venue",
+    "type": "string",
+    "required": false
+  }
+]
+
+### 3. the simulation's words (describedInWords): data
+[
+  {
+    "name": "heading",
+    "label": "Heading",
+    "kind": "Text",
+    "required": true,
+    "description": "Shown at the top"
+  },
+  {
+    "name": "seatsLeft",
+    "label": "Seats left",
+    "kind": "Number",
+    "required": true
+  },
+  {
+    "name": "remote",
+    "label": "Remote",
+    "kind": "True or false",
+    "required": false
+  },
+  {
+    "name": "slots",
+    "label": "Slots",
+    "kind": "List of items",
+    "required": true
+  },
+  {
+    "name": "venue",
+    "label": "Venue",
+    "kind": "Text",
+    "required": false
+  }
+]
+
+### presence in what an agent receives
+{
+  "scalar type (string/integer/boolean/array)": "heading:string, seatsLeft:integer, remote:boolean, slots:array, venue:string",
+  "required / optional": "heading:true, seatsLeft:true, remote:false, slots:true, venue:false",
+  "minLength/maxLength (heading 1..80)": false,
+  "minimum/maximum (seatsLeft 0..99)": false,
+  "list limit maxItems (slots 3)": false,
+  "list item field names (time, seats)": false,
+  "list item types / requiredness": false,
+  "description text (heading)": true,
+  "examples (not asked)": false
+}
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > a list's item fields, constraints and limits: declared, described, said, drawn and accepted
+
+### with examples asked for (local evaluation only): examples
+[
+  {
+    "id": "two",
+    "title": "Two slots",
+    "data": {
+      "heading": "Open slots",
+      "seatsLeft": 4,
+      "slots": [
+        {
+          "time": "Tue 10:00",
+          "seats": 2
+        },
+        {
+          "time": "Fri 09:30"
+        }
+      ]
+    }
+  }
+]
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > a list's item fields, constraints and limits: declared, described, said, drawn and accepted
+
+### 5. governed host acceptance (resolve) and the data checks' words
+[
+  {
+    "case": "valid, two items",
+    "host": "drawn",
+    "dataChecks": []
+  },
+  {
+    "case": "item without its required time",
+    "host": "refused (data): $.slots.0.time: required",
+    "dataChecks": [
+      "Slots, item 1, time: is required"
+    ]
+  },
+  {
+    "case": "item seats 0 (below its minimum 1)",
+    "host": "refused (data): $.slots.0.seats: below 1",
+    "dataChecks": [
+      "Slots, item 1, seats: must be at least 1"
+    ]
+  },
+  {
+    "case": "item with an undeclared field",
+    "host": "refused (data): $.slots.0.room: 'room' is not declared",
+    "dataChecks": [
+      "Slots, item 1, room: “room” is not one of this composition's fields"
+    ]
+  },
+  {
+    "case": "four items (above maxItems 3)",
+    "host": "refused (data): $.slots: more than 3 items",
+    "dataChecks": [
+      "Slots: allows at most 3 items"
+    ]
+  },
+  {
+    "case": "item as a plain string",
+    "host": "refused (data): $.slots.0: expected an object",
+    "dataChecks": [
+      "Slots, item 1: expected an object"
+    ]
+  },
+  {
+    "case": "seatsLeft 100 (above maximum 99)",
+    "host": "refused (data): $.seatsLeft: above 99",
+    "dataChecks": [
+      "Seats left: must be at most 99"
+    ]
+  },
+  {
+    "case": "heading of 81 characters",
+    "host": "refused (data): $.heading: longer than 80",
+    "dataChecks": [
+      "Heading: is longer than 80 characters"
+    ]
+  }
+]
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > parameters: what an agent is told, what the simulation says, and what resolve() lets an agent pass
+
+### approval issues
+[
+  "param-required: run the checks on this exact draft first; approval needs a passing check of the current version"
+]
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > parameters: what an agent is told, what the simulation says, and what resolve() lets an agent pass
+
+### eligible
+[
+  "param-optional@1"
+]
+
+### excluded
+[
+  {
+    "ref": "param-required@1",
+    "reasons": [
+      {
+        "kind": "status",
+        "text": "Only an approved version can be used by agents; this is a draft."
+      }
+    ]
+  }
+]
+
+### param-optional: definition parameters / data
+{
+  "parameters": [
+    {
+      "name": "title",
+      "type": "string",
+      "maxLength": 60
+    }
+  ],
+  "data": [
+    {
+      "name": "body",
+      "type": "string",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 80
+    }
+  ]
+}
+
+### param-optional: agent-facing data (parameters merged in)
+[
+  {
+    "name": "title",
+    "type": "string",
+    "required": false
+  },
+  {
+    "name": "body",
+    "type": "string",
+    "required": true
+  }
+]
+
+### param-optional: the simulation's words, under "Data an agent supplies"
+[
+  {
+    "name": "title",
+    "label": "Title",
+    "kind": "Text",
+    "required": false
+  },
+  {
+    "name": "body",
+    "label": "Body",
+    "kind": "Text",
+    "required": true
+  }
+]
+
+### param-optional: the simulation's form draws (definition.data only)
+[
+  "body"
+]
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > parameters: what an agent is told, what the simulation says, and what resolve() lets an agent pass
+
+### param-optional: resolve with the parameter supplied as data
+{
+  "code": "refused",
+  "stage": "data",
+  "reason": "$.title: 'title' is not declared data of param-optional"
+}
+
+### param-optional: resolve without it
+drawn: with its default title
+
+### param-optional: validateInstanceInput(c, {}, {body, title})
+[
+  "$.title: 'title' is not declared data of param-optional"
+]
+
+### param-required: not eligible
+
+
+stdout | experimental/workspace/a5r-contract-probe.test.ts > A5 review R9: the agent-facing contract against the declarations > an action explained against another composition's definition (what the simulation would say if the two were mismatched)
+
+### against its own definition (A)
+{
+  "name": "book",
+  "words": "Pressing “Book a slot” would send “book”, with nothing else.",
+  "context": {},
+  "consequential": true
+}
+
+### against the other composition's definition (B)
+{
+  "name": "book",
+  "words": "Pressing “Book a slot” would send “book”, with nothing else.",
+  "context": {},
+  "consequential": false
+}
+
+ ✓ experimental/workspace/a5r-contract-probe.test.ts (4 tests) 654ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  12:51:32
+   Duration  1.73s (transform 602ms, setup 0ms, collect 885ms, tests 654ms, environment 0ms, prepare 58ms)
+

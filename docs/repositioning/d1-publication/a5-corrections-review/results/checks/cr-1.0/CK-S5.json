@@ -1,0 +1,83 @@
+{
+ "title": "CK-S5: the snapshot is the project's own authority record; a whole simulation leaves it and the project's records unchanged; a real change is detected",
+ "status": "passed",
+ "a2ui": "1.0",
+ "errors": [],
+ "record": {
+  "databases": [
+   "composer.experimental.workspace/authority",
+   "composer.experimental.workspace.project.565c0b6e-823e-4609-837f-8b9d684ebb6d/authority"
+  ],
+  "helperBefore": [
+   [
+    "authorization",
+    {
+     "version": 2,
+     "generation": 0,
+     "withdrawn": [],
+     "history": [],
+     "approvals": [
+      {
+       "composition": "sign-up",
+       "version": 1,
+       "compositionSha256": "c28e9f05ef61e024ab4aba67ad5670f214c0e9c45966eb19a8499a5513ba27f3",
+       "messageVersion": "1.0",
+       "generation": 0,
+       "approvedAt": "2026-12-14T20:01:23.455Z"
+      },
+      {
+       "composition": "open-slots",
+       "version": 1,
+       "compositionSha256": "50ac49a7c676e97290b7e068398fe2135851b15a74a20e75aaa3d20c58681aa7",
+       "messageVersion": "1.0",
+       "generation": 0,
+       "approvedAt": "2026-12-14T20:01:24.158Z"
+      }
+     ]
+    }
+   ]
+  ],
+  "record": {
+   "version": 2,
+   "generation": 0,
+   "withdrawn": [],
+   "history": [],
+   "approvals": [
+    {
+     "composition": "sign-up",
+     "version": 1,
+     "compositionSha256": "c28e9f05ef61e024ab4aba67ad5670f214c0e9c45966eb19a8499a5513ba27f3",
+     "messageVersion": "1.0",
+     "generation": 0,
+     "approvedAt": "2026-12-14T20:01:23.455Z"
+    },
+    {
+     "composition": "open-slots",
+     "version": 1,
+     "compositionSha256": "50ac49a7c676e97290b7e068398fe2135851b15a74a20e75aaa3d20c58681aa7",
+     "messageVersion": "1.0",
+     "generation": 0,
+     "approvedAt": "2026-12-14T20:01:24.158Z"
+    }
+   ]
+  },
+  "unchanged": {
+   "helper": true,
+   "idb": true,
+   "local": true
+  },
+  "afterRealChange": {
+   "equal": false,
+   "generation": [
+    0,
+    1
+   ],
+   "withdrawn": [
+    {
+     "composition": "open-slots",
+     "version": 1
+    }
+   ]
+  }
+ }
+}

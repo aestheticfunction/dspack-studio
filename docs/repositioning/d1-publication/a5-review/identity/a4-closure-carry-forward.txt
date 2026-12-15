@@ -1,0 +1,33 @@
+== A4 closure carry-forward check ==
+Mon Dec 14 12:44:42 UTC 2026
+-- source branch claude/confident-babbage-5so4qr head: 3d76ff199d0b45b81c03b9225737eaf6d77232f8
+3d76ff199d0b45b81c03b9225737eaf6d77232f8 docs(a4): A4 accepted, integrated and closed
+399d9da0414a13d26011ea8e7323ba55d29fe202 docs(a4): production Cloudflare evidence after #190's merge
+10e508c140bc800616bd93c32ba9066786d7508f docs(a4): production evidence after #190's merge (served artifact, smoke, rendering)
+3d94f0045af53e7a99c0c634bed4fc45231f2112 docs(a4): final targeted independent acceptance of SF1 (ACCEPT)
+-- candidate's closure commits:
+519bb1f4f02ae0be560ef04fc103280730a53012 docs(a4): A4 accepted, integrated and closed
+314d15a19d3c9d6a3cfcc6d060cc75cab84e0ec4 docs(a4): production Cloudflare evidence after #190's merge
+5788a37a831475b78d904588f048b1d367219965 docs(a4): production evidence after #190's merge (served artifact, smoke, rendering)
+4c40bdd0ff6701ccc70bae9d92f2f1f16132f38b docs(a4): final targeted independent acceptance of SF1 (ACCEPT)
+-- pairwise patch-id comparison (source -> candidate)
+3d94f00 -> 4c40bdd : 42043b035674a36b41a18fcffdce324b149eac6f 42043b035674a36b41a18fcffdce324b149eac6f SAME
+10e508c -> 5788a37 : 5d795c4fc7e0fca30a40fb2709595258f85431a6 5d795c4fc7e0fca30a40fb2709595258f85431a6 SAME
+399d9da -> 314d15a : f018350bb6a110ee3c9600e1ee513e2021e997d1 f018350bb6a110ee3c9600e1ee513e2021e997d1 SAME
+3d76ff1 -> 519bb1f : 3d3ea65837dc9996a3ba41bebc363134a880b812 3d3ea65837dc9996a3ba41bebc363134a880b812 SAME
+-- trees: 3d76ff1 ba8c902e2de7ae7b9dcf5bd7e95193dc396fb7c0  519bb1f ba8c902e2de7ae7b9dcf5bd7e95193dc396fb7c0
+-- git diff 3d76ff1 519bb1f --stat (expect empty):
+(end)
+-- paths changed caae8de..519bb1f outside docs/ (expect none):
+(end)
+-- stat caae8de..519bb1f:
+ 58 files changed, 7105 insertions(+), 11 deletions(-)
+-- final A4 review e62cd19 folder tree vs candidate:
+e62cd19 a4-sf1-review tree: 74f35c5903841b1da58898a65c9b3bc5c6f90939
+69b5c18 a4-sf1-review tree: 74f35c5903841b1da58898a65c9b3bc5c6f90939
+e62cd19 adds outside its folder: 0
+a4-review: caae8de c1a85074fe737c318ade60fd98d0044619e191b2 69b5c18 c1a85074fe737c318ade60fd98d0044619e191b2
+a4-corrections-review: caae8de 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac 69b5c18 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+a3-review: caae8de 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151 69b5c18 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151
+a3-corrections-review: caae8de 1f7c494302ca4e169a7b78a9ae94f953b265e295 69b5c18 1f7c494302ca4e169a7b78a9ae94f953b265e295
+a4-sf1-review/REVIEW.md sha256 at candidate: 22e0da271b2bcff9e3bae96c2875bb8a53a222a87079b649972d38943a6230af  -

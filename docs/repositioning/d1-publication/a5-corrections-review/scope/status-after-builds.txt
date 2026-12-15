@@ -1,0 +1,1 @@
+git status --short in the scratch worktree at f89ab9e after the default, experimental and local builds: no output (no tracked file changed by building).

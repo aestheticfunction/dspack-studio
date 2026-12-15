@@ -1,0 +1,114 @@
+A5 INDEPENDENT REVIEW: extract of the exact-head CI test job (run 49239619966, job 151482700990), made by the reviewer
+from the job log fetched with gh api (repos/aestheticfunction/dspack-studio/actions/jobs/151482700990/logs).
+The full log (347,778 bytes) is not preserved; its SHA-256 at fetch time:
+  2610f8880548d071ed32c855b62046d226d88b061f136b71e9157bbb62a2237d  log-151482700990.txt
+Line numbers below are lines of that log, with ANSI colour codes removed.
+
+== Job, head and steps (from job-151482700990.json) ==
+name=test conclusion=success head_sha=69b5c1885c88b0f4abb3588cd827c07508cb78b6 run_id=49239619966
+started=2026-12-14T07:57:08Z completed=2026-12-14T08:45:56Z
+  step  1 success  Set up job
+  step  2 success  Run actions/checkout@v4
+  step  3 success  Run pnpm/action-setup@v4
+  step  4 success  Run actions/setup-node@v4
+  step  5 success  Frozen-lockfile install
+  step  6 success  Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces
+  step  7 success  Contract copies match the authoritative dspack main (sync check)
+  step  8 success  Astryx vocabulary drift check (report-only, local CLI)
+  step  9 success  Unit tests
+  step 10 success  Type checks
+  step 11 success  Static export (the deploy artifact)
+  step 12 success  Cache Playwright browsers
+  step 13 success  Install Playwright chromium
+  step 14 success  S3 interop (the independent agent against the local authority)
+  step 15 success  Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)
+  step 16 success  Composer static export (the agent-mode suite's artifact)
+  step 17 success  Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene)
+  step 18 success  Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)
+  step 19 success  Composer experimental export (interface blocks; the beta's artifact, never production's)
+  step 20 success  Playwright (composer experimental — interface blocks behind the build flag)
+  step 21 success  Composer local-only export (the local demonstration's artifact, never deployed)
+  step 22 success  Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+  step 23 success  Playwright (the local demonstration — the connected workspace against the local runner)
+  step 24 success  Playwright (composer experimental and local-only builds against the real local agent)
+  step 25 skipped  Upload Playwright report on failure
+  step 47 success  Post Cache Playwright browsers
+  step 48 success  Post Run actions/setup-node@v4
+  step 49 success  Post Run pnpm/action-setup@v4
+  step 50 success  Post Run actions/checkout@v4
+  step 51 success  Complete job
+
+== Unit summaries (step 9, pnpm test) ==
+442: packages/a2ui-versions test:  Test Files  1 passed (1)
+443: packages/a2ui-versions test:       Tests  2 passed (2)
+466: packages/contracts test:  Test Files  1 passed (1)
+467: packages/contracts test:       Tests  2 passed (2)
+472: packages/agui-bridge test:  Test Files  3 passed (3)
+473: packages/agui-bridge test:       Tests  10 passed (10)
+484: packages/a2ui-ingest test:  Test Files  4 passed (4)
+485: packages/a2ui-ingest test:       Tests  24 passed (24)
+585: packages/composer-core test:  Test Files  54 passed (54)
+586: packages/composer-core test:       Tests  1104 passed (1104)
+611: packages/replay test:  Test Files  6 passed (6)
+612: packages/replay test:       Tests  25 passed (25)
+635: packages/wireframe-renderers test:  Test Files  1 passed (1)
+636: packages/wireframe-renderers test:       Tests  11 passed (11)
+662: packages/shadcn-renderers test:  Test Files  8 passed (8)
+663: packages/shadcn-renderers test:       Tests  107 passed (107)
+1206: packages/worker-runtime test:  Test Files  1 passed (1)
+1207: packages/worker-runtime test:       Tests  19 passed (19)
+1296: packages/block-bench test:  Test Files  20 passed (20)
+1297: packages/block-bench test:       Tests  305 passed (305)
+1395: apps/authority test:  Test Files  41 passed (41)
+1396: apps/authority test:       Tests  421 passed | 3 skipped (424)
+1407: packages/scenarios test:  Test Files  1 passed (1)
+1408: packages/scenarios test:       Tests  5 passed (5)
+1424: packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+1425: packages/shadcn-form-renderers test:       Tests  37 passed (37)
+1437: apps/composer-runner test:  Test Files  4 passed (4)
+1438: apps/composer-runner test:       Tests  35 passed (35)
+1452: apps/web test:  Test Files  1 passed (1)
+1453: apps/web test:       Tests  6 passed (6)
+1499: apps/agent test:  Test Files  4 passed (4)
+1500: apps/agent test:       Tests  66 passed (66)
+1770: apps/composer test:  Test Files  91 passed (91)
+1771: apps/composer test:       Tests  1481 passed (1481)
+2229:  Test Files  1 passed (1)
+2230:       Tests  4 passed (4)
+
+== S3 interop (step 14) and Playwright summaries (steps 15, 17, 18, 20, 23, 24) ==
+1942: ##[group]Run pnpm exec playwright install --with-deps chromium
+2212: ##[group]Run S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+2230:       Tests  4 passed (4)
+2234: ##[group]Run pnpm exec playwright test
+2241: Running 113 tests using 1 worker
+2244:   4 skipped
+2245:   109 passed (1.6m)
+2299: ##[group]Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+2306: Running 120 tests using 2 workers
+2309:   120 passed (1.8m)
+2310: ##[group]Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+2317: Running 90 tests using 1 worker
+2320:   90 passed (3.1m)
+2369: ##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+2376: Running 902 tests using 2 workers
+2396:   5 skipped
+2397:   897 passed (27.3m)
+2453: ##[group]Run pnpm exec playwright test --config playwright.composer-local.config.ts
+2465: Running 59 tests using 1 worker
+2586:   59 passed (3.7m)
+2587: ##[group]Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+2594: Running 10 tests using 1 worker
+2596:   10 passed (1.0m)
+
+== Experimental suite progress marks (step 20): '·' passed, '°' skipped (dot reporter); no '×', '±' or 'T' ==
+{'·': 897, '°': 5, '×': 0, '±': 0}
+
+== V5 budget measurement (step 20; thresholds in e2e/composer-v5-drawing.spec.ts, unchanged by the candidate) ==
+2388: V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":66.40000000002328,"overview":382.05000000004657},"20":{"strip":71.70000000006985,"overview":626.6500000000233}},"ratio":{"strip":1.079819277109107,"overview":1.6402303363432715}}
+  thresholds: LIMIT strip 1.35, overview 2.1; ELEMENTS_OVER 1.25; ABOVE_FLOOR_MS 50 (not recalibrated by this review)
+  ratios observed: strip 1.080 <= 1.35; overview 1.640 <= 2.1
+
+== Isolation (step 22) ==
+2452: check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2226: independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed (step 14, S3 interop)

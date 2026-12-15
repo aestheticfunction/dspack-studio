@@ -173,7 +173,8 @@ test.describe("D1.3a: a project's own compositions", () => {
     await expect(page.getByTestId("project-details").getByTestId("project-export")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("scope-label")).toHaveText("This device only");
-    // AC56: no Playground, Agents, Send or Publish in a project.
+    // AC56: no Playground, Send or Publish in a project, and no Agents segment. A5 (A5.md): a project's Agents is a
+    // view of its Compositions, reached from there, so the Sample's segments stay absent here.
     for (const id of ["seg-playground", "seg-agents", "seg-compositions"]) await expect(page.getByTestId(id)).toHaveCount(0);
     await expect(page.getByTestId("project-empty")).toContainText("No compositions yet");
     // AC56: the project's Export does not carry its compositions, and the workspace says so.

@@ -1,0 +1,51 @@
+Exact-head CI run 49193867886 (pull_request, attempt 1, head 73a5b8f1db46fa167f44c6aef9f8bf75aa6e0cde), read by the reviewer from the job logs.
+Fetched with: gh api repos/aestheticfunction/dspack-studio/actions/jobs/<id>/logs ; kept here with ANSI escapes stripped (.txt).
+  sha256 38685fd658868193cee8eea4e87daf74dcf74d97b509310bab9b9d4de7d0792b  job-151335117327.log (raw, as fetched)
+  sha256 d67a7e40c4f8a4d2af222680d13ea7ab1ffd76d5f75643bde38dc8478c99e482  job-151335117633.log (raw, as fetched)
+
+Jobs: test 151335117327 success; protocol-p0 151335117633 success; production-hosted-ai-off 151335119220 skipped (runs on push to main only). Not claimed as run.
+
+Job 151335117327 (test) - suite totals as printed:
+  Lockfile is up to date, resolution step is skipped
+  packages/composer-core test:       Tests  1104 passed (1104)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:       Tests  1462 passed (1462)
+  pnpm exec playwright test (default config, web) :: Running 113 tests using 1 worker 4 skipped 109 passed (1.6m) 
+  playwright.composer-smoke.config.ts :: Running 120 tests using 2 workers 120 passed (1.8m) 
+  playwright.composer-agent.config.ts :: Running 90 tests using 1 worker 90 passed (3.1m) 
+  playwright.composer-experimental.config.ts :: Running 888 tests using 2 workers 5 skipped 883 passed (26.2m) 
+  playwright.composer-local.config.ts :: Running 59 tests using 1 worker 59 passed (3.6m) 
+  playwright.composer-agent-experimental.config.ts :: Running 10 tests using 1 worker 10 passed (1.0m) 
+  check-default-artifact: 30 files clean of 112 markers
+  V5 budget ratio: "ratio":{"strip":1.1082352941180122,"overview":1.7441925163439467} (limits in e2e/composer-v5-drawing.spec.ts:153, unchanged from main: strip 1.35, overview 2.1)
+  lines matching a failed or flaky count: 0
+
+Job 151335117633 (protocol-p0) - baseline section as printed:
+  catalog-schema: controls ok; n/a 2, pass 2
+  spec-runner: controls ok; fail 65, pass 80
+  python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+  web-core: controls ok; pass 59
+  dart-a2ui-lint: controls ok; pass 6
+  mcp-transport: controls ok; pass 48
+  A2UI P0 conformance at upstream 36725eee042d
+    catalog-schema: controls ok; conformance: pass 2, n/a 2
+    spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+    python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+    web-core: controls ok; conformance: pass 59
+    dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+    mcp-transport: controls ok; conformance: pass 48
+  since the historical baseline baseline.json: 99 rows changed
+  since the historical baseline baseline.p1a.json: 64 rows changed
+  since the historical baseline baseline.p1b.json: 34 rows changed
+  baseline unchanged
+  s3-mcp: controls ok; n/a 1, pass 146
+  s3-a2ui: controls ok; pass 166
+  s3-agui: controls ok; pass 128
+  s3-mcp: controls ok (5); n/a 1, pass 146
+  s3-a2ui: controls ok (10); pass 166
+  s3-agui: controls ok (5); pass 128
+
+Compared with run 49180658314 (53ac540, a4-corrections-review/evidence/ci/ci-extract-run-49180658314.txt): the A2UI P0 section, its controls and the three
+'rows changed' counts are identical; both end 'baseline unchanged'. The fail counts are upstream conformance rows recorded in the baseline, not regressions.

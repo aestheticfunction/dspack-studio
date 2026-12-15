@@ -1,0 +1,47 @@
+A5 INDEPENDENT REVIEW: the candidate's J6 alone, --repeat-each 5, at both A2UI versions (probes/playwright.a5r-exp.config.ts),
+after J6 failed once in the full experimental run (results/runs/experimental-suite.txt). Command:
+npx playwright test --config playwright.a5r-exp.config.ts e2e/composer-a5-agents.spec.ts -g J6 --repeat-each 5 --trace off --reporter=line
+
+
+Running 10 tests using 2 workers
+
+[1/10] [composer-experimental] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[2/10] [composer-experimental] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+  1) [composer-experimental] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: getByRole('heading', { name: 'Try it as an agent would', level: 1 })
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Try it as an agent would', level: 1 })
+
+
+      679 |     await page.getByTestId(`agents-try-${c}-1`).focus();
+      680 |     await page.keyboard.press("Enter");
+    > 681 |     await expect(page.getByRole("heading", { level: 1, name: "Try it as an agent would" })).toBeFocused();
+          |                                                                                             ^
+      682 |     await page.getByTestId("simulation-back").focus();
+      683 |     await page.keyboard.press("Enter");
+      684 |     await expect(page.getByTestId(`agents-try-${c}-1`)).toBeFocused();
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-cand/e2e/composer-a5-agents.spec.ts:681:93
+
+    Error Context: test-results/composer-a5-agents-A5-an-o-ce9f4-re-it-should-no-axe-finding-composer-experimental/error-context.md
+
+
+[3/10] [composer-experimental] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[4/10] [composer-experimental] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[5/10] [composer-experimental] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[6/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[7/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[8/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[9/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+[10/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding
+  1 failed
+    [composer-experimental] › e2e/composer-a5-agents.spec.ts:673:3 › A5: an own project's Agents and its governed simulation › J6: desktop, tablet and phone, light and dark; by keyboard alone; focus goes where it should; no axe finding 
+  9 passed (1.3m)
+exit 1

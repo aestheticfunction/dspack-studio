@@ -1,0 +1,72 @@
+{
+ "title": "CK-PANEL: the shared Agents panel's refresh, with two revisions inside one discovery (the implementer's observation)",
+ "status": "passed",
+ "a2ui": "0.9.1",
+ "errors": [],
+ "record": {
+  "calibration": {
+   "reads": 4,
+   "events": [
+    "6140 broadcast delivered",
+    "6140 broadcast delivered",
+    "6141 read 20 gen 1 approvals 2 withdrawn 1",
+    "6141 digest 173",
+    "6142 digest 174",
+    "6142 digest 175",
+    "6142 digest 176",
+    "6147 digest 177",
+    "6148 digest 178",
+    "6148 digest 179",
+    "6148 digest 180",
+    "6155 read 21 gen 1 approvals 2 withdrawn 1",
+    "6155 digest 181",
+    "6155 digest 182",
+    "6155 digest 183",
+    "6155 digest 184",
+    "6155 digest 185",
+    "6155 digest 186",
+    "6155 digest 187",
+    "6156 digest 188",
+    "6156 digest 189",
+    "6156 digest 190",
+    "6156 digest 191",
+    "6156 digest 192",
+    "6158 digest 193",
+    "6161 digest 194",
+    "6162 digest 195",
+    "6162 digest 196",
+    "6162 read 22 gen 1 approvals 2 withdrawn 1",
+    "6165 digest 197",
+    "6166 digest 198",
+    "6166 digest 199",
+    "6166 digest 200",
+    "6169 read 23 gen 1 approvals 2 withdrawn 1",
+    "6170 digest 201",
+    "6170 digest 202",
+    "6170 digest 203",
+    "6170 digest 204"
+   ]
+  },
+  "holdAfterReads": 2,
+  "heldQueue": [
+   {
+    "n": 233,
+    "at": 9583
+   },
+   {
+    "n": 234,
+    "at": 9584
+   },
+   {
+    "n": 235,
+    "at": 9584
+   }
+  ],
+  "panel": {
+   "readsDuringDrain": 6,
+   "tryVisibleAfterOlderAnswer": false,
+   "newer": "Agents on this device\nBack to compositions\nA2UI\n0.9.1 (default)\n1.0 (experimental)\nSwitching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\nAsk again\n\nWhich of this project’s compositions a simulated agent on this device could use now, and why the others can’t yet. Try one as an agent would: you choose it and its data, and the governed host draws it here.\n\nEvaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.\n\nCOULD USE NOW · 0\n\nNothing is eligible now.\n\nNOT YET · 2\nWithdrawn here\nOpen slots\nv1 · Approval withdrawn\nIts approval is withdrawn on this device.\nIn Checks: restore its approval, if it should be used again.\nOpen its Checks (v1)\nWithdrawn here\nSign up\nv1 · Approval withdrawn\n\nA card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.\n\nIts approval is withdrawn on this device.\nIn Checks: restore its approval, if it should be used again.\nOpen its Checks (v1)\nMachine-readable result",
+   "after": "Agents on this device\nBack to compositions\nA2UI\n0.9.1 (default)\n1.0 (experimental)\nSwitching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.\nAsk again\n\nWhich of this project’s compositions a simulated agent on this device could use now, and why the others can’t yet. Try one as an agent would: you choose it and its data, and the governed host draws it here.\n\nEvaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.\n\nCOULD USE NOW · 0\n\nNothing is eligible now.\n\nNOT YET · 2\nWithdrawn here\nOpen slots\nv1 · Approval withdrawn\nIts approval is withdrawn on this device.\nIn Checks: restore its approval, if it should be used again.\nOpen its Checks (v1)\nWithdrawn here\nSign up\nv1 · Approval withdrawn\n\nA card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.\n\nIts approval is withdrawn on this device.\nIn Checks: restore its approval, if it should be used again.\nOpen its Checks (v1)\nMachine-readable result"
+  }
+ }
+}

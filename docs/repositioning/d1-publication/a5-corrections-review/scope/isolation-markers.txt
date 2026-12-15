@@ -1,0 +1,35 @@
+# The 11 A5 markers in each artifact built at f89ab9e (files containing it; the check reads .js .html .css .txt .json under out/)
+  project-agents-open                                                         out=0 out-experimental=1 out-local=1
+  Try it as an agent would                                                    out=0 out-experimental=1 out-local=1
+  Agent simulation                                                            out=0 out-experimental=1 out-local=1
+  simulation-banner                                                           out=0 out-experimental=1 out-local=1
+  sim-surface                                                                 out=0 out-experimental=1 out-local=1
+  agent-distinctions                                                          out=0 out-experimental=1 out-local=1
+  An agent would choose from these descriptions                               out=0 out-experimental=1 out-local=1
+  sim-unreadable                                                              out=0 out-experimental=1 out-local=1
+  sim-set-aside                                                               out=0 out-experimental=1 out-local=1
+  sim-form-knows-more                                                         out=0 out-experimental=1 out-local=1
+  Consequential: an agent cannot commit this from a composition alone.        out=0 out-experimental=1 out-local=1
+
+## check-default-artifact (run now, on the default artifact)
+check-default-artifact: 30 files clean of 123 markers
+exit 0
+
+## the check is effective: the experimental artifact, put where the check reads, fails it
+exit 1
+11
+    reported: project-agents-open                                                         1
+    reported: Try it as an agent would                                                    1
+    reported: Agent simulation                                                            1
+    reported: simulation-banner                                                           1
+    reported: sim-surface                                                                 1
+    reported: agent-distinctions                                                          1
+    reported: An agent would choose from these descriptions                               1
+    reported: sim-unreadable                                                              1
+    reported: sim-set-aside                                                               1
+    reported: sim-form-knows-more                                                         1
+    reported: Consequential: an agent cannot commit this from a composition alone.        1
+check-default-artifact: 30 files clean of 123 markers
+## local-only isolation
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0

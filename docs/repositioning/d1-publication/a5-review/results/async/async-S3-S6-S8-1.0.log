@@ -1,0 +1,25 @@
+S3-S6-S8: data changed while a showing is pending; leaving while pending; returning to an earlier composition [1.0] passed
+A (sign-up with an unused Headline field) approved?: true
+S3 A's description in words: Sign up v1
+A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.
+
+DATA AN AGENT SUPPLIES
+Headline · Text · always supplied
+TYPED ON SCREEN BY A PERSON
+Name input · Text · optional
+Email input · Text · optional
+WHAT IT CAN SEND
+Submit
+ITS ONE STATE
+Data collection · always shown
+S3 the field before: Welcome back
+S3 while pending, after the change: {"chosen":"sign-up-1","surface":"Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothi","stale":true,"unavailable":null,"refusal":null,"description":"Sign up","found":"An agent on this device would find 2 compositions it could use now. This is how it would read this one.","show":"Showing…","fill":"3 Filling it Its own example data, which you can change here as an agent’s data would differ. Nothing you change is kept","technical":"Technical detailsExact referencesign-up v1 · d8f4d8db2a1d…Statedata-collectionComponents7Authorization recordgeneration 0","note":null,"said":"Shown: Sign up v1, drawn by the governed host."}
+S3 after the pending showing completed (data changed meanwhile): {"chosen":"sign-up-1","surface":"Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothi","stale":true,"unavailable":null,"refusal":null,"description":"Sign up","found":"An agent on this device would find 2 compositions it could use now. This is how it would read this one.","show":"Show it","fill":"3 Filling it Its own example data, which you can change here as an agent’s data would differ. Nothing you change is kept","technical":"Technical detailsExact referencesign-up v1 · d8f4d8db2a1d…Statedata-collectionComponents7Authorization recordgeneration 0","note":null,"said":"Shown: Sign up v1, drawn by the governed host."}
+S3 after Show it again: {"chosen":"sign-up-1","surface":"Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothi","stale":false,"unavailable":null,"refusal":null,"description":"Sign up","found":"An agent on this device would find 2 compositions it could use now. This is how it would read this one.","show":"Show it","fill":"3 Filling it Its own example data, which you can change here as an agent’s data would differ. Nothing you change is kept","technical":"Technical detailsExact referencesign-up v1 · d8f4d8db2a1d…Statedata-collectionComponents7Authorization recordgeneration 0","note":null,"said":"Shown: Sign up v1, drawn by the governed host."}
+S8 B chosen: {"chosen":"open-slots-1","surface":"Open slots Tuesday 10:00 2 left Wednesday 14:00 5 left Friday 09:30 1 left","stale":false,"unavailable":null,"refusal":null,"description":"Open slots","found":"An agent on this device would find 2 compositions it could use now. This is how it would read this one.","show":"Show it","fill":"3 Filling it Its own example data, which you can change here as an agent’s data would differ. Nothing you change is kept","technical":"Technical detailsExact referenceopen-slots v1 · 50ac49a7c676…StateschedulingComponents15Authorization recordgeneration 0","note":null,"said":"Shown: Open slots v1, drawn by the governed host."}
+S8 back to A: the changed data is kept or reset to its example?: Welcome back
+S8 back to A: {"chosen":"sign-up-1","surface":"Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothi","stale":false,"unavailable":null,"refusal":null,"description":"Sign up","found":"An agent on this device would find 2 compositions it could use now. This is how it would read this one.","show":"Show it","fill":"3 Filling it Its own example data, which you can change here as an agent’s data would differ. Nothing you change is kept","technical":"Technical detailsExact referencesign-up v1 · d8f4d8db2a1d…Statedata-collectionComponents7Authorization recordgeneration 0","note":null,"said":"Shown: Sign up v1, drawn by the governed host."}
+S8 A's made-from line: Made from your screen “Sign up” on 14 Dec 2026, on this device. For you: agents are not told where it came from, and it authorizes nothing.
+S8 A's machine-readable reference: {"composition":"sign-up","version":1,"definitionSha256":"d8f4d8db2a1d7ad3dff04125cb51cf73e1738e514945b5f4cb3f96d238800048"}
+S6 after leaving and the pending showing completing: {"simulation":0,"agentsCards":2,"focus":"agents-try-sign-up-1"}
+S7 A2UI version controls on screen while simulating: []

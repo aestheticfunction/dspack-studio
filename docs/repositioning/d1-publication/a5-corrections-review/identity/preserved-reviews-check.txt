@@ -1,0 +1,37 @@
+== A5 corrections review: the original review and earlier reviews, preserved ==
+Mon Dec 14 19:24:41 UTC 2026
+539ffb6 full: 539ffb6aac25dad0ca41e36ce3c2e8761a608a37  subject: docs(a5-review): preserve the independent acceptance review of A5, unedited
+539ffb6 files changed (expect only docs/repositioning/d1-publication/a5-review/):
+        2 docs/repositioning/d1-publication/a5-review
+        6 docs/repositioning/d1-publication/a5-review/ci
+        5 docs/repositioning/d1-publication/a5-review/identity
+       11 docs/repositioning/d1-publication/a5-review/probes
+        2 docs/repositioning/d1-publication/a5-review/results
+       21 docs/repositioning/d1-publication/a5-review/results/async
+        1 docs/repositioning/d1-publication/a5-review/results/dx
+       12 docs/repositioning/d1-publication/a5-review/results/focus
+        8 docs/repositioning/d1-publication/a5-review/results/functional
+        9 docs/repositioning/d1-publication/a5-review/results/runs
+        8 docs/repositioning/d1-publication/a5-review/scope
+       41 docs/repositioning/d1-publication/a5-review/screenshots
+a5-review tree at be412f1: a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4  files: 126
+a5-review tree at 539ffb6: a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4  files: 126
+a5-review tree at f89ab9e: a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4  files: 126
+a5-review diff 539ffb6..f89ab9e: 0 lines
+REVIEW.md sha256 at be412f1 / f89ab9e: 61ec556a267027995d371b50339991dbe8ad695816d4b7267544c2c0b94c6c02 / 61ec556a267027995d371b50339991dbe8ad695816d4b7267544c2c0b94c6c02
+clean extract of 539ffb6: 126 files; sha256sum -c: rc=0; entries 125
+clean extract of f89ab9e: 126 files; sha256sum -c: rc=0; entries 125
+Earlier review folders, caae8de -> 69b5c18 -> f89ab9e (tree ids; expect unchanged):
+  a3-review: 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151
+  a3-corrections-review: 1f7c494302ca4e169a7b78a9ae94f953b265e295 1f7c494302ca4e169a7b78a9ae94f953b265e295 1f7c494302ca4e169a7b78a9ae94f953b265e295
+  a4-review: c1a85074fe737c318ade60fd98d0044619e191b2 c1a85074fe737c318ade60fd98d0044619e191b2 c1a85074fe737c318ade60fd98d0044619e191b2
+  a4-corrections-review: 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac
+  a4-sf1-review: (not in caae8de; added on the candidate side by 4c40bdd) 74f35c5903841b1da58898a65c9b3bc5c6f90939 74f35c5903841b1da58898a65c9b3bc5c6f90939
+Untracked or ignored in the a5-review folder of this checkout: 0
+Checksums of earlier reviews from a clean extract of f89ab9e (each review keeps them in evidence/SHA256SUMS):
+  a3-review: 32 OK of 32
+  a3-corrections-review: 16 OK of 16
+  a4-review: 44 OK of 44
+  a4-corrections-review: 66 OK of 66
+  a4-sf1-review: 47 OK of 47
+(the reviewer's first attempt looked for SHA256SUMS at each folder's top level and found none; corrected above)

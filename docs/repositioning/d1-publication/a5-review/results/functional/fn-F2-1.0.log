@@ -1,0 +1,79 @@
+F2: from a kept Build screen: a draft's reason and path, approval through ordinary controls, eligibility, the simulation, and the return to authoring [1.0] passed
+Agents: the draft's card: Create your account
+
+Name and email is all it takes. You can add the rest later.
+
+Your name
+∙ Required
+Email address
+∙ Required
+We send a confirmation link, nothing else.
+Create account
+Sign up
+v1 · Draft
+
+A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.
+
+Only an approved version can be used by agents; this is a draft.
+In Checks: run its checks, then approve it.
+Open its Checks (v1)
+Agents: lead and groups: {"lead":"Which of this project’s compositions a simulated agent on this device could use now, and why the others can’t yet. Try one as an agent would: you choose it and its data, and the governed host draws it here.","could":"COULD USE NOW · 0\n\nNothing is eligible now."}
+followed: tab, status, focus: {"tab":["Checks"],"status":"Draft · checks pass","focus":"BODY testid=null text=Skip to content\n.ab-leave { position: fi"}
+followed: the eligibility box: Simulated agents on this device: Not eligible for agents: it is a draft.
+
+Only an approved version can be used by agents; this is a draft.
+Checks
+Pass under the current rules: evidence, not an approval
+Approved on this device
+No: it is a draft
+Simulated agents here
+Can’t use it yet
+Suits every agent task
+Not established: checks and approval don’t show that a screen fits every task
+Published
+No: nothing in a project is published, and no agent outside this page can find it
+Run by an agent
+Never here: trying it shows what would be sent, and nothing runs
+See it in Agents
+after approving: the eligibility box: Simulated agents on this device: They can use this version. Not published: no agent outside this page can find it.
+
+Checks
+Pass under the current rules: evidence, not an approval
+Approved on this device
+Yes, for A2UI 1.0: a person’s decision in this browser
+Simulated agents here
+Can use this exact version
+Suits every agent task
+Not established: checks and approval don’t show that a screen fits every task
+Published
+No: nothing in a project is published, and no agent outside this page can find it
+Run by an agent
+Never here: trying it shows what would be sent, and nothing runs
+Try it in Agents
+after approving: six distinctions: Checks
+Pass under the current rules: evidence, not an approval
+Approved on this device
+Yes, for A2UI 1.0: a person’s decision in this browser
+Simulated agents here
+Can use this exact version
+Suits every agent task
+Not established: checks and approval don’t show that a screen fits every task
+Published
+No: nothing in a project is published, and no agent outside this page can find it
+Run by an agent
+Never here: trying it shows what would be sent, and nothing runs
+Agents now: Sign up
+v1
+
+Approved on this device · not published
+
+A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every field labeled.
+
+Open
+Try it as an agent would
+simulation focus: H1 Try it as an agent would
+Back from the simulation: focus: agents-try-sign-up-1
+Back to compositions: where and focus: {"place":"page","focus":null,"status":"Approved on this device for A2UI 1.0"}
+project records changed by Agents and a simulation: []
+on the approved version: an add-data-field control?: {"addCount":0,"addDisabled":null,"status":"Approved on this device for A2UI 1.0","editorNotes":[]}
+approved versions record unchanged: true

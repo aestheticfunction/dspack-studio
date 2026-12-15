@@ -1,0 +1,58 @@
+== Scope check caae8de..69b5c18 ==
+-- every changed path outside docs/:
+M	apps/composer/experimental/shell/app-bar.tsx
+A	apps/composer/experimental/workspace/agent-simulation.tsx
+M	apps/composer/experimental/workspace/discovery-panel.tsx
+M	apps/composer/experimental/workspace/discovery.ts
+M	apps/composer/experimental/workspace/library.tsx
+A	apps/composer/experimental/workspace/project-agents.test.ts
+A	apps/composer/experimental/workspace/project-agents.ts
+M	apps/composer/scripts/check-default-artifact.mjs
+A	e2e/composer-a5-agents.spec.ts
+M	e2e/composer-d13a.spec.ts
+M	playwright.composer-experimental.config.ts
+-- protected surfaces (expect empty):
+  packages/: 0
+  apps/authority: 0
+  apps/composer/lib: 0
+  apps/composer/app: 0
+  apps/web: 0
+  pnpm-lock.yaml: 0
+  package.json: 0
+  .github/: 0
+  wrangler*: 0
+  apps/composer/package.json: 0
+  e2e/serve-composer.mjs: 0
+  protocol: 0
+  docs/repositioning/d1-publication/a3-review: 0
+  docs/repositioning/d1-publication/a3-corrections-review: 0
+  docs/repositioning/d1-publication/a4-review: 0
+  docs/repositioning/d1-publication/a4-corrections-review: 0
+-- files matching lock|baseline|threshold|budget changed:
+docs/repositioning/d1-publication/functional/a5-evidence/failing-first/browser-against-baseline.txt
+(end)
+-- a4-sf1-review: added by 4c40bdd only:
+4c40bdd docs(a4): final targeted independent acceptance of SF1 (ACCEPT)
+-- numeric/timeout/retry/skip edits in the spec and config diff (gate-integrity read):
++  await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "made", { timeout: 30_000 });
++  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft", { timeout: 30_000 });
++  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", expected, { timeout: 30_000 });
++  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device", { timeout: 30_000 });
++  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 30_000 });
++    test.setTimeout(300_000);
++    for (const row of await facts.locator("dd").all()) expect((await row.boundingBox())!.width, "a distinction's words").toBeGreaterThan(160);
++    test.setTimeout(300_000);
++    await pick(page, /Retry rejected rows/);
++    await page.getByTestId("identity-input").fill("retry-rows");
++    await expect(page.getByTestId("sim-description")).toContainText("Retry rows");
++    await surface(page).getByRole("button", { name: "Retry rejected rows" }).click();
++    await expect(note).toContainText("would send “retry_rows”");
++    test.setTimeout(300_000);
++    test.setTimeout(300_000);
++    await expect(gone).toBeVisible({ timeout: 20_000 });
++    expect(Object.keys(await records(page, id)).length).toBeGreaterThan(0);
++    test.setTimeout(300_000);
++    await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 30_000 });
++    test.setTimeout(300_000);
++        expect(wide, `Agents at ${w} px, ${scheme}`).toBeLessThanOrEqual(0);
++        expect(simWide, `Simulation at ${w} px, ${scheme}`).toBeLessThanOrEqual(0);

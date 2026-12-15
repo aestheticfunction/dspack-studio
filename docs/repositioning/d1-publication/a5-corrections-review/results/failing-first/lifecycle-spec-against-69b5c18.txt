@@ -1,0 +1,629 @@
+
+Running 24 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:67:3 › A5 corrections: the simulation's lifecycle › L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay (7.1s)
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:67:3 › A5 corrections: the simulation's lifecycle › L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay (7.2s)
+  ✘   3 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:92:3 › A5 corrections: the simulation's lifecycle › L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the heading (15.9s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:92:3 › A5 corrections: the simulation's lifecycle › L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the heading (15.7s)
+  ✘   5 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:122:3 › A5 corrections: the simulation's lifecycle › L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason (16.9s)
+  ✘   6 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:122:3 › A5 corrections: the simulation's lifecycle › L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason (16.8s)
+  ✘   7 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:154:3 › A5 corrections: the simulation's lifecycle › L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried (15.6s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:154:3 › A5 corrections: the simulation's lifecycle › L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried (14.8s)
+  ✘   9 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:174:3 › A5 corrections: the simulation's lifecycle › L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers (14.5s)
+  ✘  10 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:174:3 › A5 corrections: the simulation's lifecycle › L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers (14.9s)
+  ✘  11 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:191:3 › A5 corrections: the simulation's lifecycle › L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once (19.7s)
+  ✓  13 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:208:3 › A5 corrections: the simulation's lifecycle › L7 (case 12, case 13): leaving while a showing is pending, then switching A2UI version: nothing earlier is delivered, and Try it starts fresh (5.9s)
+  ✘  14 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:235:3 › A5 corrections: the simulation's lifecycle › L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so (9.8s)
+  ✘  12 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:191:3 › A5 corrections: the simulation's lifecycle › L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once (19.4s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:208:3 › A5 corrections: the simulation's lifecycle › L7 (case 12, case 13): leaving while a showing is pending, then switching A2UI version: nothing earlier is delivered, and Try it starts fresh (6.4s)
+  ✘  15 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:251:3 › A5 corrections: the simulation's lifecycle › L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed (15.1s)
+  ✘  17 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:235:3 › A5 corrections: the simulation's lifecycle › L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so (10.1s)
+  ✘  19 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:251:3 › A5 corrections: the simulation's lifecycle › L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed (12.7s)
+  ✘  18 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again (29.1s)
+  ✘  21 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:302:3 › A5 corrections: the simulation's lifecycle › L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved (9.8s)
+  ✘  22 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L11 (O1): resizing the window while the simulation is open asks the authority nothing (7.6s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again (29.2s)
+  ✘  23 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:302:3 › A5 corrections: the simulation's lifecycle › L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved (9.8s)
+  ✘  24 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L11 (O1): resizing the window while the simulation is open asks the authority nothing (7.5s)
+
+
+  1) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:67:3 › A5 corrections: the simulation's lifecycle › L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Open slots"
+    Received string:    "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothing else. Create account"
+
+      82 |     const s = await shows(page);
+      83 |     expect(s.chosen).toBe(`${b}-1`);
+    > 84 |     expect(s.surface).toContain("Open slots");
+         |                       ^
+      85 |     expect(s.surface).not.toContain("Create account");
+      86 |     expect(s.stale).toBe(false);
+      87 |     await page.getByTestId("sim-technical").locator("summary").click();
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:84:23
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-029bf--and-technical-details-stay-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:92:3 › A5 corrections: the simulation's lifecycle › L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the heading 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      112 |     expect(s.surface).toBeNull();
+      113 |     expect(s.unavailable).toContain("withdrawn");
+    > 114 |     expect(await gate.drawnSince(page)).toBe(0);
+          |                                         ^
+      115 |     expect((await gate.said(page)).slice(mark)).not.toContainEqual(expect.stringMatching(/^Shown:/));
+      116 |     // Back on Agents, A is no longer usable: its Try button is gone, so focus goes to the page's heading.
+      117 |     await page.getByTestId("simulation-back").click();
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:114:41
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-f753f-ton-and-focuses-the-heading-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:122:3 › A5 corrections: the simulation's lifecycle › L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Its approval is withdrawn on this device."
+    Received string:    "Refused: Sign up v1 is no longer usable by agents on this device It was withdrawn and restored since this tab checked it. Run its checks here. No other version is used in its place. Nothing is drawn from it here. Back on Agents, it is listed with what is left to do."
+
+      147 |     await page.waitForTimeout(2000);
+      148 |     const s = await shows(page);
+    > 149 |     expect(s.unavailable).toContain("Its approval is withdrawn on this device.");
+          |                           ^
+      150 |     expect(s.unavailable).not.toContain("withdrawn and restored");
+      151 |     await other.close();
+      152 |   });
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:149:27
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-a6961-ces-the-withdrawal-s-reason-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:154:3 › A5 corrections: the simulation's lifecycle › L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('sim-unreadable')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 10000ms
+      - waiting for getByTestId('sim-unreadable')
+
+
+      161 |     await page.getByTestId("sim-show").click();
+      162 |     const failed = page.getByTestId("sim-unreadable");
+    > 163 |     await expect(failed).toBeVisible({ timeout: 10_000 });
+          |                          ^
+      164 |     await expect(failed).toContainText("not a withdrawal or a refusal");
+      165 |     await expect(surface(page)).toHaveCount(0);
+      166 |     await expect(page.getByTestId("sim-show")).toHaveCount(0);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:163:26
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "unhandled rejection: The database connection is closing.",
+    + ]
+
+      62 |   test.afterEach(async ({ page }) => {
+      63 |     // No uncaught error and no unhandled rejection, in any of these journeys.
+    > 64 |     expect(await gate.errors(page).catch(() => [])).toEqual([]);
+         |                                                     ^
+      65 |   });
+      66 |
+      67 |   test("L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay", async ({ page }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:64:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-381eb-ng-drawn-and-can-be-retried-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:174:3 › A5 corrections: the simulation's lifecycle › L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-unreadable')
+    Expected substring: "approvals could not be read"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for getByTestId('sim-unreadable')
+
+
+      180 |     await gate.failTransactions(page, true);
+      181 |     await page.getByTestId(`sim-choice-${b}-1`).check();
+    > 182 |     await expect(page.getByTestId("sim-unreadable")).toContainText("approvals could not be read", { timeout: 10_000 });
+          |                                                      ^
+      183 |     await expect(surface(page)).toHaveCount(0);
+      184 |     await gate.failTransactions(page, false);
+      185 |     await page.getByTestId("sim-retry").click();
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:182:54
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "unhandled rejection: The database connection is closing.",
+    + ]
+
+      62 |   test.afterEach(async ({ page }) => {
+      63 |     // No uncaught error and no unhandled rejection, in any of these journeys.
+    > 64 |     expect(await gate.errors(page).catch(() => [])).toEqual([]);
+         |                                                     ^
+      65 |   });
+      66 |
+      67 |   test("L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay", async ({ page }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:64:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-d5b00-and-checking-again-recovers-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:191:3 › A5 corrections: the simulation's lifecycle › L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-surface')
+    Expected substring: "Create account"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 15000ms
+      - waiting for getByTestId('sim-surface')
+
+
+      200 |     await page.keyboard.press("ArrowUp");
+      201 |     await gate.drain(page);
+    > 202 |     await expect(surface(page)).toContainText("Create account", { timeout: 15_000 });
+          |                                 ^
+      203 |     const s = await shows(page);
+      204 |     expect(s.chosen).toBe(`${a}-1`);
+      205 |     expect(s.stale).toBe(false);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:202:33
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-66c92--A-is-chosen-and-drawn-once-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:235:3 › A5 corrections: the simulation's lifecycle › L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-action-note')
+    Expected substring: "earlier data"
+    Received string:    "Pressing “Create account” would send “submit”, with nothing else.Nothing was sent, and nothing ran."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('sim-action-note')
+        14 × locator resolved to <div data-kind="action" class="cl-note as-note" data-testid="sim-action-note">…</div>
+           - unexpected value "Pressing “Create account” would send “submit”, with nothing else.Nothing was sent, and nothing ran."
+
+
+      246 |     await expect(page.getByTestId("sim-stale")).toBeVisible();
+      247 |     await surface(page).getByRole("button", { name: "Create account" }).click();
+    > 248 |     await expect(page.getByTestId("sim-action-note")).toContainText("earlier data");
+          |                                                       ^
+      249 |   });
+      250 |
+      251 |   test("L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed", async ({ page, context }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:248:55
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-06e88-e-and-a-press-on-it-says-so-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:251:3 › A5 corrections: the simulation's lifecycle › L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed 
+
+    Error: expect(received).toBeNull()
+
+    Received: "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothing else. Create account"
+
+      269 |     await page.waitForTimeout(1500);
+      270 |     const s = await shows(page);
+    > 271 |     expect(s.surface).toBeNull();
+          |                       ^
+      272 |     expect(await gate.drawnSince(page)).toBe(0);
+      273 |     expect((await gate.said(page)).slice(mark)).not.toContainEqual(expect.stringMatching(/^Shown:/));
+      274 |     expect(s.unavailable).toContain("Run its checks here");
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:271:23
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-96169--check-here-is-still-needed-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('sim-set-aside')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 20000ms
+      - waiting for getByTestId('sim-set-aside')
+
+
+      289 |     // B is withdrawn in another tab: a revision of this workspace, while A stays usable.
+      290 |     await withdrawIn(other);
+    > 291 |     await expect(page.getByTestId("sim-set-aside")).toBeVisible({ timeout: 20_000 });
+          |                                                     ^
+      292 |     await expect(page.getByTestId("sim-show")).toHaveText("Show it");
+      293 |     await gate.drain(page);
+      294 |     await page.waitForTimeout(1000);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:291:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-7c397-l-drawn-Show-it-draws-again-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:302:3 › A5 corrections: the simulation's lifecycle › L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('agents-back')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('agents-back')
+        14 × locator resolved to <button class="cl-tool" data-testid="agents-back">Back to compositions</button>
+           - unexpected value "inactive"
+
+
+      315 |     await page.getByTestId("agents-back").focus();
+      316 |     await page.waitForTimeout(400);
+    > 317 |     await expect(page.getByTestId("agents-back")).toBeFocused();
+          |                                                   ^
+      318 |   });
+      319 |
+      320 |   test("L11 (O1): resizing the window while the simulation is open asks the authority nothing", async ({ page }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:317:51
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-68083--designer-has-already-moved-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L11 (O1): resizing the window while the simulation is open asks the authority nothing 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "digests": 0,
+    -   "reads": 0,
+    +   "digests": 216,
+    +   "reads": 24,
+      }
+
+      331 |     }
+      332 |     const after = await gate.state(page);
+    > 333 |     expect({ reads: after.reads - before.reads, digests: after.digests - before.digests }).toEqual({ reads: 0, digests: 0 });
+          |                                                                                            ^
+      334 |     // A Show it still asks, once, as it should.
+      335 |     await page.getByTestId("sim-show").click();
+      336 |     await expect.poll(async () => (await gate.state(page)).reads - after.reads).toBeGreaterThan(0);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:333:92
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-9be23--asks-the-authority-nothing-composer-experimental/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:67:3 › A5 corrections: the simulation's lifecycle › L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Open slots"
+    Received string:    "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothing else. Create account"
+
+      82 |     const s = await shows(page);
+      83 |     expect(s.chosen).toBe(`${b}-1`);
+    > 84 |     expect(s.surface).toContain("Open slots");
+         |                       ^
+      85 |     expect(s.surface).not.toContain("Create account");
+      86 |     expect(s.stale).toBe(false);
+      87 |     await page.getByTestId("sim-technical").locator("summary").click();
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:84:23
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-029bf--and-technical-details-stay-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:92:3 › A5 corrections: the simulation's lifecycle › L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the heading 
+
+    Error: expect(received).toBeNull()
+
+    Received: "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothing else. Create account"
+
+      110 |     await page.waitForTimeout(1500);
+      111 |     const s = await shows(page);
+    > 112 |     expect(s.surface).toBeNull();
+          |                       ^
+      113 |     expect(s.unavailable).toContain("withdrawn");
+      114 |     expect(await gate.drawnSince(page)).toBe(0);
+      115 |     expect((await gate.said(page)).slice(mark)).not.toContainEqual(expect.stringMatching(/^Shown:/));
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:112:23
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-f753f-ton-and-focuses-the-heading-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:122:3 › A5 corrections: the simulation's lifecycle › L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Its approval is withdrawn on this device."
+    Received string:    "Refused: Sign up v1 is no longer usable by agents on this device It was withdrawn and restored since this tab checked it. Run its checks here. Its approval for A2UI 1.0 ended when it was withdrawn. A person must approve it for A2UI 1.0 again. No other version is used in its place. Nothing is drawn from it here. Back on Agents, it is listed with what is left to do."
+
+      147 |     await page.waitForTimeout(2000);
+      148 |     const s = await shows(page);
+    > 149 |     expect(s.unavailable).toContain("Its approval is withdrawn on this device.");
+          |                           ^
+      150 |     expect(s.unavailable).not.toContain("withdrawn and restored");
+      151 |     await other.close();
+      152 |   });
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:149:27
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-a6961-ces-the-withdrawal-s-reason-composer-experimental-a2ui-1-0/error-context.md
+
+  15) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:154:3 › A5 corrections: the simulation's lifecycle › L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('sim-unreadable')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 10000ms
+      - waiting for getByTestId('sim-unreadable')
+
+
+      161 |     await page.getByTestId("sim-show").click();
+      162 |     const failed = page.getByTestId("sim-unreadable");
+    > 163 |     await expect(failed).toBeVisible({ timeout: 10_000 });
+          |                          ^
+      164 |     await expect(failed).toContainText("not a withdrawal or a refusal");
+      165 |     await expect(surface(page)).toHaveCount(0);
+      166 |     await expect(page.getByTestId("sim-show")).toHaveCount(0);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:163:26
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "unhandled rejection: The database connection is closing.",
+    + ]
+
+      62 |   test.afterEach(async ({ page }) => {
+      63 |     // No uncaught error and no unhandled rejection, in any of these journeys.
+    > 64 |     expect(await gate.errors(page).catch(() => [])).toEqual([]);
+         |                                                     ^
+      65 |   });
+      66 |
+      67 |   test("L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay", async ({ page }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:64:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-381eb-ng-drawn-and-can-be-retried-composer-experimental-a2ui-1-0/error-context.md
+
+  16) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:174:3 › A5 corrections: the simulation's lifecycle › L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-unreadable')
+    Expected substring: "approvals could not be read"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for getByTestId('sim-unreadable')
+
+
+      180 |     await gate.failTransactions(page, true);
+      181 |     await page.getByTestId(`sim-choice-${b}-1`).check();
+    > 182 |     await expect(page.getByTestId("sim-unreadable")).toContainText("approvals could not be read", { timeout: 10_000 });
+          |                                                      ^
+      183 |     await expect(surface(page)).toHaveCount(0);
+      184 |     await gate.failTransactions(page, false);
+      185 |     await page.getByTestId("sim-retry").click();
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:182:54
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "unhandled rejection: The database connection is closing.",
+    + ]
+
+      62 |   test.afterEach(async ({ page }) => {
+      63 |     // No uncaught error and no unhandled rejection, in any of these journeys.
+    > 64 |     expect(await gate.errors(page).catch(() => [])).toEqual([]);
+         |                                                     ^
+      65 |   });
+      66 |
+      67 |   test("L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay", async ({ page }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:64:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-d5b00-and-checking-again-recovers-composer-experimental-a2ui-1-0/error-context.md
+
+  17) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:191:3 › A5 corrections: the simulation's lifecycle › L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-surface')
+    Expected substring: "Create account"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 15000ms
+      - waiting for getByTestId('sim-surface')
+
+
+      200 |     await page.keyboard.press("ArrowUp");
+      201 |     await gate.drain(page);
+    > 202 |     await expect(surface(page)).toContainText("Create account", { timeout: 15_000 });
+          |                                 ^
+      203 |     const s = await shows(page);
+      204 |     expect(s.chosen).toBe(`${a}-1`);
+      205 |     expect(s.stale).toBe(false);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:202:33
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-66c92--A-is-chosen-and-drawn-once-composer-experimental-a2ui-1-0/error-context.md
+
+  18) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:235:3 › A5 corrections: the simulation's lifecycle › L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('sim-action-note')
+    Expected substring: "earlier data"
+    Received string:    "Pressing “Create account” would send “submit”, with nothing else.Nothing was sent, and nothing ran."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('sim-action-note')
+        14 × locator resolved to <div data-kind="action" class="cl-note as-note" data-testid="sim-action-note">…</div>
+           - unexpected value "Pressing “Create account” would send “submit”, with nothing else.Nothing was sent, and nothing ran."
+
+
+      246 |     await expect(page.getByTestId("sim-stale")).toBeVisible();
+      247 |     await surface(page).getByRole("button", { name: "Create account" }).click();
+    > 248 |     await expect(page.getByTestId("sim-action-note")).toContainText("earlier data");
+          |                                                       ^
+      249 |   });
+      250 |
+      251 |   test("L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed", async ({ page, context }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:248:55
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-06e88-e-and-a-press-on-it-says-so-composer-experimental-a2ui-1-0/error-context.md
+
+  19) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:251:3 › A5 corrections: the simulation's lifecycle › L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed 
+
+    Error: expect(received).toBeNull()
+
+    Received: "Create your account Name and email is all it takes. You can add the rest later. Your name ∙ Required Email address ∙ Required We send a confirmation link, nothing else. Create account"
+
+      269 |     await page.waitForTimeout(1500);
+      270 |     const s = await shows(page);
+    > 271 |     expect(s.surface).toBeNull();
+          |                       ^
+      272 |     expect(await gate.drawnSince(page)).toBe(0);
+      273 |     expect((await gate.said(page)).slice(mark)).not.toContainEqual(expect.stringMatching(/^Shown:/));
+      274 |     expect(s.unavailable).toContain("Run its checks here");
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:271:23
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-96169--check-here-is-still-needed-composer-experimental-a2ui-1-0/error-context.md
+
+  20) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('sim-set-aside')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 20000ms
+      - waiting for getByTestId('sim-set-aside')
+
+
+      289 |     // B is withdrawn in another tab: a revision of this workspace, while A stays usable.
+      290 |     await withdrawIn(other);
+    > 291 |     await expect(page.getByTestId("sim-set-aside")).toBeVisible({ timeout: 20_000 });
+          |                                                     ^
+      292 |     await expect(page.getByTestId("sim-show")).toHaveText("Show it");
+      293 |     await gate.drain(page);
+      294 |     await page.waitForTimeout(1000);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:291:53
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-7c397-l-drawn-Show-it-draws-again-composer-experimental-a2ui-1-0/error-context.md
+
+  21) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:302:3 › A5 corrections: the simulation's lifecycle › L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('agents-back')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('agents-back')
+        14 × locator resolved to <button class="cl-tool" data-testid="agents-back">Back to compositions</button>
+           - unexpected value "inactive"
+
+
+      315 |     await page.getByTestId("agents-back").focus();
+      316 |     await page.waitForTimeout(400);
+    > 317 |     await expect(page.getByTestId("agents-back")).toBeFocused();
+          |                                                   ^
+      318 |   });
+      319 |
+      320 |   test("L11 (O1): resizing the window while the simulation is open asks the authority nothing", async ({ page }) => {
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:317:51
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-68083--designer-has-already-moved-composer-experimental-a2ui-1-0/error-context.md
+
+  22) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L11 (O1): resizing the window while the simulation is open asks the authority nothing 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "digests": 0,
+    -   "reads": 0,
+    +   "digests": 216,
+    +   "reads": 24,
+      }
+
+      331 |     }
+      332 |     const after = await gate.state(page);
+    > 333 |     expect({ reads: after.reads - before.reads, digests: after.digests - before.digests }).toEqual({ reads: 0, digests: 0 });
+          |                                                                                            ^
+      334 |     // A Show it still asks, once, as it should.
+      335 |     await page.getByTestId("sim-show").click();
+      336 |     await expect.poll(async () => (await gate.state(page)).reads - after.reads).toBeGreaterThan(0);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-rev/e2e/composer-a5-lifecycle.spec.ts:333:92
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-9be23--asks-the-authority-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  22 failed
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:67:3 › A5 corrections: the simulation's lifecycle › L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:92:3 › A5 corrections: the simulation's lifecycle › L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the heading 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:122:3 › A5 corrections: the simulation's lifecycle › L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:154:3 › A5 corrections: the simulation's lifecycle › L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:174:3 › A5 corrections: the simulation's lifecycle › L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:191:3 › A5 corrections: the simulation's lifecycle › L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:235:3 › A5 corrections: the simulation's lifecycle › L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:251:3 › A5 corrections: the simulation's lifecycle › L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:302:3 › A5 corrections: the simulation's lifecycle › L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L11 (O1): resizing the window while the simulation is open asks the authority nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:67:3 › A5 corrections: the simulation's lifecycle › L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:92:3 › A5 corrections: the simulation's lifecycle › L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the heading 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:122:3 › A5 corrections: the simulation's lifecycle › L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:154:3 › A5 corrections: the simulation's lifecycle › L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:174:3 › A5 corrections: the simulation's lifecycle › L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:191:3 › A5 corrections: the simulation's lifecycle › L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:235:3 › A5 corrections: the simulation's lifecycle › L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:251:3 › A5 corrections: the simulation's lifecycle › L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check here is still needed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:278:3 › A5 corrections: the simulation's lifecycle › L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it draws again 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:302:3 › A5 corrections: the simulation's lifecycle › L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L11 (O1): resizing the window while the simulation is open asks the authority nothing 
+  2 passed (3.4m)
+exit 1

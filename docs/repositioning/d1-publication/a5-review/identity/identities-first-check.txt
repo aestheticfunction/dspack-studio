@@ -1,0 +1,38 @@
+== A5 independent review: identities, first check ==
+Mon Dec 14 12:44:59 UTC 2026
+PR #191: state=open draft=true merged=false head=69b5c1885c88b0f4abb3588cd827c07508cb78b6 head_ref=claude/zealous-newton-5ctvpm base=caae8dee134c3c8217b68485177b2aeeeb6dcba2 base_ref=main mergeable_state=clean
+Candidate 69b5c18 resolves to: 69b5c1885c88b0f4abb3588cd827c07508cb78b6
+origin/claude/zealous-newton-5ctvpm: 69b5c1885c88b0f4abb3588cd827c07508cb78b6
+Implementation commit 75f9c3d resolves to: 75f9c3d9d9ea57d341aa054e40c9c2a12796b38f  subject: feat(a5): an own project's Agents and a governed simulation (experimental)
+origin/main: caae8dee134c3c8217b68485177b2aeeeb6dcba2 (expected caae8dee134c3c8217b68485177b2aeeeb6dcba2)
+merge-base(main, candidate): caae8dee134c3c8217b68485177b2aeeeb6dcba2
+Candidate tree: 6980a901e2d28b6fd4b4cafe85359ba998b0e183; implementation tree: 06fd081c6a4e4134aeff66219cfb52d6970d1ad2
+Code diff 75f9c3d..69b5c18 outside docs/ (expect none):
+(end)
+Commits caae8de..69b5c18:
+  69b5c1885c88b0f4abb3588cd827c07508cb78b6 docs(a5): exact-head CI at 1fde2d0, read from the logs
+  974e3745326db6dab3c0213d8853f7b6d52df628 docs(a5): local regression results; A5 at its review-ready checkpoint
+  1fde2d04c7e31e7d47b74599e9d3dd078342dfb7 docs(a5): say what J1's action note shows, and what the technical details show
+  6d0a7a96fecc72410d0274a1006f2e5dce01ee65 docs(a5): A5 record, failing-first evidence, screenshots and roadmap status
+  75f9c3d9d9ea57d341aa054e40c9c2a12796b38f feat(a5): an own project's Agents and a governed simulation (experimental)
+  519bb1f4f02ae0be560ef04fc103280730a53012 docs(a4): A4 accepted, integrated and closed
+  314d15a19d3c9d6a3cfcc6d060cc75cab84e0ec4 docs(a4): production Cloudflare evidence after #190's merge
+  5788a37a831475b78d904588f048b1d367219965 docs(a4): production evidence after #190's merge (served artifact, smoke, rendering)
+  4c40bdd0ff6701ccc70bae9d92f2f1f16132f38b docs(a4): final targeted independent acceptance of SF1 (ACCEPT)
+CI run 49239619966: head_sha=69b5c1885c88b0f4abb3588cd827c07508cb78b6 branch=claude/zealous-newton-5ctvpm event=pull_request status=completed conclusion=success attempt=1
+  job 151482700750 protocol-p0: success
+  job 151482700990 test: success
+  job 151482702590 production-hosted-ai-off: skipped
+Check runs on head:
+  Workers Builds: dspack-studio-composer [cloudflare-workers-and-pages]: completed/success
+  production-hosted-ai-off [github-actions]: completed/skipped
+  test [github-actions]: completed/success
+  protocol-p0 [github-actions]: completed/success
+Toolchain at candidate:
+      "@aestheticfunction/dspack-emit": "^0.10.0",
+      "@aestheticfunction/dspack-gen": "^0.7.1",
+      "@aestheticfunction/dspack-gen": "^0.7.1",
+      "@aestheticfunction/dspack-emit": "^0.10.0",
+      "@aestheticfunction/dspack-gen": "0.7.1",
+pnpm-lock.yaml diff caae8de..69b5c18: 0 lines
+packages/ diff caae8de..69b5c18: 0 lines

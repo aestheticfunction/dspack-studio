@@ -1,0 +1,84 @@
+What production serves after #190's merge, fetched read-only and compared with a default build of the merged tree
+(caae8de; built from the implementation branch at 3d94f00, whose tree differs from the merge's only by the preserved
+review folder docs/repositioning/d1-publication/a4-sf1-review/).
+check-default-artifact on that build: 30 files clean of 112 markers.
+Against main's previous build (3f1bc85, built at the same path): 25 of 30 files byte-identical; both build manifests
+identical under their build-id folders; index.html, index.txt and 404.html differ only in the build id and one per-build key.
+
+Production / : 200 8258 bytes
+Files production's page references:
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js 175654
+prod-only /_next/static/chunks/app/page-267d1ce63e7dcce8.js 3559
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js 168418
+prod-only /_next/static/chunks/main-app-392e6a9158150230.js 530
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js 112594
+identical /_next/static/chunks/webpack-2ee2d2716100a2d3.js 3587
+identical /_next/static/css/187a16d83569bf31.css 122914
+identical /_next/static/css/31d4f04958e0faa5.css 28405
+identical /_next/static/css/bd69822ffaa2e6c5.css 15874
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2 40240
+identical /_next/static/media/295ddeef6cfadcce.p.woff2 12776
+identical /_next/static/media/98e207f02528a563.p.woff2 10060
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2 10052
+identical /_next/static/media/db96af6b531dc71f.p.woff2 10120
+identical /_next/static/media/dd843ebd3ff03195.p.woff2 9404
+Every file of the local build, fetched by its own name:
+differs   /404.html 10432 10065
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+identical /_next/static/chunks/414.0aa0a706907b97ff.js
+identical /_next/static/chunks/690246ab.f7be032e2720f66b.js
+identical /_next/static/chunks/923.fcda34a89fe1c446.js
+identical /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+MISSING   /_next/static/chunks/app/layout-693c02f655d34e93.js HTTP 404
+MISSING   /_next/static/chunks/app/page-a5ad2b04907f67b4.js HTTP 404
+identical /_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/framework-9e1f9d888983ce30.js
+MISSING   /_next/static/chunks/main-app-14f7b0750c1523c1.js HTTP 404
+identical /_next/static/chunks/main-ba22ddacde7fbf9d.js
+identical /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+identical /_next/static/chunks/pages/_error-6db8525219b864ad.js
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+identical /_next/static/chunks/webpack-2ee2d2716100a2d3.js
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/31d4f04958e0faa5.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+MISSING   /_next/static/wH8CpeeIJGifs4LdjYVZW/_buildManifest.js HTTP 404
+MISSING   /_next/static/wH8CpeeIJGifs4LdjYVZW/_ssgManifest.js HTTP 404
+differs   /index.html 8258 7891
+differs   /index.txt 4507 4507
+{'identical': 22, 'differs': 3, 'missing': 5} of 30
+Pages, with the build id, the two entry-chunk names and Cloudflare's edge-injected analytics beacon set aside:
+index.html remaining differences: ['- BUILD\\"', '+ BUILD8\\"', '- kkapCgf3xfqL-Es8XbUfS\\"', '+ dyrjNw35Z7uiLDTUAoFax\\"']
+index.txt remaining differences: ['- BUILD"', '+ BUILD8"', '- kkapCgf3xfqL-Es8XbUfS"', '+ dyrjNw35Z7uiLDTUAoFax"']
+404.html remaining differences: ['- BUILD\\"', '+ BUILD8\\"', '- gexSe5QBtUsZoqzkxrFZJ\\"', '+ zL1d7zYFCRAqC828ahivq\\"']
+page-267d1ce63e7dcce8.js <-> page-a5ad2b04907f67b4.js bytes 3559 3559 equal once numeric module ids are set aside: False
+main-app-392e6a9158150230.js <-> main-app-14f7b0750c1523c1.js bytes 530 530 equal once numeric module ids are set aside: True
+
+Production's build manifests (folder osKexUR61bWC4AmdrCqR8): both 200, byte-identical to the local build's.
+The page chunk production serves (page-267d1ce63e7dcce8.js) holds the same modules as the local page-a5ad2b04907f67b4.js:
+the only difference is one webpack module id, 39060 on production and 68333 locally, path-derived (Workers Builds
+builds the repository at another path), which also changes where the module sits in the chunk.
+
+Cloudflare's edge inserts its Web Analytics beacon (<script ... static.cloudflareinsights.com/beacon.min.js ...>) into the
+HTML pages it serves to this fetch: 367 bytes in index.html and 404.html. It is not in the build and not referenced in the
+repository. A3's closure recorded equal page sizes; its smoke run already met the beacon's request in the browser. Not
+caused by A4, which changes no header, redirect, Wrangler or Worker configuration.
+
+The eight files not identical are the build-dependent ones, as at every earlier merge: the pages, the two build
+manifests (named by build id), and the entry chunks named by content (layout, page, main-app). Production's entry chunks
+are the very files F2's and A3's closures recorded on production (page-267d1ce63e7dcce8.js, main-app-392e6a9158150230.js):
+the deployed default artifact is unchanged by A4.
+
+Marker scan: the repository's check-default-artifact, from a scratch copy whose only change is the folder it scans,
+over production's served files (the 22 identical files, the 3 pages, the 2 manifests and the 2 entry chunks):
+check-default-artifact: 29 files clean of 112 markers
+The 112 markers include A4's data-field authoring markers, A3's conversion and provenance markers, the experimental
+workspace's, the authority's shared rules (S1a) and the local-only connected client's (D1.1b). None is served.
+Production has no authority routes (production-cloudflare.txt).

@@ -1,0 +1,21 @@
+DX1: Agents and the simulation at five widths, light and dark: overflow, tab stops under the sticky bar, small targets, axe [0.9.1] passed
+eligibility box present before approval: 1
+compositions: {"usable":"sign-up","draft":"open-slots"}
+1440-dark: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 351x8"," 351x8","Create account 358x13","Open its Checks (v1) 120x20"],"controlsUnder44":10,"tabStops":7,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x13"],"pageHeight":900,"viewport":900,"surfaceStartsAt":1281,"tabStops":8,"obscured":[],"offscreenAfterTab":[]}}
+1024-dark: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 351x8"," 351x8","Create account 358x13","Open its Checks (v1) 120x20"],"controlsUnder44":10,"tabStops":0,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x13"],"pageHeight":768,"viewport":768,"surfaceStartsAt":1281,"tabStops":0,"obscured":[],"offscreenAfterTab":[]}}
+820-dark: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 340x8"," 340x8","Create account 347x13"],"controlsUnder44":3,"tabStops":0,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 21x24"],"pageHeight":1800,"viewport":1180,"surfaceStartsAt":1312,"tabStops":0,"obscured":[],"offscreenAfterTab":[]}}
+390-dark: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 313x8"," 313x8","Create account 320x13"],"controlsUnder44":3,"tabStops":2,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x24"],"pageHeight":2034,"viewport":844,"surfaceStartsAt":1542,"tabStops":8,"obscured":[],"offscreenAfterTab":[]}}
+360-dark: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 283x8"," 283x8","Create account 290x13"],"controlsUnder44":3,"tabStops":0,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x24"],"pageHeight":2132,"viewport":740,"surfaceStartsAt":1604,"tabStops":8,"obscured":[],"offscreenAfterTab":[]}}
+1440-light: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 351x8"," 351x8","Create account 358x13","Open its Checks (v1) 120x20"],"controlsUnder44":10,"tabStops":7,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x13"],"pageHeight":900,"viewport":900,"surfaceStartsAt":1281,"tabStops":8,"obscured":[],"offscreenAfterTab":[]}}
+1024-light: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 351x8"," 351x8","Create account 358x13","Open its Checks (v1) 120x20"],"controlsUnder44":10,"tabStops":0,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x13"],"pageHeight":768,"viewport":768,"surfaceStartsAt":1281,"tabStops":0,"obscured":[],"offscreenAfterTab":[]}}
+820-light: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 340x8"," 340x8","Create account 347x13"],"controlsUnder44":3,"tabStops":0,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 21x24"],"pageHeight":1800,"viewport":1180,"surfaceStartsAt":1312,"tabStops":0,"obscured":[],"offscreenAfterTab":[]}}
+390-light: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 313x8"," 313x8","Create account 320x13"],"controlsUnder44":3,"tabStops":2,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x24"],"pageHeight":2034,"viewport":844,"surfaceStartsAt":1542,"tabStops":8,"obscured":[],"offscreenAfterTab":[]}}
+360-light: {"agents":{"overflowX":0,"axe":[],"targetsUnder24":[" 283x8"," 283x8","Create account 290x13"],"controlsUnder44":3,"tabStops":0,"obscured":[]},"simulation":{"overflowX":0,"axe":[],"targetsUnder24":[" 13x24"],"pageHeight":2132,"viewport":740,"surfaceStartsAt":1604,"tabStops":8,"obscured":[],"offscreenAfterTab":[]}}
+simulation refused: axe: []
+simulation refused: text: Refused: Sign up v1 is no longer usable by agents on this device
+
+Its approval is withdrawn on this device.
+No other version is used in its place.
+
+Nothing is drawn from it here. Back on Agents, it is listed with what is left to do.
+simulation refused: any link to where it is addressed inside the simulation: []
