@@ -1,0 +1,119 @@
+
+Running 4 tests using 2 workers
+
+  ✘  2 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing (13.3s)
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing (12.9s)
+  ✘  3 [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:360:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers (14.7s)
+  ✘  4 [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:360:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers (13.5s)
+
+
+  1) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+
+    Error: nothing added or removed, even for a moment
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "-sim-unavailable",
+    +   "+sim-show",
+    + ]
+
+      343 |     await gate.drain(page);
+      344 |     await page.waitForTimeout(1500);
+    > 345 |     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+          |                                                                                   ^
+      346 |     await expect(page.getByTestId("sim-unavailable")).toContainText("Its approval is withdrawn on this device.");
+      347 |     await expect(page.getByTestId("sim-step-fill")).toContainText("Nothing to fill: it is not usable now.");
+      348 |     expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-old/e2e/composer-a5-lifecycle.spec.ts:345:83
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-9a748-ed-later-it-changes-nothing-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:360:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers 
+
+    Error: nothing added or removed, even for a moment
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "-sim-unreadable",
+    +   "+sim-show",
+    + ]
+
+      375 |     await gate.drain(page);
+      376 |     await page.waitForTimeout(1500);
+    > 377 |     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+          |                                                                                   ^
+      378 |     await expect(page.getByTestId("sim-unreadable")).toContainText("not a withdrawal or a refusal");
+      379 |     expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+      380 |     // Checking again is a fresh evaluation: it decides the standing, and Show it draws.
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-old/e2e/composer-a5-lifecycle.spec.ts:377:83
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-f04b3-nknown-Check-again-recovers-composer-experimental/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+
+    Error: nothing added or removed, even for a moment
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "-sim-unavailable",
+    +   "+sim-show",
+    + ]
+
+      343 |     await gate.drain(page);
+      344 |     await page.waitForTimeout(1500);
+    > 345 |     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+          |                                                                                   ^
+      346 |     await expect(page.getByTestId("sim-unavailable")).toContainText("Its approval is withdrawn on this device.");
+      347 |     await expect(page.getByTestId("sim-step-fill")).toContainText("Nothing to fill: it is not usable now.");
+      348 |     expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-old/e2e/composer-a5-lifecycle.spec.ts:345:83
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-9a748-ed-later-it-changes-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:360:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers 
+
+    Error: nothing added or removed, even for a moment
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "-sim-unreadable",
+    +   "+sim-show",
+    + ]
+
+      375 |     await gate.drain(page);
+      376 |     await page.waitForTimeout(1500);
+    > 377 |     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+          |                                                                                   ^
+      378 |     await expect(page.getByTestId("sim-unreadable")).toContainText("not a withdrawal or a refusal");
+      379 |     expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+      380 |     // Checking again is a fresh evaluation: it decides the standing, and Show it draws.
+        at /tmp/claude-0/s/061037598912/scratchpad/wt-old/e2e/composer-a5-lifecycle.spec.ts:377:83
+
+    Error Context: test-results/composer-a5-lifecycle-A5-c-f04b3-nknown-Check-again-recovers-composer-experimental-a2ui-1-0/error-context.md
+
+  4 failed
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:360:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:320:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:360:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers 
+exit 1

@@ -1,0 +1,82 @@
+Exact-head CI: run 49403288757 at 4c1f2d9541c63a98a0b780dd565058ab17ab14d8 (pull_request, attempt 1), read from the job logs by the reviewer on 2026-12-14.
+
+## Jobs
+152058646646	test	completed	success	4c1f2d9541c63a98a0b780dd565058ab17ab14d8
+152058647106	protocol-p0	completed	success	4c1f2d9541c63a98a0b780dd565058ab17ab14d8
+152058648815	production-hosted-ai-off	completed	skipped	4c1f2d9541c63a98a0b780dd565058ab17ab14d8
+
+production-hosted-ai-off: SKIPPED on the pull request. Skipped is not passed.
+
+## test job 152058646646: unit totals
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:       Tests  305 passed (305)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:       Tests  1506 passed (1506)
+      Tests  4 passed (4)
+independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+
+## test job: browser steps (step, then its summary lines)
+##[group]Run pnpm exec playwright test
+  4 skipped
+  109 passed (1.4m)
+##[group]Run pnpm --filter composer build
+check-default-artifact: 30 files clean of 123 markers
+##[group]Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+  120 passed (1.4m)
+##[group]Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+  90 passed (2.4m)
+##[group]Run pnpm --filter composer build:experimental
+##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+  5 skipped
+  925 passed (23.0m)
+##[group]Run pnpm --filter composer build:local
+##[group]Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+##[group]Run pnpm exec playwright test --config playwright.composer-local.config.ts
+  59 passed (3.1m)
+##[group]Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+  10 passed (53.5s)
+
+## V5 budget line (experimental suite)
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":44.800000000046566,"overview":242.90000000002328},"20":{"strip":51.800000000046566,"overview":430}},"ratio":{"strip":1.1562499999998377,"overview":1.7702758336762403}}
+Limits in e2e/composer-v5-drawing.spec.ts:153 (unchanged f89ab9e..4c1f2d9 and since caae8de): 153:const LIMIT = { strip: 1.35, overview: 2.1 } as const;
+Overview ratio 1.770 (limit 2.1, above the watch range: watch preserved); strip 1.156 (limit 1.35). Not re-run.
+
+## protocol-p0 job 152058647106
+upstream 36725eee042d: 28 pinned files verified
+catalog-schema: controls ok; n/a 2, pass 2
+spec-runner: controls ok; fail 65, pass 80
+python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+web-core: controls ok; pass 59
+dart-a2ui-lint: controls ok; pass 6
+mcp-transport: controls ok; pass 48
+A2UI P0 conformance at upstream 36725eee042d
+  catalog-schema: controls ok; conformance: pass 2, n/a 2
+  spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+  python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+  web-core: controls ok; conformance: pass 59
+  dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+  mcp-transport: controls ok; conformance: pass 48
+since the historical baseline baseline.json: 99 rows changed
+since the historical baseline baseline.p1a.json: 64 rows changed
+since the historical baseline baseline.p1b.json: 34 rows changed
+baseline unchanged
+s3-mcp: controls ok; n/a 1, pass 146
+s3-a2ui: controls ok; pass 166
+s3-agui: controls ok; pass 128
+s3-mcp: controls ok (5); n/a 1, pass 146
+s3-a2ui: controls ok (10); pass 166
+s3-agui: controls ok (5); pass 128

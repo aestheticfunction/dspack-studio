@@ -1,0 +1,97 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/061037598912/scratchpad/wt-ff1/apps/composer
+
+stderr | experimental/workspace/n1-probe.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stdout | experimental/workspace/n1-probe.test.ts
+N1-PROBE-OBSERVED {"R1":{"afterShow":{"standing":"refused","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Open slots v1 is not eligible for agents now. No other version is used in its place.","note":null,"epoch":2,"selection":1},"afterEvaluation":{"standing":"ok","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Open slots v1 is not eligible for agents now. No other version is used in its place.","note":null,"epoch":2,"selection":1}},"R2":{"afterShow":{"standing":"unreadable","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it. This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again.","note":null,"epoch":2,"selection":1},"afterEvaluation":{"standing":"ok","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it. This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again.","note":null,"epoch":2,"selection":1}},"R3":{"after":{"standing":"refused","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Open slots v1 is not eligible for agents now. No other version is used in its place.","note":null,"epoch":2,"selection":1},"foundChanged":true},"R5":{"resolution":{"ok":false,"code":"refused","stage":"data"}},"R6":{"standing":"ok","drawn":"open-slots@1","shown":true,"showing":false,"setAside":false,"said":"Shown: Open slots v1, drawn by the governed host.","note":null,"epoch":2,"selection":1}}
+
+ ❯ experimental/workspace/n1-probe.test.ts (6 tests | 3 failed) 2443ms
+   × A5 N1 review: a showing's own refusal or failure, and an older evaluation > R1 (item 1, 7, 8): an older successful evaluation delivered after a current showing's own refusal changes nothing 546ms
+     → expected { standing: 'ok', drawn: null, …(7) } to deeply equal { standing: 'refused', …(8) }
+   × A5 N1 review: a showing's own refusal or failure, and an older evaluation > R2 (item 2, 7, 8): an older successful evaluation delivered after a current showing's failure changes nothing 422ms
+     → expected { standing: 'ok', drawn: null, …(7) } to deeply equal { standing: 'unreadable', …(8) }
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R3 (item 3): an obsolete showing's own refusal does not set aside the current evaluation  362ms
+   × A5 N1 review: a showing's own refusal or failure, and an older evaluation > R4 (item 4): after the failure, a fresh evaluation recovers the standing and Show it draws 427ms
+     → expected 'ok' to be 'unreadable' // Object.is equality
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R5 (item 5): a data-check refusal from the governed host does not set aside a pending evaluation  321ms
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R6 (item 6): a successful showing with an evaluation pending draws, and the evaluation still applies  362ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/n1-probe.test.ts > A5 N1 review: a showing's own refusal or failure, and an older evaluation > R1 (item 1, 7, 8): an older successful evaluation delivered after a current showing's own refusal changes nothing
+AssertionError: expected { standing: 'ok', drawn: null, …(7) } to deeply equal { standing: 'refused', …(8) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -5,7 +5,7 @@[39m
+[2m    "said": "Open slots v1 is not eligible for agents now. No other version is used in its place.",[22m
+[2m    "selection": 1,[22m
+[2m    "setAside": false,[22m
+[2m    "showing": false,[22m
+[2m    "shown": false,[22m
+[32m-   "standing": "refused",[39m
+[31m+   "standing": "ok",[39m
+[2m  }[22m
+
+ ❯ experimental/workspace/n1-probe.test.ts:204:29
+    202|     const afterEvaluation = view(life.state);
+    203|     observed.R1 = { afterShow, afterEvaluation };
+    204|     expect(afterEvaluation).toEqual(afterShow);
+       |                             ^
+    205|     expect(JSON.stringify(life.state.standing)).toBe(refusal);
+    206|     expect(refusal).toContain("withdrawn");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  experimental/workspace/n1-probe.test.ts > A5 N1 review: a showing's own refusal or failure, and an older evaluation > R2 (item 2, 7, 8): an older successful evaluation delivered after a current showing's failure changes nothing
+AssertionError: expected { standing: 'ok', drawn: null, …(7) } to deeply equal { standing: 'unreadable', …(8) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -5,7 +5,7 @@[39m
+[2m    "said": "Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it. This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again.",[22m
+[2m    "selection": 1,[22m
+[2m    "setAside": false,[22m
+[2m    "showing": false,[22m
+[2m    "shown": false,[22m
+[32m-   "standing": "unreadable",[39m
+[31m+   "standing": "ok",[39m
+[2m  }[22m
+
+ ❯ experimental/workspace/n1-probe.test.ts:229:29
+    227|     const afterEvaluation = view(life.state);
+    228|     observed.R2 = { afterShow, afterEvaluation };
+    229|     expect(afterEvaluation).toEqual(afterShow);
+       |                             ^
+    230|     const before = resolves();
+    231|     await life.show();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  experimental/workspace/n1-probe.test.ts > A5 N1 review: a showing's own refusal or failure, and an older evaluation > R4 (item 4): after the failure, a fresh evaluation recovers the standing and Show it draws
+AssertionError: expected 'ok' to be 'unreadable' // Object.is equality
+
+Expected: [32m"unreadable"[39m
+Received: [31m"ok"[39m
+
+ ❯ experimental/workspace/n1-probe.test.ts:269:38
+    267|     failRead(false);
+    268|     await g.releaseAll();
+    269|     expect(life.state.standing.kind).toBe("unreadable");
+       |                                      ^
+    270|     await life.evaluate();
+    271|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  23:34:17
+   Duration  3.96s (transform 742ms, setup 0ms, collect 1.27s, tests 2.44s, environment 0ms, prepare 57ms)
+
+exit 1

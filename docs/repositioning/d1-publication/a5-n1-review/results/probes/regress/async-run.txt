@@ -1,0 +1,16 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 [cr-0.9.1] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again (8.2s)
+  ✓   2 [cr-0.9.1] › e2e/cr-async.spec.ts:118:3 › A5 corrections review: lifecycle under controlled delays › CR2 (B1): rapid keyboard choosing while every answer is slow, released newest first: the last choice only (9.1s)
+  ✓   3 [cr-0.9.1] › e2e/cr-async.spec.ts:151:3 › A5 corrections review: lifecycle under controlled delays › CR3 (B2): a showing past its authorization read when the approval is withdrawn elsewhere is never drawn; repeated withdraw and restore (12.7s)
+  ✓   4 [cr-0.9.1] › e2e/cr-async.spec.ts:213:3 › A5 corrections review: lifecycle under controlled delays › CR4 (S1): out-of-order evaluations, both orders: the newer revision's answer stands (22.0s)
+  ✓   5 [cr-0.9.1] › e2e/cr-async.spec.ts:479:3 › A5 corrections review: lifecycle under controlled delays › CRD (advisor D and S2): failures during checking and showing; stale rejection and stale completion; retry; leaving (9.8s)
+  ✓   6 [cr-1.0] › e2e/cr-async.spec.ts:43:3 › A5 corrections review: lifecycle under controlled delays › CR1 (B1): A's showing completes after B was chosen and drawn; then after B chosen but before drawn, out of order; then A again (8.4s)
+  ✓   7 [cr-1.0] › e2e/cr-async.spec.ts:118:3 › A5 corrections review: lifecycle under controlled delays › CR2 (B1): rapid keyboard choosing while every answer is slow, released newest first: the last choice only (9.4s)
+  ✓   8 [cr-1.0] › e2e/cr-async.spec.ts:151:3 › A5 corrections review: lifecycle under controlled delays › CR3 (B2): a showing past its authorization read when the approval is withdrawn elsewhere is never drawn; repeated withdraw and restore (13.5s)
+  ✓   9 [cr-1.0] › e2e/cr-async.spec.ts:213:3 › A5 corrections review: lifecycle under controlled delays › CR4 (S1): out-of-order evaluations, both orders: the newer revision's answer stands (23.2s)
+  ✓  10 [cr-1.0] › e2e/cr-async.spec.ts:479:3 › A5 corrections review: lifecycle under controlled delays › CRD (advisor D and S2): failures during checking and showing; stale rejection and stale completion; retry; leaving (10.1s)
+
+  10 passed (2.2m)
+exit 0

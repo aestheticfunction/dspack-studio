@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [cr-0.9.1] › e2e/cr-checks.spec.ts:138:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-O1: idle and resizing ask nothing; one Show it asks once; a change elsewhere still reaches the simulation (20.6s)
+  ✓  2 [cr-1.0] › e2e/cr-checks.spec.ts:138:3 › A5 corrections review: S5, O1, L12 and earlier data, S7 › CK-O1: idle and resizing ask nothing; one Show it asks once; a change elsewhere still reaches the simulation (20.6s)
+
+  2 passed (45.2s)
+exit 0

@@ -1,0 +1,17 @@
+Mon Dec 14 23:31:05 UTC 2026
+1339869 files changed:
+    105 docs/repositioning/d1-publication/a5-corrections-review
+1339869 non-a5-corrections-review paths: 0
+a5-corrections-review tree at 2fcc96d: 198273687d7928251dd46d14c42d400ee30207fb  files: 105
+a5-corrections-review tree at 1339869: 198273687d7928251dd46d14c42d400ee30207fb  files: 105
+a5-corrections-review tree at 4c1f2d9: 198273687d7928251dd46d14c42d400ee30207fb  files: 105
+REVIEW.md sha256 at 2fcc96d / 4c1f2d9: d9d6928a8c5fa52f67e2abee05e2a6f58a50fbf2e87292f234cfc6b0835013d7 / d9d6928a8c5fa52f67e2abee05e2a6f58a50fbf2e87292f234cfc6b0835013d7
+clean extract of 1339869: a5-corrections-review files 105, entries 104, sha256sum -c rc=0
+clean extract of 4c1f2d9: a5-corrections-review files 105, entries 104, sha256sum -c rc=0
+a5-review: trees 2fcc96d/4c1f2d9 a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4 a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4; checksums at 4c1f2d9: 125 OK of 125
+a3-review: trees 2fcc96d/4c1f2d9 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151; checksums at 4c1f2d9: 32 OK of 32
+a3-corrections-review: trees 2fcc96d/4c1f2d9 1f7c494302ca4e169a7b78a9ae94f953b265e295 1f7c494302ca4e169a7b78a9ae94f953b265e295; checksums at 4c1f2d9: 16 OK of 16
+a4-review: trees 2fcc96d/4c1f2d9 c1a85074fe737c318ade60fd98d0044619e191b2 c1a85074fe737c318ade60fd98d0044619e191b2; checksums at 4c1f2d9: 44 OK of 44
+a4-corrections-review: trees 2fcc96d/4c1f2d9 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac; checksums at 4c1f2d9: 66 OK of 66
+a4-sf1-review: trees 2fcc96d/4c1f2d9 2fcc96d:docs/repositioning/d1-publication/a4-sf1-review
+none 74f35c5903841b1da58898a65c9b3bc5c6f90939; checksums at 4c1f2d9: 47 OK of 47
