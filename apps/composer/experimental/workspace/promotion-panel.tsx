@@ -287,7 +287,7 @@ export function removeEdit(definition: CompositionDefinition, kind: "repeat" | "
 }
 
 /** The inspector's "From a block" section body. */
-export function PromotionDetails({ definition, promotion, block, editable, ops, status }: { definition: CompositionDefinition; promotion: Promotion; block: BlockDefinition | null | undefined; editable: boolean; ops: PromotionOps; status: { text: string; tone: "ok" | "bad" } | null }) {
+export function PromotionDetails({ definition, promotion, block, editable, ops, status, finalWord = "approved" }: { definition: CompositionDefinition; promotion: Promotion; block: BlockDefinition | null | undefined; editable: boolean; ops: PromotionOps; status: { text: string; tone: "ok" | "bad" } | null; /** A6.1 (G1): "finalized" in a project. */ finalWord?: "approved" | "finalized" }) {
   if (block === undefined) return <p className="cl-dim">Reading the block it came from…</p>;
   if (!block)
     return (
@@ -322,7 +322,7 @@ export function PromotionDetails({ definition, promotion, block, editable, ops, 
       </p>
       <p className={open ? "cl-warn" : "cl-ok"} data-testid="promotion-summary" role="status">
         {definition.status === "approved"
-          ? "Every action from the block was resolved before this version was approved."
+          ? `Every action from the block was resolved before this version was ${finalWord}.`
           : open === 0
             ? "Everything from the block is resolved. Run the checks, then it can be approved."
             : `${open} ${open === 1 ? "thing" : "things"} to resolve before this draft can be approved.`}

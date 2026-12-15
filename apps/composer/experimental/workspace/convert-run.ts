@@ -11,7 +11,7 @@ import { conversionRefusalWords, conversionWords, type ConversionWords } from "@
 import { acceptedSurfaces } from "./build-blocks";
 import { scopedStore, type WorkspaceContext } from "./context";
 import { a2uiVersionInUse, conversionDay, conversionRecord, conversionsFrom, planConversion, storeConversion, type ConversionPlan, type ConvertibleScreen } from "./conversion";
-import { bindingFor, governorFor, loadLibrary } from "./runtime";
+import { bindingFor, governorFor, loadLibrary, takenIds } from "./runtime";
 import { browserStore, type KeyValueStore } from "./storage";
 
 /** A composition made from this screen before, that the project still has. */
@@ -60,7 +60,7 @@ export async function openConversion(input: ConversionInput): Promise<Conversion
     screen,
     binding,
     governor,
-    taken: loaded.library.entries.map((e) => e.id),
+    taken: [...takenIds(loaded)],
     names: versions.map((v) => v.name),
     block: built ? { id: built.block.id, name: built.block.name } : null,
   });

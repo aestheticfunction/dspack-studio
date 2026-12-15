@@ -46,7 +46,7 @@ import {
 import { plainDataIssue } from "./authoring";
 import { missingValueOf, optionalPlace, placeInWords } from "./data-fields";
 import { slotsOf } from "./honest-wireframe";
-import { validated, type Binding, type LoadedLibrary } from "./runtime";
+import { draftsToStore, takenIds, validated, type Binding, type LoadedLibrary } from "./runtime";
 import { canSetText, optionalUse } from "./template-editing";
 import { readRecord, writeRecord, type Conversion, type KeyValueStore } from "./storage";
 
@@ -196,6 +196,8 @@ export async function storeConversion(loaded: LoadedLibrary, definition: Composi
   if (record.composition !== definition.id) return { ok: false, reason: "the record does not name this draft" };
   if (definition.status !== "draft" || definition.version !== 1) return { ok: false, reason: "a conversion makes a draft, version 1" };
   if (loaded.library.entry(definition.id)) return { ok: false, reason: `a composition “${definition.id}” already exists here` };
+  // A6.1 (G2): an id held only by a stored definition this build cannot open is taken too.
+  if (takenIds(loaded).has(definition.id)) return { ok: false, reason: `a composition “${definition.id}” is kept on this device, though this build can’t open it` };
   const v = await validated(definition, loaded.binding);
   if (!v.ok) return { ok: false, reason: v.issues[0] ?? "the loader refused it" };
   const composition = v.definition;
@@ -205,13 +207,14 @@ export async function storeConversion(loaded: LoadedLibrary, definition: Composi
   const before = readRecord("conversions", store);
   if (before.status === "unavailable") return { ok: false, reason: "this browser’s storage cannot be used, so the draft could not be kept" };
   if (before.status === "incompatible") return { ok: false, reason: "this device’s conversion records were written by a newer version of Composer, which this one does not overwrite" };
-  const known = new Set(library.entries.map((e) => e.id));
+  // A6.1 (G2): a composition kept only as a stored definition this build cannot open keeps its record.
+  const known = takenIds({ library, stored: loaded.stored });
   // A record whose composition is gone is dropped here; one for this id (a discarded draft's leftover) is replaced.
   const converted = [...before.value.converted.filter((c) => c.composition !== composition.id && known.has(c.composition)), record];
   const recorded = writeRecord("conversions", { converted }, store);
   if (!recorded.ok) return { ok: false, reason: `the draft was not made: ${recorded.reason}` };
   const drafts = [...loaded.stored.drafts.filter((d) => versionKey(d.id, d.version) !== versionKey(composition.id, composition.version)), composition];
-  const written = writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store);
+  const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
   if (!written.ok) {
     // Put the provenance record back as it was. If even that fails, the record names no composition and is ignored.
     writeRecord("conversions", { converted: before.value.converted }, store);

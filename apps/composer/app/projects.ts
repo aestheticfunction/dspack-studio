@@ -269,6 +269,63 @@ export function createProject(input: { name: string; description?: string; sourc
   return project;
 }
 
+/**
+ * A6.1 (G3; A6-ARCHITECTURE.md, W2 and M7): add one project to the list, and say truthfully whether it is listed.
+ *
+ * Unlike createProject, whose write is a convenience that may fail silently, this reports success only when the
+ * list was written and reads back exactly as written. It never overwrites a list it cannot read, keeps every existing
+ * entry exactly as stored (one this build does not understand included, in its place), and refuses an id already
+ * listed. Nothing calls it yet: the import paths keep createProject until a later increment is authorized (A6.3).
+ */
+export type AddProjectResult =
+  | { ok: true; project: StoredProject }
+  | { ok: false; code: "unavailable" | "unreadable" | "invalid" | "duplicate" | "not-written" | "not-listed"; reason: string };
+
+export function addProjectEntry(project: StoredProject): AddProjectResult {
+  const s = storage();
+  if (!s) return { ok: false, code: "unavailable", reason: "this browser keeps no local storage here" };
+  if (!isValidProject(project)) return { ok: false, code: "invalid", reason: "the project is not one the project list can hold" };
+  let raw: string | null;
+  try {
+    raw = s.getItem(KEY);
+  } catch (e) {
+    return { ok: false, code: "unavailable", reason: `the project list could not be read (${errorText(e)})` };
+  }
+  let existing: unknown[] = [];
+  if (raw !== null) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return { ok: false, code: "unreadable", reason: "the project list is not readable, so it was left as it is" };
+    }
+    if (!Array.isArray(parsed)) return { ok: false, code: "unreadable", reason: "the project list is not a list, so it was left as it is" };
+    existing = parsed;
+  }
+  if (existing.some((e) => !!e && typeof e === "object" && (e as { id?: unknown }).id === project.id)) {
+    return { ok: false, code: "duplicate", reason: `a project with id ${project.id} is already listed` };
+  }
+  const next = JSON.stringify([project, ...existing]);
+  try {
+    s.setItem(KEY, next);
+  } catch (e) {
+    return { ok: false, code: "not-written", reason: `the project list could not be written (${errorText(e)})` };
+  }
+  let back: string | null;
+  try {
+    back = s.getItem(KEY);
+  } catch (e) {
+    return { ok: false, code: "not-listed", reason: `the project list could not be read back (${errorText(e)})` };
+  }
+  if (back !== next) return { ok: false, code: "not-listed", reason: "the project list did not read back as written" };
+  return { ok: true, project };
+}
+
+function errorText(e: unknown): string {
+  if (e instanceof Error || (typeof DOMException !== "undefined" && e instanceof DOMException)) return [e.name, e.message].filter(Boolean).join(": ");
+  return "unknown error";
+}
+
 export function updateProject(id: string, patch: Partial<Pick<StoredProject, "name" | "description" | "source">>): StoredProject | null {
   const all = readAll();
   const at = all.findIndex((p) => p.id === id);

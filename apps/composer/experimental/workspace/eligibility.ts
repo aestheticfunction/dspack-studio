@@ -56,9 +56,20 @@ export async function agentEligibility(input: {
   promotionBlockers: string[];
   /** Where the version comes from: only a packaged definition carries the packaged approval. */
   origin: "packaged" | "device";
+  /**
+   * A6.1 (G1): an own project's version. Where this device's approvals can't be read there, the words never say that a
+   * person has not approved it, or that it was withdrawn and restored: the read failed, and the authority reason says so.
+   * The finding stays (it is not eligible either way); only what it is said to mean changes. The Sample is unchanged.
+   */
+  own?: boolean;
 }): Promise<Eligibility> {
   const evaluation = await evaluateEligibility({ ...input, packagedApproval: browserPackagedApproval(input.origin) });
-  const reasons = evaluation.findings.map((f): EligibilityReason => ({ kind: f.kind, text: textOf(f) }));
+  const unread = !!input.own && !input.authority.available;
+  const reasons = evaluation.findings
+    // Fail closed, a project's hosts were withdrawn because the record could not be read, not by a person: that is
+    // the authority reason, said once, never "withdrawn and restored since this tab checked it".
+    .filter((f) => !(unread && (f.kind === "stale" || f.kind === "withdrawn")))
+    .map((f): EligibilityReason => ({ kind: f.kind, text: unread && f.kind === "protocol" ? `Whether a person approved it for A2UI ${f.messageVersion} can’t be told: this device’s approvals can’t be read.` : textOf(f) }));
   const isSafety = reasons.some((r) => r.kind === "safety");
   // R22 (D1.1a): a private value is never offered to agents, masked or not (the authority answers
   // private-input-unsupported for both), so the words never teach hiding the field as the way to agents.

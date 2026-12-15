@@ -21,7 +21,7 @@ import { createHost, pinsFor, type CompositionDefinition, type Governor, type Ho
 import { describeComposition } from "@dspack-studio/composer-core/discovery";
 import type { Authority } from "./authority";
 import { agentEligibility, type EligibilityReason } from "./eligibility";
-import { promotionBlockers, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { originOf, ownProject, promotionBlockers, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { shaOf } from "./withdrawal";
 
 type Json = Record<string, any>;
@@ -54,7 +54,7 @@ const keyOf = (c: { id: string; version: number }) => `${c.id}@${c.version}`;
 
 async function eligibilityOf(ctx: DiscoveryContext, c: CompositionDefinition, record: Awaited<ReturnType<Authority["read"]>>) {
   const k = keyOf(c);
-  return agentEligibility({ definition: c, host: ctx.hosts.get(k), check: ctx.checks.get(k), governor: ctx.governor, authority: ctx.authority, record, approvalGeneration: ctx.approvalGen.get(k), promotionBlockers: await promotionBlockers(ctx.loaded, c), origin: ctx.loaded.origin.get(k) === "device" ? "device" : "packaged" });
+  return agentEligibility({ definition: c, host: ctx.hosts.get(k), check: ctx.checks.get(k), governor: ctx.governor, authority: ctx.authority, record, approvalGeneration: ctx.approvalGen.get(k), promotionBlockers: await promotionBlockers(ctx.loaded, c), origin: originOf(ctx.loaded, k), own: ownProject(ctx.loaded) });
 }
 
 /**

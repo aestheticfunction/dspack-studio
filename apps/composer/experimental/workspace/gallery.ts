@@ -6,6 +6,8 @@
  *
  * - The card shows the version the Compositions list names: the approved one, else the newest.
  * - An approved version whose approval is withdrawn on this device is not drawn: the canvas shows nothing from it.
+ * - A6.1 (G1): in a project whose approvals on this device can't be read, a finalized version is not drawn either, and
+ *   the card says the record can't be read, never that its approval is withdrawn.
  * - An approved version whose checks do not pass under the packaged rules is not drawn: the canvas would refuse it.
  * - A draft is drawn as the canvas previews it, labelled a draft by its standing.
  * - The example drawn is the version's first example expected to be shown; one whose design rules refuse it is not
@@ -16,7 +18,7 @@ import type { CompositionDefinition } from "@dspack-studio/composer-core/composi
 
 type Scenario = CompositionDefinition["scenarios"][number];
 
-export type ThumbState = "loading" | "shown" | "withdrawn" | "needs-check" | "refused" | "no-example";
+export type ThumbState = "loading" | "shown" | "withdrawn" | "unreadable" | "needs-check" | "refused" | "no-example";
 
 export interface CardPlan {
   /** The version the card stands for. */
@@ -34,8 +36,9 @@ export function cardVersion(entry: { approved?: CompositionDefinition | null; ve
 }
 
 /** What a card may draw, from what the workspace knows of its version on this device. */
-export function cardPlan(version: CompositionDefinition, facts: { withdrawn: boolean; checksPass: boolean | undefined }): CardPlan {
+export function cardPlan(version: CompositionDefinition, facts: { withdrawn: boolean; checksPass: boolean | undefined; unreadable?: boolean }): CardPlan {
   const scenario = version.scenarios.find((s) => s.expect !== "refused") ?? null;
+  if (version.status === "approved" && facts.unreadable) return { version, scenario: null, draw: false, state: "unreadable" };
   if (version.status === "approved" && facts.withdrawn) return { version, scenario: null, draw: false, state: "withdrawn" };
   if (version.status === "approved" && facts.checksPass === false) return { version, scenario: null, draw: false, state: "needs-check" };
   if (!scenario) return { version, scenario: null, draw: false, state: "no-example" };
@@ -47,6 +50,8 @@ export function thumbNote(state: ThumbState): string | null {
   switch (state) {
     case "withdrawn":
       return "Not shown: its approval is withdrawn on this device.";
+    case "unreadable":
+      return "Not shown: this device’s approvals can’t be read.";
     case "needs-check":
       return "Not shown until its checks pass.";
     case "refused":

@@ -39,7 +39,7 @@ export function useCardPictures({
   reference,
 }: {
   versions: readonly CompositionDefinition[];
-  facts: (v: CompositionDefinition) => { withdrawn: boolean; checksPass: boolean | undefined };
+  facts: (v: CompositionDefinition) => { withdrawn: boolean; checksPass: boolean | undefined; unreadable?: boolean };
   governor: Governor;
   a2uiVersion: "0.9.1" | "1.0";
   reference: "astryx" | "shadcn";
@@ -108,7 +108,7 @@ export function CompositionGallery({
   label: string;
   governor: Governor;
   a2uiVersion: "0.9.1" | "1.0";
-  facts: (v: CompositionDefinition) => { withdrawn: boolean; checksPass: boolean | undefined };
+  facts: (v: CompositionDefinition) => { withdrawn: boolean; checksPass: boolean | undefined; unreadable?: boolean };
   /** The versions' badges, as the Compositions list draws them. */
   versionBadges: (entry: Entry) => ReactNode;
   open: (id: string) => void;

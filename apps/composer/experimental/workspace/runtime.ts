@@ -114,7 +114,58 @@ export interface LoadedLibrary {
    */
   sample?: { added: string[]; skipped: SampleSkip[]; excluded: readonly { key: string; reason: string }[] };
   /** What the two authoring records held when read, and how they read. */
-  stored: { drafts: CompositionDefinition[]; approved: CompositionDefinition[]; retired: string[]; promotions?: Promotion[]; conversions?: Conversion[]; status: { drafts: ReadResult<unknown>["status"]; versions: ReadResult<unknown>["status"] } };
+  stored: {
+    drafts: CompositionDefinition[];
+    approved: CompositionDefinition[];
+    retired: string[];
+    promotions?: Promotion[];
+    conversions?: Conversion[];
+    status: { drafts: ReadResult<unknown>["status"]; versions: ReadResult<unknown>["status"] };
+    /**
+     * A6.1 (G2): the stored definitions this build could not open, exactly as stored. Their records read (the
+     * envelope and every definition are well formed); this context's design system refuses them. They are left out
+     * of the library and reported, and every write of their record keeps them (`draftsToStore`, `approvedToStore`).
+     * A malformed record is not here: it keeps its own rule (storage.ts, `.preserved`).
+     */
+    unopened?: { drafts: CompositionDefinition[]; approved: CompositionDefinition[] };
+  };
+}
+
+/**
+ * A6.1 (origin safety): whether this library is an own project's. A project holds no packaged composition (D1.3a): its
+ * binding has no packaged sidecar, and every version in it is this device's. Libraries built before D1.3a carry no
+ * binding; they are the Sample's.
+ */
+export const ownProject = (loaded: Pick<LoadedLibrary, "binding">): boolean => !!loaded.binding && loaded.binding.id !== SAMPLE_BINDING.id;
+
+/**
+ * A6.1 (origin safety): where a version comes from, for every reader that decides or says anything about its approval.
+ * In an own project it is always this device's, whatever the origin map says (present, missing, unexpected, or wrongly
+ * "packaged"), so an own-project version never carries the packaged approval: its approvals are only those its own
+ * authority records. In the Sample, as before: packaged unless recorded as this device's.
+ */
+export function originOf(loaded: Pick<LoadedLibrary, "binding" | "origin">, key: string): "packaged" | "device" {
+  if (ownProject(loaded)) return "device";
+  return loaded.origin.get(key) === "device" ? "device" : "packaged";
+}
+
+const NONE_UNOPENED = Object.freeze({ drafts: [] as CompositionDefinition[], approved: [] as CompositionDefinition[] });
+/** A6.1 (G2): the stored definitions this build could not open, as stored. */
+export const unopenedOf = (loaded: Pick<LoadedLibrary, "stored">): { drafts: readonly CompositionDefinition[]; approved: readonly CompositionDefinition[] } => loaded.stored.unopened ?? NONE_UNOPENED;
+
+/** A6.1 (G2): the drafts record to write: every stored draft this build cannot open, as stored, then `drafts`. */
+export const draftsToStore = (loaded: Pick<LoadedLibrary, "stored">, drafts: readonly CompositionDefinition[]): CompositionDefinition[] => [...unopenedOf(loaded).drafts, ...drafts];
+
+/** A6.1 (G2): the approved list of the versions record to write: every stored version this build cannot open, then `approved`. */
+export const approvedToStore = (loaded: Pick<LoadedLibrary, "stored">, approved: readonly CompositionDefinition[]): CompositionDefinition[] => [...unopenedOf(loaded).approved, ...approved];
+
+/**
+ * A6.1 (G2): every composition id this context holds: each the library shows, and each held only by a stored definition
+ * this build cannot open. A new composition, a conversion or a promotion never takes one of them.
+ */
+export function takenIds(loaded: Pick<LoadedLibrary, "library" | "stored">): Set<string> {
+  const { drafts, approved } = unopenedOf(loaded);
+  return new Set([...loaded.library.entries.map((e) => e.id), ...drafts.map((c) => c.id), ...approved.map((c) => c.id)]);
 }
 
 /**
@@ -194,19 +245,25 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
   // A3: where a composition made from a kept screen came from. A malformed or unreadable record reads as none.
   const conversions = readRecord("conversions", store);
   const issues = [...loaded.issues, ...loaded.disabled.map((d) => `${d.composition}: ${d.issues.join("; ")}`)];
-  const valid = async (list: CompositionDefinition[], what: string) => {
+  // A6.1 (G2): a stored definition this design system refuses is left out of the library and kept as stored.
+  const unopened = { drafts: [] as CompositionDefinition[], approved: [] as CompositionDefinition[] };
+  const valid = async (list: CompositionDefinition[], what: string, left: CompositionDefinition[]) => {
     const kept: CompositionDefinition[] = [];
     for (const c of list) {
       const found = await definitionIssues(c, binding);
       if (found.length === 0) kept.push(c);
-      else issues.push(`${what} ${versionKey(c.id, c.version)} on this device was left out: ${found[0]}`);
+      else {
+        left.push(c);
+        issues.push(`${what} ${versionKey(c.id, c.version)} on this device was left out of the library and kept as stored: ${found[0]}`);
+      }
     }
     return kept;
   };
-  const approved = await valid(versions.value.approved, "approved version");
+  // In a project the definition's literal says only that its content is final (A6-D1); the Sample's words are unchanged.
+  const approved = await valid(versions.value.approved, binding.id === SAMPLE_BINDING.id ? "approved version" : "finalized version", unopened.approved);
   const approvedKeys = new Set(approved.map((c) => versionKey(c.id, c.version)));
   // A draft left behind by an approval whose cleanup did not finish is superseded by the approved version.
-  const storedDrafts = (await valid(drafts.value.drafts, "draft")).filter((c) => !approvedKeys.has(versionKey(c.id, c.version)));
+  const storedDrafts = (await valid(drafts.value.drafts, "draft", unopened.drafts)).filter((c) => !approvedKeys.has(versionKey(c.id, c.version)));
   const replaced = new Set([...approvedKeys, ...storedDrafts.map((c) => versionKey(c.id, c.version)), ...versions.value.retired]);
   let sample: LoadedLibrary["sample"];
   let added: CompositionDefinition[] = [];
@@ -230,7 +287,7 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
     origin,
     packaged: [...loaded.usable, ...added],
     ...(sample ? { sample } : {}),
-    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, conversions: conversions.value.converted, status: { drafts: drafts.status, versions: versions.status } },
+    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, conversions: conversions.value.converted, status: { drafts: drafts.status, versions: versions.status }, unopened },
   };
 }
 

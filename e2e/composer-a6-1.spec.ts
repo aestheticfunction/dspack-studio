@@ -216,6 +216,11 @@ test.describe("A6.1: truthful and safe states that exist today", () => {
     await expect.soft(page.getByTestId("approval-by-version")).not.toContainText("Not approved");
     await expect.soft(page.getByTestId("approve-protocol")).toHaveCount(0);
     await expect(page.getByTestId("agent-eligibility")).toHaveAttribute("data-eligible", "false");
+    // Added with the implementation (not part of the failing-first commit): the eligibility words never turn the failed
+    // read into "a person has not approved it", or into a withdrawal and restoration.
+    await expect.soft(page.getByTestId("agent-eligibility")).toContainText("can’t be told: this device’s approvals can’t be read");
+    await expect.soft(page.getByTestId("agent-eligibility")).not.toContainText("A person has not approved");
+    await expect.soft(page.getByTestId("agent-eligibility")).not.toContainText("withdrawn and restored");
   });
 
   test("F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept", async ({ page }) => {
