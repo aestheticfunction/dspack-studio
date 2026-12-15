@@ -1,0 +1,16 @@
+# Preserved final review (e5a93de), checked 2026-12-15T01:29:51Z
+preserving commit: accd4b3706f49b9e0061cbe582335be37777aab6
+tree at e5a93de: 4aebe45cac380845222bcdfe1c5472e12c817c66
+tree preserved:  4aebe45cac380845222bcdfe1c5472e12c817c66
+tracked files: 53; untracked or ignored: 0
+checksums: 52 of 52 OK
+REVIEW.md sha256: bc3b5cddf7d986b286bb93385835641fcfaee5a4a223fafcbfac26c3f68063db
+paths outside the folder in the preserving commit: 0
+earlier reviews, tree at the merge 4e63493 / now, checksums now:
+  a5-corrections-review 198273687d7928251dd46d14c42d400ee30207fb 198273687d7928251dd46d14c42d400ee30207fb 104/104
+  a5-review a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4 a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4 125/125
+  a3-review 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151 1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151 32/32
+  a3-corrections-review 1f7c494302ca4e169a7b78a9ae94f953b265e295 1f7c494302ca4e169a7b78a9ae94f953b265e295 16/16
+  a4-review c1a85074fe737c318ade60fd98d0044619e191b2 c1a85074fe737c318ade60fd98d0044619e191b2 44/44
+  a4-corrections-review 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac 765e98ac04c79ceb87e8cbfd888b5b7168aa54ac 66/66
+  a4-sf1-review 74f35c5903841b1da58898a65c9b3bc5c6f90939 74f35c5903841b1da58898a65c9b3bc5c6f90939 47/47

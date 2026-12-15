@@ -899,3 +899,54 @@ its tree (`42ab805`) equals the accepted head's.
 
 **Next: A5,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
 paid inference, emitter or generator change, catalog expansion, C5c or native shadcn/ui typed input.
+
+## 22. A5 accepted, integrated and closed
+
+The owner accepted the final independent review of N1 (`e5a93de`, ACCEPT, no blocking or should-fix finding) and, with
+it, A5: an own project's Agents and its governed simulation, option P1 with PG-1 to PG-5
+([../functional/A5.md](../functional/A5.md), sections 13 to 15). The independent review (`be412f1`) found B1, B2, S1 to
+S7 and the optional O1 to O7; the corrections review (`2fcc96d`) accepted B1, B2, S2 to S7 and O1, and S1 except one
+residual, N1, which was then corrected. The two optional coverage observations NO1 and NO2 are recorded without
+implementation.
+
+**Before merging:** #191 was still at the accepted head `4c1f2d9541c63a98a0b780dd565058ab17ab14d8`, its base `main` at
+`caae8de`, mergeable and clean, with no review threads and exact-head CI (run 49403288757) passed;
+`production-hosted-ai-off` skipped there, as on every pull request. Nothing in its diff touches `packages/`, the lockfile,
+a manifest, a workflow, the Worker's configuration, the authority, the protocol baselines or the performance thresholds.
+Every review's checksums verify (125, 104 and 52, and the earlier 32, 16, 44, 66 and 47).
+
+**The merge.** aestheticfunction/dspack-studio#191 was marked ready and merged by merge commit
+`4e634939c8ece0b92caf88f51d32eb8d93fca369`, pinned to the accepted head; its parents are `caae8de` and `4c1f2d9`, and
+its tree (`4b6585b4`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a5-evidence/merge/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 49432101601) | Passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: composer-core 1,104, Composer 1,506, authority 421 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 925 (5 skipped) with A5's journeys and lifecycle spec at A2UI 0.9.1 and 1.0, local-only 59, against the real agent 10. None failed or flaky. Protocol P0 inspected: "baseline unchanged", its fail counts the recorded upstream conformance rows; the S3 interop validators pass |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `a38036ec`, and deployment `3b60f0df` serves it at 100%, with bindings and settings identical to `72489375`'s |
+| Default artifact | A clean build of the merged tree: 30 files clean of all 123 markers, with the same file names as A4's merged build. Production serves 22 of them byte for byte, and its build manifests byte for byte under its own build id; the rest are the pages and entry chunks, the entry chunks the same as at F2's, A3's and A4's closures. No A5, A4, A3, experimental or local-runner marker in anything production serves |
+| Production smoke | 31 of 32, the one failure environmental: the proxy refuses Cloudflare's analytics beacon |
+| Production rendering | 54 of 54: F2's button spec, canvas containment, dialog rendering and Badge rendering |
+| Hosted AI | Off: `production-hosted-ai-off` ran and passed on `main`, `HOSTED_AI` is `off`, and `/api/models` offers only `scripted` |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+| Experimental workspace | Not activated; A5's behaviour is verified by the exact-head and main CI experimental suites at A2UI 0.9.1 and 1.0, not in production. It is not publicly available |
+| Performance watch | Strip 0.96, Overview 1.59, inside the 1.40 to 1.70 watch range and the 2.1 limit (the exact-head run's 1.77 was above the watch range, below the limit); counts exact; nothing recalibrated |
+
+**Recorded at the owner's direction:**
+
+1. **A5 is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.26) and in
+   A5.md section 15.
+2. **The final review is preserved unedited** under `../a5-n1-review/`, its tree and 52 checksums verified; the earlier
+   reviews remain byte-identical.
+3. **Carried, unchanged:** R9's complete agent-facing input contract, a prerequisite for P4 and external consumption;
+   the native shadcn/ui typed-input and table-text decisions; the shared `DiscoveryPanel` refresh; OA (with D2), OB,
+   OC, OD, N2, OT, NO1 and NO2; O2 to O7, I1 to I4, D1 to D3; the performance watch and every other recorded deferral.
+4. **Retained under O6 and A8:** the sticky approval bar obscures keyboard-focused controls at 360 and 390 px, **to be
+   resolved and verified before Pilot A readiness**; unannounced guidance and the live region after recovery; Safari,
+   real iOS and VoiceOver.
+5. **Not authorized by the closure:** live agent selection, external consumption, publication, action execution or
+   consequential commitments.
+
+**Next: A6,** which receives its own authorization. Nothing in it has started; no experimental activation, hosted AI,
+authority provisioning, package publication or paid inference.

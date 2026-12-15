@@ -1,0 +1,48 @@
+Main CI on #191's merge commit 4e634939c8ece0b92caf88f51d32eb8d93fca369 (run 49432101601), read from each job's log.
+
+Checks:
+  test                         success  00:46:06Z to 01:28:42Z  (job 152159582045)
+  protocol-p0                  success  00:46:06Z to 00:50:09Z  (job 152159582325)
+  production-hosted-ai-off     success  00:46:06Z to 00:56:02Z  (job 152159582463), ran on main
+  Workers Builds: dspack-studio-composer  success  (check run 152160707551; build 6e6a8620; version a38036ec)
+  copilot-pull-request-reviewer  success  (check run 152159599059). Not a job of this repository's CI workflow; it had not
+    appeared on earlier merges. Observed and recorded; it gates nothing here.
+
+test:
+  Install: pnpm install --frozen-lockfile. Contracts: catalogs built; check:sync "in sync" for the Astryx contract, and the
+  pinned shadcn/ui contract's inherited note "upstream drift: main has moved (v3.2.0 ...) NOT current production shadcn
+  coverage — see docs/CONTRACT-PIN.md (#48)", identical at the accepted head's runs; the Astryx drift check is report-only.
+  Unit tests (vitest), every package passing:
+    a2ui-versions 2, contracts 2, agui-bridge 10, a2ui-ingest 24, composer-core 1,104, replay 25, wireframe-renderers 11,
+    shadcn-renderers 107, worker-runtime 19, block-bench 305, authority 421 (3 skipped), scenarios 5,
+    shadcn-form-renderers 37, composer-runner 35, web 6, agent 66, Composer 1,506.
+  pnpm -r typecheck: every package "Done".
+  S3 interop (authority): 4 of 4; independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed.
+  Browser (Playwright), none failed and none flaky:
+    web (playwright.config.ts)                      109 passed, 4 skipped
+    composer smoke and product                      120 passed
+    composer agent mode                              90 passed
+    composer experimental (both A2UI projects)      925 passed, 5 skipped (930), the same as the accepted head's run.
+      The experimental config's two projects list composer-a5-agents.spec.ts and composer-a5-lifecycle.spec.ts, so
+      A5's J1 to J7 and the lifecycle spec's L1 to L14 ran at A2UI 0.9.1 and 1.0 (the CI reporter prints counts, not
+      names: 888 before A5, plus 14 and 28)
+    composer local-only                              59 passed
+    composer and local against the real agent       10 passed
+  Default artifact: "check-default-artifact: 30 files clean of 123 markers".
+  Local-only isolation: "check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none".
+  V5 budget: counts exactly as recorded (12 steps: strip 6 mounted / 531 stage elements, overview 12 / 831; 20 steps:
+    strip 6 / 598, overview 20 / 1,368). Medians: strip 51.1 and 49.1 ms, overview 294.1 and 467.1 ms. Ratios: strip
+    0.96 (limit 1.35), Overview 1.59 (limit 2.1). Inside the 1.40 to 1.70 watch range here; the accepted head's run
+    measured 1.77 and e73a543's 1.72. The figure moves between runners; nothing recalibrated, no run repeated.
+
+protocol-p0: upstream 36725eee042d, 28 pinned files verified; every control ok.
+  catalog-schema: conformance pass 2, n/a 2
+  spec-runner: conformance pass 66, fail 33; diagnostic pass 14, fail 32
+  python-a2ui-core: conformance pass 35, fail 17, n/a 8
+  web-core: pass 59; dart-a2ui-lint: pass 4, diagnostic pass 2; mcp-transport: pass 48
+  "baseline unchanged". The fail rows are the recorded upstream conformance state, not regressions and not passes.
+  S3 transcripts through the official validators: s3-mcp 146 pass (1 n/a), s3-a2ui 166, s3-agui 128; controls ok.
+
+production-hosted-ai-off (on main, not skipped): verify-hosted-ai-off.mjs --public-only --watch 600, 20 rounds spanning
+  the 00:48:05Z deployment, 40 "ok" lines: GET /api/models ["scripted"] (20); POST /api/propose 503 "unavailable" (20);
+  "Hosted generation is off."

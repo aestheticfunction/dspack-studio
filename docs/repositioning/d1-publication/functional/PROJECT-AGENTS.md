@@ -1,7 +1,10 @@
 # An own project's Agents and Playground: assessment
 
-**Adopted, not implemented.** The owner adopted P1 and PG-1 to PG-5 at the functional planning checkpoint (FR-6,
-[ROADMAP.md](ROADMAP.md), section 7.1); A5 still needs its own authorization. Written at the V6 closure, against `main` at `e3160cf`, alongside the
+**Adopted, and P1 implemented as A5: accepted, merged (`4e63493`) and closed** ([A5.md](A5.md), section 15;
+[ROADMAP.md](ROADMAP.md), section 7.26). The owner adopted P1 and PG-1 to PG-5 at the functional planning checkpoint
+(FR-6, [ROADMAP.md](ROADMAP.md), section 7.1). P1 is in the experimental workspace only, not activated. P3 (B0) and P4
+remain unimplemented and unauthorized; a complete agent-facing input contract (A5.md section 13.5) is a prerequisite for
+P4. Written at the V6 closure, against `main` at `e3160cf`, alongside the
 conversion ([../v5/CONVERSION.md](../v5/CONVERSION.md)). It answers the owner's direction at the closure:
 
 > Elevate N-9 from a usability observation to an explicit product requirement and evaluate it alongside
