@@ -80,8 +80,55 @@ export function downloadProjectExport(exp: ProjectExport): void {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * A6a (PORTABILITY.md decision P4; SAVE-AND-RESTORE.md 3.3; docs/repositioning/d1-publication/functional/A6a.md): what a
+ * file's `compositions` section holds, read only to say so. No build keeps compositions from a file yet, so a file
+ * written by a later build (A6) would otherwise lose them here in silence. Nothing in the section is read further:
+ * no definition, hash, binding or approval, and nothing of it is kept.
+ *
+ * - `absent`: the file has no `compositions` key.
+ * - `empty`: the key holds nothing: `null`, `[]`, `{}`, or the specified shape with `items: []`.
+ * - `present`: `items` lists at least one entry, or the section holds anything this build cannot read as empty. A
+ *   section this build cannot read is never taken as empty: silence there is the loss the notice exists to prevent.
+ */
+export type CompositionsInFile = "absent" | "empty" | "present";
+
+export function compositionsInFile(raw: Record<string, unknown>): CompositionsInFile {
+  if (!("compositions" in raw)) return "absent";
+  const section = raw.compositions;
+  if (section === null) return "empty";
+  if (Array.isArray(section)) return section.length === 0 ? "empty" : "present";
+  if (isPlainObject(section)) {
+    if (Array.isArray(section.items)) return section.items.length === 0 ? "empty" : "present";
+    return Object.keys(section).length === 0 ? "empty" : "present";
+  }
+  return "present";
+}
+
+/** A6a: the P4 sentence, said whole wherever a build drops a file's compositions. */
+export const COMPOSITIONS_NOT_KEPT = "This file has compositions; this build does not keep them.";
+
+/** What the designer can still rely on: the file is unchanged, and an export from here would not carry them on. */
+const STILL_IN_THE_FILE = "The file you imported still has them; an export from this project will not include them.";
+
+/**
+ * A6a, the default build: the import's own "Opened …" notice, for a file with compositions. It replaces "Export again
+ * to move it on", which would move the project on without them.
+ */
+export function importedWithoutCompositionsNotice(name: string): string {
+  return `Opened “${name}”. ${COMPOSITIONS_NOT_KEPT} This version of Composer imported the project without them; it works in this browser. ${STILL_IN_THE_FILE}`;
+}
+
+/**
+ * A6a, the experimental build: its "Opened …" notice is a toast that shows its first sentence and leaves, so this is a
+ * warning of its own, naming the project, which stays until dismissed.
+ */
+export function compositionsNotKeptWarning(name: string): string {
+  return `${COMPOSITIONS_NOT_KEPT} This version of Composer imported “${name}” without them. ${STILL_IN_THE_FILE}`;
+}
+
 export type ImportResult =
-  | { ok: true; name: string; description: string; vocab: ProjectVocab; flows: Flow[] }
+  | { ok: true; name: string; description: string; vocab: ProjectVocab; flows: Flow[]; compositions: CompositionsInFile }
   | { ok: false; error: string };
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
@@ -150,5 +197,7 @@ export function parseProjectImport(text: string): ImportResult {
       previewRegistry: normalizeRegistry(raw.previewRegistry),
     },
     flows,
+    // A6a: said, never kept. Read only after every refusal above, so a refused file says nothing about compositions.
+    compositions: compositionsInFile(raw),
   };
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { ComposerProvider, useComposer } from "./state";
+import { COMPOSITIONS_NOT_KEPT } from "./project-portability";
 import { BuildView } from "./views/build-view";
 import { ProjectsView } from "./views/projects-view";
 import { ProjectView } from "./views/project-view";
@@ -137,6 +138,17 @@ function Shell() {
       root.style.scrollPaddingTop = "";
     };
   }, []);
+
+  // A6a, default build: the notice that an imported file's compositions were not kept is a disclosure of loss. On a
+  // phone the Import button sits below the fold and Build opens where the page was scrolled to, which would leave the
+  // notice above the screen; so it is brought into view, with the room its wrapper keeps above it (if it is in view
+  // already, nothing moves). Focus stays where it was: the notice is a status. Every other notice, and every other
+  // import, is left as it was.
+  const noticeRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") return;
+    if (state.notice?.includes(COMPOSITIONS_NOT_KEPT)) noticeRef.current?.scrollIntoView({ block: "nearest" });
+  }, [state.notice]);
 
   // Follow the project lifecycle: opening a project lands on Build; closing (or
   // first run with none) lands on the hub. Fires only when the identity changes,
@@ -400,7 +412,7 @@ function Shell() {
         {/* V6a, experimental only: the notice by its kind (experimental/shell/notices.tsx), which keeps both rules above. */}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && Notices && !inLibrary && <Notices left={leftNotice?.current.notice ?? null} departures={leftNotice?.current.departures ?? 0} view={view} />}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL !== "1" && state.notice && !inLibrary && (
-          <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
+          <div ref={noticeRef} style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p
               data-testid="notice"
               role="status"
