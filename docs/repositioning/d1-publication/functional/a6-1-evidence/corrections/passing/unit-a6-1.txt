@@ -1,0 +1,31 @@
+The seven A6.1 unit files at 5cb1ddb9c3563fc48aad8a0369d148fa7f9361da (a6-1-f1 and project-registry with the corrections).
+Command: cd apps/composer && vitest run <the seven files>
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ app/project-registry.test.ts (16 tests) 10ms
+ ✓ experimental/workspace/a6-1-unread.test.ts (6 tests) 1879ms
+   ✓ A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  777ms
+   ✓ A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  554ms
+ ✓ experimental/workspace/a6-1-f1.test.ts (11 tests) 2632ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > writes the kept version once, byte for byte, and the newly approved version as approved  522ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > a fresh load afterwards reports the kept version once, and opens the approved one  325ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > repeating the sequence in a later session does not grow the record  599ms
+stderr | experimental/workspace/a6-1-drafts.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/a6-1-records.test.ts (2 tests) 167ms
+ ✓ experimental/workspace/a6-1-standing.test.ts (19 tests) 6ms
+ ✓ experimental/workspace/a6-1-drafts.test.ts (27 tests) 724ms
+   ✓ A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)  307ms
+ ✓ experimental/workspace/a6-1-origin.test.ts (13 tests) 5388ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin as loaded (device): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  387ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  1694ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  1355ms
+
+ Test Files  7 passed (7)
+      Tests  94 passed (94)
+   Start at  21:46:42
+   Duration  6.77s (transform 1.63s, setup 0ms, collect 4.69s, tests 10.81s, environment 1ms, prepare 492ms)
+

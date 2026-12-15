@@ -1,0 +1,21 @@
+Default artifact: main-identical source (built earlier in this repository directory, /tmp/claude-0/s/935014051591/scratchpad/base-out) against the corrected head 5cb1ddb9c3563fc48aad8a0369d148fa7f9361da, built in the same directory with pnpm --filter composer build.
+Build output: > pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 123 markers
+
+baseline base-out: 30 files, build id TDW82FirOqN-iYBq7i6eY
+candidate apps/composer/out: 30 files, build id _7HvK85kSB0j8Y8RsbpOG
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False; and the per-build render key: True
+  index.html: equal after normalising the build id: False; and the per-build render key: True
+  index.txt: equal after normalising the build id: False; and the per-build render key: True
+webpack runtime: _next/static/chunks/webpack-b009adc2ee9eca3e.js
+files containing 'addProjectEntry': 0
+files containing 'commit-unconfirmed': 0
+files containing 'could not be confirmed': 0
+files containing 'not approved on this device': 0
+files containing 'kept as stored': 0
+files containing 'finalOnly': 0
+files containing 'approvalsUnread': 0
+files containing 'approvedToStore': 0
+files containing 'Finalized · not approved': 0

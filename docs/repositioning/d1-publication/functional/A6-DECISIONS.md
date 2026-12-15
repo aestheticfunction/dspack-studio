@@ -96,3 +96,26 @@ table-text binding; PORTABILITY P3 and P5; PROJECT-AGENTS P3 and P4; C5c; genera
 import; catalog expansion; format 0.2; the existing connected Sample observation; A7, A8 and A9; accessibility and
 real-device obligations; the existing Overview performance watch. The legacy default interface is not modernized. No
 canonical runtime hashing, new definition schema, migration or runtime transition is introduced.
+
+## 6. The A6.1 review and the authorized corrections (F-1, S-1, S-2)
+
+The independent A6.1 review ([../a6-1-review/REVIEW.md](../a6-1-review/REVIEW.md), `4055ad9`, preserved unedited)
+returned **TARGETED REVISIONS REQUIRED**. The product owner accepted that verdict and recorded:
+
+| | Decision |
+|---|---|
+| Accepted | G1; own-project origin safety; G2's independently verified own-project behavior; G3's existing write behavior; the protected architecture; artifact isolation |
+| Authorized | **F-1**: correct the duplicate write of an unopenable finalized version (the Sample: an approval, then a packaged-draft discard). **S-1**: replace `not-listed` with an uncertainty result (`commit-unconfirmed`) and document the registry result contract. **S-2**: correct the unsupported attribution of the V6d failure in `A6.1.md` and the pull request. Nothing else |
+| F-1's qualifications | De-duplication by version identity is acceptable only if it preserves all authored content and does not silently resolve conflicting definitions; alternatively, keep a consistent distinction between the loaded approved subset and the full stored list. No additional persistence representation. Identical duplicates are distinguished from conflicting same-key definitions, and the existing refusal or conflict behavior is preserved. No general repair or migration of malformed or conflicting historical records. If broader storage semantics are needed, stop and report |
+| S-1's limits | No additional registry write, automatic retry, rollback or deletion; no production consumer; `projects.ts`, `createProject` and both import paths unchanged |
+| Retained, not implemented | Historical withdrawals of never-approved versions (restoring one runs fresh checks and records a legitimate new approval for the selected A2UI version); composer-core's terminology; last-writer-wins multi-tab limits; differing-content superseded drafts in inherited multi-tab cases; older-build draft loss; `createProject`'s silent failure; the connected Sample's deferred origin observation; the review's optional and inherited findings and test-coverage and wording notes; the unestablished V6d failure cause |
+| Not authorized | Reopening the other accepted findings; a broader storage or authority redesign; self-acceptance, merge, deployment, activation, hosted AI, package publication, A6.2 or A6.3 |
+
+**Qualification added to the before-A6.3 checkpoints** (section 4, questions 2, 3 and 5; a mandatory prerequisite,
+not implemented in A6.1): an unconfirmed registry commit must never directly authorize deletion of staged project
+content. A6.3 must establish the current registry state by project id, account for concurrency, and define safe
+recovery when the state remains unreadable.
+
+The six before-A6.2 and six before-A6.3 checkpoints of section 4 otherwise stand as written. No later checkpoint is
+authorized for implementation, and every exclusion of section 5, accessibility obligation and performance watch remains
+in force. The next independent review verifies F-1, S-1, S-2 and their immediate regression boundary only.
