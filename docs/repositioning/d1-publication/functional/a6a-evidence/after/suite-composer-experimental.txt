@@ -1,0 +1,24 @@
+
+Running 936 tests using 2 workers
+·······································································[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":61}}
+··[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":546}}
+·[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+···[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+··[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+·
+·[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+···············································································
+················································································
+················································································
+················································································
+················································································
+····V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":45.85000000009313,"overview":253.10000000009313},"20":{"strip":49.199999999953434,"overview":370.5500000002794}},"ratio":{"strip":1.0730643402367175,"overview":1.4640458316876455}}
+············································································
+················································································
+················································································
+································································°···············
+°··············°····°°··························································
+························································
+  5 skipped
+  931 passed (22.5m)
+EXIT=0

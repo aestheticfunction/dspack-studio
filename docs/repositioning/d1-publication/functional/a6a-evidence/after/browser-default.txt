@@ -1,0 +1,10 @@
+
+Running 6 tests using 1 worker
+
+[1/6] [composer-product] › e2e/composer-a6a-default.spec.ts:72:3 › A6a: the default build's reader › a 0.1 file with no compositions imports as before, through the browser's own file chooser
+[2/6] [composer-product] › e2e/composer-a6a-default.spec.ts:88:3 › A6a: the default build's reader › an empty compositions section is no compositions: the notice is the ordinary one
+[3/6] [composer-product] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes
+[4/6] [composer-product] › e2e/composer-a6a-default.spec.ts:144:3 › A6a: the default build's reader › refused and cancelled imports write nothing and say nothing about compositions
+[5/6] [composer-product] › e2e/composer-a6a-default.spec.ts:173:3 › A6a: the default build's reader › by keyboard alone, at desktop and phone widths, the notice is read as a status and fits
+[6/6] [composer-product] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens
+  6 passed (9.0s)

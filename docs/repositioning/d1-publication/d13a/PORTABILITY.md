@@ -1,5 +1,10 @@
 # D1.3a: composition portability plan
 
+**Status, after A5's closure:** through Pilot A's PA-2 the owner accepted **P1, P2, P4 and P6**; P3 and P5 stay
+deferred ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.27). **P4, the reader's notice, is built as
+A6a** and awaits independent acceptance ([../functional/A6a.md](../functional/A6a.md)). Nothing else here is
+implemented or authorized.
+
 **A plan only. Nothing here is implemented or authorized.** In D1.3a a project's compositions are kept in this browser,
 under the project's UUID, and nowhere else (DESIGN.md, sections 4 and 5). The workspace says so:
 

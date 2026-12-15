@@ -1,0 +1,15 @@
+ADDED:
+   1 "absent"
+   1 "This file has compositions; this build does not keep them."
+   1 "Opened “"
+   1 "fact"
+   1 "compositions"
+   4 "empty"
+   5 "present"
+   1 "”. "
+   1 " This version of Composer imported the project without them; it works in this browser. "
+   1 "The file you imported still has them; an export from this project will not include them."
+   1 '/g))a.add(t[1]);return[...a]}(e),calls:t}:n))},S={path:D,prompt:p?e.goal:s.restated,intent:f,modelRef:e.modelRef,...nL?{provider:nL}:{},...p?{conversation:[{role:"user",content:p.prompt},{role:"assistant",content:JSON.stringify(p.progress.surface)}]}:{}},T=(e,t)=>(x=!0,function(e,t,n){let o=arguments.length>3&&void 0!==arguments[3]?arguments[3]:{},a=!1,i=e=>{a||t.onEvent(e)};return(async()=>{try{
+   1 "nearest"
+REMOVED:
+   1 '/g))a.add(t[1]);return[...a]}(e),calls:t}:n))},S={path:D,prompt:p?e.goal:s.restated,intent:f,modelRef:e.modelRef,...nF?{provider:nF}:{},...p?{conversation:[{role:"user",content:p.prompt},{role:"assistant",content:JSON.stringify(p.progress.surface)}]}:{}},T=(e,t)=>(x=!0,function(e,t,n){let o=arguments.length>3&&void 0!==arguments[3]?arguments[3]:{},a=!1,i=e=>{a||t.onEvent(e)};return(async()=>{try{

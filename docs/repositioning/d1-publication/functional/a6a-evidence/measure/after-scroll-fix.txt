@@ -1,0 +1,13 @@
+# Candidate at 4cda6ba (with D4), 2026-12-15
+default 0 390x844 importBtnTop 1303 scrollAtClick 901 scrollAfter 190 notice {"top":6.5,"bottom":63.5} vh 844
+default 0 320x640 importBtnTop 1448 scrollAtClick 1148 scrollAfter 588 notice {"top":-320.5,"bottom":-244} vh 640
+default 0 1440x900 importBtnTop 944 scrollAtClick 480 scrollAfter 0 notice {"top":109,"bottom":146.5} vh 900
+default 1 390x844 importBtnTop 1303 scrollAtClick 901 scrollAfter 185 notice {"top":11.5,"bottom":127} vh 844
+default 1 320x640 importBtnTop 1448 scrollAtClick 1148 scrollAfter 256 notice {"top":11.5,"bottom":166} vh 640
+default 1 1440x900 importBtnTop 944 scrollAtClick 480 scrollAfter 0 notice {"top":109,"bottom":166} vh 900
+experimental 0 390x844 importBtnTop 342 scrollAtClick 0 scrollAfter 0 notice null vh 844
+experimental 0 320x640 importBtnTop 401 scrollAtClick 0 scrollAfter 0 notice null vh 640
+experimental 0 1440x900 importBtnTop 469 scrollAtClick 0 scrollAfter 0 notice null vh 900
+experimental 1 390x844 importBtnTop 342 scrollAtClick 0 scrollAfter 0 notice-import-warning {"top":108,"bottom":251.0625} vh 844
+experimental 1 320x640 importBtnTop 401 scrollAtClick 0 scrollAfter 0 notice-import-warning {"top":108,"bottom":269.90625} vh 640
+experimental 1 1440x900 importBtnTop 469 scrollAtClick 0 scrollAfter 0 notice-import-warning {"top":69,"bottom":136.6875} vh 900

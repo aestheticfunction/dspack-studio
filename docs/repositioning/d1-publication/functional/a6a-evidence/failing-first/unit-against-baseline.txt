@@ -1,0 +1,148 @@
+# Units at 140e6b7 (tests only), 2026-12-15T02:27:19Z
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ app/project-portability.test.ts > project export — optional flows field on version 0.1 (F6) > writes flows when the project has them, on the SAME export version 1ms
+ ✓ app/project-portability.test.ts > project export — optional flows field on version 0.1 (F6) > omits the flows field entirely when there are none (absent, not []) 0ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > round-trips flows through export text → parse 57ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > an absent flows field imports as [] (stale exports stay importable) 4ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > a PRESENT but non-array flows field rejects the import with a plain reason 3ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > a flow entry missing required fields rejects the import (fail-closed, like the profile gate) 11ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > the version gate is unchanged: a foreign version still rejects outright 2ms
+ ✓ app/project-portability.test.ts > project export — optional blockProvenance field on version 0.1 (Phase 1A) > writes blockProvenance only when given and non-empty, on the SAME export version 0ms
+ ✓ app/project-portability.test.ts > project export — optional blockProvenance field on version 0.1 (Phase 1A) > a default build passes the field through and drops it: the import succeeds and carries no provenance 3ms
+ ✓ app/project-portability.test.ts > A1, test 6: export and import keep every source record byte for byte > round-trips a copy, a kept replay and a legacy entry unchanged 3ms
+ × app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > an existing 0.1 file with no compositions section reads as absent 9ms
+   → expected undefined to be 'absent' // Object.is equality
+ × app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > an empty section reads as empty: null, [], {}, and the specified shape with no items 3ms
+   → expected undefined to be 'empty' // Object.is equality
+ × app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > a populated section reads as present 4ms
+   → expected undefined to be 'present' // Object.is equality
+ × app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > a section this build cannot read as empty reads as present: never a silent drop 3ms
+   → expected undefined to be 'present' // Object.is equality
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the section changes nothing else the import keeps: name, description, vocabulary and flows are the same 19ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > no definition is read into the result: the section's content is not restored 6ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > malformed files are still refused with the same words, whatever the section holds 29ms
+ × app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the default build's notice says the P4 sentence whole, and says the file still has them and an export will not 0ms
+   → (0 , importedWithoutCompositionsNotice) is not a function
+ × app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the experimental build's standing warning names the project and says the same 0ms
+   → (0 , compositionsNotKeptWarning) is not a function
+ × app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > neither says that compositions were restored, kept, verified or approved 0ms
+   → (0 , importedWithoutCompositionsNotice) is not a function
+ ✓ app/project-portability.test.ts > A6a: the export writer still does not write compositions > writes exactly the 0.1 fields it wrote before, and never a compositions section 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > an existing 0.1 file with no compositions section reads as absent
+AssertionError: expected undefined to be 'absent' // Object.is equality
+
+- Expected: 
+"absent"
+
++ Received: 
+undefined
+
+ ❯ app/project-portability.test.ts:179:25
+    177| 
+    178|   it("an existing 0.1 file with no compositions section reads as absen…
+    179|     expect(reading({})).toBe("absent");
+       |                         ^
+    180|   });
+    181| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > an empty section reads as empty: null, [], {}, and the specified shape with no items
+AssertionError: expected undefined to be 'empty' // Object.is equality
+
+- Expected: 
+"empty"
+
++ Received: 
+undefined
+
+ ❯ app/project-portability.test.ts:183:45
+    181| 
+    182|   it("an empty section reads as empty: null, [], {}, and the specified…
+    183|     expect(reading({ compositions: null })).toBe("empty");
+       |                                             ^
+    184|     expect(reading({ compositions: [] })).toBe("empty");
+    185|     expect(reading({ compositions: {} })).toBe("empty");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > a populated section reads as present
+AssertionError: expected undefined to be 'present' // Object.is equality
+
+- Expected: 
+"present"
+
++ Received: 
+undefined
+
+ ❯ app/project-portability.test.ts:190:56
+    188| 
+    189|   it("a populated section reads as present", () => {
+    190|     expect(reading({ compositions: section([item]) })).toBe("present");
+       |                                                        ^
+    191|     expect(reading({ compositions: section([item, { ...item, definitio…
+    192|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > a section this build cannot read as empty reads as present: never a silent drop
+AssertionError: expected undefined to be 'present' // Object.is equality
+
+- Expected: 
+"present"
+
++ Received: 
+undefined
+
+ ❯ app/project-portability.test.ts:196:46
+    194|   it("a section this build cannot read as empty reads as present: neve…
+    195|     for (const odd of ["three compositions", 3, true, [item], { items:…
+    196|       expect(reading({ compositions: odd })).toBe("present");
+       |                                              ^
+    197|     }
+    198|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the default build's notice says the P4 sentence whole, and says the file still has them and an export will not
+TypeError: (0 , importedWithoutCompositionsNotice) is not a function
+ ❯ app/project-portability.test.ts:237:20
+    235| 
+    236|   it("the default build's notice says the P4 sentence whole, and says …
+    237|     const notice = importedWithoutCompositionsNotice("Checkout");
+       |                    ^
+    238|     expect(COMPOSITIONS_NOT_KEPT).toBe("This file has compositions; th…
+    239|     expect(notice).toBe(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the experimental build's standing warning names the project and says the same
+TypeError: (0 , compositionsNotKeptWarning) is not a function
+ ❯ app/project-portability.test.ts:246:12
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > neither says that compositions were restored, kept, verified or approved
+TypeError: (0 , importedWithoutCompositionsNotice) is not a function
+ ❯ app/project-portability.test.ts:252:25
+    250| 
+    251|   it("neither says that compositions were restored, kept, verified or …
+    252|     for (const text of [importedWithoutCompositionsNotice("Checkout"),…
+       |                         ^
+    253|       expect(text).not.toMatch(/restor|retain|verif|approv|were kept|a…
+    254|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 14 passed (21)
+   Start at  02:27:19
+   Duration  549ms (transform 161ms, setup 0ms, collect 239ms, tests 161ms, environment 0ms, prepare 39ms)
+

@@ -1,0 +1,32 @@
+
+Running 1 test using 1 worker
+
+[1/1] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens
+  1) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('notice-import-warning-text')
+    Expected: "This file has compositions; this build does not keep them. This version of Composer imported “Phone copy 390” without them. The file you imported still has them; an export from this project will not include them."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('notice-import-warning-text')
+
+
+      210 |       const name = `Phone copy ${width}`;
+      211 |       await importThroughChooser(page, asUpload(name, projectFile(name, { compositions: section([ITEM]) })));
+    > 212 |       await expect(page.getByTestId("notice-import-warning-text")).toHaveText(WARNING(name));
+          |                                                                    ^
+      213 |       await expect(warning(page)).toBeInViewport({ ratio: 1 });
+      214 |       await fitsWidth(page, "notice-import-warning");
+      215 |     }
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:212:68
+
+    Error Context: test-results/composer-a6a-experimental--69adb--on-screen-once-Build-opens-composer-experimental/error-context.md
+
+
+  1 failed
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens 
