@@ -1,0 +1,129 @@
+A6a, S1 targeted review: exact-head CI, read from the job logs
+Run 49539439323 (pull_request, attempt 1), head_sha 88f686e9fb2671806a1230b793448ee8de67fa46, conclusion success
+Created 2026-12-15T12:25:14Z, last updated 2026-12-15T13:05:41Z. Logs downloaded through the GitHub API (jobs/<id>/logs), 2026-12-15.
+Job test 152524365869: success. Job protocol-p0 152524365502: success. Job production-hosted-ai-off 152524368011: SKIPPED (not passed).
+Check run 'Workers Builds: dspack-studio-composer' on the head: completed/success (read from the commit's check runs).
+sha256 of the logs as downloaded: test 572575632127f402949c6457a5c2b2ca4d062b8ef0d963bd86a9a18533c9d78c; protocol-p0 6d8de74a76f926a0364066a968fa9cb9352d6a39e3cbf8bb72fcd0ceefcc0133
+
+== What the job checked out (a pull_request run tests the merge of the head into the base)
+HEAD is now at e2b4f7c Merge 88f686e9fb2671806a1230b793448ee8de67fa46 into 4e634939c8ece0b92caf88f51d32eb8d93fca369
+   main 4e63493 is the candidate's merge base, so this merge's tree is the candidate's tree.
+
+== Steps of the test job, in order
+  actions/checkout@v4
+  pnpm/action-setup@v4
+  actions/setup-node@v4
+  pnpm install --frozen-lockfile
+  pnpm --filter @dspack-studio/contracts build:catalogs
+  pnpm --filter @dspack-studio/contracts check:sync
+  pnpm --filter @dspack-studio/contracts drift-check
+  pnpm test
+  pnpm -r typecheck
+  pnpm --filter web build
+  actions/cache@v4
+  pnpm exec playwright install --with-deps chromium
+  S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+  pnpm exec playwright test
+  pnpm --filter composer build
+  pnpm exec playwright test --config playwright.composer-smoke.config.ts
+  pnpm exec playwright test --config playwright.composer-agent.config.ts
+  pnpm --filter composer build:experimental
+  pnpm exec playwright test --config playwright.composer-experimental.config.ts
+  pnpm --filter composer build:local
+  node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+  pnpm exec playwright test --config playwright.composer-local.config.ts
+  pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+
+== Unit tests (pnpm test), each package's summary
+  packages/a2ui-versions test:  Test Files  1 passed (1)
+  packages/a2ui-versions test:       Tests  2 passed (2)
+  packages/contracts test:  Test Files  1 passed (1)
+  packages/contracts test:       Tests  2 passed (2)
+  packages/agui-bridge test:  Test Files  3 passed (3)
+  packages/agui-bridge test:       Tests  10 passed (10)
+  packages/a2ui-ingest test:  Test Files  4 passed (4)
+  packages/a2ui-ingest test:       Tests  24 passed (24)
+  packages/composer-core test:  Test Files  54 passed (54)
+  packages/composer-core test:       Tests  1104 passed (1104)
+  packages/replay test:  Test Files  6 passed (6)
+  packages/replay test:       Tests  25 passed (25)
+  packages/wireframe-renderers test:  Test Files  1 passed (1)
+  packages/wireframe-renderers test:       Tests  11 passed (11)
+  packages/shadcn-renderers test:  Test Files  8 passed (8)
+  packages/shadcn-renderers test:       Tests  107 passed (107)
+  packages/worker-runtime test:  Test Files  1 passed (1)
+  packages/worker-runtime test:       Tests  19 passed (19)
+  packages/block-bench test:  Test Files  20 passed (20)
+  packages/block-bench test:       Tests  305 passed (305)
+  apps/authority test:  Test Files  41 passed (41)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  packages/scenarios test:  Test Files  1 passed (1)
+  packages/scenarios test:       Tests  5 passed (5)
+  packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+  packages/shadcn-form-renderers test:       Tests  37 passed (37)
+  apps/composer-runner test:  Test Files  4 passed (4)
+  apps/composer-runner test:       Tests  35 passed (35)
+  apps/web test:  Test Files  1 passed (1)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:  Test Files  4 passed (4)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:  Test Files  92 passed (92)
+  apps/composer test:       Tests  1517 passed (1517)
+
+== Failures, flaky tests, retries anywhere in the test job's log
+  lines matching ' failed', ' flaky', 'did not run': 0
+  vitest 'failed' summary lines: 0
+
+== S3 interop
+  apps/authority test:  ✓ test/s3-interop.test.ts (4 tests | 3 skipped) 322ms
+  independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+   ✓ test/s3-interop.test.ts (4 tests) 9312ms
+
+== Browser suites (the line that starts each, then its totals)
+  pnpm exec playwright test
+    Running 113 tests using 1 worker
+    4 skipped
+    109 passed (1.4m)
+  pnpm exec playwright test --config playwright.composer-smoke.config.ts
+    Running 131 tests using 2 workers
+    131 passed (1.6m)
+  pnpm exec playwright test --config playwright.composer-agent.config.ts
+    Running 90 tests using 1 worker
+    90 passed (2.4m)
+  pnpm exec playwright test --config playwright.composer-experimental.config.ts
+    Running 937 tests using 2 workers
+    5 skipped
+    932 passed (23.1m)
+  pnpm exec playwright test --config playwright.composer-local.config.ts
+    Running 59 tests using 1 worker
+    59 passed (3.1m)
+  pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+    Running 10 tests using 1 worker
+    10 passed (53.8s)
+
+== Isolation scans as CI ran them
+  check-default-artifact: 30 files clean of 123 markers
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+== V5 performance budget (printed by the experimental suite; thresholds unchanged, not recalibrated, CI not re-run)
+  V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":41.60000000009313,"overview":251.25},"20":{"strip":45.20000000006985,"overview":435.4000000001397}},"ratio":{"strip":1.086538461537708,"overview":1.7329353233836406}}
+  ratio strip 1.09, Overview 1.73 (rounded)
+
+== protocol-p0 job
+  A2UI P0 conformance at upstream 36725eee042d
+    catalog-schema: controls ok; conformance: pass 2, n/a 2
+    spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+    python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+    web-core: controls ok; conformance: pass 59
+    dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+    mcp-transport: controls ok; conformance: pass 48
+  since the historical baseline baseline.json: 99 rows changed
+  since the historical baseline baseline.p1a.json: 64 rows changed
+  since the historical baseline baseline.p1b.json: 34 rows changed
+  baseline unchanged
+  s3-mcp: controls ok; n/a 1, pass 146
+  s3-a2ui: controls ok; pass 166
+  s3-agui: controls ok; pass 128
+  s3-mcp: controls ok (5); n/a 1, pass 146
+  s3-a2ui: controls ok (10); pass 166
+  s3-agui: controls ok (5); pass 128

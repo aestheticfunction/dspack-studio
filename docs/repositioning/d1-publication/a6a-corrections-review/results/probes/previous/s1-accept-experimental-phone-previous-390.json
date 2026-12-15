@@ -1,0 +1,183 @@
+{
+ "build": "previous",
+ "viewport": [
+  390,
+  844
+ ],
+ "first": {
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "top": 108,
+   "bottom": 251.1,
+   "ratioOnScreen": 1,
+   "role": "status",
+   "live": "polite",
+   "kind": "warning",
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "ratioOnScreen": 1,
+    "w": 68,
+    "h": 32
+   }
+  },
+  "count": 1,
+  "carriesTheFirstMark": false,
+  "defaultNoticeElements": 0,
+  "toast": "Opened “Checkout copy”Project details",
+  "scrollY": 0,
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "project": "Checkout copyThis device only · Imported",
+  "overflowX": 0,
+  "storage": {
+   "added": [
+    "composer.lastProject.v1",
+    "composer.project.flows.<new>",
+    "composer.project.vocab.<new>",
+    "composer.projects.v1"
+   ],
+   "removed": [],
+   "changed": [],
+   "idb": {
+    "added": [],
+    "removed": [],
+    "changed": []
+   },
+   "newProjects": 1,
+   "earlierEntriesByteIdentical": true
+  }
+ },
+ "standingOnProjects": {
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "top": 108,
+   "bottom": 251.1,
+   "ratioOnScreen": 1,
+   "role": "status",
+   "live": "polite",
+   "kind": "warning",
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "ratioOnScreen": 1,
+    "w": 68,
+    "h": 32
+   }
+  },
+  "count": 1,
+  "carriesTheFirstMark": true,
+  "defaultNoticeElements": 0,
+  "toast": null,
+  "scrollY": 0,
+  "focus": {
+   "tag": "button",
+   "id": null,
+   "testid": "nav-projects",
+   "insideNotice": false
+  },
+  "project": "Checkout copyThis device only · Imported",
+  "overflowX": 0
+ },
+ "second": {
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "top": 108,
+   "bottom": 251.1,
+   "ratioOnScreen": 1,
+   "role": "status",
+   "live": "polite",
+   "kind": "warning",
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "ratioOnScreen": 1,
+    "w": 68,
+    "h": 32
+   }
+  },
+  "count": 1,
+  "carriesTheFirstMark": false,
+  "defaultNoticeElements": 0,
+  "toast": null,
+  "scrollY": 0,
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "project": "Checkout copyThis device only · Imported",
+  "overflowX": 0,
+  "storage": {
+   "added": [
+    "composer.project.flows.<new>",
+    "composer.project.vocab.<new>"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ],
+   "idb": {
+    "added": [],
+    "removed": [],
+    "changed": []
+   },
+   "newProjects": 1,
+   "earlierEntriesByteIdentical": true
+  }
+ },
+ "dismissed": {
+  "warning": null,
+  "count": 0,
+  "carriesTheFirstMark": false,
+  "defaultNoticeElements": 0,
+  "toast": null,
+  "scrollY": 0,
+  "focus": {
+   "tag": "main",
+   "id": "main-content",
+   "testid": null,
+   "insideNotice": false
+  },
+  "project": "Checkout copyThis device only · Imported",
+  "overflowX": 0
+ },
+ "third": {
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "top": 108,
+   "bottom": 251.1,
+   "ratioOnScreen": 1,
+   "role": "status",
+   "live": "polite",
+   "kind": "warning",
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "ratioOnScreen": 1,
+    "w": 68,
+    "h": 32
+   }
+  },
+  "count": 1,
+  "carriesTheFirstMark": false,
+  "defaultNoticeElements": 0,
+  "toast": null,
+  "scrollY": 0,
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "project": "Checkout copyThis device only · Imported",
+  "overflowX": 0
+ },
+ "identities": {
+  "count": 3,
+  "distinct": true
+ },
+ "leaks": []
+}

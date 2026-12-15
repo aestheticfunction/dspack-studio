@@ -1,0 +1,68 @@
+Tue Dec 15 13:33:09 UTC 2026
+PR #192: state=open draft=true merged=false head=88f686e9fb2671806a1230b793448ee8de67fa46 head_ref=claude/gallant-archimedes-shjhtg base=4e634939c8ece0b92caf88f51d32eb8d93fca369 base_ref=main commits=13 changed_files=268
+remote claude/gallant-archimedes-shjhtg: 88f686e9fb2671806a1230b793448ee8de67fa46
+remote main: 4e634939c8ece0b92caf88f51d32eb8d93fca369
+review branch claude/peaceful-gates-jjh9v8 holds e85a527: yes; e85a527 parent: 4e634939c8ece0b92caf88f51d32eb8d93fca369
+88f686e resolves to 88f686e9fb2671806a1230b793448ee8de67fa46
+3195e62 resolves to 3195e62f5a4ccbb76986e812800407579756cca3
+e85a527 resolves to e85a5273a0324c667041961d7a1a1da8cccb8747
+fdfaaa9 resolves to fdfaaa944eb69d0635a89bbb0db210e66ede7694
+c1285e9 resolves to c1285e9d62b206397f88de9f82541f038ec50c9e
+0caeb3b resolves to 0caeb3bbbb5e5a3b6b3c93274bb69c826697b5a3
+6749298 resolves to 6749298a7f8fb79db34bcc311f0fb54ccbfaa7af
+8ac7ddd resolves to 8ac7ddd233e14dd361228b14fdfca98dca404608
+Commits previous..revised candidate:
+  88f686e9fb2671806a1230b793448ee8de67fa46 docs(a6a): S1: exact-head CI of 6749298, read from its logs
+  8ac7ddd233e14dd361228b14fdfca98dca404608 docs(a6a): S1: the local-only suite on the corrected code, 59 passed
+  6749298a7f8fb79db34bcc311f0fb54ccbfaa7af docs(a6a): S1's records: reproduction, correction, evidence, isolation, A6 qualifications
+  0caeb3bbbb5e5a3b6b3c93274bb69c826697b5a3 fix(a6a): S1: bring the default disclosure into view per import, not per notice text
+  c1285e9d62b206397f88de9f82541f038ec50c9e test(a6a): S1 failing first: a repeated same-name import brings its disclosure into view
+  fdfaaa944eb69d0635a89bbb0db210e66ede7694 docs(a6a-review): preserve the independent A6a review (TARGETED REVISIONS REQUIRED), unedited
+merge-base(main, candidate): 4e634939c8ece0b92caf88f51d32eb8d93fca369
+3195e62 ancestor of 88f686e: yes
+Paths changed outside docs/, per commit since 3195e62:
+  fdfaaa9: 
+  c1285e9: e2e/composer-a6a-default.spec.ts e2e/composer-a6a-experimental.spec.ts 
+  0caeb3b: apps/composer/app/composer.tsx apps/composer/app/state.tsx 
+  6749298: 
+  8ac7ddd: 
+  88f686e: 
+paths changed 0caeb3b..88f686e outside docs/: 0
+CI run 49539439323: head_sha=88f686e9fb2671806a1230b793448ee8de67fa46 branch=claude/gallant-archimedes-shjhtg event=pull_request completed/success attempt=1
+  job 152524365502 protocol-p0: completed/success
+  job 152524365869 test: completed/success
+  job 152524368011 production-hosted-ai-off: completed/skipped
+Runs for the head:
+  run 49539439323 ci pull_request attempt=1 completed/success
+Check runs for the head:
+  cloudflare-workers-and-pages Workers Builds: dspack-studio-composer: completed/success
+  github-actions production-hosted-ai-off: completed/skipped
+  github-actions test: completed/success
+  github-actions protocol-p0: completed/success
+Toolchain declared at candidate:
+  apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+  apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+Resolved in the lockfile:
+    '@aestheticfunction/dspack-emit@0.10.0':
+    '@aestheticfunction/dspack-emit@0.7.0':
+    '@aestheticfunction/dspack-gen@0.6.0':
+    '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+    '@aestheticfunction/dspack-gen@0.7.1':
+    '@aestheticfunction/dspack-gen@0.7.1(zod@3.25.76)':
+    '@aestheticfunction/dspack-gen@0.7.1(zod@4.4.3)':
+Composition runtime:
+  packages/composer-core/src/compositions/governance.ts:56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+lockfile diff main..candidate: 0 lines; packages/: 0 lines
+lockfile diff 3195e62..candidate: 0 lines; packages/: 0 lines

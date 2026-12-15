@@ -1,0 +1,120 @@
+Tue Dec 15 14:06:08 UTC 2026
+worktree HEAD 88f686e9fb2671806a1230b793448ee8de67fa46; source differs from 88f686e: 0 files
+== 1. The default artifact: 3195e62's against 88f686e's ==
+3195e62 out: 30 files, digest a2e73b91d10d40da (the original review recorded a2e73b91d10d40da)
+88f686e out: 30 files, digest 1d1b6a9dde8b3b9a; the clean copy kept beside it: 1d1b6a9dde8b3b9a
+file names equal after normalizing content hashes and the build id: yes
+files byte-identical under the same name: 20 of 23 same-named
+same-named files that differ:
+  ./404.html (10065 -> 10065 bytes)
+  ./index.html (7891 -> 7891 bytes)
+  ./index.txt (4507 -> 4507 bytes)
+names only in 3195e62's:
+  ./_next/static/KvCJmP82bDjtUcrRMvGF5/_buildManifest.js (505 bytes)
+  ./_next/static/KvCJmP82bDjtUcrRMvGF5/_ssgManifest.js (80 bytes)
+  ./_next/static/chunks/414.8068f9662df289e1.js (693332 bytes)
+  ./_next/static/chunks/app/layout-10255991fc9e9505.js (1345 bytes)
+  ./_next/static/chunks/app/page-2fb6f62c3277c5d6.js (3559 bytes)
+  ./_next/static/chunks/main-app-84b2a15ec2442850.js (530 bytes)
+  ./_next/static/chunks/webpack-68a7400203d7724b.js (3587 bytes)
+names only in 88f686e's:
+  ./_next/static/chunks/414.d6a2a8d6f591cf58.js (693442 bytes)
+  ./_next/static/chunks/app/layout-ab28be71d9765c87.js (1345 bytes)
+  ./_next/static/chunks/app/page-f53e66c01d43acfb.js (3559 bytes)
+  ./_next/static/chunks/main-app-ce7a8bbb5c7764a2.js (530 bytes)
+  ./_next/static/chunks/webpack-b009adc2ee9eca3e.js (3587 bytes)
+  ./_next/static/k-klOM2xIrsDGQKXNw2V6/_buildManifest.js (505 bytes)
+  ./_next/static/k-klOM2xIrsDGQKXNw2V6/_ssgManifest.js (80 bytes)
+the three pages, with build id and chunk hashes masked:
+  404.html: DIFFERS (6 lines)
+  index.html: DIFFERS (6 lines)
+  index.txt: identical
+string literals (the original review's artifact-strings.mjs, unchanged; its labels 'main' and 'candidate' here mean 3195e62 and 88f686e):
+  string literals: main 18739, candidate 18739
+  only in the candidate's (1, plus 1 per-build ids and hashes):
+    + "/g))a.add(t[1]);return[...a]}(e),calls:t}:n))},S={path:D,prompt:p?e.goal:s.restated,intent:f,modelRef:e.modelRef,...nz?{provider:nz}:{},...p?{conversation:[{role:\"user\",content:p.prompt},{role:\"assistant\",content:JSON.stringify(p.progress.surface)}]}:{}},T=(e,…"
+  only in main's (1, plus 1 per-build ids and hashes):
+    - "/g))a.add(t[1]);return[...a]}(e),calls:t}:n))},S={path:D,prompt:p?e.goal:s.restated,intent:f,modelRef:e.modelRef,...nL?{provider:nL}:{},...p?{conversation:[{role:\"user\",content:p.prompt},{role:\"assistant\",content:JSON.stringify(p.progress.surface)}]}:{}},T=(e,…"
+property names (.name and name: in the JavaScript), counted over the whole artifact:
+  current: 367 -> 369
+  importDisclosure: 0 -> 5
+  includes: 176 -> 175
+  notice: 5 -> 3
+  useRef: 81 -> 82
+  useState: 115 -> 116
+  (names whose count differs: 6)
+the compiled step in each artifact (the text around scrollIntoView with block nearest):
+  414.8068f9662df289e1.js: e.offsetHeight+8,"px"):""};n();let o=new ResizeObserver(n);return o.observe(e),window.addEventListener("resize",n),()=>{o.disconnect(),window.removeEventListener("resize",n),t.style.scrollPaddingTop=""}},[]);let g=(0,r.useRef)(null);(0,r.useEffect)(()=>{var e,t;(null==(e=l.notice)?void 0:e.includes(tT))&&(null==(t=g.current)||t.scrollIntoView({block:"nearest"}))},[l.notice]);let f=(0,r.useRef)(void 0);(0,r.useRef)(null)
+  414.d6a2a8d6f591cf58.js: erver(n);return o.observe(e),window.addEventListener("resize",n),()=>{o.disconnect(),window.removeEventListener("resize",n),t.style.scrollPaddingTop=""}},[]);let g=(0,r.useRef)(null),f=(0,r.useRef)(l.importDisclosure);(0,r.useEffect)(()=>{var e;l.importDisclosure!==f.current&&(f.current=l.importDisclosure,null==(e=g.current)||e.scrollIntoView({block:"nearest"}))},[l.importDisclosure]);let b=(0,r.useRef)(void 0);(0,r.use
+
+== 2. The marker scan on the revised artifact ==
+scan script changed 3195e62..88f686e: 0 files; sha256 main=5dfa770b254ead68 revised=5dfa770b254ead68
+check-default-artifact: 30 files clean of 123 markers
+  exit 0
+markers in the set: 123; same set as at the original review: yes
+scan with every marker written raw into one scratch file: exit 1
+markers named by the scan: 123 of 123; not named: []
+offender lines about any other file: 0
+scan of the experimental artifact in out/: exit 1
+offender lines: 134; distinct markers the experimental artifact carries: 117 of 123
+markers it does not carry (shown effective by the step above): ["/runner/v1/","X-Composer-Runner","X-Runner-Instance","Local test authority (synthetic)","authoring-bar","approves each A2UI version separately"]
+default artifact restored: 30 files, digest 1d1b6a9dde8b3b9a
+check-default-artifact: 30 files clean of 123 markers
+  exit 0
+
+== 3. What each artifact carries (files containing the string) ==
+string                                                             3195e62   default    exper.     local
+This file has compositions; this build does not keep them.               1         1         1         1
+This version of Composer imported the project without them               1         1         0         0
+The file you imported still has them                                     1         1         1         1
+Export again to move it on                                               1         1         1         1
+importDisclosure                                                         0         1         1         1
+notice-import-warning                                                    0         0         1         1
+notice-import-warning-dismiss                                            0         0         1         1
+notice-import-warning-text                                               0         0         1         1
+imported “                                                             0         0         1         1
+Dismiss:                                                                 0         0         1         1
+importWarning                                                            1         1         2         2
+dismissImportWarning                                                     1         1         2         2
+compositions-unavailable                                                 0         0         1         1
+composition-gallery                                                      0         0         1         1
+new-composition-open                                                     0         0         1         1
+sim-show                                                                 0         0         1         1
+agents-view                                                              0         0         1         1
+composer.experimental.workspace.                                         0         0         4         5
+/runner/v1/                                                              0         0         0         1
+X-Composer-Runner                                                        0         0         0         1
+X-Runner-Instance                                                        0         0         0         1
+Local test authority (synthetic)                                         0         0         0         1
+scrollIntoView                                                           3         3         4         4
+nearest                                                                  2         2         4         4
+
+== 4. Experimental and local-only checks ==
+check-experimental-deploy: configs and artifact pass
+  exit 0
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+  exit 0
+artifact digests now: out 1d1b6a9dde8b3b9a out-experimental d21ed1a6f5298e35 out-local e3dde913505606c0
+clean copies:         out 1d1b6a9dde8b3b9a out-experimental d21ed1a6f5298e35 out-local e3dde913505606c0
+experimental artifact, 3195e62's against 88f686e's: 59 and 59 files
+
+== 5. Addendum: every other differing file, token by token (isolation/small-files.py) ==
+Section 1's mask missed the build id where the pages write it inside escaped quotes, hence its 'DIFFERS (6 lines)'.
+build ids: 3195e62's KvCJmP82bDjtUcrRMvGF5, 88f686e's k-klOM2xIrsDGQKXNw2V6
+files: 30 and 30; same exact name: 23; paired by masked name: 7; left unpaired: []
+404.html: 10065 -> 10065 bytes; differing stretches: build id 1, content hash 3, per-build id 1
+index.html: 7891 -> 7891 bytes; differing stretches: build id 1, content hash 5, per-build id 1
+index.txt: 4507 -> 4507 bytes; differing stretches: build id 1, content hash 1, per-build id 1
+_next/static/chunks/414.HASH.js: the application chunk, 693332 -> 693442 bytes (compared in sections 1 and 3 above, not here)
+_next/static/chunks/app/layout-HASH.js: 1345 -> 1345 bytes; differing stretches: module id 1, other 2
+    other: '31196:e=>{e.exports={style:{fontFamily:"\'plexSans\', IBM Plex Sans Fallback"},className:"__className_73c05a",variable:"__variable_73c05a"}},41110:()=>{},41193' -> '13237'
+    other: '' -> '31196:e=>{e.exports={style:{fontFamily:"\'plexSans\', IBM Plex Sans Fallback"},className:"__className_73c05a",variable:"__variable_73c05a"}},41110:()=>{},'
+_next/static/chunks/app/page-HASH.js: 3559 -> 3559 bytes; differing stretches: module id 2
+_next/static/chunks/main-app-HASH.js: 530 -> 530 bytes; differing stretches: module id 2
+_next/static/chunks/webpack-HASH.js: 3587 -> 3587 bytes; differing stretches: content hash 1, minified name 13
+byte-identical pairs: 22 of 30
+the compiled step, 3195e62's:
+  (0,r.useEffect)(()=>{var e,t;(null==(e=l.notice)?void 0:e.includes(tT))&&(null==(t=g.current)||t.scrollIntoView({block:"nearest"}))},[l.notice]);
+the compiled step, 88f686e's:
+  f=(0,r.useRef)(l.importDisclosure);(0,r.useEffect)(()=>{var e;l.importDisclosure!==f.current&&(f.current=l.importDisclosure,null==(e=g.current)||e.scrollIntoView({block:"nearest"}))},[l.importDisclosure]);
+notice text matched by the step ('l.notice)?void 0:e.includes'): 3195e62's chunk 1, 88f686e's chunk 0

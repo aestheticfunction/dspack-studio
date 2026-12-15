@@ -1,0 +1,1935 @@
+{
+ "build": "revised",
+ "viewport": [
+  390,
+  844
+ ],
+ "tally": {
+  "enter-at-once": {
+   "presses": 10,
+   "chooserOpened": 10,
+   "pageCalledInputClickEveryTime": true,
+   "userActiveEveryTime": true,
+   "whenNoChooser": {
+    "count": 0,
+    "pageCalledInputClick": 0,
+    "userActive": 0
+   }
+  },
+  "enter-after-500ms": {
+   "presses": 10,
+   "chooserOpened": 9,
+   "pageCalledInputClickEveryTime": true,
+   "userActiveEveryTime": true,
+   "whenNoChooser": {
+    "count": 1,
+    "pageCalledInputClick": 1,
+    "userActive": 1
+   }
+  },
+  "space-at-once": {
+   "presses": 10,
+   "chooserOpened": 10,
+   "pageCalledInputClickEveryTime": true,
+   "userActiveEveryTime": true,
+   "whenNoChooser": {
+    "count": 0,
+    "pageCalledInputClick": 0,
+    "userActive": 0
+   }
+  },
+  "tab-to-it-then-enter": {
+   "presses": 10,
+   "chooserOpened": 5,
+   "pageCalledInputClickEveryTime": true,
+   "userActiveEveryTime": true,
+   "whenNoChooser": {
+    "count": 5,
+    "pageCalledInputClick": 5,
+    "userActive": 5
+   }
+  }
+ },
+ "rows": [
+  {
+   "way": "enter-at-once",
+   "run": 0,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 398
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 398
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 398
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 398
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 399
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 1,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 423
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 423
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 424
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 424
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 424
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 2,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 422
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 422
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 422
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 422
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 423
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 3,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 442
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 443
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 443
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 443
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 444
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 4,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 440
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 440
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 441
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 441
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 441
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 5,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 414
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 414
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 414
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 414
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 415
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 6,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 413
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 413
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 413
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 413
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 414
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 7,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 419
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 419
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 419
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 419
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 420
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 8,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 387
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 387
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 388
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 388
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 388
+    }
+   ]
+  },
+  {
+   "way": "enter-at-once",
+   "run": 9,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 409
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 409
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 409
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 409
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 410
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 0,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 877
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 878
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 878
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 878
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 879
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 1,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 929
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 2,
+   "chooser": false,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 871
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 872
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 872
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 872
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 873
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 3,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 930
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 931
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 931
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 931
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 932
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 4,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 884
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 884
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 884
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 884
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 885
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 5,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 878
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 878
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 878
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 878
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 879
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 6,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 927
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 928
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 7,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 921
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 921
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 921
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 921
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 923
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 8,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 894
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 894
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 894
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 894
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 895
+    }
+   ]
+  },
+  {
+   "way": "enter-after-500ms",
+   "run": 9,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 922
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 923
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 923
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 923
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 924
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 0,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 436
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 437
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 437
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 437
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 437
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 1,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 371
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 373
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 373
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 373
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 373
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 2,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 423
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 424
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 424
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 424
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 424
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 3,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 533
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 534
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 534
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 534
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 534
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 4,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 362
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 363
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 363
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 363
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 363
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 5,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 360
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 361
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 361
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 361
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 361
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 6,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 415
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 416
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 416
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 416
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 416
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 7,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 412
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 413
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 413
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 413
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 413
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 8,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 417
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 418
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 418
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 419
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 419
+    }
+   ]
+  },
+  {
+   "way": "space-at-once",
+   "run": 9,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 459
+    },
+    {
+     "type": "keyup",
+     "key": " ",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 460
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 460
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 460
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 460
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 0,
+   "chooser": false,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 480
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 480
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 480
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 480
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 481
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 1,
+   "chooser": false,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 462
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 462
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 462
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 462
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 463
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 2,
+   "chooser": false,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 498
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 498
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 498
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 498
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 499
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 3,
+   "chooser": false,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 528
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 528
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 528
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 528
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 528
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 4,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 447
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 447
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 447
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 447
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 448
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 5,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 438
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 438
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 438
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 438
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 439
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 6,
+   "chooser": false,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 497
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 497
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 498
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 498
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 498
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 7,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 494
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 494
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 494
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 494
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 494
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 8,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 481
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 481
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 481
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 481
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 482
+    }
+   ]
+  },
+  {
+   "way": "tab-to-it-then-enter",
+   "run": 9,
+   "chooser": true,
+   "keydown": true,
+   "buttonClicked": true,
+   "pageCalledInputClick": true,
+   "userActiveAtInputClick": true,
+   "events": [
+    {
+     "type": "keydown",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 536
+    },
+    {
+     "type": "click",
+     "trusted": true,
+     "target": "import-project",
+     "active": true,
+     "t": 536
+    },
+    {
+     "type": "input.click()",
+     "target": "import-project-input",
+     "active": true,
+     "t": 536
+    },
+    {
+     "type": "click",
+     "trusted": false,
+     "target": "import-project-input",
+     "active": true,
+     "t": 536
+    },
+    {
+     "type": "keyup",
+     "key": "Enter",
+     "trusted": true,
+     "target": "import-project",
+     "active": false,
+     "t": 537
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [s1-experimental] › e2e/zz-a6a-s1-experimental.spec.ts:51:3 › S1-E-P 320x640: a populated file twice under one name, from this width at the start (3.4s)
+  ✓  2 [s1-experimental] › e2e/zz-a6a-s1-experimental.spec.ts:51:3 › S1-E-P 390x844: a populated file twice under one name, from this width at the start (3.3s)
+  ✓  3 [s1-experimental] › e2e/zz-a6a-s1-experimental.spec.ts:94:1 › S1-E-S 1440x900: the same, with the Sample, another project and the authority records to protect (5.1s)
+
+  3 passed (12.6s)
