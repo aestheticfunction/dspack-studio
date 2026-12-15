@@ -1,0 +1,138 @@
+{
+ "build": "revised",
+ "viewport": [
+  1440,
+  900
+ ],
+ "beforeShape": {
+  "localKeys": 13,
+  "localBytes": 385712,
+  "localByPrefix": {
+   "composer.experimental.workspace.approvals": 1,
+   "composer.experimental.workspace.context": 1,
+   "composer.experimental.workspace.library": 1,
+   "composer.project.flows.<id>": 1,
+   "composer.project.vocab.<id>": 1,
+   "composer.appearance.v1": 1,
+   "composer.experimental.workspace.view": 1,
+   "composer.experimental.workspace.project.<id>.drafts": 1,
+   "composer.experimental.workspace.drafts": 1,
+   "composer.projects.v1": 1,
+   "composer.lastProject.v1": 1,
+   "composer.experimental.workspace.onboarding": 1,
+   "composer.experimental.workspace.project.<id>.library": 1
+  },
+  "idbCounts": {
+   "composer.experimental.workspace/authority": 1,
+   "composer.experimental.workspace.project.<id>/authority": 1
+  },
+  "idbOpaque": {
+   "composer.experimental.workspace/authority": 0,
+   "composer.experimental.workspace.project.<id>/authority": 0
+  },
+  "digest": "7ec5fef3f52d35bb"
+ },
+ "first": {
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "top": 69,
+   "bottom": 136.7,
+   "ratioOnScreen": 1,
+   "role": "status",
+   "live": "polite",
+   "kind": "warning",
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "ratioOnScreen": 1,
+    "w": 68,
+    "h": 32
+   }
+  },
+  "count": 1,
+  "carriesTheFirstMark": false,
+  "defaultNoticeElements": 0,
+  "toast": "Opened “Checkout copy”Project details",
+  "scrollY": 0,
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "project": "Checkout copyThis device only · Imported",
+  "overflowX": 0,
+  "storage": {
+   "added": [
+    "composer.project.flows.<new>",
+    "composer.project.vocab.<new>"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ],
+   "idb": {
+    "added": [],
+    "removed": [],
+    "changed": []
+   },
+   "newProjects": 1,
+   "earlierEntriesByteIdentical": true
+  }
+ },
+ "second": {
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "top": 69,
+   "bottom": 136.7,
+   "ratioOnScreen": 1,
+   "role": "status",
+   "live": "polite",
+   "kind": "warning",
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "ratioOnScreen": 1,
+    "w": 68,
+    "h": 32
+   }
+  },
+  "count": 1,
+  "carriesTheFirstMark": false,
+  "defaultNoticeElements": 0,
+  "toast": null,
+  "scrollY": 0,
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "project": "Checkout copyThis device only · Imported",
+  "overflowX": 0,
+  "storage": {
+   "added": [
+    "composer.project.flows.<new>",
+    "composer.project.vocab.<new>"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ],
+   "idb": {
+    "added": [],
+    "removed": [],
+    "changed": []
+   },
+   "newProjects": 1,
+   "earlierEntriesByteIdentical": true
+  }
+ },
+ "everyOtherRecordByteIdentical": {
+  "keysHeld": 9,
+  "changed": [],
+  "idbStores": 2,
+  "idbChanged": []
+ },
+ "leaks": []
+}

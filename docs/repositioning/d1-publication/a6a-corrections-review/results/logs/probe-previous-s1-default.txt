@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 320x640: the seven cases in the default build (28.3s)
+  ✓  2 [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 390x844: the seven cases in the default build (27.7s)
+  ✓  3 [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 1440x900: the seven cases in the default build (27.5s)
+
+  3 passed (1.4m)

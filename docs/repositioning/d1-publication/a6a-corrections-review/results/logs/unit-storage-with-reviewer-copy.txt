@@ -1,0 +1,58 @@
+
+ RUN  v3.2.7 <scratch>/new/apps/composer
+
+ ❯ experimental/workspace/storage.test.ts (20 tests | 1 failed) 778ms
+   × isolation from the default application > no source outside the experimental directory names the workspace namespace 24ms
+     → expected [ …(4) ] to deeply equal []
+   ✓ isolation from the default application > the default artifact check refuses the namespace, so a default build that carried it would fail 0ms
+   ✓ isolation from the default application > reads and writes only its own keys, and leaves production project data byte for byte 1ms
+   ✓ isolation from the default application > the default application's own storage code never touches the namespace 19ms
+   ✓ schema versioning and recovery > round-trips every record kind inside a versioned envelope 0ms
+   ✓ schema versioning and recovery > the library record may say whether Compositions last showed the gallery or a composition, and nothing else new (V4) 1ms
+   ✓ schema versioning and recovery > the first-run record holds one flag and nothing else (D0) 0ms
+   ✓ schema versioning and recovery > Build's introduction record holds one flag and nothing else, and every context shares it (V4) 5ms
+   ✓ schema versioning and recovery > the versions record keeps only approved versions in the composition language, and retired version keys (authoring) 10ms
+   ✓ schema versioning and recovery > the view record holds whether the Library was on screen, and nothing else (D0.1) 0ms
+   ✓ schema versioning and recovery > a journey's place holds the journey's id, its step's id and position, and nothing else (V6e, O5) 1ms
+   ✓ schema versioning and recovery > missing, unavailable and malformed records give the defaults, the same way every time 0ms
+   ✓ schema versioning and recovery > a malformed record is preserved once before it is overwritten 0ms
+   ✓ schema versioning and recovery > a record from another schema version is read as the defaults and never overwritten 0ms
+   ✓ schema versioning and recovery > a failed write reports it and leaves what was stored 0ms
+   ✓ schema versioning and recovery > a draft is checked by the composition parser; an approved version is never stored 25ms
+   ✓ what is never stored > fields outside the closed shapes are refused before writing: no session, surface, event, value or commitment 0ms
+   ✓ what is never stored > after a real Library session with a synthetic sensitive value typed, storage holds no value, id, event or commitment 241ms
+   ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  311ms
+   ✓ approval records across sessions (Slice B) > withApproval keeps one record per version 135ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/storage.test.ts > isolation from the default application > no source outside the experimental directory names the workspace namespace
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "out-experimental-prev/_next/static/chunks/208.64954edb5e9d7a8c.js",
++   "out-experimental-prev/_next/static/chunks/244.66d25715090fe8ed.js",
++   "out-experimental-prev/_next/static/chunks/31.74a6b164f77e4a79.js",
++   "out-experimental-prev/_next/static/chunks/560.d30b5caa7dc644d2.js",
++ ]
+
+ ❯ experimental/workspace/storage.test.ts:67:23
+     65|     };
+     66|     walk(APP);
+     67|     expect(offenders).toEqual([]);
+       |                       ^
+     68|   });
+     69| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  14:05:58
+   Duration  1.65s (transform 457ms, setup 0ms, collect 682ms, tests 778ms, environment 0ms, prepare 53ms)
+
