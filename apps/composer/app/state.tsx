@@ -98,7 +98,7 @@ import {
   type Flow,
   type StepBinding,
 } from "./flows";
-import { buildProjectExport, downloadProjectExport, parseProjectImport } from "./project-portability";
+import { buildProjectExport, compositionsNotKeptWarning, downloadProjectExport, importedWithoutCompositionsNotice, parseProjectImport } from "./project-portability";
 import { REFERENCES, REFERENCE_LIST, DEFAULT_REFERENCE, type Reference } from "./demo-data";
 import {
   createProject,
@@ -266,6 +266,23 @@ export interface ComposerState {
    */
   sourceWarning: { id: number; text: string } | null;
   dismissSourceWarning: () => void;
+  /**
+   * A6a: in the experimental and local-only builds, the warning that an imported file had compositions this build does
+   * not keep (PORTABILITY.md decision P4). The import's "Opened …" toast shows its first sentence and leaves, so this is
+   * said apart from it, whole, until the designer dismisses it; each such import raises it anew (a new id). Said on
+   * import only: nothing records it on the project. The default build says it in the import's own notice instead, and
+   * never sets this.
+   */
+  importWarning: { id: number; text: string } | null;
+  dismissImportWarning: () => void;
+  /**
+   * A6a, review finding S1: in the default build, which import whose compositions were not kept is the latest, counted
+   * from 1 (0 before the first). Each such import raises it, so the page can bring that import's disclosure into view
+   * even when the notice's words are those of the one before it (a newer save of the same project). It names the
+   * import, not the words: nothing acts on the notice's text. Said on import only, never stored. The experimental build
+   * raises `importWarning` instead and leaves this at 0.
+   */
+  importDisclosure: number;
   /** V6b: give the notice from the experimental workspace, with its kind and the operation it belongs to. */
   notify: (text: string, kind?: NoticeKind, subject?: string) => void;
   selected: string | null; // contract component id
@@ -449,6 +466,12 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     setSourceWarning({ id: sourceWarnings.current, text: SOURCE_NOT_RETAINED });
   }, []);
   const dismissSourceWarning = useCallback(() => setSourceWarning(null), []);
+  // A6a: the experimental build's import warning (see `importWarning` above).
+  const [importWarning, setImportWarning] = useState<{ id: number; text: string } | null>(null);
+  const importWarnings = useRef(0);
+  const dismissImportWarning = useCallback(() => setImportWarning(null), []);
+  // A6a, S1: the default build's import disclosures (see `importDisclosure` above).
+  const [importDisclosure, setImportDisclosure] = useState(0);
   const setProjectNotice = setNotice;
   const [selected, setSelected] = useState<string | null>(null);
   const [extraSurfaces, setExtraSurfaces] = useState<Array<{ name: string; surface: unknown }>>([]);
@@ -759,9 +782,21 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       }
       setProjects(listProjects());
       openProject(p.id);
+      // A6a (P4): no build keeps a file's compositions yet, so the import says so rather than dropping them in silence.
+      // The default build says it in the import's own notice, in place of the "Opened …" one just given; the
+      // experimental build, whose "Opened …" toast shows one sentence and leaves, in a warning that stays.
+      if (parsed.compositions === "present") {
+        if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
+          importWarnings.current += 1;
+          setImportWarning({ id: importWarnings.current, text: compositionsNotKeptWarning(parsed.name) });
+        } else {
+          setNotice(importedWithoutCompositionsNotice(parsed.name), "fact");
+          setImportDisclosure((n) => n + 1);
+        }
+      }
       return { ok: true, name: parsed.name };
     },
-    [openProject],
+    [openProject, setNotice],
   );
 
   /**
@@ -2177,6 +2212,9 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       dismissNotice,
       sourceWarning,
       dismissSourceWarning,
+      importWarning,
+      dismissImportWarning,
+      importDisclosure,
       notify,
       selected,
       setSelected,
@@ -2234,7 +2272,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       experimental,
       setExperimental,
     }),
-    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject, dismissNotice, sourceWarning, dismissSourceWarning, notify, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
+    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject, dismissNotice, sourceWarning, dismissSourceWarning, importWarning, dismissImportWarning, importDisclosure, notify, selected, connect, referenceId, loadReference, referenceExampleIds, projects, activeProject, newProject, openProject, closeProject, renameProject, duplicateProject, deleteProject, importProject, exportProject, blockProvenanceFor, openExample, exampleProject, duplicateExample, discover, rediscover, saveContract, unconfirmed, checkSavedState, saveProfile, resolveDeletion, resolveConflict, clearTombstone, acceptFreshFact, runEmit, runValidate, flows, saveFlows, buildTurns, buildBusy, buildModels, selectableModels, generationAvailability, activeModel, setActiveModel, providerConfig, storedProviders, openaiKey, configureLocalProvider, readiness, runBuild, acceptBuildTurn, clearBuildThread, flowComposition, experimental, setExperimental],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

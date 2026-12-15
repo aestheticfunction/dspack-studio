@@ -1,0 +1,24 @@
+Skill packs consulted for the A6a independent acceptance review: READ AS TEXT ONLY.
+Cloned with git clone --depth 1 into the reviewer's scratchpad. No script, binary, hook or installer in them was
+executed (gstack's gstack-gate-diff and gstack-review-precision helpers were NOT run; their questions were applied by
+hand). No model was called through them, and none was installed.
+
+gstack  https://github.com/garrytan/gstack.git  c2a5f2ad63c39aa79cffdbd7cf749d244db57a16  VERSION 1.111.7.0
+        (the implementer recorded a95ff956a7d9a0f9f997173087eaaf3e942e334c, VERSION 1.111.7.0)
+pstack  https://github.com/cursor/plugins.git (pstack/)  f99500fad55ea7f3fd1e54fc392364c0762321bc
+        (the implementer recorded 7ec19946f5c1ff5b82155f0b52f60f3c57781abe)
+tstack  https://github.com/t3dotgg/tstack.git  b4260d887cf22bd26617cdf86847138577d46414  (same as the implementer's)
+
+Files read (path, first 16 hex of its sha256):
+  gstack/review/gate-integrity.md  9813e8e007796492
+  gstack/review/references/blocker-gate.md  7fe362dbf9a25e0d
+  gstack/review/design-checklist.md  48bd9146e50113fb
+  gstack/qa-only/SKILL.md  6745e6689c72b093
+  plugins/pstack/skills/blast-radius/SKILL.md  4248d03e22365207
+  plugins/pstack/skills/tdd/SKILL.md  eeb868e2dfebee52
+  plugins/pstack/skills/principle-prove-it-works/SKILL.md  3d6c482e341974cf
+  plugins/pstack/skills/principle-experience-first/SKILL.md  58903529d733b1c1
+  plugins/pstack/skills/principle-boundary-discipline/SKILL.md  c02c26cca3906bfd
+  plugins/pstack/skills/principle-test-behavior-not-implementation/SKILL.md  42afc1a2c7176363
+  plugins/pstack/skills/principle-attack-the-premise/SKILL.md  831e916c540f4b6b
+  tstack/skills/full-stop/SKILL.md  47845d55b7fadc34

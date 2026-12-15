@@ -1,0 +1,30 @@
+
+ RUN  v3.2.7 <scratch>/cand/apps/composer
+
+ ✓ app/project-portability.test.ts > project export — optional flows field on version 0.1 (F6) > writes flows when the project has them, on the SAME export version 1ms
+ ✓ app/project-portability.test.ts > project export — optional flows field on version 0.1 (F6) > omits the flows field entirely when there are none (absent, not []) 0ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > round-trips flows through export text → parse 77ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > an absent flows field imports as [] (stale exports stay importable) 5ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > a PRESENT but non-array flows field rejects the import with a plain reason 4ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > a flow entry missing required fields rejects the import (fail-closed, like the profile gate) 13ms
+ ✓ app/project-portability.test.ts > project import — flows round-trip, absent means [], malformed fails closed > the version gate is unchanged: a foreign version still rejects outright 3ms
+ ✓ app/project-portability.test.ts > project export — optional blockProvenance field on version 0.1 (Phase 1A) > writes blockProvenance only when given and non-empty, on the SAME export version 1ms
+ ✓ app/project-portability.test.ts > project export — optional blockProvenance field on version 0.1 (Phase 1A) > a default build passes the field through and drops it: the import succeeds and carries no provenance 3ms
+ ✓ app/project-portability.test.ts > A1, test 6: export and import keep every source record byte for byte > round-trips a copy, a kept replay and a legacy entry unchanged 3ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > an existing 0.1 file with no compositions section reads as absent 3ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > an empty section reads as empty: null, [], {}, and the specified shape with no items 14ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > a populated section reads as present 5ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > a section this build cannot read as empty reads as present: never a silent drop 19ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the section changes nothing else the import keeps: name, description, vocabulary and flows are the same 20ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > no definition is read into the result: the section's content is not restored 9ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > malformed files are still refused with the same words, whatever the section holds 28ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the default build's notice says the P4 sentence whole, and says the file still has them and an export will not 0ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > the experimental build's standing warning names the project and says the same 0ms
+ ✓ app/project-portability.test.ts > A6a: the reader says when a file has compositions this build does not keep > neither says that compositions were restored, kept, verified or approved 0ms
+ ✓ app/project-portability.test.ts > A6a: the export writer still does not write compositions > writes exactly the 0.1 fields it wrote before, and never a compositions section 0ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  10:26:01
+   Duration  650ms (transform 175ms, setup 0ms, collect 276ms, tests 211ms, environment 0ms, prepare 38ms)
+

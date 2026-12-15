@@ -1,0 +1,23 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/061037598912/scratchpad/wt-new/apps/composer
+
+stderr | experimental/workspace/n1-probe.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stdout | experimental/workspace/n1-probe.test.ts
+N1-PROBE-OBSERVED {"R1":{"afterShow":{"standing":"refused","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Open slots v1 is not eligible for agents now. No other version is used in its place.","note":null,"epoch":2,"selection":1},"afterEvaluation":{"standing":"refused","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Open slots v1 is not eligible for agents now. No other version is used in its place.","note":null,"epoch":2,"selection":1}},"R2":{"afterShow":{"standing":"unreadable","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it. This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again.","note":null,"epoch":2,"selection":1},"afterEvaluation":{"standing":"unreadable","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Couldn’t show it just now: something on this device could not be read while it was being shown, so nothing is drawn from it. This is not a withdrawal or a refusal: whether agents can use it is unknown until it is checked again.","note":null,"epoch":2,"selection":1}},"R3":{"after":{"standing":"refused","drawn":null,"shown":false,"showing":false,"setAside":false,"said":"Open slots v1 is not eligible for agents now. No other version is used in its place.","note":null,"epoch":2,"selection":1},"foundChanged":true},"R4":{"standing":"ok","drawn":"open-slots@1","shown":true,"showing":false,"setAside":false,"said":"Shown: Open slots v1, drawn by the governed host.","note":null,"epoch":2,"selection":1},"R5":{"resolution":{"ok":false,"code":"refused","stage":"data"}},"R6":{"standing":"ok","drawn":"open-slots@1","shown":true,"showing":false,"setAside":false,"said":"Shown: Open slots v1, drawn by the governed host.","note":null,"epoch":2,"selection":1}}
+
+ ✓ experimental/workspace/n1-probe.test.ts (6 tests) 2405ms
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R1 (item 1, 7, 8): an older successful evaluation delivered after a current showing's own refusal changes nothing  535ms
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R2 (item 2, 7, 8): an older successful evaluation delivered after a current showing's failure changes nothing  397ms
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R3 (item 3): an obsolete showing's own refusal does not set aside the current evaluation  362ms
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R4 (item 4): after the failure, a fresh evaluation recovers the standing and Show it draws  465ms
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R5 (item 5): a data-check refusal from the governed host does not set aside a pending evaluation  324ms
+   ✓ A5 N1 review: a showing's own refusal or failure, and an older evaluation > R6 (item 6): a successful showing with an evaluation pending draws, and the evaluation still applies  317ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:32:59
+   Duration  3.99s (transform 787ms, setup 0ms, collect 1.33s, tests 2.40s, environment 0ms, prepare 65ms)
+
+exit 0

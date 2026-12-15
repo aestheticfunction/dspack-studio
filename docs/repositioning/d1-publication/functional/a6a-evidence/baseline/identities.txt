@@ -1,0 +1,38 @@
+# A6a baseline identities, checked 2026-12-15T02:10:35Z
+main (origin): 4e634939c8ece0b92caf88f51d32eb8d93fca369
+HEAD after carry-forward: cabc9dfe0ee2b54cfa64568de182f428c62ede7e tree 35de52b8eea8d84cf314605263d31090d7d71759
+58eb2ef tree: 35de52b8eea8d84cf314605263d31090d7d71759
+Carried: accd4b3 -> b4edc43, 58eb2ef -> cabc9df
+git diff 58eb2ef HEAD: 0 lines
+paths outside docs/ in 4e63493..HEAD: 0
+Toolchain declared at HEAD:
+  apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+  apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+Resolved in lockfile:
+  '@aestheticfunction/dspack-emit@0.10.0':
+  '@aestheticfunction/dspack-emit@0.7.0':
+  '@aestheticfunction/dspack-gen@0.6.0':
+  '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+  '@aestheticfunction/dspack-gen@0.7.1':
+  '@aestheticfunction/dspack-gen@0.7.1(zod@3.25.76)':
+  '@aestheticfunction/dspack-gen@0.7.1(zod@4.4.3)':
+sha256 at HEAD:
+192d8a82d8cad805fefcb2cc23f393ed6e84e3883869bd9f50ca9108e7b9bc80  apps/authority/prepared-gates.lock.json
+f9d40244dc3677227409f4330f3bce3d69d8828b47f3583a3b5fd521e9ce2c9a  docs/repositioning/protocol-check/p0/baseline.json
+ec0499f91c52df40bb70bf2ea2f2d10d4c290cae861a7f1e246986a4ac71f1c9  docs/repositioning/protocol-check/p0/baseline.p1a.json
+5e85ef72257ccd183d283ea3a7a587a9811b9024fba3832239bcf035df314e90  docs/repositioning/protocol-check/p0/baseline.p1b.json
+08247d37676254021b083064efe8305f97e8cbe2536ab47d3f6a6ff0b86bc438  docs/repositioning/protocol-check/p0/baseline.p2b.json
+6ceae1053cd8fa869123d57ffdea0dde90ff2ec62faff9936330f137445b43bb  pnpm-lock.yaml
+same blobs as 4e63493 for packages/, lockfile, manifests, .github, protocol-check, prepared-gates lock: 0 diff lines

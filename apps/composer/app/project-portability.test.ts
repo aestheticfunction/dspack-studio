@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PROJECT_EXPORT_VERSION, buildProjectExport, parseProjectImport } from "./project-portability";
+import { COMPOSITIONS_NOT_KEPT, PROJECT_EXPORT_VERSION, buildProjectExport, compositionsNotKeptWarning, importedWithoutCompositionsNotice, parseProjectImport } from "./project-portability";
 import type { ProjectVocab } from "./projects";
 import shadcnContract from "../shadcn-v3-project/shadcn-ui.dspack.json";
 import shadcnProfile from "../shadcn-v3-project/shadcn-v3.profile.json";
@@ -147,5 +147,120 @@ describe("A1, test 6: export and import keep every source record byte for byte",
     for (const entry of [copy, replay, legacy]) {
       expect(JSON.stringify(imported.find((e) => e.id === entry.id))).toBe(JSON.stringify(entry));
     }
+  });
+});
+
+/**
+ * A6a (docs/repositioning/d1-publication/functional/A6a.md; PORTABILITY.md decision P4; SAVE-AND-RESTORE.md 3.3):
+ * a build that cannot keep a file's compositions says so on import, instead of dropping them in silence. The reader
+ * only says whether the file's `compositions` section holds anything: it reads no definition, restores nothing and
+ * changes nothing else the import does. The writer still never writes the section.
+ *
+ * The section's three readings, as recorded in A6a.md section 4:
+ * - absent: the file has no `compositions` key. No notice.
+ * - empty: the key holds nothing: `null`, `[]`, `{}`, or the specified shape with `items: []`. No notice: "This file
+ *   has compositions" would be false.
+ * - present: `items` lists at least one entry, or the section holds something this build cannot read as empty (a
+ *   string, a number, a list of entries, an object whose `items` is not a list or is missing beside other content).
+ *   The notice: silence would be the loss P4 exists to prevent.
+ */
+describe("A6a: the reader says when a file has compositions this build does not keep", () => {
+  const file = (extra: Record<string, unknown> = {}) => ({ ...buildProjectExport({ ...baseInput, flows: [flow] }), ...extra });
+  const item = { definition: { id: "order-summary", name: "Order summary", version: 2 }, contentHash: "sha256:00", finalized: [1] };
+  const section = (items: unknown) => ({ reference: "shadcn", baseSha256: "0".repeat(64), items });
+  const read = (extra: Record<string, unknown> = {}) => parseProjectImport(JSON.stringify(file(extra)));
+  const reading = (extra: Record<string, unknown>) => {
+    const r = read(extra);
+    if (!r.ok) throw new Error(`refused: ${r.error}`);
+    return (r as unknown as { compositions: unknown }).compositions;
+  };
+
+  it("an existing 0.1 file with no compositions section reads as absent", () => {
+    expect(reading({})).toBe("absent");
+  });
+
+  it("an empty section reads as empty: null, [], {}, and the specified shape with no items", () => {
+    expect(reading({ compositions: null })).toBe("empty");
+    expect(reading({ compositions: [] })).toBe("empty");
+    expect(reading({ compositions: {} })).toBe("empty");
+    expect(reading({ compositions: section([]) })).toBe("empty");
+  });
+
+  it("a populated section reads as present", () => {
+    expect(reading({ compositions: section([item]) })).toBe("present");
+    expect(reading({ compositions: section([item, { ...item, definition: { ...item.definition, id: "refund" } }]) })).toBe("present");
+  });
+
+  it("a section this build cannot read as empty reads as present: never a silent drop", () => {
+    for (const odd of ["three compositions", 3, true, [item], { items: "all of them" }, { items: { a: item } }, { reference: "shadcn", baseSha256: "0".repeat(64) }]) {
+      expect(reading({ compositions: odd })).toBe("present");
+    }
+  });
+
+  it("the section changes nothing else the import keeps: name, description, vocabulary and flows are the same", () => {
+    const without = read({});
+    for (const compositions of [section([item]), section([]), "three compositions"]) {
+      const withIt = read({ compositions });
+      expect(withIt.ok && without.ok).toBe(true);
+      if (!withIt.ok || !without.ok) return;
+      expect(withIt.name).toBe(without.name);
+      expect(withIt.description).toBe(without.description);
+      expect(JSON.stringify(withIt.vocab)).toBe(JSON.stringify(without.vocab));
+      expect(JSON.stringify(withIt.flows)).toBe(JSON.stringify(without.flows));
+      expect(Object.keys(withIt).sort()).toEqual(Object.keys(without).sort());
+    }
+  });
+
+  it("no definition is read into the result: the section's content is not restored", () => {
+    const r = read({ compositions: section([item]) });
+    expect(r.ok).toBe(true);
+    expect(JSON.stringify(r)).not.toContain("order-summary");
+    expect(JSON.stringify(r)).not.toContain("sha256:00");
+  });
+
+  it("malformed files are still refused with the same words, whatever the section holds", () => {
+    const refusals: Array<[Record<string, unknown>, string]> = [
+      [{ composerProjectExport: "0.2" }, "Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1."],
+      [{ contract: "none" }, "The file has no project contract."],
+      [{ profile: undefined }, "The file has no mapping profile."],
+      [{ flows: "three of them" }, "The file's flows field is malformed (not a list) — re-export the project and try again."],
+    ];
+    for (const [fault, error] of refusals) {
+      for (const compositions of [undefined, section([item]), section([]), "three compositions"]) {
+        expect(read({ ...fault, ...(compositions === undefined ? {} : { compositions }) })).toEqual({ ok: false, error });
+      }
+    }
+    expect(parseProjectImport('{ "compositions": [1], not json')).toEqual({ ok: false, error: "That file isn’t valid JSON." });
+  });
+
+  it("the default build's notice says the P4 sentence whole, and says the file still has them and an export will not", () => {
+    const notice = importedWithoutCompositionsNotice("Checkout");
+    expect(COMPOSITIONS_NOT_KEPT).toBe("This file has compositions; this build does not keep them.");
+    expect(notice).toBe(
+      "Opened “Checkout”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them.",
+    );
+    expect(notice).not.toContain("Export again to move it on");
+  });
+
+  it("the experimental build's standing warning names the project and says the same", () => {
+    expect(compositionsNotKeptWarning("Checkout")).toBe(
+      "This file has compositions; this build does not keep them. This version of Composer imported “Checkout” without them. The file you imported still has them; an export from this project will not include them.",
+    );
+  });
+
+  it("neither says that compositions were restored, kept, verified or approved", () => {
+    for (const text of [importedWithoutCompositionsNotice("Checkout"), compositionsNotKeptWarning("Checkout")]) {
+      expect(text).not.toMatch(/restor|retain|verif|approv|were kept|are kept|with (its|their) compositions/i);
+    }
+  });
+});
+
+describe("A6a: the export writer still does not write compositions", () => {
+  it("writes exactly the 0.1 fields it wrote before, and never a compositions section", () => {
+    const full = buildProjectExport({ ...baseInput, flows: [flow], blockProvenance: { "ex.chat-1": { v: 1 } } });
+    expect(Object.keys(full).sort()).toEqual(["blockProvenance", "composerProjectExport", "contract", "description", "exportedAt", "flows", "name", "previewRegistry", "profile"]);
+    const handed = buildProjectExport({ ...baseInput, compositions: { reference: "shadcn", baseSha256: "0", items: [{}] } } as never);
+    expect(handed).not.toHaveProperty("compositions");
+    expect(handed.composerProjectExport).toBe("0.1");
   });
 });

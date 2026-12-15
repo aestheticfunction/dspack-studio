@@ -37,6 +37,11 @@
  * **A1, C-A1-2: a save whose source record the connected agent did not keep.** The save is an ordinary confirmation (the
  * toast); the loss is a warning of its own beside the notices, said whole, never shortened to its first sentence, never
  * expiring, and said again for each save that loses the record. It takes no focus, and stays until dismissed.
+ *
+ * **A6a: an imported file's compositions, which this build does not keep** (PORTABILITY.md decision P4). The import
+ * opens the project with its ordinary "Opened …" toast; that the file's compositions were not kept is a warning of its
+ * own beside it, as A1's: said whole, a status that takes no focus, staying across destinations until dismissed.
+ * Dismissing it puts focus on the page's main content, so the keyboard is not left on a control that has gone.
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -91,7 +96,7 @@ function headline(text: string, kind: NoticeKind | null) {
 }
 
 export function Notices({ left, departures, view }: NoticesProps) {
-  const { notice, noticeKind, noticeSubject, dismissNotice, activeProject, sourceWarning, dismissSourceWarning } = useComposer();
+  const { notice, noticeKind, noticeSubject, dismissNotice, activeProject, sourceWarning, dismissSourceWarning, importWarning, dismissImportWarning } = useComposer();
   // Failures another notice replaced before they were dismissed, oldest first.
   const [held, setHeld] = useState<readonly Held[]>([]);
   const previous = useRef<Held | null>(null);
@@ -136,11 +141,13 @@ export function Notices({ left, departures, view }: NoticesProps) {
     stays = <Stay text={current} kind={noticeKind} onDismiss={dismissNotice} />;
   }
   const warning = sourceWarning ? <SourceWarning key={sourceWarning.id} text={sourceWarning.text} onDismiss={dismissSourceWarning} /> : null;
-  if (shownHeld.length === 0 && !stays && !warning) return toast;
+  const imported = importWarning ? <ImportWarning key={importWarning.id} text={importWarning.text} onDismiss={dismissImportWarning} /> : null;
+  if (shownHeld.length === 0 && !stays && !warning && !imported) return toast;
   return (
     <>
       <div className="nt-wrap">
         <style>{NOTICE_CSS}</style>
+        {imported}
         {warning}
         {shownHeld.map((h) => (
           <Stay key={h.text} text={h.text} kind={h.kind} onDismiss={() => release(h.text)} />
@@ -174,6 +181,29 @@ function SourceWarning({ text, onDismiss }: { text: string; onDismiss: () => voi
         {text}
       </p>
       <button type="button" className="nt__dismiss" onClick={onDismiss} aria-label={`Dismiss: ${text.slice(0, 77)}…`}>
+        Dismiss
+      </button>
+    </div>
+  );
+}
+
+/** A6a: the import's warning that the file's compositions were not kept. A status (polite): the import succeeded. */
+function ImportWarning({ text, onDismiss }: { text: string; onDismiss: () => void }) {
+  return (
+    <div className="nt nt--warning" data-testid="notice-import-warning" data-kind="warning" role="status" aria-live="polite">
+      <p className="nt__text" data-testid="notice-import-warning-text">
+        {text}
+      </p>
+      <button
+        type="button"
+        className="nt__dismiss"
+        data-testid="notice-import-warning-dismiss"
+        onClick={() => {
+          onDismiss();
+          document.getElementById("main-content")?.focus();
+        }}
+        aria-label={`Dismiss: ${text.slice(0, text.indexOf(".") + 1)}`}
+      >
         Dismiss
       </button>
     </div>

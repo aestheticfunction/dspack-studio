@@ -1,0 +1,22 @@
+== variant (a): counter raised before the showing's own token check (both branches)
+ apps/composer/experimental/workspace/simulation-lifecycle.ts | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+   × A5 N1 review: a showing's own refusal or failure, and an older evaluation > R3 (item 3): an obsolete showing's own refusal does not set aside the current evaluation 420ms
+     → expected { …(6) } not to be { …(6) } // Object.is equality
+   × A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 3. a stale showing's failure, delivered while a newer evaluation is pending, does not set that evaluation aside 478ms
+     → expected 'ok' to be 'refused' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 25 passed (27)
+
+== variant (b): counter raised on every refused resolution, the governed host's ordinary refusals included
+ apps/composer/experimental/workspace/simulation-lifecycle.ts | 1 +
+ 1 file changed, 1 insertion(+)
+   × A5 N1 review: a showing's own refusal or failure, and an older evaluation > R5 (item 5): a data-check refusal from the governed host does not set aside a pending evaluation 393ms
+     → expected { …(6) } not to be { …(6) } // Object.is equality
+   × A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 5. control: the governed host's ordinary expansion refusal is not an authorization refusal; a pending evaluation still applies 339ms
+     → expected { …(6) } not to be { …(6) } // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 25 passed (27)
+
+== restored: git diff of the file: 0 lines
+      Tests  27 passed (27)

@@ -1,0 +1,70 @@
+
+> composer@0.1.0 test <scratch>/cand/apps/composer
+> node scripts/demo-assets.mjs && vitest run --passWithNoTests
+
+[composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+[composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+
+ RUN  v3.2.7 <scratch>/cand/apps/composer
+
+stderr | experimental/workspace/data-fields.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/conversion.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/simulation-lifecycle.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/conversion-corrections.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/new-composition.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | app/f2-build-pipeline.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/design-system/model.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | app/astryx-renderers-a11y.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | app/required-prop-consumption.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws the label as the card's visible name, and the checkbox keeps it as its accessible name
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+
+stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws no second name where a child already shows the same text
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+
+stderr | experimental/workspace/honest-wireframe.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/version-boundaries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/gallery.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | app/registries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/registries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/protocol-canvas.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+
+ Test Files  92 passed (92)
+      Tests  1517 passed (1517)
+   Start at  10:26:03
+   Duration  52.26s (transform 3.39s, setup 0ms, collect 24.29s, tests 113.02s, environment 15ms, prepare 5.97s)
+

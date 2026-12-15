@@ -1,0 +1,13 @@
+Tue Dec 15 10:53:30 UTC 2026
+default artifact before: 30 files, digest a2e73b91d10d40da
+markers in the set: 123
+scan with every marker injected: exit 1
+markers named by the scan: 123 of 123; not named: []
+offender lines about any other file: 0
+after removing the scratch file: 30 files, digest a2e73b91d10d40da
+scan of the experimental artifact in out/: exit 1
+offender lines: 134; distinct markers the experimental artifact carries: 117 of 123
+markers the experimental artifact does not carry (covered by step 2 only): ["/runner/v1/","X-Composer-Runner","X-Runner-Instance","Local test authority (synthetic)","authoring-bar","approves each A2UI version separately"]
+default artifact restored: 30 files, digest a2e73b91d10d40da
+check-default-artifact: 30 files clean of 123 markers
+  exit 0

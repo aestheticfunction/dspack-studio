@@ -1,0 +1,93 @@
+What production serves after #191's merge (version a38036ec), fetched read-only and compared with a default build of
+the merged tree (4e63493's tree 4b6585b4, equal to the accepted head 4c1f2d9's, built here from 4c1f2d9).
+check-default-artifact on that build: 30 files clean of 123 markers.
+That build's file names are the same 30 as A4's merged default build (build-id folder set aside), including the
+content-named entry chunks layout-693c02f655d34e93.js, page-a5ad2b04907f67b4.js and main-app-14f7b0750c1523c1.js.
+
+First fetch (curl's defaults, redirects not followed):
+Production / : 200 7891 bytes
+Files production's page references:
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js 175654
+prod-only /_next/static/chunks/app/page-267d1ce63e7dcce8.js 3559 (HTTP 200)
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js 168418
+prod-only /_next/static/chunks/main-app-392e6a9158150230.js 530 (HTTP 200)
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js 112594
+identical /_next/static/chunks/webpack-2ee2d2716100a2d3.js 3587
+identical /_next/static/css/187a16d83569bf31.css 122914
+identical /_next/static/css/31d4f04958e0faa5.css 28405
+identical /_next/static/css/bd69822ffaa2e6c5.css 15874
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2 40240
+identical /_next/static/media/295ddeef6cfadcce.p.woff2 12776
+identical /_next/static/media/98e207f02528a563.p.woff2 10060
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2 10052
+identical /_next/static/media/db96af6b531dc71f.p.woff2 10120
+identical /_next/static/media/dd843ebd3ff03195.p.woff2 9404
+Every file of the local build, fetched by its own name:
+MISSING   /404.html HTTP 307
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+identical /_next/static/chunks/414.0aa0a706907b97ff.js
+identical /_next/static/chunks/690246ab.f7be032e2720f66b.js
+identical /_next/static/chunks/923.fcda34a89fe1c446.js
+identical /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+MISSING   /_next/static/chunks/app/layout-693c02f655d34e93.js HTTP 404
+MISSING   /_next/static/chunks/app/page-a5ad2b04907f67b4.js HTTP 404
+identical /_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/framework-9e1f9d888983ce30.js
+MISSING   /_next/static/chunks/main-app-14f7b0750c1523c1.js HTTP 404
+identical /_next/static/chunks/main-ba22ddacde7fbf9d.js
+identical /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+identical /_next/static/chunks/pages/_error-6db8525219b864ad.js
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+identical /_next/static/chunks/webpack-2ee2d2716100a2d3.js
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/31d4f04958e0faa5.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+MISSING   /_next/static/jNWxdk_eVjBz7HpVGDP04/_buildManifest.js HTTP 404
+MISSING   /_next/static/jNWxdk_eVjBz7HpVGDP04/_ssgManifest.js HTTP 404
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+differs   /index.html 7891 7891
+differs   /index.txt 4507 4507
+{'identical': 22, 'differs': 2, 'missing': 6} of 30
+
+Two results of that first fetch differ from A4's record; both come from how this fetch was made, not from production:
+- /404.html answers 307 to /404 (Cloudflare's asset HTML handling). Followed as a browser follows it, with browser
+  headers, it answers 200 with 10,432 bytes, A4's figure. /404 itself is the local 404.html apart from the build id,
+  the main-app chunk name and one per-build key. An unknown path answers 404.
+- index.html is 7,891 bytes on both sides: Cloudflare's edge inserts its Web Analytics beacon only for a browser-like
+  request. With browser headers production's / is 8,258 bytes, A4's figure (7,891 plus the 367-byte beacon).
+A4's records were made with browser-like fetches; this one first was not. Recorded as my discrepancy, not a change.
+
+The eight files not identical are the build-dependent ones, as at every earlier merge: the pages, the two build
+manifests (named by build id) and the content-named entry chunks (layout, page, main-app). Production serves the same
+entry chunks F2's, A3's and A4's closures recorded on production: page-267d1ce63e7dcce8.js and
+main-app-392e6a9158150230.js. Production's build manifests (build id iayh2JFYCLwMNpYubPnse) are byte-identical to the
+local build's under its own build id. The deployed default artifact is unchanged by A5.
+
+Marker scan: the repository's check-default-artifact, from a temporary copy (deleted after) whose only change is the
+folder it scans (const out), over production's 29 served files (the 22 identical files, the 3 pages fetched with browser
+headers, the 2 manifests and the 2 entry chunks):
+check-default-artifact: 29 files clean of 123 markers
+The 123 markers include the eleven A5 markers, each also counted alone over the same files:
+  0 files: project-agents-open
+  0 files: Try it as an agent would
+  0 files: Agent simulation
+  0 files: simulation-banner
+  0 files: sim-surface
+  0 files: agent-distinctions
+  0 files: An agent would choose from these descriptions
+  0 files: sim-unreadable
+  0 files: sim-set-aside
+  0 files: sim-form-knows-more
+  0 files: Consequential: an agent cannot commit this from a composition alone.
+The four local-only runner markers (check-experimental-deploy.mjs RUNNER_MARKERS), production and local default build:
+  0 and 0 files: /runner/v1/
+  0 and 0 files: X-Composer-Runner
+  0 and 0 files: X-Runner-Instance
+  0 and 0 files: Local test authority (synthetic)
+No experimental-workspace, A5 simulation, A3/A4 authoring or runner code is served. Production has no authority routes (production-cloudflare.txt).

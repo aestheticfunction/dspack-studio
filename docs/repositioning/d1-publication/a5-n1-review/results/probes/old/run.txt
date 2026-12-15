@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [cr-0.9.1] › e2e/cr-async.spec.ts:350:3 › A5 corrections review: lifecycle under controlled delays › CRB (advisor B): an older successful evaluation and a newer showing's refusal or failure, same epoch (16.6s)
+  ✓  2 [cr-0.9.1] › e2e/cr-async.spec.ts:403:3 › A5 corrections review: lifecycle under controlled delays › CRB2 (advisor B): an older successful evaluation and a newer showing's operational failure, same epoch (12.5s)
+  ✓  3 [cr-1.0] › e2e/cr-async.spec.ts:350:3 › A5 corrections review: lifecycle under controlled delays › CRB (advisor B): an older successful evaluation and a newer showing's refusal or failure, same epoch (15.8s)
+  ✓  4 [cr-1.0] › e2e/cr-async.spec.ts:403:3 › A5 corrections review: lifecycle under controlled delays › CRB2 (advisor B): an older successful evaluation and a newer showing's operational failure, same epoch (13.6s)
+
+  4 passed (1.0m)
+exit 0

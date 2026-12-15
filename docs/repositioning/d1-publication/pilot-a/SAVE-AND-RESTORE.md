@@ -4,6 +4,12 @@
 honest part of the composition portability plan ([../d13a/PORTABILITY.md](../d13a/PORTABILITY.md)) that Pilot A
 needs, and leaves the rest of portability where the roadmap schedules it.
 
+**Status, after A5's closure:** the owner **adopted** this plan and took its decisions PA-1 to PA-4 as recommended
+(section 7; [../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.27). Only **A6a**, section 3.3's notice, is
+authorized; it is built and awaits independent acceptance ([../functional/A6a.md](../functional/A6a.md)). The saver
+and restorer (A6) are not authorized. The text below is the plan as adopted, unchanged; A6a's reconciliation of it
+against today's code is in A6a.md, sections 11 and 12.
+
 | | |
 |---|---|
 | Why | Pilot A's second need: "a way to keep and hand back work … a plain 'save a copy of this project, with its compositions'" ([../v41-c5-review/REVIEW.md](../v41-c5-review/REVIEW.md) section 8.3) |

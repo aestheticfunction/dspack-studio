@@ -1,0 +1,232 @@
+{
+ "build": "candidate",
+ "ordinaryImport": {
+  "notice": null,
+  "warning": null,
+  "toast": {
+   "text": "Opened “Earlier import”Project details",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": "fact",
+   "tag": "div"
+  },
+  "importError": null,
+  "project": "Earlier importThis device only · Imported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "beforeShape": {
+  "localKeys": 13,
+  "localBytes": 385712,
+  "localByPrefix": {
+   "composer.project.vocab.<id>": 1,
+   "composer.experimental.workspace.project.<id>.drafts": 1,
+   "composer.experimental.workspace.approvals": 1,
+   "composer.experimental.workspace.context": 1,
+   "composer.experimental.workspace.library": 1,
+   "composer.appearance.v1": 1,
+   "composer.experimental.workspace.view": 1,
+   "composer.experimental.workspace.drafts": 1,
+   "composer.projects.v1": 1,
+   "composer.lastProject.v1": 1,
+   "composer.experimental.workspace.onboarding": 1,
+   "composer.project.flows.<id>": 1,
+   "composer.experimental.workspace.project.<id>.library": 1
+  },
+  "idbCounts": {
+   "composer.experimental.workspace/authority": 1,
+   "composer.experimental.workspace.project.<id>/authority": 1
+  },
+  "idbOpaque": {
+   "composer.experimental.workspace/authority": 0,
+   "composer.experimental.workspace.project.<id>/authority": 0
+  },
+  "digest": "8fb301bd2a261ed3"
+ },
+ "populatedImport": {
+  "notice": null,
+  "warning": {
+   "text": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": "warning",
+   "tag": "div",
+   "box": {
+    "top": 69,
+    "bottom": 136.7,
+    "left": 146,
+    "right": 1294,
+    "ratio": 1
+   },
+   "dismiss": {
+    "label": "Dismiss: This file has compositions; this build does not keep them.",
+    "text": "Dismiss",
+    "box": {
+     "top": 78,
+     "bottom": 110,
+     "left": 1217.5,
+     "right": 1285,
+     "ratio": 1
+    },
+    "w": 68,
+    "h": 32
+   }
+  },
+  "toast": {
+   "text": "Opened “Checkout copy”Project details",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": "fact",
+   "tag": "div"
+  },
+  "importError": null,
+  "project": "Checkout copyThis device only · Imported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "sentenceOnPage": true
+ },
+ "populatedDiff": {
+  "local": {
+   "added": [
+    "composer.project.flows.<new>",
+    "composer.project.vocab.<new>"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ]
+  },
+  "idb": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "projectsBefore": 2,
+  "projectsAfter": 3,
+  "newProjects": [
+   {
+    "id": "a8c2454f-c2aa-4e86-8b94-86162b494ce8",
+    "name": "Checkout copy",
+    "source": {
+     "kind": "imported"
+    }
+   }
+  ],
+  "earlierEntriesByteIdentical": true,
+  "identical": false
+ },
+ "populatedLeaks": [],
+ "keptScreenStored": true,
+ "journeyStored": true,
+ "axeWarning": [],
+ "axePage": [],
+ "compositionsForImported": {
+  "unavailable": 1,
+  "reason": "source",
+  "text": "Compositions need a packaged design system, shadcn/ui or Astryx: its contract checks a composition and its renderers draw it. This project’s vocabulary is imported or comes from a repository, so Composer has neither here.",
+  "anyCompositionNamedInPage": false
+ },
+ "warningAcrossDestinations": {
+  "compositions": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+  "nav-design-system": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+  "nav-build": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+  "nav-agents": "not on screen"
+ },
+ "onProjects": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+ "afterOpeningAnother": {
+  "project": "Field notesThis device only · Astryx",
+  "warning": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+  "toast": null
+ },
+ "ordinaryWhileWarningStands": {
+  "project": "Plain fileThis device only · Imported",
+  "warning": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+  "toast": "Opened “Plain file”Project details"
+ },
+ "ordinarySameNameWhileWarningStands": {
+  "project": "Checkout copyThis device only · Imported",
+  "warning": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+  "toast": null
+ },
+ "secondPopulated": "This file has compositions; this build does not keep them. This version of Composer imported “Second copy” without them. The file you imported still has them; an export from this project will not include them.",
+ "dismissByKeyboard": {
+  "reached": true,
+  "focusRing": {
+   "outline": "solid 2px rgb(151, 176, 99)",
+   "boxShadow": "none"
+  },
+  "warningAfter": null,
+  "focusAfter": {
+   "tag": "main",
+   "id": "main-content",
+   "testid": null,
+   "insideNotice": false
+  }
+ },
+ "sameFileAgain": {
+  "warning": "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them.",
+  "newProjects": 1,
+  "distinct": true,
+  "earlierByteIdentical": true,
+  "sameNameCount": 3
+ },
+ "dismissByPointer": {
+  "warningAfter": null,
+  "focusAfter": {
+   "tag": "main",
+   "id": "main-content",
+   "testid": null,
+   "insideNotice": false
+  }
+ },
+ "export": {
+  "version": "0.1",
+  "keys": [
+   "composerProjectExport",
+   "exportedAt",
+   "name",
+   "description",
+   "previewRegistry",
+   "contract",
+   "profile",
+   "flows"
+  ],
+  "hasCompositionsKeyAnywhere": false,
+  "tokens": [],
+  "flowsEqual": true,
+  "toastAfter": null,
+  "noticeAfter": null
+ },
+ "leaksAtEnd": [],
+ "beforeReload": "This file has compositions; this build does not keep them. This version of Composer imported “Reload copy” without them. The file you imported still has them; an export from this project will not include them.",
+ "afterReload": {
+  "project": "Reload copyThis device only · Imported",
+  "warning": null,
+  "sentenceOnPage": false
+ }
+}

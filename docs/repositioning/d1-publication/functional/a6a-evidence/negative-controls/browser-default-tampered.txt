@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [composer-product] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes (1.9s)
+
+
+  1) [composer-product] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "composer.project.examples.be74b91b-37ef-4cfc-acf6-22cc8a19a8d1",
+    +   "composer.project.flows.f4139a84-e677-4e57-8331-1e4247f209b4",
+    +   "composer.project.vocab.f4139a84-e677-4e57-8331-1e4247f209b4",
+    + ]
+
+       at a6a.ts:131
+
+      129 |   const changed = (a: Record<string, string>, b: Record<string, string>) =>
+      130 |     [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).sort();
+    > 131 |   expect(changed(before.local, after.local).filter((k) => !allowed(k))).toEqual([]);
+          |                                                                         ^
+      132 |   expect(changed(before.idb, after.idb).filter((k) => !k.includes(id))).toEqual([]);
+      133 |   return id;
+      134 | }
+        at expectOnlyANewProject (/home/user/dspack-studio/e2e/a6a.ts:131:73)
+        at /home/user/dspack-studio/e2e/composer-a6a-default.spec.ts:119:16
+
+    Error Context: test-results/composer-a6a-default-A6a-t-7dbd1-ty-and-nothing-else-changes-composer-product/error-context.md
+
+  1 failed
+    [composer-product] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes 

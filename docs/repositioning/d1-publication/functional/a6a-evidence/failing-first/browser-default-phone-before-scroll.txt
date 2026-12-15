@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] [composer-product] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens
+  1) [composer-product] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByTestId('notice')
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" with timeout 5000ms
+      - waiting for getByTestId('notice')
+        14 × locator resolved to <p role="status" aria-live="polite" data-testid="notice">Opened “Phone copy 390”. This file has compositio…</p>
+           - unexpected value "viewport ratio 0"
+
+
+      209 |       await importThroughChooser(page, asUpload(name, projectFile(name, { compositions: section([ITEM]) })));
+      210 |       await expect(notice(page)).toHaveText(OPENED_WITHOUT(name));
+    > 211 |       await expect(notice(page)).toBeInViewport({ ratio: 1 });
+          |                                  ^
+      212 |       await fitsWidth(page, "notice");
+      213 |       // A status still: bringing it into view moves the page, not focus.
+      214 |       expect(await page.evaluate(() => !!document.activeElement?.closest('[data-testid="notice"]'))).toBe(false);
+        at /home/user/dspack-studio/e2e/composer-a6a-default.spec.ts:211:34
+
+    Error Context: test-results/composer-a6a-default-A6a-t-f21df--on-screen-once-Build-opens-composer-product/error-context.md
+
+
+  1 failed
+    [composer-product] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens 

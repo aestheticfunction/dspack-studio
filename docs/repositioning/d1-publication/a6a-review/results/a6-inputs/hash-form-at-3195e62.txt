@@ -1,0 +1,24 @@
+A6a independent review, section 9: what text a composition's content hash is taken over (inputs to A6 only).
+Probe: probes/hash-form-probe.test.ts, run with vitest in packages/composer-core of a scratch worktree at 3195e62,
+copied in as src/compositions/zz-a6a-review-hash.test.ts and removed afterwards. 2026-12-15. zod 3.25.76.
+
+{
+ "composition": "hotel-search@1",
+ "statusAsHeld": "approved",
+ "statusIsInsideCompositionSha256": true,
+ "statusIsInsideInteractionSha256": false,
+ "loaderValueEqualsFileText": false,
+ "topLevelKeyOrderChangesHash": false,
+ "nestedKeyOrderChangesHash": true,
+ "stableThroughStoreAndReload": true,
+ "definitions": 6,
+ "loaderValueDiffersFromFileTextFor": 5
+}
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+Read: the hash is the SHA-256 of JSON.stringify of the value the loader's parser returns, not of the file's text.
+The parser rebuilds each declared object in its schema's key order and fills defaults, so the top-level key order of
+a definition in a file does not change its hash; key order inside the free-form parts (parameters, data and deeper)
+does. A definition's status is inside compositionSha256 and outside interactionSha256.

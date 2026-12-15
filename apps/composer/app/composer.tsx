@@ -138,6 +138,24 @@ function Shell() {
     };
   }, []);
 
+  // A6a, default build: the notice that an imported file's compositions were not kept is a disclosure of loss. On a
+  // phone the Import button sits below the fold and Build opens where the page was scrolled to, which would leave the
+  // notice above the screen; so it is brought into view, with the room its wrapper keeps above it (if it is in view
+  // already, nothing moves). Focus stays where it was: the notice is a status. Every other notice, and every other
+  // import, is left as it was.
+  // Review finding S1: the step follows the import, not the notice's words. Each import whose compositions were not
+  // kept raises `importDisclosure`, and the step runs once for each new value, so a second such import says it again
+  // on screen even when its words are the first one's, and an ordinary notice that happens to contain the sentence
+  // (a project's name) moves nothing. The value this view starts with was raised before it: it is never acted on.
+  const noticeRef = useRef<HTMLDivElement>(null);
+  const disclosureInView = useRef(state.importDisclosure);
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") return;
+    if (state.importDisclosure === disclosureInView.current) return;
+    disclosureInView.current = state.importDisclosure;
+    noticeRef.current?.scrollIntoView({ block: "nearest" });
+  }, [state.importDisclosure]);
+
   // Follow the project lifecycle: opening a project lands on Build; closing (or
   // first run with none) lands on the hub. Fires only when the identity changes,
   // so navigation within a project is never yanked away.
@@ -400,7 +418,7 @@ function Shell() {
         {/* V6a, experimental only: the notice by its kind (experimental/shell/notices.tsx), which keeps both rules above. */}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && Notices && !inLibrary && <Notices left={leftNotice?.current.notice ?? null} departures={leftNotice?.current.departures ?? 0} view={view} />}
         {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL !== "1" && state.notice && !inLibrary && (
-          <div style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
+          <div ref={noticeRef} style={{ maxWidth: "var(--maxw,1180px)", margin: "0 auto", padding: "12px var(--gut,24px) 0" }}>
             <p
               data-testid="notice"
               role="status"

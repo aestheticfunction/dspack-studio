@@ -33,9 +33,14 @@ of SF1 (`e62cd19`) returned ACCEPT; #190 merged as `caae8de` and is verified on 
 default artifact is unchanged and A4's authoring absent. A4 is closed** (section 7.22; [A4.md](A4.md), section 22).
 **A5 is authorized and built, within P1 and PG-1 to PG-5. Its independent review (`be412f1`) required targeted revisions;
 the owner authorized B1, B2, S1 to S7 and O1, which are corrected. The corrections review (`2fcc96d`) accepted them
-except N1, a residual of S1, which the owner authorized alone and which is corrected; A5 is stopped at its targeted
-review-ready checkpoint** on draft pull request #191; not merged (sections 7.23 to 7.25; [A5.md](A5.md), sections 13
-and 14).
+except N1, a residual of S1, which the owner authorized alone and which is corrected. The final review of N1 (`e5a93de`)
+returned ACCEPT; #191 merged as `4e63493` and is verified on `main` and in production, where the default artifact is
+unchanged and A5's Agents and simulation absent. A5 is closed** (section 7.26; [A5.md](A5.md), section 15). **The owner
+then took save and restore's decisions PA-1 to PA-4 and authorized A6a alone, the reader's compatibility notice; it is
+built as a draft pull request. Its independent review required one targeted revision, S1, which the owner authorized
+alone and which is corrected; it waits for a targeted re-review** (sections 7.27 and 7.28; [A6a.md](A6a.md)). A6 proper, the composition
+saver and restorer, has not begun: it needs its own authorization once A6a is accepted, merged and verified in
+production.
 
 This page **replaces** the two earlier versions of the roadmap:
 
@@ -75,8 +80,8 @@ The owner's direction for this page:
 | **Structured provenance** (`x-source`), A1 | **Closed.** Accepted in full and merged at `7c57bcd` (aestheticfunction/dspack-studio#186), verified on `main` and in production | [A1.md](A1.md), section 16 |
 | **The conversion**, A3 | **Closed.** Built as A3, amended by the owner's decisions A3-I = I1 and A3-D = D1, independently reviewed (`bb07ca9`), corrected and accepted (`b1a0bc6`), merged at `3f1bc85` (aestheticfunction/dspack-studio#189), verified on `main` and in production. Experimental only: not activated in production | [../v5/CONVERSION.md](../v5/CONVERSION.md); [A3.md](A3.md), sections 19 and 20 |
 | **Data fields**, A4 | **Closed.** Merged at `caae8de` (aestheticfunction/dspack-studio#190), verified on `main` and in production. Experimental only | [A4.md](A4.md), section 22 |
-| **An own project's Agents**, A5 | **Built, independently reviewed, corrected (B1, B2, S1 to S7, O1), the corrections reviewed and N1 corrected; at its targeted review-ready checkpoint, not merged.** P1 as adopted: a project's Agents view of discovery's answer, eligibility in the Approval section, and "Try it as an agent would", simulated on this device. No project Playground (PG-2), no model, no task, nothing published or run. Experimental only | [A5.md](A5.md); [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
-| **Pilot A's save and restore** | A bounded plan; its four decisions (PA-1 to PA-4) not yet taken | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
+| **An own project's Agents**, A5 | **Closed.** Accepted (`e5a93de`), merged at `4e63493` (aestheticfunction/dspack-studio#191), verified on `main` and in production. Experimental only: not activated. P1 as adopted: a project's Agents view of discovery's answer, eligibility in the Approval section, and "Try it as an agent would", simulated on this device. No project Playground (PG-2), no model, no task, nothing published or run. Experimental only | [A5.md](A5.md); [PROJECT-AGENTS.md](PROJECT-AGENTS.md) |
+| **Pilot A's save and restore** | A bounded plan, **adopted** with its four decisions PA-1 to PA-4 (section 7.27). **A6a**, the reader's notice, is built as a draft pull request; its review's one targeted revision (S1) is corrected and waits for re-review (section 7.28); A6 proper has not begun | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md); [A6a.md](A6a.md) |
 | **C5c**, collected values | Design note, revised for P1 to P4; **planning only**, on #176, awaiting architectural acceptance | #176, `c5c/C5C.md` |
 | Manual verification | Safari, VoiceOver and iOS scripts written; **none has been run** | [../v6/V6-SAFARI.md](../v6/V6-SAFARI.md), [../v6/V6-VOICEOVER.md](../v6/V6-VOICEOVER.md) |
 | The live-agent work so far | The local authority (S1 to S3), the local runner and the connected Agents view: synthetic and local; no authority deployed | [../PUBLICATION.md](../PUBLICATION.md) |
@@ -113,9 +118,10 @@ Three things the earlier roadmap did not account for. Each was read in the code 
 | **A2** | **F2, button emphasis**, and the renderer fidelity it carries · **closed: merged at `afe90c1` and verified in production (section 7.14)** | Six variants, declared destructive confirms, triggers' own emphasis, visible focus; one emitter release and its toolchain transition | The owner's approval of the design and the emitter release; **the authority's toolchain pin named in its authorization** (F2-T3) | **Yes.** The default build's shadcn/ui buttons change | [../f2/F2.md](../f2/F2.md); implementation plan, [../f2/F2-IMPLEMENTATION.md](../f2/F2-IMPLEMENTATION.md), with the Badge correction as A2-0, its own production PR before F2 (decision F2-B, decided) |
 | **A3** | **The screen-to-composition conversion**, first cut | "Make a composition from this screen…" in a screen's Reuse section, with its honest report and device provenance record | A1 (a copied example's source is read through it); A2 (the rendering it converts, and the release difference it is tested against) | No. Experimental | [../v5/CONVERSION.md](../v5/CONVERSION.md) |
 | **A4** | **Data fields in compositions** (new) · **closed: merged at `caae8de` and verified on `main` and in production (sections 7.19 to 7.22)** | Declare a typed data field on a draft, bind text to it, give the example data a value; so a converted composition can be filled by an agent | A3 (its main source of drafts with no data). Useful without it for blank compositions | No. Experimental | Section 2.3; as built, [A4.md](A4.md) |
-| **A5** | **An own project's Agents view** (new; N-9) · **built, reviewed, corrected, N1 corrected; at its targeted review-ready checkpoint on a draft pull request, not merged (sections 7.23 to 7.25)** | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1; as built, [A5.md](A5.md) |
+| **A5** | **An own project's Agents view** (new; N-9) · **closed: merged at `4e63493` and verified on `main` and in production (sections 7.23 to 7.26)** | The smallest credible version: what an agent could use now and why not, and "Try it as an agent would" on one composition, simulated on this device | A3 and A4 for its value; the existing discovery, eligibility and governed host | No. Experimental | [PROJECT-AGENTS.md](PROJECT-AGENTS.md), option P1; as built, [A5.md](A5.md) |
 | *(candidate)* | **P4, model-driven selection and filling** | A model chooses and fills one eligible composition from a designer's request, simulated on this device: eligible exact versions only, validated declared data, the governed host; nothing published or executed, no tools, no commitments | A5 (P1); A7's model-access decision (FR-7); **a complete agent-facing input contract** (section 7.24, R9) | No. Experimental | Section 7.3. **Not authorized and not yet a prerequisite**: evaluated after A5 and A7, then decided |
-| **A6** | **Save and restore** a project with its compositions | One additive `compositions` section on format 0.1; restore as a new project; no approval transferred | A1 and A3 (their provenance travels as provenance); A2 (a real release difference to test). **A6a**, the default build's "this file has compositions" notice, ships one release earlier | **A6a: yes, small** | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md) |
+| **A6a** | **The reader's compatibility notice** (P4) · **built; S1 corrected; at targeted re-review (sections 7.27, 7.28)** | A project file with compositions, opened in a build that cannot keep them, says "This file has compositions; this build does not keep them." In the default and the experimental readers; nothing restored; the writer, the format and every other import rule unchanged | Nothing new. It must be in production **one release before** A6's exporter writes the section (PA-4) | **Yes, small**: the default build's import notice | [../d13a/PORTABILITY.md](../d13a/PORTABILITY.md), P4; [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), section 3.3; as built, [A6a.md](A6a.md) |
+| **A6** | **Save and restore** a project with its compositions · **not begun** | One additive `compositions` section on format 0.1; restore as a new project; no approval transferred; "Save a copy…" and "Restore a copy…" (PA-3) | A1 and A3 (their provenance travels as provenance); A2 (a real release difference to test); **A6a, merged and verified in production first** | Its own authorization decides | [../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), adopted (PA-1 to PA-4); what A6a's reconciliation found for it, [A6a.md](A6a.md), section 12 |
 | **A7** | **Model access for Pilot A** | The owner's decision on how participants reach a model (section 2.4); implementation only if the chosen option needs it | Nothing in A1 to A6 waits for it | Depends on the option | Section 2.4 |
 | **A8** | **Readiness verification on real devices** | The Safari script in Safari on macOS, the VoiceOver script with VoiceOver, the iOS section on a real iPhone, each recorded by a person; the storage observations recorded over days | A1 to A6 built, so the checks cover what participants will use | No | The two scripts |
 | **A9** | **Pilot A** | Designer evaluation | A1 to A8; the owner's decisions on activation (where the experimental workspace is reachable) and participants | Yes, in whatever form activation takes | Section 5 |
@@ -134,7 +140,8 @@ Three things the earlier roadmap did not account for. Each was read in the code 
   authoring-needed path completable. Pilot A needs both.
 - **A5 after A4.** It can be built earlier, but until a designer can convert a screen and give it data, there is little
   of their own for an agent to use.
-- **A6 last of the building steps**, as its plan says, with A6a one release before it.
+- **A6 last of the building steps**, as its plan says, with A6a one release before it. **A6a is a step of its own**:
+  independently accepted, merged and verified in production before A6's saver and restorer are authorized (PA-4).
 
 ### 2.2 What changed from the earlier Track A
 
@@ -251,7 +258,7 @@ flowchart LR
   A1 --> A6["A6 · Save and restore"]
   A2 --> A6
   A3 --> A6
-  A6a["A6a · Default build's notice"] --> A6
+  A6a["A6a · The reader's notice (built)"] --> A6
   A5 --> A8["A8 · Safari, VoiceOver, iOS"]
   A6 --> A8
   A7["A7 · Model access decision"] --> A9["A9 · Pilot A"]
@@ -413,7 +420,7 @@ around it.
 |---|---|---|
 | FR-7 | Model access for Pilot A (section 2.4) | A9; and before P4 is evaluated (section 7.3) |
 | FR-8 | Who runs the Safari, VoiceOver and iOS scripts, on which devices; and whether participants will use Windows, which would add NVDA | A8 |
-| PA-1 to PA-4 | Save and restore's own decisions ([../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), section 7) | A6 |
+| PA-1 to PA-4 | Save and restore's own decisions ([../pilot-a/SAVE-AND-RESTORE.md](../pilot-a/SAVE-AND-RESTORE.md), section 7) | A6. **Taken** (section 7.27) |
 | C5c-D1 to D12 | C5c's architectural decisions (#176) | C1; **not** Pilot A |
 | — | Activation (where the experimental workspace is reachable) and participants | A9 |
 | — | An authority deployment | B1 |
@@ -721,9 +728,58 @@ Record: [A5.md](A5.md), section 13; [../a5-review/REVIEW.md](../a5-review/REVIEW
 | N1 | An evaluation already pending when a showing's own authorization refused the version, or failed to read the authority, could restore a usable standing with its older answer. Corrected as the review recommended: once the showing's own token is current, its refusal and its failure also set pending evaluations aside (`7461c16`). No change to discovery, authorization, resolution, the governed host or the authorization policy |
 | Evidence | Failing first (`af7e781`): 3 real unit failures and 2 controls passing; L13 and L14 4 of 4 real failures at both A2UI versions. Passing: units 21 of 21 and 44 of 44; L13 and L14 12 of 12 over three repeats; the lifecycle spec and J1 to J7 42 of 42; Composer 1,506 and `composer-core` 1,104; typecheck; local-only 59; isolation and the eleven markers. The two controls each catch an over-broad variant ([A5.md](A5.md), section 14) |
 | Retained as classified | OA (with D2), OB, OC, OD, N2 (O6/A8), OT, the shared `DiscoveryPanel` refresh; O2 to O7, I1 to I4, D1 to D3; R9's agent-facing contract before P4 and external consumption; the shadcn/ui typed-input and table-text decisions; O6/A8, including the sticky approval bar over focus at 360 and 390 px |
-| Next | Targeted independent acceptance of N1 and its immediate lifecycle regression boundary |
+| Next | Targeted independent acceptance of N1: done, ACCEPT (section 7.26) |
 
 Record: [A5.md](A5.md), section 14; [../a5-corrections-review/REVIEW.md](../a5-corrections-review/REVIEW.md).
+
+### 7.26 A5 accepted, integrated and closed
+
+| | Decision or result |
+|---|---|
+| The final review | ACCEPT of `4c1f2d9` (`e5a93de` on `claude/zealous-cori-db01w0`): no blocking or should-fix finding; two optional coverage observations, NO1 and NO2, recorded without implementation. Preserved unedited under `d1-publication/a5-n1-review/` (`accd4b3`), 53 files, 52 of 52 checksums. Every earlier review byte-identical |
+| Dispositions | B1, B2, S1 to S7, O1, L12 and N1 corrected and accepted; OA (with D2), OB, OC, OD, N2 and OT optional and retained; O2 to O7 deferred; I1 to I4 inherited; D1 to D3 future decisions |
+| The merge | #191 merged by merge commit `4e63493`, pinned to the accepted head `4c1f2d9`; parents `caae8de` and `4c1f2d9`; its tree (`4b6585b4`) is the accepted head's |
+| Main CI | Run 49432101601 passed `test`, `protocol-p0`, `production-hosted-ai-off` (ran on `main`) and the Workers Builds check. Unit tests: composer-core 1,104, Composer 1,506, authority 421 (3 skipped). Browser suites: web 109 (4 skipped), smoke and product 120, agent mode 90, experimental 925 (5 skipped) with A5's journeys and lifecycle spec at A2UI 0.9.1 and 1.0, local-only 59, against the real agent 10. None failed or flaky. Protocol P0 "baseline unchanged", its fail counts the recorded upstream rows. Strip 0.96, Overview 1.59; nothing recalibrated |
+| Production | Version `a38036ec`, the one the merge's Workers Build uploaded, serves 100% (deployment `3b60f0df`), with bindings and settings identical to `72489375`'s. The default artifact is unchanged: the same entry chunks as A4's closure; marker scan clean of all 123 markers, the eleven A5 markers and the runner markers absent; smoke 31 of 32 (the beacon exception); rendering 54 of 54; hosted AI off, only `scripted`; no authority database, namespace or routes |
+| A5 | **Closed.** In the experimental workspace only; not publicly available, not activated |
+| Carried, unchanged | R9's agent-facing input contract before P4 and external consumption; the native shadcn/ui typed-input and table-text decisions; the shared `DiscoveryPanel` refresh; OA (with D2), OB, OC, OD, N2, OT, NO1, NO2; O2 to O7, I1 to I4, D1 to D3; the performance watch and every other recorded deferral |
+| Retained under O6 and A8 | The sticky approval bar over keyboard focus at 360 and 390 px, **to be resolved and verified before Pilot A readiness**; unannounced guidance and the live region after recovery; Safari, real iOS and VoiceOver |
+| Not authorized by the closure | Live agent selection, external consumption, publication, action execution or consequential commitments |
+| Next | A6 receives its own authorization; nothing in it has started |
+
+Record: [A5.md](A5.md), section 15; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 22.
+
+### 7.27 PA-1 to PA-4, and A6a authorized and as built
+
+| | Decision or result |
+|---|---|
+| The owner's decisions | A5's closure report accepted; A5 formally closed. **PA-1**: the bounded Pilot A save-and-restore plan adopted, distinct from DSPack portability and design-system repository import. **PA-2**: PORTABILITY.md's P1, P2, P4 and P6 accepted; P3 and P5 deferred. **PA-3**: "Save a copy…" in the project chip and "Restore a copy…" on Projects; Export catalog stays a Design system action. **PA-4**: the roadmap's sequencing; A6a's notice ships one release before A6's exporter writes compositions. They set A6's direction and do not authorize all of it |
+| Authorization | **A6a only**: reconciliation, implementation and tests, local verification, a draft pull request, exact-head CI, documentation and evidence; stop for independent acceptance. No merge, manual deployment, experimental activation, hosted AI, paid inference, package release, authority provisioning or A6 proper. A6a may change the default artifact; its isolation scan may not be weakened |
+| Baseline | `main` at `4e63493`. A5's closure records carried in as documentation only (`accd4b3` → `b4edc43`, `58eb2ef` → `cabc9df`), tree equal to `58eb2ef`'s. The final A5 review: 53 files, 52 of 52. Every earlier review is tree-identical, and each checksum file verifies. Emitter 0.10.0, generator 0.7.1, the protocol baselines, the prepared-gates lock and runtime `r1a-3` are unchanged ([A6a.md](A6a.md), section 1) |
+| Reconciliation | One reader serves both builds, and it dropped a `compositions` section in silence. Neither build can keep an imported project's compositions. The writer writes none. A truthful disclosure needs no change to the interaction or the format: **no stop**. An empty section is no compositions; an unreadable one is treated as present. The export screen's sentence belongs to A6's exporter ([A6a.md](A6a.md), section 4) |
+| As built | **Default:** the import's own notice says P4's sentence. It also says the project was imported without them, that the file still has them, and that an export will not include them. This replaces "Export again to move it on". It is brought into view when Build opens below the fold on a phone. **Experimental:** a standing warning with Dismiss, beside the unchanged toast. Nothing of the section is read into the project or stored. The writer, the format, refusals, identity and every other record are unchanged ([A6a.md](A6a.md), sections 5 to 7) |
+| Evidence | **Failing first:** 7 of 21 unit tests, and 2 of 5 browser tests in each build (6 with the phone journeys), each failing on its intended assertion. **Passing:** units 21 of 21 (Composer 1,517, `composer-core` 1,104); browser 6 of 6 in each build; two negative controls show the byte-identity assertions can fail. **Before and after screenshots** at 1440 and 390 px. **The default artifact** is the same 30 files, with one chunk changed. The strings it adds are exactly A6a's, and the scan is clean of all 123 markers. Local-only isolation holds. **Exact-head CI** on #192 at `286e442` (run 49453374772) passed `test` and `protocol-p0`, with "baseline unchanged" and the S3 validators passing, and the Workers Build. `production-hosted-ai-off` was skipped, as on every pull request. Experimental 931 (5 skipped), smoke and product 126; strip 0.99, Overview 1.65; nothing recalibrated. Production is unchanged ([A6a.md](A6a.md), sections 8 to 10) |
+| Carried into A6 | [A6a.md](A6a.md), section 12. Definitions carry `status: "approved"`, so P6's separation is a model change before any restore. Composition hashes are SHA-256 of `JSON.stringify` with no canonical form, so "recomputed and compared" needs one named. The conversion record holds no report, and its `project` must be rewritten to the new project. The binding, record versions and an import report are new stored state, and a multi-store restore needs an order and rollback. None of these is implemented or resolved |
+| Carried, unchanged | Every deferral in section 7.26, including R9, the shadcn/ui typed-input and table-text decisions, O6/A8 and the Overview performance watch; P3 and P5 |
+| Next | Independent acceptance of A6a. Once it is accepted, merged and verified in production, A6's saver and restorer need a separate authorization |
+
+Record: [A6a.md](A6a.md).
+
+### 7.28 A6a's independent review, and the S1 correction
+
+| | |
+|---|---|
+| The review | `e85a527` (on `claude/peaceful-gates-jjh9v8`), of candidate `3195e62` and its CI run 49459583717: **TARGETED REVISIONS REQUIRED**. Nothing blocking. One "should fix", **S1**: at 320 and 390 px, a second import with compositions under the same project name left the default build's disclosure above the screen, because the step that brings it into view depended on the notice's text, and the text did not change. Optional O1 to O5; six qualifications of the A6 inputs |
+| The owner's decision | The verdict accepted, and every reviewed area but S1. **S1's minimal correction, focused regression evidence and documentation only.** O3 not to be implemented. No architecture reopened, no legacy redesign, no A6 proper, merge, deployment, experimental activation, hosted AI, package release or self-acceptance |
+| Preserved | The review, unedited, as `fdfaaa9`: 103 files, 102 of 102 checksums, tree equal to `e85a527`'s; every earlier review unchanged ([A6a.md](A6a.md), section 15.2) |
+| Reproduced | With the review's own probe, on `3195e62`'s build: the second import's notice at −466.5 to −312 (320) and −119.5 to −4 (390), none of it on screen. Records equal the review's |
+| Corrected | `0caeb3b`. The default build counts its disclosures (`importDisclosure`, raised once per import whose compositions were not kept; never stored), and the step runs once per new count instead of per notice text. A project name containing the sentence no longer moves the page (O2). Wording, styling, focus, the experimental warning, the reader, the writer and format 0.1 unchanged. The experimental source is byte-identical to `3195e62`'s |
+| Evidence | **Failing first** (`c1285e9`): 3 of 5 new default tests fail on `3195e62`'s code: the same file twice and two files under one name (ratio 0), and the name containing the sentence (page moved). The ordinary-import, project-opening, refusal and cancel guards pass before and after, as does one experimental guard. **Passing:** default spec 11 of 11, experimental 7 of 7, smoke and product 131, units 1,517. **Measured** at 1440, 390 and 320 px, before and after, with screenshots. **The default artifact** against `3195e62`'s: the same 30 files, one chunk +110 bytes, no string literal added; the scan clean of all 123 markers. **Exact-head CI** at `6749298` (run 49532327810) passed `test` and `protocol-p0` ("baseline unchanged", the S3 validators passing) and the Workers Build, which deployed nothing. Smoke and product 131, experimental 932 (5 skipped), local-only 59. Strip 1.02; Overview 1.73, above the watch range and below its limit, nothing recalibrated. `production-hosted-ai-off` was skipped, as on every pull request. Production is unchanged ([A6a.md](A6a.md), sections 15.3 to 15.8) |
+| Recorded for A6 | Five qualifications ([A6a.md](A6a.md), section 12.1). `status` is inside the content hash, so finalized-state separation and content identity are one decision. The hash is over the parser's output, so top-level key order in a file does not change it and nested order can. A new field in a version-1 record can be overwritten by an older build. Composition content must stay in `compositions.items`. The default reader's block-provenance loss is still to be addressed. None implemented |
+| Carried, unchanged | D1 to D6 as accepted and qualified; R9; the native shadcn/ui decisions; P3 and P5; O6/A8; real-device validation; the Overview performance watch; every earlier deferral |
+| Next | A targeted independent review of S1 and its immediate regression boundary. Then acceptance, merge and production verification of A6a, before any authorization of A6 proper |
+
+Record: [A6a.md](A6a.md), sections 15 and 16.
 
 ## 8. Unchanged boundaries
 

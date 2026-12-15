@@ -1,0 +1,68 @@
+Tue Dec 15 10:20:34 UTC 2026
+PR #192: state=open draft=true merged=false head=3195e62f5a4ccbb76986e812800407579756cca3 head_ref=claude/gallant-archimedes-shjhtg base=4e634939c8ece0b92caf88f51d32eb8d93fca369 base_ref=main commits=7 changed_files=121
+remote claude/gallant-archimedes-shjhtg: 3195e62f5a4ccbb76986e812800407579756cca3
+remote main: 4e634939c8ece0b92caf88f51d32eb8d93fca369
+remote claude/peaceful-gates-jjh9v8: 
+3195e62 resolves to 3195e62f5a4ccbb76986e812800407579756cca3
+4cda6ba resolves to 4cda6bac61263649228626b92ba3169331280415
+140e6b7 resolves to 140e6b73cf7fb4fee140be3e994701d3dfef2384
+d84bac9 resolves to d84bac99b9e7c654f404a338ae096e660c2500ad
+286e442 resolves to 286e442a75ad7e9b63d4b74f2380e505cc620e96
+cabc9df resolves to cabc9dfe0ee2b54cfa64568de182f428c62ede7e
+b4edc43 resolves to b4edc434da23679dd022a1a7e2f8037f56b7fde3
+Commits main..candidate:
+  3195e62f5a4ccbb76986e812800407579756cca3 docs(a6a): exact-head CI of 286e442, read from its logs
+  286e442a75ad7e9b63d4b74f2380e505cc620e96 docs(a6a): the record, its evidence, and the roadmap's A6a and A6
+  4cda6bac61263649228626b92ba3169331280415 feat(a6a): say when an imported file has compositions this build does not keep
+  d84bac99b9e7c654f404a338ae096e660c2500ad test(a6a): a phone-width import journey, where Import sits below the fold
+  140e6b73cf7fb4fee140be3e994701d3dfef2384 test(a6a): failing-first coverage for the compatibility notice in both readers
+  cabc9dfe0ee2b54cfa64568de182f428c62ede7e docs(a5): A5 accepted, integrated and closed
+  b4edc434da23679dd022a1a7e2f8037f56b7fde3 docs(a5-n1-review): preserve the final independent acceptance of N1 (ACCEPT), unedited
+merge-base(main, candidate): 4e634939c8ece0b92caf88f51d32eb8d93fca369
+286e442 ancestor of 3195e62: yes
+paths changed 286e442..3195e62:
+  docs/repositioning/d1-publication/functional/A6a.md
+  docs/repositioning/d1-publication/functional/ROADMAP.md
+  docs/repositioning/d1-publication/functional/a6a-evidence/ci/run-49453374772-protocol-p0.txt
+  docs/repositioning/d1-publication/functional/a6a-evidence/ci/run-49453374772-test.txt
+paths changed 4cda6ba..3195e62 outside docs/: 0
+CI run 49459583717: head_sha=3195e62f5a4ccbb76986e812800407579756cca3 branch=claude/gallant-archimedes-shjhtg event=pull_request completed/success attempt=1
+  job 152253026830 test: completed/success
+  job 152253027374 protocol-p0: completed/success
+  job 152253029478 production-hosted-ai-off: completed/skipped
+Runs for the head:
+  run 49459583717 ci pull_request attempt=1 completed/success
+Check runs for the head:
+  cloudflare-workers-and-pages Workers Builds: dspack-studio-composer: completed/success
+  github-actions production-hosted-ai-off: completed/skipped
+  github-actions protocol-p0: completed/success
+  github-actions test: completed/success
+Toolchain declared at candidate:
+  apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+  apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+  packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+  packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+Resolved in the lockfile:
+    '@aestheticfunction/dspack-emit@0.10.0':
+    '@aestheticfunction/dspack-emit@0.7.0':
+    '@aestheticfunction/dspack-gen@0.6.0':
+    '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+    '@aestheticfunction/dspack-gen@0.7.1':
+    '@aestheticfunction/dspack-gen@0.7.1(zod@3.25.76)':
+    '@aestheticfunction/dspack-gen@0.7.1(zod@4.4.3)':
+Composition runtime:
+  packages/composer-core/src/compositions/governance.ts:56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+same at main:
+  packages/composer-core/src/compositions/governance.ts:56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+lockfile diff main..candidate: 0 lines; packages/: 0 lines
+sha256 pnpm-lock.yaml main=6ceae1053cd8fa86 cand=6ceae1053cd8fa86

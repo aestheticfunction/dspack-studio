@@ -1,0 +1,403 @@
+{
+ "build": "baseline",
+ "ordinaryImport": {
+  "notice": {
+   "text": "Opened “Earlier import”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Earlier importImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "beforeShape": {
+  "localKeys": 7,
+  "localBytes": 372075,
+  "localByPrefix": {
+   "composer.appearance.v1": 1,
+   "composer.project.vocab.<id>": 1,
+   "composer.project.flows.<id>": 1,
+   "composer.projects.v1": 1,
+   "composer.lastProject.v1": 1,
+   "composer.project.examples.<id>": 1,
+   "composer.providers.v1": 1
+  },
+  "idbCounts": {},
+  "idbOpaque": {},
+  "digest": "c7a96ed9a14b8adc"
+ },
+ "populatedImport": {
+  "notice": {
+   "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Checkout copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "populatedDiff": {
+  "local": {
+   "added": [
+    "composer.project.flows.01a1d197-f12a-4b02-8796-f84f39795ada",
+    "composer.project.vocab.01a1d197-f12a-4b02-8796-f84f39795ada"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ]
+  },
+  "idb": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "projectsBefore": 2,
+  "projectsAfter": 3,
+  "newProjects": [
+   {
+    "id": "01a1d197-f12a-4b02-8796-f84f39795ada",
+    "name": "Checkout copy",
+    "source": {
+     "kind": "imported"
+    }
+   }
+  ],
+  "earlierEntriesByteIdentical": true,
+  "identical": false
+ },
+ "populatedLeaks": [],
+ "populatedNewKeys": {
+  "composer.project.flows.<new>": 234,
+  "composer.project.vocab.<new>": 369042
+ },
+ "axeNotice": [],
+ "axePage": [],
+ "afterNavigation": {
+  "nav-surfaces": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+  "nav-preview": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+  "nav-flows": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+  "nav-inventory": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+  "nav-create": "not on screen"
+ },
+ "keptScreenStored": true,
+ "journeyStored": true,
+ "afterOpeningAnother": {
+  "notice": {
+   "text": "Opened “Other work”. This project works in your browser; connect the local agent to work on real files.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Other workshadcn/ui",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "sameFileAgain": {
+  "notice": {
+   "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Checkout copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "sameFileAgainDiff": {
+  "local": {
+   "added": [
+    "composer.project.flows.7bd665c2-672c-411b-8aea-8a1f87f0a839",
+    "composer.project.vocab.7bd665c2-672c-411b-8aea-8a1f87f0a839"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ]
+  },
+  "idb": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "projectsBefore": 3,
+  "projectsAfter": 4,
+  "newProjects": [
+   {
+    "id": "7bd665c2-672c-411b-8aea-8a1f87f0a839",
+    "name": "Checkout copy",
+    "source": {
+     "kind": "imported"
+    }
+   }
+  ],
+  "earlierEntriesByteIdentical": true,
+  "identical": false
+ },
+ "twoIdentities": {
+  "first": "01a1d197-f12a-4b02-8796-f84f39795ada",
+  "second": "7bd665c2-672c-411b-8aea-8a1f87f0a839",
+  "distinct": true,
+  "sameNameTwice": 2
+ },
+ "twoImportsStoredTheSame": true,
+ "beforePlainTwin": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+ "plainTwin": {
+  "notice": {
+   "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Checkout copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "plainTwinDiff": {
+  "local": {
+   "added": [
+    "composer.project.flows.f6caaffe-4604-46d0-bbec-bdb623bba7d7",
+    "composer.project.vocab.f6caaffe-4604-46d0-bbec-bdb623bba7d7"
+   ],
+   "removed": [],
+   "changed": [
+    "composer.lastProject.v1",
+    "composer.projects.v1"
+   ]
+  },
+  "idb": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "projectsBefore": 4,
+  "projectsAfter": 5,
+  "newProjects": [
+   {
+    "id": "f6caaffe-4604-46d0-bbec-bdb623bba7d7",
+    "name": "Checkout copy",
+    "source": {
+     "kind": "imported"
+    }
+   }
+  ],
+  "earlierEntriesByteIdentical": true,
+  "identical": false
+ },
+ "sectionChangesNothingStored": true,
+ "secondPopulated": {
+  "notice": {
+   "text": "Opened “Second copy”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Second copyImported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ },
+ "export": {
+  "filename": "checkout-copy.composerproject.json",
+  "version": "0.1",
+  "keys": [
+   "composerProjectExport",
+   "exportedAt",
+   "name",
+   "description",
+   "previewRegistry",
+   "contract",
+   "profile",
+   "flows"
+  ],
+  "hasCompositionsKeyAnywhere": false,
+  "tokens": [],
+  "flowsEqual": true,
+  "keptScreen": true,
+  "noticeAfterExport": "Opened “Second copy”. This project was imported; it works in this browser. Export again to move it on.",
+  "originalHadSection": true
+ },
+ "edgeSections": {
+  "unreadable: a string": "Opened “Edge 1”. This project was imported; it works in this browser. Export again to move it on.",
+  "unreadable: items is not a list": "Opened “Edge 2”. This project was imported; it works in this browser. Export again to move it on.",
+  "items: [] beside drafts": "Opened “Edge 3”. This project was imported; it works in this browser. Export again to move it on.",
+  "intended shape, items: []": "Opened “Edge 4”. This project was imported; it works in this browser. Export again to move it on.",
+  "null": "Opened “Edge 5”. This project was imported; it works in this browser. Export again to move it on."
+ },
+ "leaksAtEnd": [],
+ "afterReload": {
+  "notice": {
+   "text": "Opened “Edge 5”. This project was imported; it works in this browser. Export again to move it on.",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": null,
+   "tag": "p",
+   "box": {
+    "top": 109,
+    "bottom": 146.5,
+    "left": 194,
+    "right": 1246,
+    "ratio": 1
+   }
+  },
+  "warning": null,
+  "toast": null,
+  "importError": null,
+  "project": "Edge 5Imported",
+  "scrollY": 0,
+  "viewport": [
+   1440,
+   900
+  ],
+  "overflowX": 0,
+  "focus": {
+   "tag": "body",
+   "id": null,
+   "testid": null,
+   "insideNotice": false
+  },
+  "sentenceOnPage": false
+ }
+}

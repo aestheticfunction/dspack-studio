@@ -1,0 +1,13 @@
+# Candidate with the notice and without D4 (bringing the notice into view), 2026-12-15, apps/composer/out and out-experimental
+default 0 390x844 importBtnTop 1303 scrollAtClick 901 scrollAfter 190 notice {"top":6.5,"bottom":63.5} vh 844
+default 0 320x640 importBtnTop 1448 scrollAtClick 1148 scrollAfter 588 notice {"top":-320.5,"bottom":-244} vh 640
+default 0 1440x900 importBtnTop 944 scrollAtClick 480 scrollAfter 0 notice {"top":109,"bottom":146.5} vh 900
+default 1 390x844 importBtnTop 1303 scrollAtClick 901 scrollAfter 249 notice {"top":-52.5,"bottom":63} vh 844
+default 1 320x640 importBtnTop 1448 scrollAtClick 1148 scrollAfter 666 notice {"top":-398.5,"bottom":-244} vh 640
+default 1 1440x900 importBtnTop 944 scrollAtClick 480 scrollAfter 0 notice {"top":109,"bottom":166} vh 900
+experimental 0 390x844 importBtnTop 342 scrollAtClick 0 scrollAfter 0 notice null vh 844
+experimental 0 320x640 importBtnTop 401 scrollAtClick 0 scrollAfter 0 notice null vh 640
+experimental 0 1440x900 importBtnTop 440 scrollAtClick 0 scrollAfter 0 notice null vh 900
+experimental 1 390x844 importBtnTop 342 scrollAtClick 0 scrollAfter 0 notice-import-warning {"top":108,"bottom":251.0625} vh 844
+experimental 1 320x640 importBtnTop 401 scrollAtClick 0 scrollAfter 0 notice-import-warning {"top":108,"bottom":269.90625} vh 640
+experimental 1 1440x900 importBtnTop 469 scrollAtClick 0 scrollAfter 0 notice-import-warning {"top":69,"bottom":136.6875} vh 900

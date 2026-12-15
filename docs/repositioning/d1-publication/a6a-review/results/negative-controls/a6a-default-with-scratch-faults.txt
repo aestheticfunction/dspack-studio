@@ -1,0 +1,70 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [composer-product] › e2e/composer-a6a-default.spec.ts:72:3 › A6a: the default build's reader › a 0.1 file with no compositions imports as before, through the browser's own file chooser (1.2s)
+  ✓  2 [composer-product] › e2e/composer-a6a-default.spec.ts:88:3 › A6a: the default build's reader › an empty compositions section is no compositions: the notice is the ordinary one (1.3s)
+  ✘  3 [composer-product] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes (1.9s)
+  ✓  4 [composer-product] › e2e/composer-a6a-default.spec.ts:144:3 › A6a: the default build's reader › refused and cancelled imports write nothing and say nothing about compositions (1.1s)
+  ✓  5 [composer-product] › e2e/composer-a6a-default.spec.ts:173:3 › A6a: the default build's reader › by keyboard alone, at desktop and phone widths, the notice is read as a status and fits (1.1s)
+  ✘  6 [composer-product] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens (5.7s)
+
+
+  1) [composer-product] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "composer.project.examples.68a45533-dffe-4283-a277-9b013b54a708",
+    +   "composer.project.flows.94c7955b-4851-4e94-bc24-1598e8c7988f",
+    +   "composer.project.vocab.94c7955b-4851-4e94-bc24-1598e8c7988f",
+    + ]
+
+       at a6a.ts:131
+
+      129 |   const changed = (a: Record<string, string>, b: Record<string, string>) =>
+      130 |     [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).sort();
+    > 131 |   expect(changed(before.local, after.local).filter((k) => !allowed(k))).toEqual([]);
+          |                                                                         ^
+      132 |   expect(changed(before.idb, after.idb).filter((k) => !k.includes(id))).toEqual([]);
+      133 |   return id;
+      134 | }
+        at expectOnlyANewProject (<scratch>/cand/e2e/a6a.ts:131:73)
+        at <scratch>/cand/e2e/composer-a6a-default.spec.ts:119:16
+
+    Error Context: test-results/composer-a6a-default-A6a-t-7dbd1-ty-and-nothing-else-changes-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByTestId('notice')
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" with timeout 5000ms
+      - waiting for getByTestId('notice')
+        14 × locator resolved to <p role="status" aria-live="polite" data-testid="notice">Opened “Phone copy 390”. This file has compositio…</p>
+           - unexpected value "viewport ratio 0"
+
+
+      209 |       await importThroughChooser(page, asUpload(name, projectFile(name, { compositions: section([ITEM]) })));
+      210 |       await expect(notice(page)).toHaveText(OPENED_WITHOUT(name));
+    > 211 |       await expect(notice(page)).toBeInViewport({ ratio: 1 });
+          |                                  ^
+      212 |       await fitsWidth(page, "notice");
+      213 |       // A status still: bringing it into view moves the page, not focus.
+      214 |       expect(await page.evaluate(() => !!document.activeElement?.closest('[data-testid="notice"]'))).toBe(false);
+        at <scratch>/cand/e2e/composer-a6a-default.spec.ts:211:34
+
+    Error Context: test-results/composer-a6a-default-A6a-t-f21df--on-screen-once-Build-opens-composer-product/error-context.md
+
+  2 failed
+    [composer-product] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes 
+    [composer-product] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens 
+  4 passed (13.7s)

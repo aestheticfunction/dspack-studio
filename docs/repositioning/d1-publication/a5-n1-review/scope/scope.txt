@@ -1,0 +1,66 @@
+# git diff --stat f89ab9e 4c1f2d9 (all)
+ e2e/a5-gate.ts                                     |   47 +
+ e2e/composer-a5-lifecycle.spec.ts                  |   86 +
+ 115 files changed, 33398 insertions(+), 18 deletions(-)
+
+# non-documentation files changed f89ab9e..4c1f2d9
+apps/composer/experimental/workspace/simulation-lifecycle.test.ts
+apps/composer/experimental/workspace/simulation-lifecycle.ts
+e2e/a5-gate.ts
+e2e/composer-a5-lifecycle.spec.ts
+
+# counts
+non-doc: 4
+doc: 111
+
+# production diff (non-test)
+ apps/composer/experimental/workspace/simulation-lifecycle.ts | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+# zero-diff checks f89ab9e..4c1f2d9 (lines)
+packages                                                               0
+pnpm-lock.yaml                                                         0
+package.json                                                           0
+apps/composer/package.json                                             0
+apps/authority                                                         0
+.github                                                                0
+apps/composer/wrangler.toml                                            0
+apps/composer/wrangler.jsonc                                           0
+apps/*/wrangler*                                                       0
+packages/*/schema*                                                     0
+tools                                                                  0
+protocol                                                               0
+conformance                                                            0
+apps/composer/experimental/workspace/discovery.ts                      0
+apps/composer/experimental/workspace/eligibility.ts                    0
+apps/composer/experimental/workspace/authority.ts                      0
+apps/composer/experimental/workspace/withdrawal.ts                     0
+apps/composer/experimental/workspace/runtime.ts                        0
+apps/composer/experimental/workspace/agent-simulation.tsx              0
+apps/composer/experimental/workspace/library.tsx                       0
+apps/composer/scripts                                                  0
+e2e/composer-v5-drawing.spec.ts                                        0
+
+# since main caae8de: lockfile, packages, workflows, manifests (lines)
+pnpm-lock.yaml                           0
+packages                                 0
+.github                                  0
+package.json                             0
+apps/composer/package.json               0
+
+# any baseline / prepared lock / wrangler / schema / loader path touched f89ab9e..4c1f2d9
+(none)
+
+# existence of governing files named above, and where the operations are defined
+action-diagnostic.ts agent-interface.test.ts agent-interface.ts agent-simulation.tsx appearance-enums.ts appearance-settings.tsx appearance.test.ts appearance.ts authoring.test.ts authoring.ts authority.ts build-blocks.test.ts build-blocks.ts commitments.test.ts commitments.ts completeness-owns.test.ts completeness.ts connected connected-off.ts content-editor.tsx context.test.ts context.ts conversion-corrections.test.ts conversion-links.ts conversion-panel.tsx conversion.test.ts conversion.ts convert-run.ts corpus.tsx data-fields-panel.tsx data-fields.test.ts data-fields.ts data-form.tsx device-data.ts discovery-panel.tsx discovery.test.ts discovery.ts editors.tsx element-inspector.tsx eligibility.test.ts eligibility.ts first-run.test.ts frame.ts gallery-view.tsx gallery.test.ts gallery.ts honest-wireframe.test.tsx honest-wireframe.ts icon-names.ts icons.test.ts icons.tsx interaction.test.ts interaction.ts library.tsx new-composition-form.tsx new-composition.test.ts new-composition.ts p2b-review.test.ts planner.ts playground.tsx presentation.test.ts presentation.ts project-agents.test.ts project-agents.ts project-binding.test.ts project-compositions.tsx project-records.test.ts project-records.ts promotion-panel.tsx promotion.test.ts protocol-canvas.test.ts protocol-canvas.tsx protocol-cases.test.ts registries.test.ts registries.ts replay-v1_0.test.ts runtime.test.ts runtime.ts safeguards-findings.test.ts sample-world.test.ts sample-world.ts selection-layer.tsx session.test.ts session.ts shown-note.tsx simulation-lifecycle.test.ts simulation-lifecycle.ts simulator.ts state-editor.tsx storage.test.ts storage.ts structure-panel.tsx task-contract.ts task-estimate.ts task-hotel.ts task-journeys.golden.json task-journeys.test.ts tasks-moved.test.ts tasks.test.ts template-editing.test.ts template-editing.ts template-tools.tsx thumbnail-css.ts thumbnail.tsx transitions.test.ts undo-history.test.ts undo-history.ts version-boundaries.test.ts version-menu.tsx version-status.test.ts version-status.ts withdrawal.test.ts withdrawal.ts 
+apps/composer/experimental/workspace/discovery.ts
+
+# everything under apps/ and packages/ other than the two lifecycle files, f89ab9e..4c1f2d9 (files)
+0
+
+# e2e files other than the gate and lifecycle spec (files)
+0
+
+# configs at the root (playwright, tsconfig, next, vitest) (files)
+2
+# These two are the preserved corrections review's probe configs under docs/, not candidate configuration.

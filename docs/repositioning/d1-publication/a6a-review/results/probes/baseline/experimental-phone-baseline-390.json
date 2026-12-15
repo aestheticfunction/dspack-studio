@@ -1,0 +1,34 @@
+{
+ "build": "baseline",
+ "viewport": [
+  390,
+  844
+ ],
+ "populated": {
+  "clickedAt": {
+   "scrollY": 0,
+   "buttonTop": 342
+  },
+  "scrollY": 0,
+  "warning": null,
+  "toast": {
+   "text": "Opened “Phone copy”Project details",
+   "role": "status",
+   "live": "polite",
+   "atomic": null,
+   "kind": "fact",
+   "tag": "div"
+  },
+  "focus": {
+   "tag": "h1",
+   "id": null,
+   "testid": "bw-title",
+   "insideNotice": false
+  },
+  "overflowX": 0
+ },
+ "populatedAgain": {
+  "scrollY": 0,
+  "warning": null
+ }
+}
