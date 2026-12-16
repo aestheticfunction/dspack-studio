@@ -1,0 +1,60 @@
+Chromium 158.0.8127.88.
+--- a project made on this device ---
+valid record, block available: read status ok; loader's entry for the promoted draft: known; the draft's own check passes true; gate blockers 2 ("The block's actions “records_create”, “records_export”, “rec…"); real approveVersion → refused: the block's actions “records_create”, “records_export”, “records_refresh” come from buttons whos; finalized and stored false; named in the device authority's approvals false; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 2; for an ordinary draft in the same project 0 now → 0
+valid record, naming a block this build does not have: read status ok; loader's entry for the promoted draft: known; the draft's own check passes true; gate blockers 1 ("The block it was promoted from (no-such-block v1) is not ava…"); real approveVersion → refused: the block it was promoted from (no-such-block v1) is not available, so its actions cannot be che; finalized and stored false; named in the device authority's approvals false; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 0
+malformed: not JSON: read status malformed; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+malformed: an entry has an unknown field (what a newer build's record looks like to this one): read status malformed; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+malformed: partially written (the text cut in half): read status malformed; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+incompatible: envelope version 2: read status incompatible; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+unavailable: the store throws when this key is read: read status unavailable; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+genuinely absent: the key removed: read status missing; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 0; for an ordinary draft in the same project 0 now → 0
+present and valid, without this composition's entry: read status ok; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 0; for an ordinary draft in the same project 0 now → 0
+--- a project restored from a copy ---
+valid record, block available: read status ok; loader's entry for the promoted draft: known; the draft's own check passes true; gate blockers 2 ("The block's actions “records_create”, “records_export”, “rec…"); real approveVersion → refused: the block's actions “records_create”, “records_export”, “records_refresh” come from buttons whos; finalized and stored false; named in the device authority's approvals false; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 2; for an ordinary draft in the same project 0 now → 0
+valid record, naming a block this build does not have: read status ok; loader's entry for the promoted draft: known; the draft's own check passes true; gate blockers 1 ("The block it was promoted from (no-such-block v1) is not ava…"); real approveVersion → refused: the block it was promoted from (no-such-block v1) is not available, so its actions cannot be che; finalized and stored false; named in the device authority's approvals false; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 0
+malformed: not JSON: read status malformed; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+malformed: an entry has an unknown field (what a newer build's record looks like to this one): read status malformed; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+malformed: partially written (the text cut in half): read status malformed; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+incompatible: envelope version 2: read status incompatible; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+unavailable: the store throws when this key is read: read status unavailable; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 1; for an ordinary draft in the same project 0 now → 1
+genuinely absent: the key removed: read status missing; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 0; for an ordinary draft in the same project 0 now → 0
+present and valid, without this composition's entry: read status ok; loader's entry for the promoted draft: none; the draft's own check passes true; gate blockers 0; real approveVersion → APPROVED; finalized and stored true; named in the device authority's approvals true; loader issues that mention promotion 0
+    with the proposed correction: blockers for the promoted draft 0; for an ordinary draft in the same project 0 now → 0
+--- a later promotion write ---
+record cut short (status malformed); promoting another block (auth-form) → ok; the live record now lists ["auth-form"]; the first promotion's entry is in the live record false; the damaged text was copied to .preserved true
+damaged a second time; promoting again → ok; live record entries 1; .preserved still holds the first damaged text (the second was overwritten with no copy) true
+envelope version 2; promoting → ok (warning: The new draft is kept for this session only: a record written by another version (2) is kept; this build does not overwrite it.); the stored record's version is still 2
+--- the order a restore writes in (prototype) ---
+before journal: promotions absent, versions absent, drafts absent, listed false
+before vocab: promotions absent, versions absent, drafts absent, listed false
+before flows: promotions absent, versions absent, drafts absent, listed false
+before blocks: promotions absent, versions absent, drafts absent, listed false
+before promotions: promotions absent, versions absent, drafts absent, listed false
+before versions: promotions written, versions absent, drafts absent, listed false
+before drafts: promotions written, versions written, drafts absent, listed false
+before conversions: promotions written, versions written, drafts written, listed false
+before record: promotions written, versions written, drafts written, listed false
+before staged: promotions written, versions written, drafts written, listed false
+before verify: promotions written, versions written, drafts written, listed false
+before commit: promotions written, versions written, drafts written, listed false
+before after-commit: promotions written, versions written, drafts written, listed true
+before settle: promotions written, versions written, drafts written, listed true
+before journal-remove: promotions written, versions written, drafts written, listed true
+outcome restored

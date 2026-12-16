@@ -1,0 +1,9 @@
+Chromium 158.0.8127.88.
+A1 a copy saved with the pre-F2 shadcn/ui (base 992b51b82157), restored here (base 17f6d6d6d742): restored; release {"packagedVersion":"different","upstreamVersion":"same","dspackFormat":"same"}; refused 0; versions ["delete-account@1:finalized:opens","delete-account@2:draft:opens"]
+A2 saved again from the restored project: baseSha256 17f6d6d6d742; previousBases ["992b51b82157"]; incomplete false; qualifications []
+A3 that second copy restored here: release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}; record base previous ["992b51b82157"]; saved a third time: baseSha256 17f6d6d6d742; previousBases ["992b51b82157"]
+B1 in project A, conversion-review v1 was approved on this device by the real path: true; A's device authority names it true; A's records: ["approvals","conversions","drafts","promotions","versions"]
+B2 A saved: finalized 4, drafts 2; approval or check words found in the file text: []
+B3 the copy restored in the same browser as project B: restored; B's records: ["conversions","drafts","promotions","restore","versions"]; IndexedDB databases before B's Compositions is opened: ["composer.experimental.workspace.project.<A>"]
+B4 in B, conversion-review v1: stored status "approved" (finalized content), identical definition to A's true; own project true; origin "device"; B's device authority holds no approval of it; B's approvals record absent; B's authorization (withdrawal) record absent; A's approval still recorded true
+C1 hotel-search v1 exists in the Sample and in B: true; the Sample's origin for it "packaged" (own project false); B's origin for it "device"; Sample-scope records written by seeding, saving or restoring: 0
