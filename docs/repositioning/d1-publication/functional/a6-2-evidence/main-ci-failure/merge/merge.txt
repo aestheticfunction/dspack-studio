@@ -1,0 +1,15 @@
+merged at 2026-12-16T17:46:03Z (merge call pinned with sha=8f482f5768d280eb46682e8b16e1941ff4535650, merge_method=merge)
+origin/main: fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+commit fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+parents b0815a4af501150509f36ed8f4028bd027f08ea9 8f482f5768d280eb46682e8b16e1941ff4535650
+committer GitHub 2026-12-16T12:46:02-05:00
+
+Merge pull request #194: A6.2 the portable file contract, pure saver, validator and restore planner (SF-1, SF-2 corrected)
+
+Accepted by the independent reviews adf2b09 and 85399eb; merged at the accepted head 8f482f5.
+tree of merge: 7040217882d4d7d0b74e37d92fdaa66f8f116a23
+tree of accepted head: 7040217882d4d7d0b74e37d92fdaa66f8f116a23
+git diff 8f482f5 fbe5a5ec873183c512ba8c423c8b03e8059b4cda: 0 lines
+first parent is the expected base b0815a4: yes
+second parent is the accepted head: yes
+PR state closed merged true merge_commit fbe5a5ec873183c512ba8c423c8b03e8059b4cda merged_at 2026-12-16T17:46:02Z

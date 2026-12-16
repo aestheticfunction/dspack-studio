@@ -1,0 +1,10 @@
+positive control: each module minified with esbuild 0.28.1
+  contract.ts: 1328 bytes minified; markers found: sha256:json-stringify/1, number-not-representable, item-hash-mismatch, content-hash-mismatch, definition-unrepresentable, vocabulary-other-system
+  hash.ts: 1344 bytes minified; markers found: NotRepresentable, portable hash form cannot write back faithfully
+  history.ts: 399 bytes minified; markers found: none
+  validate.ts: 6951 bytes minified; markers found: previousBasesIncomplete, number-not-representable, item-hash-mismatch, content-hash-mismatch, definition-unrepresentable, vocabulary-other-system
+  save.ts: 4135 bytes minified; markers found: previousBasesIncomplete, conversions-not-included, promotions-unreadable, provenance-without-composition, leftover-draft-copy, history-incomplete, identical-duplicate, NotRepresentable
+  plan.ts: 2140 bytes minified; markers found: previousBasesIncomplete
+  env.ts: 468 bytes minified; markers found: a6-2-packaged
+  every marker occurs in a module's source: true
+/tmp/claude-0/s/284862681313/scratchpad/closure/prod-mirror: 29 files; files carrying a new marker: 0

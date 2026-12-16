@@ -1,0 +1,17 @@
+Wed Dec 16 17:45:14 UTC 2026
+== PR ==
+#194 state open draft true head 8f482f5768d280eb46682e8b16e1941ff4535650 base main b0815a4af501150509f36ed8f4028bd027f08ea9 mergeable true mergeable_state clean commits 18
+reviews: 0; review comments: 0; issue comments: 1
+review threads: []
+== CI ==
+run 49756048822 head 2bb06e5f8d545d88907c910078bb2ac8a166d22c attempt 1 completed success
+run 49763870881 head 22996f4ed64814e23bec20a39cab38fc99531ede attempt 1 completed success
+run 49813653026 head d5ef1ed0f03581f5d52254226043bb06a54ab2b9 attempt 1 completed success
+run 49823270219 head 8f482f5768d280eb46682e8b16e1941ff4535650 attempt 1 completed success
+check on accepted head: Workers Builds: dspack-studio-composer: completed success
+check on accepted head: production-hosted-ai-off: completed skipped
+check on accepted head: protocol-p0: completed success
+check on accepted head: test: completed success
+== paths changed after d5ef1ed outside docs/: 0 (total 22)
+== original review at accepted head: tree 972498720783553fc6e1fd668416bde2eb1d0d5f (adf2b09: 972498720783553fc6e1fd668416bde2eb1d0d5f)
+== final review absent at accepted head: 0 entries
