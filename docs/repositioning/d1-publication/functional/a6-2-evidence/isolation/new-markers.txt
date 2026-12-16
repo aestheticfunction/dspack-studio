@@ -1,0 +1,17 @@
+node scan-new-markers.mjs <the six outputs>   (candidate 3ce2d3d5129b51bacd239c2a3faa799ae59e0cd8 and main b0815a4af501150509f36ed8f4028bd027f08ea9; scratch paths shortened)
+positive control: each module minified with esbuild 0.28.1
+  contract.ts: 1328 bytes minified; markers found: sha256:json-stringify/1, number-not-representable, item-hash-mismatch, content-hash-mismatch, definition-unrepresentable, vocabulary-other-system
+  hash.ts: 1344 bytes minified; markers found: NotRepresentable, portable hash form cannot write back faithfully
+  history.ts: 399 bytes minified; markers found: none
+  validate.ts: 6827 bytes minified; markers found: previousBasesIncomplete, number-not-representable, item-hash-mismatch, content-hash-mismatch, definition-unrepresentable, vocabulary-other-system
+  save.ts: 4135 bytes minified; markers found: previousBasesIncomplete, conversions-not-included, promotions-unreadable, provenance-without-composition, leftover-draft-copy, history-incomplete, identical-duplicate, NotRepresentable
+  plan.ts: 2140 bytes minified; markers found: previousBasesIncomplete
+  env.ts: 468 bytes minified; markers found: a6-2-packaged
+  every marker occurs in a module's source: true
+head-out: 30 files; files carrying a new marker: 0
+head-out-experimental: 59 files; files carrying a new marker: 0
+head-out-local: 59 files; files carrying a new marker: 0
+base-out: 30 files; files carrying a new marker: 0
+base-out-experimental: 59 files; files carrying a new marker: 0
+base-out-local: 59 files; files carrying a new marker: 0
+exit 0
