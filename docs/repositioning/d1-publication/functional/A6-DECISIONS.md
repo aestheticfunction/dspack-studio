@@ -228,3 +228,60 @@ production exporter changes, general DSPack interchange, repository import, arbi
 PORTABILITY P3 and P5, PROJECT-AGENTS P3 and P4, R9, C5c, catalog expansion, native shadcn/ui typed input and
 table-text binding, A7, A8, A9 and the pre-Pilot reliability corrections. Every earlier deferral, accepted finding and
 accessibility obligation stands.
+
+## 9. The A6.2 review and the authorized targeted corrections (SF-1, SF-2)
+
+The product owner accepted the findings of the independent A6.2 review
+([../a6-2-review/REVIEW.md](../a6-2-review/REVIEW.md), commit `adf2b09a254c8e19c1741ccec2e6e663c2956954` on
+`claude/beautiful-mayer-ape0bx`, preserved unedited in the pull request) and the implemented architectural direction.
+The review's verdict was ACCEPT within the unexposed boundary; the owner chose nonetheless to **resolve SF-1 before
+A6.2 is merged**, so that the portable file contract is settled before its first production consumer exists, and not
+to carry it into A6.3 as an eighth checkpoint.
+
+| | |
+|---|---|
+| Decided on | The reviewed candidate `22996f4ed64814e23bec20a39cab38fc99531ede` (draft pull request aestheticfunction/dspack-studio#194) and the review at `adf2b09` |
+| Authorized | **SF-1 and SF-2 only** |
+| Not authorized | Reopening the six accepted decisions beyond the qualification in 9.1; the review's optional findings O-1 to O-4; its inherited weaknesses I-1 to I-6; any merge, deployment, activation or A6.3 |
+
+### 9.1 The fixed-point requirement (a qualification of A6.2-D4)
+
+A6.2-D4's disposition matrix (A6.2-ARCHITECTURE.md, section 8, and 8.1 above) is extended with one explicit rule:
+
+> **A travelling definition must be representable by the receiving record parser without changing its serialized
+> travelling content.**
+
+After the existing definition parser succeeds: (1) remove only the parsed definition's top-level legacy `status`;
+(2) serialize the result with the existing portable serialization function; (3) compare it with the serialized
+definition the file supplies; (4) if they differ, refuse the **entire composition** with the existing code
+`definition-unrepresentable`. The comparison is made after the existing shape, integrity and semantic checks, at the
+definition-parser boundary, with the existing serialization and no other equality or canonicalization algorithm. The
+file is not changed; no foundational parser change is authorized.
+
+**Consequences explicitly accepted.** The rule may refuse externally constructed files that contain authored members
+the record parser would silently remove; contain whitespace it would trim; omit fields it would supply as defaults; or
+arrange strict object members differently from the stored representation. These conservative refusals are accepted for
+the bounded Composer format used in Pilot A, with no exception for semantically equivalent external forms. Whitespace
+or indentation outside JSON string values stays irrelevant under the existing hash specification. The rule must not
+refuse a legitimate saver-written definition; if it did, the incompatibility is reported before any foundational
+mechanism is changed.
+
+The original architecture records are not edited: this is a qualification of their matrix. It also answers the review's
+reading of A6-ARCHITECTURE.md 7.2, rules 1 and 9 ("a definition is never changed by travelling"; "what it cannot
+represent is refused by name") for hand-made files.
+
+### 9.2 SF-2: record corrections
+
+Four corrections to the written record, none concerning code: every parser-normalization case named, the three trimmed
+fields with the dropped `__proto__` member (C12); the pre-F2 fixture is two versions in one item; run 49756048822 at
+`2bb06e5` is distinguished from run 49763870881 at the reviewed head `22996f4`; the status lines of PORTABILITY.md and
+SAVE-AND-RESTORE.md say that A6.2 is authorized, implemented and under acceptance, and not that it is merged or closed.
+
+### 9.3 Retained
+
+All seven before-A6.3 checkpoints stay open (quota and storage failures; concurrent restores and unrelated registry
+mutations; interruption around registry commitment; safe cleanup of abandoned journals; rollback failures and retry;
+old-build registry concurrency; promotion-record safety), with the mandatory registry commit-uncertainty rule and the
+requirement to disclose every saver qualification before download. SF-1 is resolved in A6.2, **not** added as an
+eighth checkpoint. The pre-Pilot reliability checkpoint, every earlier exclusion, the performance watches and the
+accessibility obligations stand. What was done is in [A6.2.md](A6.2.md), section 18.

@@ -55,6 +55,22 @@ Firefox and Safari were not exercised: unverified, an A8 obligation.
 | [ci/summary.txt](ci/summary.txt) | The pull request's exact-head CI, run 49756048822 at `2bb06e5`, read from its logs: steps, unit and browser totals, S3, isolation, performance ratios, protocol P0 and the S3 validators, Workers Builds, and `production-hosted-ai-off` skipped |
 | [ci/run-49756048822-test.txt](ci/run-49756048822-test.txt), [ci/run-49756048822-protocol-p0.txt](ci/run-49756048822-protocol-p0.txt) | The two jobs' full logs, as GitHub served them |
 
+## Targeted corrections, SF-1 and SF-2 ([corrections/](corrections/); [../A6.2.md](../A6.2.md), section 18)
+
+| File | What it shows |
+|---|---|
+| [corrections/review-preserved.sh](corrections/review-preserved.sh), [corrections/review-preserved.txt](corrections/review-preserved.txt) | The independent review copied from `adf2b09` unedited: 70 files, 69 of 69 checksums, tree equal to the review's |
+| [corrections/identities-at-start.txt](corrections/identities-at-start.txt), [corrections/preserved-at-start.txt](corrections/preserved-at-start.txt), [corrections/production-at-start.txt](corrections/production-at-start.txt) | The baseline identities (`identity/identities.sh`), every preserved review (36 folders, 26 checksum files, all OK) and production, at `1f03897` |
+| [corrections/failing-first.txt](corrections/failing-first.txt) | The SF-1 tests against the unchanged `validate.ts`: 270 tests, 19 failed, 251 passed; per case, what the reviewed candidate planned |
+| [corrections/c12-original-characterization.txt](corrections/c12-original-characterization.txt) | C12 as it stood at `22996f4`, verbatim, before it became a refusal test |
+| [corrections/implementation.diff](corrections/implementation.diff) | The correction in `validate.ts` |
+| [corrections/tests-after-correction.txt](corrections/tests-after-correction.txt), [corrections/test-changes-since-failing-first.diff](corrections/test-changes-since-failing-first.diff) | 272 of 272, three runs; the test changes after the failing-first run (one control added, one existing test restored) |
+| [corrections/mutations.txt](corrections/mutations.txt) | Three scratch mutations of the comparison, each caught |
+| [corrections/vectors-chromium.txt](corrections/vectors-chromium.txt), [corrections/vectors-python.txt](corrections/vectors-python.txt) | The vectors and fixture hashes again, in Chromium and by the architecture's Python implementation |
+| [corrections/regression.txt](corrections/regression.txt), [corrections/artifacts.txt](corrections/artifacts.txt), [corrections/wiring.txt](corrections/wiring.txt) | Typecheck, every unit suite, the local browser suites, the three artifacts against `main`'s, the marker scan, and who imports the modules |
+| [corrections/ci-run-49763870881-at-22996f4.txt](corrections/ci-run-49763870881-at-22996f4.txt), [corrections/run-49763870881-test.txt](corrections/run-49763870881-test.txt), [corrections/run-49763870881-protocol-p0.txt](corrections/run-49763870881-protocol-p0.txt) | SF-2(c): the run at the reviewed head `22996f4`, distinct from run 49756048822 at `2bb06e5` |
+| [corrections/ci-at-d5ef1ed.txt](corrections/ci-at-d5ef1ed.txt) | The run at the corrected code |
+
 ## Skills
 
 [skills/revisions.md](skills/revisions.md): the gstack, pstack and tstack revisions and files read as text, what each
