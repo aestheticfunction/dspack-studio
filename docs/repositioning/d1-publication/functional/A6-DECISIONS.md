@@ -135,3 +135,96 @@ is closed ([A6.1.md](A6.1.md), section 17). Sections 1 to 6 stand as written.
 | Optional findings | The two unit-test mutation-coverage gaps (T-1, T-2) are recorded and deferred; the accepted tests are not modified to close them |
 | CI reliability | The failed CI attempts are recorded in full ([A6.1.md](A6.1.md), section 17.6). A **pre-Pilot A reliability checkpoint** is recorded, not authorized: CI failure-artifact collection and retained screenshots and traces; the intermittent Sample Agents presentation at A2UI 1.0; the inherited disclosure test race; the unexplained stage-height failure; the two optional F-1 coverage gaps. No functional milestone is introduced and the CI workflow is not changed |
 | Not authorized | A6.2 and A6.3. **A6.2 requires a separate product-owner decision checkpoint** on section 4's six before-A6.2 questions, and then its own implementation authorization. Section 4's six before-A6.3 checkpoints, with section 6's qualification, and section 5's exclusions are carried unchanged |
+
+## 8. A6.2: the portable file contract decided, and its implementation authorized
+
+The product owner accepted the A6.2 architecture checkpoint ([A6.2-ARCHITECTURE.md](A6.2-ARCHITECTURE.md),
+`0268b9bbab4dbee56af0b3a75e72db1c615335e4` on `claude/zen-cerf-guson4`, preserved unedited with
+[its evidence](a6-2-architecture-evidence/)), **including all six recommended decisions, with the qualifications
+below**. Sections 1 to 7 stand as written; the architecture records are not rewritten.
+
+| | |
+|---|---|
+| Decided on | The A6.2 checkpoint at `0268b9b`, over `main` at `b0815a4` |
+| Authorized | **A6.2 only**: the portable file contract, the pure saver, the strict validator and the stage-zero restore planner, as pure functions, unexposed |
+| Not authorized | A6.3; any merge, deployment, activation of experimental functionality, hosted AI, paid model call or package release |
+
+### 8.1 The six decisions, with the owner's qualifications
+
+| # | Decision | Qualifications |
+|---|---|---|
+| **A6.2-D1** Integrity | Adopt the per-version `contentHash` and the per-composition `itemHash` as specified. The item manifest covers the composition's identity, the ordered list of version numbers and content hashes, `finalized`, and both provenance entries. **No section-level hash** | State explicitly that three things are **not detected** by these checks: a whole item's deletion, a change to the section's metadata, and a deliberate alteration followed by recomputing the hashes. A whole item's deletion **may be accidental**; it is not to be described as always a deliberate edit. The hashes establish that serialized content matches within their defined coverage. They do not establish authenticity, approval, verified provenance or that the project file is complete |
+| **A6.2-D2** Serialization | Adopt `sha256:json-stringify/1` exactly as the addendum specifies (its section 5.3). Runtime composition and interaction hashes are unchanged. Reproduce all 17 deterministic vectors and every hash of the complete Astryx and shadcn/ui fixtures | **Explicit portable-contract safeguards for non-finite parsed numbers**, numeric overflow such as `1e400` included, which must never silently become `null` in serialization. **Version identities stay unambiguous and exactly representable**: unsafe integers are examined and values that cannot be represented faithfully are refused. ECMAScript's key ordering, duplicate-member interpretation, number and Unicode semantics are kept and **documented**; no claim of raw file-byte integrity. No canonicalizer; no change to the foundational parser. If representing an existing definition faithfully would need a foundational change, stop and report |
+| **A6.2-D3** Design-system identity | Exact vocabulary-name matching: `astryx` corresponds to `Astryx`; `shadcn` to `shadcn/ui` | The existing shared project parser still decides whether the travelling vocabulary and profile can be read. A difference in upstream version, DSPack format label or packaged base digest **alone** is no reason to refuse a file that parser accepts. This is not support for every future DSPack format or for arbitrary design systems. Compositions are planned against the **receiving** build's packaged contract. The real pre-F2 and post-F2 shadcn/ui fixtures are used |
+| **A6.2-D4** Refusal granularity | Section 8's disposition matrix: the shared parser's whole-file refusals unchanged; invalid metadata refuses the section; a malformed or damaged item refuses that composition; **every** item sharing a duplicate composition identity is refused; a representable but locally unopenable definition is retained; a malformed conversion entry is refused without refusing its composition unnecessarily; a promotion entry that cannot be represented safely refuses the whole composition | Duplicate identities are checked **before** valid items are selected. A shaped item's hashes are checked **before** its semantic rules. A malformed promotion entry must never let finalized versions arrive outside their applicable gate. The planner reports only proposed content and refusals, with `state: "planned"`. It runs no design checks, writes no evidence and evaluates no approval |
+| **A6.2-D5** Saving stored content | Read exactly four scoped records through the existing record reader: `versions`, `drafts`, `promotions`, `conversions`. The loaded library is not a source of authored content. Openable and unopenable definitions are both preserved | The refusal and qualified-save matrix as proposed: identical historical duplicates may be written once, with a note, the stored records unchanged; a genuinely identical leftover draft and finalized copy may be written as finalized, with a note; **differing same-key definitions stop the save** (no winner is selected); broken version rules stop the save; unreadable authored-content or promotion records stop the save; an unreadable `conversions` record permits a **qualified** save without that provenance; unavailable release history permits a **qualified** save with the incompleteness flag; withdrawn finalized versions travel as content without any withdrawal record being read. **The saver never returns a section its own strict validator refuses.** No repair, migration, recovery editor or partial omission of authored content. A6.3's interaction must disclose every qualification before the download |
+| **A6.2-D6** Release history | `baseSha256` is the saving build's packaged digest. `previousBases` holds distinct earlier saving digests in order of first appearance; at most eight, keeping the first and the last seven of the ordered retained sequence. `previousBasesIncomplete: true` when history is known to be missing or truncated; once set, it is carried forward | Returning to a digest already encountered does not create a new historical occurrence. The history is bounded, unsigned and "as recorded in the copy". It is not a complete travel log, nor a claim about which build created, checked or finalized any composition |
+
+### 8.2 The three departures from the original architecture, confirmed
+
+1. **No change to `app/project-portability.ts`.** The planner reads the additive section from the same file text the
+   shared parser accepted.
+2. **A malformed promotion entry refuses the entire composition**, not only its draft.
+3. **A save stops** when authored content or gate-relevant provenance cannot be faithfully represented.
+
+Format 0.1 and every A6a reader behavior are preserved. The public and experimental exporters continue to write no
+compositions until A6.3.
+
+### 8.3 The implementation boundary
+
+Only the pure functions of the addendum's section 9 (`portableHash`, `itemHash`, `historyForSave`,
+`buildCompositionsSection`, `validateSection`, `planRestore`), isolated under `apps/composer/experimental/`, unexposed:
+no interface, state, workspace or shell module invokes them, and they are not shipped in the default artifact nor wired
+into experimental or local-only behavior. The research prototype informs but is not an acceptance oracle; production
+code and failing-first tests are written independently. Hashing is asynchronous and browser-compatible without
+changing the specified serialized values. The planner invokes the unchanged shared parser, reads the section from the
+same accepted text, reinserts the legacy status from explicit finalization, preserves receiving-runtime identity where
+the loaders agree, reports locally unopenable definitions without dropping them, mints no project id, produces no
+approval, withdrawal or check evidence, and touches no persistence, authority, network or runtime execution. Existing
+vocabulary, flows, kept-screen provenance and block-provenance handling are not weakened, and whatever A6.3's existing
+restoration paths need stays available without silent omission. File assembly, download, persistence and interface
+are A6.3's.
+
+**Unchanged:** `app/project-portability.ts`, `app/state.tsx`, `app/projects.ts`, `app/project-registry.ts`, existing
+storage modules and record envelopes, foundational packages, the definition schema and loader, runtime hashes and
+identity, authority policy, the prepared-gates locks, dependencies, manifests and the lockfile, workflows and protocol
+baselines. A necessary change outside this boundary stops the work for a report.
+
+### 8.4 Privacy and governance, structurally
+
+The saver reads only its four allow-listed records. Independent sentinels planted in approval records, withdrawal and
+authorization records, check evidence, authority records, runtime sessions and events, commitments, device
+preferences, retired packaged-draft state and unrelated project and Sample records must not reach the section.
+Authored data legitimately named `status`, `approval` or `value` is preserved; only the definition's legacy top-level
+`status` is removed. Unknown keys are rejected at the applicable level of the new strict section; this is distinct
+from the shared project parser's existing treatment of unknown outer-file fields, and A6.2 must not be described as
+validating the existing project format more strictly than it does. Fabricated outer-file approval or authority
+records never enter the planned records. **The portable file may make a promotion gate applicable; it can never
+satisfy that gate or grant approval.** The unsigned-file limitation (promotion provenance deliberately removed and the
+item hash recomputed) is characterized, never claimed to be prevented.
+
+### 8.5 The promotion-record safety checkpoint (before A6.3)
+
+The architecture established an inherited weakness: a malformed local `promotions` record can make the promotion gate
+cease to apply on that device today (A6.2-ARCHITECTURE.md, K3). **A6.2 does not correct that workspace behavior.** The
+authorized saver stops whenever it can detect an unreadable `promotions` record. Added to section 4's before-A6.3
+checkpoints, as **a required reconciliation before designer-facing restoration is exposed, not an authorization to
+correct anything now**:
+
+7. **Promotion-record safety.** Malformed or unavailable `promotions` records; whether a subsequent write can erase the
+   evidence that the record was malformed; gate behavior after a restoration; and the prevention of an approval bypass
+   on the receiving device caused by persistence or read failures.
+
+This is kept separate from the unsigned-file authenticity limitation (8.4), which is a property of the file, not of
+local storage failure.
+
+### 8.6 Retained
+
+The six before-A6.3 checkpoints of section 4 and section 6's mandatory qualification (an unconfirmed registry commit
+never directly authorizes deleting staged project content), now with the seventh above; every exclusion of section 5;
+section 7's dispositions and the pre-Pilot A reliability checkpoint. Not implemented in A6.2: restoration writes,
+project binding, restore journals and interruption cleanup, persistent restore records, Save or Restore interactions,
+production exporter changes, general DSPack interchange, repository import, arbitrary design systems, format 0.2,
+PORTABILITY P3 and P5, PROJECT-AGENTS P3 and P4, R9, C5c, catalog expansion, native shadcn/ui typed input and
+table-text binding, A7, A8, A9 and the pre-Pilot reliability corrections. Every earlier deferral, accepted finding and
+accessibility obligation stands.
