@@ -72,8 +72,10 @@ describe("A6.2: what the new modules import (no storage writer, no loader in the
     expect(importsOf("save.ts").filter((i) => i.from.includes("storage")).every((i) => i.typeOnly)).toBe(true);
   });
 
-  it("no module names checkVersion, the authority, withdrawal, approval writing or storage writes", () => {
-    for (const m of MODULES) expect(readFileSync(join(HERE, m), "utf8"), m).not.toMatch(/checkVersion|recheck|approveVersion|withdraw|authority\/|openAuthority|writeRecord|setItem|localStorage|indexedDB|fetch\(/);
+  it("no module's code names checkVersion, the authority, withdrawal, approval writing or storage writes", () => {
+    // Code only: a module's comments may say what it does not do.
+    const code = (m: string) => readFileSync(join(HERE, m), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    for (const m of MODULES) expect(code(m), m).not.toMatch(/checkVersion|recheck|approveVersion|withdraw|authority\/|openAuthority|writeRecord|setItem|localStorage|indexedDB|fetch\(/);
   });
 });
 

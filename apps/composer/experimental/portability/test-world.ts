@@ -194,11 +194,12 @@ export const TWELVE_STEPS = (contract: Json): Flow[] => {
 /** A complete project file, as the architecture's fixtures were assembled: the shared exporter's output and the section. */
 export function fileWith(reference: ReferenceId, section: unknown, vocab?: { contract: Json; profile: Json }): Json {
   const b = binding(reference);
-  const contract = vocab?.contract ?? (b.contract as Json);
+  // Copies: a test that edits the file's vocabulary must never edit the packaged contract the binding holds.
+  const contract = clone(vocab?.contract ?? (b.contract as Json));
   const file: ProjectExport = buildProjectExport({
     name: reference === "astryx" ? "Astryx pilot copy" : "shadcn pilot copy",
     description: "A synthetic project for the A6.2 checkpoint.",
-    vocab: { contract, profile: vocab?.profile ?? (b.profile as Json), previewRegistry: reference },
+    vocab: { contract, profile: clone(vocab?.profile ?? (b.profile as Json)), previewRegistry: reference },
     exportedAt: "2026-12-16T00:00:00.000Z",
     flows: TWELVE_STEPS(contract),
   });

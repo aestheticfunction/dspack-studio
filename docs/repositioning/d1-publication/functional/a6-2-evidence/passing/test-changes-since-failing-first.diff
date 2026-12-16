@@ -1,0 +1,67 @@
+diff --git a/apps/composer/experimental/portability/a6-2-integrity-limits.test.ts b/apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
+index bf814fe..7d2ffee 100644
+--- a/apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
++++ b/apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
+@@ -125,3 +125,26 @@ describe("A6.2-D1 limitation: an unsigned file; anyone who edits it can recomput
+     expect(JSON.stringify(p.report)).not.toMatch(/verif|authentic|approv|signed/i);
+   });
+ });
++
++describe("A6.2-D2: what is planned is the record parser's reading, as storage would hold it", () => {
++  it("an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, can hold one) is covered by the hash and dropped by the parser, as storage drops it", async () => {
++    const f = file();
++    const i = item(f);
++    i.versions[0].definition = JSON.parse(JSON.stringify(i.versions[0].definition).replace('"data":{}', '"data":{"__proto__":{"x":1},"kept":"yes"}'));
++    await rehash(i);
++    expect(textOf(f)).toContain('"__proto__"');
++    const p = await plan(f);
++    expect(p.report.refused).toEqual([]);
++    const planned = p.records.versions.find((d) => d.id === "delete-account" && d.version === 1)!;
++    expect(JSON.stringify(planned.scenarios[0]!.data)).toBe('{"kept":"yes"}');
++  });
++
++  it("a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it", async () => {
++    const f = file();
++    const p = await plan(f);
++    for (const d of [...p.records.versions, ...p.records.drafts]) {
++      const inFile = f.compositions.items.find((x: Json) => x.composition === d.id).versions.find((v: Json) => v.definition.version === d.version).definition;
++      expect(JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) => k !== "status")))).toBe(JSON.stringify(inFile));
++    }
++  });
++});
+diff --git a/apps/composer/experimental/portability/a6-2-isolation.test.ts b/apps/composer/experimental/portability/a6-2-isolation.test.ts
+index 8b4b628..ab537b5 100644
+--- a/apps/composer/experimental/portability/a6-2-isolation.test.ts
++++ b/apps/composer/experimental/portability/a6-2-isolation.test.ts
+@@ -72,8 +72,10 @@ describe("A6.2: what the new modules import (no storage writer, no loader in the
+     expect(importsOf("save.ts").filter((i) => i.from.includes("storage")).every((i) => i.typeOnly)).toBe(true);
+   });
+ 
+-  it("no module names checkVersion, the authority, withdrawal, approval writing or storage writes", () => {
+-    for (const m of MODULES) expect(readFileSync(join(HERE, m), "utf8"), m).not.toMatch(/checkVersion|recheck|approveVersion|withdraw|authority\/|openAuthority|writeRecord|setItem|localStorage|indexedDB|fetch\(/);
++  it("no module's code names checkVersion, the authority, withdrawal, approval writing or storage writes", () => {
++    // Code only: a module's comments may say what it does not do.
++    const code = (m: string) => readFileSync(join(HERE, m), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
++    for (const m of MODULES) expect(code(m), m).not.toMatch(/checkVersion|recheck|approveVersion|withdraw|authority\/|openAuthority|writeRecord|setItem|localStorage|indexedDB|fetch\(/);
+   });
+ });
+ 
+diff --git a/apps/composer/experimental/portability/test-world.ts b/apps/composer/experimental/portability/test-world.ts
+index ffc220a..fa8d95c 100644
+--- a/apps/composer/experimental/portability/test-world.ts
++++ b/apps/composer/experimental/portability/test-world.ts
+@@ -194,11 +194,12 @@ export const TWELVE_STEPS = (contract: Json): Flow[] => {
+ /** A complete project file, as the architecture's fixtures were assembled: the shared exporter's output and the section. */
+ export function fileWith(reference: ReferenceId, section: unknown, vocab?: { contract: Json; profile: Json }): Json {
+   const b = binding(reference);
+-  const contract = vocab?.contract ?? (b.contract as Json);
++  // Copies: a test that edits the file's vocabulary must never edit the packaged contract the binding holds.
++  const contract = clone(vocab?.contract ?? (b.contract as Json));
+   const file: ProjectExport = buildProjectExport({
+     name: reference === "astryx" ? "Astryx pilot copy" : "shadcn pilot copy",
+     description: "A synthetic project for the A6.2 checkpoint.",
+-    vocab: { contract, profile: vocab?.profile ?? (b.profile as Json), previewRegistry: reference },
++    vocab: { contract, profile: clone(vocab?.profile ?? (b.profile as Json)), previewRegistry: reference },
+     exportedAt: "2026-12-16T00:00:00.000Z",
+     flows: TWELVE_STEPS(contract),
+   });

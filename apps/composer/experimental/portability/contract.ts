@@ -141,6 +141,8 @@ export const HEX64 = /^[0-9a-f]{64}$/;
 
 export const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 export const onlyKeys = (value: Record<string, unknown>, allowed: readonly string[]): boolean => Object.keys(value).every((k) => allowed.includes(k));
-export const hasKeys = (value: Record<string, unknown>, needed: readonly string[]): boolean => needed.every((k) => Object.prototype.hasOwnProperty.call(value, k));
+/** Whether the object has the key as its own: a key the file holds, never one inherited. */
+export const own = (value: object, key: string): boolean => Object.prototype.hasOwnProperty.call(value, key);
+export const hasKeys = (value: Record<string, unknown>, needed: readonly string[]): boolean => needed.every((k) => own(value, k));
 /** A version number that names one version exactly: a safe integer of at least 1 (A6.2-D2). */
 export const versionNumber = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 1;

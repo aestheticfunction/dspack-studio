@@ -1,0 +1,254 @@
+A6.2 passing run: the tests of apps/composer/experimental/portability against the implementation.
+Command (from apps/composer): ./node_modules/.bin/vitest run experimental/portability --reporter=json
+Node v22.23.5; vitest as locked.
+
+== apps/composer/experimental/portability/a6-2-fixtures.test.ts
+  PASS A6.2: the committed fixtures fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's
+  PASS A6.2: the committed fixtures fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's
+  PASS A6.2: the committed fixtures fixtures/empty-bound.compositions-section.json is the saver's output, byte for byte, and the architecture's
+  PASS A6.2: the committed fixtures fixtures/shadcn-pre-f2.compositions-section.json is the saver's output, byte for byte, and the architecture's
+  PASS A6.2: the committed fixtures the complete astryx file, assembled as the architecture's was, is its committed complete fixture byte for byte
+  PASS A6.2: the committed fixtures the complete shadcn file, assembled as the architecture's was, is its committed complete fixture byte for byte
+  PASS A6.2: the committed fixtures the pre-F2 vocabulary is the real one: F2 reversed reproduces both pre-F2 digests
+  PASS A6.2: the committed fixtures this build's packaged references are the ones the fixtures were saved with
+== apps/composer/experimental/portability/a6-2-hash.test.ts
+  PASS A6.2 F30: the committed vectors the form's identifier is the record's
+  PASS A6.2 F30: the committed vectors vector baseline: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector whitespace: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector keys-reordered: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector nested-keys-reordered-1: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector nested-keys-reordered-2: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector array-reordered: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector integer-like-keys: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector duplicate-keys: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector string-escapes: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector surrogates: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector numbers: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector proto-key: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector empty: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector unicode-nfc: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors vector unicode-nfd: the serialized string, its UTF-8 length and its hash
+  PASS A6.2 F30: the committed vectors the definition vector: a complete travelling definition's contentHash
+  PASS A6.2 F30: the committed vectors the item vector: the manifest, exactly, and its itemHash
+  PASS A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries five keys in order; absent provenance is null; a version is its number and content hash only
+  PASS A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries not covered: the definition's own content (that is contentHash's) and the item's own itemHash
+  PASS A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries covered: identity, each version number and content hash, finalized, promotedFrom, convertedFrom
+  PASS A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries an entry present as null hashes as an absent one (the validator refuses a present null promotion entry)
+  PASS A6.2 F30: every hash in the committed fixtures astryx: each contentHash and itemHash reproduces, by both implementations
+  PASS A6.2 F30: every hash in the committed fixtures shadcn: each contentHash and itemHash reproduces, by both implementations
+  PASS A6.2 F30: every hash in the committed fixtures shadcn pre-F2: each contentHash and itemHash reproduces, by both implementations
+  PASS A6.2 F30: every hash in the committed fixtures empty bound: each contentHash and itemHash reproduces, by both implementations
+  PASS A6.2 F30: every hash in the committed fixtures astryx (architecture's complete file): each contentHash and itemHash reproduces, by both implementations
+  PASS A6.2 F30: every hash in the committed fixtures shadcn (architecture's complete file): each contentHash and itemHash reproduces, by both implementations
+  PASS A6.2 F30: every hash in the committed fixtures the counts the architecture states: Astryx 6 versions in 4 items, shadcn/ui 4 in 2
+  PASS A6.2 F30: every hash in the committed fixtures the hash survives the file: a fixture read from its indented text serializes to the same string
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null an overflowing number (1e400, -1e400) parses to an infinity: not representable
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null NaN, undefined, functions, symbols, bigints and objects that are not plain JSON are not representable
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null every finite double is representable and round-trips exactly through its serialization
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null an integer literal beyond 2^53 has already been rounded by JSON.parse in every reader (the numbers vector); the form writes the double it holds
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null strings: lone surrogates are escaped, nothing is normalized, and the UTF-8 is exact
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null an object without a prototype is a plain object
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null an own __proto__ member, as JSON.parse makes it, is written back as a member
+  PASS A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null hashes are 64 lowercase hex and asynchronous (WebCrypto)
+  PASS A6.2-D2: the portable hash is neither runtime hash, and the runtime hashes are not changed a travelling definition's contentHash differs from its compositionSha256 under either status literal
+== apps/composer/experimental/portability/a6-2-history.test.ts
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) a project never restored has no history and no flag
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) A → B → C → A: each earlier saving digest once, in order of first appearance; returning to A adds A
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) F21: A → A → A: a resave by the same packaged version adds nothing
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) A → B → A → B → A: returning to an earlier digest manufactures no new occurrence
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) the limit: eight entries; beyond it the first and the latest seven are kept, and the flag is set
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) an unreadable restore record: no entries, and the flag; never a guess
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) the flag, once set, is carried by every later save, even when nothing else changes
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) repeats already in a restored history are collapsed; the saving digest may itself be an earlier entry
+  PASS A6.2 F33: release history (the worked sequences of A6.2-D6) does not change its input
+== apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
+  PASS A6.2-D1 limitation: whole-item deletion is not detected (it may be accidental) an item removed from a file that still parses: one composition fewer, nothing refused, nothing said
+  PASS A6.2-D1 limitation: whole-item deletion is not detected (it may be accidental) every item removed: an empty bound project, accepted
+  PASS A6.2-D1 limitation: whole-item deletion is not detected (it may be accidental) by contrast, a file cut short does not parse and is refused whole by the shared parser
+  PASS A6.2-D1 limitation: section metadata is covered by no hash a different valid base digest is accepted, and reported as the copy states it
+  PASS A6.2-D1 limitation: section metadata is covered by no hash history added, changed or its flag added or removed: accepted, reported as recorded in the copy
+  PASS A6.2-D1 limitation: section metadata is covered by no hash the items in another order: accepted; order means nothing
+  PASS A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes a definition altered and both hashes recomputed: accepted, planned with the altered content
+  PASS A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes the draft's number added to finalized and the item hash recomputed: the draft arrives finalized (content final; approval is still this device's)
+  PASS A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes promotion provenance deliberately removed with the item hash recomputed: accepted, no entry; the gate no longer applies (F24)
+  PASS A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes the report never says verified, authentic or approved
+  PASS A6.2-D2: what is planned is the record parser's reading, as storage would hold it an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, can hold one) is covered by the hash and dropped by the parser, as storage drops it
+  PASS A6.2-D2: what is planned is the record parser's reading, as storage would hold it a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it
+== apps/composer/experimental/portability/a6-2-isolation.test.ts
+  PASS A6.2 F32: nothing outside the new modules' tests reaches them the new directory holds exactly the declared modules, their tests, the test world and fixtures
+  PASS A6.2 F32: nothing outside the new modules' tests reaches them no source in apps/composer (outside experimental/portability) imports or names them
+  PASS A6.2 F32: nothing outside the new modules' tests reaches them no source in packages imports or names them
+  PASS A6.2 F32: nothing outside the new modules' tests reaches them no source in apps/web imports or names them
+  PASS A6.2 F32: nothing outside the new modules' tests reaches them no module of the new directory imports the test world or a test
+  PASS A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) each module's value imports from outside the directory are exactly these
+  PASS A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) only env.ts reaches the workspace runtime (to open a definition under a packaged binding); the saver reaches no loader
+  PASS A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) the saver is given a reader: it imports nothing from storage but types
+  PASS A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) no module's code names checkVersion, the authority, withdrawal, approval writing or storage writes
+  PASS A6.2 F32: the exporters write no compositions until A6.3 buildProjectExport, with flows and block provenance, writes no compositions key
+  PASS A6.2 F32: the exporters write no compositions until A6.3 no exporter call site passes compositions
+== apps/composer/experimental/portability/a6-2-planner.test.ts
+  PASS A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities astryx: accepted, bound, nothing refused; each version's runtime identity is the saving side's
+  PASS A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities astryx: the planned records pass the workspace's own record validators, and load
+  PASS A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities shadcn: accepted, bound, nothing refused; each version's runtime identity is the saving side's
+  PASS A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities shadcn: the planned records pass the workspace's own record validators, and load
+  PASS A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities the report says what a restore would do: names, provenance, finality, content hashes as in the file
+  PASS A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities F13, F15: provenance planned as stored; no planned entry names a project; no project id is minted
+  PASS A6.2 F5, F6: what changes refuse, and what does not F5: one changed character refuses that composition, naming the version; the other is planned
+  PASS A6.2 F5, F6: what changes refuse, and what does not F6: whitespace, line endings, number and string respellings hold
+  PASS A6.2 F5, F6: what changes refuse, and what does not F6: reordered keys at any level, or a reordered array, refuse the composition as changed
+  PASS A6.2 F10, F25: a definition this build cannot open is planned, kept, never shown as usable shadcn/ui content under an Astryx binding: every version planned, opens false, identity null; planned where it fits, it opens
+  PASS A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) F20: a copy saved by the pre-F2 build plans in this build: accepted, packaged version different, upstream the same, nothing refused
+  PASS A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) F20: this build's copy plans under the pre-F2 build's loader: accepted, both digests in the plan, nothing refused for the difference
+  PASS A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) F11: a different upstream version or DSPack format alone is reported, not refused; one not stated says so
+  PASS A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) F11: another system's vocabulary, a renamed one or none: the section is refused; the project is planned unbound with its journeys
+  PASS A6.2-D4: the file level is the shared parser's, unchanged a file the shared parser refuses is refused in its words; nothing is planned
+  PASS A6.2-D4: the file level is the shared parser's, unchanged no compositions key: a plain import, unbound, nothing refused
+  PASS A6.2-D4: the file level is the shared parser's, unchanged the section is null: refused; the project and its journeys are planned
+  PASS A6.2-D4: the file level is the shared parser's, unchanged an empty bound project: bound, no composition, nothing refused
+  PASS A6.2-D4: the file level is the shared parser's, unchanged everything in the section refused: the project is still planned, bound, with every refusal listed
+  PASS A6.2 F22, F12: the rest of the project, and the released A6a reader F22: a twelve-step journey travels in flows, identical with and without the section
+  PASS A6.2 F22, F12: the rest of the project, and the released A6a reader block provenance is carried as the file holds it, for the existing import path; kept-screen sources stay in the vocabulary
+  PASS A6.2 F22, F12: the rest of the project, and the released A6a reader F12: the released A6a reader says present for each saved section and empty for items: []
+  PASS A6.2 F13, F15, F34: provenance at planning F13: a malformed conversion entry is dropped by name; its composition is planned
+  PASS A6.2 F13, F15, F34: provenance at planning F15: a malformed promotion entry refuses the whole composition, finalized versions included: nothing arrives outside its gate
+  PASS A6.2 F13, F15, F34: provenance at planning F34: an entry naming a block this build does not have is planned as written; loaded, its gate is closed with the existing sentence
+  PASS A6.2 F19, F24: the file can make a gate applicable, never satisfy one; nothing in it is approval F19: fabricated approval and authority records outside the section are never read into the plan
+  PASS A6.2 F19, F24: the file can make a gate applicable, never satisfy one; nothing in it is approval F24 (a characterization): a promotion entry removed with the item hash recomputed is accepted and plans no entry; no word says verified
+  PASS A6.2 F31: planning has no side effect touches no browser storage, database or network; writes no check evidence; its state is "planned"
+  PASS A6.2 F31: planning has no side effect the plan is the same each time, and planning twice changes nothing it was given
+== apps/composer/experimental/portability/a6-2-saver.test.ts
+  PASS A6.2 F2: both packaged design systems save, and the section is the committed one astryx: the saved section equals fixtures/astryx.compositions-section.json
+  PASS A6.2 F2: both packaged design systems save, and the section is the committed one shadcn: the saved section equals fixtures/shadcn.compositions-section.json
+  PASS A6.2 F2: both packaged design systems save, and the section is the committed one the counts the result carries, so A6.3 can show how many compositions it wrote
+  PASS A6.2 F2: both packaged design systems save, and the section is the committed one an empty bound project: items [] and the other required fields
+  PASS A6.2 F3, F4, F14, F18: what travels F3: several finalized versions and one draft; finalized lists exactly the finalized numbers
+  PASS A6.2 F3, F4, F14, F18: what travels F4: no travelling definition has a top-level status; no level has a key outside the schema
+  PASS A6.2 F3, F4, F14, F18: what travels F14: each travelling definition is the stored definition exactly, without its top-level status
+  PASS A6.2 F3, F4, F14, F18: what travels F18: designer fields named status, approval and value, and example data saying "approved", travel and are not refused
+  PASS A6.2 F3, F4, F14, F18: what travels F13: conversion provenance travels without a project id; promotion provenance field by field
+  PASS A6.2 F3, F4, F14, F18: what travels items are written by id, versions and finalized ascending
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) F16 (astryx): with every forbidden record present, the keys read are exactly the project's four, each once
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) F16 (shadcn): with every forbidden record present, the keys read are exactly the project's four, each once
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) F16 negative control: a reader that also opens the approvals record is caught by the same check
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) F17 (astryx): no sentinel from any forbidden record, and no project id, is in the section
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) F17 (shadcn): no sentinel from any forbidden record, and no project id, is in the section
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) F17 negative control: the same search finds a sentinel that a leaky saver would have copied
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) F28: a finalized version whose approval was withdrawn is saved as finalized; the authorization record is never read
+  PASS A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) the saver writes nothing and touches no browser storage, database or network
+  PASS A6.2 F25: definitions this build cannot open are saved like any other a shadcn/ui finalized version and draft stored in an Astryx project are saved, with the openable one beside them
+  PASS A6.2 F26: duplicates and conflicts; the stored records are never changed identical historical duplicates are written once, with a note
+  PASS A6.2 F26: duplicates and conflicts; the stored records are never changed identical duplicate drafts are written once, with a note
+  PASS A6.2 F26: duplicates and conflicts; the stored records are never changed a draft copy an approval left behind (the same content) is written as the finalized version, with a note
+  PASS A6.2 F26: duplicates and conflicts; the stored records are never changed differing definitions under one key stop the save, naming the composition and version; no winner is chosen
+  PASS A6.2 F26: duplicates and conflicts; the stored records are never changed broken version rules stop the save: a draft below a finalized version; two drafts
+  PASS A6.2 F26: duplicates and conflicts; the stored records are never changed no save, stopped or not, changes a stored record
+  PASS A6.2 F27: unreadable records versions not JSON (reads malformed): the save stops, naming the record
+  PASS A6.2 F27: unreadable records versions of another envelope version (reads incompatible): the save stops, naming the record
+  PASS A6.2 F27: unreadable records drafts not JSON (reads malformed): the save stops, naming the record
+  PASS A6.2 F27: unreadable records drafts holding a definition this build's parser refuses (reads malformed): the save stops, naming the record
+  PASS A6.2 F27: unreadable records promotions not JSON (reads malformed): the save stops, naming the record
+  PASS A6.2 F27: unreadable records promotions of another envelope version (reads incompatible): the save stops, naming the record
+  PASS A6.2 F27: unreadable records storage that cannot be read at all: every authored record named
+  PASS A6.2 F27: unreadable records conversions not JSON: a qualified save, without conversion provenance, the qualification stated
+  PASS A6.2 F27: unreadable records conversions naming another project: a qualified save, without conversion provenance, the qualification stated
+  PASS A6.2 F27: unreadable records conversions of another envelope version: a qualified save, without conversion provenance, the qualification stated
+  PASS A6.2 F27: unreadable records missing promotions and conversions records: no entries, nothing noted
+  PASS A6.2 F27: unreadable records a promotion or conversion entry whose composition is not stored is left out, with a note
+  PASS A6.2-D2 and D5: content that cannot be faithfully written stops the save a stored definition holding 1e400 (an infinity once read): content-unrepresentable, naming it
+  PASS A6.2-D2 and D5: content that cannot be faithfully written stops the save a stored version number beyond 2^53 (the record parser accepts it): content-unrepresentable
+  PASS A6.2-D2 and D5: content that cannot be faithfully written stops the save a stored promotion the format cannot hold (a version beyond 2^53; another design system): promotion-unrepresentable
+  PASS A6.2 F29, A6.2-D6: the last self-check, and history in the section every section the saver returns passes the strict validator, with the vocabulary it was given
+  PASS A6.2 F29, A6.2-D6: the last self-check, and history in the section a saver made to write a section its validator refuses stops: another system's vocabulary, a malformed history, a malformed digest
+  PASS A6.2 F29, A6.2-D6: the last self-check, and history in the section history: previousBases written when there are any, the flag only when set, with a qualification
+== apps/composer/experimental/portability/a6-2-validate.test.ts
+  PASS A6.2: the closed code list ten section codes, the 22 composition codes of section 8.2 and one more, one conversion code
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) the committed section is accepted, every item valid, nothing refused
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) null: section-not-object
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) an array: section-not-object
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) a string: section-not-object
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) {}: section-missing-field
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) no reference: section-missing-field
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) no baseSha256: section-missing-field
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) no hashForm: section-missing-field
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) no items: section-missing-field
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) an unknown key (authority): section-unknown-key
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) an unknown key (approvals): section-unknown-key
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) an unknown reference: reference-unknown
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) a reference that is not a string: reference-unknown
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) an unknown hash form: hash-form-unknown
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) a malformed base digest: base-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) an uppercase base digest: base-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) previousBases empty: history-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) previousBases of nine: history-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) previousBases repeating a digest: history-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) previousBases not digests: history-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) previousBases not a list: history-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) previousBasesIncomplete false: history-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) previousBasesIncomplete "true": history-malformed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) items not an array: items-not-array
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) the vocabulary has no name, an empty one or not a string: vocabulary-unnamed
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) F11: the vocabulary names another design system, compared code unit for code unit: vocabulary-other-system
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) F11: a different upstream version, DSPack format or base digest alone is not a refusal
+  PASS A6.2 F7: section-level refusals (A6.2-D4, section 8.1) items: [] is accepted: a bound section with no composition
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected an item that is not an object: item-not-object
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected an item with an unknown key (approvals): item-unknown-key
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected an item without itemHash: item-missing-field
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected an item without finalized: item-missing-field
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected an id that is not a composition id: item-id-invalid
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected no versions: versions-empty
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected versions not a list: versions-empty
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a version entry with an unknown key (approvedAt): version-entry-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a version entry without contentHash: version-entry-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a definition that is not an object: version-entry-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a version number that is a string: version-number-invalid
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a version number 0: version-number-invalid
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a version number 1.5: version-number-invalid
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a version number beyond 2^53 (not exactly representable): version-number-invalid
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a malformed contentHash: content-hash-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected a malformed itemHash: item-hash-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected finalized holding a string: finalized-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected finalized not a list: finalized-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected finalized holding 2^53 + 2: finalized-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected F5: a definition changed by one character: content-hash-mismatch
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected the draft's number added to finalized: item-hash-mismatch
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected F5: every version whose content changed is named
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, status present in a travelling definition: definition-status-present
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, a definition's id differs from its item's: definition-id-mismatch
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, two versions with one number: versions-not-ascending
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, versions listed in another order: versions-not-ascending
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, finalized not ascending: finalized-malformed
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, finalized naming a version that is not there: finalized-unknown-version
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, two drafts: more-than-one-draft
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, a draft below a finalized version: draft-not-highest
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, a key this build's parser does not know (approvedBy): definition-unrepresentable
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, a field of a later schema (audience): definition-unrepresentable
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected hashes recomputed, an upcastFrom, which no stored record holds: definition-unrepresentable
+  PASS A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected order: a changed file is reported as changed, not as the rule it now breaks
+  PASS A6.2 F9: duplicate identities, decided first, refuse every item that shares one two items with one id: both refused; nothing is chosen
+  PASS A6.2 F9: duplicate identities, decided first, refuse every item that shares one three, one of them altered and re-hashed so it alone validates: all three refused
+  PASS A6.2 F9: duplicate identities, decided first, refuse every item that shares one a duplicate whose copy is otherwise malformed is still a duplicate, decided before any hash
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with no block, hashes recomputed: promotion-malformed, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with an unknown key, hashes recomputed: promotion-malformed, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with a version that is a string, hashes recomputed: promotion-malformed, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with a version beyond 2^53, hashes recomputed: promotion-malformed, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with a source with an unknown key, hashes recomputed: promotion-malformed, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with a source whose surface is not an id, hashes recomputed: promotion-malformed, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with a present null, hashes recomputed: promotion-malformed, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a promotion entry with another design system, hashes recomputed: promotion-other-system, refusing the whole composition
+  PASS A6.2 F15, F23: promotion and conversion provenance a malformed promotion entry with finalized versions: the whole composition, finalized versions included, is refused
+  PASS A6.2 F15, F23: promotion and conversion provenance F34: a well-formed entry naming a block this build does not have is kept as written
+  PASS A6.2 F15, F23: promotion and conversion provenance F13: a conversion entry with a date that is not one, hashes recomputed: the entry is dropped by name, its composition kept
+  PASS A6.2 F15, F23: promotion and conversion provenance F13: a conversion entry with a project id, hashes recomputed: the entry is dropped by name, its composition kept
+  PASS A6.2 F15, F23: promotion and conversion provenance F13: a conversion entry with an unknown key, hashes recomputed: the entry is dropped by name, its composition kept
+  PASS A6.2 F15, F23: promotion and conversion provenance F13: a conversion entry with a surface digest of another form, hashes recomputed: the entry is dropped by name, its composition kept
+  PASS A6.2 F15, F23: promotion and conversion provenance F13: a conversion entry with a source that is not a source record, hashes recomputed: the entry is dropped by name, its composition kept
+  PASS A6.2 F15, F23: promotion and conversion provenance F13: a conversion entry with a present null, hashes recomputed: the entry is dropped by name, its composition kept
+  PASS A6.2 F15, F23: promotion and conversion provenance F23: each change to finality or provenance refuses its composition with item-hash-mismatch
+  PASS A6.2-D2 qualification: numbers that cannot be written back refuse their composition before any hash a definition holding 1e400 (an infinity once parsed): number-not-representable, never hashed as null
+  PASS A6.2-D2 qualification: numbers that cannot be written back refuse their composition before any hash the same with every hash recomputed as JSON.stringify would write it (null): still refused
+  PASS A6.2-D2 qualification: numbers that cannot be written back refuse their composition before any hash a provenance entry holding an infinity refuses its composition too
+  PASS A6.2 F19: approval-like content is unknown content, refused at the level it appears at the section, an item, a version entry and a definition
+  PASS A6.2: what an accepted item is definitions parsed by this build's record parser, status put back from finalized; nothing else added
+  PASS A6.2: what an accepted item is does not change the section it is given
+
+Totals: 240 tests; 240 passed; 0 failed; 0 skipped.
