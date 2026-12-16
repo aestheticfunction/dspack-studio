@@ -52,7 +52,8 @@ Firefox and Safari were not exercised: unverified, an A8 obligation.
 |---|---|
 | [regression/unit-and-typecheck.txt](regression/unit-and-typecheck.txt) | `pnpm test` per package, the A6.2 files inside it, `pnpm -r typecheck`, and two more runs of the A6.2 suite |
 | [regression/browser-local.txt](regression/browser-local.txt) | The local browser suites: the first attempt that failed at browser launch (preserved), the wrapper, smoke and product 131 passed, the selected experimental specs 139 passed |
-| `ci/` | The pull request's exact-head CI, read from its logs (added once the run has finished) |
+| [ci/summary.txt](ci/summary.txt) | The pull request's exact-head CI, run 49756048822 at `2bb06e5`, read from its logs: steps, unit and browser totals, S3, isolation, performance ratios, protocol P0 and the S3 validators, Workers Builds, and `production-hosted-ai-off` skipped |
+| [ci/run-49756048822-test.txt](ci/run-49756048822-test.txt), [ci/run-49756048822-protocol-p0.txt](ci/run-49756048822-protocol-p0.txt) | The two jobs' full logs, as GitHub served them |
 
 ## Skills
 
