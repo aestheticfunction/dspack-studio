@@ -1,0 +1,180 @@
+A. Saving a project of each packaged design system, and planning its restore
+  Astryx:
+    keys the saver read: ["<project>.versions","<project>.drafts","<project>.promotions","<project>.conversions"]
+    counts: {"compositions":4,"finalized":3,"drafts":3}
+    notes: []
+    items: ["conversion-review: versions 1 finalized [] convertedFrom","hotel-results: versions 1,2,3 finalized [1,2]","hotel-search: versions 1 finalized [1]","records-table: versions 1 finalized [] promotedFrom"]
+    the shared parser (parseProjectImport): {"ok":true,"compositions":"present","flows":1,"steps":12}
+    flows unchanged by the section: true
+    planned: state / section / binding: ["planned","accepted",{"reference":"astryx"}]
+    planned: refused: []
+    planned versions: ["conversion-review@1 draft opens:true","hotel-results@1 finalized opens:true","hotel-results@2 finalized opens:true","hotel-results@3 draft opens:true","hotel-search@1 finalized opens:true","records-table@1 draft opens:true"]
+    every planned version's runtime identity equals the saving side's: true
+    status literals in the planned records: {"versions":["approved"],"drafts":["draft"]}
+    the planned records pass the real record validators (promotions, versions, drafts, conversions): [true,true,true,true]
+    loaded from the new scope: entries / issues: [["conversion-review:1","hotel-results:3","hotel-search:1","records-table:1"],[]]
+    sentinels and forbidden names found in the file's text: []
+    top-level `status` keys in travelling definitions: 0
+    designer fields named status, approval, value kept: [true,true,true,true]
+    file size (bytes, indent 2) / section size: [162223,80026]
+  shadcn/ui:
+    keys the saver read: ["<project>.versions","<project>.drafts","<project>.promotions","<project>.conversions"]
+    counts: {"compositions":2,"finalized":2,"drafts":2}
+    notes: []
+    items: ["delete-account: versions 1,2,3 finalized [1,2] convertedFrom","guide-steps: versions 1 finalized [] promotedFrom"]
+    the shared parser (parseProjectImport): {"ok":true,"compositions":"present","flows":1,"steps":12}
+    flows unchanged by the section: true
+    planned: state / section / binding: ["planned","accepted",{"reference":"shadcn"}]
+    planned: refused: []
+    planned versions: ["delete-account@1 finalized opens:true","delete-account@2 finalized opens:true","delete-account@3 draft opens:true","guide-steps@1 draft opens:true"]
+    every planned version's runtime identity equals the saving side's: true
+    status literals in the planned records: {"versions":["approved"],"drafts":["draft"]}
+    the planned records pass the real record validators (promotions, versions, drafts, conversions): [true,true,true,true]
+    loaded from the new scope: entries / issues: [["delete-account:3","guide-steps:1"],[]]
+    sentinels and forbidden names found in the file's text: []
+    top-level `status` keys in travelling definitions: 0
+    file size (bytes, indent 2) / section size: [572894,26296]
+  An empty bound project:
+    section: {"reference":"astryx","baseSha256":"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889","hashForm":"sha256:json-stringify/1","items":[]}
+    the A6a reader: empty
+    planned: section / binding / compositions / refused: ["accepted",{"reference":"astryx"},0,[]]
+
+B. What each accidental change does: per-definition hashes only, against per-definition plus item hash
+  | accidental change | per-definition hashes only | per-definition and item hash (recommended) |
+  | nothing changed | accepted: 2 compositions | accepted: 2 compositions |
+  | a definition: one character | composition delete-account refused (content-hash-mismatch) | composition delete-account refused (content-hash-mismatch) |
+  | a version number inside a definition (2 becomes 4) | composition delete-account refused (content-hash-mismatch) | composition delete-account refused (content-hash-mismatch) |
+  | finalized: the top finalized number removed ([1,2] becomes [1]; v3 is the draft) | composition delete-account refused (more-than-one-draft) | composition delete-account refused (item-hash-mismatch) |
+  | finalized: the top finalized number removed after the draft was removed too | accepted: 2 compositions | composition delete-account refused (item-hash-mismatch) |
+  | finalized: the draft's number added ([1,2] becomes [1,2,3]) | accepted: 2 compositions | composition delete-account refused (item-hash-mismatch) |
+  | promotion provenance deleted | accepted: 2 compositions | composition guide-steps refused (item-hash-mismatch) |
+  | promotion provenance substituted (another block) | accepted: 2 compositions | composition guide-steps refused (item-hash-mismatch) |
+  | promotion provenance: its version changed (1 becomes 2) | accepted: 2 compositions | composition guide-steps refused (item-hash-mismatch) |
+  | conversion provenance deleted | accepted: 2 compositions | composition delete-account refused (item-hash-mismatch) |
+  | conversion provenance: the screen's id changed | accepted: 2 compositions | composition delete-account refused (item-hash-mismatch) |
+  | the item's composition id changed | composition remove-account refused (definition-id-mismatch) | composition remove-account refused (item-hash-mismatch) |
+  | a version entry deleted (v1 of three) | accepted: 2 compositions | composition delete-account refused (item-hash-mismatch) |
+  | the versions listed in another order | composition delete-account refused (versions-not-ascending) | composition delete-account refused (item-hash-mismatch) |
+  | the items listed in another order | accepted: 2 compositions | accepted: 2 compositions |
+  | a whole item deleted | accepted: 1 compositions | accepted: 1 compositions |
+  | the section's reference changed (shadcn becomes astryx) | section refused (vocabulary-other-system) | section refused (vocabulary-other-system) |
+  | the section's base digest changed (one valid digest for another) | accepted: 2 compositions | accepted: 2 compositions |
+  | release history added or removed (previousBases) | accepted: 2 compositions | accepted: 2 compositions |
+  A deliberate change, with every hash recomputed by whoever made it:
+  promotion provenance deleted and the item hash recomputed: accepted: 2 compositions
+  promotion entries planned for it: 0
+
+C. The promotion gate under the real workspace code
+  keys of a promoted definition (from promoteBlock): ["id","version","status","name","summary","parameters","data","inputs","actions","states","scenarios"]
+  the same definition written by hand: the parser's output is identical: true
+  a definition that states `upcastFrom` in a stored record: refused by the record parser
+  no promotion entry · blockers for the FINALIZED v1 / for the draft v2: [0,0,""]
+  an entry naming the packaged block · blockers for the FINALIZED v1 / for the draft v2: [1,1,"The block's actions “guide_start”, “guide_save” come from buttons whose ids are computed for each item in “act"]
+  an entry naming a block this build does not have · blockers for the FINALIZED v1 / for the draft v2: [1,1,"The block it was promoted from (guide-steps v7) is not available, so its actions cannot be checked."]
+  a MALFORMED promotions record on a device: record status / blockers for the draft (inherited): ["malformed",0]
+
+D. Design-system identity and packaged versions, with the real pre-F2 and post-F2 shadcn/ui
+  packaged references: {"astryx":{"name":"Astryx","dspack":"0.4","version":"0.1.4","baseSha256":"4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889"},"shadcn":{"name":"shadcn/ui","dspack":"0.4","version":"3.2.0","baseSha256":"17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7"}}
+  pre-F2 shadcn/ui: name / dspack / version / base digest: ["shadcn/ui","0.4","3.2.0","992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63"]
+  this build's shadcn/ui: name / dspack / version / base digest: ["shadcn/ui","0.4","3.2.0","17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7"]
+  | file | section | release, as the planner classifies it | binding and versions |
+  | post-F2 copy into this build (the same packaged contract) | accepted | packaged version same; upstream version same; DSPack format same | shadcn; delete-account@1 opens:true, delete-account@2 opens:true, delete-account@3 opens:true, guide-steps@1 opens:true |
+  | pre-F2 copy into this build (the real F2 difference) | accepted | packaged version different; upstream version same; DSPack format same | shadcn; delete-account@1 opens:true, delete-account@2 opens:true |
+  | post-F2 copy into the pre-F2 build (the receiving loader is the old one) | accepted | packaged version different; upstream version same; DSPack format same | shadcn; delete-account@1 opens:true, delete-account@2 opens:true, delete-account@3 opens:true, guide-steps@1 opens:true |
+  | the same system, upstream version 3.3.0 stated | accepted | packaged version same; upstream version different; DSPack format same | shadcn; delete-account@1 opens:true, delete-account@2 opens:true, delete-account@3 opens:true, guide-steps@1 opens:true |
+  | the same system, no upstream version stated | accepted | packaged version same; upstream version not-stated; DSPack format same | shadcn; delete-account@1 opens:true, delete-account@2 opens:true, delete-account@3 opens:true, guide-steps@1 opens:true |
+  | the same system, DSPack format 0.5 stated | accepted | packaged version same; upstream version same; DSPack format different | shadcn; delete-account@1 opens:true, delete-account@2 opens:true, delete-account@3 opens:true, guide-steps@1 opens:true |
+  | another design system's vocabulary under reference shadcn (Astryx's contract) | refused (vocabulary-other-system) | — | unbound |
+  | a renamed vocabulary (name: "Acme UI") | refused (vocabulary-other-system) | — | unbound |
+  | a name differing only in case ("Shadcn/UI") | refused (vocabulary-other-system) | — | unbound |
+  | no name in the vocabulary | refused (vocabulary-unnamed) | — | unbound |
+  | an unknown reference ("material") | refused (reference-unknown) | — | unbound |
+  | the contract has no components (the shared parser's rule) | file refused: The project’s contract declares no components — nothing to build from. | | |
+  | format 0.2 (the shared parser's rule) | file refused: Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1. | | |
+  the travelled vocabulary against this build's packaged contract (liveBaseDigest): post-F2 copy equal / pre-F2 copy equal: [true,false]
+
+E. Dispositions, each produced by the planner over the shadcn/ui fixture changed in one way
+  | finding | A6a reader | section | refusals | planned compositions (versions; opens) | planned records p/v/d/c |
+  | section is null | empty | refused · unbound | section: section-not-object | none | 0/0/0/0 |
+  | section is an array | empty | refused · unbound | section: section-not-object | none | 0/0/0/0 |
+  | section is {} | empty | refused · unbound | section: section-missing-field | none | 0/0/0/0 |
+  | an unknown section key (authority: {…}) | present | refused · unbound | section: section-unknown-key | none | 0/0/0/0 |
+  | an unknown hash form | present | refused · unbound | section: hash-form-unknown | none | 0/0/0/0 |
+  | a malformed base digest | present | refused · unbound | section: base-malformed | none | 0/0/0/0 |
+  | previousBases holds nine digests | present | refused · unbound | section: history-malformed | none | 0/0/0/0 |
+  | previousBases repeats a digest | present | refused · unbound | section: history-malformed | none | 0/0/0/0 |
+  | previousBasesIncomplete: false | present | refused · unbound | section: history-malformed | none | 0/0/0/0 |
+  | items is not an array | present | refused · unbound | section: items-not-array | none | 0/0/0/0 |
+  | items is empty | empty | accepted · bound shadcn | none | none | 0/0/0/0 |
+  | an item is not an object | present | accepted · bound shadcn | composition #2: item-not-object | delete-account(1,2,3) guide-steps(1) | 1/2/2/1 |
+  | an item with an unknown key (approvals: […]) | present | accepted · bound shadcn | composition delete-account: item-unknown-key | guide-steps(1) | 1/0/1/0 |
+  | an item with no itemHash | present | accepted · bound shadcn | composition delete-account: item-missing-field | guide-steps(1) | 1/0/1/0 |
+  | a version entry with an unknown key (approvedAt) | present | accepted · bound shadcn | composition delete-account: version-entry-malformed | guide-steps(1) | 1/0/1/0 |
+  | two items with one composition id | present | accepted · bound shadcn | composition delete-account: duplicate-composition; composition delete-account: duplicate-composition | guide-steps(1) | 1/0/1/0 |
+  | three items with one composition id, one of them altered | present | accepted · bound shadcn | composition delete-account: duplicate-composition; composition delete-account: duplicate-composition; composition delete-account: duplicate-composition | guide-steps(1) | 1/0/1/0 |
+  | two versions with one number (hashes correct) | present | accepted · bound shadcn | composition delete-account: versions-not-ascending | guide-steps(1) | 1/0/1/0 |
+  | two drafts (finalized [1]; v2 and v3 open) | present | accepted · bound shadcn | composition delete-account: more-than-one-draft | guide-steps(1) | 1/0/1/0 |
+  | a draft below a finalized version (finalized [2,3]) | present | accepted · bound shadcn | composition delete-account v1: draft-not-highest | guide-steps(1) | 1/0/1/0 |
+  | finalized names a version that is not there | present | accepted · bound shadcn | composition delete-account: finalized-unknown-version | guide-steps(1) | 1/0/1/0 |
+  | finalized is not ascending ([2,1]) | present | accepted · bound shadcn | composition delete-account: finalized-malformed | guide-steps(1) | 1/0/1/0 |
+  | finalized holds a string | present | accepted · bound shadcn | composition delete-account: finalized-malformed | guide-steps(1) | 1/0/1/0 |
+  | `status` in a travelling definition | present | accepted · bound shadcn | composition delete-account v1: definition-status-present | guide-steps(1) | 1/0/1/0 |
+  | a definition's id differs from its item's | present | accepted · bound shadcn | composition delete-account v1: definition-id-mismatch | guide-steps(1) | 1/0/1/0 |
+  | a malformed content hash | present | accepted · bound shadcn | composition delete-account v1: content-hash-malformed | guide-steps(1) | 1/0/1/0 |
+  | a content hash that does not match | present | accepted · bound shadcn | composition delete-account v1: content-hash-mismatch | guide-steps(1) | 1/0/1/0 |
+  | an item hash that does not match (the draft's number added to finalized) | present | accepted · bound shadcn | composition delete-account: item-hash-mismatch | guide-steps(1) | 1/0/1/0 |
+  | a definition with a key this build's parser does not know (hashes correct) | present | accepted · bound shadcn | composition delete-account v3: definition-unrepresentable | guide-steps(1) | 1/0/1/0 |
+  | a definition of a later schema (a new field, hashes correct) | present | accepted · bound shadcn | composition delete-account v1: definition-unrepresentable | guide-steps(1) | 1/0/1/0 |
+  | a definition this build's design system refuses (an Astryx component, hashes correct) | present | accepted · bound shadcn | none | delete-account(1 opens:false,2,3) guide-steps(1) | 1/2/2/1 |
+  | a malformed promotion entry (no block) | present | accepted · bound shadcn | composition guide-steps: promotion-malformed | delete-account(1,2,3) | 0/2/1/1 |
+  | a promotion entry with an unknown key | present | accepted · bound shadcn | composition guide-steps: promotion-malformed | delete-account(1,2,3) | 0/2/1/1 |
+  | a promotion entry naming another design system | present | accepted · bound shadcn | composition guide-steps: promotion-other-system | delete-account(1,2,3) | 0/2/1/1 |
+  | a promotion entry naming a block this build does not have | present | accepted · bound shadcn | none | delete-account(1,2,3) guide-steps(1) | 1/2/2/1 |
+  | a malformed conversion entry (a date that is not one) | present | accepted · bound shadcn | conversion delete-account: conversion-malformed | delete-account(1,2,3) guide-steps(1) | 1/2/2/0 |
+  | a conversion entry that names a project | present | accepted · bound shadcn | conversion delete-account: conversion-malformed | delete-account(1,2,3) guide-steps(1) | 1/2/2/0 |
+  File level (the shared parser's own refusals; nothing is planned):
+  not JSON: {"ok":false,"error":"That file isn’t valid JSON."}
+  not an object: {"ok":false,"error":"That file isn’t a Composer project export."}
+  format 0.2: {"ok":false,"error":"Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1."}
+  malformed flows: {"ok":false,"error":"The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again."}
+
+F. The saver over stored records as they can be found
+  the workspace's library shows / keeps unopened: [["hotel-search"],{"approved":["delete-account@1"],"drafts":["delete-account@2"]}]
+  unopenable finalized version and draft: saved: delete-account[1,2] finalized [1]; hotel-search[1] finalized [1]
+  planned on an Astryx build: ["delete-account: v1 opens:false identity:null, v2 opens:false identity:null","hotel-search: v1 opens:true identity:computed"]
+  the same definitions planned where they fit (a shadcn/ui binding): ["delete-account: v1 opens:true, v2 opens:true","hotel-search: v1 opens:false"]
+  identical duplicates in the versions record (record status): ok
+  identical historical duplicates: saved: hotel-search[1] finalized [1] · notes [{"code":"identical-duplicate-written-once","composition":"hotel-search","version":1}]
+  the stored record is unchanged by the save: 2
+  conflicting definitions under one id and version: STOPPED: [{"code":"conflicting-definitions","composition":"hotel-search","version":1}]
+  a draft copy an approval left behind (the same content as the finalized version): saved: hotel-search[1] finalized [1] · notes [{"code":"leftover-draft-copy-not-written","composition":"hotel-search","version":1}]
+  a draft under a finalized version's number with DIFFERENT content: STOPPED: [{"code":"conflicting-definitions","composition":"hotel-search","version":1}]
+  a draft numbered below a finalized version: STOPPED: [{"code":"version-rules","composition":"hotel-search","detail":"a draft is not the highest version"}]
+  two drafts of one composition: STOPPED: [{"code":"version-rules","composition":"hotel-search","detail":"more than one draft"}]
+  a versions record that is not JSON (reads malformed): STOPPED: [{"code":"content-unreadable","kind":"versions","detail":"malformed"}]
+  a versions record of another envelope version (reads incompatible): STOPPED: [{"code":"content-unreadable","kind":"versions","detail":"incompatible"}]
+  a drafts record holding a definition this build's parser refuses (reads malformed): STOPPED: [{"code":"content-unreadable","kind":"drafts","detail":"malformed"}]
+  a promotions record that is not JSON (reads malformed): STOPPED: [{"code":"promotions-unreadable","kind":"promotions","detail":"malformed"}]
+  a conversions record that is not JSON (reads malformed): saved: hotel-search[1] finalized [1] · notes [{"code":"conversions-not-included"}]
+  a conversions record naming another project (reads malformed): saved: hotel-search[1] finalized [1] · notes [{"code":"conversions-not-included"}]
+  storage that cannot be read at all (reads unavailable): STOPPED: [{"code":"content-unreadable","kind":"versions","detail":"unavailable"},{"code":"content-unreadable","kind":"drafts","detail":"unavailable"},{"code":"promotions-unreadable","kind":"promotions","detail":"unavailable"}]
+  no promotions and no conversions record (reads missing): saved: hotel-search[1] finalized [1]
+  a promotion entry whose composition is not stored: saved: hotel-search[1] finalized [1] · notes [{"code":"provenance-without-composition","kind":"promotion","composition":"gone"}]
+  a withdrawn finalized version: saved: hotel-search[1] finalized [1]
+  keys read: ["versions","drafts","promotions","conversions"]
+  the withdrawal's digest in the section: false
+  negative control: a leaking reader's keys outside the allow-list: ["approvals"]
+
+G. Release history over repeated saves and restores
+  A → B → C → A: base A · previousBases []  →  base B · previousBases [A]  →  base C · previousBases [A, B]  →  base A · previousBases [A, B, C]
+  A → A → A (the same packaged version each time): base A · previousBases []  →  base A · previousBases []  →  base A · previousBases []
+  A → B → A → B → A: base A · previousBases []  →  base B · previousBases [A]  →  base A · previousBases [A, B]  →  base B · previousBases [A, B]  →  base A · previousBases [A, B]
+  eleven distinct packaged versions (0 to a): base 8 · previousBases [0, 1, 2, 3, 4, 5, 6, 7]  →  base 9 · previousBases [0, 2, 3, 4, 5, 6, 7, 8] · incomplete  →  base A · previousBases [0, 3, 4, 5, 6, 7, 8, 9] · incomplete
+  a restored project whose restore record cannot be read: base C · previousBases [] · incomplete
+  a project that was never restored: base A · previousBases []
+  incompleteness is carried forward by a later save: base B · previousBases [A] · incomplete
+
+H. Side effects of the planner over the Astryx fixture
+  planned compositions: 4
+  localStorage, indexedDB or fetch touched: []
+  the report's state: planned

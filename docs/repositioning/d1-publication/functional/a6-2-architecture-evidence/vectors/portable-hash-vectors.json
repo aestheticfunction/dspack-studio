@@ -1,0 +1,129 @@
+{
+  "form": "sha256:json-stringify/1",
+  "vectors": [
+    {
+      "name": "baseline",
+      "json": "{\"a\":1,\"b\":[true,false,null]}",
+      "serialized": "{\"a\":1,\"b\":[true,false,null]}",
+      "utf8Bytes": 29,
+      "sha256": "39c40f48225c0bda582175eb3e5f00cc9e58928b59b1cd3d6385276cca4da0d5"
+    },
+    {
+      "name": "whitespace",
+      "json": "{\r\n\t\"a\" : 1,\n  \"b\" : [ true , false , null ]\n}\n",
+      "serialized": "{\"a\":1,\"b\":[true,false,null]}",
+      "utf8Bytes": 29,
+      "sha256": "39c40f48225c0bda582175eb3e5f00cc9e58928b59b1cd3d6385276cca4da0d5",
+      "note": "same value as baseline: the same hash"
+    },
+    {
+      "name": "keys-reordered",
+      "json": "{\"b\":[true,false,null],\"a\":1}",
+      "serialized": "{\"b\":[true,false,null],\"a\":1}",
+      "utf8Bytes": 29,
+      "sha256": "c79706e371ff647797506b6c2146cc173ef096e1e0a9f99725914629a3462e4d",
+      "note": "a different hash from baseline"
+    },
+    {
+      "name": "nested-keys-reordered-1",
+      "json": "{\"o\":{\"x\":1,\"y\":2}}",
+      "serialized": "{\"o\":{\"x\":1,\"y\":2}}",
+      "utf8Bytes": 19,
+      "sha256": "c73da2a178052e3cdf663913d5760865d83eae7a13d5d7ceaf749d178b349eb2"
+    },
+    {
+      "name": "nested-keys-reordered-2",
+      "json": "{\"o\":{\"y\":2,\"x\":1}}",
+      "serialized": "{\"o\":{\"y\":2,\"x\":1}}",
+      "utf8Bytes": 19,
+      "sha256": "61fbca089687073e93a35888883ed2673b656ef945c21ed3a519f939e92aa3c0",
+      "note": "a different hash from nested-keys-reordered-1"
+    },
+    {
+      "name": "array-reordered",
+      "json": "{\"a\":1,\"b\":[null,false,true]}",
+      "serialized": "{\"a\":1,\"b\":[null,false,true]}",
+      "utf8Bytes": 29,
+      "sha256": "da919664cf6845b191a91e4d1846e3c268e0b2646e534db17b57dec329862572",
+      "note": "a different hash from baseline"
+    },
+    {
+      "name": "integer-like-keys",
+      "json": "{\"b\":1,\"10\":2,\"2\":3,\"a\":4,\"01\":5,\"-1\":6,\"1.5\":7,\"4294967294\":8,\"4294967295\":9,\"0\":10}",
+      "serialized": "{\"0\":10,\"2\":3,\"10\":2,\"4294967294\":8,\"b\":1,\"a\":4,\"01\":5,\"-1\":6,\"1.5\":7,\"4294967295\":9}",
+      "utf8Bytes": 85,
+      "sha256": "0ccac13d06f487e500ecba2cecaed7d2f4bd5c95708d96f711b932458821963d",
+      "note": "array-index keys (0 to 4294967294, canonical decimal) come first in ascending numeric order; every other key keeps its file order"
+    },
+    {
+      "name": "duplicate-keys",
+      "json": "{\"a\":1,\"b\":2,\"a\":3}",
+      "serialized": "{\"a\":3,\"b\":2}",
+      "utf8Bytes": 13,
+      "sha256": "493df656a590967c84d643bdd55ee956fb53262c51b154115083c9bcc4c992e3",
+      "note": "the last value, at the first occurrence's position"
+    },
+    {
+      "name": "string-escapes",
+      "json": "{\"s\":\"\\u00e9 é \\/ / \\u2028 \\u007f \\\" \\\\ \\b\\f\\n\\r\\t \\u0001 \\u001f \\u0020\"}",
+      "serialized": "{\"s\":\"é é / /    \\\" \\\\ \\b\\f\\n\\r\\t \\u0001 \\u001f  \"}",
+      "utf8Bytes": 56,
+      "sha256": "82b35fe6004926fab0019640e47057b78b6ad0ad56905998b8c4fe6a2c91d41a",
+      "note": "only the quote, the backslash and U+0000 to U+001F are escaped; \\u00XX in lowercase hex"
+    },
+    {
+      "name": "surrogates",
+      "json": "{\"s\":\"\\ud83d \\ude00 \\ud83d\\ude00 \\uD83D\"}",
+      "serialized": "{\"s\":\"\\ud83d \\ude00 😀 \\ud83d\"}",
+      "utf8Bytes": 33,
+      "sha256": "692224ea319f35200b0e0a337af95b30e7789ce9eb3dc49861ab03002a02e133",
+      "note": "a lone surrogate is written \\udXXX in lowercase; a pair is written as its character in UTF-8"
+    },
+    {
+      "name": "numbers",
+      "json": "[1.0,1e3,1E21,1e-7,0.1,-0,0.0000001,123456789012345680000,9007199254740993,1.5e300,5e-324,100,1e21,0.000001,1.7976931348623157e308,-1.50,2.5E-5,0.30000000000000004]",
+      "serialized": "[1,1000,1e+21,1e-7,0.1,0,1e-7,123456789012345680000,9007199254740992,1.5e+300,5e-324,100,1e+21,0.000001,1.7976931348623157e+308,-1.5,0.000025,0.30000000000000004]",
+      "utf8Bytes": 162,
+      "sha256": "4616c306f28f4a9afdb67c93b797bfb7de62309d9cc485ed6158b3c73ff4181f",
+      "note": "each number as ECMAScript writes the nearest IEEE 754 double"
+    },
+    {
+      "name": "proto-key",
+      "json": "{\"__proto__\":{\"x\":1},\"y\":2}",
+      "serialized": "{\"__proto__\":{\"x\":1},\"y\":2}",
+      "utf8Bytes": 27,
+      "sha256": "3f2d459210f279bbbbe054375e0896f605eb918d5fb0cc23b456c0d4f4e7d5c4",
+      "note": "an own key like any other"
+    },
+    {
+      "name": "empty",
+      "json": "{\"o\":{},\"a\":[],\"s\":\"\",\"n\":null}",
+      "serialized": "{\"o\":{},\"a\":[],\"s\":\"\",\"n\":null}",
+      "utf8Bytes": 31,
+      "sha256": "7e42344d6323f07bf061237ded4b638037275cdffadd51750bab8da33989deb1"
+    },
+    {
+      "name": "unicode-nfc",
+      "json": "{\"s\":\"é\"}",
+      "serialized": "{\"s\":\"é\"}",
+      "utf8Bytes": 10,
+      "sha256": "86028b41ba792eaf82aa26a45b218f6734f7f1096a86f1746c8296e088a0ccb4"
+    },
+    {
+      "name": "unicode-nfd",
+      "json": "{\"s\":\"é\"}",
+      "serialized": "{\"s\":\"é\"}",
+      "utf8Bytes": 11,
+      "sha256": "1fc0bd7cc93fca8092a2041d7d01842876422aa7e2838acf42c14578e9f2be05",
+      "note": "a different hash from unicode-nfc: no Unicode normalization"
+    }
+  ],
+  "definitionVector": {
+    "serialized": "{\"id\":\"delete-account\",\"version\":1,\"name\":\"Delete account\",\"summary\":\"Confirm deleting the account.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[{\"name\":\"confirm_delete\",\"node\":\"confirm-delete\",\"states\":[\"start\"],\"consequential\":true}],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
+    "contentHash": "04dbf1be5f4867b85ff52d067fb0249596c0bb65c1612ef41c9d6f698e9c67cd"
+  },
+  "itemVector": {
+    "serialized": "{\"composition\":\"delete-account\",\"versions\":[{\"version\":1,\"contentHash\":\"04dbf1be5f4867b85ff52d067fb0249596c0bb65c1612ef41c9d6f698e9c67cd\"}],\"finalized\":[1],\"promotedFrom\":null,\"convertedFrom\":{\"screen\":{\"id\":\"danger-zone\",\"name\":\"Danger zone\"},\"at\":\"2026-12-14T10:02:11.000Z\",\"surface\":{\"form\":\"sha256:loader-json/1\",\"sha256\":\"abababababababababababababababababababababababababababababababab\"}}}",
+    "itemHash": "b65455d24990d4a8d6d88823de11b0e393a063a7b6f63f5acc49924cad47e2f1"
+  }
+}

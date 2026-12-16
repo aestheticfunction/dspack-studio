@@ -1,0 +1,218 @@
+{
+  "reference": "shadcn",
+  "baseSha256": "992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63",
+  "hashForm": "sha256:json-stringify/1",
+  "items": [
+    {
+      "composition": "delete-account",
+      "versions": [
+        {
+          "definition": {
+            "id": "delete-account",
+            "version": 1,
+            "name": "Delete account",
+            "summary": "Confirm deleting the account.",
+            "parameters": [],
+            "data": [],
+            "inputs": [],
+            "actions": [
+              {
+                "name": "confirm_delete",
+                "node": "confirm-delete",
+                "states": [
+                  "start"
+                ],
+                "consequential": true
+              }
+            ],
+            "states": [
+              {
+                "id": "start",
+                "purpose": "preference-settings",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "card-header",
+                      "children": [
+                        {
+                          "component": "card-title",
+                          "text": "Danger zone"
+                        }
+                      ]
+                    },
+                    {
+                      "component": "card-content",
+                      "children": [
+                        {
+                          "component": "alert-dialog",
+                          "id": "confirm-delete",
+                          "children": [
+                            {
+                              "component": "alert-dialog-trigger",
+                              "children": [
+                                {
+                                  "component": "button",
+                                  "props": {
+                                    "variant": "destructive"
+                                  },
+                                  "text": "Delete account"
+                                }
+                              ]
+                            },
+                            {
+                              "component": "alert-dialog-content",
+                              "children": [
+                                {
+                                  "component": "alert-dialog-title",
+                                  "text": "Delete your account?"
+                                },
+                                {
+                                  "component": "alert-dialog-description",
+                                  "text": "This cannot be undone."
+                                },
+                                {
+                                  "component": "alert-dialog-footer",
+                                  "children": [
+                                    {
+                                      "component": "alert-dialog-cancel",
+                                      "text": "Cancel"
+                                    },
+                                    {
+                                      "component": "alert-dialog-action",
+                                      "text": "Delete account"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "example",
+                "data": {},
+                "expect": "ok"
+              }
+            ]
+          },
+          "contentHash": "13bcc6f47bbda8b42e60856c1ba57559017b7c2f81c84b2c9e1f210679d98938"
+        },
+        {
+          "definition": {
+            "id": "delete-account",
+            "version": 2,
+            "name": "Delete account (clearer)",
+            "summary": "Confirm deleting the account.",
+            "parameters": [],
+            "data": [],
+            "inputs": [],
+            "actions": [
+              {
+                "name": "confirm_delete",
+                "node": "confirm-delete",
+                "states": [
+                  "start"
+                ],
+                "consequential": true
+              }
+            ],
+            "states": [
+              {
+                "id": "start",
+                "purpose": "preference-settings",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "card-header",
+                      "children": [
+                        {
+                          "component": "card-title",
+                          "text": "Danger zone"
+                        }
+                      ]
+                    },
+                    {
+                      "component": "card-content",
+                      "children": [
+                        {
+                          "component": "alert-dialog",
+                          "id": "confirm-delete",
+                          "children": [
+                            {
+                              "component": "alert-dialog-trigger",
+                              "children": [
+                                {
+                                  "component": "button",
+                                  "props": {
+                                    "variant": "destructive"
+                                  },
+                                  "text": "Delete account"
+                                }
+                              ]
+                            },
+                            {
+                              "component": "alert-dialog-content",
+                              "children": [
+                                {
+                                  "component": "alert-dialog-title",
+                                  "text": "Delete your account?"
+                                },
+                                {
+                                  "component": "alert-dialog-description",
+                                  "text": "This cannot be undone."
+                                },
+                                {
+                                  "component": "alert-dialog-footer",
+                                  "children": [
+                                    {
+                                      "component": "alert-dialog-cancel",
+                                      "text": "Cancel"
+                                    },
+                                    {
+                                      "component": "alert-dialog-action",
+                                      "text": "Delete account"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "example",
+                "data": {},
+                "expect": "ok"
+              }
+            ]
+          },
+          "contentHash": "2df874188885a1ce238a8535f631561f2248baeb7c46cabdf49c2aff93e6db18"
+        }
+      ],
+      "finalized": [
+        1
+      ],
+      "itemHash": "68b5f9d0201f85a1a3453774c96bafb8d5a3f81f1c379dd8edf70bb5e0f0690b"
+    }
+  ]
+}

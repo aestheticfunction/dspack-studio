@@ -1,0 +1,713 @@
+{
+  "reference": "shadcn",
+  "baseSha256": "17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7",
+  "hashForm": "sha256:json-stringify/1",
+  "items": [
+    {
+      "composition": "delete-account",
+      "versions": [
+        {
+          "definition": {
+            "id": "delete-account",
+            "version": 1,
+            "name": "Delete account",
+            "summary": "Confirm deleting the account.",
+            "parameters": [],
+            "data": [],
+            "inputs": [],
+            "actions": [
+              {
+                "name": "confirm_delete",
+                "node": "confirm-delete",
+                "states": [
+                  "start"
+                ],
+                "consequential": true
+              }
+            ],
+            "states": [
+              {
+                "id": "start",
+                "purpose": "preference-settings",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "card-header",
+                      "children": [
+                        {
+                          "component": "card-title",
+                          "text": "Danger zone"
+                        }
+                      ]
+                    },
+                    {
+                      "component": "card-content",
+                      "children": [
+                        {
+                          "component": "alert-dialog",
+                          "id": "confirm-delete",
+                          "children": [
+                            {
+                              "component": "alert-dialog-trigger",
+                              "children": [
+                                {
+                                  "component": "button",
+                                  "props": {
+                                    "variant": "destructive"
+                                  },
+                                  "text": "Delete account"
+                                }
+                              ]
+                            },
+                            {
+                              "component": "alert-dialog-content",
+                              "children": [
+                                {
+                                  "component": "alert-dialog-title",
+                                  "text": "Delete your account?"
+                                },
+                                {
+                                  "component": "alert-dialog-description",
+                                  "text": "This cannot be undone."
+                                },
+                                {
+                                  "component": "alert-dialog-footer",
+                                  "children": [
+                                    {
+                                      "component": "alert-dialog-cancel",
+                                      "text": "Cancel"
+                                    },
+                                    {
+                                      "component": "alert-dialog-action",
+                                      "text": "Delete account"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "example",
+                "data": {},
+                "expect": "ok"
+              }
+            ]
+          },
+          "contentHash": "13bcc6f47bbda8b42e60856c1ba57559017b7c2f81c84b2c9e1f210679d98938"
+        },
+        {
+          "definition": {
+            "id": "delete-account",
+            "version": 2,
+            "name": "Delete account",
+            "summary": "Confirm deleting the account.",
+            "parameters": [],
+            "data": [],
+            "inputs": [],
+            "actions": [
+              {
+                "name": "confirm_delete",
+                "node": "confirm-delete",
+                "states": [
+                  "start"
+                ],
+                "consequential": true
+              }
+            ],
+            "states": [
+              {
+                "id": "start",
+                "purpose": "preference-settings",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "card-header",
+                      "children": [
+                        {
+                          "component": "card-title",
+                          "text": "Danger zone"
+                        }
+                      ]
+                    },
+                    {
+                      "component": "card-content",
+                      "children": [
+                        {
+                          "component": "alert-dialog",
+                          "id": "confirm-delete",
+                          "props": {
+                            "actionVariant": "destructive"
+                          },
+                          "children": [
+                            {
+                              "component": "alert-dialog-trigger",
+                              "children": [
+                                {
+                                  "component": "button",
+                                  "props": {
+                                    "variant": "destructive"
+                                  },
+                                  "text": "Delete account"
+                                }
+                              ]
+                            },
+                            {
+                              "component": "alert-dialog-content",
+                              "children": [
+                                {
+                                  "component": "alert-dialog-title",
+                                  "text": "Delete your account?"
+                                },
+                                {
+                                  "component": "alert-dialog-description",
+                                  "text": "This cannot be undone."
+                                },
+                                {
+                                  "component": "alert-dialog-footer",
+                                  "children": [
+                                    {
+                                      "component": "alert-dialog-cancel",
+                                      "text": "Cancel"
+                                    },
+                                    {
+                                      "component": "alert-dialog-action",
+                                      "text": "Delete account"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "example",
+                "data": {},
+                "expect": "ok"
+              }
+            ]
+          },
+          "contentHash": "80682ac1974650f63156d371d16229283c2ff316fbba99f8602059f840f35a39"
+        },
+        {
+          "definition": {
+            "id": "delete-account",
+            "version": 3,
+            "name": "Delete account (clearer)",
+            "summary": "Confirm deleting the account.",
+            "parameters": [],
+            "data": [],
+            "inputs": [],
+            "actions": [
+              {
+                "name": "confirm_delete",
+                "node": "confirm-delete",
+                "states": [
+                  "start"
+                ],
+                "consequential": true
+              }
+            ],
+            "states": [
+              {
+                "id": "start",
+                "purpose": "preference-settings",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "card-header",
+                      "children": [
+                        {
+                          "component": "card-title",
+                          "text": "Danger zone"
+                        }
+                      ]
+                    },
+                    {
+                      "component": "card-content",
+                      "children": [
+                        {
+                          "component": "alert-dialog",
+                          "id": "confirm-delete",
+                          "props": {
+                            "actionVariant": "destructive"
+                          },
+                          "children": [
+                            {
+                              "component": "alert-dialog-trigger",
+                              "children": [
+                                {
+                                  "component": "button",
+                                  "props": {
+                                    "variant": "destructive"
+                                  },
+                                  "text": "Delete account"
+                                }
+                              ]
+                            },
+                            {
+                              "component": "alert-dialog-content",
+                              "children": [
+                                {
+                                  "component": "alert-dialog-title",
+                                  "text": "Delete your account?"
+                                },
+                                {
+                                  "component": "alert-dialog-description",
+                                  "text": "This cannot be undone."
+                                },
+                                {
+                                  "component": "alert-dialog-footer",
+                                  "children": [
+                                    {
+                                      "component": "alert-dialog-cancel",
+                                      "text": "Cancel"
+                                    },
+                                    {
+                                      "component": "alert-dialog-action",
+                                      "text": "Delete account"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "example",
+                "data": {},
+                "expect": "ok"
+              }
+            ]
+          },
+          "contentHash": "c7f549ce5e950f954f0c5a99a6bd684ad802af8a68b6a23ce7f36137b759663c"
+        }
+      ],
+      "finalized": [
+        1,
+        2
+      ],
+      "convertedFrom": {
+        "screen": {
+          "id": "danger-zone",
+          "name": "Danger zone"
+        },
+        "at": "2026-12-14T10:02:11.000Z",
+        "surface": {
+          "form": "sha256:loader-json/1",
+          "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        }
+      },
+      "itemHash": "75d550b6034b4eec80d1bc020e28702c1902096f34a7335c7984ea7e447a9a7b"
+    },
+    {
+      "composition": "guide-steps",
+      "versions": [
+        {
+          "definition": {
+            "id": "guide-steps",
+            "version": 1,
+            "name": "Step-by-step guide",
+            "summary": "One guide read in order: what you need, then numbered steps, with optional facts and actions. Recipes, setup, repair, onboarding.",
+            "parameters": [],
+            "data": [
+              {
+                "name": "title",
+                "required": true,
+                "type": "string",
+                "description": "The guide's name.",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "name": "steps",
+                "required": true,
+                "type": "array",
+                "description": "Instructions, in order.",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "minItems": 1,
+                "maxItems": 20
+              },
+              {
+                "name": "summary",
+                "type": "string",
+                "description": "One sentence on what the guide produces.",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              {
+                "name": "items",
+                "type": "array",
+                "description": "Supplies or ingredients, one per entry.",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "maxItems": 40
+              },
+              {
+                "name": "itemsHeading",
+                "type": "string",
+                "description": "Heading for the items. Defaults to 'What you need'.",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              {
+                "name": "meta",
+                "type": "array",
+                "description": "Short facts such as servings or duration.",
+                "items": {
+                  "type": "object",
+                  "props": [
+                    {
+                      "name": "label",
+                      "required": true,
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    {
+                      "name": "detail",
+                      "required": true,
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  ]
+                },
+                "maxItems": 4
+              },
+              {
+                "name": "actions",
+                "type": "array",
+                "description": "Guide-level actions the host provides.",
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "start",
+                    "save"
+                  ]
+                },
+                "maxItems": 2,
+                "uniqueItems": true
+              }
+            ],
+            "inputs": [],
+            "actions": [],
+            "states": [
+              {
+                "id": "record-detail",
+                "purpose": "record-detail",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "card-header",
+                      "children": [
+                        {
+                          "component": "card-title",
+                          "text": {
+                            "$prop": "title"
+                          }
+                        },
+                        {
+                          "$if": "summary",
+                          "children": [
+                            {
+                              "component": "card-description",
+                              "text": {
+                                "$prop": "summary"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "$each": "meta",
+                          "as": "fact",
+                          "children": [
+                            {
+                              "component": "badge",
+                              "props": {
+                                "variant": "secondary"
+                              },
+                              "text": {
+                                "$concat": [
+                                  {
+                                    "$prop": "fact.label"
+                                  },
+                                  ": ",
+                                  {
+                                    "$prop": "fact.detail"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "component": "card-content",
+                      "children": [
+                        {
+                          "$if": "items",
+                          "children": [
+                            {
+                              "component": "table",
+                              "children": [
+                                {
+                                  "component": "table-caption",
+                                  "text": {
+                                    "$prop": "itemsHeading",
+                                    "default": "What you need"
+                                  }
+                                },
+                                {
+                                  "component": "table-header",
+                                  "children": [
+                                    {
+                                      "component": "table-row",
+                                      "children": [
+                                        {
+                                          "component": "table-head",
+                                          "text": "Item"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "component": "table-body",
+                                  "children": [
+                                    {
+                                      "$each": "items",
+                                      "as": "item",
+                                      "children": [
+                                        {
+                                          "component": "table-row",
+                                          "children": [
+                                            {
+                                              "component": "table-cell",
+                                              "text": {
+                                                "$prop": "item"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "component": "separator",
+                              "props": {
+                                "decorative": true,
+                                "orientation": "horizontal"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "component": "table",
+                          "children": [
+                            {
+                              "component": "table-caption",
+                              "text": "Steps, in order."
+                            },
+                            {
+                              "component": "table-header",
+                              "children": [
+                                {
+                                  "component": "table-row",
+                                  "children": [
+                                    {
+                                      "component": "table-head",
+                                      "text": "Step"
+                                    },
+                                    {
+                                      "component": "table-head",
+                                      "text": "Instruction"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "component": "table-body",
+                              "children": [
+                                {
+                                  "$each": "steps",
+                                  "as": "step",
+                                  "children": [
+                                    {
+                                      "component": "table-row",
+                                      "children": [
+                                        {
+                                          "component": "table-cell",
+                                          "text": {
+                                            "$concat": [
+                                              {
+                                                "$index": "step"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "component": "table-cell",
+                                          "text": {
+                                            "$prop": "step"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "$if": "actions",
+                      "children": [
+                        {
+                          "component": "card-footer",
+                          "children": [
+                            {
+                              "$each": "actions",
+                              "as": "action",
+                              "children": [
+                                {
+                                  "component": "button",
+                                  "id": {
+                                    "$concat": [
+                                      "guide-",
+                                      {
+                                        "$prop": "action"
+                                      }
+                                    ]
+                                  },
+                                  "props": {
+                                    "variant": {
+                                      "$case": "action",
+                                      "map": {
+                                        "start": "default",
+                                        "save": "outline"
+                                      }
+                                    }
+                                  },
+                                  "text": {
+                                    "$case": "action",
+                                    "map": {
+                                      "start": "Start",
+                                      "save": "Save guide"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "tomato-pasta",
+                "data": {
+                  "title": "Tomato pasta",
+                  "steps": [
+                    "Boil the spaghetti in salted water for 9 minutes.",
+                    "Cook the tomatoes and garlic in the olive oil until soft.",
+                    "Toss the drained pasta with the sauce and serve."
+                  ],
+                  "summary": "A weeknight pasta for two in about 30 minutes.",
+                  "items": [
+                    "200 g spaghetti",
+                    "2 tomatoes",
+                    "1 garlic clove",
+                    "1 tbsp olive oil"
+                  ],
+                  "meta": [
+                    {
+                      "label": "Servings",
+                      "detail": "2"
+                    },
+                    {
+                      "label": "Time",
+                      "detail": "30 min"
+                    }
+                  ],
+                  "actions": [
+                    "start"
+                  ]
+                },
+                "expect": "ok",
+                "title": "Tomato pasta"
+              }
+            ]
+          },
+          "contentHash": "a1a8e35391bb933e547de9e32c03efe1689c26d034e29acd3670cefb410b2882"
+        }
+      ],
+      "finalized": [],
+      "promotedFrom": {
+        "block": "guide-steps",
+        "version": 1,
+        "reference": "shadcn/ui",
+        "source": {
+          "surface": "chat.example-1",
+          "expansionDigest": "0ddba11f0ddba11f0ddba11f0ddba11f0ddba11f0ddba11f0ddba11f0ddba11f"
+        }
+      },
+      "itemHash": "afa1787406cfefe7afbe04c486a461552525609b69a6478466e430be2b6e0761"
+    }
+  ]
+}
