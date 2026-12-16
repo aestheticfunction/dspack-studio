@@ -1,0 +1,114 @@
+# Both identity scripts run again on the committed head e9925432eeab5168a2f2319d84411b1e546e26ea
+
+## identities.sh
+Wed Dec 16 03:37:41 UTC 2026
+HEAD: e9925432eeab5168a2f2319d84411b1e546e26ea  branch: claude/zen-cerf-guson4
+origin/main: b0815a4af501150509f36ed8f4028bd027f08ea9  expected: b0815a4af501150509f36ed8f4028bd027f08ea9
+main's parents: 1f44d45da86ffbfd03ed718382764ec550b4c27b 33c870b1a150ee4cc84468deffb7409e1c49fa65  (the second is the accepted A6.1 head, expected 33c870b1a150ee4cc84468deffb7409e1c49fa65)
+tree of main: 310326994ef42cd0f207b85377721283a462e774  tree of the accepted head: 310326994ef42cd0f207b85377721283a462e774
+closure commits: fce251a=fce251ae408b262defb2e461a96990e7d62529eb (parent b0815a4af501150509f36ed8f4028bd027f08ea9)  f2472f5=f2472f5d89e3cb77136b439bed1325bd1ea37158 (parent fce251ae408b262defb2e461a96990e7d62529eb)
+origin/claude/hopeful-planck-aq8byu: f2472f5d89e3cb77136b439bed1325bd1ea37158
+final review e8ee0fe: e8ee0fe02efb91eadcf4dd4b90a55e5f49604303 (parent 4055ad9bde8227445a517f566b49355b6b32ea4d); origin/claude/beautiful-hamilton-si4cqr: e8ee0fe02efb91eadcf4dd4b90a55e5f49604303
+architecture checkpoint 2e8f105: 2e8f1058e28577860e630dd525586b5612c45b41  ancestor of main: yes  ancestor of HEAD: yes
+is main an ancestor of HEAD: yes; is f2472f5: yes
+paths changed main..HEAD outside docs/: 0  (total 94)
+paths changed f2472f5..HEAD outside the A6.2 record and its evidence: 0  (total 23)
+== the original architecture record and its evidence (must be identical at 2e8f105, main, f2472f5 and HEAD) ==
+2e8f1058e28577860e630dd525586b5612c45b41: A6-ARCHITECTURE.md blob 028c15be2a45375c5e37c591ce94935d063d7c2e  a6-architecture-evidence tree f1c32a111ddc3aedf6d922b130d429d9908e98ff
+b0815a4af501150509f36ed8f4028bd027f08ea9: A6-ARCHITECTURE.md blob 028c15be2a45375c5e37c591ce94935d063d7c2e  a6-architecture-evidence tree f1c32a111ddc3aedf6d922b130d429d9908e98ff
+f2472f5: A6-ARCHITECTURE.md blob 028c15be2a45375c5e37c591ce94935d063d7c2e  a6-architecture-evidence tree f1c32a111ddc3aedf6d922b130d429d9908e98ff
+HEAD: A6-ARCHITECTURE.md blob 028c15be2a45375c5e37c591ce94935d063d7c2e  a6-architecture-evidence tree f1c32a111ddc3aedf6d922b130d429d9908e98ff
+== toolchain and runtime (unchanged files; compared with main) ==
+pnpm-lock.yaml: d9a22c165b75 same-as-main
+apps/authority/prepared-gates.lock.json: be5568f04182 same-as-main
+packages/worker-runtime/prepared-gates.lock.json: be5568f04182 same-as-main
+packages/composer-core/src/compositions/governance.ts: bea0ae6950bc same-as-main
+packages/composer-core/src/compositions/schema.ts: fc347716f154 same-as-main
+packages/composer-core/src/compositions/instantiate.ts: 08052370daac same-as-main
+apps/composer/experimental/workspace/storage.ts: 39c47079eb8d same-as-main
+apps/composer/app/project-portability.ts: e3a263df681d same-as-main
+apps/composer/app/projects.ts: ef60fb0aa43f same-as-main
+56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+apps/composer/package.json:16:    "@aestheticfunction/dspack-gen": "^0.7.1",
+apps/composer/package.json:34:    "@aestheticfunction/dspack-emit": "^0.10.0",
+apps/web/package.json:15:    "@aestheticfunction/dspack-gen": "^0.7.1",
+apps/agent/package.json:16:    "@aestheticfunction/dspack-emit": "^0.10.0",
+apps/agent/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+apps/authority/package.json:16:    "@aestheticfunction/dspack-gen": "0.7.1",
+packages/shadcn-form-renderers/package.json:24:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/composer-core/package.json:25:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/composer-core/package.json:34:    "@aestheticfunction/dspack-gen": "^0.7.1",
+packages/shadcn-renderers/package.json:28:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/block-bench/package.json:17:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/block-bench/package.json:18:    "@aestheticfunction/dspack-gen": "^0.7.1",
+packages/contracts/package.json:27:    "@aestheticfunction/dspack-emit": "^0.10.0",
+packages/worker-runtime/package.json:18:    "@aestheticfunction/dspack-gen": "0.7.1",
+647:  '@aestheticfunction/dspack-emit@0.10.0':
+651:  '@aestheticfunction/dspack-emit@0.7.0':
+660:  '@aestheticfunction/dspack-gen@0.6.0':
+665:  '@aestheticfunction/dspack-gen@0.7.1':
+2862:  '@aestheticfunction/dspack-emit@0.10.0':
+2867:  '@aestheticfunction/dspack-emit@0.7.0':
+2885:  '@aestheticfunction/dspack-gen@0.6.0(zod@4.4.3)':
+2895:  '@aestheticfunction/dspack-gen@0.7.1(zod@3.25.76)':
+2905:  '@aestheticfunction/dspack-gen@0.7.1(zod@4.4.3)':
+== main CI run 49697165826 ==
+head_sha b0815a4af501150509f36ed8f4028bd027f08ea9 event push branch main attempt 1 status completed conclusion success
+job test: success
+job protocol-p0: success
+job production-hosted-ai-off: success
+
+## preserved.sh
+Wed Dec 16 03:37:42 UTC 2026
+candidate: e9925432eeab5168a2f2319d84411b1e546e26ea   main: b0815a4af501150509f36ed8f4028bd027f08ea9
+== A6.1 closure carry-forward ==
+e8ee0fe = e8ee0fe02efb91eadcf4dd4b90a55e5f49604303; fce251a = fce251ae408b262defb2e461a96990e7d62529eb; f2472f5 = f2472f5d89e3cb77136b439bed1325bd1ea37158
+parent of fce251a: b0815a4af501150509f36ed8f4028bd027f08ea9 (main is b0815a4af501150509f36ed8f4028bd027f08ea9)
+is fce251a an ancestor of candidate: yes; f2472f5: yes
+paths in fce251a outside docs/repositioning/d1-publication/a6-1-corrections-review/: 0  inside: 56
+paths in f2472f5 outside docs/: 0  inside docs/: 15
+paths main..f2472f5: total 71, outside docs/ 0
+patch-id e8ee0fe: 1f237645fca1c3205ba58584e89a78484ff3ccef
+patch-id fce251a: 1f237645fca1c3205ba58584e89a78484ff3ccef
+== The final A6.1 review (a6-1-corrections-review) ==
+tree of docs/repositioning/d1-publication/a6-1-corrections-review at e8ee0fe: 10bc1e0aa1c13cd08054ee78ef7162fb45f56d30  tracked files: 56
+tree of docs/repositioning/d1-publication/a6-1-corrections-review at fce251a: 10bc1e0aa1c13cd08054ee78ef7162fb45f56d30  tracked files: 56
+tree of docs/repositioning/d1-publication/a6-1-corrections-review at f2472f5: 10bc1e0aa1c13cd08054ee78ef7162fb45f56d30  tracked files: 56
+tree of docs/repositioning/d1-publication/a6-1-corrections-review at HEAD: 10bc1e0aa1c13cd08054ee78ef7162fb45f56d30  tracked files: 56
+== Clean extract of the candidate, every review folder's checksums ==
+173-l1-l4-review: 13 files; no checksum file; tree identical to main
+177-178-review: 73 files; evidence/screens.sha256 16/16 (exit 0; paths from /docs/repositioning/d1-publication/177-178-review/); tree identical to main
+a1-c-a1-1-review: 43 files; evidence/SHA256SUMS 41/41 (exit 0; paths from /docs/repositioning/d1-publication/a1-c-a1-1-review/); tree identical to main
+a1-c-a1-2-review: 53 files; evidence/SHA256SUMS 51/51 (exit 0; paths from /docs/repositioning/d1-publication/a1-c-a1-2-review/); tree identical to main
+a1-review: 43 files; evidence/SHA256SUMS 41/41 (exit 0; paths from /docs/repositioning/d1-publication/a1-review/); tree identical to main
+a3-corrections-review: 18 files; evidence/SHA256SUMS 16/16 (exit 0; paths from /docs/repositioning/d1-publication/a3-corrections-review/evidence/); tree identical to main
+a3-review: 34 files; evidence/SHA256SUMS 32/32 (exit 0; paths from /docs/repositioning/d1-publication/a3-review/evidence/); tree identical to main
+a4-corrections-review: 68 files; evidence/SHA256SUMS 66/66 (exit 0; paths from /docs/repositioning/d1-publication/a4-corrections-review/evidence/); tree identical to main
+a4-review: 46 files; evidence/SHA256SUMS 44/44 (exit 0; paths from /docs/repositioning/d1-publication/a4-review/evidence/); tree identical to main
+a4-sf1-review: 49 files; evidence/SHA256SUMS 47/47 (exit 0; paths from /docs/repositioning/d1-publication/a4-sf1-review/evidence/); tree identical to main
+a5-corrections-review: 105 files; SHA256SUMS 104/104 (exit 0; paths from /docs/repositioning/d1-publication/a5-corrections-review/); tree identical to main
+a5-n1-review: 53 files; SHA256SUMS 52/52 (exit 0; paths from /docs/repositioning/d1-publication/a5-n1-review/); tree identical to main
+a5-review: 126 files; SHA256SUMS 125/125 (exit 0; paths from /docs/repositioning/d1-publication/a5-review/); tree identical to main
+a6-1-corrections-review: 56 files; SHA256SUMS 55/55 (exit 0; paths from /docs/repositioning/d1-publication/a6-1-corrections-review/); tree differs from main (absent-at-main)
+a6-1-review: 95 files; SHA256SUMS 94/94 (exit 0; paths from /docs/repositioning/d1-publication/a6-1-review/); tree identical to main
+a6a-corrections-review: 87 files; SHA256SUMS 86/86 (exit 0; paths from /docs/repositioning/d1-publication/a6a-corrections-review/); tree identical to main
+a6a-review: 103 files; SHA256SUMS 102/102 (exit 0; paths from /docs/repositioning/d1-publication/a6a-review/); tree identical to main
+d11a-review: 42 files; no checksum file; tree identical to main
+d11b-review: 24 files; no checksum file; tree identical to main
+d12-review: 18 files; no checksum file; tree identical to main
+d13a-remediation-review: 19 files; no checksum file; tree identical to main
+d13a-review: 21 files; no checksum file; tree identical to main
+f2-composer-acceptance-review: 131 files; evidence/SHA256SUMS 129/129 (exit 0; paths from /docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence/); tree identical to main
+f2-emitter-rc-review: 37 files; evidence/SHA256SUMS 36/36 (exit 0; paths from /docs/repositioning/d1-publication/f2-emitter-rc-review/); tree identical to main
+f2-g1-generator-review: 52 files; evidence/SHA256SUMS 50/50 (exit 0; paths from /docs/repositioning/d1-publication/f2-g1-generator-review/evidence/); tree identical to main
+f2-s1-review: 40 files; evidence/SHA256SUMS 38/38 (exit 0; paths from /docs/repositioning/d1-publication/f2-s1-review/evidence/); tree identical to main
+v1-v3-review: 28 files; no checksum file; tree identical to main
+v4-review: 34 files; no checksum file; tree identical to main
+v41-c5-review: 83 files; no checksum file; tree identical to main
+v5-final-review: 52 files; evidence/SHA256SUMS 49/49 (exit 0; paths from /docs/repositioning/d1-publication/v5-final-review/); tree identical to main
+v5-review: 187 files; no checksum file; tree identical to main
+v6-c1-review: 22 files; evidence/SHA256SUMS 20/20 (exit 0; paths from /docs/repositioning/d1-publication/v6-c1-review/); tree identical to main
+v6-final-review: 93 files; evidence/SHA256SUMS 91/91 (exit 0; paths from /docs/repositioning/d1-publication/v6-final-review/); tree identical to main
+v6b-m1-review: 30 files; evidence/SHA256SUMS 28/28 (exit 0; paths from /docs/repositioning/d1-publication/v6b-m1-review/); tree identical to main
+v6b-review: 99 files; evidence/SHA256SUMS 96/96 (exit 0; paths from /docs/repositioning/d1-publication/v6b-review/); tree identical to main
+review folders: 35; checksum files: 25
