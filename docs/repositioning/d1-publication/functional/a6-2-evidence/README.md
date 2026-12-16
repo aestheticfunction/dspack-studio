@@ -1,0 +1,60 @@
+# A6.2 portable file contract: implementation evidence
+
+Supporting evidence for [../A6.2.md](../A6.2.md). The implementation itself is under
+`apps/composer/experimental/portability/` (seven modules, eight test files, a test helper and five fixtures). Both
+architecture records and their evidence ([../a6-architecture-evidence/](../a6-architecture-evidence/),
+[../a6-2-architecture-evidence/](../a6-2-architecture-evidence/)) are unchanged. Checksums: [SHA256SUMS](SHA256SUMS)
+(every file in this folder except itself; verify from this folder with `sha256sum -c SHA256SUMS`).
+
+Scratch paths in the outputs (`/tmp/claude-0/…`) are where the commands ran; nothing under them is evidence by itself.
+
+## Identity
+
+| File | What it is |
+|---|---|
+| [identity/identities.sh](identity/identities.sh) | The baseline identities, read-only: `main`, the accepted A6.1 head, the closure commits, the final review, both architecture checkpoints, the unchanged architecture records and evidence, the protected files against `main`, the paths changed outside `docs/` and the new directory, the toolchain, the runtime, main CI |
+| [identity/identities-at-start.txt](identity/identities-at-start.txt) | Its output at `0268b9b`, before any A6.2 commit |
+| [identity/preserved-at-start.txt](identity/preserved-at-start.txt) | The preserved reviews at the start: 35 review folders, 25 checksum files, all OK; the final A6.1 review 56 files, 55 of 55 |
+| [identity/production.sh](identity/production.sh), [identity/production-at-start.txt](identity/production-at-start.txt) | The production deployment and version, read-only through the Cloudflare API |
+| `identity/*-at-final-head.txt` | The same, run again on the committed record (added by the commit that follows it) |
+
+## Failing first, then passing
+
+| File | What it is |
+|---|---|
+| [failing-first/tests-against-stubs.txt](failing-first/tests-against-stubs.txt) | Every test against the declared stubs (`fe24277`): 238 tests, 220 failed, 18 passed, 0 skipped, each with its status and the first line of its failure |
+| [passing/tests-after-implementation.txt](passing/tests-after-implementation.txt) | The same against the implementation (`02dbf8f`): 240 of 240 |
+| [passing/test-changes-since-failing-first.diff](passing/test-changes-since-failing-first.diff) | Every change to a test file between the two: two characterizations added, the test helper's copy fix, the isolation search reading code only |
+
+## Vectors in a browser, and a second implementation
+
+| File | What it is |
+|---|---|
+| [browser/vectors-in-chromium.mjs](browser/vectors-in-chromium.mjs) | Transpiles `hash.ts` with the repository's TypeScript and runs it in Chromium through Playwright on a routed `https` origin (WebCrypto needs a secure context): every vector, every fixture hash, the numeric and string edge cases. Run from the repository root with `node <path>`; `CHROMIUM_PATH` overrides the browser |
+| [browser/vectors-in-chromium.output.txt](browser/vectors-in-chromium.output.txt) | Chromium 158.0.8127.88: 58 checks, 0 failed; 19 fixture hashes recomputed in the browser |
+| [cross-check/independent-python.sh](cross-check/independent-python.sh) | The architecture's unedited Python implementation (`verify.py`) over the 17 vectors, this implementation's four committed sections and the architecture's two complete files |
+| [cross-check/independent-python.output.txt](cross-check/independent-python.output.txt) | 17 of 17 vectors; 10 of 10, 6 of 6, 3 of 3 and 0 of 0 section hashes; 10 of 10 and 6 of 6 for the complete files |
+
+Firefox and Safari were not exercised: unverified, an A8 obligation.
+
+## Isolation
+
+| File | What it is |
+|---|---|
+| [isolation/compare-artifacts.py](isolation/compare-artifacts.py) | Compares one build output of `main` with the candidate's, normalising only named per-build values and reporting each normalisation separately |
+| [isolation/default-artifact-comparison.txt](isolation/default-artifact-comparison.txt) | The default artifact: both builds' `check-default-artifact` (30 files clean of 123 markers); 30 files, 27 byte-identical, 3 equal after the build id and render key; the same webpack runtime `webpack-b009adc2ee9eca3e.js` |
+| [isolation/experimental-and-local.txt](isolation/experimental-and-local.txt) | The experimental and local-only artifacts against `main`'s, and `check-experimental-deploy` with and without `--local-artifact` |
+| [isolation/scan-new-markers.mjs](isolation/scan-new-markers.mjs), [isolation/new-markers.txt](isolation/new-markers.txt) | The new modules' markers in none of the six outputs, after a positive control that finds them in each minified module |
+
+## Regression
+
+| File | What it is |
+|---|---|
+| [regression/unit-and-typecheck.txt](regression/unit-and-typecheck.txt) | `pnpm test` per package, the A6.2 files inside it, `pnpm -r typecheck`, and two more runs of the A6.2 suite |
+| [regression/browser-local.txt](regression/browser-local.txt) | The local browser suites: the first attempt that failed at browser launch (preserved), the wrapper, smoke and product 131 passed, the selected experimental specs 139 passed |
+| `ci/` | The pull request's exact-head CI, read from its logs (added once the run has finished) |
+
+## Skills
+
+[skills/revisions.md](skills/revisions.md): the gstack, pstack and tstack revisions and files read as text, what each
+contributed, and where the owner's instruction governs instead.
