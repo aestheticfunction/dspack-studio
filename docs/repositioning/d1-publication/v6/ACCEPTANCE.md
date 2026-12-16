@@ -1000,3 +1000,63 @@ its tree (`4e29e971`) equals the accepted head's.
 **Next: A6 proper,** which begins with a separate, read-only architectural reconciliation under its own authorization.
 Nothing in it has started; no experimental activation, hosted AI, authority provisioning, package publication or paid
 inference.
+
+## 24. A6.1 accepted, integrated and closed
+
+After A6a's closure, A6's read-only architectural reconciliation (`2e8f105`) proposed three increments. The owner
+adopted its direction and decisions A6-D1 to A6-D19, with qualifications, and authorized A6.1 alone: foundations,
+truthful and safe states that exist today ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md);
+[../functional/A6.1.md](../functional/A6.1.md)). Its independent review (`4055ad9`) required targeted revisions: F-1,
+the duplicate write of a finalized version this build cannot open (blocking), S-1, the registry helper's result for a
+write it cannot confirm, and S-2, an unsupported attribution of a CI failure. The owner authorized those three alone.
+The final targeted review (`e8ee0fe`, ACCEPT, no blocking or should-fix finding) accepted them, and with them A6.1.
+
+**Before merging:** #193 was still at the accepted head `33c870b1a150ee4cc84468deffb7409e1c49fa65`, its base `main` at
+`1f44d45`, mergeable and clean, with no reviews or review threads. Exact-head CI (run 49664553880) failed three
+experimental tests on its first attempt and passed on its second; protocol P0 "baseline unchanged";
+`production-hosted-ai-off` skipped there, as on every pull request. No file outside `docs/` changed after `5cb1ddb`, and
+nothing in the diff touches `packages/`, the lockfile, a workspace manifest, a workflow, the authority, the runner, the
+protocol baselines or the performance thresholds. The final review's 56 files and 55 checksums verify; the original
+review is byte-identical to `4055ad9` (95 files, 94 checksums), and every earlier review is unchanged.
+
+**The merge.** aestheticfunction/dspack-studio#193 was marked ready and merged by merge commit
+`b0815a4af501150509f36ed8f4028bd027f08ea9`, pinned to the accepted head; its parents are `1f44d45` and `33c870b`, and
+its tree (`31032699`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a6-1-evidence/closure/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 49697165826) | Passed `test`, `protocol-p0`, `production-hosted-ai-off` and the Workers Builds check. Unit tests: composer-core 1,104, Composer 1,611, authority 421 (3 skipped); typecheck passed; the prepared gates match their lock; the independent agent 190 of 190. Browser suites: web 109 (4 skipped), smoke and product 131, agent mode 90, experimental 946 (5 skipped) with A6.1's spec, local-only 59, against the real agent 10. None failed or flaky. Default artifact clean of 123 markers; experimental and local-only isolation hold. Protocol P0: "baseline unchanged", its fail counts the recorded upstream conformance rows; the S3 validators pass. Strip 1.07, Overview 1.61, inside the watch range; nothing recalibrated |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `095857fd`, and deployment `02187a2f` serves it at 100%, with bindings and settings identical to `ce724afc`'s |
+| Default artifact | **Unchanged in content.** Production serves the merged tree's default build, every file name as at A6a's closure; its pages equal the local build's apart from build-dependent values and the edge's analytics beacon. No A6.1 wording, writer or registry helper, and no experimental, A5 or local-runner marker in anything production serves; the scan is clean of all 123 markers |
+| A6.1 in production | **Not present and not exercised.** A6.1 is experimental only; its acceptance rests on the experimental artifact, its CI and the two independent reviews |
+| Production smoke | 31 of 32, the one failure environmental: the proxy refuses Cloudflare's analytics beacon |
+| Production rendering | 54 of 54 |
+| A6a's default build | A6a's default spec against the live site, 11 of 11 |
+| Hosted AI | Off: `production-hosted-ai-off` ran and passed on `main`, `HOSTED_AI` is `off`, `/api/models` offers only `scripted`, and `/api/propose` is refused before any provider call |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+
+**Recorded at the owner's direction:**
+
+1. **A6.1 is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.33) and in
+   A6.1.md section 17. Its experimental functionality is implemented and independently accepted, and not activated in
+   production. A6.2 and A6.3 have not begun.
+2. **The final review is preserved unedited** under `../a6-1-corrections-review/`, its tree and 55 checksums verified;
+   the earlier reviews remain byte-identical.
+3. **The dispositions:** F-1, S-1 and S-2 accepted as corrected; the S-1 prerequisite for A6.3 mandatory (an unconfirmed
+   registry commit never directly authorizes deletion of staged project content); the two optional mutation-coverage
+   gaps recorded and deferred, with the accepted tests unchanged.
+4. **The CI history is kept in full**, including the two failed first attempts (A6.1.md section 17.6; the logs in
+   `../a6-1-corrections-review/ci/`). None of the four failures has an established cause; two match the signature of an
+   inherited disclosure race, and the eligible Sample card missing from Agents at A2UI 1.0 has been seen twice.
+5. **A pre-Pilot A reliability checkpoint is recorded, not authorized:** CI failure-artifact collection; the intermittent
+   Sample Agents presentation at A2UI 1.0; the inherited disclosure test race; the unexplained stage-height failure; the
+   two optional F-1 coverage gaps.
+6. **Carried, unchanged:** the six before-A6.2 decisions and the six before-A6.3 checkpoints; R9 before P4 and external
+   consumption; the native shadcn/ui typed-input and table-text decisions; P3 and P5; PROJECT-AGENTS P3 and P4; C5c;
+   O6/A8's accessibility and real-device obligations; every retained A6.1 finding; the Overview performance watch.
+
+**Next: A6.2,** which requires a separate product-owner decision checkpoint and then its own implementation
+authorization. Nothing in it has started; no experimental activation, hosted AI, authority provisioning, package
+publication or paid inference.

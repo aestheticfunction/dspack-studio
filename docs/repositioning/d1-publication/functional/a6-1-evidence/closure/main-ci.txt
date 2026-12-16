@@ -1,0 +1,91 @@
+# A6.1 closure: main CI on the merge, read from its job logs
+
+Run 49697165826, push to main, head b0815a4af501150509f36ed8f4028bd027f08ea9 (#193's merge): completed success.
+Every job checked out b0815a4 itself (no merge ref on a push). Logs fetched through the REST API; timestamps and colour
+codes removed. The run was not repeated. Artifacts: 0 (none is uploaded on success).
+
+| Job | Started | Completed | Conclusion |
+|---|---|---|---|
+| test (153085209331) | 01:56:59Z | 02:49:56Z | success: 29 steps success, 1 skipped ("Upload Playwright report on failure") |
+| protocol-p0 (153085209805) | 01:56:59Z | 02:00:49Z | success |
+| production-hosted-ai-off (153085210045) | 01:57:00Z | 02:06:59Z | success (ran on main) |
+| Workers Builds: dspack-studio-composer | | | success: build f8797ade, version 095857fd |
+
+## test
+Unit tests (vitest, per package):
+  packages/a2ui-versions test:       Tests  2 passed (2)
+  packages/contracts test:       Tests  2 passed (2)
+  packages/agui-bridge test:       Tests  10 passed (10)
+  packages/a2ui-ingest test:       Tests  24 passed (24)
+  packages/composer-core test:       Tests  1104 passed (1104)
+  packages/replay test:       Tests  25 passed (25)
+  packages/wireframe-renderers test:       Tests  11 passed (11)
+  packages/shadcn-renderers test:       Tests  107 passed (107)
+  packages/worker-runtime test:       Tests  19 passed (19)
+  packages/block-bench test:       Tests  305 passed (305)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  packages/scenarios test:       Tests  5 passed (5)
+  packages/shadcn-form-renderers test:       Tests  37 passed (37)
+  apps/composer-runner test:       Tests  35 passed (35)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:       Tests  1611 passed (1611)
+  S3_INTEROP=1 authority test/s3-interop.test.ts:  Tests  4 passed (4)
+Typecheck: 18 packages Done (pnpm -r typecheck)
+Prepared gates: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+S3 interop: independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+
+Browser suites (Playwright; the step order of the workflow):
+  web (playwright test):                          4 skipped; 109 passed (1.6m);
+  composer smoke and product (smoke config):      131 passed (2.1m)
+  composer agent mode (agent config):             90 passed (3.2m)
+  composer experimental (both A2UI versions):     5 skipped; 946 passed (30.2m);
+  composer local-only (local config):             59 passed (3.8m)
+  composer against the real local agent:          10 passed (1.0m)
+Lines reporting failed, flaky or did-not-run tests: 0
+
+Isolation:
+  check-default-artifact: 30 files clean of 123 markers
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+Performance (V5 budget, the experimental suite):
+  V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":66.20000000006985,"overview":397.69999999995343},"20":{"strip":70.54999999993015,"overview":639.0500000000466}},"ratio":{"strip":1.0657099697863401,"overview":1.606864470706868}}
+  Strip ratio 1.0657 (limit 1.35); Overview ratio 1.6069 (limit 2.1; watch range 1.40 to 1.70, inside it).
+  Thresholds and the watch are unchanged; nothing recalibrated.
+
+## protocol-p0
+  catalog-schema: controls ok; n/a 2, pass 2
+  spec-runner: controls ok; fail 65, pass 80
+  python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+  web-core: controls ok; pass 59
+  dart-a2ui-lint: controls ok; pass 6
+  mcp-transport: controls ok; pass 48
+  A2UI P0 conformance at upstream 36725eee042d
+    catalog-schema: controls ok; conformance: pass 2, n/a 2
+    spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+    python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+    web-core: controls ok; conformance: pass 59
+    dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+    mcp-transport: controls ok; conformance: pass 48
+  since the historical baseline baseline.json: 99 rows changed
+  since the historical baseline baseline.p1a.json: 64 rows changed
+  since the historical baseline baseline.p1b.json: 34 rows changed
+  baseline unchanged
+  S3 interop validators (docs/repositioning/s3/interop/validate/run.sh):
+  s3-mcp: controls ok; n/a 1, pass 146
+  s3-a2ui: controls ok; pass 166
+  s3-agui: controls ok; pass 128
+  s3-mcp: controls ok (5); n/a 1, pass 146
+  s3-a2ui: controls ok (10); pass 166
+  s3-agui: controls ok (5); pass 128
+
+## production-hosted-ai-off (ran on main)
+  Step "Hosted generation stays off while Workers Builds deploys this merge (public API, 10 minutes)": 01:57:23Z to 02:06:56Z,
+  spanning deployment 02187a2f at 01:58:43Z; node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600
+  Rounds: 20 of GET /api/models -> ["scripted"] and 20 of POST /api/propose -> 503 "unavailable" (refused before any provider call); not ok lines: 0
+  Hosted generation is off.
+
+## Against the exact head's passing attempt (run 49664553880, attempt 2)
+  The same totals: Composer 1,611, composer-core 1,104, authority 421 (3 skipped), web 109 (4 skipped), smoke and
+  product 131, agent 90, experimental 946 (5 skipped), local-only 59, real agent 10; 190/190; 30 files clean of 123
+  markers; baseline unchanged; S3 146 (1 n/a) / 166 / 128. Strip 1.08 and Overview 1.58 there; 1.07 and 1.61 here.

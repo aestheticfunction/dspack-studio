@@ -1,0 +1,45 @@
+# A6.1 closure: Cloudflare, read-only (GET requests through this session's proxy; nothing changed)
+
+## Before the merge (2026-12-16T01:56:35Z)
+00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50 2026-12-15T14:35:12.986175Z [('ce724afc-43b9-4232-aea2-70d40c3381de', 100)]
+
+## Workers Builds check on b0815a4 (the merge)
+Workers Builds: dspack-studio-composer: completed success; build f8797ade-573d-4f17-861f-32823dfb149d; version 095857fd-06f3-411c-b9b1-7842ee16b8c4
+
+## Snapshot after the merge, 2026-12-16T01:59:11Z
+
+## Deployments (newest first)
+02187a2f-5587-4c74-b118-1d7619f5391c 2026-12-16T01:58:43.209068Z wrangler {"workers/triggered_by": "deployment"} [('095857fd-06f3-411c-b9b1-7842ee16b8c4', 100)]
+00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50 2026-12-15T14:35:12.986175Z wrangler {"workers/triggered_by": "deployment"} [('ce724afc-43b9-4232-aea2-70d40c3381de', 100)]
+3b60f0df-8f87-44b7-95b1-d4aecf054729 2026-12-15T00:48:05.443363Z wrangler {"workers/triggered_by": "deployment"} [('a38036ec-e614-4eee-92a1-bdfeaf368e1f', 100)]
+c55b9003-ab9d-467c-a284-9221e3979938 2026-12-14T05:01:56.272541Z wrangler {"workers/triggered_by": "deployment"} [('72489375-ccf6-46e2-9c5f-2ccf7965f017', 100)]
+
+## Deployed version against the previous one
+095857fd-06f3-411c-b9b1-7842ee16b8c4 2026-12-16T01:58:42.882886Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
+ce724afc-43b9-4232-aea2-70d40c3381de 2026-12-15T14:35:12.202632Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
+
+## Recent versions (uploads)
+095857fd 2026-12-16T01:58:42.882886Z {"workers/triggered_by": "version_upload"}
+2c090e4f 2026-12-16T01:12:49.409085Z {"workers/alias": "claude-beautiful-hamilton-si4cqr", "workers/triggered_by": "version_upload"}
+af18d9c0 2026-12-15T22:37:03.99841Z {"workers/alias": "claude-hopeful-planck-aq8byu", "workers/triggered_by": "version_upload"}
+32ec5224 2026-12-15T22:05:56.063541Z {"workers/alias": "claude-hopeful-planck-aq8byu", "workers/triggered_by": "version_upload"}
+e9573bd2 2026-12-15T21:58:57.132705Z {"workers/alias": "claude-hopeful-planck-aq8byu", "workers/triggered_by": "version_upload"}
+e1b344ac 2026-12-15T21:52:43.837433Z {"workers/alias": "claude-hopeful-planck-aq8byu", "workers/triggered_by": "version_upload"}
+b48b9444 2026-12-15T20:36:06.51395Z {"workers/alias": "claude-beautiful-hamilton-si4cqr", "workers/triggered_by": "version_upload"}
+b5d09c15 2026-12-15T18:21:53.484168Z {"workers/alias": "claude-hopeful-planck-aq8byu", "workers/triggered_by": "version_upload"}
+
+## Authority resources
+D1 databases: []
+Durable Object namespaces: [('af-site_P5Accounting', 'af-site')]
+Worker scripts: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+Custom domains: [('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('composer.aesthetic-function.com', 'dspack-studio-composer'), ('regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('www.aesthetic-function.com', 'af-site'), ('www.regularsuperhero.com', 'regular-superhero')]
+Worker routes on the aesthetic-function.com zone: []
+
+Reading: the existing integration (Workers Builds on main) uploaded 095857fd from the merge and deployment 02187a2f
+serves it at 100% from 01:58:43Z, about two minutes after the merge. No deployment was made by hand and no setting was
+changed. Its bindings (HOSTED_AI and BETA_OPERATOR_LOG "off", AI, ASSETS, PROPOSE_RATE_LIMIT), compatibility date
+and flags and handlers are identical to ce724afc's. The branch uploads (aliases claude-hopeful-planck-aq8byu and
+claude-beautiful-hamilton-si4cqr) are preview versions; none is deployed.
+Authority: no D1 database; the only Durable Object namespace is af-site's; no Worker routes on the zone;
+composer.aesthetic-function.com is a custom domain of dspack-studio-composer alone; no authority script exists.
+The experimental deploy workflow (deploy-composer-experimental.yml) last ran on 2026-10-18 (workflow_dispatch); it did not run.

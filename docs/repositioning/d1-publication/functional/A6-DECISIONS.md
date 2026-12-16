@@ -119,3 +119,19 @@ recovery when the state remains unreadable.
 The six before-A6.2 and six before-A6.3 checkpoints of section 4 otherwise stand as written. No later checkpoint is
 authorized for implementation, and every exclusion of section 5, accessibility obligation and performance watch remains
 in force. The next independent review verifies F-1, S-1, S-2 and their immediate regression boundary only.
+
+## 7. A6.1 accepted and closed
+
+The product owner accepted the final targeted independent review
+([../a6-1-corrections-review/REVIEW.md](../a6-1-corrections-review/REVIEW.md), `e8ee0fe`, ACCEPT) and authorized the
+merge of #193 at its accepted head, its verification and A6.1's documentation-only closure. A6.1 merged as `b0815a4` and
+is closed ([A6.1.md](A6.1.md), section 17). Sections 1 to 6 stand as written.
+
+| | Decision |
+|---|---|
+| F-1 | Accepted. Serialized-content comparison is accepted within the existing storage representation; no canonical hashing or historical repair is authorized |
+| S-1 | Accepted. The A6.3 qualification of section 6 remains mandatory |
+| S-2 | Accepted. The V6d failure's cause remains unestablished |
+| Optional findings | The two unit-test mutation-coverage gaps (T-1, T-2) are recorded and deferred; the accepted tests are not modified to close them |
+| CI reliability | The failed CI attempts are recorded in full ([A6.1.md](A6.1.md), section 17.6). A **pre-Pilot A reliability checkpoint** is recorded, not authorized: CI failure-artifact collection and retained screenshots and traces; the intermittent Sample Agents presentation at A2UI 1.0; the inherited disclosure test race; the unexplained stage-height failure; the two optional F-1 coverage gaps. No functional milestone is introduced and the CI workflow is not changed |
+| Not authorized | A6.2 and A6.3. **A6.2 requires a separate product-owner decision checkpoint** on section 4's six before-A6.2 questions, and then its own implementation authorization. Section 4's six before-A6.3 checkpoints, with section 6's qualification, and section 5's exclusions are carried unchanged |
