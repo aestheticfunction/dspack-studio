@@ -1,0 +1,46 @@
+Tue Dec 15 13:33:35 UTC 2026
+== The original review (a6a-review), preserved as fdfaaa9 ==
+fdfaaa9 = fdfaaa944eb69d0635a89bbb0db210e66ede7694; parent 3195e62f5a4ccbb76986e812800407579756cca3 (the previous candidate is 3195e62f5a4ccbb76986e812800407579756cca3)
+paths in fdfaaa9: 103; outside docs/repositioning/d1-publication/a6a-review/: 0
+patch-id e85a527: 5f9e9b33bcfaf82d79c9aedb01f5e8cfd167e69d
+patch-id fdfaaa9: 5f9e9b33bcfaf82d79c9aedb01f5e8cfd167e69d
+tree of docs/repositioning/d1-publication/a6a-review at e85a527: 81affcbca74545b834644bf1e3852152c4670634  files tracked: 103
+tree of docs/repositioning/d1-publication/a6a-review at fdfaaa9: 81affcbca74545b834644bf1e3852152c4670634  files tracked: 103
+tree of docs/repositioning/d1-publication/a6a-review at 88f686e: 81affcbca74545b834644bf1e3852152c4670634  files tracked: 103
+REVIEW.md sha256 at e85a527: b86b9a1e2bb85109  at candidate: b86b9a1e2bb85109
+clean extract of fdfaaa9: 103 files; checksum entries 102; OK 102; sha256sum -c exit 0; files not listed: 0
+clean extract of 88f686e: 103 files; checksum entries 102; OK 102; sha256sum -c exit 0; files not listed: 0
+== Clean extract of the candidate, every review folder: tree against 3195e62, and its checksums ==
+173-l1-l4-review: 13 files; no checksum file; tree identical to 3195e62
+177-178-review: 73 files; evidence/screens.sha256 16/16 (exit 0; paths from /docs/repositioning/d1-publication/177-178-review/); tree identical to 3195e62
+a1-c-a1-1-review: 43 files; evidence/SHA256SUMS 41/41 (exit 0; paths from /docs/repositioning/d1-publication/a1-c-a1-1-review/); tree identical to 3195e62
+a1-c-a1-2-review: 53 files; evidence/SHA256SUMS 51/51 (exit 0; paths from /docs/repositioning/d1-publication/a1-c-a1-2-review/); tree identical to 3195e62
+a1-review: 43 files; evidence/SHA256SUMS 41/41 (exit 0; paths from /docs/repositioning/d1-publication/a1-review/); tree identical to 3195e62
+a3-corrections-review: 18 files; evidence/SHA256SUMS 16/16 (exit 0; paths from /docs/repositioning/d1-publication/a3-corrections-review/evidence/); tree identical to 3195e62
+a3-review: 34 files; evidence/SHA256SUMS 32/32 (exit 0; paths from /docs/repositioning/d1-publication/a3-review/evidence/); tree identical to 3195e62
+a4-corrections-review: 68 files; evidence/SHA256SUMS 66/66 (exit 0; paths from /docs/repositioning/d1-publication/a4-corrections-review/evidence/); tree identical to 3195e62
+a4-review: 46 files; evidence/SHA256SUMS 44/44 (exit 0; paths from /docs/repositioning/d1-publication/a4-review/evidence/); tree identical to 3195e62
+a4-sf1-review: 49 files; evidence/SHA256SUMS 47/47 (exit 0; paths from /docs/repositioning/d1-publication/a4-sf1-review/evidence/); tree identical to 3195e62
+a5-corrections-review: 105 files; SHA256SUMS 104/104 (exit 0; paths from /docs/repositioning/d1-publication/a5-corrections-review/); tree identical to 3195e62
+a5-n1-review: 53 files; SHA256SUMS 52/52 (exit 0; paths from /docs/repositioning/d1-publication/a5-n1-review/); tree identical to 3195e62
+a5-review: 126 files; SHA256SUMS 125/125 (exit 0; paths from /docs/repositioning/d1-publication/a5-review/); tree identical to 3195e62
+a6a-review: 103 files; SHA256SUMS 102/102 (exit 0; paths from /docs/repositioning/d1-publication/a6a-review/); not at 3195e62 (new)
+d11a-review: 42 files; no checksum file; tree identical to 3195e62
+d11b-review: 24 files; no checksum file; tree identical to 3195e62
+d12-review: 18 files; no checksum file; tree identical to 3195e62
+d13a-remediation-review: 19 files; no checksum file; tree identical to 3195e62
+d13a-review: 21 files; no checksum file; tree identical to 3195e62
+f2-composer-acceptance-review: 131 files; evidence/SHA256SUMS 129/129 (exit 0; paths from /docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence/); tree identical to 3195e62
+f2-emitter-rc-review: 37 files; evidence/SHA256SUMS 36/36 (exit 0; paths from /docs/repositioning/d1-publication/f2-emitter-rc-review/); tree identical to 3195e62
+f2-g1-generator-review: 52 files; evidence/SHA256SUMS 50/50 (exit 0; paths from /docs/repositioning/d1-publication/f2-g1-generator-review/evidence/); tree identical to 3195e62
+f2-s1-review: 40 files; evidence/SHA256SUMS 38/38 (exit 0; paths from /docs/repositioning/d1-publication/f2-s1-review/evidence/); tree identical to 3195e62
+v1-v3-review: 28 files; no checksum file; tree identical to 3195e62
+v4-review: 34 files; no checksum file; tree identical to 3195e62
+v41-c5-review: 83 files; no checksum file; tree identical to 3195e62
+v5-final-review: 52 files; evidence/SHA256SUMS 49/49 (exit 0; paths from /docs/repositioning/d1-publication/v5-final-review/); tree identical to 3195e62
+v5-review: 187 files; no checksum file; tree identical to 3195e62
+v6-c1-review: 22 files; evidence/SHA256SUMS 20/20 (exit 0; paths from /docs/repositioning/d1-publication/v6-c1-review/); tree identical to 3195e62
+v6-final-review: 93 files; evidence/SHA256SUMS 91/91 (exit 0; paths from /docs/repositioning/d1-publication/v6-final-review/); tree identical to 3195e62
+v6b-m1-review: 30 files; evidence/SHA256SUMS 28/28 (exit 0; paths from /docs/repositioning/d1-publication/v6b-m1-review/); tree identical to 3195e62
+v6b-review: 99 files; evidence/SHA256SUMS 96/96 (exit 0; paths from /docs/repositioning/d1-publication/v6b-review/); tree identical to 3195e62
+review folders: 32; tree-identical to 3195e62: 31; checksum files: 22

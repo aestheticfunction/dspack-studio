@@ -1,0 +1,102 @@
+Exact-head CI, run 49613225213 (pull_request, PR #193, head 0fe84d925a773d9e2fe363e555e568c68ad361d2): extract of the job logs
+read through the GitHub REST API on 2026-12-15. Full logs, timestamps and colour codes removed: run-49613225213-test.txt
+and run-49613225213-protocol-p0.txt in this folder. Line numbers below are those files' lines.
+
+== run and jobs (API: actions/runs/49613225213 and its jobs)
+conclusion: success; event: pull_request; head_sha 0fe84d925a773d9e2fe363e555e568c68ad361d2
+job test (152787976364): success; every step success except 'Upload Playwright report on failure' (skipped)
+job protocol-p0 (152787975752): success
+job production-hosted-ai-off: SKIPPED (runs on main only): not a pass
+check-runs on the head: Workers Builds dspack-studio-composer success; test success; protocol-p0 success; production-hosted-ai-off skipped
+
+== the commit CI tested
+96:[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +be4a833d845a8368fe935e9fb5fca70d384a6caf:refs/remotes/pull/193/merge
+105:[command]/usr/bin/git checkout --progress --force refs/remotes/pull/193/merge
+153:Note: switching to 'refs/remotes/pull/193/merge'.
+170:HEAD is now at be4a833 Merge 0fe84d925a773d9e2fe363e555e568c68ad361d2 into 1f44d45da86ffbfd03ed718382764ec550b4c27b
+be4a833d845a8368fe935e9fb5fca70d384a6caf: parents 1f44d45da86ffbfd03ed718382764ec550b4c27b (main) and 0fe84d925a773d9e2fe363e555e568c68ad361d2 (candidate);
+its tree 3e41fd99699fda9d49856f80c288b00fa05bc221 equals the candidate's tree (main is the merge base), verified locally after fetching refs/pull/193/merge.
+
+== unit tests
+447:packages/a2ui-versions test:       Tests  2 passed (2)
+468:packages/contracts test:       Tests  2 passed (2)
+479:packages/agui-bridge test:       Tests  10 passed (10)
+489:packages/a2ui-ingest test:       Tests  24 passed (24)
+594:packages/composer-core test:       Tests  1104 passed (1104)
+620:packages/replay test:       Tests  25 passed (25)
+641:packages/wireframe-renderers test:       Tests  11 passed (11)
+669:packages/shadcn-renderers test:       Tests  107 passed (107)
+1210:packages/worker-runtime test:       Tests  19 passed (19)
+1290:packages/block-bench test:       Tests  305 passed (305)
+1402:apps/authority test:       Tests  421 passed | 3 skipped (424)
+1414:packages/scenarios test:       Tests  5 passed (5)
+1431:packages/shadcn-form-renderers test:       Tests  37 passed (37)
+1444:apps/composer-runner test:       Tests  35 passed (35)
+1459:apps/web test:       Tests  6 passed (6)
+1504:apps/agent test:       Tests  66 passed (66)
+1827:apps/composer test:       Tests  1595 passed (1595)
+
+== typecheck
+packages and apps reporting typecheck lines: 18
+1831:##[group]Run pnpm -r typecheck
+
+== S3 interop
+2294:independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+
+== browser suites
+2302:##[group]Run pnpm exec playwright test
+2309:Running 113 tests using 1 worker
+2312:  4 skipped
+2313:  109 passed (1.6m)
+2367:##[group]Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+2374:Running 131 tests using 2 workers
+2377:  131 passed (2.0m)
+2378:##[group]Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+2385:Running 90 tests using 1 worker
+2388:  90 passed (3.1m)
+2437:##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+2444:Running 951 tests using 2 workers
+2464:  5 skipped
+2465:  946 passed (29.6m)
+2521:##[group]Run pnpm exec playwright test --config playwright.composer-local.config.ts
+2533:Running 59 tests using 1 worker
+2654:  59 passed (3.6m)
+2655:##[group]Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+2662:Running 10 tests using 1 worker
+2664:  10 passed (1.0m)
+
+== artifacts
+2366:check-default-artifact: 30 files clean of 123 markers
+2520:check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+== performance (limits in e2e/composer-v5-drawing.spec.ts:153, unchanged: strip 1.35, overview 2.1; watch range for Overview 1.40 to 1.70)
+2457:V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":71.09999999997672,"overview":393.4000000000233},"20":{"strip":74.14999999990687,"overview":661.6499999999069}},"ratio":{"strip":1.042897327706486,"overview":1.6818759532279302}}
+
+== failed, flaky or did-not-run lines in the test job
+0
+
+== protocol-p0
+151:HEAD is now at be4a833 Merge 0fe84d925a773d9e2fe363e555e568c68ad361d2 into 1f44d45da86ffbfd03ed718382764ec550b4c27b
+328:catalog-schema: controls ok; n/a 2, pass 2
+329:spec-runner: controls ok; fail 65, pass 80
+330:python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+331:web-core: controls ok; pass 59
+332:dart-a2ui-lint: controls ok; pass 6
+333:mcp-transport: controls ok; pass 48
+334:A2UI P0 conformance at upstream 36725eee042d
+335:  catalog-schema: controls ok; conformance: pass 2, n/a 2
+336:  spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+337:  python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+338:  web-core: controls ok; conformance: pass 59
+339:  dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+340:  mcp-transport: controls ok; conformance: pass 48
+341:since the historical baseline baseline.json: 99 rows changed
+342:since the historical baseline baseline.p1a.json: 64 rows changed
+343:since the historical baseline baseline.p1b.json: 34 rows changed
+344:baseline unchanged
+357:s3-mcp: controls ok; n/a 1, pass 146
+358:s3-a2ui: controls ok; pass 166
+359:s3-agui: controls ok; pass 128
+360:s3-mcp: controls ok (5); n/a 1, pass 146
+361:s3-a2ui: controls ok (10); pass 166
+362:s3-agui: controls ok (5); pass 128

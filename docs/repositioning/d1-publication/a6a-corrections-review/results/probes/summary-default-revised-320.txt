@@ -1,0 +1,29 @@
+===== revised [320, 640]
+ 1 first: notice[P4] 11.5..166 ratio 1 | scroll 256/734 (clicked at 1389) | focus body | SIV notice 1 other 0 | +['composer.project.flows.<new>', 'composer.project.vocab.<new>'] ~['composer.lastProject.v1', 'composer.projects.v1'] new=1 earlierSame=True
+ 1 second: notice[P4] 11.5..166 ratio 1 | scroll 256/734 (clicked at 1467) | focus body | SIV notice 2 other 0 | +['composer.project.flows.<new>', 'composer.project.vocab.<new>'] ~['composer.lastProject.v1', 'composer.projects.v1'] new=1 earlierSame=True
+ 1 secondAfter1500ms: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 2 other 0
+ 1 afterScrollingDownInBuild: notice[P4] -466.5..-312 ratio 0 | scroll 734/734 | focus body | SIV notice 2 other 0
+ 1 third: notice[P4] 11.5..166 ratio 1 | scroll 256/734 (clicked at 1467) | focus body | SIV notice 3 other 0 | +['composer.project.flows.<new>', 'composer.project.vocab.<new>'] ~['composer.lastProject.v1', 'composer.projects.v1'] new=1 earlierSame=True
+   visits {"nav-surfaces": {"scrollY": 969, "maxScroll": 969, "scrollIntoViewOnNotice": 2, "noticeSaysNotKept": true}, "nav-flows": {"scrollY": 2116, "maxScroll": 2116, "scrollIntoViewOnNotice": 2, "noticeSaysNotKept": true}, "nav-build": {"scrollY": 734, "maxScroll": 734, "scrollIntoViewOnNotice": 2, "noticeSaysNotKept": true}}
+   identities {'count': 3, 'distinct': True} earlier project records same True 2 leaks []
+   calls [{"holdsNotice": true, "noticeThen": "Opened \u201cCheckout copy\u201d. This file has compositions; this build d", "onBuild": true, "scrollYThen": 734, "args": "[{\"block\":\"nearest\"}]"}, {"holdsNotice": true, "noticeThen": "Opened \u201cCheckout copy\u201d. This file has compositions; this build d", "onBuild": true, "scrollYThen": 734, "args": "[{\"block\":\"nearest\"}]"}, {"holdsNotice": true, "noticeThen": "Opened \u201cCheckout copy\u201d. This file has compositions; this build d", "onBuild": true, "scrollYThen": 734, "args": "[{\"block\":\"nearest\"}]"}]
+ 2 first: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 1 other 0 | +['composer.lastProject.v1', 'composer.project.flows.<new>', 'composer.project.vocab.<new>', 'composer.projects.v1'] ~[] new=1 earlierSame=True
+ 2 second: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 2 other 0 | +['composer.project.flows.<new>', 'composer.project.vocab.<new>'] ~['composer.lastProject.v1', 'composer.projects.v1'] new=1 earlierSame=True
+   identities {'count': 2, 'distinct': True} leaks [] refundStored False
+ 3 ordinaryAlone: notice[ord] -388.5..-312 ratio 0 | scroll 623/623 (clicked at 1148) | focus body | SIV notice 0 other 0
+ 3 populated: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 1 other 0
+ 3 ordinary: notice[ord] -388.5..-312 ratio 0 | scroll 623/623 (clicked at 1467) | focus body | SIV notice 1 other 0
+ 4 populated: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 1 other 0
+ 4 opened (clicked at 1909): notice[ord] -388.5..-312 ratio 0 | scroll 656/656 | focus body | SIV notice 1 other 0 text=Opened “Earlier work”. This project was imported; it works i changed=['composer.lastProject.v1', 'composer.projects.v1'] added=[]
+ 5 first: notice[P4] -408..-312 ratio 0 | scroll 675/675 (clicked at 1148) | focus body | SIV notice 0 other 0
+ 5 after populated: notice[P4] -408..-312 ratio 0 | scroll 675/675 (clicked at 1467) | focus body | SIV notice 1 other 0
+ 6 populated: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 1 other 0
+ 6 refused: notice[P4] -1199.5..-1045 ratio 0 | scroll 1467/2293 (clicked at 1467) | focus import-project | SIV notice 1 other 0 | error: Unrecognized project format (found “0.2”). This bu | storageIdentical True
+ 6 cancelled: notice[P4] -1199.5..-1045 ratio 0 | scroll 1467/2247 (clicked at 1467) | focus import-project | SIV notice 1 other 0 | storageIdentical True
+ 6 nextPopulated: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 2 other 0
+ 7 first: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 1 other 0
+ 7 second: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 2 other 0
+ 8 populated: notice[P4] 11.5..166 ratio 1 | scroll 256/734 | focus body | SIV notice 1 other 0
+ 8 afterReload: notice[ord] 267.5..344 ratio 1 | scroll 0/656 | focus body | SIV notice 0 other 0
+ 8 ordinaryAfterReload: notice[ord] -388.5..-312 ratio 0 | scroll 623/623 (clicked at 1389) | focus body | SIV notice 0 other 0
+   stored names event: False sessionStorage []

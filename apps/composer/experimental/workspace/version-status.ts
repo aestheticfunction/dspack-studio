@@ -27,9 +27,20 @@ export interface VersionFacts {
   approvals: Partial<Record<Protocol, ApprovalSource>>;
   /** It asks for a private value without masking it (R22): agents are never offered it. */
   asksPrivate: boolean;
+  /**
+   * A6.1 (G1, decision A6-D2): present for a version in an own project, never the Sample's. There the definition's
+   * status says only that its content is final; an approval is only what this device's authority records.
+   * `approvalsRead` is false when that record could not be read: then no approval is claimed, and none is denied.
+   */
+  own?: { approvalsRead: boolean };
 }
 
-export type StandingKind = "draft" | "sample" | "device" | "withdrawn" | "not-here" | "private";
+export type StandingKind = "draft" | "sample" | "device" | "withdrawn" | "not-here" | "private" | "unknown";
+
+/** A6.1 (G1): an own project's finalized version that this device's authority has no approval for. */
+export const FINALIZED_NOT_APPROVED = "Finalized · not approved on this device";
+/** A6.1 (G1): an own project's finalized version, when this device's approvals could not be read. */
+export const FINALIZED_UNREADABLE = "Finalized · approvals on this device can’t be read";
 
 /** A version's standing: `short` for a list or a menu row, `first` for the status sentence's first clause. */
 export interface Standing {
@@ -45,10 +56,22 @@ export function standingOf(v: VersionFacts, protocol: Protocol): Standing {
   // about how far it reaches. Connected, the authority's own sentence is said instead (it contrasts the device with
   // the authority).
   if (v.status !== "approved") return { kind: "draft", short: "Draft", first: "Draft" };
+  // A6.1 (G1): an own project's approvals that could not be read are unknown, not absent, and not withdrawn (a
+  // fail-closed withdrawal in this tab follows from the failed read, not from a person's decision).
+  if (v.own && !v.own.approvalsRead) {
+    if (v.asksPrivate) return { kind: "private", short: "Asks for a private value", first: FINALIZED_UNREADABLE };
+    return { kind: "unknown", short: "Approvals can’t be read", first: FINALIZED_UNREADABLE };
+  }
   if (v.withdrawn) return { kind: "withdrawn", short: "Approval withdrawn", first: "Approval withdrawn on this device" };
   const source = v.approvals[protocol];
   if (!source) {
     const other = PROTOCOLS.find((line) => line !== protocol && v.approvals[line]);
+    // A6.1 (G1): in an own project, with no approval recorded here for any A2UI version, the content is final and nothing
+    // more: never "Approved on this device" from the definition's status alone.
+    if (v.own && !other) {
+      if (v.asksPrivate) return { kind: "private", short: "Asks for a private value", first: FINALIZED_NOT_APPROVED };
+      return { kind: "not-here", short: FINALIZED_NOT_APPROVED, first: FINALIZED_NOT_APPROVED };
+    }
     const was = other
       ? `${v.approvals[other] === "sample" ? "Approved in the sample" : "Approved on this device"} for A2UI ${other}`
       : v.origin === "device"

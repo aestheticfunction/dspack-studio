@@ -1,0 +1,32 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 320x640: the seven cases in the default build (27.8s)
+  ✘  2 [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 390x844: the seven cases in the default build (5.0m)
+  ✓  3 [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 1440x900: the seven cases in the default build (27.5s)
+
+
+  1) [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 390x844: the seven cases in the default build 
+
+    Test timeout of 300000ms exceeded.
+
+    Error: page.waitForEvent: Test ended.
+    =========================== logs ===========================
+    waiting for event "filechooser"
+    ============================================================
+
+      290 |         const button = page.getByTestId("import-project");
+      291 |         await button.focus();
+    > 292 |         const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.keyboard.press("Enter")]);
+          |                                                   ^
+      293 |         await chooser.setFiles(upload("Keyboard copy", populated("Keyboard copy")));
+      294 |         await opened(page, "Keyboard copy");
+      295 |         return measure(page);
+        at byKeyboard (<scratch>/new/e2e/zz-a6a-s1-default.spec.ts:292:51)
+        at <scratch>/new/e2e/zz-a6a-s1-default.spec.ts:298:22
+
+    Error Context: test-results/zz-a6a-s1-default-S1-D-390-43eb5--cases-in-the-default-build-s1-default/error-context.md
+
+  1 failed
+    [s1-default] › e2e/zz-a6a-s1-default.spec.ts:107:3 › S1-D 390x844: the seven cases in the default build 
+  2 passed (5.9m)

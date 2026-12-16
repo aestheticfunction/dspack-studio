@@ -1,0 +1,26 @@
+Worker dspack-studio-composer, read from the Cloudflare API (GET, read-only). The account id is not recorded.
+Tue Dec 15 13:58:18 UTC 2026
+Deployments, newest first:
+  deployment 3b60f0df 2026-12-15T00:48:05.443363Z wrangler [('a38036ec', 100)]
+  deployment c55b9003 2026-12-14T05:01:56.272541Z wrangler [('72489375', 100)]
+  deployment 85d27703 2026-12-13T15:46:06.652482Z wrangler [('6a568c80', 100)]
+  deployment b683dca9 2026-12-13T03:05:43.354644Z wrangler [('d3579040', 100)]
+Versions, newest first:
+  version c862108c number 656 2026-12-15T12:27:34.499016Z wrangler | branch claude-gallant-archimedes-shjhtg | tag 
+  version 32c40821 number 655 2026-12-15T11:50:00.378653Z wrangler | branch claude-gallant-archimedes-shjhtg | tag 
+  version c96ca80d number 654 2026-12-15T11:46:43.356229Z wrangler | branch claude-gallant-archimedes-shjhtg | tag 
+  version 6553fe99 number 653 2026-12-15T11:01:17.143195Z wrangler | branch claude-peaceful-gates-jjh9v8 | tag 
+  version a275a9f5 number 652 2026-12-15T04:03:00.830935Z wrangler | branch claude-gallant-archimedes-shjhtg | tag 
+  version 06e28a05 number 651 2026-12-15T03:16:18.921389Z wrangler | branch claude-gallant-archimedes-shjhtg | tag 
+  version eff3cfde number 650 2026-12-15T01:34:04.694855Z wrangler | branch claude-zealous-newton-5ctvpm | tag 
+  version a38036ec number 649 2026-12-15T00:48:04.703179Z wrangler | branch  | tag 
+  version 582d4ce5 number 648 2026-12-14T23:51:38.456541Z wrangler | branch claude-zealous-cori-db01w0 | tag 
+  version 60db6100 number 647 2026-12-14T22:01:12.655929Z wrangler | branch claude-zealous-newton-5ctvpm | tag 
+
+Second read, immediately before the verdict:
+Tue Dec 15 14:14:44 UTC 2026
+Deployments, newest first:
+  deployment 3b60f0df 2026-12-15T00:48:05.443363Z wrangler [('a38036ec', 100)]
+  deployment c55b9003 2026-12-14T05:01:56.272541Z wrangler [('72489375', 100)]
+  deployment 85d27703 2026-12-13T15:46:06.652482Z wrangler [('6a568c80', 100)]
+  deployment b683dca9 2026-12-13T03:05:43.354644Z wrangler [('d3579040', 100)]

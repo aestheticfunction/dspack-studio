@@ -1,0 +1,61 @@
+
+ RUN  v3.2.7 <probes>
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+A. Base digests (sha256 of JSON.stringify of the parsed contract)
+  this build: sidecar baseSha256: 17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  this build: recomputed from the packaged contract: 17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7
+  before 92eac91: sidecar baseSha256: 992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  before 92eac91: recomputed from that contract: 992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63
+  reference object, now: {"name":"shadcn/ui","dspack":"0.4","version":"3.2.0"}
+  reference object, before: {"name":"shadcn/ui","dspack":"0.4","version":"3.2.0"}
+  contract version field, before / now: ["3.2.0","3.2.0"]
+B. One finalized definition under each release (definitionIssues = the loader's own validation)
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  made before F2 (no actionVariant) · under the pre-F2 contract: []
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  made before F2 (no actionVariant) · under this build's contract: []
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  made before F2 (no actionVariant) · compositionSha256 (independent of the contract): fda88fe6b2da28b06fefbc4746eb3203f791187c270c6d585a59203d3ee3036a
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  made after F2 (actionVariant: destructive) · under the pre-F2 contract: []
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  made after F2 (actionVariant: destructive) · under this build's contract: []
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  made after F2 (actionVariant: destructive) · compositionSha256 (independent of the contract): 03a22df3024244976965be38c7ee598c07c211240de2d27e2a16a8e99e75f22e
+C. Checks under each release (the governor is the receiving build's)
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  before-F2 definition · pre-F2 rules: {"passes":true,"contractSha256":"992b51b82157","profileSha256":"ebe6b40f758a","outcomes":[["ok","",""]]}
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  after-F2 definition · pre-F2 rules: {"passes":false,"outcomes":[["refused","lint","S2: $.root.children[1].children[0]: prop 'actionVariant' is not declared on component 'alert-dialog'"]]}
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  before-F2 definition · this build's rules: {"passes":true,"contractSha256":"17f6d6d6d742","profileSha256":"1a3c89abe4a8","outcomes":[["ok","",""]]}
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  after-F2 definition · this build's rules: {"passes":true,"contractSha256":"17f6d6d6d742","profileSha256":"1a3c89abe4a8","outcomes":[["ok","",""]]}
+D. A sidecar bound to the other release's digest, through the loader
+
+stdout | p5-release.probe.test.mts > probe 5: the F2 shadcn/ui release difference
+  binding / usable / issues: {"binding":"mismatch","usable":0,"issues":["bound to base 992b51b82157, but the packaged base is 17f6d6d6d742"]}
+
+ ✓ p5-release.probe.test.mts (1 test)
+   ✓ probe 5: the F2 shadcn/ui release difference 
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at <time>
+   Duration <omitted>
+

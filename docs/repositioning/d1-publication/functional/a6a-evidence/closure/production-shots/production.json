@@ -1,0 +1,299 @@
+{
+ "repeat-1440": [
+  {
+   "clickedAt": 480,
+   "scrollY": 0,
+   "maxScroll": 0,
+   "notice": {
+    "top": 109,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 568,
+   "scrollY": 0,
+   "maxScroll": 0,
+   "notice": {
+    "top": 109,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "newer-1440": [
+  {
+   "clickedAt": 480,
+   "scrollY": 0,
+   "maxScroll": 0,
+   "notice": {
+    "top": 109,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 568,
+   "scrollY": 0,
+   "maxScroll": 0,
+   "notice": {
+    "top": 109,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "ordinary-1440": [
+  {
+   "clickedAt": 480,
+   "scrollY": 0,
+   "maxScroll": 0,
+   "notice": {
+    "top": 109,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 568,
+   "scrollY": 0,
+   "maxScroll": 0,
+   "notice": {
+    "top": 109,
+    "bottom": 146.5,
+    "onScreen": 1
+   },
+   "words": "Opened “Plain file”. This project was imported; it works in ",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "named-1440": [
+  {
+   "clickedAt": 480,
+   "scrollY": 0,
+   "maxScroll": 0,
+   "notice": {
+    "top": 109,
+    "bottom": 146.5,
+    "onScreen": 1
+   },
+   "words": "Opened “Copy notes: This file has compositions; this build d",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "repeat-390": [
+  {
+   "clickedAt": 775,
+   "scrollY": 185,
+   "maxScroll": 316,
+   "notice": {
+    "top": 11.5,
+    "bottom": 127,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 1110,
+   "scrollY": 185,
+   "maxScroll": 316,
+   "notice": {
+    "top": 11.5,
+    "bottom": 127,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "newer-390": [
+  {
+   "clickedAt": 901,
+   "scrollY": 185,
+   "maxScroll": 316,
+   "notice": {
+    "top": 11.5,
+    "bottom": 127,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 1110,
+   "scrollY": 185,
+   "maxScroll": 316,
+   "notice": {
+    "top": 11.5,
+    "bottom": 127,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "ordinary-390": [
+  {
+   "clickedAt": 901,
+   "scrollY": 185,
+   "maxScroll": 316,
+   "notice": {
+    "top": 11.5,
+    "bottom": 127,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 1110,
+   "scrollY": 258,
+   "maxScroll": 258,
+   "notice": {
+    "top": -61,
+    "bottom": -4,
+    "onScreen": 0
+   },
+   "words": "Opened “Plain file”. This project was imported; it works in ",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "named-390": [
+  {
+   "clickedAt": 901,
+   "scrollY": 310,
+   "maxScroll": 310,
+   "notice": {
+    "top": -80.5,
+    "bottom": -4,
+    "onScreen": 0
+   },
+   "words": "Opened “Copy notes: This file has compositions; this build d",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "repeat-320": [
+  {
+   "clickedAt": 1148,
+   "scrollY": 256,
+   "maxScroll": 734,
+   "notice": {
+    "top": 11.5,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 1467,
+   "scrollY": 256,
+   "maxScroll": 734,
+   "notice": {
+    "top": 11.5,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "newer-320": [
+  {
+   "clickedAt": 1148,
+   "scrollY": 256,
+   "maxScroll": 734,
+   "notice": {
+    "top": 11.5,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 1467,
+   "scrollY": 256,
+   "maxScroll": 734,
+   "notice": {
+    "top": 11.5,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "ordinary-320": [
+  {
+   "clickedAt": 1148,
+   "scrollY": 256,
+   "maxScroll": 734,
+   "notice": {
+    "top": 11.5,
+    "bottom": 166,
+    "onScreen": 1
+   },
+   "words": "Opened “Checkout copy”. This file has compositions; this bui",
+   "focusInNotice": false,
+   "focus": "body"
+  },
+  {
+   "clickedAt": 1467,
+   "scrollY": 623,
+   "maxScroll": 623,
+   "notice": {
+    "top": -388.5,
+    "bottom": -312,
+    "onScreen": 0
+   },
+   "words": "Opened “Plain file”. This project was imported; it works in ",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ],
+ "named-320": [
+  {
+   "clickedAt": 1148,
+   "scrollY": 675,
+   "maxScroll": 675,
+   "notice": {
+    "top": -408,
+    "bottom": -312,
+    "onScreen": 0
+   },
+   "words": "Opened “Copy notes: This file has compositions; this build d",
+   "focusInNotice": false,
+   "focus": "body"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/wt-cand/apps/composer
+
+ ✓ app/project-registry.test.ts (11 tests) 6ms
+ ✓ experimental/workspace/a6-1-standing.test.ts (19 tests) 5ms
+stderr | experimental/workspace/a6-1-drafts.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/a6-1-records.test.ts (2 tests) 153ms
+ ✓ experimental/workspace/a6-1-drafts.test.ts (27 tests) 764ms
+   ✓ A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)  334ms
+ ✓ experimental/workspace/a6-1-unread.test.ts (6 tests) 1419ms
+   ✓ A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  578ms
+   ✓ A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  423ms
+ ✓ experimental/workspace/a6-1-origin.test.ts (13 tests) 4366ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin as loaded (device): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  329ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  1281ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  1152ms
+
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+   Start at  19:33:53
+   Duration  5.37s (transform 1.22s, setup 0ms, collect 3.46s, tests 6.71s, environment 1ms, prepare 307ms)
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+exit 0

@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:76:3 › A6a: the experimental build's reader › no section, or an empty one: the toast as before, and no warning (2.3s)
+  ✓  2 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:92:3 › A6a: the experimental build's reader › a file with compositions: a standing warning says so; the rest arrives under a new identity; the Sample and other projects are untouched (4.2s)
+  ✓  3 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:142:3 › A6a: the experimental build's reader › the export writer writes no compositions, from a project that has one (2.0s)
+  ✓  4 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:156:3 › A6a: the experimental build's reader › refused and cancelled imports write nothing, and raise no warning (818ms)
+  ✓  5 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:178:3 › A6a: the experimental build's reader › by keyboard, at desktop and phone widths: the warning fits, its Dismiss is a real target, and axe finds nothing (1.4s)
+  ✓  6 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens (2.3s)
+  ✓  7 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:221:3 › A6a: the experimental build's reader › S1, unchanged here: a second file with compositions under the same name raises the warning anew, on screen at a phone's width (3.4s)
+
+  7 passed (17.2s)

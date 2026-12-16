@@ -1,0 +1,91 @@
+What production serves after #192's merge (version ce724afc, deployment 00a28c84), fetched read-only and compared with
+a default build of the merged tree (1f44d45's tree 4e29e971, equal to the accepted head 88f686e's), built here.
+check-default-artifact on that build: 30 files clean of 123 markers. Its chunks are byte-identical to the corrected
+candidate's default build (A6a.md section 15.6); only the build-id folder differs.
+
+Unlike A3 to A5, A6a changes the public default artifact on purpose. Against A5's production, the served file names
+differ in two places: chunk 414 (414.0aa0a706907b97ff.js at A5, 414.d6a2a8d6f591cf58.js now), which holds the reader and
+the disclosure, and the webpack runtime (webpack-2ee2d2716100a2d3.js at A5, webpack-b009adc2ee9eca3e.js now), which
+names chunk 414's new hash. Every other served file name is as at A5.
+
+Production's entry chunks page-267d1ce63e7dcce8.js and main-app-392e6a9158150230.js are the same names as at A5's
+closure; a build here names them page-a5ad2b04907f67b4.js, main-app-14f7b0750c1523c1.js and layout-693c02f655d34e93.js.
+Those three answer 404 in production. That is build-dependent and was so at A3, A4 and A5.
+
+First fetch (prod-served.py; redirects followed, so /404.html is the page /404 serves):
+Production / : 200 8258 bytes
+Files production's page references:
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js 175654
+prod-only /_next/static/chunks/app/page-267d1ce63e7dcce8.js 3559 (HTTP 200)
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js 168418
+prod-only /_next/static/chunks/main-app-392e6a9158150230.js 530 (HTTP 200)
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js 112594
+identical /_next/static/chunks/webpack-b009adc2ee9eca3e.js 3587
+identical /_next/static/css/187a16d83569bf31.css 122914
+identical /_next/static/css/31d4f04958e0faa5.css 28405
+identical /_next/static/css/bd69822ffaa2e6c5.css 15874
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2 40240
+identical /_next/static/media/295ddeef6cfadcce.p.woff2 12776
+identical /_next/static/media/98e207f02528a563.p.woff2 10060
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2 10052
+identical /_next/static/media/db96af6b531dc71f.p.woff2 10120
+identical /_next/static/media/dd843ebd3ff03195.p.woff2 9404
+Every file of the local build, fetched by its own name:
+differs   /404.html 10065 10432
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+identical /_next/static/chunks/414.d6a2a8d6f591cf58.js
+identical /_next/static/chunks/690246ab.f7be032e2720f66b.js
+identical /_next/static/chunks/923.fcda34a89fe1c446.js
+identical /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+MISSING   /_next/static/chunks/app/layout-693c02f655d34e93.js HTTP 404
+MISSING   /_next/static/chunks/app/page-a5ad2b04907f67b4.js HTTP 404
+identical /_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/framework-9e1f9d888983ce30.js
+MISSING   /_next/static/chunks/main-app-14f7b0750c1523c1.js HTTP 404
+identical /_next/static/chunks/main-ba22ddacde7fbf9d.js
+identical /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+identical /_next/static/chunks/pages/_error-6db8525219b864ad.js
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+identical /_next/static/chunks/webpack-b009adc2ee9eca3e.js
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/31d4f04958e0faa5.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+MISSING   /_next/static/qKxrPLeTYY9JB-ZIMhv2R/_buildManifest.js HTTP 404
+MISSING   /_next/static/qKxrPLeTYY9JB-ZIMhv2R/_ssgManifest.js HTTP 404
+differs   /index.html 7891 8258
+differs   /index.txt 4507 4507
+{'identical': 22, 'differs': 3, 'missing': 5} of 30
+
+Build-dependent values masked (the build id, the three entry-chunk names, and the head's per-build random key):
+_buildManifest.js byte-identical (local qKxrPLeTYY9JB-ZIMhv2R, production WTE8teEEyjDGs2lss_ZqN)
+_ssgManifest.js byte-identical (local qKxrPLeTYY9JB-ZIMhv2R, production WTE8teEEyjDGs2lss_ZqN)
+index.txt: local 4507 bytes, production 4507 bytes; equal with build id and entry-chunk names masked: True; and with the edge's analytics beacon removed: True (beacon tags in production: 0)
+index.html: local 7891 bytes, production 8258 bytes; equal with build id and entry-chunk names masked: False; and with the edge's analytics beacon removed: True (beacon tags in production: 1)
+404.html: local 10065 bytes, production 10432 bytes; equal with build id and entry-chunk names masked: False; and with the edge's analytics beacon removed: True (beacon tags in production: 1)
+So index.html and /404 differ from the local build only by Cloudflare's analytics beacon, which the edge inserts before
+</body>; index.txt differs only by build-dependent values.
+
+check-default-artifact, unmodified, over production's served files (the 29 fetched, swapped into apps/composer/out for
+the run, the local build restored after):
+check-default-artifact: 29 files clean of 123 markers
+
+Single strings counted in production's served files:
+  1 file(s): "This file has compositions; this build does not keep them" 414.d6a2a8d6f591cf58.js 
+  1 file(s): "importDisclosure" 414.d6a2a8d6f591cf58.js 
+  0 file(s): "notice-import-warning" 
+  0 file(s): "This version of Composer imported “" 
+  0 file(s): "importWarnings" 
+  0 file(s): "composer.experimental.workspace." 
+  0 file(s): "Try it as an agent would" 
+  0 file(s): "composer-runner" 
+  0 file(s): "local-runner" 
+
+The disclosure sentence and its event counter are served only in chunk 414. The experimental import warning, the
+experimental workspace, the agent simulation and the local runner are in none of production's files.

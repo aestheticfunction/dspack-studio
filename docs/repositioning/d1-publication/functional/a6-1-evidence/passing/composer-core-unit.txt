@@ -1,0 +1,103 @@
+
+> @dspack-studio/composer-core@0.1.0 test /home/user/dspack-studio/packages/composer-core
+> vitest run
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/packages/composer-core
+
+ ✓ src/composer-core.test.ts (77 tests) 68ms
+ ✓ src/compositions/conversion.test.ts (48 tests) 533ms
+ ✓ src/compositions/data-fields.test.ts (31 tests) 1030ms
+ ✓ src/blocks/receipts.test.ts (24 tests) 33ms
+ ✓ src/blocks/actions.test.ts (43 tests) 1564ms
+   ✓ H1 counts the names a call can reach, no more > shadcn-v3: on the shipped auth-form, H1's names are exactly what the real expander and emitter dispatch over every call  662ms
+ ✓ src/compositions/acceptance.test.ts (149 tests) 3477ms
+   ✓ S2a: the host's answers, case by case, are exactly those recorded before the extraction > withdrawn-before-needs-recheck (withdrawn)  335ms
+ ✓ src/example-source.test.ts (48 tests) 48ms
+ ✓ src/blocks/phase.test.ts (30 tests) 42ms
+ ✓ src/compositions/hardening.test.ts (30 tests) 2160ms
+   ✓ L4: approval integrity, checked synchronously > an action right after approval is judged on current pins, with no window of stale state  560ms
+ ✓ src/blocks/manifest.test.ts (42 tests) 73ms
+ ✓ src/compositions/host.test.ts (19 tests) 1269ms
+   ✓ approval and pins > a change to a rule the composition depends on falls back to needs-recheck: show and act refuse until re-checked  364ms
+   ✓ approval and pins > an edit that keeps every scenario passing is restored by its re-check  306ms
+ ✓ src/blocks/encoding.test.ts (7 tests) 152ms
+ ✓ src/compositions/instantiate.test.ts (26 tests) 7981ms
+   ✓ cached A gates > agree with dspack-emit's validateCatalog on every data set and on mutations of each, version by version  6285ms
+   ✓ cached A gates > agree with dspack-emit's validateCatalog on 1.0 instances, checked as the 1.0 envelope composes them  589ms
+ ✓ src/blocks/provenance-verdict.test.ts (23 tests) 58ms
+ ✓ src/compositions/messages.test.ts (87 tests) 1578ms
+ ✓ src/compositions/promotion.test.ts (9 tests) 603ms
+ ✓ src/compositions/versions.test.ts (16 tests) 1258ms
+   ✓ approvals belong to one exact version > a record is current under the same rules, and needs a re-check after a rule or toolchain change  309ms
+ ✓ src/blocks/blocks-schema.test.ts (24 tests) 233ms
+ ✓ src/usage.test.ts (22 tests) 34ms
+ ✓ src/compositions/p2b.test.ts (13 tests) 995ms
+ ✓ src/blocks/expand.test.ts (30 tests) 23ms
+ ✓ src/replay-attribution.test.ts (15 tests) 17ms
+ ✓ src/prepared/prepared.test.ts (15 tests) 10320ms
+   ✓ built at build time, reproducibly > gives byte-identical artifacts and locks from identical inputs  1063ms
+   ✓ built at build time, reproducibly > the artifact holds catalogs, companions, gate results and validator code, and no hash of itself or authorization state  359ms
+   ✓ built at build time, reproducibly > a different input gives a different artifact: contract, profile, toolchain or versions  1635ms
+   ✓ loaded at startup: identical to the runtime preparation > under the same effective toolchain, every check, scenario, reason, pin and message is identical, at both A2UI versions  1142ms
+   ✓ loaded at startup: identical to the runtime preparation > against a browser's governors, only the toolchain pin differs, by design: the server's toolchain names the artifact  1254ms
+   ✓ loaded at startup: identical to the runtime preparation > malformed instances are refused exactly as the runtime preparation refuses them  1042ms
+   ✓ loaded at startup: identical to the runtime preparation > a validator that cannot compile refuses where it is first used, with the same message, built or at runtime  1034ms
+   ✓ loaded at startup: identical to the runtime preparation > loading evaluates the verified code once; nothing is generated afterwards, by either governor  583ms
+   ✓ loaded at startup: identical to the runtime preparation > nothing shared can be changed, and gating through one governor never changes another's reports  392ms
+   ✓ refused, never used and never replaced by compiling at runtime > refuses a missing or malformed artifact or lock  341ms
+   ✓ refused, never used and never replaced by compiling at runtime > refuses an altered artifact: validator code, gate results, catalogs or companions  414ms
+   ✓ refused, never used and never replaced by compiling at runtime > refuses an artifact built for another contract, profile, toolchain or set of versions, and a toolchain that does not name it  458ms
+ ✓ src/compositions/transitions.test.ts (9 tests) 505ms
+ ✓ src/flow-plan.test.ts (14 tests) 18ms
+ ✓ src/compositions/load.test.ts (17 tests) 136ms
+ ✓ src/compositions/p2b-review.test.ts (10 tests) 1022ms
+ ✓ src/blocks/provenance.test.ts (11 tests) 36ms
+ ✓ src/diagnostics.test.ts (7 tests) 8ms
+ ✓ src/compositions/template.test.ts (8 tests) 491ms
+ ✓ src/blocks/load.test.ts (17 tests) 472ms
+ ✓ src/compositions/states.test.ts (9 tests) 547ms
+ ✓ src/blocks/select.test.ts (14 tests) 9ms
+ ✓ src/blocks/trace.test.ts (3 tests) 36ms
+ ✓ src/compositions/corrections.test.ts (8 tests) 1427ms
+   ✓ H1: a surface governed under earlier rules does not run again after a re-approval > refuses an action on the old surface until it is replaced  463ms
+ ✓ src/compositions/shared-gates.test.ts (11 tests) 7950ms
+   ✓ one gate preparation shared by both governors > both governors use the one preparation: the same frozen catalog objects  1122ms
+   ✓ one gate preparation shared by both governors > compiles once: two governors from one preparation generate no code; independently they compile it all twice  1082ms
+   ✓ one gate preparation shared by both governors > gives identical checks, scenarios, reasons, pins and messages to independent governors, at both A2UI versions  903ms
+   ✓ one gate preparation shared by both governors > an eager shared preparation generates no code while either governor checks  448ms
+   ✓ one gate preparation shared by both governors > a lazy shared preparation compiles each validator once, on first use, for both governors  566ms
+   ✓ a preparation is used only where it was made for > refuses a preparation made for another contract, profile, toolchain, set of versions or compile mode  937ms
+   ✓ a preparation is used only where it was made for > a governor of another contract never uses the wrong validators: its own preparation decides, as an independent one does  976ms
+   ✓ nothing passes between governors through what they share > interleaved gating through both governors reports exactly what independent governors report, and earlier results never change  783ms
+   ✓ nothing passes between governors through what they share > a report holds no reference to anything shared: changing it changes nothing for the next  563ms
+ ✓ src/compositions/structure.test.ts (7 tests) 630ms
+ ✓ src/authority/authority.test.ts (8 tests) 573ms
+   ✓ findings are codes (S1a) > without the packaged approval, an approved packaged version whose checks pass is not eligible: a person must approve it  525ms
+ ✓ src/blocks/eligibility.test.ts (15 tests) 297ms
+ ✓ src/blocks/beta.test.ts (29 tests) 10ms
+ ✓ src/flows.test.ts (17 tests) 26ms
+ ✓ src/compositions/v1_0.test.ts (5 tests) 909ms
+ ✓ src/compositions/withdrawal.test.ts (3 tests) 902ms
+ ✓ src/plan.test.ts (11 tests) 6ms
+ ✓ src/blocks/refine.test.ts (7 tests) 9ms
+ ✓ src/emit.test.ts (5 tests) 743ms
+   ✓ projectEmit — one emit loop, one validation truth > validates every canonical A2UI version, not just the first  307ms
+ ✓ src/compositions/compile.test.ts (6 tests) 5217ms
+   ✓ createGovernor compile option (S1a) > gives identical checks, scenarios, reasons, pins and messages, eager or lazy, at both A2UI versions  2007ms
+   ✓ createGovernor compile option (S1a) > an eager governor generates no code once created; a lazy one does, on first use  1568ms
+   ✓ createGovernor compile option (S1a) > a validator that cannot compile fails where it is first used, with the same refusal, eager or lazy  1363ms
+ ✓ src/scripted-marker.test.ts (6 tests) 6ms
+ ✓ src/blocks/manifest-context.test.ts (2 tests) 195ms
+ ✓ src/protocol.test.ts (4 tests) 7ms
+ ✓ src/prepared/lock-difference.test.ts (6 tests) 9ms
+ ✓ src/tasks/tasks.test.ts (3 tests) 17ms
+ ✓ src/corpus-pin.test.ts (2 tests) 3ms
+ ✓ src/a2ui-versions-consistency.test.ts (2 tests) 7ms
+
+ Test Files  54 passed (54)
+      Tests  1104 passed (1104)
+   Start at  17:06:47
+   Duration  27.34s (transform 2.54s, setup 0ms, collect 11.51s, tests 55.78s, environment 13ms, prepare 4.71s)
+
+exit 0

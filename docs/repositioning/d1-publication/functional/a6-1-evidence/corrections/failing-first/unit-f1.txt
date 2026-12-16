@@ -1,0 +1,154 @@
+F-1 failing first: apps/composer/experimental/workspace/a6-1-f1.test.ts against the unchanged source of the reviewed candidate 0fe84d9.
+Command: cd apps/composer && vitest run experimental/workspace/a6-1-f1.test.ts
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/workspace/a6-1-f1.test.ts (11 tests | 6 failed) 2243ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > reproduces the set-up: the kept version is left out of the library, reported once, and its record reads 95ms
+   × A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > writes the kept version once, byte for byte, and the newly approved version as approved 470ms
+     → the kept version, after the discard: expected [ { id: 'elsewhere', …(10) }, …(1) ] to have a length of 1 but got 2
+   × A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > a fresh load afterwards reports the kept version once, and opens the approved one 292ms
+     → one report per kept definition: expected [ …(2) ] to have a length of 1 but got 2
+   × A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > repeating the sequence in a later session does not grow the record 218ms
+     → after session 1: expected [ { id: 'elsewhere', …(10) }, …(1) ] to have a length of 1 but got 2
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > discarding a packaged draft straight after load, with no approval first, keeps it once (the loss G2 corrected on main's discard) 15ms
+   × A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a record that already holds the kept version twice (written by the defect) is kept as stored: not repaired, not grown 224ms
+     → expected [ …(4) ] to deeply equal [ …(2) ]
+   × A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a kept version and a differing version this build opens, at the same id and version, are both kept, each once, exactly as stored 232ms
+     → expected [ …(3) ] to deeply equal [ …(2) ]
+   ✓ A6.1 F-1: once a build can open the kept version, the record does not keep it out > control: the unchanged loader refuses a versions record that gives one definition twice 8ms
+   × A6.1 F-1: once a build can open the kept version, the record does not keep it out > the Sample's record after the sequence, read where the kept definition fits (a shadcn/ui project), opens it 238ms
+     → expected 'elsewhere@1: elsewhere@1 is given twi…' not to match /given twice/
+   ✓ A6.1 F-1, control: a shadcn/ui project keeps its finalized version this build cannot open once > through an approval and a discard: the versions record holds it once, byte for byte 262ms
+   ✓ A6.1 F-1, control: a Astryx project keeps its finalized version this build cannot open once > through an approval and a discard: the versions record holds it once, byte for byte 185ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-1-f1.test.ts > A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > writes the kept version once, byte for byte, and the newly approved version as approved
+AssertionError: the kept version, after the discard: expected [ { id: 'elsewhere', …(10) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ experimental/workspace/a6-1-f1.test.ts:131:91
+    129|     const after = versionsIn(base);
+    130|     // The defect: the discard wrote it a second time.
+    131|     expect(copies(after.approved, "elsewhere", 1), "the kept version, …
+       |                                                                                           ^
+    132|     expect(bytes(copies(after.approved, "elsewhere", 1)[0])).toBe(byte…
+    133|     // The newly finalized version: present once, approved, and exactl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  experimental/workspace/a6-1-f1.test.ts > A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > a fresh load afterwards reports the kept version once, and opens the approved one
+AssertionError: one report per kept definition: expected [ …(2) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ experimental/workspace/a6-1-f1.test.ts:146:101
+    144|     await discard(a.loaded, base, "estimate-review", 1);
+    145|     const again = await loadLibrary(base, { world: "sample" });
+    146|     expect(again.issues.filter((i) => i.includes("elsewhere@1")), "one…
+       |                                                                                                     ^
+    147|     expect(again.library.get("conversion-review", 1)?.status).toBe("ap…
+    148|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  experimental/workspace/a6-1-f1.test.ts > A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > repeating the sequence in a later session does not grow the record
+AssertionError: after session 1: expected [ { id: 'elsewhere', …(10) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ experimental/workspace/a6-1-f1.test.ts:155:82
+    153|     const a = await approve(loaded, base, "conversion-review", 1);
+    154|     await discard(a.loaded, base, "estimate-review", 1);
+    155|     expect(copies(versionsIn(base).approved, "elsewhere", 1), "after s…
+       |                                                                                  ^
+    156|     // Session 2, from a fresh load: approve a new draft of an approve…
+    157|     const second = await loadLibrary(base, { world: "sample" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  experimental/workspace/a6-1-f1.test.ts > A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a record that already holds the kept version twice (written by the defect) is kept as stored: not repaired, not grown
+AssertionError: expected [ …(4) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "{\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\",\"name\":\"Elsewhere\",\"summary\":\"Approved here under rules this build does not have.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Notification settings\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
+    "{\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\",\"name\":\"Elsewhere\",\"summary\":\"Approved here under rules this build does not have.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Notification settings\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
++   "{\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\",\"name\":\"Elsewhere\",\"summary\":\"Approved here under rules this build does not have.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Notification settings\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
++   "{\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\",\"name\":\"Elsewhere\",\"summary\":\"Approved here under rules this build does not have.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Notification settings\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
+  ]
+
+ ❯ experimental/workspace/a6-1-f1.test.ts:188:54
+    186|     await discard(a.loaded, base, "estimate-review", 1);
+    187|     const after = versionsIn(base).approved;
+    188|     expect(copies(after, "elsewhere", 1).map(bytes)).toEqual(copies(be…
+       |                                                      ^
+    189|   });
+    190| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  experimental/workspace/a6-1-f1.test.ts > A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a kept version and a differing version this build opens, at the same id and version, are both kept, each once, exactly as stored
+AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "{\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\",\"name\":\"Elsewhere\",\"summary\":\"Approved here under rules this build does not have.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Notification settings\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
++   "{\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\",\"name\":\"Elsewhere\",\"summary\":\"Approved here under rules this build does not have.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Notification settings\"}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
+    "{\"id\":\"elsewhere\",\"version\":1,\"status\":\"approved\",\"name\":\"Elsewhere\",\"summary\":\"The one this build opens.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[],\"states\":[{\"id\":\"start\",\"purpose\":\"structured-editing\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"text\",\"props\":{\"type\":\"display-3\"},\"text\":\"Newsletter\"}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}",
+  ]
+
+ ❯ experimental/workspace/a6-1-f1.test.ts:205:37
+    203|     const after = copies(versionsIn(base).approved, "elsewhere", 1);
+    204|     // Neither is dropped and neither is chosen over the other: the re…
+    205|     expect(after.map(bytes).sort()).toEqual(both.map(bytes).sort());
+       |                                     ^
+    206|     // And the next load sees what the first did.
+    207|     const again = await loadLibrary(base, { world: "sample" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  experimental/workspace/a6-1-f1.test.ts > A6.1 F-1: once a build can open the kept version, the record does not keep it out > the Sample's record after the sequence, read where the kept definition fits (a shadcn/ui project), opens it
+AssertionError: expected 'elsewhere@1: elsewhere@1 is given twi…' not to match /given twice/
+
+- Expected: 
+/given twice/
+
++ Received: 
+"elsewhere@1: elsewhere@1 is given twice"
+
+ ❯ experimental/workspace/a6-1-f1.test.ts:234:36
+    232|     expect(writeRecord("versions", { approved: written as unknown as C…
+    233|     const l = await loadLibrary(store, { world: "sample", binding: bin…
+    234|     expect(l.issues.join(" ")).not.toMatch(/given twice/);
+       |                                    ^
+    235|     expect(l.library.get("elsewhere", 1)?.status).toBe("approved");
+    236|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  21:45:10
+   Duration  3.84s (transform 838ms, setup 0ms, collect 1.28s, tests 2.24s, environment 0ms, prepare 89ms)
+

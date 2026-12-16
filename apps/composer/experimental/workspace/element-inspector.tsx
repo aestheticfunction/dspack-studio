@@ -70,7 +70,10 @@ export function ElementInspector({
   content,
   contentStates = [],
   suggestId = "",
+  finalWord = "approved",
 }: {
+  /** A6.1 (G1): how a final version is named: "approved" in the Sample, "finalized" in a project (its status is not an approval). */
+  finalWord?: "approved" | "finalized";
   /** Template editing on a draft (M1 visual template editing): the contract, and the content and identity edits. */
   contract?: Record<string, any>;
   content?: ContentApi;
@@ -186,7 +189,7 @@ export function ElementInspector({
                 </Row>
               ))}
             </dl>
-            {definition.status === "approved" && <p className="cl-dim">This version is approved and cannot change. Create a draft to change what it shows.</p>}
+            {definition.status === "approved" && <p className="cl-dim">This version is {finalWord} and cannot change. Create a draft to change what it shows.</p>}
           </Group>
         )
       )}
@@ -242,7 +245,7 @@ export function ElementInspector({
 
       {!editable && (role.kind === "input" || role.kind === "action") && (
         <p className="cl-dim" data-testid="element-readonly">
-          {definition.status === "approved" ? "This version is approved and cannot change. Create a draft to change what this element does." : "Changes are not available while a rule try-out is on."}
+          {definition.status === "approved" ? `This version is ${finalWord} and cannot change. Create a draft to change what this element does.` : "Changes are not available while a rule try-out is on."}
         </p>
       )}
 

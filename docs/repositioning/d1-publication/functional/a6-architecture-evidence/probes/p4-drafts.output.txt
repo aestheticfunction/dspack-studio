@@ -1,0 +1,55 @@
+
+ RUN  v3.2.7 <probes>
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+A. Two stored drafts; one fits this build's contract, one does not (schema-valid, contract-invalid)
+  write both drafts: {"ok":true}
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  load issues: ["draft notification-settings@1 on this device was left out: states.0.purpose: 'preference-settings' is not an intent of this contract"]
+  library: ["newsletter"]
+  stored.drafts as held in memory: ["newsletter"]
+  the misfit is still in storage after load: true
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  an ordinary edit of the OTHER draft: {"ok":true}
+  the misfit is still in storage after that edit: false
+  a .preserved copy of the earlier record exists: false
+  drafts record read status afterwards: ok
+B. The same for an approved (finalized) version that does not fit, when another draft is approved (a shadcn/ui project; the misfit is an Astryx definition)
+  write versions.approved = [misfit]: {"ok":true}
+  write drafts = [fitting draft]: {"ok":true}
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  load issues: ["approved version newsletter@1 on this device was left out: states.0.purpose: 'data-collection' is not an intent of this contract"]
+  stored.approved as held in memory: []
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  the fitting draft's checks pass: true
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  approve the fitting draft: {"ok":true}
+  versions now stored (the misfit is kept: approval reads the stored record, not the validated subset): ["newsletter@1","notification-settings@1"]
+  authority record after the approval: [{"composition":"notification-settings","version":1,"compositionSha256":"2cdcbc0ea90b0261a72b30ae6b9cce90d7bc6e7ed6a94adec06c0bf725dfddd0","messageVersion":"0.9.1","generation":0,"approvedAt":"2026-12-15T15:54:27.793Z"}]
+C. A drafts record that is malformed, then an ordinary write
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  read status: {"drafts":"malformed","versions":"missing"}
+  library: []
+D. A drafts record under another envelope version, then an ordinary write
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  read status: {"drafts":"incompatible","versions":"ok"}
+
+stdout | p4-drafts.probe.test.mts > probe 4: a stored definition this build's rules refuse
+  create a draft of the readable approved version: {"ok":true,"warning":"The draft is kept for this session only: a record written by another version (2) is kept; this build does not overwrite it."}
+  the newer-version drafts record is unchanged: true
+
+ ✓ p4-drafts.probe.test.mts (1 test)
+   ✓ probe 4: a stored definition this build's rules refuse 
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at <time>
+   Duration <omitted>
+

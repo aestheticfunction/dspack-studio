@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 <scratch>/new/apps/composer
+
+ ✓ experimental/workspace/storage.test.ts (20 tests) 808ms
+   ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  334ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  14:06:00
+   Duration  1.62s (transform 451ms, setup 0ms, collect 644ms, tests 808ms, environment 0ms, prepare 37ms)
+

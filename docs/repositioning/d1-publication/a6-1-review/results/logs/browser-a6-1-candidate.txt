@@ -1,0 +1,20 @@
+
+Running 14 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-a6-1.spec.ts:127:3 › A6.1: truthful and safe states that exist today › F1 (shadcn/ui): a finalized version this device never approved reads “Finalized · not approved on this device”, and agents cannot use it (3.0s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:127:3 › A6.1: truthful and safe states that exist today › F1 (shadcn/ui): a finalized version this device never approved reads “Finalized · not approved on this device”, and agents cannot use it (2.8s)
+  ✓   3 [composer-experimental] › e2e/composer-a6-1.spec.ts:145:3 › A6.1: truthful and safe states that exist today › F2 (Astryx): the Sample's own Hotel results v1, byte for byte, in a project is never approved by the sample there, and agents cannot use it (3.0s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:145:3 › A6.1: truthful and safe states that exist today › F2 (Astryx): the Sample's own Hotel results v1, byte for byte, in a project is never approved by the sample there, and agents cannot use it (2.5s)
+  ✓   5 [composer-experimental] › e2e/composer-a6-1.spec.ts:160:3 › A6.1: truthful and safe states that exist today › F3: a person's approval here, for the A2UI version in use, makes it usable; the other A2UI version stays unapproved (2.4s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:160:3 › A6.1: truthful and safe states that exist today › F3: a person's approval here, for the A2UI version in use, makes it usable; the other A2UI version stays unapproved (2.5s)
+  ✓   7 [composer-experimental] › e2e/composer-a6-1.spec.ts:178:3 › A6.1: truthful and safe states that exist today › F4 (Astryx, U6): a finalized version that asks for a private value is not approved here, and no approval is offered (2.5s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:178:3 › A6.1: truthful and safe states that exist today › F4 (Astryx, U6): a finalized version that asks for a private value is not approved here, and no approval is offered (2.5s)
+  ✓   9 [composer-experimental] › e2e/composer-a6-1.spec.ts:195:3 › A6.1: truthful and safe states that exist today › F5: an authority this browser cannot open is not proof that nothing is approved (2.4s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:195:3 › A6.1: truthful and safe states that exist today › F5: an authority this browser cannot open is not proof that nothing is approved (2.6s)
+  ✓  11 [composer-experimental] › e2e/composer-a6-1.spec.ts:226:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept (2.9s)
+  ✓  13 [composer-experimental] › e2e/composer-a6-1.spec.ts:248:3 › A6.1: truthful and safe states that exist today › F7: the Sample is as it was (1.5s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:226:3 › A6.1: truthful and safe states that exist today › F6 (G2): a stored draft this build cannot open survives an ordinary write, and the load report says it is kept (2.9s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-a6-1.spec.ts:248:3 › A6.1: truthful and safe states that exist today › F7: the Sample is as it was (1.5s)
+
+  14 passed (21.0s)
+exit 0

@@ -1,0 +1,236 @@
+{
+ "build": "previous",
+ "viewport": [
+  390,
+  844
+ ],
+ "presses": 21,
+ "chooserOpened": 15,
+ "noChooser": [
+  {
+   "run": 1,
+   "nth": 1,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 4,
+   "nth": 2,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 6,
+   "nth": 2,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 7,
+   "nth": 1,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 8,
+   "nth": 1,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 9,
+   "nth": 2,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  }
+ ],
+ "firstImportsOnScreen": 9,
+ "secondImportsOnScreen": 0,
+ "secondImports": 6,
+ "focusEverInNotice": false,
+ "list": [
+  {
+   "run": 0,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 0,
+   "nth": 2,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 0,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 1,
+   "nth": 1,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 2,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 2,
+   "nth": 2,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 0,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 3,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 3,
+   "nth": 2,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 0,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 4,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 4,
+   "nth": 2,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 5,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 5,
+   "nth": 2,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 0,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 6,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 6,
+   "nth": 2,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 7,
+   "nth": 1,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 8,
+   "nth": 1,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 9,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 9,
+   "nth": 2,
+   "chooser": false,
+   "focusAtPress": "import-project",
+   "focusAfter": "import-project"
+  },
+  {
+   "run": 10,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 10,
+   "nth": 2,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 0,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 11,
+   "nth": 1,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 1,
+   "focusAfter": "body",
+   "focusInNotice": false
+  },
+  {
+   "run": 11,
+   "nth": 2,
+   "chooser": true,
+   "focusAtPress": "import-project",
+   "ratioOnScreen": 0,
+   "focusAfter": "body",
+   "focusInNotice": false
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+Tue Dec 15 13:37:37 UTC 2026
+== Paths changed 3195e62..88f686e ==
+total 153; under docs/ 149; outside docs/ 4
+  9	3	apps/composer/app/composer.tsx
+  13	1	apps/composer/app/state.tsx
+  183	0	e2e/composer-a6a-default.spec.ts
+  36	0	e2e/composer-a6a-experimental.spec.ts
+under docs/, by folder:
+      103 a6a-review/
+        1 functional/A6a.md
+        1 functional/ROADMAP.md
+       44 functional/a6a-evidence/s1/
+== Nothing foundational (files changed, since 3195e62 / since main) ==
+  packages: 0 / 0
+  pnpm-lock.yaml: 0 / 0
+  pnpm-workspace.yaml: 0 / 0
+  package.json: 0 / 0
+  apps/*/package.json: 0 / 0
+  packages/*/package.json: 0 / 0
+  .github: 0 / 0
+  apps/authority: 0 / 0
+  apps/agent: 0 / 0
+  apps/web: 0 / 0
+  apps/composer/scripts: 0 / 0
+  apps/composer/lib: 0 / 0
+  apps/composer/worker: 0 / 0
+  apps/composer/next.config.mjs: 0 / 0
+  apps/composer-runner: 0 / 0
+  wrangler*.jsonc: 0 / 0
+  apps/*/wrangler*: 0 / 0
+  tsconfig.base.json: 0 / 0
+  acceptance: 0 / 0
+  apps/composer/experimental: 0 / 1
+  apps/composer/app/project-portability.ts: 0 / 1
+  apps/composer/app/project-portability.test.ts: 0 / 1
+  apps/composer/app/projects.ts: 0 / 0
+  playwright*.ts: 0 / 2
+  e2e/a6a.ts: 0 / 1
+== e2e/ since 3195e62 and since main ==
+  since 3195e62: 183	0	e2e/composer-a6a-default.spec.ts
+  since 3195e62: 36	0	e2e/composer-a6a-experimental.spec.ts
+  since main:    151	0	e2e/a6a.ts
+  since main:    400	0	e2e/composer-a6a-default.spec.ts
+  since main:    253	0	e2e/composer-a6a-experimental.spec.ts
+== Locks and baselines: digests at main, 3195e62, 88f686e ==
+  apps/authority/prepared-gates.lock.json: 192d8a82 192d8a82 192d8a82
+  docs/repositioning/protocol-check/p0/baseline.json: f9d40244 f9d40244 f9d40244
+  docs/repositioning/protocol-check/p0/baseline.p1a.json: ec0499f9 ec0499f9 ec0499f9
+  docs/repositioning/protocol-check/p0/baseline.p1b.json: 5e85ef72 5e85ef72 5e85ef72
+  docs/repositioning/protocol-check/p0/baseline.p2b.json: 08247d37 08247d37 08247d37
+  packages/worker-runtime/prepared-gates.lock.json: 192d8a82 192d8a82 192d8a82
+== Test and config lines removed since 3195e62 (a removed line in a test is where an assertion could be weakened) ==
+  removed lines in e2e/ and playwright configs: 0
+  removed lines in apps/**/*.test.*: 0
+  added .skip/.only/.fixme/test.fail in e2e: 0
+  added timeouts in e2e:
+    +    test.setTimeout(90_000);
+    +    test.setTimeout(90_000);
+    +    test.setTimeout(90_000);
+    +    test.setTimeout(90_000);
+  commit messages with a CI skip: 0
+== Production lines removed since 3195e62 ==
+  -import { COMPOSITIONS_NOT_KEPT } from "./project-portability";
+  -    if (state.notice?.includes(COMPOSITIONS_NOT_KEPT)) noticeRef.current?.scrollIntoView({ block: "nearest" });
+  -  }, [state.notice]);
+  -    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject, dismissNotice, sourceWarning, dismissSourceWarning, importW
+== The experimental branch of importProject and the experimental source ==
+  apps/composer/experimental changed: 0 files
+  importWarning lines in state.tsx changed: 3  (0 expected: the dependency list line names importWarning and is listed below)
+    +   * raises `importWarning` instead and leaves this at 0.
+    -    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject,
+    +    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubject,
+== Persistence: does anything store or read the new counter? ==
+  apps/composer/app/composer.tsx:147:  // kept raises `importDisclosure`, and the step runs once for each new value, so a second such import says it again
+  apps/composer/app/composer.tsx:151:  const disclosureInView = useRef(state.importDisclosure);
+  apps/composer/app/composer.tsx:154:    if (state.importDisclosure === disclosureInView.current) return;
+  apps/composer/app/composer.tsx:155:    disclosureInView.current = state.importDisclosure;
+  apps/composer/app/composer.tsx:157:  }, [state.importDisclosure]);
+  apps/composer/app/state.tsx:285:  importDisclosure: number;
+  apps/composer/app/state.tsx:473:  // A6a, S1: the default build's import disclosures (see `importDisclosure` above).
+  apps/composer/app/state.tsx:474:  const [importDisclosure, setImportDisclosure] = useState(0);
+  apps/composer/app/state.tsx:2217:      importDisclosure,
+  apps/composer/app/state.tsx:2275:    [mode, agentUp, projectPath, manifest, contract, profile, ledger, rediscovery, emit, validate, busy, notice, noticeKind, noticeSubjec

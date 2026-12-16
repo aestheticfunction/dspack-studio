@@ -1,0 +1,764 @@
+{
+ "build": "revised",
+ "viewport": [
+  390,
+  844
+ ],
+ "sameFileTwice": {
+  "first": {
+   "clickedAt": 1051,
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0,
+   "storage": {
+    "added": [
+     "composer.project.flows.<new>",
+     "composer.project.vocab.<new>"
+    ],
+    "removed": [],
+    "changed": [
+     "composer.lastProject.v1",
+     "composer.projects.v1"
+    ],
+    "idb": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "newProjects": 1,
+    "newProjectSource": {
+     "kind": "imported"
+    },
+    "earlierEntriesByteIdentical": true,
+    "identical": false
+   }
+  },
+  "second": {
+   "clickedAt": 1110,
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 2,
+   "scrollIntoViewElsewhere": 0,
+   "storage": {
+    "added": [
+     "composer.project.flows.<new>",
+     "composer.project.vocab.<new>"
+    ],
+    "removed": [],
+    "changed": [
+     "composer.lastProject.v1",
+     "composer.projects.v1"
+    ],
+    "idb": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "newProjects": 1,
+    "newProjectSource": {
+     "kind": "imported"
+    },
+    "earlierEntriesByteIdentical": true,
+    "identical": false
+   }
+  },
+  "secondAfter1500ms": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 2,
+   "scrollIntoViewElsewhere": 0
+  },
+  "afterScrollingDownInBuild": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": -119.5,
+    "bottom": -4,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 316,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 2,
+   "scrollIntoViewElsewhere": 0
+  },
+  "afterVisitingOtherViews": {
+   "nav-surfaces": {
+    "scrollY": 574,
+    "maxScroll": 574,
+    "scrollIntoViewOnNotice": 2,
+    "noticeSaysNotKept": true
+   },
+   "nav-flows": {
+    "scrollY": 1645,
+    "maxScroll": 1645,
+    "scrollIntoViewOnNotice": 2,
+    "noticeSaysNotKept": true
+   },
+   "nav-build": {
+    "scrollY": 316,
+    "maxScroll": 316,
+    "scrollIntoViewOnNotice": 2,
+    "noticeSaysNotKept": true
+   }
+  },
+  "third": {
+   "clickedAt": 1110,
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 3,
+   "scrollIntoViewElsewhere": 0,
+   "storage": {
+    "added": [
+     "composer.project.flows.<new>",
+     "composer.project.vocab.<new>"
+    ],
+    "removed": [],
+    "changed": [
+     "composer.lastProject.v1",
+     "composer.projects.v1"
+    ],
+    "idb": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "newProjects": 1,
+    "newProjectSource": {
+     "kind": "imported"
+    },
+    "earlierEntriesByteIdentical": true,
+    "identical": false
+   }
+  },
+  "identities": {
+   "count": 3,
+   "distinct": true
+  },
+  "earlierProjectRecordsByteIdentical": true,
+  "earlierProjectRecords": 2,
+  "leaks": [],
+  "callsOnNotice": [
+   {
+    "holdsNotice": true,
+    "noticeThen": "Opened “Checkout copy”. This file has compositions; this build d",
+    "onBuild": true,
+    "scrollYThen": 316,
+    "args": "[{\"block\":\"nearest\"}]"
+   },
+   {
+    "holdsNotice": true,
+    "noticeThen": "Opened “Checkout copy”. This file has compositions; this build d",
+    "onBuild": true,
+    "scrollYThen": 316,
+    "args": "[{\"block\":\"nearest\"}]"
+   },
+   {
+    "holdsNotice": true,
+    "noticeThen": "Opened “Checkout copy”. This file has compositions; this build d",
+    "onBuild": true,
+    "scrollYThen": 316,
+    "args": "[{\"block\":\"nearest\"}]"
+   }
+  ]
+ },
+ "twoFilesOneName": {
+  "first": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0,
+   "storage": {
+    "added": [
+     "composer.lastProject.v1",
+     "composer.project.flows.<new>",
+     "composer.project.vocab.<new>",
+     "composer.projects.v1"
+    ],
+    "removed": [],
+    "changed": [],
+    "idb": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "newProjects": 1,
+    "newProjectSource": {
+     "kind": "imported"
+    },
+    "earlierEntriesByteIdentical": true,
+    "identical": false
+   }
+  },
+  "second": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 2,
+   "scrollIntoViewElsewhere": 0,
+   "storage": {
+    "added": [
+     "composer.project.flows.<new>",
+     "composer.project.vocab.<new>"
+    ],
+    "removed": [],
+    "changed": [
+     "composer.lastProject.v1",
+     "composer.projects.v1"
+    ],
+    "idb": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "newProjects": 1,
+    "newProjectSource": {
+     "kind": "imported"
+    },
+    "earlierEntriesByteIdentical": true,
+    "identical": false
+   }
+  },
+  "identities": {
+   "count": 2,
+   "distinct": true
+  },
+  "leaks": [],
+  "refundStored": false
+ },
+ "ordinaryAfterPopulated": {
+  "ordinaryAlone": {
+   "clickedAt": 901,
+   "notice": {
+    "saysNotKept": false,
+    "text": "Opened “Plain file”. This project was imported; it works in this browser. Export again to move i",
+    "top": -61,
+    "bottom": -4,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 258,
+   "maxScroll": 258,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Plain fileImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 0,
+   "scrollIntoViewElsewhere": 0
+  },
+  "populated": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0
+  },
+  "ordinary": {
+   "clickedAt": 1110,
+   "notice": {
+    "saysNotKept": false,
+    "text": "Opened “Plain file”. This project was imported; it works in this browser. Export again to move i",
+    "top": -61,
+    "bottom": -4,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 258,
+   "maxScroll": 258,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Plain fileImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0
+  }
+ },
+ "openingAnotherProject": {
+  "populated": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0
+  },
+  "clickedAt": 1551,
+  "opened": {
+   "notice": {
+    "saysNotKept": false,
+    "text": "Opened “Earlier work”. This project was imported; it works in this browser. Export again to move",
+    "top": -61.5,
+    "bottom": -4.5,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 258,
+   "maxScroll": 258,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Earlier workImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0
+  },
+  "storageChangedKeys": [
+   "composer.lastProject.v1",
+   "composer.projects.v1"
+  ],
+  "storageAdded": []
+ },
+ "nameContainsTheSentence": {
+  "asFirstImport": {
+   "clickedAt": 901,
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Copy notes: This file has compositions; this build does not keep them.”. This project wa",
+    "top": -80.5,
+    "bottom": -4,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 310,
+   "maxScroll": 310,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Copy notes: This file has compositions; this build does not keep them.Imported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 0,
+   "scrollIntoViewElsewhere": 0
+  },
+  "afterAPopulatedImport": {
+   "populated": {
+    "notice": {
+     "saysNotKept": true,
+     "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+     "top": 11.5,
+     "bottom": 127,
+     "ratioOnScreen": 1,
+     "role": "status",
+     "live": "polite"
+    },
+    "scrollY": 185,
+    "maxScroll": 316,
+    "focus": {
+     "tag": "body",
+     "testid": null,
+     "insideNotice": false
+    },
+    "project": "Checkout copyImported",
+    "importError": null,
+    "overflowX": 0,
+    "scrollIntoViewOnNotice": 1,
+    "scrollIntoViewElsewhere": 0
+   },
+   "ordinary": {
+    "clickedAt": 1110,
+    "notice": {
+     "saysNotKept": true,
+     "text": "Opened “Copy notes: This file has compositions; this build does not keep them.”. This project wa",
+     "top": -80.5,
+     "bottom": -4,
+     "ratioOnScreen": 0,
+     "role": "status",
+     "live": "polite"
+    },
+    "scrollY": 310,
+    "maxScroll": 310,
+    "focus": {
+     "tag": "body",
+     "testid": null,
+     "insideNotice": false
+    },
+    "project": "Copy notes: This file has compositions; this build does not keep them.Imported",
+    "importError": null,
+    "overflowX": 0,
+    "scrollIntoViewOnNotice": 1,
+    "scrollIntoViewElsewhere": 0
+   }
+  }
+ },
+ "refusedThenCancelled": {
+  "populated": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0
+  },
+  "refused": {
+   "clickedAt": 1110,
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": -913.5,
+    "bottom": -798,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 1110,
+   "maxScroll": 1791,
+   "focus": {
+    "tag": "button",
+    "testid": "import-project",
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": "Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1.",
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0,
+   "storageIdentical": true
+  },
+  "cancelled": {
+   "clickedAt": 1110,
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": -913.5,
+    "bottom": -798,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 1110,
+   "maxScroll": 1745,
+   "focus": {
+    "tag": "button",
+    "testid": "import-project",
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0,
+   "storageIdentical": true
+  },
+  "nextPopulated": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 2,
+   "scrollIntoViewElsewhere": 0
+  }
+ },
+ "byKeyboard": {
+  "first": {
+   "focusAtPress": "import-project",
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Keyboard copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Keyboard copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0
+  },
+  "second": {
+   "focusAtPress": "import-project",
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Keyboard copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Keyboard copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 2,
+   "scrollIntoViewElsewhere": 0
+  }
+ },
+ "reload": {
+  "populated": {
+   "notice": {
+    "saysNotKept": true,
+    "text": "Opened “Checkout copy”. This file has compositions; this build does not keep them. This version ",
+    "top": 11.5,
+    "bottom": 127,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 185,
+   "maxScroll": 316,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 1,
+   "scrollIntoViewElsewhere": 0
+  },
+  "afterReload": {
+   "notice": {
+    "saysNotKept": false,
+    "text": "Opened “Checkout copy”. This project was imported; it works in this browser. Export again to mov",
+    "top": 196.5,
+    "bottom": 253.5,
+    "ratioOnScreen": 1,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 0,
+   "maxScroll": 258,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Checkout copyImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 0,
+   "scrollIntoViewElsewhere": 0
+  },
+  "ordinaryAfterReload": {
+   "clickedAt": 1051,
+   "notice": {
+    "saysNotKept": false,
+    "text": "Opened “Plain file”. This project was imported; it works in this browser. Export again to move i",
+    "top": -61,
+    "bottom": -4,
+    "ratioOnScreen": 0,
+    "role": "status",
+    "live": "polite"
+   },
+   "scrollY": 258,
+   "maxScroll": 258,
+   "focus": {
+    "tag": "body",
+    "testid": null,
+    "insideNotice": false
+   },
+   "project": "Plain fileImported",
+   "importError": null,
+   "overflowX": 0,
+   "scrollIntoViewOnNotice": 0,
+   "scrollIntoViewElsewhere": 0
+  },
+  "anyStoredKeyOrValueNamesTheEvent": false,
+  "sessionStorageKeys": []
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "system": "astryx",
+ "a2ui": "0.9.1",
+ "galleryCard": "Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Choose Lumen Chiado New search Hotel results Compares the hotels a search found, lets the person choose one, and confirms the reservation. v1 · Finalized · not approved on this device",
+ "opened": {
+  "status": "Finalized · not approved on this device",
+  "standing": "not-here",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+  "versions": "v1 Finalized · not approved on this device (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1Not approved",
+   "1.0 [none] A2UI 1.0Not approved"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Not for A2UI 0.9.1",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "enabled",
+   "primaryApprove": true,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": false,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Finalized · not approved on this device",
+   "Finalized · not approved on this device",
+   "Approve for A2UI 0.9.1…",
+   "v1 · Finalized · not approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for."
+  ]
+ },
+ "versionMenu": {
+  "text": "v1 Finalized · not approved on this device Create draft from v1",
+  "items": [
+   "version-option-1",
+   "version-create-draft"
+  ]
+ },
+ "approval": {
+  "status": "Finalized · not approved on this device",
+  "standing": "not-here",
+  "thisVersion": "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+  "versions": "v1 Finalized · not approved on this device (shown)",
+  "byVersion": [
+   "0.9.1 [none] A2UI 0.9.1 Not approved",
+   "1.0 [none] A2UI 1.0 Not approved"
+  ],
+  "eligible": "false",
+  "eligibility": "Simulated agents on this device: Not eligible for agents.A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.See it in Agents",
+  "facts": [
+   "Checks => Pass under the current rules: evidence, not an approval",
+   "Approved on this device => Not for A2UI 0.9.1",
+   "Simulated agents here => Can’t use it yet",
+   "Suits every agent task => Not established: checks and approval don’t show that a screen fits every task",
+   "Published => No: nothing in a project is published, and no agent outside this page can find it",
+   "Run by an agent => Never here: trying it shows what would be sent, and nothing runs"
+  ],
+  "offered": {
+   "approveProtocol": "enabled",
+   "primaryApprove": true,
+   "withdraw": false,
+   "restore": false,
+   "createDraft": false,
+   "withdrawnNote": null
+  },
+  "lines": [
+   "Version v1, Finalized · not approved on this device",
+   "Finalized · not approved on this device",
+   "Approve for A2UI 0.9.1…",
+   "v1 · Finalized · not approved on this device",
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+   "v1 Finalized · not approved on this device (shown)",
+   "Approval",
+   "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+   "Not approved",
+   "Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.",
+   "Approve v1 for A2UI 0.9.1…",
+   "A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.",
+   "Pass under the current rules: evidence, not an approval",
+   "Approved on this device",
+   "Not established: checks and approval don’t show that a screen fits every task",
+   "Where this approval goes",
+   "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+   "The Approval section is open, in the inspector's Checks."
+  ]
+ },
+ "technical": "Technical details Composition id hotel-results Version v1 · finalized Definition hash 232a1fe4fced Contract Astryx reference · 4c6ce46dcdb2 Toolchain lint 0.7.1 · emit 0.10.0 · runtime r1a-3 What runs The design system's rules (S1–S3) and the catalog gates (A1–A3) State ready · Review before a transaction Surface id hotel-results-43xyr62utjz5kb4sljf3vtn77a-1 Instantiation 1.0 ms in this browser Rules behind expected refusals One hotel: rule.review-offers-alternatives Action Payload choose {\"hotelId\":\"h-101\"} choose {\"hotelId\":\"h-102\"} choose {\"hotelId\":\"h-103\"} new_search {}",
+ "approveDialog": "Approve v1 on this device for A2UI 0.9.1? v1 doesn’t change. This records an approval of this exact version for A2UI 0.9.1. Recorded on this device only, for A2UI 0.9.1. A2UI 1.0 is approved separately. It stays in this browser, for this project. Nothing is published, and no agent gets anything. This screen commits something. This approval does not cover a review of its confirmation step. Approve for A2UI 0.9.1 on this device Cancel",
+ "withInspector": [
+  "Version v1, Finalized · not approved on this device",
+  "Finalized · not approved on this device",
+  "Approve for A2UI 0.9.1…",
+  "v1 · Finalized · not approved on this device",
+  "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+  "v1 is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.",
+  "v1 Finalized · not approved on this device (shown)",
+  "Approval",
+  "Approval here is on this device only: a person’s decision for this project. It is not an authority’s approval.",
+  "Not approved",
+  "Each A2UI version is approved separately. v1 has no approval for any A2UI version on this device.",
+  "Approve v1 for A2UI 0.9.1…",
+  "A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.",
+  "Pass under the current rules: evidence, not an approval",
+  "Approved on this device",
+  "Not established: checks and approval don’t show that a screen fits every task",
+  "Where this approval goes",
+  "Nowhere. Approving here records a person’s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project’s export does not include compositions or approvals.",
+  "v1 · finalized",
+  "The Approval section is open, in the inspector's Checks."
+ ],
+ "authority": {
+  "version": 2,
+  "generation": 0,
+  "withdrawn": [],
+  "history": []
+ },
+ "agents": {
+  "eligible": [],
+  "excluded": [
+   "discovery-excluded-hotel-results-1: Hotels in Lisbon 3 nights. Compare and choose one. Casa do Rio Area Alfama Price per night $142 Guest rating 8.9 / 10 Choose Casa do Rio Hotel Miradouro Area Graça Price per night $188 Guest rating 9.2 / 10 Choose Hotel Miradouro Lumen Chiado Area Chiado Price per night $231 Guest rating 9.0 / 10 Ch {kinds: protocol}"
+  ],
+  "notYet": true,
+  "lines": [
+   "Switching starts new sessions in that version: nothing on screen is carried over, and agents use a composition only in an A2UI version it is approved for.",
+   "Evaluated from this device’s approvals when asked; nothing is published, and no agent outside this page sees it.",
+   "v1 · Finalized · not approved on this device",
+   "A person has not approved it for A2UI 0.9.1. Passing checks at 0.9.1 does not approve it.",
+   "In Checks: approve it for this A2UI version."
+  ]
+ },
+ "versionsRecordUnchanged": true
+}

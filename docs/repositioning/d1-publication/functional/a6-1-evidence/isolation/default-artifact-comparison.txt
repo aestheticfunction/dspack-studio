@@ -1,0 +1,14 @@
+baseline default artifact (source identical to main 1f44d45 under apps/ and packages/): 30 files, build id TDW82FirOqN-iYBq7i6eY
+candidate default artifact (head f3e8b0262378e6174ae7506cc636db4a6729bbe9): 30 files, build id CKcJmOF_uLMlUdZ-gy6Vf
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False; and the per-build render key: True
+  index.html: equal after normalising the build id: False; and the per-build render key: True
+  index.txt: equal after normalising the build id: False; and the per-build render key: True
+webpack runtime: _next/static/chunks/webpack-b009adc2ee9eca3e.js
+files containing 'addProjectEntry': 0
+files containing 'did not read back as written': 0
+files containing 'can’t be told': 0
+files containing 'Finalized · not approved': 0
+files containing 'kept as stored': 0
+files containing 'finalOnly': 0

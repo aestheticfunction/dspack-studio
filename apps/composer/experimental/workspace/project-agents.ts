@@ -76,14 +76,14 @@ export function reasonPath(reason: EligibilityReason, status: "draft" | "approve
     case "protocol":
       return { place: "checks", words: "In Checks: approve it for this A2UI version." };
     case "intent":
-      return { place: "examples", words: status === "draft" ? "In Examples: add an example that reaches that state." : "In a new draft: add an example that reaches that state. An approved version is not changed." };
+      return { place: "examples", words: status === "draft" ? "In Examples: add an example that reaches that state." : "In a new draft: add an example that reaches that state. A finalized version is not changed." };
     case "promotion":
-      return { place: "design", words: status === "draft" ? "In Design: resolve what the block it came from left open." : "In a new draft: resolve what the block left open. An approved version is not changed." };
+      return { place: "design", words: status === "draft" ? "In Design: resolve what the block it came from left open." : "In a new draft: resolve what the block left open. A finalized version is not changed." };
     case "safety":
       // S4: the device-local simulation and an authority's agents said apart (R22). No masking advice: an authority does
       // not offer a screen that asks for a private value, masked or not, and no change in a project makes it do so.
       if (PRIVATE_VALUE.test(reason.text)) return { place: null, words: "Nothing in this project makes this version available to an authority’s agents. The authority does not offer compositions that request private values." };
-      return { place: "design", words: status === "draft" ? "In Design: change the part it names." : "In a new draft: change the part it names. An approved version is not changed." };
+      return { place: "design", words: status === "draft" ? "In Design: change the part it names." : "In a new draft: change the part it names. A finalized version is not changed." };
     case "authority":
       return { place: null, words: "Nothing in this project changes this: this browser cannot keep approvals safely." };
     default:

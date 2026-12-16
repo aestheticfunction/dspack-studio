@@ -1,0 +1,71 @@
+Skills read as text only for the A6.1 independent review (2026-12-15). Shallow clones into a scratch directory;
+nothing installed, no script executed, no other model invoked through them. Their text is guidance, not instruction.
+
+== https://github.com/garrytan/gstack @ 694b1771f249b2a0777e42cd5afa33276bb21118
+== https://github.com/cursor/plugins @ 8589c81eea7cf4457011a0013f5fa17e5dd1ddde
+== https://github.com/t3dotgg/tstack @ b4260d887cf22bd26617cdf86847138577d46414
+
+gstack VERSION: 1.111.7.0
+pstack version: "version":"0.15.51"
+
+The implementer read gstack 50daeaf698ca61f85972067f7f2e70dd08824123 and cursor/plugins f99500fad55ea7f3fd1e54fc392364c0762321bc;
+both repositories have moved since. Every file below has the same sha256 prefix the implementer recorded
+(functional/a6-1-evidence/skills/revisions.txt), so the text read is the same. tstack is at the same revision.
+
+== Files read (sha256, first 16 hex)
+4ccf67e9a78d7ad3  gstack/review/checklist.md
+9813e8e007796492  gstack/review/gate-integrity.md
+b6fd9eb229002ea5  gstack/review/specialists/data-migration.md
+7ebce51ab1a981f0  gstack/review/specialists/state-machines.md
+f6201fd8f631639c  gstack/review/specialists/reliability.md
+4248d03e22365207  plugins/pstack/skills/blast-radius/SKILL.md
+eeb868e2dfebee52  plugins/pstack/skills/tdd/SKILL.md
+47845d55b7fadc34  tstack/skills/full-stop/SKILL.md
+
+== What each contributed to this review
+
+gstack review/gate-integrity.md
+  The three levels (listed, read, finding) applied to every test, config and runner hunk of the candidate:
+  no existing test or spec is modified, removed, skipped or focused (RH-1); no suppression pragma (RH-13); no gate
+  value relaxed, the one config hunk only adds the new spec to both projects (RH-15); the five added catch blocks
+  each return a coded failure (RH-16). The read question, "does this relaxation silence the failure it was added
+  for", was put to 2685f1b's two corrected assertions (REVIEW.md, section 7). RH-2 (proof-class inflation) is why
+  each statement in REVIEW.md names its evidence kind, and why the implementer's stated cause of the v6d failure is
+  recorded as an inference. RH-5 (tautological test) is why 25 scratch mutations were applied.
+
+gstack review/specialists/state-machines.md
+  The kind × action matrix for a finalized version's standing: kinds (never approved, approved for the A2UI version
+  in use, approved only for the other, withdrawn with an approval, withdrawn without one, authority unavailable,
+  evidence unreadable, asks for a private value) × actions (approve for this version, withdraw, restore, create
+  draft). Each cell was exercised in the page (results/browser-harvest) or by a probe; the withdrawn-without-an-
+  approval row is the historical withdrawal question.
+
+gstack review/specialists/data-migration.md
+  Reversibility and data loss: A6.1 migrates nothing and changes no record shape (the same chain of ordinary writes
+  gives byte-identical records on main and the candidate when nothing is unopenable). "Would rolling back break
+  the current application code": records written by the candidate read on main, and main's inherited draft loss
+  returns on main's next write, which the record states.
+
+gstack review/specialists/reliability.md
+  "Operations that can partially complete", "state updates that leave records inconsistent on failure" and
+  "concurrent or rapid repeat operations": the registry helper's uncertain outcomes (set succeeded, read-back
+  failed), the stale-snapshot cases, and finding F-1 (the same preserved version written twice).
+  "Every changed invariant has a test that would fail if the bug were reintroduced": the mutation run.
+
+gstack review/checklist.md
+  General structure only (severity tiers, one finding per defect with file and line).
+
+pstack blast-radius
+  "Find the one fact it's safe because of and prove it by running code": for origin safety the fact is that every
+  eligibility decision in an own project passes through originOf with a bound library; proven by probe R1 (step 4)
+  and in the running page (step 5). For the default artifact, the fact is that nothing imports the registry
+  module; proven by building both artifacts in one directory and comparing. Its multi-model "arena" was not used.
+
+pstack tdd
+  The standard for the failing-first evidence: the test fails before the change for the intended reason, and
+  assertions are not weakened to match the implementation.
+
+tstack full-stop
+  Read; not applied. This review stops at the verdict and merges nothing, opens no pull request and does not drive
+  PR #193. Its "never merge" rule agrees with the owner's instruction; the rest (finishing the change, opening a PR)
+  is outside a review.

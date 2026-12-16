@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [s1-keyboard] › e2e/zz-a6a-s1-keyboard.spec.ts:13:3 › S1-K 390x844: twelve contexts, two keyboard imports each (57.0s)
+  ✓  2 [s1-keyboard] › e2e/zz-a6a-s1-keyboard.spec.ts:13:3 › S1-K 320x640: twelve contexts, two keyboard imports each (1.4m)
+
+  2 passed (2.4m)

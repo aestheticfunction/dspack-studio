@@ -1,0 +1,45 @@
+# A6a closure: Cloudflare, read-only (the API through this session's proxy), 2026-12-15T14:39:38Z
+
+## Before the merge (14:32:01Z)
+success True []
+3b60f0df-8f87-44b7-95b1-d4aecf054729 2026-12-15T00:48:05.443363Z [('a38036ec-e614-4eee-92a1-bdfeaf368e1f', 100)]
+c55b9003-ab9d-467c-a284-9221e3979938 2026-12-14T05:01:56.272541Z [('72489375-ccf6-46e2-9c5f-2ccf7965f017', 100)]
+
+## After the merge
+00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50 2026-12-15T14:35:12.986175Z wrangler {"workers/triggered_by": "deployment"} [('ce724afc-43b9-4232-aea2-70d40c3381de', 100)]
+3b60f0df-8f87-44b7-95b1-d4aecf054729 2026-12-15T00:48:05.443363Z wrangler {"workers/triggered_by": "deployment"} [('a38036ec-e614-4eee-92a1-bdfeaf368e1f', 100)]
+Workers Builds check on 1f44d45: build d874ae9a-22e8-428b-8248-d8cb650adce3, version ce724afc-43b9-4232-aea2-70d40c3381de
+
+## The deployed version against A5's
+ce724afc-43b9-4232-aea2-70d40c3381de 2026-12-15T14:35:12.202632Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
+a38036ec-e614-4eee-92a1-bdfeaf368e1f 2026-12-15T00:48:04.703179Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
+
+## Recent versions (uploads; only ce724afc is deployed)
+ce724afc 2026-12-15T14:35:12.202632Z {"workers/triggered_by": "version_upload"}
+abae0f82 2026-12-15T14:17:22.524413Z {"workers/alias": "claude-peaceful-gates-jjh9v8", "workers/triggered_by": "version_upload"}
+c862108c 2026-12-15T12:27:34.499016Z {"workers/alias": "claude-gallant-archimedes-shjhtg", "workers/triggered_by": "version_upload"}
+32c40821 2026-12-15T11:50:00.378653Z {"workers/alias": "claude-gallant-archimedes-shjhtg", "workers/triggered_by": "version_upload"}
+c96ca80d 2026-12-15T11:46:43.356229Z {"workers/alias": "claude-gallant-archimedes-shjhtg", "workers/triggered_by": "version_upload"}
+6553fe99 2026-12-15T11:01:17.143195Z {"workers/alias": "claude-peaceful-gates-jjh9v8", "workers/triggered_by": "version_upload"}
+
+## Authority resources
+D1 databases: []
+Durable Object namespaces: [('af-site_P5Accounting', 'af-site')]
+Worker scripts: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+Custom domains: [('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('composer.aesthetic-function.com', 'dspack-studio-composer'), ('regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('www.aesthetic-function.com', 'af-site'), ('www.regularsuperhero.com', 'regular-superhero')]
+Worker routes on the aesthetic-function.com zone: none ([]).
+
+## Deploy workflows (GitHub Actions; not part of Workers Builds)
+deploy-composer-experimental: 2 runs, latest 2026-10-18T11:57:12Z (workflow_dispatch); did not run for this merge
+deploy-composer: never run
+deploy-exhibit: 1 run, 2026-08-04T20:17:09Z
+Runs on 1f44d45: ci (push, run 49564063998) and Copilot's code review (run 49564061278) only.
+
+
+## Hosted AI: apps/composer/scripts/verify-hosted-ai-off.mjs --base https://composer.aesthetic-function.com (NODE_USE_ENV_PROXY=1)
+ok   active (100%) ce724afc-43b9-4232-aea2-70d40c3381de: HOSTED_AI "off"
+ok   latest upload ce724afc-43b9-4232-aea2-70d40c3381de is the active version
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.
+Re-read at 2026-12-15T15:11:54Z, after main CI finished: deployment 00a28c84 still serves ce724afc at 100%.

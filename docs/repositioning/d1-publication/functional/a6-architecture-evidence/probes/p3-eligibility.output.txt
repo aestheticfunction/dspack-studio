@@ -1,0 +1,79 @@
+
+ RUN  v3.2.7 <probes>
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+A. The legacy literal alone: a status-approved definition placed in a fresh project's `versions` record (what a naive restore would write)
+  write to versions.approved: {"ok":true}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  load issues: []
+  library status / origin: {"status":"approved","origin":"device"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  -- A2UI 0.9.1 --
+  checks ran at load and passed here: true
+  check evidence written by the load (approvals record entries): 1
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the host shows it (preview): true
+  authority record (this project, never approved here): {"version":2,"generation":0,"withdrawn":[],"history":[]}
+  protocolApproval, origin "device": {"approved":false,"messageVersion":"0.9.1","why":"none"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "device": {"eligible":false,"reasons":["protocol"],"headline":"Not eligible for agents."}
+  protocolApproval, origin "packaged": {"approved":true,"messageVersion":"0.9.1","generation":0,"id":"notification-settings@1#2cdcbc0ea90b A2UI 0.9.1 g0","source":"packaged"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "packaged": {"eligible":true,"reasons":[],"headline":"They can use this version. Not published: no agent outside this page can find it."}
+  standingOf (what the workspace would say today): {"kind":"not-here","short":"Not approved for A2UI 0.9.1","first":"Approved on this device · not for A2UI 0.9.1"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  -- A2UI 1.0 --
+  checks ran at load and passed here: true
+  check evidence written by the load (approvals record entries): 2
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the host shows it (preview): true
+  authority record (this project, never approved here): {"version":2,"generation":0,"withdrawn":[],"history":[]}
+  protocolApproval, origin "device": {"approved":false,"messageVersion":"1.0","why":"none"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "device": {"eligible":false,"reasons":["protocol"],"headline":"Not eligible for agents."}
+  protocolApproval, origin "packaged": {"approved":false,"messageVersion":"1.0","why":"none"}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  eligibility, origin "packaged": {"eligible":false,"reasons":["protocol"],"headline":"Not eligible for agents."}
+  standingOf (what the workspace would say today): {"kind":"not-here","short":"Not approved for A2UI 1.0","first":"Approved on this device · not for A2UI 1.0"}
+B. The origin ternary used in library.tsx: x === "device" ? "device" : "packaged"
+  origin value "device" becomes: device
+  origin value "packaged" becomes: packaged
+  origin value "restored" becomes: packaged
+  origin value undefined becomes: packaged
+C. An own-project composition with the Sample's id, version and bytes (hotel-results@1)
+  write the Sample's hotel-results@1 into the project's versions record: {"ok":true}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  same compositionSha256 as the Sample's: true
+  origin in the project / in the Sample: ["device","packaged"]
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  project twin, its own empty authority record, origin device: {"eligible":false,"reasons":["protocol"]}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  an approval entry as recorded (no project, no contract, no toolchain in it): [{"composition":"hotel-results","version":1,"compositionSha256":"232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913","messageVersion":"1.0","generation":0,"approvedAt":"2026-12-15T15:54:25.685Z"}]
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the same twin evaluated against ANOTHER context's authority record that approved that hash (what per-project databases prevent): {"eligible":true,"reasons":[]}
+
+stdout | p3-eligibility.probe.test.mts > probe 3: a finalized definition with no approval on this device
+  the two contexts' authority databases: ["composer.experimental.workspace.project.6f1d9c3a-0b5e-4b8a-9f2c-1e7d4a5b6c12","composer.experimental.workspace"]
+  check-evidence keys written (scoped per project): ["composer.experimental.workspace.project.<id>.versions","composer.experimental.workspace.project.<id>.approvals","composer.experimental.workspace.project.<id>.versions","composer.experimental.workspace.project.<id>.approvals"]
+
+ ✓ p3-eligibility.probe.test.mts (1 test)
+   ✓ probe 3: a finalized definition with no approval on this device 
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at <time>
+   Duration <omitted>
+

@@ -36,7 +36,7 @@ import {
 import { approveProtocolChange, type Authority } from "./authority";
 import { interactionIssues } from "./interaction";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
-import { definitionIssues, promotionBlockers, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { approvedToStore, definitionIssues, draftsToStore, ownProject, promotionBlockers, takenIds, unopenedOf, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { readRecord, withApproval, writeRecord, type KeyValueStore, type Promotion } from "./storage";
 
 type Json = Record<string, any>;
@@ -65,12 +65,27 @@ export async function createDraft(loaded: LoadedLibrary, id: string, store: KeyV
   if (!entry.approved) return { ok: false, reason: "there is no approved version to start a draft from" };
   const source = from === undefined ? entry.approved : loaded.library.get(id, from);
   if (!source || source.status !== "approved") return { ok: false, reason: `v${from} is not an approved version to start a draft from` };
+  // A6.1 (G2): one draft per composition, counting a stored draft this build cannot open. A new draft would replace it
+  // when the record is next written, so none is made.
+  const unopened = unopenedOf(loaded);
+  const hidden = unopened.drafts.find((d) => d.id === id);
+  if (hidden) return { ok: false, reason: `draft v${hidden.version} of this composition is kept on this device, but this build can’t open it; a new draft would replace it, so none was made` };
   const r = editComposition(loaded.library, id, source.version, () => {});
   if (!r.ok) return { ok: false, reason: r.reason };
-  const drafts = draftsWith(loaded, r.draft);
-  const written = writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store);
-  const origin = new Map(loaded.origin).set(keyOf(r.draft), "device");
-  return { ok: true, loaded: withLibrary(loaded, r.library, { drafts }, origin), version: r.draft.version, ...(written.ok ? {} : { warning: `The draft is kept for this session only: ${written.reason}.` }) };
+  // A6.1 (G2): numbered above every stored version of the composition, not only those this build opened.
+  const above = Math.max(0, ...unopened.approved.filter((c) => c.id === id).map((c) => c.version));
+  let draft = r.draft;
+  let library = r.library;
+  if (draft.version <= above) {
+    draft = { ...structuredClone(r.draft), version: above + 1 };
+    const rebuilt = createLibrary([...loaded.library.entries.flatMap((e) => e.versions), draft]);
+    if (rebuilt.issues.length > 0) return { ok: false, reason: rebuilt.issues[0]!.message };
+    library = rebuilt.library;
+  }
+  const drafts = draftsWith(loaded, draft);
+  const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
+  const origin = new Map(loaded.origin).set(keyOf(draft), "device");
+  return { ok: true, loaded: withLibrary(loaded, library, { drafts }, origin), version: draft.version, ...(written.ok ? {} : { warning: `The draft is kept for this session only: ${written.reason}.` }) };
 }
 
 /**
@@ -95,7 +110,7 @@ export async function editDraft(loaded: LoadedLibrary, id: string, version: numb
   const draft = v.definition;
   const library = JSON.stringify(draft) === JSON.stringify(r.draft) ? r.library : createLibrary(r.library.entries.flatMap((e) => e.versions).map((x) => (keyOf(x) === keyOf(draft) ? draft : x))).library;
   const drafts = draftsWith(loaded, draft);
-  const written = writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store);
+  const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
   const origin = new Map(loaded.origin).set(keyOf(draft), "device");
   return { ok: true, loaded: withLibrary(loaded, library, { drafts }, origin), version, ...(written.ok ? {} : { warning: `This edit is kept for this session only: ${written.reason}.` }) };
 }
@@ -119,21 +134,23 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
   const retired = packaged && !loaded.stored.retired.includes(key) ? [...loaded.stored.retired, key] : loaded.stored.retired;
   // Withdraw a packaged draft first: if that cannot be recorded, nothing is discarded.
   if (retired !== loaded.stored.retired) {
-    const w = writeRecord("versions", { approved: loaded.stored.approved.map((c) => structuredClone(c)), retired }, store);
+    const w = writeRecord("versions", { approved: approvedToStore(loaded, loaded.stored.approved).map((c) => structuredClone(c)), retired }, store);
     if (!w.ok) return { ok: false, reason: `the draft was not discarded: ${w.reason}` };
   }
-  const written = writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store);
+  const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
   const origin = new Map(loaded.origin);
   origin.delete(key);
-  // A promoted composition discarded before any version was approved is gone: its provenance goes with it.
+  // A promoted composition discarded before any version was approved is gone: its provenance goes with it. A6.1 (G2): a
+  // composition with a stored version this build cannot open is not gone, and keeps its provenance.
+  const gone = !r.library.entry(id) && !takenIds({ library: r.library, stored: loaded.stored }).has(id);
   let promotions = loaded.stored.promotions;
-  if (!r.library.entry(id) && promotions?.some((p) => p.composition === id)) {
+  if (gone && promotions?.some((p) => p.composition === id)) {
     promotions = promotions.filter((p) => p.composition !== id);
     writeRecord("promotions", { promoted: promotions.map((p) => ({ ...p })) }, store);
   }
   // A3: the same for a composition made from a screen. The record is read as stored now, since Build writes it too.
   let conversions = loaded.stored.conversions;
-  if (!r.library.entry(id)) {
+  if (gone) {
     const recorded = readRecord("conversions", store);
     if (recorded.status === "ok" && recorded.value.converted.some((c) => c.composition === id)) {
       conversions = recorded.value.converted.filter((c) => c.composition !== id);
@@ -182,7 +199,7 @@ export async function promoteBlockDraft(
    */
   build?: { surface: string; expansionDigest: string; intent: string; call: Record<string, unknown> },
 ): Promise<{ ok: true; loaded: LoadedLibrary; version: number; id: string; report: PromotionReport; warning?: string } | { ok: false; reason: string }> {
-  const taken = new Set(loaded.library.entries.map((e) => e.id));
+  const taken = takenIds(loaded);
   const promoted = promoteBlockFrom(block, reference, taken, build);
   const v = await validated(promoted.composition, loaded.binding);
   if (!v.ok) return { ok: false, reason: `the block could not become a composition: ${v.issues[0]}` };
@@ -196,7 +213,7 @@ export async function promoteBlockDraft(
   const promotions = [...(loaded.stored.promotions ?? []).filter((p) => p.composition !== composition.id), promotion];
   // Provenance first: a stored draft without it could later be approved without its block actions resolved.
   const recorded = writeRecord("promotions", { promoted: promotions.map((p) => ({ ...p })) }, store);
-  const written = recorded.ok ? writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store) : recorded;
+  const written = recorded.ok ? writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store) : recorded;
   const origin = new Map(loaded.origin).set(keyOf(composition), "device");
   return {
     ok: true,
@@ -250,14 +267,15 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   const stored = readRecord("versions", store);
   if (stored.status === "malformed" || stored.status === "incompatible") return { ok: false, reason: "the versions approved on this device could not be read, so nothing was approved" };
   const other = stored.value.approved.find((c) => keyOf(c) === key);
-  if (other && JSON.stringify(other) !== JSON.stringify(r.approved)) return { ok: false, reason: `another tab approved a different v${version} on this device; reload to see it. Nothing was approved here` };
+  if (other && JSON.stringify(other) !== JSON.stringify(r.approved))
+    return { ok: false, reason: ownProject(loaded) ? `a different finalized v${version} is already stored on this device; reload to see it. Nothing was approved here` : `another tab approved a different v${version} on this device; reload to see it. Nothing was approved here` };
   const storedRetired = stored.value.retired.length ? stored.value.retired : loaded.stored.retired;
   const retired = loaded.packaged.some((c) => keyOf(c) === key) && !storedRetired.includes(key) ? [...storedRetired, key] : storedRetired;
   const approved = [...stored.value.approved.filter((c) => keyOf(c) !== key), r.approved];
   const written = writeRecord("versions", { approved: approved.map((c) => structuredClone(c)), retired }, store);
   if (!written.ok) return { ok: false, reason: `nothing was approved: ${written.reason}` };
   const drafts = loaded.stored.drafts.filter((d) => keyOf(d) !== key);
-  const cleaned = writeRecord("drafts", { drafts: drafts.map((d) => structuredClone(d)) }, store);
+  const cleaned = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
   // Evidence only (versions.ts): the record of this check, never an authorization.
   const evidence = readRecord("approvals", store);
   if (evidence.status !== "incompatible") writeRecord("approvals", withApproval(evidence.value, approvalRecord(again.approval)), store);
@@ -267,7 +285,10 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   let protocolWarning: string | undefined;
   if (authority) {
     const a = authority.available ? await authority.update(approveProtocolChange(r.approved, again.approval.pins.compositionSha256, governor.messageVersion, "device")) : ({ ok: false, reason: authority.reason ?? "unavailable" } as const);
-    if (!a.ok) protocolWarning = `The version is approved, but its approval for A2UI ${governor.messageVersion} could not be recorded (${a.reason}), so agents cannot use it yet.`;
+    if (!a.ok)
+      protocolWarning = ownProject(loaded)
+        ? `v${version} is finalized, but its approval for A2UI ${governor.messageVersion} could not be recorded (${a.reason}), so it is not approved on this device and agents cannot use it.`
+        : `The version is approved, but its approval for A2UI ${governor.messageVersion} could not be recorded (${a.reason}), so agents cannot use it yet.`;
   }
   const warning = [cleaned.ok ? null : "The approved version is recorded; the old draft copy could not be removed and will be ignored.", protocolWarning].filter(Boolean).join(" ");
   return {

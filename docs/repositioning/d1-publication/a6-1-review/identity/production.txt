@@ -1,0 +1,7 @@
+Production, read-only (Cloudflare API, worker dspack-studio-composer, deployments list). Account identifier omitted.
+Read at the start of the review and again at 2026-12-15T20:26Z; the same both times.
+
+latest deployment  00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50  created 2026-12-15T14:35:12Z  version ce724afc-43b9-4232-aea2-70d40c3381de at 100%
+previous           3b60f0df-8f87-44b7-95b1-d4aecf054729  created 2026-12-15T00:48:05Z  version a38036ec-e614-4eee-92a1-bdfeaf368e1f at 100%
+
+No deployment was made by this review. The Workers Builds check on PR #193 is a build, not a deployment.

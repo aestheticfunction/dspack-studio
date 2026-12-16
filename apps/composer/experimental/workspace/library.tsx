@@ -59,7 +59,7 @@ import {
 import { canvasScopeFor, registryFor, wireframedNames } from "./registries";
 import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
-import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, promotionOf, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, originOf as originIn, ownProject, promotableBlocks, promotionBlockers, promotionOf, takenIds, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { A2UI_VERSION_KEY, conversionDay, conversionNeeds, conversionOf } from "./conversion";
 import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
@@ -782,7 +782,9 @@ export function LibraryWorkspace({
         record,
         approvalGeneration: ready.approvalGen.get(k),
         promotionBlockers: await promotionBlockers(ready.loaded, definition),
-        origin: ready.loaded.origin.get(k) === "device" ? "device" : "packaged",
+        // A6.1: an own project's version is always this device's, whatever its origin entry says (never the sample's approval).
+        origin: originIn(ready.loaded, k),
+        own: !isSample,
       });
       if (live) setEligibility({ key: k, value });
     })();
@@ -1108,7 +1110,8 @@ export function LibraryWorkspace({
     if (!current) return "The library is not loaded.";
     let made: CompositionDefinition;
     try {
-      made = blankComposition(binding, input, current.loaded.library.entries.map((e) => e.id));
+      // A6.1 (G2): never an id kept on this device for a definition this build cannot open.
+      made = blankComposition(binding, input, [...takenIds(current.loaded)]);
     } catch (e) {
       return `${sentence((e as Error).message)}.`;
     }
@@ -1232,7 +1235,7 @@ export function LibraryWorkspace({
     lastValid.current.delete(key);
     persist({ ...prefs, version: entry?.approved?.version ?? entry?.versions[0]?.version ?? null, scenario: null, state: null });
     setTab("design");
-    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${definition.version} discarded. The approved versions are unchanged.` });
+    setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${definition.version} discarded. The ${isSample ? "approved" : "finalized"} versions are unchanged.` });
     setAnnounce(`Draft v${definition.version} discarded.`);
     setTimeout(() => canvasHeading.current?.focus(), 0);
   };
@@ -1263,6 +1266,14 @@ export function LibraryWorkspace({
     setAnnounce(`Version ${definition.version} approved on this device for A2UI ${a2uiVersion}.`);
   };
 
+  /**
+   * A6.1 (G1, A6-D2): in an own project, an approval is only what this device's authority records, and whether that
+   * record could be read is said apart. True when it could not be (unavailable, or unreadable evidence that blocks
+   * every approval): then no version is called approved, not approved or withdrawn by a person. The Sample is unchanged.
+   */
+  const approvalsUnread = !isSample && !(authorityRef.current?.available && !authorityRef.current.blockAll);
+  /** A6.1 (G1): an own project's finalized version with no approval on this device for any A2UI version. */
+  const finalOnly = (v: CompositionDefinition) => !isSample && v.status === "approved" && !approvalsUnread && !isWithdrawn(v) && protocolsOf(v).length === 0;
   /** Whether this version's approval is withdrawn on this device: its host says so. */
   const isWithdrawn = (v: CompositionDefinition | undefined) => !!v && v.status === "approved" && !!ready?.hosts.get(versionKey(v.id, v.version))?.isWithdrawn(v.id);
   /** The A2UI versions a person approved this exact approved version for, as the authority's record stands (P2b review). */
@@ -1270,12 +1281,12 @@ export function LibraryWorkspace({
     if (!ready || v.status !== "approved") return [];
     const k = versionKey(v.id, v.version);
     const sha = ready.shas.get(k);
-    return sha ? approvedProtocols(ready.authority, v, sha, ready.loaded.origin.get(k) === "device" ? "device" : "packaged") : [];
+    return sha ? approvedProtocols(ready.authority, v, sha, originIn(ready.loaded, k)) : [];
   };
   /** Approved for the A2UI version in use, and not withdrawn. */
   const approvedHere = (v: CompositionDefinition | undefined) => !!v && v.status === "approved" && !isWithdrawn(v) && protocolsOf(v).includes(a2uiVersion);
   /** Where a version came from: with the sample, or made on this device. */
-  const originOf = (v: CompositionDefinition): "packaged" | "device" => (ready?.loaded.origin.get(versionKey(v.id, v.version)) === "device" ? "device" : "packaged");
+  const originOf = (v: CompositionDefinition): "packaged" | "device" => (ready ? originIn(ready.loaded, versionKey(v.id, v.version)) : "packaged");
   /**
    * Where the approval for A2UI `line` came from (D1.1a): "sample" for the approval a sample version comes with, at
    * the A2UI version it was given for; "device" for one recorded on this device; null for none. Never a person's
@@ -1315,7 +1326,14 @@ export function LibraryWorkspace({
       const source = approvalSource(v, line);
       if (source) approvals[line] = source;
     }
-    return { status: v.status === "approved" ? "approved" : "draft", origin: originOf(v) === "device" ? "device" : "sample", withdrawn: isWithdrawn(v), approvals, asksPrivate: asksPrivate(v) };
+    return {
+      status: v.status === "approved" ? "approved" : "draft",
+      origin: originOf(v) === "device" ? "device" : "sample",
+      withdrawn: isWithdrawn(v),
+      approvals,
+      asksPrivate: asksPrivate(v),
+      ...(isSample ? {} : { own: { approvalsRead: !approvalsUnread } }),
+    };
   };
   const standingOf = (v: CompositionDefinition) => standingFor(factsOf(v), a2uiVersion);
 
@@ -1347,9 +1365,9 @@ export function LibraryWorkspace({
     const authority = authorityRef.current;
     if (!current || !definition || definition.status !== "approved" || !authority) return;
     const k = versionKey(definition.id, definition.version);
-    const origin = current.loaded.origin.get(k) === "device" ? "device" : "packaged";
+    const origin = originIn(current.loaded, k);
     const record = await authority.read();
-    const e = await agentEligibility({ definition, host: current.hosts.get(k), check: current.checks.get("none")?.get(k), governor: current.governors.get("none")!, authority, record, approvalGeneration: current.approvalGen.get(k), promotionBlockers: await promotionBlockers(current.loaded, definition), origin });
+    const e = await agentEligibility({ definition, host: current.hosts.get(k), check: current.checks.get("none")?.get(k), governor: current.governors.get("none")!, authority, record, approvalGeneration: current.approvalGen.get(k), promotionBlockers: await promotionBlockers(current.loaded, definition), origin, own: !isSample });
     const blocking = e.reasons.filter((r) => r.kind !== "protocol");
     const say = (tone: "ok" | "bad", text: string) => {
       setNotice({ tone, text });
@@ -1534,7 +1552,7 @@ export function LibraryWorkspace({
     setLifecycleBusy(true);
     const authority = authorityRef.current;
     if (!authority) return;
-    const r = await withdrawApproval({ definition, host, authority, origin: ready.loaded.origin.get(key) === "device" ? "device" : "packaged" });
+    const r = await withdrawApproval({ definition, host, authority, origin: originIn(ready.loaded, key) });
     setLifecycleBusy(false);
     setLifecycle(null);
     if (!r.ok) {
@@ -1556,7 +1574,7 @@ export function LibraryWorkspace({
     const k = versionKey(ref.composition, ref.version);
     const host = current.hosts.get(k);
     if (!v || !host || (await shaOf(v)) !== ref.definitionSha256) return "that exact version is not here";
-    const r = await withdrawApproval({ definition: v, host, authority, origin: current.loaded.origin.get(k) === "device" ? "device" : "packaged" });
+    const r = await withdrawApproval({ definition: v, host, authority, origin: originIn(current.loaded, k) });
     if (!r.ok) return r.reason;
     const next = { ...(readyRef.current ?? current), authority: r.record };
     readyRef.current = next;
@@ -1580,7 +1598,7 @@ export function LibraryWorkspace({
     setAnnounce("Running the checks before restoring…");
     const authority = authorityRef.current;
     if (!authority) return;
-    const r = await restoreApproval({ governor: ready.governors.get("none")!, definition, host, authority, origin: ready.loaded.origin.get(key) === "device" ? "device" : "packaged" });
+    const r = await restoreApproval({ governor: ready.governors.get("none")!, definition, host, authority, origin: originIn(ready.loaded, key) });
     setLifecycleBusy(false);
     setLifecycle(null);
     if (!r.ok) {
@@ -2041,7 +2059,8 @@ export function LibraryWorkspace({
         if (!at || at === document.body) canvasHeading.current?.focus();
       }, 80);
   };
-  const taken = new Set(ready?.loaded.library.entries.map((e) => e.id) ?? []);
+  // A6.1 (G2): an id kept on this device for a definition this build cannot open is taken too.
+  const taken = ready ? takenIds(ready.loaded) : new Set<string>();
   const newDialog = creating && ready && (
     <NewCompositionDialog
       binding={binding}
@@ -2260,10 +2279,11 @@ export function LibraryWorkspace({
 
   // ---- Canvas -----------------------------------------------------------------------------------------------
 
-  const origin = definition ? ready.loaded.origin.get(key) : undefined;
+  // A6.1: in an own project nothing is the sample's, whatever the origin entry says.
+  const origin = definition ? (ownProject(ready.loaded) ? "device" : ready.loaded.origin.get(key)) : undefined;
   // What a draft changes from the approved version it follows: the packaged sample's own wording, or, for a
   // draft made or edited here, worked out from the two definitions (presentation.ts).
-  const changes = definition?.status === "draft" ? (origin === "packaged" ? VERSION_CHANGES[key] : entry?.approved ? { summary: describeChanges(entry.approved, definition) } : undefined) : undefined;
+  const changes = definition?.status === "draft" ? (origin === "packaged" ? VERSION_CHANGES[key] : entry?.approved ? { summary: describeChanges(entry.approved, definition, isSample ? "approved" : "finalized") } : undefined) : undefined;
   const approvedVersion = entry?.approved?.version;
   const draftState = definition?.status === "draft" ? (checking === key ? "checking" : !checkCurrent ? "unchecked" : check?.approval ? "pass" : "fail") : null;
   // ---- The toolbar (V3.1, V3.2): one status and one primary action or none, from one function (version-status.ts) ----
@@ -2457,7 +2477,9 @@ export function LibraryWorkspace({
                   },
                 ]
               : [{ id: "version-create-draft", label: `Create draft from v${definition.version}`, run: () => void startDraft() }]),
-            ...(connectedOn
+            // A6.1 (G1): a project's finalized version offers withdrawal only of an approval this device records, and
+            // nothing while its approvals can't be read.
+            ...(connectedOn || (!isSample && (approvalsUnread || finalOnly(definition)))
               ? []
               : isWithdrawn(definition)
                 ? [{ id: "version-restore", label: `Restore approval of v${definition.version}…`, run: () => openLifecycle("restore") }]
@@ -2761,6 +2783,12 @@ export function LibraryWorkspace({
   /** Where a version is approved, per A2UI version; `privateNote` adds that it asks for a private value. */
   const approvalsOf = (v: CompositionDefinition, privateNote = true): string => {
     if (connectedOn) return shortStanding(v);
+    // A6.1 (G1): a project's finalized version with no approval here, or whose approvals can't be read, says so: its
+    // status says only that its content is final.
+    if (v.status === "approved" && (finalOnly(v) || approvalsUnread)) {
+      const first = standingOf(v).first;
+      return privateNote && asksPrivate(v) ? `${first} · asks for a private value` : first;
+    }
     if (v.status !== "approved" || isWithdrawn(v)) return standingOf(v).short;
     const lines = protocolsOf(v) as A2uiProtocol[];
     const sample = lines.filter((line) => approvalSource(v, line) === "sample");
@@ -2866,8 +2894,12 @@ export function LibraryWorkspace({
               <p className="cl-text" data-testid="publish-this-version">
                 {definition.status === "draft"
                   ? `v${definition.version} is a draft ${originOf(definition) === "device" ? "on this device" : "in the sample"}${approvedVersion !== undefined ? `, newer than v${approvedVersion}` : ""}. Passing checks does not approve it.${entry?.approved ? ` ${staysApproved(entry.approved)}.` : ""}`
-                  : isWithdrawn(definition)
+                  : approvalsUnread
+                    ? `v${definition.version} is finalized: it can’t change, and a further change needs a new draft. Whether it is approved on this device can’t be told: this device’s approvals can’t be read.`
+                    : isWithdrawn(definition)
                     ? `v${definition.version}'s approval is withdrawn on this device. v${definition.version} is unchanged, and nothing may use it, in any A2UI version, until its approval is restored.`
+                    : finalOnly(definition)
+                    ? `v${definition.version} is finalized: it can’t change, and a further change needs a new draft. It is not approved on this device.`
                     : originOf(definition) === "device"
                       ? `v${definition.version} was approved on this device. It can’t change; a further change needs a new draft.`
                       : `v${definition.version} came with the sample, approved in the sample. It can’t change; a further change needs a new draft.`}
@@ -2875,7 +2907,7 @@ export function LibraryWorkspace({
               {draftDetails}
               {versionsList}
               {openDraftButton}
-              {definition.status === "approved" && governed && (
+              {definition.status === "approved" && governed && (isSample || (!approvalsUnread && !finalOnly(definition))) && (
                 <ApprovalLifecycle
                   version={definition.version}
                   withdrawn={isWithdrawn(definition)}
@@ -2900,9 +2932,9 @@ export function LibraryWorkspace({
                 {(["0.9.1", "1.0"] as A2uiProtocol[]).map((line) => {
                   const source = approvalSource(definition, line);
                   return (
-                    <div key={line} data-a2ui={line} data-approval={definition.status !== "approved" ? "draft" : isWithdrawn(definition) ? "withdrawn" : (source ?? "none")}>
+                    <div key={line} data-a2ui={line} data-approval={definition.status !== "approved" ? "draft" : approvalsUnread ? "unknown" : isWithdrawn(definition) ? "withdrawn" : (source ?? "none")}>
                       <dt>A2UI {line}</dt>
-                      <dd>{definition.status !== "approved" ? "Not approved: a draft" : isWithdrawn(definition) ? "Withdrawn on this device" : source === "sample" ? "Approved in the sample" : source === "device" ? "Approved on this device" : "Not approved"}</dd>
+                      <dd>{definition.status !== "approved" ? "Not approved: a draft" : approvalsUnread ? "Can’t be read on this device" : isWithdrawn(definition) ? "Withdrawn on this device" : source === "sample" ? "Approved in the sample" : source === "device" ? "Approved on this device" : "Not approved"}</dd>
                     </div>
                   );
                 })}
@@ -2912,7 +2944,7 @@ export function LibraryWorkspace({
                   Approvals on this device cannot be used: {authorityRef.current.reason}. Nothing is eligible for agents and nothing can be restored until it can be read.
                 </p>
               )}
-              {!isSample && eligibility?.key === key && eligibility.value.reasons.some((r) => r.kind === "protocol") && definition.status === "approved" && (
+              {!isSample && !approvalsUnread && eligibility?.key === key && eligibility.value.reasons.some((r) => r.kind === "protocol") && definition.status === "approved" && (
                 <div className="cl-protocol-approval" data-testid="protocol-approval">
                   <p className="cl-dim">
                     Each A2UI version is approved separately.{" "}
@@ -2956,7 +2988,9 @@ export function LibraryWorkspace({
                       <dd>
                         {definition.status !== "approved"
                           ? "No: it is a draft"
-                          : isWithdrawn(definition)
+                          : approvalsUnread
+                            ? "Can’t be told: this device’s approvals can’t be read"
+                            : isWithdrawn(definition)
                             ? "Withdrawn"
                             : approvalSource(definition, a2uiVersion)
                               ? `Yes, for A2UI ${a2uiVersion}: a person’s decision in this browser`
@@ -3200,6 +3234,7 @@ export function LibraryWorkspace({
               <ElementInspector
                 key={`${key}-${selectedTrail.at(-1)!.key}`}
                 definition={definition}
+                finalWord={isSample ? "approved" : "finalized"}
                 editable={definition.status === "draft" && governed}
                 trail={selectedTrail}
                 statesWith={statesOfSelected}
@@ -3220,7 +3255,7 @@ export function LibraryWorkspace({
             {promotion && (
               <div id="cl-promotion-section" data-testid="promotion-section">
                 <Section title="From a block">
-                  <PromotionDetails definition={definition} promotion={promotion} block={promotionBlock} editable={editable} ops={promotionOps} status={promoStatus} />
+                  <PromotionDetails definition={definition} promotion={promotion} block={promotionBlock} editable={editable} ops={promotionOps} status={promoStatus} finalWord={isSample ? "approved" : "finalized"} />
                 </Section>
               </div>
             )}
@@ -3467,7 +3502,7 @@ export function LibraryWorkspace({
             <Facts
               rows={[
                 ["Composition id", <code key="id">{definition.id}</code>],
-                ["Version", `v${definition.version} · ${definition.status}`],
+                ["Version", `v${definition.version} · ${!isSample && definition.status === "approved" ? "finalized" : definition.status}`],
                 ["Definition hash", check?.approval ? short(check.approval.pins.compositionSha256) : "after checks pass"],
                 ["Contract", `${binding.label} reference · ${short(governor.contractSha256)}`],
                 ["Toolchain", `lint ${toolchain.lint} · emit ${toolchain.emit} · runtime ${toolchain.runtime}`],
@@ -3525,7 +3560,8 @@ export function LibraryWorkspace({
           )}
           {(ready.loaded.stored.status.drafts === "malformed" || ready.loaded.stored.status.versions === "malformed" || ready.loaded.stored.status.drafts === "incompatible" || ready.loaded.stored.status.versions === "incompatible") && (
             <p className="cl-notice cl-notice--warn" data-testid="authoring-storage-note">
-              Drafts or approvals saved on this device could not be read, so they are not shown. They are kept as they are.
+              {/* A6.1 (G1): in a project the versions record holds finalized versions, not approvals. */}
+              Drafts or {isSample ? "approvals" : "finalized versions"} saved on this device could not be read, so they are not shown. They are kept as they are.
             </p>
           )}
           {/* V4.0 (C3): no authoring foot; the toolbar owns the status, Run checks and Approve. On a phone the inspector
@@ -3676,7 +3712,7 @@ export function LibraryWorkspace({
               version: (composition, version) => ready.loaded.library.get(composition, version),
               facts: (v) => {
                 const check = ready.checks.get("none")?.get(versionKey(v.id, v.version));
-                return { withdrawn: isWithdrawn(v), checksPass: check ? !!check.approval : undefined };
+                return { withdrawn: isWithdrawn(v), checksPass: check ? !!check.approval : undefined, unreadable: approvalsUnread };
               },
               governor: ready.governors.get("none")!,
               a2uiVersion,
@@ -3797,7 +3833,7 @@ export function LibraryWorkspace({
           a2uiVersion={a2uiVersion}
           facts={(v) => {
             const check = ready.checks.get("none")?.get(versionKey(v.id, v.version));
-            return { withdrawn: isWithdrawn(v), checksPass: check ? !!check.approval : undefined };
+            return { withdrawn: isWithdrawn(v), checksPass: check ? !!check.approval : undefined, unreadable: approvalsUnread };
           }}
           versionBadges={(e) =>
             e.versions.map((v) => (
@@ -3897,6 +3933,7 @@ export function LibraryWorkspace({
         <DiscardDialog
           version={definition.version}
           packaged={origin === "packaged"}
+          kept={isSample ? "approved" : "finalized"}
           discard={() => void discardNow()}
           cancel={() => {
             setConfirm(null);
@@ -4207,7 +4244,7 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
  * V4.0 (C1): discarding a draft, from its version menu, asks first in a modal dialog (as approving does). Focus starts
  * on the safe choice, "Keep the draft"; Escape keeps it too, and focus goes back to the version menu's button.
  */
-function DiscardDialog({ version: v, packaged, discard, cancel }: { version: number; packaged: boolean; discard: () => void; cancel: () => void }) {
+function DiscardDialog({ version: v, packaged, kept, discard, cancel }: { version: number; packaged: boolean; kept: "approved" | "finalized"; discard: () => void; cancel: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const keepRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -4234,7 +4271,7 @@ function DiscardDialog({ version: v, packaged, discard, cancel }: { version: num
         Discard draft v{v}?
       </h2>
       <p className="cl-text" id="cl-discard-text">
-        {packaged ? "This sample draft is withdrawn on this device. " : "Its changes and examples are removed from this device. "}The approved versions are not affected. This cannot be undone here.
+        {packaged ? "This sample draft is withdrawn on this device. " : "Its changes and examples are removed from this device. "}The {kept} versions are not affected. This cannot be undone here.
       </p>
       <div className="cl-bar__actions">
         <button className="cl-tool cl-tool--danger" onClick={discard} data-testid="discard-confirm-button">
@@ -4279,7 +4316,7 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         {kind === "draft" ? (
           <>
             <li>v{v} becomes final: it can&rsquo;t change. A further change needs a new draft.</li>
-            {approvedVersion !== undefined && <li>v{approvedVersion} and every other approved version stay available.</li>}
+            {approvedVersion !== undefined && <li>v{approvedVersion} and every other {isSample ? "approved" : "finalized"} version stay available.</li>}
           </>
         ) : (
           <li>v{v} doesn&rsquo;t change. This records an approval of this exact version for A2UI {a2uiVersion}.</li>
@@ -4372,7 +4409,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
 }
 
 /** What a draft changes from the approved version it follows, in a designer's words (M1 authoring). */
-function describeChanges(base: CompositionDefinition, draft: CompositionDefinition): string[] {
+function describeChanges(base: CompositionDefinition, draft: CompositionDefinition, word: "approved" | "finalized" = "approved"): string[] {
   const paths = definitionDifferences(base, draft);
   const out: string[] = [];
   if (paths.includes("/name")) out.push(`The name reads “${draft.name}”.`);
@@ -4392,7 +4429,7 @@ function describeChanges(base: CompositionDefinition, draft: CompositionDefiniti
   out.push(...describeInteractionChanges(base, draft));
   // Typed fields, actions and masks are described above; anything else in the template is structure.
   const rest = definitionDifferences(withoutMasks(base), withoutMasks(draft));
-  if (rest.some((p) => !/^\/(name|summary|parameters\[|scenarios\[|inputs\[|actions\[)/.test(p))) out.push("Its structure differs from the approved version.");
+  if (rest.some((p) => !/^\/(name|summary|parameters\[|scenarios\[|inputs\[|actions\[)/.test(p))) out.push(`Its structure differs from the ${word} version.`);
   return out;
 }
 

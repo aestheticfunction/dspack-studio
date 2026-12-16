@@ -1,0 +1,14 @@
+reviewer probes removed from the worktree: 0 other untracked or changed paths
+failing-first artifacts in place: out a2e73b91d10d40da out-experimental 6ed9597a51761fa7
+ff default exit 1
+ff experimental exit 0
+revised artifacts restored: out 1d1b6a9dde8b3b9a out-experimental d21ed1a6f5298e35
+unit-portability exit 0
+unit-composer exit 1
+typecheck-composer exit 0
+typecheck-all exit 0
+a6a-default exit 0
+a6a-experimental exit 0
+suite-smoke-product exit 0
+suite-experimental-import-export exit 0
+artifacts after the suites: out 1d1b6a9dde8b3b9a out-experimental d21ed1a6f5298e35

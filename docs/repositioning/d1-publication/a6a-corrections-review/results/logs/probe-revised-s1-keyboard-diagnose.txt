@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [s1-keyboard-diagnose] › e2e/zz-a6a-s1-kd.spec.ts:15:1 › S1-KD 390x844: what happens inside the page when the chooser does not open (1.2m)
+
+  1 passed (1.2m)

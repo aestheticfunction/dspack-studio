@@ -30,7 +30,7 @@ export const AGENTS_SENTENCE = "Evaluated from this device’s approvals when as
 export interface DiscoveryPictures {
   /** The definition of an exact version, to draw. */
   version: (composition: string, version: number) => CompositionDefinition | undefined;
-  facts: (v: CompositionDefinition) => { withdrawn: boolean; checksPass: boolean | undefined };
+  facts: (v: CompositionDefinition) => { withdrawn: boolean; checksPass: boolean | undefined; unreadable?: boolean };
   governor: Governor;
   a2uiVersion: "0.9.1" | "1.0";
   reference: "astryx" | "shadcn";
@@ -246,8 +246,9 @@ export function DiscoveryPanel({
                 {thumb(c, n)}
                 <div className="cg-card__body">
                   <Name className="cg-card__name">
-                    {/* R17: the Library's own words for a version's standing, so a withdrawn version never reads "Approved". */}
-                    {x.title} <span className="cl-badge">v{n} · {standing?.(c, n) || (x.status === "draft" ? "Draft" : "Approved")}</span>
+                    {/* R17: the Library's own words for a version's standing, so a withdrawn version never reads "Approved". A6.1 (G1):
+                        in a project, a version's status alone never reads as an approval either. */}
+                    {x.title} <span className="cl-badge">v{n} · {standing?.(c, n) || (x.status === "draft" ? "Draft" : project ? "Finalized" : "Approved")}</span>
                   </Name>
                   {project && purposeBeyond(x.title, pictures.version(c, n)?.summary) && <p className="ag-card__purpose">{pictures.version(c, n)!.summary}</p>}
                   <ul className="cl-plain ag-card__reasons">

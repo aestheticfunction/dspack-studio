@@ -1,0 +1,76 @@
+date (UTC): 2026-12-15T20:17Z
+== remote heads now
+0fe84d925a773d9e2fe363e555e568c68ad361d2	refs/heads/claude/hopeful-planck-aq8byu
+e73be0af34fb328960c9c7d355adbcb485ac655b	refs/heads/claude/peaceful-gates-jjh9v8
+2e8f1058e28577860e630dd525586b5612c45b41	refs/heads/claude/zen-cerf-guson4
+1f44d45da86ffbfd03ed718382764ec550b4c27b	refs/heads/main
+0fe84d925a773d9e2fe363e555e568c68ad361d2	refs/pull/193/head
+be4a833d845a8368fe935e9fb5fca70d384a6caf	refs/pull/193/merge
+== PR #193
+state open; draft true; merged false; head 0fe84d925a773d9e2fe363e555e568c68ad361d2; base main 1f44d45da86ffbfd03ed718382764ec550b4c27b; commits 14; changed files 182; updated 2026-12-15T19:10:35Z
+== full SHAs
+0fe84d9 -> 0fe84d925a773d9e2fe363e555e568c68ad361d2  docs(a6.1): exact-head CI read from its logs, production rechecked, evidence che
+2e8f105 -> 2e8f1058e28577860e630dd525586b5612c45b41  docs(a6): the architecture record's committed head, verified
+e5f75dc -> e5f75dc25a8594ac78123d94ee960e3f8990ff15  docs(a6a-corrections-review): preserve the final targeted independent review of 
+6c67cad -> 6c67cad4716ed5d2f8106436754677cbe8c7d47f  docs(a6a): A6a accepted, integrated and closed
+e73be0a -> e73be0af34fb328960c9c7d355adbcb485ac655b  docs(a6a-corrections-review): targeted independent acceptance of S1 (ACCEPT)
+b6ea801 -> b6ea801249c4fbcb3c223e4b7aab1b4ef5606878  A6.1: failing-first tests for G1, origin safety, G2 and G3
+2685f1b -> 2685f1bce08c886282180cf270934eaa0faba24d  A6.1: correct two failing-first assertions to compare stored content
+e3f035b -> e3f035b04d0091f862adda279b325f0809b6e078  A6.1: truthful finalized states, own-project origin safety, draft preservation, 
+99d5396 -> 99d539639166e764dac739546725da74b57bed9f  A6.1: keep the registry write in a module of its own
+f3e8b02 -> f3e8b0262378e6174ae7506cc636db4a6729bbe9  docs(a6.1): the targeted experimental regressions, 230 of 230
+d6cb1bc -> d6cb1bc5295fb9fb622834cca5a5efac0d4b8bc5  docs(a6): the architectural reconciliation for project save and restore, with it
+merge-base(main, candidate): 1f44d45da86ffbfd03ed718382764ec550b4c27b
+== candidate history (main..candidate)
+e5f75dc docs(a6a-corrections-review): preserve the final targeted independent review of S1 (ACCEPT), unedited
+6c67cad docs(a6a): A6a accepted, integrated and closed
+d6cb1bc docs(a6): the architectural reconciliation for project save and restore, with its evidence
+2e8f105 docs(a6): the architecture record's committed head, verified
+b6ea801 A6.1: failing-first tests for G1, origin safety, G2 and G3
+2685f1b A6.1: correct two failing-first assertions to compare stored content
+e3f035b A6.1: truthful finalized states, own-project origin safety, draft preservation, registry write
+99d5396 A6.1: keep the registry write in a module of its own
+0e3effe A6.1: a project's unreadable versions record names finalized versions
+f0b30a5 A6.1: M1, every record kind reads ok and a load writes nothing
+a249df7 docs(a6.1): the owner's A6 decisions, the A6.1 record and evidence, the roadmap
+f3e8b02 docs(a6.1): the targeted experimental regressions, 230 of 230
+b33bcec docs(a6.1): full experimental run, units, isolation and production evidence
+0fe84d9 docs(a6.1): exact-head CI read from its logs, production rechecked, evidence checksums
+== files outside docs/ changed by each commit
+  e5f75dc: 0
+  6c67cad: 0
+  d6cb1bc: 0
+  2e8f105: 0
+  b6ea801: 6
+  2685f1b: 2
+  e3f035b: 18
+  99d5396: 3
+  0e3effe: 1
+  f0b30a5: 1
+  a249df7: 0
+  f3e8b02: 0
+  b33bcec: 0
+  0fe84d9: 0
+== architecture record and evidence (candidate vs 2e8f105)
+A6-ARCHITECTURE.md changed since 2e8f105: 0 (0 = unedited)
+a6-architecture-evidence changed since 2e8f105: 0
+a6-architecture-evidence tracked files at candidate: 22
+== A6a final review folder (candidate vs e73be0a)
+tree at e73be0a: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f
+tree at candidate: 5b9ec55d328a9d39d1db51a2c34262e31e5c406f
+tracked files: 87
+== every *-review folder present at main: tree at main vs tree at candidate
+folders: 32; differing: 0
+== checksums, from a clean extract of the candidate
+architecture evidence: 22 files; 21 OK, 0 not OK
+A6a final review: 87 files; 86 OK, 0 not OK
+A6.1 evidence: 26 files; 25 OK, 0 not OK
+SHA256SUMS files under docs: 25; verifying: 25
+== carry-forward is documentation only
+main..2e8f105 paths outside docs/: 0
+docs modified (not added) main..candidate:
+  docs/repositioning/d1-publication/d13a/PORTABILITY.md
+  docs/repositioning/d1-publication/functional/A6a.md
+  docs/repositioning/d1-publication/functional/ROADMAP.md
+  docs/repositioning/d1-publication/pilot-a/SAVE-AND-RESTORE.md
+  docs/repositioning/d1-publication/v6/ACCEPTANCE.md

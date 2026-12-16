@@ -1,0 +1,23 @@
+A6 architecture reconciliation: the real shadcn/ui release difference introduced by F2.
+Recomputed on 15 December 2026 by probe 5 (probes/p5-release.probe.test.mts) from both trees.
+
+commit   92eac91fe31470edb224147f3b10cdf60b7f5978  (2026-12-12)
+         feat(f2): the shadcn/ui contract and profile carry six variants and declared emphasis (F2-T3, L1)
+
+base digest = sha256(JSON.stringify(parsed contract))      (packages/composer-core/src/blocks/digest.ts)
+
+shadcn/ui contract   before  992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63
+                     now     17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7
+shadcn/ui profile    before  ebe6b40f758a2c07d6bc487b3dc0f8f0d31fb1fc21f073453b9dd3561e447573   (by a delegated reader; first 12 digits reproduced by probe 5)
+                     now     1a3c89abe4a8d762e71441f5ade28949b7c094ae6832b64c894cdde232705eea   (the same)
+reference            before  {"name":"shadcn/ui","dspack":"0.4","version":"3.2.0"}
+                     now     {"name":"shadcn/ui","dspack":"0.4","version":"3.2.0"}      (unchanged: the version did not move)
+Astryx contract      both    4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889   (92eac91 touches no Astryx file)
+
+What changed in the contract: alert-dialog gains actionVariant (six values, default "default", with an x-drift note);
+two delete examples state actionVariant: "destructive"; one description is reworded.
+
+The three files as they were before the commit (inputs of probe 5; not copied into this repository):
+  git show 92eac91^:apps/composer/shadcn-v3-project/shadcn-ui.dspack.json   > f2old/shadcn-ui.dspack.json
+  git show 92eac91^:apps/composer/shadcn-v3-project/shadcn-v3.profile.json  > f2old/shadcn-v3.profile.json
+  git show 92eac91^:apps/composer/experimental/blocks/shadcn-v3.blocks.json > f2old/shadcn-v3.blocks.json

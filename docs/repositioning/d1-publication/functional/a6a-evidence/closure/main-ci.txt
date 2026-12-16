@@ -1,0 +1,107 @@
+Main CI on #192's merge, 1f44d45da86ffbfd03ed718382764ec550b4c27b: workflow "ci", run 49564063998 (push), read from
+each job's own log through the GitHub API, 2026-12-15.
+
+| Job | Id | Outcome |
+|---|---|---|
+| test | 152611326205 | success (14:32:18Z to 15:10:55Z); every step success; "Upload Playwright report on failure" skipped |
+| protocol-p0 | 152611326142 | success (14:32:19Z to 14:38:05Z) |
+| production-hosted-ai-off | 152611325666 | success (14:32:18Z to 14:42:07Z): ran on main |
+| Workers Builds: dspack-studio-composer | 152613644878 | success (build d874ae9a, version ce724afc) |
+| copilot-pull-request-reviewer | 152611327953 | success; not a job of the repository's workflow (run 49564061278, "Running Copilot Code Review") |
+
+## test
+
+Contracts: catalogs built; check:sync "in sync astryx.dspack.json"; the pinned shadcn/ui contract's inherited note
+("upstream drift: main has moved ... NOT current production shadcn coverage — see docs/CONTRACT-PIN.md (#48)"), as
+before; the drift check report-only.
+
+Unit tests (pnpm test), each "passed" with no failure:
+  packages/a2ui-versions test:       Tests  2 passed (2)
+  packages/agui-bridge test:       Tests  10 passed (10)
+  packages/contracts test:       Tests  2 passed (2)
+  packages/a2ui-ingest test:       Tests  24 passed (24)
+  packages/composer-core test:       Tests  1104 passed (1104)
+  packages/replay test:       Tests  25 passed (25)
+  packages/wireframe-renderers test:       Tests  11 passed (11)
+  packages/shadcn-renderers test:       Tests  107 passed (107)
+  packages/worker-runtime test:       Tests  19 passed (19)
+  packages/block-bench test:       Tests  305 passed (305)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  packages/scenarios test:       Tests  5 passed (5)
+  packages/shadcn-form-renderers test:       Tests  37 passed (37)
+  apps/composer-runner test:       Tests  35 passed (35)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:       Tests  1517 passed (1517)
+
+Typecheck (pnpm -r typecheck): every package "Done"; prepare-gates artifact 038449ff… "matches its lock" (authority, worker-runtime, composer-runner).
+
+S3 interop (S3_INTEROP=1, authority s3-interop.test.ts):
+  independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+        Tests  4 passed (4)
+     Start at  14:37:14
+
+Browser suites (each line is the suite's own summary; the dot reporter names no test):
+  web (playwright test):
+    Running 113 tests using 1 worker
+    4 skipped
+    109 passed (1.3m)
+  composer smoke and product (playwright.composer-smoke.config.ts; includes composer-a6a-default.spec.ts, 11 tests):
+    Running 131 tests using 2 workers
+    131 passed (1.5m)
+  composer agent mode:
+    Running 90 tests using 1 worker
+    90 passed (2.3m)
+  composer experimental (playwright.composer-experimental.config.ts; includes composer-a6a-experimental.spec.ts, 7 tests):
+    Running 937 tests using 2 workers
+    5 skipped
+    932 passed (22.7m)
+  composer local-only (playwright.composer-local.config.ts):
+    Running 59 tests using 1 worker
+    59 passed (3.0m)
+  composer experimental and local-only against the real local agent:
+    Running 10 tests using 1 worker
+    10 passed (52.5s)
+  No line in the log reports a failed, flaky, interrupted or did-not-run test.
+
+Isolation:
+  check-default-artifact: 30 files clean of 123 markers
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+V5 budget (the performance watch; thresholds unchanged, nothing recalibrated):
+  V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":45.449999999953434,"overview":280.80000000004657},"20":{"strip":51.449999999953434,"overview":466.6500000000233}},"ratio":{"strip":1.1320132013202673,"overview":1.6618589743587817}}
+  strip 1.13 (limit 1.35); Overview 1.66 (limit 2.1; watch range 1.40 to 1.70). Counts exactly as recorded.
+
+## protocol-p0
+  validators ready in /home/runner/work/_temp/p0
+  catalog-schema: controls ok; n/a 2, pass 2
+  spec-runner: controls ok; fail 65, pass 80
+  python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+  web-core: controls ok; pass 59
+  dart-a2ui-lint: controls ok; pass 6
+  mcp-transport: controls ok; pass 48
+    catalog-schema: controls ok; conformance: pass 2, n/a 2
+    spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+    python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+    web-core: controls ok; conformance: pass 59
+    dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+    mcp-transport: controls ok; conformance: pass 48
+  since the historical baseline baseline.json: 99 rows changed
+  since the historical baseline baseline.p1a.json: 64 rows changed
+  since the historical baseline baseline.p1b.json: 34 rows changed
+  baseline unchanged
+  s3-mcp: controls ok; n/a 1, pass 146
+  s3-a2ui: controls ok; pass 166
+  s3-agui: controls ok; pass 128
+  s3-mcp: controls ok (5); n/a 1, pass 146
+  s3-a2ui: controls ok (10); pass 166
+  s3-agui: controls ok (5); pass 128
+  The fail counts are the recorded upstream conformance rows (spec-runner 33 and diagnostic 32; python-a2ui-core 17),
+  identical to the exact-head run 49539439323: not regressions.
+
+## production-hosted-ai-off
+  node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600
+  20 rounds from 14:32:32Z to 14:42:07Z, spanning the deployment at 14:35:12Z; every round:
+    ok   GET /api/models: ["scripted"]
+    ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+  Hosted generation is off.

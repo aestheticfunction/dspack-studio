@@ -4,10 +4,12 @@
 honest part of the composition portability plan ([../d13a/PORTABILITY.md](../d13a/PORTABILITY.md)) that Pilot A
 needs, and leaves the rest of portability where the roadmap schedules it.
 
-**Status, after A5's closure:** the owner **adopted** this plan and took its decisions PA-1 to PA-4 as recommended
-(section 7; [../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.27). Only **A6a**, section 3.3's notice, is
-authorized; it is built and awaits independent acceptance ([../functional/A6a.md](../functional/A6a.md)). The saver
-and restorer (A6) are not authorized. The text below is the plan as adopted, unchanged; A6a's reconciliation of it
+**Status, after A6a's closure:** the owner **adopted** this plan and took its decisions PA-1 to PA-4 as recommended
+(section 7; [../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.27). **A6a**, section 3.3's notice, is
+**closed**: accepted, merged at `1f44d45` and verified in production, in the default and the experimental readers
+([../functional/A6a.md](../functional/A6a.md), section 17; roadmap section 7.29). **PA-4's order holds: the notice
+shipped before the writer.** The saver and restorer (A6) are not authorized; A6 begins with a separate, read-only
+architectural reconciliation. The text below is the plan as adopted, unchanged; A6a's reconciliation of it
 against today's code is in A6a.md, sections 11 and 12.
 
 | | |
