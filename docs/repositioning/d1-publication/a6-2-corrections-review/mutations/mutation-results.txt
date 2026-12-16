@@ -1,0 +1,73 @@
+# scratch mutations of the SF-1 comparison, against the revised candidate (8f482f5768d280eb46682e8b16e1941ff4535650)
+baseline, unmutated: candidate's eight files exit 0 (['272 passed (272)']); reviewer's probe q1 exit 0
+
+M1: the comparison removed: whatever the parser accepts is planned (the previously reviewed behavior)
+    return parsed;
+  candidate's tests: KILLED (['19 failed | 253 passed (272)'])
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > C12, converted: an own __proto__ in a free-fo
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx conversion-review@1: an own __proto__ 
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@1: an action's members i
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: a scenario's title wi
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: an own __proto__ in a
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@3: a scenario's title wi
+    … and 13 more
+  reviewer's probe q1: KILLED
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > A: every alteration, finalized and draft, both design systems, valid hashes
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > B: the fixed-point check comes after shape, hashes and rules
+
+M2: status retained in the comparison: the parsed definition WITH status against the file's
+    return representable(parsed) && serialize(parsed) === serialize(definition) ? parsed : null;
+  candidate's tests: KILLED (['143 failed | 129 passed (272)'])
+    x experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    x experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn-pre-f2.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    x experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    x experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > a definition altered and both hashes recomputed: accepted, planned w
+    x experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > promotion provenance deliberately removed with the item hash recompu
+    x experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > the draft's number added to finalized and the item hash recomputed: 
+    … and 137 more
+  reviewer's probe q1: KILLED
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > A: every alteration, finalized and draft, both design systems, valid hashes
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > B: the fixed-point check comes after shape, hashes and rules
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > C: hand-altered files that are fixed points stay accepted
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > D: saver-written files are never refused, and every accepted definition is what the file holds
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > E: the saver's own boundary: stored text the record parser normalizes
+
+M3: the parser's reading compared with itself
+    return representable(reading) && serialize(reading) === serialize(reading) ? parsed : null;
+  candidate's tests: KILLED (['19 failed | 253 passed (272)'])
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > C12, converted: an own __proto__ in a free-fo
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx conversion-review@1: an own __proto__ 
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@1: an action's members i
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: a scenario's title wi
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: an own __proto__ in a
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@3: a scenario's title wi
+    … and 13 more
+  reviewer's probe q1: KILLED
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > A: every alteration, finalized and draft, both design systems, valid hashes
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > B: the fixed-point check comes after shape, hashes and rules
+
+M4: (reviewer's) finalized versions exempt from the comparison
+    return status === "approved" || (representable(reading) && serialize(reading) === serialize(definition)) ? parsed : null;
+  candidate's tests: KILLED (['12 failed | 260 passed (272)'])
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > C12, converted: an own __proto__ in a free-fo
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@1: an action's members i
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: a scenario's title wi
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: an own __proto__ in a
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-search@1: an own __proto__ at th
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > several compositions altered in one file: eac
+    … and 6 more
+  reviewer's probe q1: KILLED
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > A: every alteration, finalized and draft, both design systems, valid hashes
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > B: the fixed-point check comes after shape, hashes and rules
+
+M5: (reviewer's) only the serialized LENGTHS compared (member reordering slips through)
+    return representable(reading) && serialize(reading).length === serialize(definition).length ? parsed : null;
+  candidate's tests: KILLED (['3 failed | 269 passed (272)'])
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@1: an action's members i
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: the definition's own
+    x experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: a state's members in
+  reviewer's probe q1: KILLED
+    x review-probes/q1-fixed-point.test.ts > probe q1: the fixed-point requirement, against the new candidate > A: every alteration, finalized and draft, both design systems, valid hashes
+
+scratch worktree after every mutation was reverted: clean
+candidate's eight files, unmutated, after the run: exit 0 (['272 passed (272)'])

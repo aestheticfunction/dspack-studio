@@ -1,0 +1,171 @@
+Preservation at the revised candidate 8f482f5768d280eb46682e8b16e1941ff4535650
+against the previously reviewed candidate 22996f4ed64814e23bec20a39cab38fc99531ede, main b0815a4 and the review commit adf2b09a254c8e19c1741ccec2e6e663c2956954
+worktree HEAD: 8f482f5768d280eb46682e8b16e1941ff4535650; status: clean
+
+== the original independent review ==
+tree at adf2b09: 972498720783553fc6e1fd668416bde2eb1d0d5f
+tree at 1f03897: 972498720783553fc6e1fd668416bde2eb1d0d5f
+tree at the candidate: 972498720783553fc6e1fd668416bde2eb1d0d5f
+tracked files: 70; checksums OK: 69 of 69
+1f03897 touches 0 files outside the review directory
+
+== architecture records and research evidence: at the candidate / at 22996f4 / at the checkpoint ==
+same    functional/A6.2-ARCHITECTURE.md: 1d566b74258846feff19c597322845fcee6fb2d6 / 1d566b74258846feff19c597322845fcee6fb2d6 / 1d566b74258846feff19c597322845fcee6fb2d6 (0268b9b)
+same    functional/a6-2-architecture-evidence: bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6 / bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6 / bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6 (0268b9b)
+same    functional/A6-ARCHITECTURE.md: 028c15be2a45375c5e37c591ce94935d063d7c2e / 028c15be2a45375c5e37c591ce94935d063d7c2e / 028c15be2a45375c5e37c591ce94935d063d7c2e (2e8f105)
+same    functional/a6-architecture-evidence: f1c32a111ddc3aedf6d922b130d429d9908e98ff / f1c32a111ddc3aedf6d922b130d429d9908e98ff / f1c32a111ddc3aedf6d922b130d429d9908e98ff (2e8f105)
+
+== every review folder present at 22996f4, tree compared with the candidate ==
+identical docs/repositioning/d1-publication/173-l1-l4-review
+identical docs/repositioning/d1-publication/177-178-review
+identical docs/repositioning/d1-publication/a1-c-a1-1-review
+identical docs/repositioning/d1-publication/a1-c-a1-2-review
+identical docs/repositioning/d1-publication/a1-review
+identical docs/repositioning/d1-publication/a3-corrections-review
+identical docs/repositioning/d1-publication/a3-review
+identical docs/repositioning/d1-publication/a4-corrections-review
+identical docs/repositioning/d1-publication/a4-review
+identical docs/repositioning/d1-publication/a4-sf1-review
+identical docs/repositioning/d1-publication/a5-corrections-review
+identical docs/repositioning/d1-publication/a5-n1-review
+identical docs/repositioning/d1-publication/a5-review
+identical docs/repositioning/d1-publication/a6-1-corrections-review
+identical docs/repositioning/d1-publication/a6-1-review
+identical docs/repositioning/d1-publication/a6a-corrections-review
+identical docs/repositioning/d1-publication/a6a-review
+identical docs/repositioning/d1-publication/d11a-review
+identical docs/repositioning/d1-publication/d11b-review
+identical docs/repositioning/d1-publication/d12-review
+identical docs/repositioning/d1-publication/d13a-remediation-review
+identical docs/repositioning/d1-publication/d13a-review
+identical docs/repositioning/d1-publication/f2-composer-acceptance-review
+identical docs/repositioning/d1-publication/f2-emitter-rc-review
+identical docs/repositioning/d1-publication/f2-g1-generator-review
+identical docs/repositioning/d1-publication/f2-s1-review
+identical docs/repositioning/d1-publication/v1-v3-review
+identical docs/repositioning/d1-publication/v4-review
+identical docs/repositioning/d1-publication/v41-c5-review
+identical docs/repositioning/d1-publication/v5-final-review
+identical docs/repositioning/d1-publication/v5-review
+identical docs/repositioning/d1-publication/v6-c1-review
+identical docs/repositioning/d1-publication/v6-final-review
+identical docs/repositioning/d1-publication/v6b-m1-review
+identical docs/repositioning/d1-publication/v6b-review
+review folders: 35 at 22996f4, 36 at the candidate; added: ['docs/repositioning/d1-publication/a6-2-review']
+
+== every SHA256SUMS file at the candidate: entries | OK | tree against 22996f4 | path ==
+16 | 16 | identical | docs/blocks/stage3/SHA256SUMS
+41 | 41 | identical | docs/repositioning/d1-publication/a1-c-a1-1-review/evidence/SHA256SUMS
+51 | 51 | identical | docs/repositioning/d1-publication/a1-c-a1-2-review/evidence/SHA256SUMS
+41 | 41 | identical | docs/repositioning/d1-publication/a1-review/evidence/SHA256SUMS
+16 | 16 | identical | docs/repositioning/d1-publication/a3-corrections-review/evidence/SHA256SUMS
+32 | 32 | identical | docs/repositioning/d1-publication/a3-review/evidence/SHA256SUMS
+66 | 66 | identical | docs/repositioning/d1-publication/a4-corrections-review/evidence/SHA256SUMS
+44 | 44 | identical | docs/repositioning/d1-publication/a4-review/evidence/SHA256SUMS
+47 | 47 | identical | docs/repositioning/d1-publication/a4-sf1-review/evidence/SHA256SUMS
+104 | 104 | identical | docs/repositioning/d1-publication/a5-corrections-review/SHA256SUMS
+52 | 52 | identical | docs/repositioning/d1-publication/a5-n1-review/SHA256SUMS
+125 | 125 | identical | docs/repositioning/d1-publication/a5-review/SHA256SUMS
+55 | 55 | identical | docs/repositioning/d1-publication/a6-1-corrections-review/SHA256SUMS
+94 | 94 | identical | docs/repositioning/d1-publication/a6-1-review/SHA256SUMS
+69 | 69 | new | docs/repositioning/d1-publication/a6-2-review/SHA256SUMS
+86 | 86 | identical | docs/repositioning/d1-publication/a6a-corrections-review/SHA256SUMS
+102 | 102 | identical | docs/repositioning/d1-publication/a6a-review/SHA256SUMS
+129 | 129 | identical | docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence/SHA256SUMS
+36 | 36 | identical | docs/repositioning/d1-publication/f2-emitter-rc-review/evidence/SHA256SUMS
+50 | 50 | identical | docs/repositioning/d1-publication/f2-g1-generator-review/evidence/SHA256SUMS
+38 | 38 | identical | docs/repositioning/d1-publication/f2-s1-review/evidence/SHA256SUMS
+47 | 47 | identical | docs/repositioning/d1-publication/functional/a6-1-evidence/SHA256SUMS
+22 | 22 | identical | docs/repositioning/d1-publication/functional/a6-2-architecture-evidence/SHA256SUMS
+53 | 53 | changed | docs/repositioning/d1-publication/functional/a6-2-evidence/SHA256SUMS
+21 | 21 | identical | docs/repositioning/d1-publication/functional/a6-architecture-evidence/SHA256SUMS
+49 | 49 | identical | docs/repositioning/d1-publication/v5-final-review/evidence/SHA256SUMS
+20 | 20 | identical | docs/repositioning/d1-publication/v6-c1-review/evidence/SHA256SUMS
+91 | 91 | identical | docs/repositioning/d1-publication/v6-final-review/evidence/SHA256SUMS
+28 | 28 | identical | docs/repositioning/d1-publication/v6b-m1-review/evidence/SHA256SUMS
+96 | 96 | identical | docs/repositioning/d1-publication/v6b-review/evidence/SHA256SUMS
+checksum files: 30; fully OK: 30
+
+== the one changed evidence folder, functional/a6-2-evidence ==
+M	docs/repositioning/d1-publication/functional/a6-2-evidence/README.md
+M	docs/repositioning/d1-publication/functional/a6-2-evidence/SHA256SUMS
+added: 26 files; outside corrections/: 0
+
+== documentation modified (not added) 22996f4..candidate ==
+M	docs/repositioning/d1-publication/d13a/PORTABILITY.md
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/A6.2.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	docs/repositioning/d1-publication/functional/a6-2-evidence/README.md
+M	docs/repositioning/d1-publication/functional/a6-2-evidence/SHA256SUMS
+M	docs/repositioning/d1-publication/pilot-a/SAVE-AND-RESTORE.md
+
+== each commit 22996f4..candidate: files outside docs/ ==
+1f0389783e9dc1aba65f681f0722b1a3f30577a5 docs(a6.2): preserve the independent review unedited
+    outside docs/: none
+eb844305b5790012938022be260692cf59626a44 test(a6.2): SF-1 failing-first, the fixed-point requirement and its positive co
+    outside docs/: ['apps/composer/experimental/portability/a6-2-integrity-limits.test.ts']
+d5ef1ed0f03581f5d52254226043bb06a54ab2b9 fix(a6.2): SF-1, refuse a definition the record parser would change
+    outside docs/: ['apps/composer/experimental/portability/a6-2-integrity-limits.test.ts', 'apps/composer/experimental/portability/validate.ts']
+38a7cb492ee8a10fcc650295f33c65f71c130867 docs(a6.2): SF-1 and SF-2 record, decision and evidence
+    outside docs/: none
+f05e07a73505a51be3dc75ff1922c09b50fa014e docs(a6.2): identities, preserved reviews and production at the SF-1/SF-2 recor
+    outside docs/: none
+8f482f5768d280eb46682e8b16e1941ff4535650 docs(a6.2): say exactly what the end-identities commit changed
+    outside docs/: none
+
+== 22996f4..candidate outside docs/ ==
+.../portability/a6-2-integrity-limits.test.ts      | 380 ++++++++++++++++++++-
+ apps/composer/experimental/portability/validate.ts |  21 +-
+ 2 files changed, 382 insertions(+), 19 deletions(-)
+== d5ef1ed..candidate outside docs/: 0 files
+
+== blobs of the modules, fixtures and helpers of the portability directory: 22996f4 against the candidate ==
+same    apps/composer/experimental/portability/a6-2-fixtures.test.ts
+same    apps/composer/experimental/portability/a6-2-hash.test.ts
+same    apps/composer/experimental/portability/a6-2-history.test.ts
+CHANGED apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
+same    apps/composer/experimental/portability/a6-2-isolation.test.ts
+same    apps/composer/experimental/portability/a6-2-planner.test.ts
+same    apps/composer/experimental/portability/a6-2-saver.test.ts
+same    apps/composer/experimental/portability/a6-2-validate.test.ts
+same    apps/composer/experimental/portability/contract.ts
+same    apps/composer/experimental/portability/env.ts
+same    apps/composer/experimental/portability/fixtures/astryx.compositions-section.json
+same    apps/composer/experimental/portability/fixtures/empty-bound.compositions-section.json
+same    apps/composer/experimental/portability/fixtures/pre-f2-shadcn.reverse.json
+same    apps/composer/experimental/portability/fixtures/shadcn-pre-f2.compositions-section.json
+same    apps/composer/experimental/portability/fixtures/shadcn.compositions-section.json
+same    apps/composer/experimental/portability/hash.ts
+same    apps/composer/experimental/portability/history.ts
+same    apps/composer/experimental/portability/plan.ts
+same    apps/composer/experimental/portability/save.ts
+same    apps/composer/experimental/portability/test-world.ts
+CHANGED apps/composer/experimental/portability/validate.ts
+
+== protected files and trees: main b0815a4 against the candidate ==
+same    d9a22c165b75 pnpm-lock.yaml
+same    3f79967daa31 package.json
+same    3ff5faaaf5f1 pnpm-workspace.yaml
+same    92bb660c6c6f .github
+same    ca1f7a68f0fe packages
+same    f2dfa38ca095 e2e
+same    665b1a607035 acceptance
+same    5999defa93f6 apps/web
+same    03c00035828e apps/agent
+same    ae1692fffad9 apps/authority
+same    5efe7da48530 apps/composer-runner
+same    b1fe09b2a89f apps/composer/app
+same    bc7ed752a6ed apps/composer/scripts
+same    e89687437694 apps/composer/lib
+same    2be758a22a8a apps/composer/package.json
+same    2b00da4be915 apps/composer/next.config.mjs
+same    e81f9a76630f apps/composer/experimental/workspace
+same    9c3165996db4 apps/composer/experimental/compositions
+same    54851d078563 apps/composer/experimental/blocks
+same    12c1a6b81e9f apps/composer/experimental/design-system
+same    de253a774686 apps/composer/experimental/shell
+same    fc3c69dfc79c docs/repositioning/protocol-check
+same    c0c08cb52013 docs/repositioning/s3
+
+main..candidate under apps/, packages/, e2e/, .github/: 21 files, all added under apps/composer/experimental/portability/: True

@@ -1,0 +1,37 @@
+A6.2 corrections review: identities
+===================================
+Two readings: before reviewing (2026-12-16T16:29Z; production 16:40Z) and before the verdict (2026-12-16T16:52:50Z; production 16:53Z).
+Every value below was the same at both readings.
+
+Repository                      aestheticfunction/dspack-studio
+main                            b0815a4af501150509f36ed8f4028bd027f08ea9
+Revised candidate               8f482f5768d280eb46682e8b16e1941ff4535650   (head of claude/brave-shannon-6qog9s; given as 8f482f5)
+Previously reviewed candidate   22996f4ed64814e23bec20a39cab38fc99531ede
+Review-preservation commit      1f0389783e9dc1aba65f681f0722b1a3f30577a5   (given as 1f03897)
+Failing-first commit            eb844305b5790012938022be260692cf59626a44   (given as eb84430)
+Correction commit               d5ef1ed0f03581f5d52254226043bb06a54ab2b9
+Later commits (documents only)  38a7cb4, f05e07a, 8f482f5
+Architecture checkpoint         0268b9bbab4dbee56af0b3a75e72db1c615335e4   (head of claude/zen-cerf-guson4)
+Original independent review     adf2b09a254c8e19c1741ccec2e6e663c2956954   (head of claude/beautiful-mayer-ape0bx before this review)
+Original review tree            972498720783553fc6e1fd668416bde2eb1d0d5f   (docs/repositioning/d1-publication/a6-2-review; same at adf2b09, 1f03897 and 8f482f5)
+
+Pull request #194               open, draft, not merged; head 8f482f5768d2…, base b0815a4af501…; 18 commits, 241 files, +71563 -19;
+                                mergeable state clean; last updated 2026-12-16T15:41:16Z
+
+Correction CI                   run 49813653026, attempt 1, pull_request, head d5ef1ed0f035…: success
+                                  test success; protocol-p0 success; production-hosted-ai-off skipped
+Exact-head CI                   run 49823270219, attempt 1, pull_request, head 8f482f5768d2…: success
+                                  test success; protocol-p0 success; production-hosted-ai-off skipped
+Check runs at 8f482f5           test success; protocol-p0 success; production-hosted-ai-off skipped;
+                                Workers Builds: dspack-studio-composer success
+
+Toolchain                       emitter 0.10.0, generator 0.7.1, runtime r1a-3; the lockfile and every package manifest are main's
+                                (see preservation.txt: protected files and trees)
+
+Production (Worker dspack-studio-composer)
+  Active deployment             02187a2f-5587-4c74-b118-1d7619f5391c, created 2026-12-16T01:58:43Z
+  Serves                        version 095857fd-06f3-411c-b9b1-7842ee16b8c4 at 100%
+  Later versions                675, 676, 678, 679, 680: preview uploads with the alias of the implementation branch; none deployed
+                                677: a preview upload made by the repository's build integration when the original review
+                                branch was pushed (alias of the review branch); not deployed
+  No deployment follows 02187a2f. The account identifier is deliberately not recorded here.

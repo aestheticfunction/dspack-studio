@@ -1,0 +1,56 @@
+========== run-49823270219-test.log (2711 lines)
+-- step: actions/checkout@v4
+-- step: pnpm --filter @dspack-studio/contracts build:catalogs
+-- step: pnpm --filter @dspack-studio/contracts check:sync
+-- step: pnpm --filter @dspack-studio/contracts drift-check
+-- step: pnpm test
+   vitest | packages/a2ui-versions | Test Files 1 passed (1) | Tests  2 passed (2)
+   vitest | packages/contracts | Test Files 1 passed (1) | Tests  2 passed (2)
+   vitest | packages/agui-bridge | Test Files 3 passed (3) | Tests  10 passed (10)
+   vitest | packages/a2ui-ingest | Test Files 4 passed (4) | Tests  24 passed (24)
+   vitest | packages/composer-core | Test Files 54 passed (54) | Tests  1104 passed (1104)
+   vitest | packages/replay | Test Files 6 passed (6) | Tests  25 passed (25)
+   vitest | packages/wireframe-renderers | Test Files 1 passed (1) | Tests  11 passed (11)
+   vitest | packages/shadcn-renderers | Test Files 8 passed (8) | Tests  107 passed (107)
+   vitest | packages/worker-runtime | Test Files 1 passed (1) | Tests  19 passed (19)
+   vitest | packages/block-bench | Test Files 20 passed (20) | Tests  305 passed (305)
+   vitest | apps/authority | Test Files 41 passed (41) | Tests  421 passed | 3 skipped (424)
+   vitest | packages/scenarios | Test Files 1 passed (1) | Tests  5 passed (5)
+   vitest | packages/shadcn-form-renderers | Test Files 5 passed (5) | Tests  37 passed (37)
+   vitest | apps/composer-runner | Test Files 4 passed (4) | Tests  35 passed (35)
+   vitest | apps/web | Test Files 1 passed (1) | Tests  6 passed (6)
+   a6.2 file | ✓ experimental/portability/a6-2-integrity-limits.test.ts (44 tests) 2817ms
+   vitest | apps/agent | Test Files 4 passed (4) | Tests  66 passed (66)
+   a6.2 file | ✓ experimental/portability/a6-2-saver.test.ts (43 tests) 869ms
+   a6.2 file | ✓ experimental/portability/a6-2-validate.test.ts (89 tests) 502ms
+   a6.2 file | ✓ experimental/portability/a6-2-planner.test.ts (29 tests) 2041ms
+   a6.2 file | ✓ experimental/portability/a6-2-hash.test.ts (39 tests) 95ms
+   a6.2 file | ✓ experimental/portability/a6-2-isolation.test.ts (11 tests) 126ms
+   a6.2 file | ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests) 295ms
+   a6.2 file | ✓ experimental/portability/a6-2-history.test.ts (9 tests) 8ms
+   vitest | apps/composer | Test Files 107 passed (107) | Tests  1883 passed (1883)
+-- step: pnpm -r typecheck
+-- step: pnpm --filter web build
+-- step: S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+   vitest | authority | Test Files 1 passed (1) | Tests  4 passed (4)
+-- step: pnpm exec playwright test
+   playwright | 4 skipped
+   playwright | 109 passed (1.7m)
+-- step: pnpm --filter composer build
+   isolation | check-default-artifact: 30 files clean of 123 markers
+-- step: pnpm exec playwright test --config playwright.composer-smoke.config.ts
+   playwright | 131 passed (2.1m)
+-- step: pnpm exec playwright test --config playwright.composer-agent.config.ts
+   playwright | 90 passed (3.2m)
+-- step: pnpm --filter composer build:experimental
+-- step: pnpm exec playwright test --config playwright.composer-experimental.config.ts
+   performance | V5 budget ratios: {"strip": 1.0146666666679085, "overview": 1.6260928043041047}
+   playwright | 5 skipped
+   playwright | 946 passed (30.6m)
+-- step: pnpm --filter composer build:local
+-- step: node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+   isolation | check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+-- step: pnpm exec playwright test --config playwright.composer-local.config.ts
+   playwright | 59 passed (3.9m)
+-- step: pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+   playwright | 10 passed (1.0m)
