@@ -1,0 +1,56 @@
+# 741 source files parsed under apps/ and packages/
+ok   | files OUTSIDE the new directory that import one of its modules: []
+ok   | files outside the new directory whose text names the directory or a module path at all: []
+ok   | positive control: the same scan finds the imports inside the directory (42 import statements in 14 files)
+ok   | positive control: the same scan finds importers of an integrated module (workspace/storage): 53 files
+ok   | contract.ts: imports no test and no test world
+ok   | hash.ts: imports no test and no test world
+ok   | validate.ts: imports no test and no test world
+ok   | history.ts: imports no test and no test world
+ok   | save.ts: imports no test and no test world
+ok   | plan.ts: imports no test and no test world
+ok   | env.ts: imports no test and no test world
+# what each new module imports (value imports name what they take)
+     contract.ts: type  @dspack-studio/composer-core
+     contract.ts: type  @dspack-studio/composer-core/compositions
+ok   | contract.ts: value imports from outside the directory are exactly [] (found [])
+ok   | hash.ts: value imports from outside the directory are exactly [] (found [])
+     validate.ts: VALUE @dspack-studio/composer-core { exampleSourceProblems }
+     validate.ts: VALUE @dspack-studio/composer-core/compositions { CONVERSION_DIGEST_FORM, parseCompositionsSidecar }
+     validate.ts: VALUE ./contract { COMPOSITION_ID, HASH_FORM, HEX64, HISTORY_LIMIT, REFERENCE_IDS, hasKeys, isObject, onlyKeys, own, versionNumber }
+     validate.ts: VALUE ./hash { itemHash, portableHash, representable }
+ok   | validate.ts: value imports from outside the directory are exactly ["@dspack-studio/composer-core","@dspack-studio/composer-core/compositions"] (found ["@dspack-studio/composer-core","@dspack-studio/composer-core/compositions"])
+     history.ts: VALUE ./contract { HISTORY_LIMIT }
+ok   | history.ts: value imports from outside the directory are exactly [] (found [])
+     save.ts: type  @dspack-studio/composer-core/compositions
+     save.ts: type  ../workspace/storage
+     save.ts: VALUE ./contract { HASH_FORM, versionNumber }
+     save.ts: type  ./history
+     save.ts: VALUE ./hash { NotRepresentable, itemHash, portableHash, serialize }
+     save.ts: VALUE ./validate { validateSection }
+ok   | save.ts: value imports from outside the directory are exactly [] (found [])
+     plan.ts: VALUE @dspack-studio/composer-core/compositions { compositionPins }
+     plan.ts: VALUE ../../app/project-portability { parseProjectImport }
+     plan.ts: type  ../../app/flows
+     plan.ts: type  ../../app/projects
+     plan.ts: type  ../workspace/storage
+     plan.ts: VALUE ./contract { isObject, own }
+     plan.ts: VALUE ./validate { validateSection }
+ok   | plan.ts: value imports from outside the directory are exactly ["@dspack-studio/composer-core/compositions","../../app/project-portability"] (found ["../../app/project-portability","@dspack-studio/composer-core/compositions"])
+     env.ts: type  @dspack-studio/composer-core/compositions
+     env.ts: VALUE ../workspace/runtime { bindingFor, definitionIssues }
+     env.ts: type  ../workspace/context
+     env.ts: type  ./contract
+     env.ts: type  ./plan
+ok   | env.ts: value imports from outside the directory are exactly ["../workspace/runtime"] (found ["../workspace/runtime"])
+ok   | contract.ts: no identifier in its code names a storage write, a browser store, the network, id minting, a check, the authority, approval or withdrawal (78 identifiers; hits [])
+ok   | hash.ts: no identifier in its code names a storage write, a browser store, the network, id minting, a check, the authority, approval or withdrawal (61 identifiers; hits [])
+ok   | validate.ts: no identifier in its code names a storage write, a browser store, the network, id minting, a check, the authority, approval or withdrawal (134 identifiers; hits [])
+ok   | history.ts: no identifier in its code names a storage write, a browser store, the network, id minting, a check, the authority, approval or withdrawal (15 identifiers; hits [])
+ok   | save.ts: no identifier in its code names a storage write, a browser store, the network, id minting, a check, the authority, approval or withdrawal (138 identifiers; hits [])
+ok   | plan.ts: no identifier in its code names a storage write, a browser store, the network, id minting, a check, the authority, approval or withdrawal (86 identifiers; hits [])
+ok   | env.ts: no identifier in its code names a storage write, a browser store, the network, id minting, a check, the authority, approval or withdrawal (28 identifiers; hits [])
+ok   | positive control: the same identifier scan fires on workspace/storage.ts (["withdrawn","window","localStorage","writeRecord","setItem","withApproval","approvalRecordFor"])
+ok   | exporter call site apps/composer/app/state.tsx: passes ["name","description","vocab","exportedAt","flows","blockProvenance"]
+ok   | exporter call sites found outside tests: 1
+## all rows hold

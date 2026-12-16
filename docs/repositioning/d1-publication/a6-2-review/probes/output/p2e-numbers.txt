@@ -1,0 +1,28 @@
+# probe 2e: non-finite and unsafe numbers in the file text (A6.2-D2's qualification)
+ok   | shadcn: 1e400 in a template's free-form props | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: -1e400 in a scenario's data | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 2e308 deep in a nested array | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 1e400 in a conversion entry (an unknown key there) | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 1e400 as a promotion entry's version | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 1e400 as a definition's version | {"refused":[{"scope":"composition","code":"version-number-invalid","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 1e400 in finalized | {"refused":[{"scope":"composition","code":"finalized-malformed","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 9007199254740993 as the draft's version (rounds to 2^53) | {"refused":[{"scope":"composition","code":"version-number-invalid","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 9007199254740993 in finalized | {"refused":[{"scope":"composition","code":"finalized-malformed","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: 9007199254740993 as a promotion entry's version, hashes taken before the change | {"refused":[{"scope":"composition","code":"item-hash-mismatch","position":0,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: the null-hashed file itself is accepted (control) | []
+ok   | shadcn: 1e400 where the hashes were taken over null: refused, not accepted as null | [{"scope":"composition","code":"number-not-representable","position":0,"composition":"close-workspace"}]
+ok   | shadcn: 1e300 (finite) with hashes not recomputed: a hash mismatch, not a number refusal | "content-hash-mismatch"
+ok   | astryx: 1e400 in a template's free-form props | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: -1e400 in a scenario's data | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 2e308 deep in a nested array | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 1e400 in a conversion entry (an unknown key there) | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 1e400 as a promotion entry's version | {"refused":[{"scope":"composition","code":"number-not-representable","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 1e400 as a definition's version | {"refused":[{"scope":"composition","code":"version-number-invalid","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 1e400 in finalized | {"refused":[{"scope":"composition","code":"finalized-malformed","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 9007199254740993 as the draft's version (rounds to 2^53) | {"refused":[{"scope":"composition","code":"version-number-invalid","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 9007199254740993 in finalized | {"refused":[{"scope":"composition","code":"finalized-malformed","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: 9007199254740993 as a promotion entry's version, hashes taken before the change | {"refused":[{"scope":"composition","code":"item-hash-mismatch","position":0,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: the null-hashed file itself is accepted (control) | []
+ok   | astryx: 1e400 where the hashes were taken over null: refused, not accepted as null | [{"scope":"composition","code":"number-not-representable","position":0,"composition":"hotel-results"}]
+ok   | astryx: 1e300 (finite) with hashes not recomputed: a hash mismatch, not a number refusal | "content-hash-mismatch"
+## 26 held, 0 did not

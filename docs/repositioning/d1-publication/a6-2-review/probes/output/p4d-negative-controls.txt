@@ -1,0 +1,9 @@
+# probe 4d: negative controls for probe 4 (each row shows the detector firing on a deliberate violation made by the reviewer, not by the candidate)
+ok   | a reader that also reads approvals: the read log is no longer exactly the four | false
+ok   | …and it names the approvals key | true
+ok   | a reader that writes: the write log is not empty and the snapshot differs | [true,true]
+ok   | a result that copied the retired list: the retired scan fires | true
+ok   | a result that copied an approvals record: the sentinel scan fires | true
+ok   | a section with an altered definition: the reviewer's hash check fires | false
+ok   | …and the validator refuses that item | true
+## 7 held, 0 did not

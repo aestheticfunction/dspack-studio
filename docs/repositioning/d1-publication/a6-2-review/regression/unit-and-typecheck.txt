@@ -1,0 +1,209 @@
+Independent regression runs at the candidate 22996f4ed64814e23bec20a39cab38fc99531ede
+Worktree: an isolated checkout of the candidate (detached), dependencies installed from the unchanged lockfile.
+
+== 1. The eight A6.2 test files (apps/composer: npx vitest run experimental/portability) ==
+ Test Files  8 passed (8)
+      Tests  240 passed (240)
+exit 0
+per file:
+      8 experimental/portability/a6-2-fixtures.test.ts
+     39 experimental/portability/a6-2-hash.test.ts
+      9 experimental/portability/a6-2-history.test.ts
+     12 experimental/portability/a6-2-integrity-limits.test.ts
+     11 experimental/portability/a6-2-isolation.test.ts
+     29 experimental/portability/a6-2-planner.test.ts
+     43 experimental/portability/a6-2-saver.test.ts
+     89 experimental/portability/a6-2-validate.test.ts
+
+== 2. Composer units (apps/composer: full vitest run) ==
+ Test Files  107 passed (107)
+      Tests  1851 passed (1851)
+exit 0
+per file (name, tests):
+ ✓ app/astryx-renderers-a11y.test.ts (21 tests)
+ ✓ app/block-provenance.test.ts (6 tests)
+ ✓ app/c5-isolation.test.ts (12 tests)
+ ✓ app/catalog-export.test.ts (4 tests)
+ ✓ app/contract-enums.test.ts (10 tests)
+ ✓ app/f2-build-pipeline.test.ts (28 tests)
+ ✓ app/f2-provenance.test.ts (7 tests)
+ ✓ app/f2-source-vocabulary.test.ts (5 tests)
+ ✓ app/flows.test.ts (43 tests)
+ ✓ app/hosted-build.test.ts (47 tests)
+ ✓ app/model-context.test.ts (5 tests)
+ ✓ app/p2b-isolation.test.ts (8 tests)
+ ✓ app/project-portability.test.ts (21 tests)
+ ✓ app/project-registry.test.ts (16 tests)
+ ✓ app/registries.test.ts (10 tests)
+ ✓ app/required-prop-consumption.test.ts (4 tests)
+ ✓ app/save-outcome.test.ts (10 tests)
+ ✓ app/scenario-entry.test.ts (5 tests)
+ ✓ app/surface-identity.test.ts (15 tests)
+ ✓ app/validation.test.ts (4 tests)
+ ✓ experimental/blocks-runtime.test.ts (60 tests)
+ ✓ experimental/design-system/look.test.ts (25 tests)
+ ✓ experimental/design-system/model.test.ts (18 tests)
+ ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests)
+ ✓ experimental/portability/a6-2-hash.test.ts (39 tests)
+ ✓ experimental/portability/a6-2-history.test.ts (9 tests)
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts (12 tests)
+ ✓ experimental/portability/a6-2-isolation.test.ts (11 tests)
+ ✓ experimental/portability/a6-2-planner.test.ts (29 tests)
+ ✓ experimental/portability/a6-2-saver.test.ts (43 tests)
+ ✓ experimental/portability/a6-2-validate.test.ts (89 tests)
+ ✓ experimental/shell/bar-model.test.ts (8 tests)
+ ✓ experimental/shell/build-starters.test.ts (9 tests)
+ ✓ experimental/shell/focus-later.test.ts (10 tests)
+ ✓ experimental/shell/journeys/model.test.ts (44 tests)
+ ✓ experimental/shell/journeys/names.test.ts (16 tests)
+ ✓ experimental/shell/journeys/outliner.test.ts (15 tests)
+ ✓ experimental/shell/journeys/place.test.ts (5 tests)
+ ✓ experimental/shell/journeys/provenance.test.ts (7 tests)
+ ✓ experimental/shell/journeys/suggest.test.ts (39 tests)
+ ✓ experimental/shell/notice-hold.test.ts (7 tests)
+ ✓ experimental/shell/places.test.ts (5 tests)
+ ✓ experimental/workspace/a6-1-drafts.test.ts (27 tests)
+ ✓ experimental/workspace/a6-1-f1.test.ts (11 tests)
+ ✓ experimental/workspace/a6-1-origin.test.ts (13 tests)
+ ✓ experimental/workspace/a6-1-records.test.ts (2 tests)
+ ✓ experimental/workspace/a6-1-standing.test.ts (19 tests)
+ ✓ experimental/workspace/a6-1-unread.test.ts (6 tests)
+ ✓ experimental/workspace/agent-interface.test.ts (1 test)
+ ✓ experimental/workspace/appearance.test.ts (8 tests)
+ ✓ experimental/workspace/authoring.test.ts (11 tests)
+ ✓ experimental/workspace/build-blocks.test.ts (5 tests)
+ ✓ experimental/workspace/commitments.test.ts (5 tests)
+ ✓ experimental/workspace/completeness-owns.test.ts (7 tests)
+ ✓ experimental/workspace/connected/agents.test.ts (31 tests)
+ ✓ experimental/workspace/connected/connection.test.ts (26 tests)
+ ✓ experimental/workspace/connected/model.test.ts (40 tests)
+ ✓ experimental/workspace/context.test.ts (12 tests)
+ ✓ experimental/workspace/conversion-corrections.test.ts (25 tests)
+ ✓ experimental/workspace/conversion.test.ts (37 tests)
+ ✓ experimental/workspace/data-fields.test.ts (40 tests)
+ ✓ experimental/workspace/discovery.test.ts (8 tests)
+ ✓ experimental/workspace/eligibility.test.ts (6 tests)
+ ✓ experimental/workspace/first-run.test.ts (4 tests)
+ ✓ experimental/workspace/gallery.test.ts (6 tests)
+ ✓ experimental/workspace/honest-wireframe.test.tsx (16 tests)
+ ✓ experimental/workspace/icons.test.ts (2 tests)
+ ✓ experimental/workspace/interaction.test.ts (9 tests)
+ ✓ experimental/workspace/new-composition.test.ts (19 tests)
+ ✓ experimental/workspace/p2b-review.test.ts (13 tests)
+ ✓ experimental/workspace/presentation.test.ts (4 tests)
+ ✓ experimental/workspace/project-agents.test.ts (23 tests)
+ ✓ experimental/workspace/project-binding.test.ts (6 tests)
+ ✓ experimental/workspace/project-records.test.ts (4 tests)
+ ✓ experimental/workspace/promotion.test.ts (7 tests)
+ ✓ experimental/workspace/protocol-canvas.test.ts (2 tests)
+ ✓ experimental/workspace/protocol-cases.test.ts (2 tests)
+ ✓ experimental/workspace/registries.test.ts (9 tests)
+ ✓ experimental/workspace/replay-v1_0.test.ts (2 tests)
+ ✓ experimental/workspace/runtime.test.ts (5 tests)
+ ✓ experimental/workspace/safeguards-findings.test.ts (9 tests)
+ ✓ experimental/workspace/sample-world.test.ts (10 tests)
+ ✓ experimental/workspace/session.test.ts (50 tests)
+ ✓ experimental/workspace/simulation-lifecycle.test.ts (21 tests)
+ ✓ experimental/workspace/storage.test.ts (20 tests)
+ ✓ experimental/workspace/task-journeys.test.ts (29 tests)
+ ✓ experimental/workspace/tasks-moved.test.ts (2 tests)
+ ✓ experimental/workspace/tasks.test.ts (21 tests)
+ ✓ experimental/workspace/template-editing.test.ts (12 tests)
+ ✓ experimental/workspace/transitions.test.ts (3 tests)
+ ✓ experimental/workspace/undo-history.test.ts (4 tests)
+ ✓ experimental/workspace/version-boundaries.test.ts (22 tests)
+ ✓ experimental/workspace/version-status.test.ts (17 tests)
+ ✓ experimental/workspace/withdrawal.test.ts (13 tests)
+ ✓ lib/blocks-phase.test.mjs (5 tests)
+ ✓ lib/blocks-ratchet.test.mjs (22 tests)
+ ✓ lib/compositions-isolation.test.mjs (3 tests)
+ ✓ lib/crypto-shim.test.mjs (10 tests)
+ ✓ lib/experimental-deploy.test.mjs (112 tests)
+ ✓ lib/experimental-guard.test.mjs (10 tests)
+ ✓ lib/hosted-ai-safety.test.mjs (28 tests)
+ ✓ lib/next-config.test.mjs (9 tests)
+ ✓ lib/reference-sync.test.mjs (4 tests)
+ ✓ scripts/next-dev.test.mjs (5 tests)
+ ✓ worker/blocks-beta.test.mjs (46 tests)
+ ✓ worker/operator-log.test.mjs (37 tests)
+ ✓ worker/propose.test.mjs (65 tests)
+
+== 3. composer-core units (packages/composer-core: full vitest run) ==
+ Test Files  54 passed (54)
+      Tests  1104 passed (1104)
+exit 0
+ ✓ src/a2ui-versions-consistency.test.ts (2 tests)
+ ✓ src/authority/authority.test.ts (8 tests)
+ ✓ src/blocks/actions.test.ts (43 tests)
+ ✓ src/blocks/beta.test.ts (29 tests)
+ ✓ src/blocks/blocks-schema.test.ts (24 tests)
+ ✓ src/blocks/eligibility.test.ts (15 tests)
+ ✓ src/blocks/encoding.test.ts (7 tests)
+ ✓ src/blocks/expand.test.ts (30 tests)
+ ✓ src/blocks/load.test.ts (17 tests)
+ ✓ src/blocks/manifest-context.test.ts (2 tests)
+ ✓ src/blocks/manifest.test.ts (42 tests)
+ ✓ src/blocks/phase.test.ts (30 tests)
+ ✓ src/blocks/provenance-verdict.test.ts (23 tests)
+ ✓ src/blocks/provenance.test.ts (11 tests)
+ ✓ src/blocks/receipts.test.ts (24 tests)
+ ✓ src/blocks/refine.test.ts (7 tests)
+ ✓ src/blocks/select.test.ts (14 tests)
+ ✓ src/blocks/trace.test.ts (3 tests)
+ ✓ src/composer-core.test.ts (77 tests)
+ ✓ src/compositions/acceptance.test.ts (149 tests)
+ ✓ src/compositions/compile.test.ts (6 tests)
+ ✓ src/compositions/conversion.test.ts (48 tests)
+ ✓ src/compositions/corrections.test.ts (8 tests)
+ ✓ src/compositions/data-fields.test.ts (31 tests)
+ ✓ src/compositions/hardening.test.ts (30 tests)
+ ✓ src/compositions/host.test.ts (19 tests)
+ ✓ src/compositions/instantiate.test.ts (26 tests)
+ ✓ src/compositions/load.test.ts (17 tests)
+ ✓ src/compositions/messages.test.ts (87 tests)
+ ✓ src/compositions/p2b-review.test.ts (10 tests)
+ ✓ src/compositions/p2b.test.ts (13 tests)
+ ✓ src/compositions/promotion.test.ts (9 tests)
+ ✓ src/compositions/shared-gates.test.ts (11 tests)
+ ✓ src/compositions/states.test.ts (9 tests)
+ ✓ src/compositions/structure.test.ts (7 tests)
+ ✓ src/compositions/template.test.ts (8 tests)
+ ✓ src/compositions/transitions.test.ts (9 tests)
+ ✓ src/compositions/v1_0.test.ts (5 tests)
+ ✓ src/compositions/versions.test.ts (16 tests)
+ ✓ src/compositions/withdrawal.test.ts (3 tests)
+ ✓ src/corpus-pin.test.ts (2 tests)
+ ✓ src/diagnostics.test.ts (7 tests)
+ ✓ src/emit.test.ts (5 tests)
+ ✓ src/example-source.test.ts (48 tests)
+ ✓ src/flow-plan.test.ts (14 tests)
+ ✓ src/flows.test.ts (17 tests)
+ ✓ src/plan.test.ts (11 tests)
+ ✓ src/prepared/lock-difference.test.ts (6 tests)
+ ✓ src/prepared/prepared.test.ts (15 tests)
+ ✓ src/protocol.test.ts (4 tests)
+ ✓ src/replay-attribution.test.ts (15 tests)
+ ✓ src/scripted-marker.test.ts (6 tests)
+ ✓ src/tasks/tasks.test.ts (3 tests)
+ ✓ src/usage.test.ts (22 tests)
+
+== 4. Repository typecheck (pnpm typecheck) ==
+packages/a2ui-versions typecheck: Done
+packages/contracts typecheck: Done
+packages/agui-bridge typecheck: Done
+packages/a2ui-ingest typecheck: Done
+packages/composer-core typecheck: Done
+packages/replay typecheck: Done
+packages/astryx-renderers typecheck: Done
+packages/shadcn-renderers typecheck: Done
+packages/wireframe-renderers typecheck: Done
+packages/block-bench typecheck: Done
+apps/authority typecheck: Done
+packages/worker-runtime typecheck: Done
+packages/scenarios typecheck: Done
+packages/shadcn-form-renderers typecheck: Done
+apps/composer-runner typecheck: Done
+apps/agent typecheck: Done
+apps/web typecheck: Done
+apps/composer typecheck: Done
+exit 0

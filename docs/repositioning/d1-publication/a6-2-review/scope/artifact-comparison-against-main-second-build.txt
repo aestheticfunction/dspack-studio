@@ -1,0 +1,59 @@
+== out: main 30 files (build id de7NOl2jfj-BtPICT-t7M), candidate 30 files (build id u6S_FkFrx1NDHI64LD2_9)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 2 differing ranges
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"de7NOl2jfj-BtPICT-t7M\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"u6S_FkFrx1NDHI64LD2_9\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"GOpu2Lt8OKgD5dIY0M1EG\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"NtSas18zgIZmNQ9ge9Z38\\",{\\"childr'
+   differs: index.html (7891 bytes each): 2 differing ranges
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"de7NOl2jfj-BtPICT-t7M\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"u6S_FkFrx1NDHI64LD2_9\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"CarQDvh3rHxr6dfiFTmS7\\",{\\"childr' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"J7qGBFOb9WK9Ywl5nvboh\\",{\\"childr'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"de7NOl2jfj-BtPICT-t7M","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"u6S_FkFrx1NDHI64LD2_9","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","CarQDvh3rHxr6dfiFTmS7",{"children' -> …'"children":[null,["$","$1","J7qGBFOb9WK9Ywl5nvboh",{"children'
+   byte-identical: 27 of 30 paired files
+== out-experimental: main 59 files (build id ZXUYhwBripjKOoCrmpKlY), candidate 59 files (build id yd_3FAHL2C7xZtMoL5TB3)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js"/><scrip' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js" async="' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"ZXUYhwBripjKOoCrmpKlY\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"yd_3FAHL2C7xZtMoL5TB3\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"86HQGCrzAN-uOIGM9QvJm\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"OUmjK86GsS0w3uh7ChK-P\\",{\\"childr'
+   differs: _next/static/chunks/373.<CONTENT-HASH>.js (62479 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T11:52:58.476Z","validati' -> …'eneratedAt":"2026-12-16T11:56:05.181Z","validati'
+   differs: _next/static/chunks/822.<CONTENT-HASH>.js (270280 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T11:52:58.236Z","validati' -> …'eneratedAt":"2026-12-16T11:56:04.999Z","validati'
+   differs: _next/static/chunks/webpack.<CONTENT-HASH>.js (5503 bytes each): 2 differing ranges
+      [chunk content hash] …'305:"09d07fa1ba5fa093",373:"8dce8e5f18322186",412:"fe3ed' -> …'305:"09d07fa1ba5fa093",373:"a5a1af4ca66d41c4",412:"fe3ed'
+      [chunk content hash] …'808:"5ebf49c57317b5a9",822:"905b1266c49825e4",850:"9b2e4' -> …'808:"5ebf49c57317b5a9",822:"e8713e94a052dd0d",850:"9b2e4'
+   differs: index.html (7891 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js"/><scrip' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js" async="' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"ZXUYhwBripjKOoCrmpKlY\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"yd_3FAHL2C7xZtMoL5TB3\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"3-sqaq2SvdLbjO8JfBn4z\\",{\\"child' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"Sf2jnZbzdeANAYSWgX7pz\\",{\\"child'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"ZXUYhwBripjKOoCrmpKlY","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"yd_3FAHL2C7xZtMoL5TB3","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","3-sqaq2SvdLbjO8JfBn4z",{"childre' -> …'"children":[null,["$","$1","Sf2jnZbzdeANAYSWgX7pz",{"childre'
+   byte-identical: 53 of 59 paired files
+== out-local: main 59 files (build id d_I9r_FHRaoaqXLcu2A0v), candidate 59 files (build id TZxXtMcNuwF1hC2Cl8hz8)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-7289788246c203e2.js"/><scrip' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-7289788246c203e2.js" async="' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"d_I9r_FHRaoaqXLcu2A0v\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"TZxXtMcNuwF1hC2Cl8hz8\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"U47PCpdUi7uPiv9qYUfTZ\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"vql6vc28srANAv_Em5CN2\\",{\\"childr'
+   differs: _next/static/chunks/373.<CONTENT-HASH>.js (62479 bytes each): 1 differing ranges
+      [build timestamp] …',"generatedAt":"2026-12-16T12:32:36.164Z","validati' -> …',"generatedAt":"2026-12-16T11:57:04.157Z","validati'
+   differs: _next/static/chunks/822.<CONTENT-HASH>.js (270280 bytes each): 1 differing ranges
+      [build timestamp] …',"generatedAt":"2026-12-16T12:32:36.015Z","validati' -> …',"generatedAt":"2026-12-16T11:57:04.009Z","validati'
+   differs: _next/static/chunks/webpack.<CONTENT-HASH>.js (5503 bytes each): 2 differing ranges
+      [chunk content hash] …'305:"09d07fa1ba5fa093",373:"65a4969ef2559180",412:"fe3ed' -> …'305:"09d07fa1ba5fa093",373:"9de16e8d474845d1",412:"fe3ed'
+      [chunk content hash] …'808:"5ebf49c57317b5a9",822:"c528a8d02db88866",850:"9b2e' -> …'808:"5ebf49c57317b5a9",822:"2f66467f154912e6",850:"9b2e'
+   differs: index.html (7891 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-7289788246c203e2.js"/><scrip' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-7289788246c203e2.js" async="' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"d_I9r_FHRaoaqXLcu2A0v\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"TZxXtMcNuwF1hC2Cl8hz8\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"SmmBSlQSqgCV6tSUZtMhb\\",{\\"childr' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"mpW33hL6SlzHNGwz7PlYr\\",{\\"childr'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"d_I9r_FHRaoaqXLcu2A0v","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"TZxXtMcNuwF1hC2Cl8hz8","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","SmmBSlQSqgCV6tSUZtMhb",{"children' -> …'"children":[null,["$","$1","mpW33hL6SlzHNGwz7PlYr",{"children'
+   byte-identical: 53 of 59 paired files
+## nothing unexplained

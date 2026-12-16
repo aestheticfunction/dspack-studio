@@ -1,0 +1,16 @@
+# probe 2h: the released A6a reader (compositionsInFile, unchanged) over saver-written sections
+ok   | shadcn: a non-empty saved section reads "present" | "present"
+ok   | shadcn: and through parseProjectImport | "present"
+ok   | shadcn: an empty bound project saves a section with items: [] | {"ok":true,"items":[]}
+ok   | shadcn: which the A6a reader reads "empty" | "empty"
+ok   | shadcn: and through parseProjectImport | "empty"
+ok   | shadcn: and the planner binds with no composition | {"section":"accepted","binding":{"reference":"shadcn"},"compositions":0,"refused":[]}
+ok   | shadcn: no compositions key reads "absent" | "absent"
+ok   | astryx: a non-empty saved section reads "present" | "present"
+ok   | astryx: and through parseProjectImport | "present"
+ok   | astryx: an empty bound project saves a section with items: [] | {"ok":true,"items":[]}
+ok   | astryx: which the A6a reader reads "empty" | "empty"
+ok   | astryx: and through parseProjectImport | "empty"
+ok   | astryx: and the planner binds with no composition | {"section":"accepted","binding":{"reference":"astryx"},"compositions":0,"refused":[]}
+ok   | astryx: no compositions key reads "absent" | "absent"
+## 14 held, 0 did not
