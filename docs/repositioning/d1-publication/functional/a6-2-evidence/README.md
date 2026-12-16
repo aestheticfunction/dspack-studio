@@ -69,7 +69,8 @@ Firefox and Safari were not exercised: unverified, an A8 obligation.
 | [corrections/vectors-chromium.txt](corrections/vectors-chromium.txt), [corrections/vectors-python.txt](corrections/vectors-python.txt) | The vectors and fixture hashes again, in Chromium and by the architecture's Python implementation |
 | [corrections/regression.txt](corrections/regression.txt), [corrections/artifacts.txt](corrections/artifacts.txt), [corrections/wiring.txt](corrections/wiring.txt) | Typecheck, every unit suite, the local browser suites, the three artifacts against `main`'s, the marker scan, and who imports the modules |
 | [corrections/ci-run-49763870881-at-22996f4.txt](corrections/ci-run-49763870881-at-22996f4.txt), [corrections/run-49763870881-test.txt](corrections/run-49763870881-test.txt), [corrections/run-49763870881-protocol-p0.txt](corrections/run-49763870881-protocol-p0.txt) | SF-2(c): the run at the reviewed head `22996f4`, distinct from run 49756048822 at `2bb06e5` |
-| [corrections/ci-at-d5ef1ed.txt](corrections/ci-at-d5ef1ed.txt) | The run at the corrected code |
+| [corrections/ci-at-d5ef1ed.txt](corrections/ci-at-d5ef1ed.txt), [corrections/run-49813653026-test.txt](corrections/run-49813653026-test.txt), [corrections/run-49813653026-protocol-p0.txt](corrections/run-49813653026-protocol-p0.txt) | Run 49813653026 at the corrected code `d5ef1ed`, read from its logs |
+| [corrections/identities-at-end.txt](corrections/identities-at-end.txt), [corrections/review-preserved-at-end.txt](corrections/review-preserved-at-end.txt), [corrections/preserved-at-end.txt](corrections/preserved-at-end.txt), [corrections/production-at-end.txt](corrections/production-at-end.txt) | The same checks at the end, on the committed record `38a7cb4`; production unchanged |
 
 ## Skills
 
