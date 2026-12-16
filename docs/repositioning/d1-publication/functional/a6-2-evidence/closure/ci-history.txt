@@ -1,0 +1,26 @@
+# A6.2: every CI run, candidate to main (O-6)
+
+| Run | Attempt | Head | What the head is | test | protocol-p0 | hosted-ai-off | Workers Builds | Strip / Overview |
+|---|---|---|---|---|---|---|---|---|
+| 49756048822 | 1 | 2bb06e5 | last code-bearing commit before the first CI record | success | success, baseline unchanged | skipped (PR) | success | 0.98 / 1.57 |
+| 49763870881 | 1 | 22996f4 | the candidate the independent review (adf2b09) examined | success | success, baseline unchanged | skipped (PR) | success | 1.07 / 1.60 |
+| 49813653026 | 1 | d5ef1ed | the last code/test commit: the SF-1 correction | success | success, baseline unchanged | skipped (PR) | success | 1.03 / 1.58 |
+| 49823270219 | 1 | 8f482f5 | the accepted head (final review 85399eb); documentation after d5ef1ed only | success | success, baseline unchanged | skipped (PR) | success | 1.01 / 1.63 |
+| 49863271135 | 1 | fbe5a5e | main, the merge | FAILURE at unit tests; steps 10-24 skipped | success, baseline unchanged | success (ran on main, 20 rounds) | success | not measured (step skipped) |
+| 49863271135 | 2 | fbe5a5e | main, the merge; the test job alone rerun once | success, every step | carried from attempt 1 (same job times) | carried from attempt 1 | (unchanged, one build per commit) | 1.07 / 1.71 |
+
+"skipped (PR)": production-hosted-ai-off runs only on pushes to main. On the four PR runs it did not run, and it is not
+counted as a pass there.
+
+Attempt 2's protocol-p0 and production-hosted-ai-off rows are attempt 1's results, which GitHub copies into the new
+attempt: their job start and end times are identical (ci/jobs-both-attempts.tsv). They ran once, on this merge commit.
+
+The attempt 1 failure is kept as it happened, in a6-2-evidence/main-ci-failure/ (3bcc486), unchanged by this closure:
+  packages/block-bench live/dry-run.test.ts > dry run > "runs on the approved sidecars with no allowance, and refuses
+  a draft sidecar or block unless allowed, marking that run provisional": "Test timed out in 5000ms" (it ran 5,450 ms,
+  against vitest's default 5,000 ms limit).
+  The same test: 3,533 ms (49763870881), 2,336 ms (49813653026), 2,769 ms (49823270219), then over 5,000 ms (attempt 1),
+  then 3,692 ms (attempt 2). Alone, here, at fbe5a5e's packages/: 768, 674 and 681 ms.
+  The merge changed nothing under packages/, apps/authority or apps/composer-runner.
+  The cause is NOT established. Runner contention is consistent with the timings, not shown by them. The successful
+  rerun does not erase the failure or establish its cause.

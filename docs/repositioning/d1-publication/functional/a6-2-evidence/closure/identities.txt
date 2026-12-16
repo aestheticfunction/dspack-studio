@@ -1,0 +1,26 @@
+# A6.2 closure: identities (each verified directly, 2026-12-16)
+
+Repository            aestheticfunction/dspack-studio
+Pull request          #194, merged 2026-12-16T17:46:02Z (marked ready, then merged by merge commit, pinned with sha=8f482f5…)
+Merge commit (main)   fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+  parent 1            b0815a4af501150509f36ed8f4028bd027f08ea9  (the expected base, main before the merge)
+  parent 2            8f482f5768d280eb46682e8b16e1941ff4535650  (the accepted head)
+  tree                7040217882d4d7d0b74e37d92fdaa66f8f116a23  = the accepted head's tree; git diff 8f482f5 fbe5a5e is empty
+Main at closure       fbe5a5e (unmoved, checked before the rerun and before these records)
+Last code/test commit d5ef1ed0f03581f5d52254226043bb06a54ab2b9  (nothing outside docs/ changed after it)
+Implementation branch claude/brave-shannon-6qog9s
+Architecture          0268b9bbab4dbee56af0b3a75e72db1c615335e4 (claude/zen-cerf-guson4); original A6 architecture 2e8f105
+Original review       adf2b09a254c8e19c1741ccec2e6e663c2956954 (claude/beautiful-mayer-ape0bx): ACCEPT, SF-1 and SF-2 should-fix
+                      a6-2-review/: 70 files, 69/69 checksums, byte-identical to adf2b09 at the accepted head
+Final review          85399eb0653d8622bf0fa2a7ffc76acc772219c6 (claude/beautiful-mayer-ape0bx): ACCEPT, ready for merge authorization
+                      a6-2-corrections-review/: 32 files, 31/31 checksums, tree 1ac03737358890d807bef016da4e708068d1d070 = 85399eb's
+Branch commits after the merge (documentation only, not on main):
+  4c836dd3b72b2b70cc1e2585142b5207d31d7c28  the final review preserved, unedited
+  3bcc486570e56d540f78c794545c7457c888374b  main CI attempt 1's failure evidence (a6-2-evidence/main-ci-failure/)
+  then this closure commit
+Main CI               run 49863271135: attempt 1 failure (test), attempt 2 success (test rerun alone, once, owner-authorized)
+Production before     version 095857fd-06f3-411c-b9b1-7842ee16b8c4, deployment 02187a2f-5587-4c74-b118-1d7619f5391c (17:45:44Z)
+Production after      version 8135182a-e55d-46ad-8595-d2a7e9a7d09c, deployment ca948f8a-982a-4a63-acbd-d7f621a86a83
+                      (17:48:33Z, by the existing Workers Builds integration, build ccf46431-fb64-4c14-8485-07fb89fa1129);
+                      unchanged at 20:40:38Z
+Toolchain             emitter 0.10.0, generator 0.7.1, runtime r1a-3 (unchanged)

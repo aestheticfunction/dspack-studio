@@ -1,0 +1,17 @@
+checked (UTC): 2026-12-16T20:40:38Z
+## Deployments (newest first)
+ca948f8a-982a-4a63-acbd-d7f621a86a83 2026-12-16T17:48:33.804551Z wrangler {"workers/triggered_by": "deployment"} [('8135182a-e55d-46ad-8595-d2a7e9a7d09c', 100)]
+02187a2f-5587-4c74-b118-1d7619f5391c 2026-12-16T01:58:43.209068Z wrangler {"workers/triggered_by": "deployment"} [('095857fd-06f3-411c-b9b1-7842ee16b8c4', 100)]
+00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50 2026-12-15T14:35:12.986175Z wrangler {"workers/triggered_by": "deployment"} [('ce724afc-43b9-4232-aea2-70d40c3381de', 100)]
+3b60f0df-8f87-44b7-95b1-d4aecf054729 2026-12-15T00:48:05.443363Z wrangler {"workers/triggered_by": "deployment"} [('a38036ec-e614-4eee-92a1-bdfeaf368e1f', 100)]
+## Recent versions (uploads)
+36a7000d 2026-12-16T18:04:32.730225Z {"workers/alias": "claude-brave-shannon-6qog9s", "workers/triggered_by": "version_upload"}
+8135182a 2026-12-16T17:48:32.044731Z {"workers/triggered_by": "version_upload"}
+b3c56069 2026-12-16T16:57:00.575008Z {"workers/alias": "claude-beautiful-mayer-ape0bx", "workers/triggered_by": "version_upload"}
+add81df6 2026-12-16T14:49:18.946079Z {"workers/alias": "claude-brave-shannon-6qog9s", "workers/triggered_by": "version_upload"}
+1245f271 2026-12-16T14:46:05.041686Z {"workers/alias": "claude-brave-shannon-6qog9s", "workers/triggered_by": "version_upload"}
+be27dc7f 2026-12-16T14:00:32.339645Z {"workers/alias": "claude-brave-shannon-6qog9s", "workers/triggered_by": "version_upload"}
+8587414d 2026-12-16T12:58:00.567879Z {"workers/alias": "claude-beautiful-mayer-ape0bx", "workers/triggered_by": "version_upload"}
+778f0dc3 2026-12-16T09:28:46.501281Z {"workers/alias": "claude-brave-shannon-6qog9s", "workers/triggered_by": "version_upload"}
+8135182a-e55d-46ad-8595-d2a7e9a7d09c 2026-12-16T17:48:32.044731Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
+095857fd-06f3-411c-b9b1-7842ee16b8c4 2026-12-16T01:58:42.882886Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']

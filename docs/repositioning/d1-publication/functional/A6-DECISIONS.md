@@ -285,3 +285,26 @@ old-build registry concurrency; promotion-record safety), with the mandatory reg
 requirement to disclose every saver qualification before download. SF-1 is resolved in A6.2, **not** added as an
 eighth checkpoint. The pre-Pilot reliability checkpoint, every earlier exclusion, the performance watches and the
 accessibility obligations stand. What was done is in [A6.2.md](A6.2.md), section 18.
+
+## 10. A6.2 accepted and closed
+
+The product owner accepted the final targeted independent review
+([../a6-2-corrections-review/REVIEW.md](../a6-2-corrections-review/REVIEW.md), `85399eb`, ACCEPT) and authorized:
+- the merge of #194 at its accepted head `8f482f5`;
+- its verification;
+- A6.2's documentation-only closure.
+
+A6.2 merged as `fbe5a5e`. Main CI's first attempt failed on a block-bench timeout. The owner then authorized exactly one
+rerun of the failed job, and it passed. A6.2 is closed ([A6.2.md](A6.2.md), section 19). Sections 8 and 9 stand as
+written: no accepted decision is rewritten, and the portable file contract is not reopened.
+
+| | Decision |
+|---|---|
+| SF-1 | Accepted. The fixed-point requirement of section 9.1 stands as A6.2-D4's qualification. The foundational parser, runtime hashes, portable hash form, item manifest and storage schemas are unchanged |
+| SF-2 | Accepted |
+| O-5 | Only the first non-fixed-point version is named in a refusal. Recorded and deferred; no implementation change |
+| O-6 | Resolved in the closure record, which names every candidate, correction and main CI run ([A6.2.md](A6.2.md), section 19.6) |
+| Main CI | Run 49863271135, attempt 1, failed: `live/dry-run.test.ts` in block-bench timed out at 5,450 ms against vitest's 5,000 ms default, and the downstream checks were skipped. Attempt 2, the `test` job alone rerun once under this authorization, passed every step. **The cause is not established.** The success does not erase the failure, and the failure evidence is preserved unchanged |
+| Pre-Pilot A reliability checkpoint | Gains a sixth item: the block-bench dry-run timeout on `main`, an additional observed failure with an unestablished cause. Recorded, not authorized. No reliability change, timeout, workflow or threshold is changed |
+| Retained | Every previous optional and inherited finding. A6.2-D1's integrity limitations. All seven before-A6.3 checkpoints of sections 4 and 8.5. The mandatory registry commit-uncertainty rule and the disclosure of every saver qualification before download. SF-1 is not an eighth checkpoint |
+| Not authorized | A6.3. It requires a separate architectural reconciliation, product-owner decisions and then its own implementation authorization |

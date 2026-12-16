@@ -1,14 +1,14 @@
 # D1.3a: composition portability plan
 
-**Status, during A6.2's acceptance:** through Pilot A's PA-2 the owner accepted **P1, P2, P4 and P6**; P3 and P5 stay
+**Status, at A6.2's closure:** through Pilot A's PA-2 the owner accepted **P1, P2, P4 and P6**; P3 and P5 stay
 deferred ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.27). **P4, the reader's notice, is in
 production as A6a**, closed at `1f44d45` ([../functional/A6a.md](../functional/A6a.md), section 17; roadmap section
 7.29), one release before any writer of the section. A6.1, which saves nothing, is closed at `b0815a4`
 ([../functional/A6.1.md](../functional/A6.1.md), section 17; roadmap section 7.33). **A6.2**, the file's writer,
-validator and stage-zero restore planner as unexposed pure functions, is **authorized and implemented, and under
-independent acceptance** (draft pull request aestheticfunction/dspack-studio#194, with the owner's targeted SF-1 and
-SF-2 corrections; [../functional/A6.2.md](../functional/A6.2.md); roadmap section 7.35): not merged, not closed,
-nothing exposed. A6.3, the restorer and the two entry points, is not authorized. Nothing else here is implemented or
+validator and stage-zero restore planner as unexposed pure functions, is **closed**: independently accepted (`adf2b09`, `85399eb`), merged at `fbe5a5e`
+(aestheticfunction/dspack-studio#194) and verified on `main` and in production ([../functional/A6.2.md](../functional/A6.2.md),
+section 19; roadmap section 7.36). It is not exposed: nothing in the product calls it, and the exporters still write
+no compositions. A6.3, the restorer and the two entry points, is not authorized. Nothing else here is implemented or
 authorized.
 
 **A plan only. Nothing here is implemented or authorized.** In D1.3a a project's compositions are kept in this browser,
