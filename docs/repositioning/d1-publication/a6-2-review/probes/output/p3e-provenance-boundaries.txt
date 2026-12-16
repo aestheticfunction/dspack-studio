@@ -1,0 +1,48 @@
+# probe 3e: for each provenance entry, does the planner accept it, and does the real storage writer accept the planned record?
+A row FAILS only if the planner accepts an entry storage refuses (a planned record that could not be stored). 'stricter' is the planner refusing what storage would hold.
+ok   | promotion: minimal: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: block empty string: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: block with spaces and unicode: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: block 5,000 characters: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: version 2^53 - 1: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: version 2^53: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: version 1.0 (an integer): stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: version 1.5: both refuse (definition-status-present) | false
+ok   | promotion: surface 1 character: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: surface 80 characters: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: surface 81 characters: both refuse (definition-status-present) | false
+ok   | promotion: surface empty: both refuse (definition-status-present) | false
+ok   | promotion: surface with a slash: both refuse (definition-status-present) | false
+ok   | promotion: surface with dots, dashes, underscores: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: digest uppercase: both refuse (definition-status-present) | false
+ok   | promotion: source missing its digest: both refuse (definition-status-present) | false
+ok   | promotion: source empty object: both refuse (definition-status-present) | false
+ok   | promotion: reference another string: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | promotion: reference empty: stricter: the planner refuses what storage would hold (definition-status-present) | false
+ok   | conversion: minimal: stricter: the planner refuses what storage would hold | false
+ok   | conversion: milliseconds: 1 digit: stricter: the planner refuses what storage would hold | false
+ok   | conversion: milliseconds: 3 digits: stricter: the planner refuses what storage would hold | false
+ok   | conversion: milliseconds: 4 digits: both refuse | false
+ok   | conversion: an offset instead of Z: both refuse | false
+ok   | conversion: February 30th: stricter: the planner refuses what storage would hold | false
+ok   | conversion: hour 24: stricter: the planner refuses what storage would hold | false
+ok   | conversion: second 60: both refuse | false
+ok   | conversion: year 0000: stricter: the planner refuses what storage would hold | false
+ok   | conversion: screen id 128 characters: stricter: the planner refuses what storage would hold | false
+ok   | conversion: screen id 129 characters: both refuse | false
+ok   | conversion: screen id empty: both refuse | false
+ok   | conversion: screen name 200 characters: stricter: the planner refuses what storage would hold | false
+ok   | conversion: screen name 201 characters: both refuse | false
+ok   | conversion: screen name only spaces: both refuse | false
+ok   | conversion: screen name with surrounding spaces: stricter: the planner refuses what storage would hold | false
+ok   | conversion: screen name with a newline: both refuse | false
+ok   | conversion: screen name with DEL: both refuse | false
+ok   | conversion: screen name with U+2028: stricter: the planner refuses what storage would hold | false
+ok   | conversion: source: a copy, with a version: stricter: the planner refuses what storage would hold | false
+ok   | conversion: source: a replay, no version: stricter: the planner refuses what storage would hold | false
+ok   | conversion: source: another kind: both refuse | false
+ok   | conversion: source: a 201-character name: both refuse | false
+ok   | conversion: source: version null: both refuse | false
+ok   | conversion: source: an unknown key: both refuse | false
+ok   | conversion: a digest of 63 characters: both refuse | false
+## 45 held, 0 did not

@@ -1,0 +1,202 @@
+[
+ {
+  "id": "ws-compact",
+  "json": "{\"k\":[1,2,{\"z\":null}],\"m\":\"x\"}"
+ },
+ {
+  "id": "ws-spread",
+  "json": "{\r\n\t\"k\" : [ 1 ,\n 2 , { \"z\" : null } ] ,\r\n \"m\" :\t\"x\"\r\n}\r\n"
+ },
+ {
+  "id": "num-plain",
+  "json": "[20,0.5,1000000,0.000001,-7]"
+ },
+ {
+  "id": "num-respelled",
+  "json": "[2.0e1,5E-1,1e6,1.0E-6,-7.000]"
+ },
+ {
+  "id": "num-edges",
+  "json": "[1e21,1E+21,999999999999999900000,1e20,123e-20,1e-6,1e-7,0.00000123,4.35,0.1,0.2,0.30000000000000004,100e-2,0.5e1]"
+ },
+ {
+  "id": "num-big-int",
+  "json": "[9007199254740991,9007199254740992,9007199254740993,9007199254740995,18446744073709551615,1e300]"
+ },
+ {
+  "id": "num-limits",
+  "json": "[1.7976931348623157e308,5e-324,2.2250738585072014e-308,2.2250738585072011e-308,4.9e-324,2.4703282292062328e-324,1e-400]"
+ },
+ {
+  "id": "num-negative-zero",
+  "json": "[-0,-0.0,0,-0e0,0.0]"
+ },
+ {
+  "id": "num-zero-plain",
+  "json": "[0,0,0,0,0]"
+ },
+ {
+  "id": "num-overflow-pos",
+  "json": "{\"a\":1e400}"
+ },
+ {
+  "id": "num-overflow-neg",
+  "json": "{\"a\":[-1e400]}"
+ },
+ {
+  "id": "num-overflow-boundary",
+  "json": "[1.7976931348623159e308]"
+ },
+ {
+  "id": "num-overflow-deep",
+  "json": "{\"a\":{\"b\":[{\"c\":2e308}]}}"
+ },
+ {
+  "id": "num-just-finite",
+  "json": "[1.7976931348623158e308]"
+ },
+ {
+  "id": "str-controls",
+  "json": "\"\\u0000\\u0001\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u001f \\u007f\\u0080\""
+ },
+ {
+  "id": "str-solidus",
+  "json": "[\"/\",\"\\/\",\"\\\\\",\"\\\"\",\"\\u2028\\u2029\",\"\\u00e9\",\"e\\u0301\"]"
+ },
+ {
+  "id": "str-respelled-a",
+  "json": "{\"name\":\"Review\"}"
+ },
+ {
+  "id": "str-respelled-b",
+  "json": "{\"name\":\"\\u0052evi\\u0065w\"}"
+ },
+ {
+  "id": "str-lone-high",
+  "json": "\"\\ud83d\""
+ },
+ {
+  "id": "str-lone-low",
+  "json": "\"\\ude00 tail\""
+ },
+ {
+  "id": "str-reversed-pair",
+  "json": "\"\\ude00\\ud83d\""
+ },
+ {
+  "id": "str-pair-escaped",
+  "json": "\"\\ud83d\\ude00\""
+ },
+ {
+  "id": "str-pair-raw",
+  "json": "\"\ud83d\ude00\""
+ },
+ {
+  "id": "str-high-then-text",
+  "json": "\"\\ud83dx\\ud83d\\ud83d\\ude00\""
+ },
+ {
+  "id": "str-bom-inside",
+  "json": "\"\ufeffx\""
+ },
+ {
+  "id": "str-nfc",
+  "json": "\"\u00e9\""
+ },
+ {
+  "id": "str-nfd",
+  "json": "\"e\u0301\""
+ },
+ {
+  "id": "keys-order-a",
+  "json": "{\"alpha\":1,\"beta\":{\"x\":1,\"y\":2},\"gamma\":[1,2]}"
+ },
+ {
+  "id": "keys-order-b",
+  "json": "{\"gamma\":[1,2],\"beta\":{\"y\":2,\"x\":1},\"alpha\":1}"
+ },
+ {
+  "id": "keys-index",
+  "json": "{\"b\":1,\"10\":2,\"2\":3,\"a\":4,\"01\":5,\"-1\":6,\"1.5\":7,\"4294967294\":8,\"4294967295\":9,\"4294967296\":10,\"0\":11,\" 1\":12,\"1e3\":13,\"00\":14,\"9\":15}"
+ },
+ {
+  "id": "keys-index-nested",
+  "json": "{\"data\":{\"zeta\":{\"3\":\"c\",\"1\":\"a\",\"2\":\"b\",\"x\":0},\"7\":true}}"
+ },
+ {
+  "id": "keys-fullwidth-digit",
+  "json": "{\"b\":1,\"\uff11\":2,\"1\":3}"
+ },
+ {
+  "id": "keys-empty",
+  "json": "{\"\":1,\"a\":{\"\":{\"\":[]}}}"
+ },
+ {
+  "id": "keys-escaped-same",
+  "json": "{\"a\":1,\"b\":2,\"\\u0061\":3}"
+ },
+ {
+  "id": "keys-builtin-names",
+  "json": "{\"constructor\":1,\"toString\":2,\"hasOwnProperty\":3,\"valueOf\":{\"prototype\":4}}"
+ },
+ {
+  "id": "dup-simple",
+  "json": "{\"a\":1,\"b\":2,\"a\":3}"
+ },
+ {
+  "id": "dup-index",
+  "json": "{\"1\":\"a\",\"b\":1,\"1\":\"c\",\"0\":2,\"b\":9}"
+ },
+ {
+  "id": "dup-object-then-scalar",
+  "json": "{\"a\":{\"x\":1},\"b\":2,\"a\":\"last\"}"
+ },
+ {
+  "id": "dup-nested",
+  "json": "{\"o\":{\"k\":1,\"k\":2,\"j\":3,\"k\":4}}"
+ },
+ {
+  "id": "proto-top",
+  "json": "{\"__proto__\":{\"x\":1},\"y\":2}"
+ },
+ {
+  "id": "proto-dup",
+  "json": "{\"__proto__\":1,\"z\":0,\"__proto__\":2}"
+ },
+ {
+  "id": "proto-nested",
+  "json": "{\"data\":{\"a\":1,\"__proto__\":{\"polluted\":true},\"b\":2}}"
+ },
+ {
+  "id": "proto-null",
+  "json": "{\"__proto__\":null}"
+ },
+ {
+  "id": "proto-array",
+  "json": "{\"__proto__\":[1,2]}"
+ },
+ {
+  "id": "empty-forms",
+  "json": "[{},[],\"\",null,{\"a\":{}},[[]]]"
+ },
+ {
+  "id": "deep",
+  "json": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[{\"k\":\"v\"}]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+ },
+ {
+  "id": "scalars",
+  "json": "[true,false,null]"
+ },
+ {
+  "id": "top-string",
+  "json": "\"just a string\""
+ },
+ {
+  "id": "top-number",
+  "json": "42"
+ },
+ {
+  "id": "top-null",
+  "json": "null"
+ }
+]

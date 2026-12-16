@@ -1,0 +1,25 @@
+# probe 6a: historyForSave over lineages (letters are digests; `X [..]` is a file saved under X with that previousBases)
+ok   | A → B → C → A | ["A []","B [A]","C [A, B]","A [A, B, C]"]
+ok   | A → B → A → B → A (returning adds nothing) | ["A []","B [A]","A [A, B]","B [A, B]","A [A, B]"]
+ok   | repeated saves under one digest | ["A []","A []","A []","A []"]
+ok   | A → A → B → B → B (repeats on either side) | ["A []","A []","B [A]","B [A]","B [A]"]
+ok   | A → B → C → B (returning to an earlier digest that is not the first) | ["A []","B [A]","C [A, B]","B [A, B, C]"]
+ok   | eight earlier digests at the ninth save: all eight, no flag | "A,B,C,E,F,1,2,3"
+ok   | …no flag | false
+ok   | nine earlier digests at the tenth save: the first and the latest seven | "A,C,E,F,1,2,3,4"
+ok   | …and the flag is set | true
+ok   | an eleventh: the first is still kept, the latest seven move on | "A,E,F,1,2,3,4,5"
+ok   | …the flag is carried | true
+ok   | the flag, once set, is carried by every later save | [true,true,true]
+ok   | never more than eight entries anywhere in a twenty-build lineage | true
+ok   | unreadable history: no entries, and the flag; never a guess | {"previousBases":[],"incomplete":true}
+ok   | …and the save after it carries the flag with the one entry it does know | ["A [] incomplete","B [A] incomplete","B [A] incomplete"]
+ok   | never restored: nothing | {"previousBases":[],"incomplete":false}
+ok   | carried-forward incompleteness with a short history | {"previousBases":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"],"incomplete":true}
+ok   | a restored history that itself repeats: collapsed in order of first appearance | ["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"]
+ok   | the file's own digest already listed: not listed twice | ["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"]
+ok   | the input is not mutated, and the output is a fresh array | [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"]]
+ok   | the earliest recorded digest is still first after sixteen saves | true
+ok   | planned: the release report repeats the copy's history and flag, under `copy` | [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","1111111111111111111111111111111111111111111111111111111111111111","2222222222222222222222222222222222222222222222222222222222222222","3333333333333333333333333333333333333333333333333333333333333333","4444444444444444444444444444444444444444444444444444444444444444"],true]
+ok   | …nothing was refused for it | 0
+## 23 held, 0 did not

@@ -1,0 +1,17 @@
+# probe 1c: the item manifest (A6.2-D1)
+ok   | manifest text, no provenance | "{\"composition\":\"c\",\"versions\":[{\"version\":1,\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"version\":2,\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}],\"finalized\":[1],\"promotedFrom\":null,\"convertedFrom\":null}"
+ok   | the reviewer's manifest builder agrees | "{\"composition\":\"c\",\"versions\":[{\"version\":1,\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"version\":2,\"contentHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}],\"finalized\":[1],\"promotedFrom\":null,\"convertedFrom\":null}"
+ok   | itemHash is the SHA-256 of that text | "5436db3536507d22df02141932cbf5558cc0d6dda51fda04bbd249b6d53196d5"
+ok   | promotion entry is in the manifest as held | true
+ok   | itemHash does not cover the item's own itemHash | "5436db3536507d22df02141932cbf5558cc0d6dda51fda04bbd249b6d53196d5"
+ok   | itemHash does not cover definitions directly (only their contentHash) | "5436db3536507d22df02141932cbf5558cc0d6dda51fda04bbd249b6d53196d5"
+ok   | itemHash changes with composition | true
+ok   | itemHash changes with a version number | true
+ok   | itemHash changes with a contentHash | true
+ok   | itemHash changes with version order | true
+ok   | itemHash changes with a version removed | true
+ok   | itemHash changes with finalized | true
+ok   | itemHash changes with finalized emptied | true
+ok   | itemHash changes with promotion added | true
+ok   | itemHash changes with conversion added | true
+## 15 held, 0 did not

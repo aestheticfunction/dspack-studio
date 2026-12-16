@@ -1,0 +1,120 @@
+# probe 5: planRestore with receivingEnv(), traps installed before the modules load
+ok   | loading the seven modules: nothing trapped was read or called | []
+ok   | receivingEnv() and packagedReferences(): only the binding lookup | ["runtime.bindingFor"]
+ok   | packagedReferences() names both packaged systems and holds no store, id or function | [["astryx","shadcn"],true]
+ok   | astryx: a full saved project: trapped globals and state modules touched while planning | []
+ok   | astryx: a full saved project: Date.now calls (the plan mints no timestamp) | 0
+ok   | astryx: a full saved project: state is "planned" | "planned"
+ok   | astryx: a full saved project: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | astryx: a full saved project: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | astryx: a full saved project: the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | astryx: a full saved project: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | astryx: one composition refused (a hash mismatch): trapped globals and state modules touched while planning | []
+ok   | astryx: one composition refused (a hash mismatch): Date.now calls (the plan mints no timestamp) | 0
+ok   | astryx: one composition refused (a hash mismatch): state is "planned" | "planned"
+ok   | astryx: one composition refused (a hash mismatch): the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | astryx: one composition refused (a hash mismatch): the planned project has no id, and no conversion entry a project | [false,true]
+ok   | astryx: one composition refused (a hash mismatch): the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | astryx: one composition refused (a hash mismatch): no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | astryx: one version that does not open here: trapped globals and state modules touched while planning | []
+ok   | astryx: one version that does not open here: Date.now calls (the plan mints no timestamp) | 0
+ok   | astryx: one version that does not open here: state is "planned" | "planned"
+ok   | astryx: one version that does not open here: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | astryx: one version that does not open here: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | astryx: one version that does not open here: the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | astryx: one version that does not open here: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | astryx: the section refused: trapped globals and state modules touched while planning | []
+ok   | astryx: the section refused: Date.now calls (the plan mints no timestamp) | 0
+ok   | astryx: the section refused: state is "planned" | "planned"
+ok   | astryx: the section refused: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | astryx: the section refused: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | astryx: the section refused: the only completeness word is the copy's own previousBasesIncomplete flag | 0
+ok   | astryx: the section refused: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | astryx: fabricated outer approval and authority records: trapped globals and state modules touched while planning | []
+ok   | astryx: fabricated outer approval and authority records: Date.now calls (the plan mints no timestamp) | 0
+ok   | astryx: fabricated outer approval and authority records: state is "planned" | "planned"
+ok   | astryx: fabricated outer approval and authority records: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | astryx: fabricated outer approval and authority records: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | astryx: fabricated outer approval and authority records: the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | astryx: fabricated outer approval and authority records: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | astryx: no section: trapped globals and state modules touched while planning | []
+ok   | astryx: no section: Date.now calls (the plan mints no timestamp) | 0
+ok   | astryx: no section: state is "planned" | "planned"
+ok   | astryx: no section: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | astryx: no section: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | astryx: no section: the only completeness word is the copy's own previousBasesIncomplete flag | 0
+ok   | astryx: no section: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | shadcn: a full saved project: trapped globals and state modules touched while planning | []
+ok   | shadcn: a full saved project: Date.now calls (the plan mints no timestamp) | 0
+ok   | shadcn: a full saved project: state is "planned" | "planned"
+ok   | shadcn: a full saved project: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | shadcn: a full saved project: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | shadcn: a full saved project: the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | shadcn: a full saved project: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | shadcn: one composition refused (a hash mismatch): trapped globals and state modules touched while planning | []
+ok   | shadcn: one composition refused (a hash mismatch): Date.now calls (the plan mints no timestamp) | 0
+ok   | shadcn: one composition refused (a hash mismatch): state is "planned" | "planned"
+ok   | shadcn: one composition refused (a hash mismatch): the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | shadcn: one composition refused (a hash mismatch): the planned project has no id, and no conversion entry a project | [false,true]
+ok   | shadcn: one composition refused (a hash mismatch): the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | shadcn: one composition refused (a hash mismatch): no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | shadcn: one version that does not open here: trapped globals and state modules touched while planning | []
+ok   | shadcn: one version that does not open here: Date.now calls (the plan mints no timestamp) | 0
+ok   | shadcn: one version that does not open here: state is "planned" | "planned"
+ok   | shadcn: one version that does not open here: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | shadcn: one version that does not open here: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | shadcn: one version that does not open here: the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | shadcn: one version that does not open here: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | shadcn: the section refused: trapped globals and state modules touched while planning | []
+ok   | shadcn: the section refused: Date.now calls (the plan mints no timestamp) | 0
+ok   | shadcn: the section refused: state is "planned" | "planned"
+ok   | shadcn: the section refused: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | shadcn: the section refused: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | shadcn: the section refused: the only completeness word is the copy's own previousBasesIncomplete flag | 0
+ok   | shadcn: the section refused: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | shadcn: fabricated outer approval and authority records: trapped globals and state modules touched while planning | []
+ok   | shadcn: fabricated outer approval and authority records: Date.now calls (the plan mints no timestamp) | 0
+ok   | shadcn: fabricated outer approval and authority records: state is "planned" | "planned"
+ok   | shadcn: fabricated outer approval and authority records: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | shadcn: fabricated outer approval and authority records: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | shadcn: fabricated outer approval and authority records: the only completeness word is the copy's own previousBasesIncomplete flag | 1
+ok   | shadcn: fabricated outer approval and authority records: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | shadcn: no section: trapped globals and state modules touched while planning | []
+ok   | shadcn: no section: Date.now calls (the plan mints no timestamp) | 0
+ok   | shadcn: no section: state is "planned" | "planned"
+ok   | shadcn: no section: the plan's keys | [["binding","ok","project","records","report"],["compositions","refused","release","section","state"],["conversions","drafts","promotions","versions"]]
+ok   | shadcn: no section: the planned project has no id, and no conversion entry a project | [false,true]
+ok   | shadcn: no section: the only completeness word is the copy's own previousBasesIncomplete flag | 0
+ok   | shadcn: no section: no word of authenticity, verification, approval, completeness or restoration outside authored content | []
+ok   | not JSON: trapped globals and state modules touched while planning | []
+ok   | not JSON: Date.now calls (the plan mints no timestamp) | 0
+ok   | not JSON: a refused file is exactly { ok: false, error } | ["error","ok"]
+ok   | JSON that is not a project file: trapped globals and state modules touched while planning | []
+ok   | JSON that is not a project file: Date.now calls (the plan mints no timestamp) | 0
+ok   | JSON that is not a project file: a refused file is exactly { ok: false, error } | ["error","ok"]
+ok   | across all planned files: crypto.randomUUID and crypto.getRandomValues never called | [0,0]
+ok   | the saver under the same traps: saved, and nothing trapped touched (the reviewer's reader is not the wrapped module) | [true,[]]
+ok   | the validator under the same traps: nothing trapped touched | []
+ok   | negative control: localStorage.getItem: logged | true
+ok   | negative control: merely reading the localStorage global: logged | true
+ok   | negative control: localStorage.setItem: logged | true
+ok   | negative control: sessionStorage.getItem: logged | true
+ok   | negative control: indexedDB.open: logged | true
+ok   | negative control: fetch: logged | true
+ok   | negative control: XMLHttpRequest: logged | true
+ok   | negative control: WebSocket: logged | true
+ok   | negative control: crypto.randomUUID: logged | true
+ok   | negative control: crypto.getRandomValues: logged | true
+ok   | negative control: Math.random: logged | true
+ok   | negative control: the storage module's reader (default store: the browser's): logged | true
+ok   | negative control: …which then reaches for localStorage: logged | true
+ok   | negative control: the storage module's writer: logged | true
+ok   | negative control: the runtime's check: logged | true
+ok   | negative control: the runtime's library loader: logged | true
+ok   | negative control: the project store: logged | true
+ok   | negative control: a leaky environment given to planRestore: its storage read: logged | true
+ok   | negative control: a leaky environment given to planRestore: its network call: logged | true
+ok   | negative control: minting a project id as projects.ts does: logged | true
+seen | files planned | 14
+seen | plans that were ok | 12
+## 116 held, 0 did not

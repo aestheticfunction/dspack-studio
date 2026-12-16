@@ -1,0 +1,106 @@
+# probe 2b: section level (section 8.1), shadcn/ui and Astryx
+ok   | shadcn: the saver's own section | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: no compositions key | {"ok":true,"section":"absent","binding":null,"refused":[],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: section null | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: section an array | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: section a non-empty array | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: section a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: section a number | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: section true | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: section {} | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: no reference | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: no baseSha256 | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: no hashForm | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: no items | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: unknown key: authority | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-unknown-key"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: unknown key: approvals | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-unknown-key"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: unknown key: sectionHash | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-unknown-key"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: reference unknown: material | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"reference-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: reference unknown: the label instead of the id | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"reference-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: reference not a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"reference-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: hashForm unknown: /2 | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"hash-form-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: hashForm unknown: canonical | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"hash-form-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: base digest uppercase | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"base-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: base digest 63 characters | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"base-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: base digest a number | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"base-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: previousBases empty | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: previousBases nine | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: previousBases repeated | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: previousBases not hex | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: previousBases a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: previousBases null | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: flag false | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: flag a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: flag 1 | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: items an object | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"items-not-array"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: items null | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"items-not-array"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: vocabulary has no name | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-unnamed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: vocabulary name empty | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-unnamed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: vocabulary name a number | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-unnamed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: vocabulary renamed | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: vocabulary name in another case | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: vocabulary name with a trailing space | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: the other system's reference with this vocabulary | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: the other system's whole vocabulary | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: items empty | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | shadcn: a different valid base digest | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: a different upstream version | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: no upstream version stated | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: a different DSPack format label | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: no DSPack format label | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: version, format and digest all different | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: a valid history and flag | {"ok":true,"section":"accepted","binding":{"reference":"shadcn"},"refused":[],"planned":["close-workspace","records-table"],"flows":12,"promotions":1,"conversions":1}
+ok   | shadcn: the three differences are reported, none refused | ["different","different","different",0]
+ok   | astryx: the saver's own section | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: no compositions key | {"ok":true,"section":"absent","binding":null,"refused":[],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: section null | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: section an array | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: section a non-empty array | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: section a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: section a number | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: section true | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-not-object"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: section {} | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: no reference | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: no baseSha256 | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: no hashForm | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: no items | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-missing-field"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: unknown key: authority | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-unknown-key"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: unknown key: approvals | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-unknown-key"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: unknown key: sectionHash | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"section-unknown-key"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: reference unknown: material | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"reference-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: reference unknown: the label instead of the id | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"reference-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: reference not a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"reference-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: hashForm unknown: /2 | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"hash-form-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: hashForm unknown: canonical | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"hash-form-unknown"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: base digest uppercase | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"base-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: base digest 63 characters | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"base-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: base digest a number | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"base-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: previousBases empty | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: previousBases nine | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: previousBases repeated | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: previousBases not hex | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: previousBases a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: previousBases null | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: flag false | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: flag a string | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: flag 1 | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"history-malformed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: items an object | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"items-not-array"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: items null | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"items-not-array"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: vocabulary has no name | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-unnamed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: vocabulary name empty | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-unnamed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: vocabulary name a number | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-unnamed"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: vocabulary renamed | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: vocabulary name in another case | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: vocabulary name with a trailing space | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: the other system's reference with this vocabulary | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: the other system's whole vocabulary | {"ok":true,"section":"refused","binding":null,"refused":[{"scope":"section","code":"vocabulary-other-system"}],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: items empty | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":[],"flows":12,"promotions":0,"conversions":0}
+ok   | astryx: a different valid base digest | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: a different upstream version | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: no upstream version stated | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: a different DSPack format label | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: no DSPack format label | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: version, format and digest all different | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: a valid history and flag | {"ok":true,"section":"accepted","binding":{"reference":"astryx"},"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"],"flows":12,"promotions":1,"conversions":2}
+ok   | astryx: the three differences are reported, none refused | ["different","different","different",0]
+## 104 held, 0 did not

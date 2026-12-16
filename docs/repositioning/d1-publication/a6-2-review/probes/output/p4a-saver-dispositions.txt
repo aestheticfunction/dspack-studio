@@ -1,0 +1,163 @@
+# probe 4a: the saver's disposition, stored state by stored state (shadcn/ui project `prj`, real scoped reader)
+ok   | nothing stored at all (four missing records): saved, empty | ["saved",0,"",""]
+ok   | nothing stored at all (four missing records): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | nothing stored at all (four missing records): exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | nothing stored at all (four missing records): the returned section passes the validator whole, and every hash is the reviewer's | [true,0,0,true]
+ok   | nothing stored at all (four missing records): and plans with nothing refused | [true,0]
+ok   | two finalized versions and one draft above them: versions and finality | [[1,2,3],[1,2]]
+ok   | two finalized versions and one draft above them: no travelling definition has a top-level status | true
+ok   | two finalized versions and one draft above them: counts | {"compositions":1,"versions":3,"finalized":2,"drafts":1,"promoted":0,"converted":0}
+ok   | two finalized versions and one draft above them: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | two finalized versions and one draft above them: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | two finalized versions and one draft above them: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | two finalized versions and one draft above them: and plans with nothing refused | [true,0]
+ok   | stored out of order (v2 before v1; the draft record first written): written ascending | [[1,2,3],[1,2]]
+ok   | stored out of order (v2 before v1; the draft record first written): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | stored out of order (v2 before v1; the draft record first written): exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | stored out of order (v2 before v1; the draft record first written): the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | stored out of order (v2 before v1; the draft record first written): and plans with nothing refused | [true,0]
+ok   | an unopenable finalized version and an unopenable draft: both travel | ["saved",[1,2],[1]]
+ok   | an unopenable finalized version and an unopenable draft: no stop, qualification or note for them | ["",""]
+ok   | an unopenable finalized version and an unopenable draft: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | an unopenable finalized version and an unopenable draft: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | an unopenable finalized version and an unopenable draft: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | an unopenable finalized version and an unopenable draft: and plans with nothing refused | [true,0]
+ok   | a historical identical duplicate in the versions record: written once, and noted | ["saved",[1],"identical-duplicate:versions:close-workspace"]
+ok   | a historical identical duplicate in the versions record: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | a historical identical duplicate in the versions record: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | a historical identical duplicate in the versions record: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | a historical identical duplicate in the versions record: and plans with nothing refused | [true,0]
+ok   | a historical identical duplicate in the drafts record: written once, and noted | ["saved",[1],[],"identical-duplicate:drafts:close-workspace"]
+ok   | a historical identical duplicate in the drafts record: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | a historical identical duplicate in the drafts record: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | a historical identical duplicate in the drafts record: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | a historical identical duplicate in the drafts record: and plans with nothing refused | [true,0]
+ok   | an identical leftover draft beside its finalized copy: written once as finalized, and noted | ["saved",[1],[1],"leftover-draft-copy:close-workspace"]
+ok   | an identical leftover draft beside its finalized copy: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | an identical leftover draft beside its finalized copy: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | an identical leftover draft beside its finalized copy: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | an identical leftover draft beside its finalized copy: and plans with nothing refused | [true,0]
+ok   | a leftover draft that differs from its finalized copy only in its name: stops, choosing neither | "conflicting-definitions"
+ok   | a leftover draft that differs from its finalized copy only in its name: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | a leftover draft that differs from its finalized copy only in its name: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | a leftover draft that differs from its finalized copy only in its name: a stopped save returns no section | false
+ok   | two finalized copies that differ in one template text: stops | "conflicting-definitions"
+ok   | two finalized copies that differ in one template text: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | two finalized copies that differ in one template text: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | two finalized copies that differ in one template text: a stopped save returns no section | false
+ok   | three copies under one key, two alike and one different: stops, once | "conflicting-definitions"
+ok   | three copies under one key, two alike and one different: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | three copies under one key, two alike and one different: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | three copies under one key, two alike and one different: a stopped save returns no section | false
+seen | two copies that differ only in member order of a free-form record (the same content): the saver | conflicting-definitions (a stop here is the conservative answer: the two serialize differently)
+ok   | two copies that differ only in member order of a free-form record (the same content): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | two copies that differ only in member order of a free-form record (the same content): exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | two copies that differ only in member order of a free-form record (the same content): a stopped save returns no section | false
+ok   | two drafts of one composition: stops | "version-rules:more-than-one-draft"
+ok   | two drafts of one composition: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | two drafts of one composition: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | two drafts of one composition: a stopped save returns no section | false
+ok   | a draft below a finalized version: stops | "version-rules:draft-not-highest"
+ok   | a draft below a finalized version: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | a draft below a finalized version: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | a draft below a finalized version: a stopped save returns no section | false
+ok   | finalized versions with a gap (v1 and v5), no draft: saved as stored | ["saved",[1,5],[1,5]]
+ok   | finalized versions with a gap (v1 and v5), no draft: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | finalized versions with a gap (v1 and v5), no draft: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | finalized versions with a gap (v1 and v5), no draft: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | finalized versions with a gap (v1 and v5), no draft: and plans with nothing refused | [true,0]
+ok   | versions: not JSON: stops | "content-unreadable:versions:malformed"
+ok   | versions: not JSON: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | versions: not JSON: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | versions: not JSON: a stopped save returns no section | false
+ok   | versions: another shape: stops | "content-unreadable:versions:malformed"
+ok   | versions: another shape: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | versions: another shape: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | versions: another shape: a stopped save returns no section | false
+ok   | versions: a draft kept among the finalized: stops | "content-unreadable:versions:malformed"
+ok   | versions: a draft kept among the finalized: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | versions: a draft kept among the finalized: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | versions: a draft kept among the finalized: a stopped save returns no section | false
+ok   | versions: a later schema version: stops | "content-unreadable:versions:incompatible"
+ok   | versions: a later schema version: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | versions: a later schema version: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | versions: a later schema version: a stopped save returns no section | false
+ok   | drafts: not JSON: stops | "content-unreadable:drafts:malformed"
+ok   | drafts: not JSON: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | drafts: not JSON: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | drafts: not JSON: a stopped save returns no section | false
+ok   | drafts: a definition the parser refuses (an unknown key): stops | "content-unreadable:drafts:malformed"
+ok   | drafts: a definition the parser refuses (an unknown key): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | drafts: a definition the parser refuses (an unknown key): exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | drafts: a definition the parser refuses (an unknown key): a stopped save returns no section | false
+ok   | drafts: a later schema version: stops | "content-unreadable:drafts:incompatible"
+ok   | drafts: a later schema version: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | drafts: a later schema version: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | drafts: a later schema version: a stopped save returns no section | false
+ok   | versions and drafts both unreadable: both named | "content-unreadable:versions:malformed,content-unreadable:drafts:malformed"
+ok   | versions and drafts both unreadable: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | versions and drafts both unreadable: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | versions and drafts both unreadable: a stopped save returns no section | false
+ok   | no store at all (unavailable): stops for content and promotions | "content-unreadable:versions:unavailable,content-unreadable:drafts:unavailable,promotions-unreadable:unavailable"
+ok   | no store at all (unavailable): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | no store at all (unavailable): a stopped save returns no section | false
+ok   | a store whose reads throw (unavailable): stops | "content-unreadable:versions:unavailable,content-unreadable:drafts:unavailable,promotions-unreadable:unavailable"
+ok   | a store whose reads throw (unavailable): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | a store whose reads throw (unavailable): a stopped save returns no section | false
+ok   | promotions: not JSON, with readable content: stops | "promotions-unreadable:malformed"
+ok   | promotions: not JSON, with readable content: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | promotions: not JSON, with readable content: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | promotions: not JSON, with readable content: a stopped save returns no section | false
+ok   | promotions: two entries for one composition: stops | "promotions-unreadable:malformed"
+ok   | promotions: two entries for one composition: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | promotions: two entries for one composition: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | promotions: two entries for one composition: a stopped save returns no section | false
+ok   | promotions: an entry with an unknown field: stops | "promotions-unreadable:malformed"
+ok   | promotions: an entry with an unknown field: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | promotions: an entry with an unknown field: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | promotions: an entry with an unknown field: a stopped save returns no section | false
+ok   | promotions: a later schema version: stops | "promotions-unreadable:incompatible"
+ok   | promotions: a later schema version: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | promotions: a later schema version: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | promotions: a later schema version: a stopped save returns no section | false
+ok   | promotions: readable, but the entry names another design system's label: stops (the format cannot hold it) | "promotion-unrepresentable"
+ok   | promotions: readable, but the entry names another design system's label: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | promotions: readable, but the entry names another design system's label: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | promotions: readable, but the entry names another design system's label: a stopped save returns no section | false
+ok   | promotions: readable, but a block version of 2^53: stops | "promotion-unrepresentable"
+ok   | promotions: readable, but a block version of 2^53: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | promotions: readable, but a block version of 2^53: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | promotions: readable, but a block version of 2^53: a stopped save returns no section | false
+ok   | conversions: not JSON, with readable content and a promotion: saved with the qualification | ["saved","conversions-not-included:malformed"]
+ok   | conversions: not JSON, with readable content and a promotion: no item carries convertedFrom; the promotion still travels | [false,true]
+ok   | conversions: not JSON, with readable content and a promotion: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | conversions: not JSON, with readable content and a promotion: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | conversions: not JSON, with readable content and a promotion: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | conversions: not JSON, with readable content and a promotion: and plans with nothing refused | [true,0]
+ok   | conversions: an entry that names another project: saved with the qualification, the entry not written | ["saved","conversions-not-included:malformed",false]
+ok   | conversions: an entry that names another project: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | conversions: an entry that names another project: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | conversions: an entry that names another project: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | conversions: an entry that names another project: and plans with nothing refused | [true,0]
+ok   | conversions: a later schema version: saved with the qualification | ["saved","conversions-not-included:incompatible"]
+ok   | conversions: a later schema version: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | conversions: a later schema version: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | conversions: a later schema version: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | conversions: a later schema version: and plans with nothing refused | [true,0]
+ok   | conversions: missing (never written): saved, no qualification | ["saved",""]
+ok   | conversions: missing (never written): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | conversions: missing (never written): exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | conversions: missing (never written): the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | conversions: missing (never written): and plans with nothing refused | [true,0]
+ok   | a promotion entry and a conversion entry for compositions that are not stored: saved; both noted | ["saved","provenance-without-composition:promotions:gone-one,provenance-without-composition:conversions:gone-two"]
+ok   | a promotion entry and a conversion entry for compositions that are not stored: neither name is anywhere in the section | false
+ok   | a promotion entry and a conversion entry for compositions that are not stored: the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | a promotion entry and a conversion entry for compositions that are not stored: exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | a promotion entry and a conversion entry for compositions that are not stored: the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | a promotion entry and a conversion entry for compositions that are not stored: and plans with nothing refused | [true,0]
+seen | an orphan promotion entry whose label is another system's (not representable, but for nothing stored): the saver | saved / notes: provenance-without-composition:promotions:gone-one
+ok   | an orphan promotion entry whose label is another system's (not representable, but for nothing stored): the stored records are byte-identical afterwards, and nothing was written | [true,0]
+ok   | an orphan promotion entry whose label is another system's (not representable, but for nothing stored): exactly the project's four records were read, once each | ["composer.experimental.workspace.project.prj.conversions","composer.experimental.workspace.project.prj.drafts","composer.experimental.workspace.project.prj.promotions","composer.experimental.workspace.project.prj.versions"]
+ok   | an orphan promotion entry whose label is another system's (not representable, but for nothing stored): the returned section passes the validator whole, and every hash is the reviewer's | [true,0,1,true]
+ok   | an orphan promotion entry whose label is another system's (not representable, but for nothing stored): and plans with nothing refused | [true,0]
+## 159 held, 0 did not

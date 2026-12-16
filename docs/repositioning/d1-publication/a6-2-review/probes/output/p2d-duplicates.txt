@@ -1,0 +1,30 @@
+# probe 2d: duplicate composition items (A6-D9, A6.2-D4)
+ok   | shadcn: two identical valid copies | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":2,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: two identical valid copies: no record of it is planned | 0
+ok   | shadcn: valid first, a damaged copy last | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":2,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: valid first, a damaged copy last: no record of it is planned | 0
+ok   | shadcn: a damaged copy first, valid last | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":1,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: a damaged copy first, valid last: no record of it is planned | 0
+ok   | shadcn: valid and a copy that is only an id | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":2,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: valid and a copy that is only an id: no record of it is planned | 0
+ok   | shadcn: valid and a copy with an unknown key | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":2,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: valid and a copy with an unknown key: no record of it is planned | 0
+ok   | shadcn: valid and a copy without its promotion-relevant content (a different, recomputed item) | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":2,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: valid and a copy without its promotion-relevant content (a different, recomputed item): no record of it is planned | 0
+ok   | shadcn: three copies, one altered | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":2,"composition":"close-workspace"},{"scope":"composition","code":"duplicate-composition","position":3,"composition":"close-workspace"}],"planned":["records-table"]}
+ok   | shadcn: three copies, one altered: no record of it is planned | 0
+ok   | astryx: two identical valid copies | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":4,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: two identical valid copies: no record of it is planned | 0
+ok   | astryx: valid first, a damaged copy last | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":4,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: valid first, a damaged copy last: no record of it is planned | 0
+ok   | astryx: a damaged copy first, valid last | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":1,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: a damaged copy first, valid last: no record of it is planned | 0
+ok   | astryx: valid and a copy that is only an id | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":4,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: valid and a copy that is only an id: no record of it is planned | 0
+ok   | astryx: valid and a copy with an unknown key | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":4,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: valid and a copy with an unknown key: no record of it is planned | 0
+ok   | astryx: valid and a copy without its promotion-relevant content (a different, recomputed item) | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":4,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: valid and a copy without its promotion-relevant content (a different, recomputed item): no record of it is planned | 0
+ok   | astryx: three copies, one altered | {"refused":[{"scope":"composition","code":"duplicate-composition","position":0,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":4,"composition":"hotel-results"},{"scope":"composition","code":"duplicate-composition","position":5,"composition":"hotel-results"}],"planned":["hotel-search","project-setup","records-table"]}
+ok   | astryx: three copies, one altered: no record of it is planned | 0
+## 28 held, 0 did not

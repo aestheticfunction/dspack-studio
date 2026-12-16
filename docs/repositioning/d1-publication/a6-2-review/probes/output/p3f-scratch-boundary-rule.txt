@@ -1,0 +1,25 @@
+# probe 3f: a scratch boundary rule, evaluated outside the candidate: refuse a version when the record parser's reading of it, without status, does not serialize to what the file holds (what contentHash covers)
+Nothing in the candidate was changed for this. It shows which hand-made files such a rule would refuse, and that it refuses no saver-written definition.
+ok   | hand-made: control: the general rule (fixed point) | "fixed-point"
+seen | hand-made: control: the narrow rule (an own __proto__ member anywhere in the definition) | would accept
+ok   | hand-made: __proto__ at the top of a scenario's data: the general rule (fixed point) | "not-a-fixed-point"
+seen | hand-made: __proto__ at the top of a scenario's data: the narrow rule (an own __proto__ member anywhere in the definition) | would refuse
+ok   | hand-made: __proto__ at the top of a template: the general rule (fixed point) | "not-a-fixed-point"
+seen | hand-made: __proto__ at the top of a template: the narrow rule (an own __proto__ member anywhere in the definition) | would refuse
+ok   | hand-made: __proto__ nested in scenario data (the parser keeps it): the general rule (fixed point) | "fixed-point"
+seen | hand-made: __proto__ nested in scenario data (the parser keeps it): the narrow rule (an own __proto__ member anywhere in the definition) | would refuse
+ok   | hand-made: a state's title with surrounding spaces: the general rule (fixed point) | "not-a-fixed-point"
+seen | hand-made: a state's title with surrounding spaces: the narrow rule (an own __proto__ member anywhere in the definition) | would accept
+ok   | hand-made: `inputs` omitted (a default): the general rule (fixed point) | "not-a-fixed-point"
+seen | hand-made: `inputs` omitted (a default): the narrow rule (an own __proto__ member anywhere in the definition) | would accept
+ok   | hand-made: top-level keys in another order: the general rule (fixed point) | "not-a-fixed-point"
+seen | hand-made: top-level keys in another order: the narrow rule (an own __proto__ member anywhere in the definition) | would accept
+ok   | hand-made: a free-form record's keys in another order: the general rule (fixed point) | "fixed-point"
+seen | hand-made: a free-form record's keys in another order: the narrow rule (an own __proto__ member anywhere in the definition) | would accept
+ok   | hand-made: a strict object's keys in another order (a state): the general rule (fixed point) | "not-a-fixed-point"
+seen | hand-made: a strict object's keys in another order (a state): the narrow rule (an own __proto__ member anywhere in the definition) | would accept
+ok   | astryx: of 15 saver-form definitions, the general rule refuses | 0
+ok   | astryx: of 15 saver-form definitions, the narrow rule refuses | 0
+ok   | shadcn: of 14 saver-form definitions, the general rule refuses | 0
+ok   | shadcn: of 14 saver-form definitions, the narrow rule refuses | 0
+## 13 held, 0 did not

@@ -1,0 +1,30 @@
+# probe 6c: shadcn/ui before and after F2 (commit 92eac91), real files from git on both sides
+ok   | the pre-F2 packaged base digest (from the pre-F2 blocks sidecar) is the one the architecture names | "992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63"
+ok   | the two releases state the same name, version and DSPack label; only content differs | [true,true,true,false]
+ok   | what F2 added that a composition can use: alert-dialog's actionVariant | [false,true]
+ok   | pre-F2 → post-F2: the pre-F2 build saves its compositions | [true,13]
+ok   | pre-F2 → post-F2: the section states the pre-F2 digest | "992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63"
+ok   | pre-F2 → post-F2: accepted, nothing refused, bound to shadcn/ui | [true,"accepted",0,"shadcn"]
+ok   | pre-F2 → post-F2: the release is reported as a different packaged version, the same stated version and label | ["different","same","same"]
+ok   | pre-F2 → post-F2: every version is planned | 13
+seen | pre-F2 → post-F2: versions that open here | 13 of 13; not opening: []
+ok   | pre-F2 → post-F2: the reviewer's pre-F2 composition (no actionVariant) opens here | [true,true]
+ok   | pre-F2 → post-F2: the planned vocabulary is the copy's (pre-F2), not this build's | ["sha256 of its JSON 992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63",false]
+ok   | post-F2 → pre-F2: this build saves its compositions | [true,14]
+ok   | post-F2 → pre-F2: accepted, nothing refused, bound to shadcn/ui | [true,"accepted",0,"shadcn"]
+ok   | post-F2 → pre-F2: reported as a different packaged version, the same stated version and label | ["different","same","same"]
+ok   | post-F2 → pre-F2: every version is planned, whether or not it opens there | 14
+seen | post-F2 → pre-F2: versions that do not open under the pre-F2 contract | []
+seen | post-F2 → pre-F2: `opens` for close-workspace v1 (no actionVariant), v2 and v3 (with it), under the pre-F2 contract | [true,true,true]
+ok   | post-F2 → pre-F2: the version without F2's prop opens there | true
+ok   | post-F2 → pre-F2: every version, F2's included, is still in the planned records | true
+ok   | post-F2 → pre-F2: a version that does not open carries no identity | true
+ok   | post-F2 → pre-F2: a version the older build's loader cannot open is planned and kept: opens false, no identity, in the records | [0,false,null,true]
+ok   | post-F2 → pre-F2: its content is byte-identical to what was saved (nothing rewritten to fit the older contract) | "{\"id\":\"close-workspace\",\"version\":2,\"status\":\"approved\",\"name\":\"Close workspace\",\"summary\":\"Confirm closing the workspace.\",\"parameters\":[],\"data\":[],\"inputs\":[],\"actions\":[{\"name\":\"confirm_close\",\"node\":\"confirm-close\",\"states\":[\"start\"],\"consequential\":true}],\"states\":[{\"id\":\"start\",\"purpose\":\"preference-settings\",\"guard\":{\"always\":true},\"template\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Workspace\"}]},{\"component\":\"card-content\",\"children\":[{\"component\":\"alert-dialog\",\"id\":\"confirm-close\",\"props\":{\"actionVariant\":\"destructive\"},\"children\":[{\"component\":\"alert-dialog-trigger\",\"children\":[{\"component\":\"button\",\"props\":{\"variant\":\"destructive\"},\"text\":\"Close workspace\"}]},{\"component\":\"alert-dialog-content\",\"children\":[{\"component\":\"alert-dialog-title\",\"text\":\"Close this workspace?\"},{\"component\":\"alert-dialog-description\",\"text\":\"Everyone loses access.\"},{\"component\":\"alert-dialog-footer\",\"children\":[{\"component\":\"alert-dialog-cancel\",\"text\":\"Keep it\"},{\"component\":\"alert-dialog-action\",\"text\":\"Close workspace\"}]}]}]}]}]}}],\"scenarios\":[{\"id\":\"example\",\"data\":{},\"expect\":\"ok\"}]}"
+ok   | control: the same file on the build that saved it: same packaged version, everything opens | ["same",true]
+seen | a vocabulary that only shares the name `shadcn/ui` (one component left) | planned: section accepted, binding {"reference":"shadcn"}, refused []
+ok   | …its compositions are judged against THIS build's packaged contract, not the travelling vocabulary (they open) | true
+ok   | …and nothing in the report calls the vocabulary the packaged system, verified or authentic | []
+ok   | control: a vocabulary with another name: the section is refused and the project is planned unbound with its vocabulary | ["refused",null,"shadcn/ui (fork)"]
+seen | …with | vocabulary-other-system
+## 23 held, 0 did not

@@ -1,0 +1,46 @@
+== job 153305255275
+catalog-schema: controls ok; n/a 2, pass 2
+spec-runner: controls ok; fail 65, pass 80
+python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+web-core: controls ok; pass 59
+dart-a2ui-lint: controls ok; pass 6
+mcp-transport: controls ok; pass 48
+  catalog-schema: controls ok; conformance: pass 2, n/a 2
+  spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+  python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+  web-core: controls ok; conformance: pass 59
+  dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+  mcp-transport: controls ok; conformance: pass 48
+since the historical baseline baseline.json: 99 rows changed
+since the historical baseline baseline.p1a.json: 64 rows changed
+since the historical baseline baseline.p1b.json: 34 rows changed
+baseline unchanged
+s3-mcp: controls ok; n/a 1, pass 146
+s3-a2ui: controls ok; pass 166
+s3-agui: controls ok; pass 128
+s3-mcp: controls ok (5); n/a 1, pass 146
+s3-a2ui: controls ok (10); pass 166
+s3-agui: controls ok (5); pass 128
+== job 153279013346
+catalog-schema: controls ok; n/a 2, pass 2
+spec-runner: controls ok; fail 65, pass 80
+python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+web-core: controls ok; pass 59
+dart-a2ui-lint: controls ok; pass 6
+mcp-transport: controls ok; pass 48
+  catalog-schema: controls ok; conformance: pass 2, n/a 2
+  spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+  python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+  web-core: controls ok; conformance: pass 59
+  dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+  mcp-transport: controls ok; conformance: pass 48
+since the historical baseline baseline.json: 99 rows changed
+since the historical baseline baseline.p1a.json: 64 rows changed
+since the historical baseline baseline.p1b.json: 34 rows changed
+baseline unchanged
+s3-mcp: controls ok; n/a 1, pass 146
+s3-a2ui: controls ok; pass 166
+s3-agui: controls ok; pass 128
+s3-mcp: controls ok (5); n/a 1, pass 146
+s3-a2ui: controls ok (10); pass 166
+s3-agui: controls ok (5); pass 128

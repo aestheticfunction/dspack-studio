@@ -1,0 +1,11 @@
+# probe 3d: a stored record whose TEXT holds an own __proto__ member in a free-form record
+ok   | the stored text holds the member | true
+ok   | the existing reader reads the record ok | "ok"
+ok   | and what it returns does not hold the member (the existing parser's behaviour, on main too) | false
+ok   | the sibling member is kept | true
+ok   | the saver saves it, with no stop, qualification or note | {"ok":true,"qualifications":[],"notes":[]}
+ok   | the section does not hold the member either | false
+ok   | the same content given to the real writer is accepted | true
+ok   | and the text the writer stores does not hold the member: Composer's writer cannot store one | false
+ok   | parseCompositionsSidecar itself: ok, and the member is gone from its output | [true,false]
+## 9 held, 0 did not
