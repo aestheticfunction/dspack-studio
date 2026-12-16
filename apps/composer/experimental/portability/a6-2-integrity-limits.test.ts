@@ -25,7 +25,7 @@ import { packagedReferences, receivingEnv } from "./env";
 import { itemHash, portableHash, serialize } from "./hash";
 import { planRestore, type PlanEnv, type RestorePlan } from "./plan";
 import { buildCompositionsSection } from "./save";
-import { ARCHITECTURE_EVIDENCE, astryxPackaged, binding, clone, deleteAccount, envWith, fileWith, memory, preF2, PROJECT_ID, readJson, readText, reader, scoped, textOf, write, writeAstryx, writeShadcn, type Json } from "./test-world";
+import { ARCHITECTURE_EVIDENCE, astryxPackaged, binding, clone, deleteAccount, envWith, fileWith, memory, preF2, PROJECT_ID, raw, readJson, readText, reader, scoped, textOf, write, writeAstryx, writeShadcn, type Json } from "./test-world";
 
 beforeAll(() => {
   vi.stubEnv("NEXT_PUBLIC_COMPOSER_TOOLCHAIN", JSON.stringify(installedToolchain()));
@@ -132,6 +132,17 @@ describe("A6.2-D1 limitation: an unsigned file; anyone who edits it can recomput
   it("the report never says verified, authentic or approved", async () => {
     const p = await plan(file());
     expect(JSON.stringify(p.report)).not.toMatch(/verif|authentic|approv|signed/i);
+  });
+});
+
+describe("A6.2-D2: what the saver writes is what the record parser holds (kept unchanged from 22996f4)", () => {
+  it("a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it", async () => {
+    const f = file();
+    const p = await plan(f);
+    for (const d of [...p.records.versions, ...p.records.drafts]) {
+      const inFile = f.compositions.items.find((x: Json) => x.composition === d.id).versions.find((v: Json) => v.definition.version === d.version).definition;
+      expect(JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) => k !== "status")))).toBe(JSON.stringify(inFile));
+    }
   });
 });
 
@@ -463,6 +474,20 @@ describe("SF-1 positive controls: what the saver writes, beyond the fixtures, it
     expect(p.report.refused).toEqual([]);
     expect(p.report.compositions.find((c) => c.composition === "delete-account")!.versions.map((v) => v.opens)).toEqual([false, false]);
     expect(await everyPlannedIsTheFiles(f, p)).toBe(5);
+  });
+
+  it("stored text in another form (members reordered, defaults omitted, trimmed fields padded, a top-level __proto__): the reader's reading is saved, and is a fixed point", async () => {
+    const f = await savedFile("shadcn", (store) => {
+      const v1 = deleteAccount(1, "approved");
+      const odd = { summary: v1.summary, status: "approved", name: v1.name, version: 1, id: "delete-account", actions: v1.actions, scenarios: [{ expect: "ok", data: JSON.parse('{"__proto__":{"x":1},"kept":"yes"}'), id: "example", title: "  Example  " }], states: [{ template: v1.states[0].template, guard: v1.states[0].guard, purpose: v1.states[0].purpose, id: "start", title: " Danger zone ", description: "Delete the account.\n" }] };
+      raw(store, "versions", { approved: [odd], retired: [] });
+      expect(readRecord("versions", store).status).toBe("ok");
+    });
+    const d = definitionIn(f, "delete-account", 1);
+    expect([Object.keys(d)[0], d.states[0].title, d.states[0].description, d.scenarios[0].title, d.scenarios[0].data, d.inputs]).toEqual(["id", "Danger zone", "Delete the account.", "Example", { kept: "yes" }, []]);
+    const p = await plan(f);
+    expect(p.report.refused).toEqual([]);
+    expect(await everyPlannedIsTheFiles(f, p)).toBe(1);
   });
 
   it("the planned records pass the workspace's own record validators and read back unchanged", async () => {

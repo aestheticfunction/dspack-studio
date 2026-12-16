@@ -1,0 +1,7 @@
+# Scratch mutations of the fixed-point comparison in validate.ts (restored after each; nothing committed). Command as in tests-after-correction.txt.
+== no-comparison: '  return representable(reading) && serialize(reading) === serialize(definition) ? parsed : null;' -> '  return parsed;'
+      Tests  19 failed | 253 passed (272)
+== status-kept: '  const reading = Object.fromEntries(Object.entries(parsed).filter(([key]) => key !== "status"));' -> '  const reading = parsed;'
+      Tests  143 failed | 129 passed (272)
+== file-side-normalized: 'serialize(reading) === serialize(definition)' -> 'serialize(reading) === serialize(reading)'
+      Tests  19 failed | 253 passed (272)
