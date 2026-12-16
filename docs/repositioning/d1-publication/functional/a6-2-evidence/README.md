@@ -16,7 +16,7 @@ Scratch paths in the outputs (`/tmp/claude-0/…`) are where the commands ran; n
 | [identity/identities-at-start.txt](identity/identities-at-start.txt) | Its output at `0268b9b`, before any A6.2 commit |
 | [identity/preserved-at-start.txt](identity/preserved-at-start.txt) | The preserved reviews at the start: 35 review folders, 25 checksum files, all OK; the final A6.1 review 56 files, 55 of 55 |
 | [identity/production.sh](identity/production.sh), [identity/production-at-start.txt](identity/production-at-start.txt) | The production deployment and version, read-only through the Cloudflare API |
-| `identity/*-at-final-head.txt` | The same, run again on the committed record (added by the commit that follows it) |
+| [identity/identities-at-final-head.txt](identity/identities-at-final-head.txt), [identity/preserved-at-final-head.txt](identity/preserved-at-final-head.txt), [identity/production-at-final-head.txt](identity/production-at-final-head.txt) | The same three checks run again on the committed record at `fde1231` (added by the commit that follows it); the preserved-reviews output is identical to the start's apart from its date and candidate (`preserved.sh` is the architecture's, `../a6-2-architecture-evidence/identity/preserved.sh`, unedited) |
 
 ## Failing first, then passing
 
