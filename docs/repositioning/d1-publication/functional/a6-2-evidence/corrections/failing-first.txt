@@ -1,0 +1,481 @@
+# SF-1 failing-first: the new focused tests and positive controls against the UNCHANGED validate.ts (the reviewed
+# candidate's, 22996f4), before the fixed-point comparison was added.
+# Command (from apps/composer): NO_COLOR=1 npx vitest run experimental/portability/ --reporter=verbose
+# Result: 8 files, 270 tests: 19 failed, 251 passed, 0 skipped.
+# The 19 failures are the 17 focused cases, C12 converted and the several-compositions case. Each fails because the
+# old candidate refused nothing: the composition was reported and the altered version planned "DIFFERENT from what its
+# content hash covers" (the other versions "as the file holds it").
+# The 23 other tests of the file pass already: 10 earlier characterizations (unchanged), the check-order test, and the
+# 12 positive controls (written to hold before and after; they are controls, not failing-first tests).
+# Vitest groups failures whose messages are alike, so the log shows only some of the Received blocks. The table below
+# is therefore taken separately, from a temporary copy of the same test file in which each focused case printed what it
+# observed instead of asserting it (run once against the same unchanged validate.ts, then deleted; not committed):
+# per case, the refusals, each version of the composition as planned, the contentHash the plan reports for the altered
+# version and the hash of what is actually planned for it (both shortened to 12 hex digits).
+
+| case | refused | planned versions | reported contentHash | hash of the planned definition |
+|---|---|---|---|---|
+| shadcn delete-account@1: an own __proto__ at the top of a scenario's data (finalized) | nothing | 1: DIFFERENT from what its content hash covers; 2: as the file holds it; 3: as the file holds it | a38f40d2cfcb | 13bcc6f47bbd |
+| shadcn delete-account@3: an own __proto__ at the top of a scenario's data (draft) | nothing | 1: as the file holds it; 2: as the file holds it; 3: DIFFERENT from what its content hash covers | e3e64ba1d5d1 | c7f549ce5e95 |
+| shadcn delete-account@2: an own __proto__ at the top of a state's template (finalized) | nothing | 1: as the file holds it; 2: DIFFERENT from what its content hash covers; 3: as the file holds it | dbd12b4c9457 | 80682ac19746 |
+| astryx conversion-review@1: an own __proto__ at the top of a data spec (draft, A4-authored data) | nothing | 1: DIFFERENT from what its content hash covers | 6df6b26c1d4b | 5397cfaa5982 |
+| astryx hotel-search@1: an own __proto__ at the top of a parameter spec (finalized) | nothing | 1: DIFFERENT from what its content hash covers | 8303b5d2e3c6 | cb5e1c634514 |
+| astryx hotel-results@2: an own __proto__ in an action's payload (finalized) | nothing | 1: as the file holds it; 2: DIFFERENT from what its content hash covers; 3: as the file holds it | babb61ada8ac | 6468a4356463 |
+| shadcn delete-account@1: a state's title with surrounding spaces (finalized) | nothing | 1: DIFFERENT from what its content hash covers; 2: as the file holds it; 3: as the file holds it | 0dfe23e47542 | c1c5ff8049cd |
+| shadcn guide-steps@1: a state's title with surrounding spaces (draft, promoted) | nothing | 1: DIFFERENT from what its content hash covers | 9089065fcbdc | d5dfb7a54dcd |
+| shadcn delete-account@2: a state's description with a trailing newline (finalized) | nothing | 1: as the file holds it; 2: DIFFERENT from what its content hash covers; 3: as the file holds it | 5b1e25129f42 | c356e22b1279 |
+| shadcn delete-account@3: a state's description with surrounding spaces (draft) | nothing | 1: as the file holds it; 2: as the file holds it; 3: DIFFERENT from what its content hash covers | b9a90096bedb | 0ae5a0be775f |
+| astryx hotel-results@2: a scenario's title with surrounding tabs (finalized) | nothing | 1: as the file holds it; 2: DIFFERENT from what its content hash covers; 3: as the file holds it | 34654cebe599 | 6468a4356463 |
+| astryx hotel-results@3: a scenario's title with surrounding spaces (draft) | nothing | 1: as the file holds it; 2: as the file holds it; 3: DIFFERENT from what its content hash covers | 4839c63750a3 | 08dc613b823f |
+| shadcn delete-account@1: `inputs` omitted, a defaulted member (finalized) | nothing | 1: DIFFERENT from what its content hash covers; 2: as the file holds it; 3: as the file holds it | ad37b5f8e6d8 | 13bcc6f47bbd |
+| shadcn delete-account@3: `parameters`, `data` and `inputs` omitted, defaulted members (draft) | nothing | 1: as the file holds it; 2: as the file holds it; 3: DIFFERENT from what its content hash covers | 5e62c1aaf4ba | c7f549ce5e95 |
+| shadcn delete-account@2: the definition's own members in another order (finalized) | nothing | 1: as the file holds it; 2: DIFFERENT from what its content hash covers; 3: as the file holds it | 24c2a8767995 | 80682ac19746 |
+| shadcn delete-account@3: a state's members in another order (draft) | nothing | 1: as the file holds it; 2: as the file holds it; 3: DIFFERENT from what its content hash covers | 13419b399c7f | c7f549ce5e95 |
+| astryx hotel-results@1: an action's members in another order (finalized) | nothing | 1: DIFFERENT from what its content hash covers; 2: as the file holds it; 3: as the file holds it | 41d8ca07f2af | b2d61e844e73 |
+
+# 17 of 17 cases: accepted, nothing refused, the altered version planned DIFFERENT from what its content hash covers,
+# and the plan reports the file's contentHash beside a definition with another hash. C12 converted and the
+# several-compositions test show the same in the log below (Received: no refusal).
+
+# ------------------------------------------------------------------ complete log
+
+
+ RUN  v3.2.7 apps/composer
+
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F2: both packaged design systems save, and the section is the committed one > astryx: the saved section equals fixtures/astryx.compositions-section.json 113ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F2: both packaged design systems save, and the section is the committed one > shadcn: the saved section equals fixtures/shadcn.compositions-section.json 35ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F2: both packaged design systems save, and the section is the committed one > the counts the result carries, so A6.3 can show how many compositions it wrote 51ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F2: both packaged design systems save, and the section is the committed one > an empty bound project: items [] and the other required fields 1ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: whole-item deletion is not detected (it may be accidental) > an item removed from a file that still parses: one composition fewer, nothing refused, nothing said 222ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: whole-item deletion is not detected (it may be accidental) > every item removed: an empty bound project, accepted 18ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: whole-item deletion is not detected (it may be accidental) > by contrast, a file cut short does not parse and is refused whole by the shared parser 12ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: section metadata is covered by no hash > a different valid base digest is accepted, and reported as the copy states it 40ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F3, F4, F14, F18: what travels > F3: several finalized versions and one draft; finalized lists exactly the finalized numbers 33ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F3, F4, F14, F18: what travels > F4: no travelling definition has a top-level status; no level has a key outside the schema 1ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F3, F4, F14, F18: what travels > F14: each travelling definition is the stored definition exactly, without its top-level status 1ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F3, F4, F14, F18: what travels > F18: designer fields named status, approval and value, and example data saying "approved", travel and are not refused 10ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F3, F4, F14, F18: what travels > F13: conversion provenance travels without a project id; promotion provenance field by field 1ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F3, F4, F14, F18: what travels > items are written by id, versions and finalized ascending 0ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F16 (astryx): with every forbidden record present, the keys read are exactly the project's four, each once 40ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F16 (shadcn): with every forbidden record present, the keys read are exactly the project's four, each once 9ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F16 negative control: a reader that also opens the approvals record is caught by the same check 30ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > astryx: accepted, bound, nothing refused; each version's runtime identity is the saving side's 251ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > astryx: the planned records pass the workspace's own record validators, and load 84ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: section metadata is covered by no hash > history added, changed or its flag added or removed: accepted, reported as recorded in the copy 73ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F17 (astryx): no sentinel from any forbidden record, and no project id, is in the section 33ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F17 (shadcn): no sentinel from any forbidden record, and no project id, is in the section 12ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F17 negative control: the same search finds a sentinel that a leaky saver would have copied 53ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: section metadata is covered by no hash > the items in another order: accepted; order means nothing 39ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > a definition altered and both hashes recomputed: accepted, planned with the altered content 38ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > the draft's number added to finalized and the item hash recomputed: the draft arrives finalized (content final; approval is still this device's) 52ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F28: a finalized version whose approval was withdrawn is saved as finalized; the authorization record is never read 13ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > the saver writes nothing and touches no browser storage, database or network 50ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F25: definitions this build cannot open are saved like any other > a shadcn/ui finalized version and draft stored in an Astryx project are saved, with the openable one beside them 6ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > identical historical duplicates are written once, with a note 6ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > identical duplicate drafts are written once, with a note 5ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > a draft copy an approval left behind (the same content) is written as the finalized version, with a note 5ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > differing definitions under one key stop the save, naming the composition and version; no winner is chosen 14ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > broken version rules stop the save: a draft below a finalized version; two drafts 12ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > shadcn: accepted, bound, nothing refused; each version's runtime identity is the saving side's 159ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > shadcn: the planned records pass the workspace's own record validators, and load 43ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > the report says what a restore would do: names, provenance, finality, content hashes as in the file 35ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > promotion provenance deliberately removed with the item hash recomputed: accepted, no entry; the gate no longer applies (F24) 38ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > the report never says verified, authentic or approved 47ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > no save, stopped or not, changes a stored record 15ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > versions not JSON (reads malformed): the save stops, naming the record 0ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > versions of another envelope version (reads incompatible): the save stops, naming the record 0ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > drafts not JSON (reads malformed): the save stops, naming the record 2ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > drafts holding a definition this build's parser refuses (reads malformed): the save stops, naming the record 3ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > promotions not JSON (reads malformed): the save stops, naming the record 2ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > promotions of another envelope version (reads incompatible): the save stops, naming the record 3ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > storage that cannot be read at all: every authored record named 0ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > conversions not JSON: a qualified save, without conversion provenance, the qualification stated 6ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > conversions naming another project: a qualified save, without conversion provenance, the qualification stated 3ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > conversions of another envelope version: a qualified save, without conversion provenance, the qualification stated 3ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > missing promotions and conversions records: no entries, nothing noted 3ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > a promotion or conversion entry whose composition is not stored is left out, with a note 4ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2-D2 and D5: content that cannot be faithfully written stops the save > a stored definition holding 1e400 (an infinity once read): content-unrepresentable, naming it 4ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2-D2 and D5: content that cannot be faithfully written stops the save > a stored version number beyond 2^53 (the record parser accepts it): content-unrepresentable 2ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2-D2 and D5: content that cannot be faithfully written stops the save > a stored promotion the format cannot hold (a version beyond 2^53; another design system): promotion-unrepresentable 4ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F29, A6.2-D6: the last self-check, and history in the section > every section the saver returns passes the strict validator, with the vocabulary it was given 58ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F29, A6.2-D6: the last self-check, and history in the section > a saver made to write a section its validator refuses stops: another system's vocabulary, a malformed history, a malformed digest 9ms
+ ✓ experimental/portability/a6-2-saver.test.ts > A6.2 F29, A6.2-D6: the last self-check, and history in the section > history: previousBases written when there are any, the flag only when set, with a qualification 13ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > F13, F15: provenance planned as stored; no planned entry names a project; no project id is minted 33ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F5, F6: what changes refuse, and what does not > F5: one changed character refuses that composition, naming the version; the other is planned 16ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F5, F6: what changes refuse, and what does not > F6: whitespace, line endings, number and string respellings hold 57ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: an own __proto__ at the top of a scenario's data (finalized) 67ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: an own __proto__ at the top of a scenario's data (draft) 43ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F5, F6: what changes refuse, and what does not > F6: reordered keys at any level, or a reordered array, refuse the composition as changed 85ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F10, F25: a definition this build cannot open is planned, kept, never shown as usable > shadcn/ui content under an Astryx binding: every version planned, opens false, identity null; planned where it fits, it opens 34ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) > F20: a copy saved by the pre-F2 build plans in this build: accepted, packaged version different, upstream the same, nothing refused 25ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: an own __proto__ at the top of a state's template (finalized) 40ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx conversion-review@1: an own __proto__ at the top of a data spec (draft, A4-authored data) 97ms
+   → expected { refused: [], …(2) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) > F20: this build's copy plans under the pre-F2 build's loader: accepted, both digests in the plan, nothing refused for the difference 37ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-search@1: an own __proto__ at the top of a parameter spec (finalized) 57ms
+   → expected { refused: [], …(2) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) > F11: a different upstream version or DSPack format alone is reported, not refused; one not stated says so 94ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) > F11: another system's vocabulary, a renamed one or none: the section is refused; the project is planned unbound with its journeys 52ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2-D4: the file level is the shared parser's, unchanged > a file the shared parser refuses is refused in its words; nothing is planned 14ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2-D4: the file level is the shared parser's, unchanged > no compositions key: a plain import, unbound, nothing refused 9ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: an own __proto__ in an action's payload (finalized) 52ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: a state's title with surrounding spaces (finalized) 34ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn guide-steps@1: a state's title with surrounding spaces (draft, promoted) 40ms
+   → expected { refused: [], …(2) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2-D4: the file level is the shared parser's, unchanged > the section is null: refused; the project and its journeys are planned 9ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2-D4: the file level is the shared parser's, unchanged > an empty bound project: bound, no composition, nothing refused 4ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2-D4: the file level is the shared parser's, unchanged > everything in the section refused: the project is still planned, bound, with every refusal listed 10ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: a state's description with a trailing newline (finalized) 48ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: a state's description with surrounding spaces (draft) 45ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: a scenario's title with surrounding tabs (finalized) 43ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F22, F12: the rest of the project, and the released A6a reader > F22: a twelve-step journey travels in flows, identical with and without the section 139ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F22, F12: the rest of the project, and the released A6a reader > block provenance is carried as the file holds it, for the existing import path; kept-screen sources stay in the vocabulary 70ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@3: a scenario's title with surrounding spaces (draft) 46ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: `inputs` omitted, a defaulted member (finalized) 51ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2: the closed code list > ten section codes, the 22 composition codes of section 8.2 and one more, one conversion code 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > the committed section is accepted, every item valid, nothing refused 13ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > null: section-not-object 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > an array: section-not-object 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > a string: section-not-object 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > {}: section-missing-field 1ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > no reference: section-missing-field 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > no baseSha256: section-missing-field 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > no hashForm: section-missing-field 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > no items: section-missing-field 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > an unknown key (authority): section-unknown-key 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > an unknown key (approvals): section-unknown-key 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > an unknown reference: reference-unknown 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > a reference that is not a string: reference-unknown 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > an unknown hash form: hash-form-unknown 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > a malformed base digest: base-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > an uppercase base digest: base-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > previousBases empty: history-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > previousBases of nine: history-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > previousBases repeating a digest: history-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > previousBases not digests: history-malformed 1ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > previousBases not a list: history-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > previousBasesIncomplete false: history-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > previousBasesIncomplete "true": history-malformed 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > items not an array: items-not-array 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > the vocabulary has no name, an empty one or not a string: vocabulary-unnamed 10ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > F11: the vocabulary names another design system, compared code unit for code unit: vocabulary-other-system 14ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > F11: a different upstream version, DSPack format or base digest alone is not a refusal 20ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F7: section-level refusals (A6.2-D4, section 8.1) > items: [] is accepted: a bound section with no composition 0ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > an item that is not an object: item-not-object 7ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > an item with an unknown key (approvals): item-unknown-key 9ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > an item without itemHash: item-missing-field 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > an item without finalized: item-missing-field 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > an id that is not a composition id: item-id-invalid 8ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > no versions: versions-empty 3ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F22, F12: the rest of the project, and the released A6a reader > F12: the released A6a reader says present for each saved section and empty for items: [] 14ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F13, F15, F34: provenance at planning > F13: a malformed conversion entry is dropped by name; its composition is planned 38ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F13, F15, F34: provenance at planning > F15: a malformed promotion entry refuses the whole composition, finalized versions included: nothing arrives outside its gate 24ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: `parameters`, `data` and `inputs` omitted, defaulted members (draft) 52ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: the definition's own members in another order (finalized) 50ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > versions not a list: versions-empty 9ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a version entry with an unknown key (approvedAt): version-entry-malformed 14ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a version entry without contentHash: version-entry-malformed 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a definition that is not an object: version-entry-malformed 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a version number that is a string: version-number-invalid 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a version number 0: version-number-invalid 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a version number 1.5: version-number-invalid 9ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a version number beyond 2^53 (not exactly representable): version-number-invalid 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a malformed contentHash: content-hash-malformed 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > a malformed itemHash: item-hash-malformed 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > finalized holding a string: finalized-malformed 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > finalized not a list: finalized-malformed 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > finalized holding 2^53 + 2: finalized-malformed 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > F5: a definition changed by one character: content-hash-mismatch 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > the draft's number added to finalized: item-hash-mismatch 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > F5: every version whose content changed is named 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, status present in a travelling definition: definition-status-present 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, a definition's id differs from its item's: definition-id-mismatch 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, two versions with one number: versions-not-ascending 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, versions listed in another order: versions-not-ascending 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, finalized not ascending: finalized-malformed 4ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F13, F15, F34: provenance at planning > F34: an entry naming a block this build does not have is planned as written; loaded, its gate is closed with the existing sentence 63ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F19, F24: the file can make a gate applicable, never satisfy one; nothing in it is approval > F19: fabricated approval and authority records outside the section are never read into the plan 42ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F19, F24: the file can make a gate applicable, never satisfy one; nothing in it is approval > F24 (a characterization): a promotion entry removed with the item hash recomputed is accepted and plans no entry; no word says verified 44ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: a state's members in another order (draft) 50ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@1: an action's members in another order (finalized) 31ms
+   → expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > C12, converted: an own __proto__ in a free-form record (scenario data) is refused by name, not planned without it 39ms
+   → expected [] to deeply equal [ { scope: 'composition', …(4) } ]
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, finalized naming a version that is not there: finalized-unknown-version 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, two drafts: more-than-one-draft 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, a draft below a finalized version: draft-not-highest 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, a key this build's parser does not know (approvedBy): definition-unrepresentable 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, a field of a later schema (audience): definition-unrepresentable 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, an upcastFrom, which no stored record holds: definition-unrepresentable 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > order: a changed file is reported as changed, not as the rule it now breaks 8ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > two items with one id: both refused; nothing is chosen 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > three, one of them altered and re-hashed so it alone validates: all three refused 2ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > a duplicate whose copy is otherwise malformed is still a duplicate, decided before any hash 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with no block, hashes recomputed: promotion-malformed, refusing the whole composition 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with an unknown key, hashes recomputed: promotion-malformed, refusing the whole composition 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with a version that is a string, hashes recomputed: promotion-malformed, refusing the whole composition 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with a version beyond 2^53, hashes recomputed: promotion-malformed, refusing the whole composition 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with a source with an unknown key, hashes recomputed: promotion-malformed, refusing the whole composition 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with a source whose surface is not an id, hashes recomputed: promotion-malformed, refusing the whole composition 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with a present null, hashes recomputed: promotion-malformed, refusing the whole composition 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with another design system, hashes recomputed: promotion-other-system, refusing the whole composition 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a malformed promotion entry with finalized versions: the whole composition, finalized versions included, is refused 5ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F34: a well-formed entry naming a block this build does not have is kept as written 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F13: a conversion entry with a date that is not one, hashes recomputed: the entry is dropped by name, its composition kept 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F13: a conversion entry with a project id, hashes recomputed: the entry is dropped by name, its composition kept 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F13: a conversion entry with an unknown key, hashes recomputed: the entry is dropped by name, its composition kept 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F13: a conversion entry with a surface digest of another form, hashes recomputed: the entry is dropped by name, its composition kept 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F13: a conversion entry with a source that is not a source record, hashes recomputed: the entry is dropped by name, its composition kept 3ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F13: a conversion entry with a present null, hashes recomputed: the entry is dropped by name, its composition kept 6ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > F23: each change to finality or provenance refuses its composition with item-hash-mismatch 18ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2-D2 qualification: numbers that cannot be written back refuse their composition before any hash > a definition holding 1e400 (an infinity once parsed): number-not-representable, never hashed as null 2ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2-D2 qualification: numbers that cannot be written back refuse their composition before any hash > the same with every hash recomputed as JSON.stringify would write it (null): still refused 6ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2-D2 qualification: numbers that cannot be written back refuse their composition before any hash > a provenance entry holding an infinity refuses its composition too 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2 F19: approval-like content is unknown content, refused at the level it appears > at the section, an item, a version entry and a definition 9ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2: what an accepted item is > definitions parsed by this build's record parser, status put back from finalized; nothing else added 4ms
+ ✓ experimental/portability/a6-2-validate.test.ts > A6.2: what an accepted item is > does not change the section it is given 6ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F31: planning has no side effect > touches no browser storage, database or network; writes no check evidence; its state is "planned" 39ms
+ × experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > several compositions altered in one file: each is refused by name; the rest are planned 32ms
+   → expected [] to deeply equal [ [ …(3) ], [ …(3) ] ]
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > the order of checks is unchanged: hashes before rules before the parser; a stale hash is still content-hash-mismatch 34ms
+ ✓ experimental/portability/a6-2-planner.test.ts > A6.2 F31: planning has no side effect > the plan is the same each time, and planning twice changes nothing it was given 88ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > every committed architecture fixture: accepted whole, nothing refused, every version a fixed point 184ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > multiple finalized versions and a draft, A3 conversion provenance and promotion provenance: all planned, as saved 44ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > A4-authored data and examples (members named status, approval and value): planned as the file holds them 34ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > the pre-F2 copy (two versions in one item) under this build, and this build's copy under the pre-F2 loader: accepted, fixed points 77ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > unopenable but representable: shadcn/ui finalized versions and a draft under an Astryx binding are planned, opens false, as the file holds them 26ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > the empty bound project: accepted, bound, nothing planned, nothing refused 7ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > respellings the hash form does not see: indentation, escapes and number spellings outside and inside string values; planned the same 193ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > designer-authored members the parser keeps (hand-made, hashes recomputed): accepted, as the file holds them 35ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > titles and descriptions with no surrounding whitespace, a defaulted member present as its default: accepted 46ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > the form's identifier is the record's 2ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector baseline: the serialized string, its UTF-8 length and its hash 3ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector whitespace: the serialized string, its UTF-8 length and its hash 1ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector keys-reordered: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector nested-keys-reordered-1: the serialized string, its UTF-8 length and its hash 1ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector nested-keys-reordered-2: the serialized string, its UTF-8 length and its hash 1ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector array-reordered: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector integer-like-keys: the serialized string, its UTF-8 length and its hash 1ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector duplicate-keys: the serialized string, its UTF-8 length and its hash 1ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector string-escapes: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector surrogates: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector numbers: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector proto-key: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector empty: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector unicode-nfc: the serialized string, its UTF-8 length and its hash 2ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > vector unicode-nfd: the serialized string, its UTF-8 length and its hash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > the definition vector: a complete travelling definition's contentHash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: the committed vectors > the item vector: the manifest, exactly, and its itemHash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries > five keys in order; absent provenance is null; a version is its number and content hash only 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries > not covered: the definition's own content (that is contentHash's) and the item's own itemHash 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries > covered: identity, each version number and content hash, finalized, promotedFrom, convertedFrom 2ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D1: the item manifest covers exactly identity, versions, finality and both provenance entries > an entry present as null hashes as an absent one (the validator refuses a present null promotion entry) 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > astryx: each contentHash and itemHash reproduces, by both implementations 17ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > shadcn: each contentHash and itemHash reproduces, by both implementations 3ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > shadcn pre-F2: each contentHash and itemHash reproduces, by both implementations 7ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > empty bound: each contentHash and itemHash reproduces, by both implementations 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > astryx (architecture's complete file): each contentHash and itemHash reproduces, by both implementations 13ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > shadcn (architecture's complete file): each contentHash and itemHash reproduces, by both implementations 2ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > the counts the architecture states: Astryx 6 versions in 4 items, shadcn/ui 4 in 2 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > the hash survives the file: a fixture read from its indented text serializes to the same string 3ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > an overflowing number (1e400, -1e400) parses to an infinity: not representable 2ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > NaN, undefined, functions, symbols, bigints and objects that are not plain JSON are not representable 1ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > every finite double is representable and round-trips exactly through its serialization 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > an integer literal beyond 2^53 has already been rounded by JSON.parse in every reader (the numbers vector); the form writes the double it holds 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > strings: lone surrogates are escaped, nothing is normalized, and the UTF-8 is exact 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > an object without a prototype is a plain object 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > an own __proto__ member, as JSON.parse makes it, is written back as a member 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > hashes are 64 lowercase hex and asynchronous (WebCrypto) 0ms
+ ✓ experimental/portability/a6-2-hash.test.ts > A6.2-D2: the portable hash is neither runtime hash, and the runtime hashes are not changed > a travelling definition's contentHash differs from its compositionSha256 under either status literal 1ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's 95ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's 45ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/empty-bound.compositions-section.json is the saver's output, byte for byte, and the architecture's 0ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn-pre-f2.compositions-section.json is the saver's output, byte for byte, and the architecture's 8ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > the complete astryx file, assembled as the architecture's was, is its committed complete fixture byte for byte 3ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > the complete shadcn file, assembled as the architecture's was, is its committed complete fixture byte for byte 8ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > the pre-F2 vocabulary is the real one: F2 reversed reproduces both pre-F2 digests 8ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > this build's packaged references are the ones the fixtures were saved with 0ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: what the saver writes, beyond the fixtures, its own validator and the planner accept > both packaged systems' stored projects, saved again: every definition a fixed point 126ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: what the saver writes, beyond the fixtures, its own validator and the planner accept > stored definitions with titles, descriptions, nested __proto__, text escapes and numbers, and an unopenable one: saved, accepted, fixed points 50ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: what the saver writes, beyond the fixtures, its own validator and the planner accept > the planned records pass the workspace's own record validators and read back unchanged 52ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > a project never restored has no history and no flag 1ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > A → B → C → A: each earlier saving digest once, in order of first appearance; returning to A adds A 0ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > F21: A → A → A: a resave by the same packaged version adds nothing 0ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > A → B → A → B → A: returning to an earlier digest manufactures no new occurrence 0ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > the limit: eight entries; beyond it the first and the latest seven are kept, and the flag is set 1ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > an unreadable restore record: no entries, and the flag; never a guess 0ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > the flag, once set, is carried by every later save, even when nothing else changes 0ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > repeats already in a restored history are collapsed; the saving digest may itself be an earlier entry 0ms
+ ✓ experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > does not change its input 0ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2 F32: nothing outside the new modules' tests reaches them > the new directory holds exactly the declared modules, their tests, the test world and fixtures 3ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2 F32: nothing outside the new modules' tests reaches them > no source in apps/composer (outside experimental/portability) imports or names them 67ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2 F32: nothing outside the new modules' tests reaches them > no source in packages imports or names them 51ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2 F32: nothing outside the new modules' tests reaches them > no source in apps/web imports or names them 4ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2 F32: nothing outside the new modules' tests reaches them > no module of the new directory imports the test world or a test 1ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > each module's value imports from outside the directory are exactly these 1ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > only env.ts reaches the workspace runtime (to open a definition under a packaged binding); the saver reaches no loader 1ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > the saver is given a reader: it imports nothing from storage but types 0ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > no module's code names checkVersion, the authority, withdrawal, approval writing or storage writes 1ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2 F32: the exporters write no compositions until A6.3 > buildProjectExport, with flows and block provenance, writes no compositions key 1ms
+ ✓ experimental/portability/a6-2-isolation.test.ts > A6.2 F32: the exporters write no compositions until A6.3 > no exporter call site passes compositions 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: an own __proto__ at the top of a scenario's data (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: an own __proto__ at the top of a scenario's data (draft)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: an own __proto__ at the top of a state's template (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: an own __proto__ in an action's payload (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: a state's title with surrounding spaces (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: a state's description with a trailing newline (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: a state's description with surrounding spaces (draft)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: a scenario's title with surrounding tabs (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@3: a scenario's title with surrounding spaces (draft)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: `inputs` omitted, a defaulted member (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: `parameters`, `data` and `inputs` omitted, defaulted members (draft)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: the definition's own members in another order (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: a state's members in another order (draft)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@1: an action's members in another order (finalized)
+AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+
+- Expected
++ Received
+
+  {
+-   "planned": [],
+-   "refused": [
+-     {
+-       "code": "definition-unrepresentable",
+-       "composition": "delete-account",
+-       "version": 1,
+-     },
++   "planned": [
++     "1: DIFFERENT from what its content hash covers",
++     "2: as the file holds it",
++     "3: as the file holds it",
+    ],
+-   "reported": false,
++   "refused": [],
++   "reported": true,
+  }
+
+ ❯ experimental/portability/a6-2-integrity-limits.test.ts:238:24
+    236|         reported: p.report.compositions.some((x) => x.composition === …
+    237|       };
+    238|       expect(observed).toEqual({ refused: [{ code: "definition-unrepre…
+       |                        ^
+    239|       // The whole composition is refused, its provenance with it; eve…
+    240|       expect(p.records.promotions.some((x) => x.composition === c.comp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx conversion-review@1: an own __proto__ at the top of a data spec (draft, A4-authored data)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-search@1: an own __proto__ at the top of a parameter spec (finalized)
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn guide-steps@1: a state's title with surrounding spaces (draft, promoted)
+AssertionError: expected { refused: [], …(2) } to deeply equal { refused: [ { …(3) } ], …(2) }
+
+- Expected
++ Received
+
+  {
+-   "planned": [],
+-   "refused": [
+-     {
+-       "code": "definition-unrepresentable",
+-       "composition": "conversion-review",
+-       "version": 1,
+-     },
++   "planned": [
++     "1: DIFFERENT from what its content hash covers",
+    ],
+-   "reported": false,
++   "refused": [],
++   "reported": true,
+  }
+
+ ❯ experimental/portability/a6-2-integrity-limits.test.ts:238:24
+    236|         reported: p.report.compositions.some((x) => x.composition === …
+    237|       };
+    238|       expect(observed).toEqual({ refused: [{ code: "definition-unrepre…
+       |                        ^
+    239|       // The whole composition is refused, its provenance with it; eve…
+    240|       expect(p.records.promotions.some((x) => x.composition === c.comp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > C12, converted: an own __proto__ in a free-form record (scenario data) is refused by name, not planned without it
+AssertionError: expected [] to deeply equal [ { scope: 'composition', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "code": "definition-unrepresentable",
+-     "composition": "delete-account",
+-     "position": 0,
+-     "scope": "composition",
+-     "version": 1,
+-   },
+- ]
++ []
+
+ ❯ experimental/portability/a6-2-integrity-limits.test.ts:259:30
+    257|     // At 22996f4 this was accepted, nothing refused, and planned as {…
+    258|     // preserved in a6-2-evidence/corrections/).
+    259|     expect(p.report.refused).toEqual([{ scope: "composition", code: "d…
+       |                              ^
+    260|     expect(p.records.versions.concat(p.records.drafts).filter((d) => d…
+    261|     expect(p.records.conversions).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  experimental/portability/a6-2-integrity-limits.test.ts > SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > several compositions altered in one file: each is refused by name; the rest are planned
+AssertionError: expected [] to deeply equal [ [ …(3) ], [ …(3) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "definition-unrepresentable",
+-     "hotel-results",
+-     3,
+-   ],
+-   [
+-     "definition-unrepresentable",
+-     "hotel-search",
+-     1,
+-   ],
+- ]
++ []
+
+ ❯ experimental/portability/a6-2-integrity-limits.test.ts:274:129
+    272|     await rehash(item(rebuilt, "hotel-results"));
+    273|     const p = await plan(rebuilt);
+    274|     expect(p.report.refused.map((r) => [r.code, "composition" in r ? r…
+       |                                                                                                                                 ^
+    275|       ["definition-unrepresentable", "hotel-results", 3],
+    276|       ["definition-unrepresentable", "hotel-search", 1],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  19 failed | 251 passed (270)
+   Start at  13:53:43
+   Duration  4.35s (transform 1.26s, setup 0ms, collect 4.73s, tests 5.43s, environment 2ms, prepare 656ms)
+
+JSON report written to /tmp/claude-0/s/284862681313/scratchpad/sf1-ff.json
