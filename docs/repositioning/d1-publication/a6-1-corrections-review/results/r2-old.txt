@@ -1,0 +1,228 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/p2
+
+stderr | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  checkout keeps stored.unopened: function
+
+== A. shadcn project: one session, every ordinary write in turn
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  load issues: ["finalized version final-from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'structured-editing' is not an intent of this contract","draft from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'structured-editing' is not an intent of this contract"]
+  library: ["fits-draft","fits-final","to-discard"]
+  stored before: hidden draft present / hidden final present: [true,true]
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  1 createComposition: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  2 createDraft(fits-final): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  3 editDraft(fits-final@2): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  4 promoteBlockDraft: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2","records-table@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  5 storeConversion: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  6 approveVersion(fits-draft@1): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","to-discard@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  7 discardDraftVersion(to-discard@1): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  8 createDraft(fits-draft) after its approval: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1","fits-draft@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  9 approveVersion(fits-final@2): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","records-table@1","from-a-screen@1","fits-draft@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  10 editDraft(fits-draft@2): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","records-table@1","from-a-screen@1","fits-draft@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"]}
+  unrelated project's and the Sample's records unchanged, byte for byte: true
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  a fresh load afterwards: issues: ["finalized version final-from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'structured-editing' is not an intent of this contract","draft from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'structured-editing' is not an intent of this contract"]
+  a fresh load afterwards: library: ["brand-new[1d]","fits-draft[1f,2d]","fits-final[1f,2f]","from-a-screen[1d]","records-table[1d]"]
+  envelopes (schema, version) of the two records: [["composer.experimental.workspace/drafts",1,"schema+version+data","drafts"],["composer.experimental.workspace/versions",1,"schema+version+data","approved+retired"]]
+== B. shadcn project: stale snapshot (storage changes after this tab loaded, before its next ordinary write)
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B1 added after load: a hidden draft X2 and an openable draft D2; then this tab edits its own draft: {"ok":true,"stored":["hidden-x","mine"],"X_kept":true,"X2_kept":false,"D2_kept":false}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B2 removed after load: hidden draft X; then this tab edits its own draft: {"ok":true,"stored":["hidden-x","mine"],"X_written_back":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B3 changed after load: hidden draft X; then this tab edits its own draft: {"ok":true,"X_in_storage":true,"X_is_the_newer_content":false}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B4 added after load: a hidden FINALIZED version; then this tab approves its own draft (approveVersion re-reads): {"ok":true,"storedVersions":["base@1","hidden-final-later@1","mine@1"]}
+== C. shadcn project: a stored draft with the id and version of a finalized version
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  C same content as the finalized version (an approval's unfinished cleanup): {"libraryShows":"approved","reported":[],"afterAnOrdinaryWrite_draftStillStored":false,"ok":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  C DIFFERENT content from the finalized version: {"libraryShows":"approved","reported":[],"afterAnOrdinaryWrite_draftStillStored":false,"ok":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  C an UNOPENABLE draft at a finalized version's key: {"reported":["draft c@2 on this device was left out of the library and kept as stored: states.0.purpose: 'structured-editing' is not an intent of this contract"],"afterAnOrdinaryWrite_draftStillStored":true,"ok":true}
+== D. shadcn project: numbering and the one-draft rule against hidden definitions
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D1 v1 opens, v2 finalized hidden, draft v3 hidden; createDraft: {"ok":false,"reason":"draft v3 of this composition is kept on this device, but this build can’t open it; a new draft would replace it, so none was made","draftsRecordUnchanged":true,"storedDrafts":["s@3"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 v1 opens, v5 finalized hidden; createDraft from v1: {"ok":true,"version":6}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 then editDraft: {"ok":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 then approve: {"ok":true,"storedVersions":["s@1","s@5","s@6"],"duplicates":[]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 then createDraft again: {"ok":true,"version":7}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D3 an openable draft v2 beside a hidden finalized v2 (an older build's numbering); approve the draft: {"ok":false,"reason":"a different finalized v2 is already stored on this device; reload to see it. Nothing was approved here","versionsRecordUnchanged":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D4 an ordinary write refused by a full store: {"ok":true,"warning":"This edit is kept for this session only: not saved (QuotaExceededError); kept for this session only.","draftsRecordUnchanged":true}
+
+== A. astryx project: one session, every ordinary write in turn
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  load issues: ["finalized version final-from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract","draft from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract"]
+  library: ["fits-draft","fits-final","to-discard"]
+  stored before: hidden draft present / hidden final present: [true,true]
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  1 createComposition: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  2 createDraft(fits-final): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  3 editDraft(fits-final@2): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  4 promoteBlockDraft: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2","records-table@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  5 storeConversion: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","fits-draft@1","to-discard@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  6 approveVersion(fits-draft@1): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","to-discard@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  7 discardDraftVersion(to-discard@1): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  8 createDraft(fits-draft) after its approval: {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","fits-final@2","records-table@1","from-a-screen@1","fits-draft@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  9 approveVersion(fits-final@2): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","records-table@1","from-a-screen@1","fits-draft@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  10 editDraft(fits-draft@2): {"ok":true,"hiddenDraftSameBytes":true,"hiddenFinalSameBytes":true,"storedDrafts":["from-elsewhere@1","brand-new@1","records-table@1","from-a-screen@1","fits-draft@2"],"storedVersions":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"],"duplicates":[],"read":["ok","ok"],"inMemoryApproved":["fits-final@1","final-from-elsewhere@1","fits-draft@1","fits-final@2"]}
+  unrelated project's and the Sample's records unchanged, byte for byte: true
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  a fresh load afterwards: issues: ["finalized version final-from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract","draft from-elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract"]
+  a fresh load afterwards: library: ["brand-new[1d]","fits-draft[1f,2d]","fits-final[1f,2f]","from-a-screen[1d]","records-table[1d]"]
+  envelopes (schema, version) of the two records: [["composer.experimental.workspace/drafts",1,"schema+version+data","drafts"],["composer.experimental.workspace/versions",1,"schema+version+data","approved+retired"]]
+== B. astryx project: stale snapshot (storage changes after this tab loaded, before its next ordinary write)
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B1 added after load: a hidden draft X2 and an openable draft D2; then this tab edits its own draft: {"ok":true,"stored":["hidden-x","mine"],"X_kept":true,"X2_kept":false,"D2_kept":false}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B2 removed after load: hidden draft X; then this tab edits its own draft: {"ok":true,"stored":["hidden-x","mine"],"X_written_back":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B3 changed after load: hidden draft X; then this tab edits its own draft: {"ok":true,"X_in_storage":true,"X_is_the_newer_content":false}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  B4 added after load: a hidden FINALIZED version; then this tab approves its own draft (approveVersion re-reads): {"ok":true,"storedVersions":["base@1","hidden-final-later@1","mine@1"]}
+== C. astryx project: a stored draft with the id and version of a finalized version
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  C same content as the finalized version (an approval's unfinished cleanup): {"libraryShows":"approved","reported":[],"afterAnOrdinaryWrite_draftStillStored":false,"ok":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  C DIFFERENT content from the finalized version: {"libraryShows":"approved","reported":[],"afterAnOrdinaryWrite_draftStillStored":false,"ok":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  C an UNOPENABLE draft at a finalized version's key: {"reported":["draft c@2 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract"],"afterAnOrdinaryWrite_draftStillStored":true,"ok":true}
+== D. astryx project: numbering and the one-draft rule against hidden definitions
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D1 v1 opens, v2 finalized hidden, draft v3 hidden; createDraft: {"ok":false,"reason":"draft v3 of this composition is kept on this device, but this build can’t open it; a new draft would replace it, so none was made","draftsRecordUnchanged":true,"storedDrafts":["s@3"]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 v1 opens, v5 finalized hidden; createDraft from v1: {"ok":true,"version":6}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 then editDraft: {"ok":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 then approve: {"ok":true,"storedVersions":["s@1","s@5","s@6"],"duplicates":[]}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D2 then createDraft again: {"ok":true,"version":7}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D3 an openable draft v2 beside a hidden finalized v2 (an older build's numbering); approve the draft: {"ok":false,"reason":"a different finalized v2 is already stored on this device; reload to see it. Nothing was approved here","versionsRecordUnchanged":true}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  D4 an ordinary write refused by a full store: {"ok":true,"warning":"This edit is kept for this session only: not saved (QuotaExceededError); kept for this session only.","draftsRecordUnchanged":true}
+
+== E. The Sample: an unopenable finalized version, an approval, then a packaged draft discarded (the versions write)
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  load issues about it: ["approved version elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract"]
+  packaged drafts in the Sample world: ["conversion-review@1","estimate-review@1","project-setup@1"]
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  approve packaged draft conversion-review@1: {"ok":true}
+  after the approval: stored versions / in-memory stored.approved: [["elsewhere@1","conversion-review@1"],["elsewhere@1","conversion-review@1"]]
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  discard packaged draft estimate-review@1: {"ok":true}
+  versions record afterwards: {"approved":["elsewhere@1","elsewhere@1","conversion-review@1"],"retired":["conversion-review@1","estimate-review@1"],"duplicates":["elsewhere@1×2"],"hiddenSameBytes":true,"readStatus":"ok"}
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  a fresh load afterwards: versions status / issues about it: ["ok",["approved version elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract","approved version elsewhere@1 on this device was left out of the library and kept as stored: states.0.purpose: 'preference-settings' is not an intent of this contract"]]
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  discard a packaged draft straight after load: {"ok":true,"approved":["elsewhere@1"],"retired":["conversion-review@1"],"hiddenKept":true}
+
+== F. Format: the same ordinary chain with nothing unopenable, the records' digest (compare across checkouts)
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  shadcn: keys: ["approvals","drafts","promotions","versions"]
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  shadcn: digest of every stored record (timestamps normalized): e00b57b46afa71cc
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  astryx: keys: ["approvals","drafts","promotions","versions"]
+
+stdout | r2-drafts.probe.test.mts > R2: G2 through chained authoring, stale snapshots and edge cases
+  astryx: digest of every stored record (timestamps normalized): d65095140a32f956
+
+ ✓ r2-drafts.probe.test.mts (1 test) 5938ms
+   ✓ R2: G2 through chained authoring, stale snapshots and edge cases  5921ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:34:33
+   Duration  6.44s (transform 1.28s, setup 0ms, collect 85ms, tests 5.94s, environment 0ms, prepare 136ms)
+
+exit 0

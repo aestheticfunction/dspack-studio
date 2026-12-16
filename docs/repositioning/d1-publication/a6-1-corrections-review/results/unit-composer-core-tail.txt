@@ -1,0 +1,40 @@
+   ✓ H1: a surface governed under earlier rules does not run again after a re-approval > refuses an action on the old surface until it is replaced  315ms
+ ✓ src/compositions/shared-gates.test.ts (11 tests) 6264ms
+   ✓ one gate preparation shared by both governors > both governors use the one preparation: the same frozen catalog objects  831ms
+   ✓ one gate preparation shared by both governors > compiles once: two governors from one preparation generate no code; independently they compile it all twice  779ms
+   ✓ one gate preparation shared by both governors > gives identical checks, scenarios, reasons, pins and messages to independent governors, at both A2UI versions  763ms
+   ✓ one gate preparation shared by both governors > an eager shared preparation generates no code while either governor checks  333ms
+   ✓ one gate preparation shared by both governors > a lazy shared preparation compiles each validator once, on first use, for both governors  500ms
+   ✓ a preparation is used only where it was made for > refuses a preparation made for another contract, profile, toolchain, set of versions or compile mode  911ms
+   ✓ a preparation is used only where it was made for > a governor of another contract never uses the wrong validators: its own preparation decides, as an independent one does  712ms
+   ✓ nothing passes between governors through what they share > interleaved gating through both governors reports exactly what independent governors report, and earlier results never change  641ms
+   ✓ nothing passes between governors through what they share > a report holds no reference to anything shared: changing it changes nothing for the next  401ms
+ ✓ src/compositions/structure.test.ts (7 tests) 485ms
+ ✓ src/authority/authority.test.ts (8 tests) 499ms
+   ✓ findings are codes (S1a) > without the packaged approval, an approved packaged version whose checks pass is not eligible: a person must approve it  467ms
+ ✓ src/blocks/beta.test.ts (29 tests) 5ms
+ ✓ src/blocks/eligibility.test.ts (15 tests) 188ms
+ ✓ src/flows.test.ts (17 tests) 10ms
+ ✓ src/compositions/withdrawal.test.ts (3 tests) 619ms
+ ✓ src/compositions/v1_0.test.ts (5 tests) 771ms
+ ✓ src/plan.test.ts (11 tests) 6ms
+ ✓ src/blocks/refine.test.ts (7 tests) 13ms
+ ✓ src/compositions/compile.test.ts (6 tests) 3613ms
+   ✓ createGovernor compile option (S1a) > gives identical checks, scenarios, reasons, pins and messages, eager or lazy, at both A2UI versions  1383ms
+   ✓ createGovernor compile option (S1a) > an eager governor generates no code once created; a lazy one does, on first use  1092ms
+   ✓ createGovernor compile option (S1a) > a validator that cannot compile fails where it is first used, with the same refusal, eager or lazy  912ms
+ ✓ src/emit.test.ts (5 tests) 630ms
+ ✓ src/blocks/manifest-context.test.ts (2 tests) 131ms
+ ✓ src/scripted-marker.test.ts (6 tests) 5ms
+ ✓ src/tasks/tasks.test.ts (3 tests) 12ms
+ ✓ src/protocol.test.ts (4 tests) 4ms
+ ✓ src/prepared/lock-difference.test.ts (6 tests) 5ms
+ ✓ src/corpus-pin.test.ts (2 tests) 3ms
+ ✓ src/a2ui-versions-consistency.test.ts (2 tests) 3ms
+
+ Test Files  54 passed (54)
+      Tests  1104 passed (1104)
+   Start at  00:50:55
+   Duration  22.11s (transform 2.07s, setup 0ms, collect 9.86s, tests 44.37s, environment 9ms, prepare 3.83s)
+
+exit 0

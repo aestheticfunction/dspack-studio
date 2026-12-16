@@ -1,0 +1,170 @@
+Failure blocks of the two failed first attempts, copied from the cleaned job logs in this folder (line numbers are those files' lines).
+
+===== run-49658699687-test.txt, lines 2455-2502 (head f01fb86a; the run was not repeated)
+2455: ················································································
+2456: ················································································
+2457: ················································································
+2458: ·°··················°·····°·············°·°·····································
+2459: ···································································T···
+2460: 
+2461:   1) [composer-experimental-a2ui-1.0] › e2e/composer-playground.spec.ts:561:5 › Interactive Playground › at 1280 px: the composition starts within 240 px; axe, keyboard and no horizontal overflow 
+2462: 
+2463:     Test timeout of 180000ms exceeded.
+2464: 
+2465:     Error: locator.click: Test timeout of 180000ms exceeded.
+2466:     Call log:
+2467:       - waiting for getByTestId('agents-more-hotel-results-1')
+2468: 
+2469: 
+2470:       566 |       await page.getByTestId("seg-agents").click();
+2471:       567 |       // V6d: Test in Playground is in the Agents card's More menu.
+2472:     > 568 |       await page.getByTestId("agents-more-hotel-results-1").click();
+2473:           |                                                             ^
+2474:       569 |       await page.getByTestId("discovery-test-hotel-results-1").click();
+2475:       570 |       await expect(frame(page)).toHaveAttribute("data-composition", "hotel-results");
+2476:       571 |       // A run on v1 by choice: v4 came with the sample before it started, so nothing says v4 was approved after (D1.1a).
+2477:         at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-playground.spec.ts:568:61
+2478: 
+2479:     Error Context: test-results/composer-playground-Intera-7b6ab--and-no-horizontal-overflow-composer-experimental-a2ui-1-0/error-context.md
+2480: 
+2481:   1 failed
+2482:     [composer-experimental-a2ui-1.0] › e2e/composer-playground.spec.ts:561:5 › Interactive Playground › at 1280 px: the composition starts within 240 px; axe, keyboard and no horizontal overflow 
+2483:   5 skipped
+2484:   945 passed (30.5m)
+2485: ##[error]Process completed with exit code 1.
+2486: ##[group]Run actions/upload-artifact@v4
+2487: with:
+2488:   name: playwright-report
+2489:   path: playwright-report/
+2490:   retention-days: 7
+2491:   if-no-files-found: warn
+2492:   compression-level: 6
+2493:   overwrite: false
+2494:   include-hidden-files: false
+2495: env:
+2496:   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2497: ##[endgroup]
+2498: (node:41922) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2499: (Use `node --trace-deprecation ...` to show where the warning was created)
+2500: ##[warning]No files were found with the provided path: playwright-report/. No artifacts will be uploaded.
+2501: Post job cleanup.
+2502: Pruning is unnecessary.
+
+===== run-49664553880-attempt1-test.txt, lines 2250-2366 (head 33c870b, attempt 1)
+2250: ················V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":43.800000000046566,"overview":224.65000000002328},"20":{"strip":43.04999999993015,"overview":378.25}},"ratio":{"strip":0.9828767123261274,"overview":1.6837302470507938}}
+2251: ································································
+2252: ················································································
+2253: ················································································
+2254: ················································································
+2255: ·°···················°·°··············°°········································
+2256: ·······································································
+2257: 
+2258:   1) [composer-experimental] › e2e/composer-v1-bar.spec.ts:269:5 › V1: one application bar › V1.7 at 1440 px: the bar keeps its height on every destination of a project and of the Sample 
+2259: 
+2260:     Test timeout of 60000ms exceeded.
+2261: 
+2262:     Error: locator.click: Test timeout of 60000ms exceeded.
+2263:     Call log:
+2264:       - waiting for getByTestId('bw-older-pages').getByTestId('bw-open-preview')
+2265:         - locator resolved to <button type="button" class="bw-link" data-testid="bw-open-preview">Open Preview</button>
+2266:       - attempting click action
+2267:         2 × waiting for element to be visible, enabled and stable
+2268:           - element is not visible
+2269:         - retrying click action
+2270:         - waiting 20ms
+2271:         2 × waiting for element to be visible, enabled and stable
+2272:           - element is not visible
+2273:         - retrying click action
+2274:           - waiting 100ms
+2275:         114 × waiting for element to be visible, enabled and stable
+2276:             - element is not visible
+2277:           - retrying click action
+2278:             - waiting 500ms
+2279: 
+2280: 
+2281:        at workspace.ts:108
+2282: 
+2283:       106 | /** Open one of Build's older pages from the Technical details under its list. */
+2284:       107 | export async function openOlderPage(page: Page, testId: string) {
+2285:     > 108 |   await (await showOlderPages(page)).getByTestId(testId).click();
+2286:           |                                                          ^
+2287:       109 | }
+2288:       110 |
+2289:       111 | /**
+2290:         at openOlderPage (/home/runner/work/dspack-studio/dspack-studio/e2e/workspace.ts:108:58)
+2291:         at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-v1-bar.spec.ts:293:11
+2292: 
+2293:     Error Context: test-results/composer-v1-bar-V1-one-app-60e21-a-project-and-of-the-Sample-composer-experimental/error-context.md
+2294: 
+2295:   2) [composer-experimental] › e2e/composer-v2-stage.spec.ts:265:5 › V2.1: the stage and the artboard › 390 px: below a short composition, the stage reaches the bottom of the window and the page is no longer for it 
+2296: 
+2297:     Error: expect(received).toBeLessThan(expected)
+2298: 
+2299:     Expected: < 804
+2300:     Received:   1072.984375
+2301: 
+2302:       280 |       });
+2303:       281 |       // The composition is short: the stage's own box ends above the window's bottom edge, and nothing scrolls.
+2304:     > 282 |       expect(seen.bottom).toBeLessThan(height - 40);
+2305:           |                           ^
+2306:       283 |       expect(seen.scroll).toBeLessThanOrEqual(seen.window);
+2307:       284 |       const png = await page.screenshot({ clip: { x: 8, y: height - 8, width: 1, height: 1 } });
+2308:       285 |       const pixel = firstPixel(png);
+2309:         at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-v2-stage.spec.ts:282:27
+2310: 
+2311:     Error Context: test-results/composer-v2-stage-V2-1-the-9e0d3-he-page-is-no-longer-for-it-composer-experimental/error-context.md
+2312: 
+2313:   3) [composer-experimental] › e2e/composer-v4.spec.ts:63:3 › A: three places in a project › the bar has Build, Compositions and Design system; Design system's views are reached from its toolbar, Build's older pages from its Technical details, and every route resolves 
+2314: 
+2315:     Error: expect(locator).toHaveText(expected) failed
+2316: 
+2317:     Locator: getByTestId('bw-older-pages').getByRole('button')
+2318:     Timeout: 5000ms
+2319:     - Expected  - 4
+2320:     + Received  + 1
+2321: 
+2322:     - Array [
+2323:     -   "Open Preview",
+2324:     -   "Open the surface editor",
+2325:     - ]
+2326:     + Array []
+2327: 
+2328:     Call log:
+2329:       - Expect "toHaveText" with timeout 5000ms
+2330:       - waiting for getByTestId('bw-older-pages').getByRole('button')
+2331:         14 × locator resolved to 0 elements
+2332: 
+2333: 
+2334:       90 |       await buildIsOpen(page); // V6b: Build opens on its workspace; the request box is in New….
+2335:       91 |     }
+2336:     > 92 |     await expect((await showOlderPages(page)).getByRole("button")).toHaveText(["Open Preview", "Open the surface editor"]);
+2337:          |                                                                    ^
+2338:       93 |
+2339:       94 |     // Design system opens on its components; Rules and Checks are its views. V6c (criterion 8): they are in its own
+2340:       95 |     // rail, with no toolbar of views above it.
+2341:         at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-v4.spec.ts:92:68
+2342: 
+2343:     Error Context: test-results/composer-v4-A-three-places-fd975-ls-and-every-route-resolves-composer-experimental/error-context.md
+2344: 
+2345:   3 failed
+2346:     [composer-experimental] › e2e/composer-v1-bar.spec.ts:269:5 › V1: one application bar › V1.7 at 1440 px: the bar keeps its height on every destination of a project and of the Sample 
+2347:     [composer-experimental] › e2e/composer-v2-stage.spec.ts:265:5 › V2.1: the stage and the artboard › 390 px: below a short composition, the stage reaches the bottom of the window and the page is no longer for it 
+2348:     [composer-experimental] › e2e/composer-v4.spec.ts:63:3 › A: three places in a project › the bar has Build, Compositions and Design system; Design system's views are reached from its toolbar, Build's older pages from its Technical details, and every route resolves 
+2349:   5 skipped
+2350:   943 passed (22.4m)
+2351: ##[error]Process completed with exit code 1.
+2352: ##[group]Run actions/upload-artifact@v4
+2353: with:
+2354:   name: playwright-report
+2355:   path: playwright-report/
+2356:   retention-days: 7
+2357:   if-no-files-found: warn
+2358:   compression-level: 6
+2359:   overwrite: false
+2360:   include-hidden-files: false
+2361: env:
+2362:   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2363: ##[endgroup]
+2364: (node:41658) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2365: (Use `node --trace-deprecation ...` to show where the warning was created)
+2366: ##[warning]No files were found with the provided path: playwright-report/. No artifacts will be uploaded.

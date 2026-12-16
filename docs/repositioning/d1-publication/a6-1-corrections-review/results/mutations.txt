@@ -1,0 +1,43 @@
+baseline (no mutation): "94 passed (94)"
+N1 approvedToStore: the correction removed (every kept version prepended, as before)
+  detected: 6 failed | 88 passed (94)
+    × A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > writes the kept version once, byte for byte, and the newly approv
+    × A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > a fresh load afterwards reports the kept version once, and opens 
+    × A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > repeating the sequence in a later session does not grow the recor
+    × A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a record that already holds the kept ve
+    … and 2 more
+N2 approvedToStore: identity by id and version, not by content (a differing definition is taken for the kept one)
+  NOT DETECTED: 94 passed (94)
+N3 approvedToStore: kept versions never written (the inherited loss on a direct discard)
+  detected: 2 failed | 92 passed (94)
+    × A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > discarding a packaged draft straight after load, with no approval
+    × A6.1 G2, the Sample: discarding a packaged draft keeps a stored finalized version this build cannot open > the versions record keeps it when the disca
+N4 approvedToStore: copies already stored are collapsed to one (a repair)
+  detected: 1 failed | 93 passed (94)
+    × A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a record that already holds the kept ve
+N5 approvedToStore: a kept version is dropped whenever the list holds anything
+  NOT DETECTED: 94 passed (94)
+N6 registry: a read-back that throws is reported as a definite failure to write
+  detected: 1 failed | 93 passed (94)
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the write is accepted and the read-back throws: unconfirm
+N7 registry: a differing read-back is reported as success
+  detected: 4 failed | 90 passed (94)
+    × A6.1 G3: addProjectEntry reports whether the project was listed > a write that is accepted but not kept: reported as unconfirmed, not as listed (S-1: 
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer added a proj
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer overwrote th
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the store returns the same list in different bytes: uncon
+N8 registry: a differing read-back is retried with a second write
+  detected: 3 failed | 91 passed (94)
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer added a proj
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer overwrote th
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the store returns the same list in different bytes: uncon
+N9 registry: an unconfirmed write is rolled back (the list restored to what was read)
+  detected: 3 failed | 91 passed (94)
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer added a proj
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer overwrote th
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the store returns the same list in different bytes: uncon
+N10 registry: the unconfirmed reason says the project is not listed
+  detected: 3 failed | 91 passed (94)
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer added a proj
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the read-back differs because another writer overwrote th
+    × A6.1 S-1: a write the read-back cannot confirm is reported as unconfirmed, never as absent > the store returns the same list in different bytes: uncon

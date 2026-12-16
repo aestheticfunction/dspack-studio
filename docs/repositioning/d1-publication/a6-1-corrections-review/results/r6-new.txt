@@ -1,0 +1,227 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/p2
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+
+== 1. K only. A packaged draft discarded straight after load
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  unopened at load / in-memory approved: [1,0]
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","retired":["conversion-review@1"],"read":"ok","kUnchanged":true}
+
+== 2. K only. Approve, then discard; then a second approval and a second discard in the SAME session
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  approve: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  after the approval: record / in-memory approved (kept version included?): [{"elsewhere@1":"×1","conversion-review@1":"×1"},["elsewhere@1","conversion-review@1"]]
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","conversion-review@1":"×1","retired":["conversion-review@1","estimate-review@1"],"read":"ok","kUnchanged":true,"newlyApprovedUnchanged":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  second approval (a new draft of Hotel results): {"ok":true,"version":5}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  second discard: {"what":"project-setup@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","conversion-review@1":"×1","hotel-results@5":"×1","retired":["conversion-review@1","estimate-review@1","project-setup@1"],"read":"ok","kUnchanged":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  a fresh load: issues naming K / library shows the approved versions: [1,[["1:approved"],["1:approved","3:approved","4:approved","5:approved"]]]
+  a fresh load: origin of the newly approved / packaged drafts still offered: ["device",[]]
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  authority: approvals recorded this session: ["conversion-review@1 for 0.9.1","hotel-results@5 for 0.9.1"]
+
+== 3. K only. Discard, then approve, then discard (the other order)
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  approve: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"project-setup@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","estimate-review@1":"×1","retired":["conversion-review@1","estimate-review@1","project-setup@1"],"read":"ok"}
+
+== 4. K twice already stored (a record the uncorrected candidate wrote)
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  load: unopened / issues naming K: [2,2]
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard straight after load: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×2"}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  approve: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"project-setup@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×2","estimate-review@1":"×1","read":"ok"}
+
+== 5. Two DIFFERING definitions under one id and version: K (kept) and O (opened)
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  load: unopened / opened under the key / issues: [1,1,["approved version elsewhere@1 on this device was left out of the library and kept as stored"]]
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard straight after load: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×2 (2 differing)","bothUnchanged":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  approve: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"project-setup@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×2 (2 differing)","estimate-review@1":"×1","bothUnchanged":true,"read":"ok"}
+
+== 6. Two DIFFERING kept definitions under one id and version: K and K2 (neither opens)
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  approve: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×2 (2 differing)","conversion-review@1":"×1","bothUnchanged":true}
+
+== 7. The record changes behind a loaded tab (multi-tab, retained): K replaced by K2, or removed, after load
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  replaced: approve: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  replaced: discard: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  replaced: record: {"elsewhere@1":"×2 (2 differing)","conversion-review@1":"×1"}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  removed: approve: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  removed: discard: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  removed: record: {"elsewhere@1":"×1","conversion-review@1":"×1"}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  a second copy added: approve: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  a second copy added: discard: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  a second copy added: record: {"elsewhere@1":"×2","conversion-review@1":"×1"}
+
+== 8. K stored by hand in another key order and without its optional fields (not this build's serialization)
+  read: ok
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  unopened at load: same JSON as the raw bytes / as this build's own serialization of K: [false,false]
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  approve: {"what":"conversion-review@1","ok":true}
+  record after the approval: K's stored JSON is the raw bytes: false
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","conversion-review@1":"×1"}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  second approval: {"ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  second discard: {"what":"project-setup@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","conversion-review@1":"×1","hotel-results@5":"×1"}
+
+== 9. Is the record parser's output stable under its own round trip? (what the JSON comparison relies on)
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  definitions tried (half with every key order reversed) / unstable under parse(write(parse(x))): [18,0]
+  definitions whose parse is the same JSON whatever the stored key order: 0 of 9
+
+== 10. What a build that can open K reads: the Sample's record after approve and discard, read by a shadcn/ui project
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  written / K in the list: ["ok",1]
+  issues naming K: []
+  library entry for K: ["elsewhere@1:approved"]
+
+== 12. K beside a device version this build opens (F, another id): a packaged draft discarded straight after load, then approve and discard
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  load: unopened / in-memory approved: [["elsewhere"],["opened-here"]]
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard straight after load: {"what":"conversion-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","opened-here@1":"×1","bothUnchanged":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  approve: {"what":"estimate-review@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  discard: {"what":"project-setup@1","ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  record: {"elsewhere@1":"×1","opened-here@1":"×1","estimate-review@1":"×1","bothUnchanged":true}
+
+== 11. Approval, withdrawal and restoration of the version approved in the sequence (unchanged behavior)
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  after the approval: {"approvals":["conversion-review@1/0.9.1"],"withdrawn":[],"generation":0}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  withdraw: {"ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  authority: {"approvals":["conversion-review@1/0.9.1"],"withdrawn":["conversion-review@1"],"generation":1}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  restore: {"ok":true}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  authority: {"approvals":["conversion-review@1/0.9.1"],"withdrawn":[],"generation":2}
+
+stdout | r6-f1-boundary.probe.test.mts > R6: F-1's boundary
+  versions record untouched by withdrawal and restoration: {"elsewhere@1":"×1","conversion-review@1":"×1"}
+
+ ✓ r6-f1-boundary.probe.test.mts (1 test) 4148ms
+   ✓ R6: F-1's boundary  4135ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:47:18
+   Duration  4.49s (transform 608ms, setup 0ms, collect 75ms, tests 4.15s, environment 0ms, prepare 53ms)
+
+exit 0

@@ -1,0 +1,5 @@
+Production, read only (Cloudflare API; the account identifier is not recorded). Read at 2026-12-16T01:06Z.
+Worker dspack-studio-composer, its two most recent deployments:
+  deployment 00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50 created 2026-12-15T14:35:12.986175Z versions ce724afc-43b9-4232-aea2-70d40c3381de at 100%
+  deployment 3b60f0df-8f87-44b7-95b1-d4aecf054729 created 2026-12-15T00:48:05.443363Z versions a38036ec-e614-4eee-92a1-bdfeaf368e1f at 100%
+Expected: deployment 00a28c84 serving version ce724afc at 100%. Nothing was deployed, changed or written by this review.

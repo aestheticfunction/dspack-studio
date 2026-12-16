@@ -1,0 +1,95 @@
+date (UTC): 2026-12-16T00:52Z
+== remote heads now
+4055ad9bde8227445a517f566b49355b6b32ea4d	refs/heads/claude/beautiful-hamilton-si4cqr
+33c870b1a150ee4cc84468deffb7409e1c49fa65	refs/heads/claude/hopeful-planck-aq8byu
+2e8f1058e28577860e630dd525586b5612c45b41	refs/heads/claude/zen-cerf-guson4
+1f44d45da86ffbfd03ed718382764ec550b4c27b	refs/heads/main
+33c870b1a150ee4cc84468deffb7409e1c49fa65	refs/pull/193/head
+5a4caec14a1549afecc16022d11d981d10ef72aa	refs/pull/193/merge
+== PR #193
+state open; draft true; merged false; head 33c870b1a150ee4cc84468deffb7409e1c49fa65; base main 1f44d45da86ffbfd03ed718382764ec550b4c27b; commits 20; changed files 293; updated 2026-12-15T23:52:18Z
+== full SHAs
+33c870b -> 33c870b1a150ee4cc84468deffb7409e1c49fa65  docs(a6.1): corrections' exact-head CI read from its logs; evidence checksums
+0fe84d9 -> 0fe84d925a773d9e2fe363e555e568c68ad361d2  docs(a6.1): exact-head CI read from its logs, production rechecked, evidence che
+4055ad9 -> 4055ad9bde8227445a517f566b49355b6b32ea4d  docs(a6-1-review): independent acceptance review of A6.1 (TARGETED REVISIONS REQ
+c13737a -> c13737a4390d58fb40505403544e41a893cd8c87  docs(a6.1): preserve the independent A6.1 review, unedited, from 4055ad9
+b882283 -> b8822834d3f486a8c6d3a136a1e200780e633847  A6.1 F-1 and S-1: failing-first tests
+5cb1ddb -> 5cb1ddb9c3563fc48aad8a0369d148fa7f9361da  A6.1 F-1 and S-1: write a kept version once; name an unconfirmed commit
+2be2ebce -> 2be2ebce1fc96706505bcc3a3f4f88226948701d  docs(a6.1): the review's corrections recorded: F-1, S-1, S-2
+f01fb86a -> f01fb86a078e484cf16aedf54142e54ebfdd37f2  docs(a6.1): corrections: browser regressions 274 of 274, production unchanged
+2e8f105 -> 2e8f1058e28577860e630dd525586b5612c45b41  docs(a6): the architecture record's committed head, verified
+merge-base(main, revised candidate): 1f44d45da86ffbfd03ed718382764ec550b4c27b
+the previously reviewed candidate is an ancestor of the revised candidate
+== history, previously reviewed candidate .. revised candidate
+c13737a docs(a6.1): preserve the independent A6.1 review, unedited, from 4055ad9
+b882283 A6.1 F-1 and S-1: failing-first tests
+5cb1ddb A6.1 F-1 and S-1: write a kept version once; name an unconfirmed commit
+2be2ebc docs(a6.1): the review's corrections recorded: F-1, S-1, S-2
+f01fb86 docs(a6.1): corrections: browser regressions 274 of 274, production unchanged
+33c870b docs(a6.1): corrections' exact-head CI read from its logs; evidence checksums
+== files outside docs/ changed by each commit
+  c13737a: 
+  b882283: apps/composer/app/project-registry.test.ts apps/composer/experimental/workspace/a6-1-f1.test.ts 
+  5cb1ddb: apps/composer/app/project-registry.ts apps/composer/experimental/workspace/runtime.ts 
+  2be2ebc: 
+  f01fb86: 
+  33c870b: 
+== files outside docs/ changed, previously reviewed candidate .. revised candidate
+apps/composer/app/project-registry.test.ts
+apps/composer/app/project-registry.ts
+apps/composer/experimental/workspace/a6-1-f1.test.ts
+apps/composer/experimental/workspace/runtime.ts
+== files outside docs/ changed after 5cb1ddb: 0
+== the original independent review (a6-1-review)
+tree at 4055ad9:           e7560f6641a60cfb2ca78cf01c3a0d92592ae03f
+tree at c13737a:           e7560f6641a60cfb2ca78cf01c3a0d92592ae03f
+tree at revised candidate: e7560f6641a60cfb2ca78cf01c3a0d92592ae03f
+tracked files at revised candidate: 95
+4055ad9 changes outside a6-1-review, against main: 0
+checksums from a clean extract: 95 files; 94 OK, 0 not OK
+== every *-review folder: tree at the earlier commit vs tree at the revised candidate
+folders at the previously reviewed candidate: 33; differing at the revised candidate: 0
+folders at main: 32; differing at the revised candidate: 0
+== architecture record and evidence (revised candidate vs 2e8f105)
+A6-ARCHITECTURE.md changed since 2e8f105: 0 (0 = unedited)
+a6-architecture-evidence changed since 2e8f105: 0
+architecture evidence: 22 files; 21 OK, 0 not OK
+A6.1 evidence (with corrections): 41 files; 40 OK, 0 not OK
+SHA256SUMS files under docs: 25; verifying: 16
+== documents modified (not added), previously reviewed candidate .. revised candidate
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/A6.1.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	docs/repositioning/d1-publication/functional/a6-1-evidence/README.md
+M	docs/repositioning/d1-publication/functional/a6-1-evidence/SHA256SUMS
+== protected paths, main .. revised candidate (files changed)
+  packages                                                               main..revised 0   reviewed..revised 0
+  apps/authority                                                         main..revised 0   reviewed..revised 0
+  apps/agent                                                             main..revised 0   reviewed..revised 0
+  apps/web                                                               main..revised 0   reviewed..revised 0
+  apps/composer-runner                                                   main..revised 0   reviewed..revised 0
+  .github                                                                main..revised 0   reviewed..revised 0
+  pnpm-lock.yaml                                                         main..revised 0   reviewed..revised 0
+  package.json                                                           main..revised 0   reviewed..revised 0
+  apps/composer/package.json                                             main..revised 0   reviewed..revised 0
+  apps/composer/next.config.mjs                                          main..revised 0   reviewed..revised 0
+  apps/composer/scripts                                                  main..revised 0   reviewed..revised 0
+  apps/composer/app/projects.ts                                          main..revised 0   reviewed..revised 0
+  apps/composer/experimental/workspace/storage.ts                        main..revised 0   reviewed..revised 0
+  apps/composer/experimental/workspace/context.ts                        main..revised 0   reviewed..revised 0
+  apps/composer/experimental/workspace/authority.ts                      main..revised 0   reviewed..revised 0
+  apps/composer/experimental/workspace/withdrawal.ts                     main..revised 0   reviewed..revised 0
+  apps/composer/experimental/workspace/project-records.ts                main..revised 0   reviewed..revised 0
+  apps/composer/experimental/workspace/device-data.ts                    main..revised 0   reviewed..revised 0
+  apps/composer/experimental/workspace/authoring.ts                      main..revised 1   reviewed..revised 0
+  apps/composer/experimental/workspace/library.tsx                       main..revised 1   reviewed..revised 0
+  e2e/composer-v6d.spec.ts                                               main..revised 0   reviewed..revised 0
+  e2e/a2ui-version.ts                                                    main..revised 0   reviewed..revised 0
+  e2e/workspace.ts                                                       main..revised 0   reviewed..revised 0
+  e2e/composer-playground.spec.ts                                        main..revised 0   reviewed..revised 0
+  e2e/composer-v1-bar.spec.ts                                            main..revised 0   reviewed..revised 0
+  e2e/composer-v2-stage.spec.ts                                          main..revised 0   reviewed..revised 0
+  e2e/composer-v4.spec.ts                                                main..revised 0   reviewed..revised 0
+  e2e/composer-v5-drawing.spec.ts                                        main..revised 0   reviewed..revised 0
+  docs/repositioning/protocol-check                                      main..revised 0   reviewed..revised 0
+runtime identity: 56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
