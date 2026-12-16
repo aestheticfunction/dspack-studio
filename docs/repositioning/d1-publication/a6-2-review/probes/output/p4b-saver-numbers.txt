@@ -1,0 +1,13 @@
+# probe 4b: stored text holding a number that parses to Infinity, or a version beyond 2^53
+ok   | 1e400 in a scenario's data: the stored text was edited | true
+seen | 1e400 in a scenario's data: the existing reader's status for the record | ok
+ok   | 1e400 in a scenario's data: the save stops; it does not write null for it | false
+seen | 1e400 in a scenario's data: stops | content-unrepresentable
+ok   | -1e400 in a template's props: the stored text was edited | true
+seen | -1e400 in a template's props: the existing reader's status for the record | ok
+ok   | -1e400 in a template's props: the save stops; it does not write null for it | false
+seen | -1e400 in a template's props: stops | content-unrepresentable
+seen | a stored version of 2^53: the existing reader's status | ok
+ok   | a stored version of 2^53: the save stops | false
+seen | a stored version of 2^53: stops | content-unrepresentable
+## 5 held, 0 did not

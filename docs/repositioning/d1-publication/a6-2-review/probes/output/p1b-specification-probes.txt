@@ -1,0 +1,49 @@
+# probe 1b: direct specification probes of hash.ts
+ok   | whitespace and CRLF do not change S | "{\"a\":[1,2]}"
+ok   | number respelling does not change S | "[20,0.5,1000000]"
+ok   | escape respelling does not change S | "\"Review\""
+ok   | top-level key order changes S | true
+ok   | nested key order changes S | true
+ok   | array order changes S | true
+ok   | integer-like keys: ascending first, then first appearance | "{\"1\":\"a\",\"2\":\"b\",\"10\":\"c\",\"b\":0,\"01\":1}"
+ok   | duplicate member: last value at first position | "{\"a\":3,\"b\":2}"
+ok   | lone surrogate: escaped in lowercase hex | "\"\\ud83d\""
+ok   | NFC and NFD differ | true
+ok   | negative zero is 0 | "[0,0]"
+ok   | 1e400 parses to Infinity | null
+ok   | JSON.stringify alone would write null for it | "[null]"
+ok   | representable(1e400) is false | false
+ok   | serialize(1e400) throws NotRepresentable | "NotRepresentable"
+ok   | portableHash(1e400) rejects NotRepresentable | "NotRepresentable"
+ok   | representable(-1e400) is false | false
+ok   | serialize(-1e400) throws NotRepresentable | "NotRepresentable"
+ok   | portableHash(-1e400) rejects NotRepresentable | "NotRepresentable"
+ok   | representable([1e400]) is false | false
+ok   | serialize([1e400]) throws NotRepresentable | "NotRepresentable"
+ok   | portableHash([1e400]) rejects NotRepresentable | "NotRepresentable"
+ok   | representable({"a":{"b":[-1e400]}}) is false | false
+ok   | serialize({"a":{"b":[-1e400]}}) throws NotRepresentable | "NotRepresentable"
+ok   | portableHash({"a":{"b":[-1e400]}}) rejects NotRepresentable | "NotRepresentable"
+ok   | representable([2e308]) is false | false
+ok   | serialize([2e308]) throws NotRepresentable | "NotRepresentable"
+ok   | portableHash([2e308]) rejects NotRepresentable | "NotRepresentable"
+ok   | representable([1.7976931348623159e308]) is false | false
+ok   | serialize([1.7976931348623159e308]) throws NotRepresentable | "NotRepresentable"
+ok   | portableHash([1.7976931348623159e308]) rejects NotRepresentable | "NotRepresentable"
+ok   | the hash of [1e400] is never the hash of [null] | true
+ok   | representable(NaN) | false
+ok   | representable(undefined member) | false
+ok   | representable(function) | false
+ok   | representable(symbol) | false
+ok   | representable(bigint) | false
+ok   | representable(Date) | false
+ok   | representable(Map) | false
+ok   | representable(sparse array) | false
+ok   | representable(cycle) | false
+ok   | representable(class instance) | false
+ok   | representable(toJSON object) | "see-below"
+ok   | an object with a toJSON function is not representable | false
+ok   | an own __proto__ member is serialized | "{\"data\":{\"a\":1,\"__proto__\":{\"k\":true}}}"
+ok   | and changes the hash | true
+ok   | portableHash is H by the specification (node:crypto over JSON.stringify) | "6c6591d57665974ea11f962c90d96869293d537f368c817290d4e43fabbe560a"
+## 47 held, 0 did not

@@ -1,0 +1,300 @@
+49664553880	ci	pull_request	claude/hopeful-planck-aq8byu	33c870b1	completed	success	2	2026-12-15T22:34:26Z
+49658699687	ci	pull_request	claude/hopeful-planck-aq8byu	f01fb86a	completed	failure	1	2026-12-15T22:03:37Z
+49657394711	ci	pull_request	claude/hopeful-planck-aq8byu	2be2ebce	completed	success	1	2026-12-15T21:56:55Z
+49655942649	ci	pull_request	claude/hopeful-planck-aq8byu	5cb1ddb9	completed	success	1	2026-12-15T21:49:28Z
+49613225213	ci	pull_request	claude/hopeful-planck-aq8byu	0fe84d92	completed	success	1	2026-12-15T18:18:29Z
+49607570768	ci	pull_request	claude/hopeful-planck-aq8byu	b33bcec8	completed	success	1	2026-12-15T17:51:16Z
+49602072144	ci	pull_request	claude/hopeful-planck-aq8byu	f3e8b026	completed	success	1	2026-12-15T17:25:12Z
+49601876827	ci	pull_request	claude/hopeful-planck-aq8byu	a249df77	completed	success	1	2026-12-15T17:24:18Z
+49564063998	ci	push	main	1f44d45d	completed	success	1	2026-12-15T14:32:15Z
+49564061278	Running Copilot Code Review	dynamic	main	1f44d45d	completed	success	1	2026-12-15T14:32:14Z
+49539439323	ci	pull_request	claude/gallant-archimedes-shjhtg	88f686e9	completed	success	1	2026-12-15T12:25:14Z
+49532865462	ci	pull_request	claude/gallant-archimedes-shjhtg	8ac7ddd2	completed	success	1	2026-12-15T11:47:47Z
+49532327810	ci	pull_request	claude/gallant-archimedes-shjhtg	6749298a	completed	success	1	2026-12-15T11:44:39Z
+49459583717	ci	pull_request	claude/gallant-archimedes-shjhtg	3195e62f	completed	success	1	2026-12-15T04:00:48Z
+49453374772	ci	pull_request	claude/gallant-archimedes-shjhtg	286e442a	completed	success	1	2026-12-15T03:14:30Z
+49432104046	Running Copilot Code Review	dynamic	main	4e634939	completed	success	1	2026-12-15T00:46:04Z
+49432101601	ci	push	main	4e634939	completed	success	1	2026-12-15T00:46:03Z
+49403288757	ci	pull_request	claude/zealous-newton-5ctvpm	4c1f2d95	completed	success	1	2026-12-14T21:59:09Z
+49392978795	ci	pull_request	claude/zealous-newton-5ctvpm	e73a543a	completed	success	1	2026-12-14T21:07:16Z
+49341844031	ci	pull_request	claude/zealous-newton-5ctvpm	f89ab9e8	completed	success	1	2026-12-14T16:59:13Z
+49334121260	ci	pull_request	claude/zealous-newton-5ctvpm	ae8f7c42	completed	success	1	2026-12-14T16:23:37Z
+49324429821	ci	pull_request	claude/zealous-newton-5ctvpm	f8b6038d	completed	success	1	2026-12-14T15:39:09Z
+49239619966	ci	pull_request	claude/zealous-newton-5ctvpm	69b5c188	completed	success	1	2026-12-14T07:57:05Z
+49238483337	ci	pull_request	claude/zealous-newton-5ctvpm	974e3745	completed	success	1	2026-12-14T07:49:17Z
+49234030021	ci	pull_request	claude/zealous-newton-5ctvpm	1fde2d04	completed	success	1	2026-12-14T07:18:02Z
+49233963997	ci	pull_request	claude/zealous-newton-5ctvpm	6d0a7a96	completed	success	1	2026-12-14T07:17:33Z
+49216089083	ci	push	main	caae8dee	completed	success	1	2026-12-14T04:59:20Z
+49216085466	Running Copilot Code Review	dynamic	claude/confident-babbage-5so4qr	73a5b8f1	completed	success	1	2026-12-14T04:59:18Z
+49193867886	ci	pull_request	claude/confident-babbage-5so4qr	73a5b8f1	completed	success	1	2026-12-14T01:46:02Z
+49193127542	ci	pull_request	claude/confident-babbage-5so4qr	665279a1	completed	success	1	2026-12-14T01:39:17Z
+49191657550	ci	pull_request	claude/confident-babbage-5so4qr	a5276b5f	completed	success	1	2026-12-14T01:25:55Z
+49180658314	ci	pull_request	claude/confident-babbage-5so4qr	53ac5401	completed	success	1	2026-12-13T23:45:31Z
+49180360916	ci	pull_request	claude/confident-babbage-5so4qr	36ffb257	completed	success	1	2026-12-13T23:42:34Z
+49175356818	ci	pull_request	claude/confident-babbage-5so4qr	9e926da3	completed	success	1	2026-12-13T22:54:33Z
+49161982038	ci	pull_request	claude/confident-babbage-5so4qr	c9d4073f	completed	success	1	2026-12-13T20:48:55Z
+49129553154	ci	push	main	3f1bc85a	completed	success	1	2026-12-13T15:44:16Z
+49129413706	Running Copilot Code Review	dynamic	claude/loving-euler-nacx4l	b6c66521	completed	success	1	2026-12-13T15:42:54Z
+49121746858	ci	pull_request	claude/loving-euler-nacx4l	b6c66521	completed	success	1	2026-12-13T14:29:45Z
+49083282909	ci	pull_request	claude/loving-euler-nacx4l	7699d702	completed	success	1	2026-12-13T07:43:31Z
+49059567916	ci	push	main	afe90c16	completed	success	1	2026-12-13T03:03:52Z
+49044558093	ci	pull_request	claude/vibrant-shannon-v2fuf0	f2f25322	completed	success	1	2026-12-13T00:14:40Z
+49041575432	ci	pull_request	claude/vibrant-shannon-v2fuf0	762f3872	completed	failure	1	2026-12-12T23:41:58Z
+49018040007	ci	pull_request	claude/vibrant-shannon-v2fuf0	d736c066	completed	success	1	2026-12-12T19:45:14Z
+48918516011	ci	push	main	07b6cdf1	completed	success	1	2026-12-12T02:20:04Z
+48912732407	ci	pull_request	claude/vibrant-shannon-v2fuf0	ee37c166	completed	success	1	2026-12-12T01:25:48Z
+48908463408	ci	push	main	7c57bcd7	completed	success	1	2026-12-12T00:48:40Z
+48892419001	ci	pull_request	claude/vibrant-shannon-v2fuf0	7daa49f1	completed	success	1	2026-12-11T22:48:55Z
+48857924596	ci	pull_request	claude/vibrant-shannon-v2fuf0	0256a79f	completed	success	1	2026-12-11T19:24:55Z
+48822668527	ci	pull_request	claude/vibrant-shannon-v2fuf0	14af99fa	completed	success	1	2026-12-11T16:14:25Z
+48789448679	ci	push	main	e3160cfb	completed	success	1	2026-12-11T13:10:46Z
+48767502400	ci	pull_request	claude/vibrant-shannon-v2fuf0	c61a24bd	completed	success	1	2026-12-11T10:50:39Z
+48761902150	ci	pull_request	claude/vibrant-shannon-v2fuf0	deafe805	completed	failure	1	2026-12-11T10:15:29Z
+48714068132	ci	pull_request	claude/vibrant-shannon-v2fuf0	69183f47	completed	success	1	2026-12-11T04:33:01Z
+48692860678	ci	push	main	ed8c4819	completed	success	1	2026-12-11T01:46:28Z
+48665285319	ci	pull_request	claude/vibrant-shannon-v2fuf0	850db47d	completed	success	1	2026-12-10T22:43:48Z
+48654138190	ci	push	main	e256f469	completed	success	1	2026-12-10T21:41:15Z
+48638558097	ci	pull_request	claude/vibrant-shannon-v2fuf0	1d19e8fb	completed	success	1	2026-12-10T20:19:21Z
+48630725417	ci	pull_request	claude/vibrant-shannon-v2fuf0	939a5162	completed	failure	1	2026-12-10T19:39:31Z
+48602403454	ci	push	main	bbffc927	completed	success	1	2026-12-10T17:19:01Z
+48580012185	ci	pull_request	claude/vibrant-shannon-v2fuf0	2bffb237	completed	success	1	2026-12-10T15:24:57Z
+48560584167	ci	pull_request	claude/vibrant-shannon-v2fuf0	9dccf352	completed	success	1	2026-12-10T13:49:33Z
+48554525577	ci	pull_request	claude/vibrant-shannon-v2fuf0	e62025f9	completed	failure	1	2026-12-10T13:16:55Z
+48548529660	ci	pull_request	claude/vibrant-shannon-v2fuf0	a1cdb0c5	completed	failure	1	2026-12-10T12:43:20Z
+48528267375	ci	push	main	4b3d9550	completed	success	1	2026-12-10T10:45:09Z
+48458109709	ci	pull_request	claude/vibrant-shannon-v2fuf0	4b1c4a94	completed	success	1	2026-12-10T02:38:32Z
+48452514992	ci	pull_request	claude/vibrant-shannon-v2fuf0	e2deb754	completed	failure	1	2026-12-10T01:56:48Z
+48443101359	ci	push	main	28cf4cb3	completed	success	1	2026-12-10T00:49:19Z
+48401376086	ci	pull_request	claude/vibrant-shannon-v2fuf0	58842760	completed	success	1	2026-12-09T20:45:49Z
+48334898225	ci	pull_request	claude/vibrant-shannon-v2fuf0	46318631	completed	success	1	2026-12-09T15:19:47Z
+48325035238	ci	pull_request	claude/vibrant-shannon-v2fuf0	65aa276e	completed	failure	1	2026-12-09T14:32:15Z
+48284130882	ci	push	main	82a0f394	completed	success	1	2026-12-09T10:43:54Z
+48244709248	ci	pull_request	claude/vibrant-shannon-v2fuf0	efff42b4	completed	success	1	2026-12-09T06:33:42Z
+48237948475	ci	pull_request	claude/vibrant-shannon-v2fuf0	c6cfa8ba	completed	failure	1	2026-12-09T05:41:39Z
+48215179436	ci	pull_request	claude/c5c-note	0fbe4bd9	completed	success	1	2026-12-09T02:42:07Z
+48207487541	ci	push	main	f0d1754d	completed	success	1	2026-12-09T01:45:18Z
+48170342875	ci	pull_request	claude/v5-build	adca753d	completed	success	1	2026-12-08T21:53:56Z
+48164317928	ci	pull_request	claude/v5-build	f629379a	completed	failure	1	2026-12-08T21:21:48Z
+48158679224	ci	pull_request	claude/v5-build	dedc92db	completed	failure	1	2026-12-08T20:52:12Z
+48140974091	ci	push	main	e2ef6c78	completed	success	1	2026-12-08T19:20:53Z
+48135150856	ci	pull_request	claude/dialog-rendering-1796745104	b1d6686e	completed	success	1	2026-12-08T18:51:17Z
+48128793648	ci	push	main	9343c876	completed	success	1	2026-12-08T18:19:24Z
+48098902826	ci	pull_request	claude/dialog-rendering-1796745104	056a275c	completed	success	1	2026-12-08T15:52:30Z
+48089522557	ci	pull_request	claude/vibrant-shannon-v2fuf0	eb643d3b	completed	success	1	2026-12-08T15:06:50Z
+48078767800	ci	push	main	264c4353	completed	success	1	2026-12-08T14:12:56Z
+48072223178	ci	pull_request	claude/step-description	26694383	completed	success	1	2026-12-08T13:37:44Z
+48067189902	Running Copilot Code Review	dynamic	main	bc507da9	completed	success	1	2026-12-08T13:10:01Z
+48067176422	ci	push	main	bc507da9	completed	success	1	2026-12-08T13:09:56Z
+48051822375	ci	pull_request	claude/vibrant-shannon-v2fuf0	c610fff9	completed	success	1	2026-12-08T11:39:12Z
+48007851348	ci	pull_request	claude/c5c-note	ee772f4e	completed	success	1	2026-12-08T07:06:59Z
+47985878048	ci	pull_request	claude/v5-build	0f7dbdc0	completed	success	1	2026-12-08T04:21:08Z
+47981080610	ci	pull_request	claude/v5-build	184bef85	completed	failure	1	2026-12-08T03:43:51Z
+47950343679	ci	pull_request	claude/step-description	4a0f2f1b	completed	success	1	2026-12-08T00:04:23Z
+47944211907	ci	pull_request	claude/vibrant-shannon-v2fuf0	5b742741	completed	success	1	2026-12-07T23:25:24Z
+47937708284	Running Copilot Code Review	dynamic	claude/c5-native-form-controls	f8f817b4	completed	success	1	2026-12-07T22:47:06Z
+47937706563	ci	push	main	90bb0189	completed	success	1	2026-12-07T22:47:06Z
+47931980653	ci	pull_request	claude/c5-native-form-controls	f8f817b4	completed	success	1	2026-12-07T22:14:59Z
+47926195446	Running Copilot Code Review	dynamic	main	19551709	completed	success	1	2026-12-07T21:44:01Z
+47926184525	ci	push	main	19551709	completed	success	1	2026-12-07T21:43:57Z
+47919293195	ci	pull_request	claude/vibrant-shannon-v2fuf0	094d4e5a	completed	success	1	2026-12-07T21:07:42Z
+47859484360	ci	pull_request	claude/c5-native-form-controls	67ea305a	completed	success	1	2026-12-07T15:52:56Z
+47856991449	ci	pull_request	claude/c5-native-form-controls	ed82753e	completed	failure	1	2026-12-07T15:40:41Z
+47856757405	ci	pull_request	claude/c5-native-form-controls	6a211618	completed	failure	1	2026-12-07T15:39:32Z
+47841495436	ci	pull_request	claude/vibrant-shannon-v2fuf0	c4d3ba33	completed	success	1	2026-12-07T14:24:25Z
+47829995455	Running Copilot Code Review	dynamic	claude/vibrant-shannon-v2fuf0	f6f676f7	completed	success	1	2026-12-07T13:23:17Z
+47829990472	ci	push	main	f7abcea8	completed	success	2	2026-12-07T13:23:15Z
+47823922088	ci	pull_request	claude/vibrant-shannon-v2fuf0	f6f676f7	completed	success	1	2026-12-07T12:48:46Z
+47799922998	ci	push	main	9bc23926	completed	success	1	2026-12-07T10:25:04Z
+47739354264	ci	pull_request	claude/vibrant-shannon-v2fuf0	9ac312fd	completed	success	1	2026-12-07T03:00:24Z
+47736166608	ci	pull_request	claude/vibrant-shannon-v2fuf0	2a517a65	completed	failure	1	2026-12-07T02:31:19Z
+47734433048	Running Copilot Code Review	dynamic	claude/vibrant-shannon-jswb31	857bad88	completed	success	1	2026-12-07T02:16:05Z
+47731287551	ci	pull_request	claude/vibrant-shannon-jswb31	857bad88	completed	success	1	2026-12-07T01:47:24Z
+47716199953	Running Copilot Code Review	dynamic	main	c0379bfa	completed	success	1	2026-12-06T23:26:13Z
+47716196772	ci	push	main	c0379bfa	completed	success	1	2026-12-06T23:26:11Z
+47702022470	Running Copilot Code Review	dynamic	claude/vibrant-shannon-jswb31	b9a5382c	completed	success	1	2026-12-06T21:08:40Z
+47702009217	ci	pull_request	claude/vibrant-shannon-jswb31	b9a5382c	completed	failure	1	2026-12-06T21:08:32Z
+47681725837	ci	pull_request	claude/vibrant-shannon-v2fuf0	df6e3f29	completed	success	1	2026-12-06T17:52:13Z
+47647360761	Running Copilot Code Review	dynamic	main	62402e36	completed	success	1	2026-12-06T12:06:08Z
+47647357382	ci	push	main	62402e36	completed	success	1	2026-12-06T12:06:05Z
+47610566476	ci	pull_request	claude/vibrant-shannon-v2fuf0	c53edeba	completed	success	1	2026-12-06T04:55:43Z
+47607879354	ci	pull_request	claude/vibrant-shannon-v2fuf0	abb44de3	completed	failure	1	2026-12-06T04:22:16Z
+47607656026	ci	pull_request	claude/vibrant-shannon-v2fuf0	8c2ecc7d	completed	failure	1	2026-12-06T04:19:41Z
+47605487982	ci	pull_request	claude/vibrant-shannon-v2fuf0	72fd8f39	completed	failure	1	2026-12-06T03:53:20Z
+47605168711	ci	pull_request	claude/vibrant-shannon-v2fuf0	eb404ced	completed	failure	1	2026-12-06T03:49:24Z
+47604510262	ci	pull_request	claude/vibrant-shannon-v2fuf0	1a40e678	completed	failure	1	2026-12-06T03:41:11Z
+47604269756	ci	pull_request	claude/vibrant-shannon-v2fuf0	6ccfbda6	completed	failure	1	2026-12-06T03:38:14Z
+47602715532	ci	pull_request	claude/vibrant-shannon-v2fuf0	4de9d163	completed	success	1	2026-12-06T03:20:11Z
+47582799292	ci	pull_request	claude/vibrant-shannon-v2fuf0	986b290a	completed	success	1	2026-12-05T23:30:36Z
+47582731518	ci	pull_request	claude/vibrant-shannon-v2fuf0	1da8f4d3	completed	success	1	2026-12-05T23:29:56Z
+47567963636	Running Copilot Code Review	dynamic	main	c8039f6b	completed	success	1	2026-12-05T20:52:51Z
+47567959226	ci	push	main	c8039f6b	completed	success	1	2026-12-05T20:52:48Z
+47538398137	ci	pull_request	claude/vibrant-shannon-v2fuf0	32489d9f	completed	success	1	2026-12-05T15:49:18Z
+47530702661	Running Copilot Code Review	dynamic	main	3667e866	completed	success	1	2026-12-05T14:28:17Z
+47530701124	ci	push	main	3667e866	completed	success	1	2026-12-05T14:28:16Z
+47523344248	ci	pull_request	claude/vibrant-shannon-v2fuf0	63c58745	completed	success	1	2026-12-05T13:08:12Z
+47483152763	ci	pull_request	claude/vibrant-shannon-v2fuf0	edc731dd	completed	success	1	2026-12-05T05:18:32Z
+47483131406	ci	pull_request	claude/vibrant-shannon-v2fuf0	cf4c369a	completed	success	1	2026-12-05T05:18:18Z
+47479705186	ci	pull_request	claude/vibrant-shannon-v2fuf0	0c0996cf	completed	failure	1	2026-12-05T04:38:15Z
+47477030374	ci	pull_request	claude/vibrant-shannon-v2fuf0	0d4eff9c	completed	failure	1	2026-12-05T04:08:35Z
+47461696822	Running Copilot Code Review	dynamic	main	5bc4efff	completed	success	1	2026-12-05T01:29:50Z
+47461692813	ci	push	main	5bc4efff	completed	success	1	2026-12-05T01:29:47Z
+47453544929	ci	pull_request	claude/vibrant-shannon-v2fuf0	7932e2da	completed	success	1	2026-12-05T00:19:43Z
+47453509061	ci	pull_request	claude/vibrant-shannon-v2fuf0	d0142a2b	completed	success	1	2026-12-05T00:19:23Z
+47451543661	ci	pull_request	claude/vibrant-shannon-v2fuf0	811ec364	completed	success	1	2026-12-05T00:03:33Z
+47388810854	ci	pull_request	claude/vibrant-shannon-v2fuf0	e56377cc	completed	success	1	2026-12-04T17:36:27Z
+47385790235	ci	pull_request	claude/vibrant-shannon-v2fuf0	f51b74d9	completed	success	1	2026-12-04T17:19:43Z
+47377151436	ci	pull_request	claude/vibrant-shannon-v2fuf0	8440f6dd	completed	failure	1	2026-12-04T16:32:47Z
+47375363527	ci	pull_request	claude/vibrant-shannon-v2fuf0	fa31e5ea	completed	failure	1	2026-12-04T16:23:19Z
+47344435917	Running Copilot Code Review	dynamic	main	8e86b83d	completed	success	1	2026-12-04T13:30:29Z
+47344430538	ci	push	main	8e86b83d	completed	success	1	2026-12-04T13:30:28Z
+47340160974	ci	pull_request	claude/vibrant-shannon-v2fuf0	cd409947	completed	success	1	2026-12-04T13:04:16Z
+47338885098	ci	pull_request	claude/vibrant-shannon-v2fuf0	63339289	completed	success	1	2026-12-04T12:56:12Z
+47251144079	ci	pull_request	claude/vibrant-shannon-v2fuf0	aff1cdb6	completed	success	1	2026-12-04T02:23:00Z
+47241003252	ci	push	main	34872aa5	completed	success	1	2026-12-04T01:10:53Z
+47239704446	Running Copilot Code Review	dynamic	main	34872aa5	completed	success	1	2026-12-04T00:57:47Z
+47222004895	ci	pull_request	claude/vibrant-shannon-v2fuf0	cdaf31c4	completed	success	1	2026-12-03T22:53:14Z
+47217881720	ci	pull_request	claude/vibrant-shannon-v2fuf0	b70379e2	completed	success	1	2026-12-03T22:29:25Z
+47200684026	ci	pull_request	claude/vibrant-shannon-v2fuf0	f7ef2c3b	completed	success	2	2026-12-03T20:53:05Z
+47185991187	Running Copilot Code Review	dynamic	main	f3c1f2a0	completed	success	1	2026-12-03T19:31:43Z
+47185990930	ci	push	main	f3c1f2a0	completed	success	1	2026-12-03T19:31:43Z
+47160919983	ci	pull_request	claude/vibrant-shannon-v2fuf0	59af64f6	completed	success	1	2026-12-03T17:18:46Z
+46983982846	ci	pull_request	claude/vibrant-shannon-v2fuf0	c8a0186b	completed	success	1	2026-12-02T22:20:37Z
+46979439638	ci	pull_request	claude/vibrant-shannon-v2fuf0	9d2f2326	completed	success	1	2026-12-02T21:54:46Z
+46977819516	ci	pull_request	claude/vibrant-shannon-v2fuf0	45291aa5	completed	success	1	2026-12-02T21:45:43Z
+46976848941	ci	pull_request	claude/vibrant-shannon-v2fuf0	6a9dc0bb	completed	success	1	2026-12-02T21:40:24Z
+46973343648	ci	pull_request	claude/vibrant-shannon-v2fuf0	f562c1ca	completed	success	1	2026-12-02T21:20:53Z
+46969218490	ci	pull_request	claude/vibrant-shannon-v2fuf0	43e4c78e	completed	success	1	2026-12-02T20:58:22Z
+46796759129	ci	pull_request	claude/vibrant-shannon-v2fuf0	0d32422b	completed	success	1	2026-12-02T02:39:57Z
+46786382704	Running Copilot Code Review	dynamic	main	57bd911a	completed	success	1	2026-12-02T01:20:14Z
+46786373930	ci	push	main	57bd911a	completed	success	1	2026-12-02T01:20:11Z
+46764210977	ci	pull_request	claude/vibrant-shannon-v2fuf0	d3003fbe	completed	success	1	2026-12-01T22:52:14Z
+46754785519	Running Copilot Code Review	dynamic	main	b5478311	completed	success	1	2026-12-01T21:58:45Z
+46754766239	ci	push	main	b5478311	completed	success	1	2026-12-01T21:58:39Z
+46669119394	ci	pull_request	claude/vibrant-shannon-v2fuf0	8deafbfa	completed	success	1	2026-12-01T14:35:23Z
+46666718276	ci	pull_request	claude/vibrant-shannon-v2fuf0	ae0af5a4	completed	success	1	2026-12-01T14:22:54Z
+46658274639	ci	push	main	871f01b5	completed	success	1	2026-12-01T13:37:20Z
+46647965799	ci	pull_request	claude/vibrant-shannon-v2fuf0	4e7c5286	completed	success	1	2026-12-01T12:37:25Z
+46647057342	Running Copilot Code Review	dynamic	claude/vibrant-shannon-v2fuf0	ec907976	completed	success	1	2026-12-01T12:31:55Z
+46647037903	ci	pull_request	claude/vibrant-shannon-v2fuf0	ec907976	completed	success	1	2026-12-01T12:31:48Z
+46643142834	Running Copilot Code Review	dynamic	main	21fb2a2e	completed	success	1	2026-12-01T12:08:09Z
+46643128616	ci	push	main	21fb2a2e	completed	success	1	2026-12-01T12:08:03Z
+46639397683	ci	pull_request	claude/s1b-local-authority	d010d0fa	completed	success	1	2026-12-01T11:44:50Z
+46635826113	Running Copilot Code Review	dynamic	main	f8355cd9	completed	success	1	2026-12-01T11:22:38Z
+46635824031	ci	push	main	f8355cd9	completed	success	1	2026-12-01T11:22:37Z
+46559057251	ci	pull_request	claude/s1b-local-authority	c0a9dcee	completed	success	1	2026-12-01T02:10:35Z
+46559015844	ci	pull_request	claude/s1b-local-authority	7f1b35ba	completed	success	1	2026-12-01T02:10:17Z
+46543893377	ci	pull_request	claude/s1b-local-authority	19d7f70a	completed	success	1	2026-12-01T00:16:56Z
+46542572805	ci	pull_request	claude/s1b-local-authority	29d44245	completed	failure	1	2026-12-01T00:07:38Z
+46541919351	ci	pull_request	claude/s1b-local-authority	6b32c361	completed	failure	1	2026-12-01T00:03:07Z
+46541861412	ci	pull_request	claude/s1b-local-authority	749cc622	completed	failure	1	2026-12-01T00:02:42Z
+46535241348	ci	pull_request	claude/s1a-engine-portability	884a9d32	completed	success	1	2026-11-30T23:17:17Z
+46521841852	ci	pull_request	claude/s1a-engine-portability	b0d99414	completed	success	1	2026-11-30T21:55:53Z
+46515977076	ci	pull_request	claude/s1a-engine-portability	7e5a7dbd	completed	success	1	2026-11-30T21:22:03Z
+46511040215	ci	pull_request	claude/s1a-engine-portability	9669093e	completed	success	2	2026-11-30T20:54:23Z
+46508864286	ci	push	main	88660e72	completed	success	1	2026-11-30T20:41:50Z
+46505327830	Running Copilot Code Review	dynamic	claude/vibrant-shannon-v2fuf0	16898740	completed	success	1	2026-11-30T20:22:05Z
+46505302756	ci	pull_request	claude/vibrant-shannon-v2fuf0	16898740	completed	success	1	2026-11-30T20:21:57Z
+46505069816	ci	push	main	f04aec10	completed	success	1	2026-11-30T20:20:38Z
+46497411846	ci	pull_request	claude/kind-ritchie-r76guq	05d5c28a	completed	success	1	2026-11-30T19:38:18Z
+46470018929	ci	pull_request	claude/vibrant-shannon-v2fuf0	98551e92	completed	success	1	2026-11-30T17:09:03Z
+46423641549	ci	push	main	f223ac88	completed	success	1	2026-11-30T12:57:49Z
+46356080897	ci	pull_request	claude/vibrant-shannon-v2fuf0	00c908d0	completed	success	1	2026-11-30T04:53:35Z
+46356016847	ci	pull_request	claude/vibrant-shannon-v2fuf0	6a4398ee	completed	success	1	2026-11-30T04:52:57Z
+46353420440	ci	pull_request	claude/vibrant-shannon-v2fuf0	259527a2	completed	failure	1	2026-11-30T04:27:56Z
+46352628225	ci	pull_request	claude/vibrant-shannon-v2fuf0	d35e27c8	completed	success	1	2026-11-30T04:20:27Z
+46336148720	ci	pull_request	claude/vibrant-shannon-v2fuf0	ec44df42	completed	success	1	2026-11-30T01:39:11Z
+46325336188	Running Copilot Code Review	dynamic	main	0a1c1063	completed	success	1	2026-11-29T23:48:59Z
+46325330131	ci	push	main	0a1c1063	completed	success	1	2026-11-29T23:48:55Z
+46324020709	ci	pull_request	claude/vibrant-shannon-v2fuf0	1e479076	completed	success	1	2026-11-29T23:34:08Z
+46316465491	ci	pull_request	claude/vibrant-shannon-v2fuf0	f73b3cf5	completed	success	1	2026-11-29T22:12:22Z
+46300927149	ci	push	main	e91b8106	completed	success	1	2026-11-29T19:26:41Z
+46300927017	Running Copilot Code Review	dynamic	claude/persistence-closeout	d7cbf771	completed	success	1	2026-11-29T19:26:41Z
+46297176265	ci	pull_request	claude/persistence-closeout	d7cbf771	completed	success	1	2026-11-29T18:47:03Z
+46293222603	Running Copilot Code Review	dynamic	main	0495e094	completed	success	1	2026-11-29T18:05:23Z
+46293219554	ci	push	main	0495e094	completed	success	1	2026-11-29T18:05:22Z
+46287782865	ci	pull_request	claude/decision-persistence	3a370ed3	completed	success	1	2026-11-29T17:07:07Z
+46284075149	Running Copilot Code Review	dynamic	main	ca5e4ed7	completed	success	1	2026-11-29T16:27:03Z
+46284071073	ci	push	main	ca5e4ed7	completed	success	1	2026-11-29T16:27:00Z
+46278097500	ci	pull_request	claude/agent-focus-test	7e370b75	completed	success	1	2026-11-29T15:22:56Z
+46276494073	ci	push	main	c15bda1d	completed	success	1	2026-11-29T15:06:18Z
+46276490223	Running Copilot Code Review	dynamic	claude/renderer-p2a	ecd07709	completed	success	1	2026-11-29T15:06:15Z
+46272473740	ci	pull_request	claude/renderer-p2a	ecd07709	completed	success	1	2026-11-29T14:22:29Z
+46266855387	Running Copilot Code Review	dynamic	main	3cd68274	completed	success	1	2026-11-29T13:19:38Z
+46266852227	ci	push	main	3cd68274	completed	success	1	2026-11-29T13:19:36Z
+46260625065	ci	pull_request	claude/protocol-p0	6e9ec73d	completed	success	1	2026-11-29T12:07:29Z
+46259253075	ci	pull_request	claude/protocol-p0	a57acc34	completed	success	1	2026-11-29T11:50:57Z
+46255705253	Running Copilot Code Review	dynamic	main	f6147dd7	completed	success	1	2026-11-29T11:07:56Z
+46255702879	ci	push	main	f6147dd7	completed	success	1	2026-11-29T11:07:54Z
+46223575672	ci	pull_request	claude/task-planning	507ec13f	completed	success	1	2026-11-29T04:09:56Z
+46222396697	ci	pull_request	claude/task-planning	b0aa500c	completed	failure	1	2026-11-29T03:53:54Z
+46220158465	ci	pull_request	claude/task-planning	397fee4d	completed	failure	1	2026-11-29T03:23:45Z
+46217478165	ci	push	main	b7383d99	completed	success	1	2026-11-29T02:48:21Z
+46214421527	ci	pull_request	claude/interactive-playground	405b974f	completed	success	1	2026-11-29T02:08:56Z
+46214199985	ci	pull_request	claude/interactive-playground	d6bb89d0	completed	failure	1	2026-11-29T02:06:04Z
+46163764429	ci	pull_request	claude/interactive-playground	adc40bf3	completed	success	1	2026-11-28T16:10:59Z
+46158664289	ci	push	main	e323aaad	completed	success	1	2026-11-28T15:12:48Z
+46154841467	ci	pull_request	claude/agent-discovery	22ad1714	completed	success	1	2026-11-28T14:28:35Z
+46154814311	ci	push	main	aae6fdcc	completed	success	1	2026-11-28T14:28:15Z
+46153552031	ci	pull_request	claude/authorization-safeguards	4c10136a	completed	success	1	2026-11-28T14:13:29Z
+46153028139	ci	pull_request	claude/authorization-safeguards	158e2a12	completed	success	1	2026-11-28T14:07:27Z
+46153013597	ci	push	main	af05c8b5	completed	success	1	2026-11-28T14:07:17Z
+46152270391	ci	pull_request	claude/authorization-safeguards	457e5bcb	completed	success	1	2026-11-28T13:58:44Z
+46151302659	ci	pull_request	claude/refinement-test-sync	f7d1dbed	completed	success	1	2026-11-28T13:46:46Z
+46151281542	ci	push	main	b44ad823	completed	success	1	2026-11-28T13:46:30Z
+46147440545	ci	pull_request	claude/authorization-safeguards	ae8a7afa	completed	success	1	2026-11-28T13:00:35Z
+46147423633	ci	pull_request	claude/transition-intent	d66b1cac	completed	success	1	2026-11-28T13:00:25Z
+46147383430	ci	push	main	12243521	completed	success	1	2026-11-28T13:00:00Z
+46146382349	ci	pull_request	claude/block-promotion	fcd0f50e	completed	success	1	2026-11-28T12:47:20Z
+46146348305	ci	push	main	be367ba1	completed	success	1	2026-11-28T12:46:55Z
+46145286491	ci	pull_request	claude/state-authoring	9800cf26	completed	success	1	2026-11-28T12:33:56Z
+46145276442	ci	push	main	6060a1cf	completed	success	1	2026-11-28T12:33:47Z
+46143103886	ci	pull_request	claude/fork-test-sync	004a79ce	completed	success	2	2026-11-28T12:07:31Z
+46108005893	ci	pull_request	claude/block-promotion	112d1df0	completed	success	1	2026-11-28T04:32:14Z
+46105309976	ci	pull_request	claude/state-authoring	61ee10ef	completed	success	1	2026-11-28T03:58:01Z
+46103914360	ci	push	main	384fd113	completed	success	1	2026-11-28T03:39:41Z
+46102785601	ci	pull_request	claude/fork-test-sync	c491ad14	completed	success	1	2026-11-28T03:25:33Z
+46102305062	ci	pull_request	claude/authoring-refinement	f5ff77c3	completed	success	2	2026-11-28T03:19:36Z
+46102291540	ci	push	main	45962fa4	completed	success	1	2026-11-28T03:19:25Z
+46100577416	ci	pull_request	claude/authoring-refinement	792e92f8	completed	success	1	2026-11-28T02:58:02Z
+46099190539	ci	pull_request	claude/authoring-refinement	e59310a4	completed	failure	1	2026-11-28T02:40:02Z
+46097769289	ci	pull_request	claude/settings-contrast	80e3b54d	completed	success	1	2026-11-28T02:22:43Z
+46093665458	ci	push	main	5326a212	completed	failure	2	2026-11-28T01:33:05Z
+46092735983	ci	pull_request	claude/template-editing	1180f400	completed	success	1	2026-11-28T01:21:57Z
+46091903166	ci	push	main	1f1666dd	completed	success	1	2026-11-28T01:12:14Z
+46090656322	ci	pull_request	claude/approval-withdrawal	83af3651	completed	success	1	2026-11-28T00:57:45Z
+46051023784	ci	pull_request	claude/template-editing	ea9175ba	completed	success	1	2026-11-27T18:38:50Z
+46047638988	ci	pull_request	claude/approval-withdrawal	8253c453	completed	success	1	2026-11-27T18:12:01Z
+46044423925	ci	push	main	7927694f	completed	success	1	2026-11-27T17:46:19Z
+46008422018	ci	pull_request	claude/interaction-authoring	d298ffeb	completed	success	1	2026-11-27T13:35:25Z
+46006032536	ci	pull_request	claude/interaction-authoring	392d0f49	completed	failure	1	2026-11-27T13:18:52Z
+45992481910	ci	push	main	c40c83e7	completed	success	1	2026-11-27T11:41:05Z
+45990515959	ci	pull_request	claude/workspace-appearance	29d9146c	completed	success	1	2026-11-27T11:26:37Z
+45943294629	ci	pull_request	claude/workspace-appearance	74b17e45	completed	success	1	2026-11-27T05:01:22Z
+45938877252	ci	push	main	f918977a	completed	success	1	2026-11-27T04:15:28Z
+45935934267	ci	pull_request	claude/m1-authoring	bd05ad34	completed	success	1	2026-11-27T03:44:43Z
+45932612097	ci	push	main	4e5c678b	completed	success	1	2026-11-27T03:10:32Z
+45930587015	ci	pull_request	claude/d0-designer-first	a4cc0597	completed	success	1	2026-11-27T02:49:30Z
+45928819774	ci	pull_request	claude/d0-designer-first	bc76c557	completed	failure	1	2026-11-27T02:31:20Z
+45852606488	ci	pull_request	claude/d0-designer-first	b7f4df66	completed	success	1	2026-11-26T15:47:45Z
+45846387545	ci	push	main	5acaef11	completed	success	1	2026-11-26T15:10:24Z
+45844733092	ci	pull_request	claude/m1-composition-library	35ff18fe	completed	success	1	2026-11-26T15:00:45Z
+45842794834	ci	push	main	4cff5cbb	completed	success	1	2026-11-26T14:49:02Z
+45835879294	ci	pull_request	claude/m1-composition-library	c27ea3a4	completed	success	1	2026-11-26T14:07:45Z
+45835690030	ci	pull_request	claude/m1-composition-library	9277f629	completed	success	1	2026-11-26T14:06:36Z
+45834411494	ci	push	main	3c1fa8b1	completed	success	1	2026-11-26T13:58:55Z
+45834106218	ci	pull_request	claude/astryx-list-semantics	a79042fe	completed	success	1	2026-11-26T13:57:01Z
+45832793930	ci	pull_request	claude/m1-workspace-foundations	ec487e5d	completed	success	1	2026-11-26T13:48:52Z
+45830446230	ci	push	main	b2b63620	completed	success	1	2026-11-26T13:34:25Z
+45815295032	ci	pull_request	claude/m1-composition-library	4f4de16c	completed	success	1	2026-11-26T11:58:09Z
+45815263739	ci	pull_request	claude/m1-workspace-foundations	cdbbae74	completed	success	1	2026-11-26T11:57:56Z
+45814277509	ci	pull_request	claude/d1-selectable-card-label	09242435	completed	success	2	2026-11-26T11:51:13Z
+45809740809	ci	push	main	4487794c	completed	success	1	2026-11-26T11:20:45Z
+45753433461	ci	pull_request	claude/r1a-host-hardening	d5b5aa15	completed	success	1	2026-11-26T04:09:44Z
+45753097021	ci	pull_request	claude/r1a-host-hardening	c17d1f3f	completed	failure	1	2026-11-26T04:06:35Z
+45749723152	ci	push	main	939cdb5f	completed	success	1	2026-11-26T03:33:54Z
+45748406060	ci	pull_request	claude/m1-r1a	25f7e53d	completed	success	1	2026-11-26T03:21:38Z
+45747121375	ci	push	main	b2e67aee	completed	success	1	2026-11-26T03:09:46Z
+45745595488	ci	pull_request	claude/m1-r1a	35feec04	completed	success	1	2026-11-26T02:55:27Z
+45744844875	ci	pull_request	claude/hosted-ai-fail-closed	356e8b6e	completed	success	1	2026-11-26T02:48:25Z
+45741462091	ci	pull_request	claude/m1-r1a	d76b2510	completed	success	1	2026-11-26T02:17:49Z
+45740665124	ci	push	main	1b3b08e3	completed	success	1	2026-11-26T02:10:42Z

@@ -1,0 +1,252 @@
+# scratch mutations against 22996f4ed64814e23bec20a39cab38fc99531ede (a scratch worktree; the candidate branch is not touched)
+baseline, unmutated: candidate's eight files exit 0 (0 failed); reviewer's probes exit 0 (0 failed)
+
+M1a [item-hash coverage] hash.ts: the item hash no longer covers `finalized`
+  candidate's tests: KILLED (42 tests failed)
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn-pre-f2.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's
+  reviewer's probes: KILLED (10 probes failed)
+    × review-probes/p1-hash-crosscheck.test.ts > probe 1: hash.ts against the independent serializer > the item manifest: exactly five keys in order, values as held, absent provenance as null
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+
+M1b [item-hash coverage] hash.ts: the item hash no longer covers promotion provenance
+  candidate's tests: KILLED (75 tests failed)
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > astryx (architecture's complete file): each contentHash and itemHash reproduces, by both implementations
+  reviewer's probes: KILLED (8 probes failed)
+    × review-probes/p1-hash-crosscheck.test.ts > probe 1: hash.ts against the independent serializer > the item manifest: exactly five keys in order, values as held, absent provenance as null
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+
+M1c [item-hash coverage] hash.ts: the item hash no longer covers conversion provenance
+  candidate's tests: KILLED (38 tests failed)
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-hash.test.ts > A6.2 F30: every hash in the committed fixtures > astryx (architecture's complete file): each contentHash and itemHash reproduces, by both implementations
+  reviewer's probes: KILLED (8 probes failed)
+    × review-probes/p1-hash-crosscheck.test.ts > probe 1: hash.ts against the independent serializer > the item manifest: exactly five keys in order, values as held, absent provenance as null
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+
+M1d [item-hash coverage] hash.ts: the item hash no longer covers the content hashes
+  candidate's tests: KILLED (94 tests failed)
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn-pre-f2.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's
+  reviewer's probes: KILLED (11 probes failed)
+    × review-probes/p1-hash-crosscheck.test.ts > probe 1: hash.ts against the independent serializer > the item manifest: exactly five keys in order, values as held, absent provenance as null
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+
+M1e [non-finite numbers] hash.ts: a non-finite number is serialized (as null) instead of refused
+  candidate's tests: KILLED (3 tests failed)
+    × experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > NaN, undefined, functions, symbols, bigints and objects that are not plain 
+    × experimental/portability/a6-2-hash.test.ts > A6.2-D2 qualification: a value serialization cannot write back faithfully is refused, never written as null > an overflowing number (1e400, -1e400) parses to an infinity: not representa
+    × experimental/portability/a6-2-saver.test.ts > A6.2-D2 and D5: content that cannot be faithfully written stops the save > a stored definition holding 1e400 (an infinity once read): content-unrepresentable, naming it
+  reviewer's probes: KILLED (2 probes failed)
+    × review-probes/p1-hash-crosscheck.test.ts > probe 1: hash.ts against the independent serializer > every adversarial case: the same string and hash, or refused by both
+    × review-probes/p1-hash-crosscheck.test.ts > probe 1: hash.ts against the independent serializer > specification probes: what S does with each stated case
+
+M2a [finalization handling] validate.ts: every version is read as a draft
+  candidate's tests: KILLED (12 tests failed)
+    × experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > a definition altered and both hashes recomputed: accepted, planned with the altered cont
+    × experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > the draft's number added to finalized and the item hash recomputed: the draft arrives fi
+    × experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D2: what is planned is the record parser's reading, as storage would hold it > an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, 
+  reviewer's probes: KILLED (5 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > fabricated approval and authority records never enter the planned records
+    × review-probes/p3-parser-normalization.test.ts > probe 3: parsing between the hash and the plan > C: no saver-written definition is changed by planning it (a wide corpus of real definitions)
+
+M2b [finalization handling] plan.ts: finalized versions are planned into the drafts record
+  candidate's tests: KILLED (11 tests failed)
+    × experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > a definition altered and both hashes recomputed: accepted, planned with the altered cont
+    × experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D1 limitation: an unsigned file; anyone who edits it can recompute its hashes > the draft's number added to finalized and the item hash recomputed: the draft arrives fi
+    × experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D2: what is planned is the record parser's reading, as storage would hold it > an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, 
+  reviewer's probes: KILLED (6 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > fabricated approval and authority records never enter the planned records
+    × review-probes/p3-parser-normalization.test.ts > probe 3: parsing between the hash and the plan > B: every planned record stored through the real writers and read back
+
+M2c [finalization handling] validate.ts: two drafts of one composition are accepted
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F8, F9: composition-level refusals (section 8.2); the others are unaffected > hashes recomputed, two drafts: more-than-one-draft
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+
+M3a [duplicate item winner selection] validate.ts: the first of duplicate items wins instead of all being refused
+  candidate's tests: KILLED (3 tests failed)
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > a duplicate whose copy is otherwise malformed is still a duplicate, decided before any hash
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > three, one of them altered and re-hashed so it alone validates: all three refused
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > two items with one id: both refused; nothing is chosen
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 duplicates: every item sharing an id is refused, whichever is valid, before anything is read of them
+
+M3b [duplicate item winner selection] validate.ts: a pair of duplicates is not refused (both are planned)
+  candidate's tests: KILLED (2 tests failed)
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > a duplicate whose copy is otherwise malformed is still a duplicate, decided before any hash
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F9: duplicate identities, decided first, refuse every item that shares one > two items with one id: both refused; nothing is chosen
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 duplicates: every item sharing an id is refused, whichever is valid, before anything is read of them
+
+M4a [dropped unopenable definitions] plan.ts: a version that does not open here is left out of the planned records
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F10, F25: a definition this build cannot open is planned, kept, never shown as usable > shadcn/ui content under an Astryx binding: every version planned, opens false, identity n
+  reviewer's probes: KILLED (3 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+    × review-probes/p3-parser-normalization.test.ts > probe 3: parsing between the hash and the plan > A: hand-made definitions: what is hashed against what is planned
+    × review-probes/p6-history-limits-releases.test.ts > probe 6 > C: the genuine pre-F2 and post-F2 shadcn/ui releases, in both receiving directions
+
+M4b [dropped unopenable definitions] plan.ts: an unopenable version is given a runtime identity
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F10, F25: a definition this build cannot open is planned, kept, never shown as usable > shadcn/ui content under an Astryx binding: every version planned, opens false, identity n
+  reviewer's probes: KILLED (2 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.3 version and provenance entries
+    × review-probes/p6-history-limits-releases.test.ts > probe 6 > C: the genuine pre-F2 and post-F2 shadcn/ui releases, in both receiving directions
+
+M5a [conflicting definition selection] save.ts: differing definitions under one key: the first is silently kept
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > differing definitions under one key stop the save, naming the composition and version; no winner is chosen
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > A: the disposition of every stored state the brief names
+
+M5b [conflicting definition selection] save.ts: differing definitions under one key: the last is silently kept
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > differing definitions under one key stop the save, naming the composition and version; no winner is chosen
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > A: the disposition of every stored state the brief names
+
+M6a [malformed promotion entry acceptance] validate.ts: a malformed promotion entry is dropped and the composition accepted without it
+  candidate's tests: KILLED (10 tests failed)
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F13, F15, F34: provenance at planning > F15: a malformed promotion entry refuses the whole composition, finalized versions included: nothing arrives outside its gate
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a malformed promotion entry with finalized versions: the whole composition, finalized versions included, is refused
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with a present null, hashes recomputed: promotion-malformed, refusing the whole composition
+  reviewer's probes: KILLED (2 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > fabricated approval and authority records never enter the planned records
+
+M6b [malformed promotion entry acceptance] validate.ts: an unsafe or fractional promotion version is accepted
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-validate.test.ts > A6.2 F15, F23: promotion and conversion provenance > a promotion entry with a version beyond 2^53, hashes recomputed: promotion-malformed, refusing the whole composition
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+
+M6c [malformed promotion entry acceptance] save.ts: the saver writes a promotion entry the format cannot hold
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2-D2 and D5: content that cannot be faithfully written stops the save > a stored promotion the format cannot hold (a version beyond 2^53; another design system): promotion-unreprese
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > A: the disposition of every stored state the brief names
+
+M7a [forbidden record reads] save.ts: the saver reads a fifth record (approvals)
+  candidate's tests: KILLED (3 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F16 (astryx): with every forbidden record present, the keys read are exactly the project's four
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F16 (shadcn): with every forbidden record present, the keys read are exactly the project's four
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F16 negative control: a reader that also opens the approvals record is caught by the same check
+  reviewer's probes: KILLED (2 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > A: the disposition of every stored state the brief names
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > C: structural privacy: what is read and what can reach the section (both worlds, the reviewer's sentinels)
+
+M7b [forbidden record reads] save.ts: the saver copies retired packaged-draft state out of the versions record (into a module-level list returned as a note)
+  candidate's tests: KILLED (8 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F25: definitions this build cannot open are saved like any other > a shadcn/ui finalized version and draft stored in an Astryx project are saved, with the openable one beside them
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > a draft copy an approval left behind (the same content) is written as the finalized version, with a note
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F26: duplicates and conflicts; the stored records are never changed > identical duplicate drafts are written once, with a note
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > C: structural privacy: what is read and what can reach the section (both worlds, the reviewer's sentinels)
+
+M7c [forbidden record reads] save.ts: the saver writes the device's project id into conversion provenance
+  candidate's tests: KILLED (18 tests failed)
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-fixtures.test.ts > A6.2: the committed fixtures > fixtures/shadcn.compositions-section.json is the saver's output, byte for byte, and the architecture's
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F16, F17, F28: the saver reads four records and nothing else (structural privacy) > F16 (astryx): with every forbidden record present, the keys read are exactly the project's four
+  reviewer's probes: KILLED (16 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.1 file level: the shared parser's refusal, in its words; nothing planned
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.1 section level: the section refused, the project planned unbound with its journeys
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > 8.2 composition level: that item refused by name, every other planned
+
+M8a [silent optional metadata loss] save.ts: unreadable conversions are left out without a qualification
+  candidate's tests: KILLED (3 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > conversions naming another project: a qualified save, without conversion provenance, the qualification stated
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > conversions not JSON: a qualified save, without conversion provenance, the qualification stated
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > conversions of another envelope version: a qualified save, without conversion provenance, the qualification stated
+  reviewer's probes: KILLED (2 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > A: the disposition of every stored state the brief names
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > E: determinism, history in the section, and the save qualifications
+
+M8b [silent optional metadata loss] save.ts: incomplete history is written without a qualification
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F29, A6.2-D6: the last self-check, and history in the section > history: previousBases written when there are any, the flag only when set, with a qualification
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > E: determinism, history in the section, and the save qualifications
+
+M8c [silent optional metadata loss] save.ts: the incompleteness flag is not written
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F29, A6.2-D6: the last self-check, and history in the section > history: previousBases written when there are any, the flag only when set, with a qualification
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > E: determinism, history in the section, and the save qualifications
+
+M8d [unreadable authored content] save.ts: an unreadable promotions record no longer stops the save
+  candidate's tests: KILLED (3 tests failed)
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > promotions not JSON (reads malformed): the save stops, naming the record
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > promotions of another envelope version (reads incompatible): the save stops, naming the record
+    × experimental/portability/a6-2-saver.test.ts > A6.2 F27: unreadable records > storage that cannot be read at all: every authored record named
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > A: the disposition of every stored state the brief names
+
+M9a [release-history truncation] history.ts: truncation keeps the latest eight and loses the earliest recorded digest
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > the limit: eight entries; beyond it the first and the latest seven are kept, and the flag is set
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p6-history-limits-releases.test.ts > probe 6 > A: release history, sequence by sequence
+
+M9b [release-history truncation] history.ts: truncation does not set the flag
+  candidate's tests: KILLED (1 tests failed)
+    × experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > the limit: eight entries; beyond it the first and the latest seven are kept, and the flag is set
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p6-history-limits-releases.test.ts > probe 6 > A: release history, sequence by sequence
+
+M9c [release-history truncation] history.ts: repeats are not collapsed
+  candidate's tests: KILLED (2 tests failed)
+    × experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > A → B → A → B → A: returning to an earlier digest manufactures no new occurrence
+    × experimental/portability/a6-2-history.test.ts > A6.2 F33: release history (the worked sequences of A6.2-D6) > repeats already in a restored history are collapsed; the saving digest may itself be an earlier entry
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p6-history-limits-releases.test.ts > probe 6 > A: release history, sequence by sequence
+
+M10a [planner side effects] plan.ts: the planner writes to localStorage
+  candidate's tests: KILLED (2 tests failed)
+    × experimental/portability/a6-2-isolation.test.ts > A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > no module's code names checkVersion, the authority, withdrawal, approval writ
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F31: planning has no side effect > touches no browser storage, database or network; writes no check evidence; its state is "planned"
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p5-planner-side-effects.test.ts > probe 5: the planner's side-effect boundary > the default receiving environment and the planner touch nothing; and the traps do detect
+
+M10b [planner side effects] plan.ts: the planner mints a project id
+  candidate's tests: KILLED (2 tests failed)
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > F13, F15: provenance planned as stored; no planned entry names a project; no project
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F31: planning has no side effect > the plan is the same each time, and planning twice changes nothing it was given
+  reviewer's probes: KILLED (3 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > fabricated approval and authority records never enter the planned records
+    × review-probes/p5-planner-side-effects.test.ts > probe 5: the planner's side-effect boundary > the default receiving environment and the planner touch nothing; and the traps do detect
+    × review-probes/p6-history-limits-releases.test.ts > probe 6 > D: existing project content is carried for A6.3 as the existing import reads it
+
+M10c [planner side effects] plan.ts: the report's state says restored
+  candidate's tests: KILLED (3 tests failed)
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > astryx: accepted, bound, nothing refused; each version's runtime identity is the sav
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > shadcn: accepted, bound, nothing refused; each version's runtime identity is the sav
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F31: planning has no side effect > touches no browser storage, database or network; writes no check evidence; its state is "planned"
+  reviewer's probes: KILLED (4 probes failed)
+    × review-probes/p2-disposition-matrix.test.ts > probe 2: the disposition matrix (section 8) > fabricated approval and authority records never enter the planned records
+    × review-probes/p4-saver.test.ts > probe 4: the saver through the real scoped reader > C: structural privacy: what is read and what can reach the section (both worlds, the reviewer's sentinels)
+    × review-probes/p5-planner-side-effects.test.ts > probe 5: the planner's side-effect boundary > the default receiving environment and the planner touch nothing; and the traps do detect
+
+M10d [planner side effects] env.ts: the default receiving environment reads the approvals record from localStorage
+  candidate's tests: KILLED (2 tests failed)
+    × experimental/portability/a6-2-isolation.test.ts > A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > no module's code names checkVersion, the authority, withdrawal, approval writ
+    × experimental/portability/a6-2-planner.test.ts > A6.2 F31: planning has no side effect > touches no browser storage, database or network; writes no check evidence; its state is "planned"
+  reviewer's probes: KILLED (1 probes failed)
+    × review-probes/p5-planner-side-effects.test.ts > probe 5: the planner's side-effect boundary > the default receiving environment and the planner touch nothing; and the traps do detect
+
+scratch worktree after every mutation was reverted: clean
+candidate's eight files, unmutated, after the run: exit 0
+## 31 mutations; candidate's own tests killed 31, survived 0; reviewer's probes killed 31

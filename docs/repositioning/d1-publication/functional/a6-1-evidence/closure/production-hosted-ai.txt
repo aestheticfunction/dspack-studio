@@ -1,0 +1,12 @@
+# A6.1 closure: hosted AI, as configured and as served
+Run at 2026-12-16T02:00Z, after deployment 02187a2f was serving: node apps/composer/scripts/verify-hosted-ai-off.mjs (unmodified), with
+NODE_USE_ENV_PROXY=1 so Node's fetch uses this session's proxy, and a dummy CLOUDFLARE_API_TOKEN that the proxy replaces.
+
+ok   active (100%) 095857fd-06f3-411c-b9b1-7842ee16b8c4: HOSTED_AI "off"
+ok   latest upload 095857fd-06f3-411c-b9b1-7842ee16b8c4 is the active version
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.
+exit 0
+
+The repository's production-hosted-ai-off job on main is recorded in main-ci.txt.

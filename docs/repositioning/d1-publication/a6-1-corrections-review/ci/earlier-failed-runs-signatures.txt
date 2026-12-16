@@ -1,0 +1,103 @@
+== 45753097021 claude/r1a-host-hardening	2026-11-26T04:06:35Z	final=failure/att1 pw-failures=0 other-failure-lines=3
+
+== 45814277509 claude/d1-selectable-card-label	2026-11-26T11:51:13Z	final=success/att2 pw-failures=1 other-failure-lines=0
+[composer-agent] › e2e/composer-agent.spec.ts:232:1 › decisions are operable by keyboard, and focus is nev
+== 45928819774 claude/d0-designer-first	2026-11-27T02:31:20Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-library.spec.ts:331:3 › D0.1: the independent audit's corrections �
+== 46006032536 claude/interaction-authoring	2026-11-27T13:18:52Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-library.spec.ts:337:3 › D0.1: the independent audit's corrections �
+== 46093665458 main	2026-11-28T01:33:05Z	final=failure/att2 pw-failures=2 other-failure-lines=0
+[studio] › e2e/fork.spec.ts:37:1 › forking creates a labeled new run and never mutates the original 
+[studio] › e2e/generated.spec.ts:43:1 › generated booking: pipeline -> enhancement -> semantic resolution 
+== 46099190539 claude/authoring-refinement	2026-11-28T02:40:02Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-library.spec.ts:337:3 › D0.1: the independent audit's corrections �
+== 46102305062 claude/authoring-refinement	2026-11-28T03:19:36Z	final=success/att2 pw-failures=1 other-failure-lines=0
+[studio] › e2e/fork.spec.ts:37:1 › forking creates a labeled new run and never mutates the original 
+== 46143103886 claude/fork-test-sync	2026-11-28T12:07:31Z	final=success/att2 pw-failures=1 other-failure-lines=0
+[composer-agent] › e2e/composer-build.spec.ts:390:1 › two consecutive refinements each use the immediately
+== 46214199985 claude/interactive-playground	2026-11-29T02:06:04Z	final=failure/att1 pw-failures=0 other-failure-lines=3
+
+== 46220158465 claude/task-planning	2026-11-29T03:23:45Z	final=failure/att1 pw-failures=85 other-failure-lines=0
+[composer-experimental] › e2e/composer-authoring.spec.ts:116:3 › A2: edit a draft › name and summary are
+[composer-experimental] › e2e/composer-authoring.spec.ts:138:3 › A2: edit a draft › declared parameters 
+[composer-experimental] › e2e/composer-authoring.spec.ts:154:3 › A2: edit a draft › examples are added, 
+[composer-experimental] › e2e/composer-authoring.spec.ts:182:3 › A2: edit a draft › invalid data is said
+[composer-experimental] › e2e/composer-authoring.spec.ts:199:3 › A2: edit a draft › an expected refusal 
+[composer-experimental] › e2e/composer-authoring.spec.ts:220:3 › A3 and A4: checks and approval › an une
+== 46222396697 claude/task-planning	2026-11-29T03:53:54Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-playground.spec.ts:397:3 › Interactive Playground › simulated out
+== 46353420440 claude/vibrant-shannon-v2fuf0	2026-11-30T04:27:56Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[studio] › e2e/generated.spec.ts:43:1 › generated booking: pipeline -> enhancement -> semantic resolution 
+== 46511040215 claude/s1a-engine-portability	2026-11-30T20:54:23Z	final=success/att2 pw-failures=1 other-failure-lines=0
+[studio] › e2e/generated.spec.ts:43:1 › generated booking: pipeline -> enhancement -> semantic resolution 
+== 46541861412 claude/s1b-local-authority	2026-12-01T00:02:42Z	final=failure/att1 pw-failures=0 other-failure-lines=3
+
+== 46541919351 claude/s1b-local-authority	2026-12-01T00:03:07Z	final=failure/att1 pw-failures=0 other-failure-lines=3
+
+== 46542572805 claude/s1b-local-authority	2026-12-01T00:07:38Z	final=failure/att1 pw-failures=0 other-failure-lines=3
+
+== 47200684026 claude/vibrant-shannon-v2fuf0	2026-12-03T20:53:05Z	final=success/att2 pw-failures=0 other-failure-lines=3
+
+== 47375363527 claude/vibrant-shannon-v2fuf0	2026-12-04T16:23:19Z	final=failure/att1 pw-failures=2 other-failure-lines=0
+[composer-experimental-a2ui-1.0] › e2e/composer-library.spec.ts:295:3 › D0: designer-first › layout at 3
+[composer-experimental] › e2e/composer-p2b.spec.ts:291:5 › the seven governed cases, 0.9.1 and 1.0 › at 
+== 47377151436 claude/vibrant-shannon-v2fuf0	2026-12-04T16:32:47Z	final=failure/att1 pw-failures=2 other-failure-lines=0
+[composer-experimental-a2ui-1.0] › e2e/composer-library.spec.ts:301:3 › D0: designer-first › layout at 3
+[composer-experimental] › e2e/composer-p2b.spec.ts:291:5 › the seven governed cases, 0.9.1 and 1.0 › at 
+== 47477030374 claude/vibrant-shannon-v2fuf0	2026-12-05T04:08:35Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-local] › e2e/composer-local.spec.ts:523:3 › AC15 and AC24 at 390: the person is in the scope lab
+== 47479705186 claude/vibrant-shannon-v2fuf0	2026-12-05T04:38:15Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-local] › e2e/composer-local.spec.ts:523:3 › AC15 and AC24 at 390: the person is in the scope lab
+== 47604269756 claude/vibrant-shannon-v2fuf0	2026-12-06T03:38:14Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-promotion.spec.ts:57:3 › block promotion › walkthrough on Account
+== 47604510262 claude/vibrant-shannon-v2fuf0	2026-12-06T03:41:11Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-promotion.spec.ts:57:3 › block promotion › walkthrough on Account
+== 47605168711 claude/vibrant-shannon-v2fuf0	2026-12-06T03:49:24Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-promotion.spec.ts:57:3 › block promotion › walkthrough on Account
+== 47605487982 claude/vibrant-shannon-v2fuf0	2026-12-06T03:53:20Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-promotion.spec.ts:57:3 › block promotion › walkthrough on Account
+== 47607656026 claude/vibrant-shannon-v2fuf0	2026-12-06T04:19:41Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-promotion.spec.ts:57:3 › block promotion › walkthrough on Account
+== 47607879354 claude/vibrant-shannon-v2fuf0	2026-12-06T04:22:16Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-promotion.spec.ts:57:3 › block promotion › walkthrough on Account
+== 47702009217 claude/vibrant-shannon-jswb31	2026-12-06T21:08:32Z	final=failure/att1 pw-failures=0 other-failure-lines=2
+
+== 47736166608 claude/vibrant-shannon-v2fuf0	2026-12-07T02:31:19Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-v4.spec.ts:282:3 › C: Build's first run › a screen starter runs t
+== 47829990472 main	2026-12-07T13:23:15Z	final=success/att2 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-v40.spec.ts:124:3 › C2: one short draft status, and approvals keep 
+== 47856757405 claude/c5-native-form-controls	2026-12-07T15:39:32Z	final=failure/att1 pw-failures=0 other-failure-lines=3
+
+== 47856991449 claude/c5-native-form-controls	2026-12-07T15:40:41Z	final=failure/att1 pw-failures=0 other-failure-lines=3
+
+== 47981080610 claude/v5-build	2026-12-08T03:43:51Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:60:1 › on Build's first visit to a sh
+== 48158679224 claude/v5-build	2026-12-08T20:52:12Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-layer-order-workspace.spec.ts:81:1 › on Build's first visit to a sh
+== 48164317928 claude/v5-build	2026-12-08T21:21:48Z	final=failure/att1 pw-failures=2 other-failure-lines=0
+[composer-experimental] › e2e/composer-v5-journeys.spec.ts:1188:3 › The V5 review's integration checks: th
+[composer-experimental] › e2e/composer-v5-journeys.spec.ts:965:3 › The V5 review, condition V3: honest art
+== 48237948475 claude/vibrant-shannon-v2fuf0	2026-12-09T05:41:39Z	final=failure/att1 pw-failures=2 other-failure-lines=0
+[composer-experimental] › e2e/composer-v5-journeys.spec.ts:1127:3 › The V5 review's integration checks: th
+[composer-experimental] › e2e/composer-v5-journeys.spec.ts:965:3 › The V5 review, condition V3: honest art
+== 48325035238 claude/vibrant-shannon-v2fuf0	2026-12-09T14:32:15Z	final=failure/att1 pw-failures=2 other-failure-lines=0
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx auth-form, long-token call: WCAG
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx auth-form, max call: WCAG 2.2 AA
+== 48452514992 claude/vibrant-shannon-v2fuf0	2026-12-10T01:56:48Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-v6b-b1.spec.ts:94:3 › B1: at 360 x 740, Storyboard and Screen start
+== 48548529660 claude/vibrant-shannon-v2fuf0	2026-12-10T12:43:20Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-v6c.spec.ts:212:3 › V6c: components are specimens (criterion 9) ›
+== 48554525577 claude/vibrant-shannon-v2fuf0	2026-12-10T13:16:55Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-v5-journeys.spec.ts:659:3 › V5-4: Walk through › 4: Escape: a con
+== 48630725417 claude/vibrant-shannon-v2fuf0	2026-12-10T19:39:31Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:197:3 › V6d, criterion 14: the Agents cards dr
+== 48761902150 claude/vibrant-shannon-v2fuf0	2026-12-11T10:15:29Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-v6c.spec.ts:430:3 › V6c: older pages and the frame › at 390 and 3
+== 49041575432 claude/vibrant-shannon-v2fuf0	2026-12-12T23:41:58Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental] › e2e/composer-f2-buttons-experimental.spec.ts:118:5 › S1: the project-deletion co
+== 49658699687 claude/hopeful-planck-aq8byu	2026-12-15T22:03:37Z	final=failure/att1 pw-failures=1 other-failure-lines=0
+[composer-experimental-a2ui-1.0] › e2e/composer-playground.spec.ts:561:5 › Interactive Playground › at 1
+== 49664553880 claude/hopeful-planck-aq8byu	2026-12-15T22:34:26Z	final=success/att2 pw-failures=3 other-failure-lines=0
+[composer-experimental] › e2e/composer-v1-bar.spec.ts:269:5 › V1: one application bar › V1.7 at 1440 px:
+[composer-experimental] › e2e/composer-v2-stage.spec.ts:265:5 › V2.1: the stage and the artboard › 390 p
+[composer-experimental] › e2e/composer-v4.spec.ts:63:3 › A: three places in a project › the bar has Buil

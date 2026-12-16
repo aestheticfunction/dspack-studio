@@ -1,0 +1,57 @@
+Local regression at the candidate 58f2134a69add454052b2ca645aeb143d468bbc7 (the code as at 3ce2d3d; later commits touch docs/ only).
+Node v22.23.5; pnpm 10.25.0.
+
+== pnpm test (root: pnpm build:contracts && pnpm -r --no-bail test) ==
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:  Test Files  20 passed (20)
+packages/block-bench test:       Tests  305 passed (305)
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:  Test Files  107 passed (107)
+apps/composer test:       Tests  1851 passed (1851)
+exit=0
+
+The A6.2 files inside that run:
+apps/composer test:  ✓ experimental/portability/a6-2-saver.test.ts (43 tests)
+apps/composer test:  ✓ experimental/portability/a6-2-planner.test.ts (29 tests)
+apps/composer test:  ✓ experimental/portability/a6-2-validate.test.ts (89 tests)
+apps/composer test:  ✓ experimental/portability/a6-2-hash.test.ts (39 tests)
+apps/composer test:  ✓ experimental/portability/a6-2-integrity-limits.test.ts (12 tests)
+apps/composer test:  ✓ experimental/portability/a6-2-isolation.test.ts (11 tests)
+apps/composer test:  ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests)
+apps/composer test:  ✓ experimental/portability/a6-2-history.test.ts (9 tests)
+
+== pnpm -r typecheck ==
+TypeScript errors: 0
+exit=0
+
+== the A6.2 suite alone, twice more (from apps/composer: npx vitest run experimental/portability --reporter=json) ==
+run 2: tests 240 passed 240 failed 0 skipped 0 todo 0
+run 3: tests 240 passed 240 failed 0 skipped 0 todo 0

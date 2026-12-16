@@ -1,0 +1,16 @@
+
+Running 5 tests using 1 worker
+
+PROBE part 1: milliseconds from Build drawn to Technical details open again, eight returns: 0, 0, 0, 0, 0, 0, 0, 0
+  ✓  1 older-pages.rspec.ts:41:1 › part 1: the window between Build being drawn and its Technical details reopening, at the browser's frame rate (3.5s)
+PROBE part 2: frames delayed 0 ms: the disclosure after showOlderPages, five returns: open | open | open | open | open
+  ✓  2 older-pages.rspec.ts:70:3 › part 2: the unchanged helper after Back, animation frames delayed by 0 ms (10.2s)
+PROBE part 2: frames delayed 40 ms: the disclosure after showOlderPages, five returns: open | open | open | open | open
+  ✓  3 older-pages.rspec.ts:70:3 › part 2: the unchanged helper after Back, animation frames delayed by 40 ms (11.7s)
+PROBE part 2: frames delayed 120 ms: the disclosure after showOlderPages, five returns: open | open | open | open | open
+  ✓  4 older-pages.rspec.ts:70:3 › part 2: the unchanged helper after Back, animation frames delayed by 120 ms (13.8s)
+PROBE part 2: frames delayed 300 ms: the disclosure after showOlderPages, five returns: open | open | open | open | open
+  ✓  5 older-pages.rspec.ts:70:3 › part 2: the unchanged helper after Back, animation frames delayed by 300 ms (19.3s)
+
+  5 passed (59.5s)
+exit 0

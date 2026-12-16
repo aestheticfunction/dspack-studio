@@ -1,0 +1,54 @@
+Local regression at the corrected code d5ef1ed0f03581f5d52254226043bb06a54ab2b9 (later commits touch docs/ only).
+Node v22.23.5; pnpm 10.25.0.
+
+== pnpm typecheck (root: pnpm -r typecheck) ==
+exit 0; 'error TS' lines: 0
+
+== pnpm test (root: pnpm build:contracts && pnpm -r --no-bail test) ==
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:  Test Files  20 passed (20)
+packages/block-bench test:       Tests  305 passed (305)
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:  Test Files  107 passed (107)
+apps/composer test:       Tests  1883 passed (1883)
+exit 0
+Composer 1883 = main's 1611 + A6.2's 272 (240 at 22996f4 + 32 for SF-1). Every other package's totals as main's.
+
+== Browser, local (Chromium at /opt/pw-browsers/chromium through the scratch wrapper configs described in ../regression/browser-local.txt; the repository's configs unchanged), against the candidate's builds of d5ef1ed ==
+Smoke and product (default artifact; project import and export among them): 131 passed (2.0m); failed or flaky lines: 0; A6a default-build spec lines passed: 11
+Experimental (selected specs, both A2UI versions): 139 passed (4.2m); failed or flaky lines: 0
+  composer-a6a-experimental: 7 passed
+  composer-a6-1: 14 passed
+  composer-library: 70 passed
+  composer-promotion: 5 passed
+  composer-a3-conversion: 24 passed
+  composer-v6a: 19 passed
+The same totals as the A6.2 record at 22996f4 (131; 139). Logs: not committed (scratch); the totals above are read from them.

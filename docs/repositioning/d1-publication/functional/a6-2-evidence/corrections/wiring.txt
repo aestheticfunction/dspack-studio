@@ -1,0 +1,16 @@
+# Who imports or names the new modules, at d5ef1ed0f03581f5d52254226043bb06a54ab2b9 (working tree; the code is d5ef1ed's).
+# Files outside apps/composer/experimental/portability/ naming the directory or a module of it (code only: .ts .tsx .mjs .js .json under apps/ and packages/):
+  none
+# Inside the directory, files importing validate.ts, plan.ts or save.ts:
+  apps/composer/experimental/portability/a6-2-fixtures.test.ts
+  apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
+  apps/composer/experimental/portability/a6-2-planner.test.ts
+  apps/composer/experimental/portability/a6-2-saver.test.ts
+  apps/composer/experimental/portability/a6-2-validate.test.ts
+  apps/composer/experimental/portability/env.ts
+  apps/composer/experimental/portability/plan.ts
+  apps/composer/experimental/portability/save.ts
+  apps/composer/experimental/portability/test-world.ts
+# Code changed d5ef1ed against 22996f4, outside docs/:
+  apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
+  apps/composer/experimental/portability/validate.ts

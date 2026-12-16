@@ -1,0 +1,28 @@
+# probe 2a: file level (section 8.1): planRestore against parseProjectImport, the real shared parser
+ok   | not JSON: the shared parser refuses | false
+ok   | not JSON: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"That file isn’t valid JSON."}
+ok   | a truncated file: the shared parser refuses | false
+ok   | a truncated file: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"That file isn’t valid JSON."}
+ok   | an array: the shared parser refuses | false
+ok   | an array: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"That file isn’t a Composer project export."}
+ok   | a string: the shared parser refuses | false
+ok   | a string: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"That file isn’t a Composer project export."}
+ok   | null: the shared parser refuses | false
+ok   | null: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"That file isn’t a Composer project export."}
+ok   | another format version: the shared parser refuses | false
+ok   | another format version: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"Unrecognized project format (found “0.2”). This build reads composerProjectExport 0.1."}
+ok   | no format marker: the shared parser refuses | false
+ok   | no format marker: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"Unrecognized project format. This build reads composerProjectExport 0.1."}
+ok   | no contract: the shared parser refuses | false
+ok   | no contract: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"The file has no project contract."}
+ok   | no profile: the shared parser refuses | false
+ok   | no profile: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"The file has no mapping profile."}
+ok   | no components: the shared parser refuses | false
+ok   | no components: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"The project’s contract declares no components — nothing to build from."}
+ok   | an invalid profile: the shared parser refuses | false
+ok   | an invalid profile: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"The mapping profile is invalid: profile does not conform to any supported profile schema (1 issue): /profileVersion: unknown profile version undefined — this loader speaks \"1\" (surface-plan directives) and \"2\" (the primitive language)"}
+ok   | flows not a list: the shared parser refuses | false
+ok   | flows not a list: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"The file's flows field is malformed (not a list) — re-export the project and try again."}
+ok   | a malformed flow: the shared parser refuses | false
+ok   | a malformed flow: planRestore returns exactly that refusal and nothing else | {"ok":false,"error":"The file's flows are malformed (a flow needs an id, a name, and steps with id/title/surfaceId) — re-export the project and try again."}
+## 26 held, 0 did not

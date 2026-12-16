@@ -1,0 +1,72 @@
+Run 48761902150 (2026-12-11, branch claude/vibrant-shannon-v2fuf0, head deafe805), test job, first attempt: the failure block.
+The same commit history then holds 236db0dee4b2a47b6fd39cad73f0d70227bb5a4f, whose message is copied below the block.
+
+  1) [composer-experimental] › e2e/composer-v6c.spec.ts:430:3 › V6c: older pages and the frame › at 390 and 320 px the older pages scroll no sideways either: the catalog table's tables scroll in their own named region, the rule editor stacks 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('ds-rail').getByTestId('ds-open-mapping')
+        - locator resolved to <button type="button" class="bw-link" data-testid="ds-open-mapping">Open the mapper</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        113 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      444 |         const older = r.getByTestId("ds-older-pages");
+      445 |         if (!(await older.evaluate((d) => (d as HTMLDetailsElement).open))) await older.locator("summary").click();
+    > 446 |         await r.getByTestId(open).click();
+          |                                   ^
+      447 |         await expect(page.getByTestId("place-older")).toBeVisible();
+      448 |         if (ready) await expect(page.getByTestId(ready)).toBeVisible();
+      449 |         expect(await sideways(page), `${open} at ${size.width}`).toBe(0);
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-v6c.spec.ts:446:35
+
+    Error Context: test-results/composer-v6c-V6c-older-pag-14003-gion-the-rule-editor-stacks-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6c.spec.ts:430:3 › V6c: older pages and the frame › at 390 and 320 px the older pages scroll no sideways either: the catalog table's tables scroll in their own named region, the rule editor stacks 
+  3 skipped
+  806 passed (18.0m)
+##[error]Process completed with exit code 1.
+
+----- git show -s 236db0d
+236db0dee4b2a47b6fd39cad73f0d70227bb5a4f
+2026-12-11T10:50:30+00:00
+test(v6c): after Back, expect focus on the link that opened the older page
+
+CI on deafe80 timed out once pressing "Open the mapper" at 390/320 px: the
+button was hidden. On Back the rail is drawn at once and its Technical details
+opens a frame or two later, with the deferred focus move to the link; the test
+read the disclosure in between, then pressed its summary and closed it again.
+It now waits for the return as V6c specifies it, as the test before it does at
+1440 px. No assertion removed or loosened; C-1 does not reach this path.
+
+
+----- its diff
+diff --git a/e2e/composer-v6c.spec.ts b/e2e/composer-v6c.spec.ts
+index d9f4149..33f0c83 100644
+--- a/e2e/composer-v6c.spec.ts
++++ b/e2e/composer-v6c.spec.ts
+@@ -458,6 +458,10 @@ test.describe("V6c: older pages and the frame", () => {
+         if (open === "ds-open-rule-editor") expect(scrolls, "the rule editor stacks rather than scrolling").toBe(false);
+         await page.getByTestId("place-older-back").click();
+         await expect(page.getByTestId("ds-frame")).toBeVisible();
++        // Back returns to the rail with its Technical details open and focus on the link that opened the page, as the
++        // test above checks at 1440. Technical details opens with that focus move, a frame or two after the rail is
++        // drawn: reading it in between and then pressing its summary closes it again (CI on deafe80).
++        await expect(page.getByTestId(open)).toBeFocused();
+       }
+     }
+   });

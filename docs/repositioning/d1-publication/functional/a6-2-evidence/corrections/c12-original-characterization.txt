@@ -1,0 +1,26 @@
+# C12 as it stood at the reviewed head 22996f4ed64814e23bec20a39cab38fc99531ede (apps/composer/experimental/portability/a6-2-integrity-limits.test.ts, lines below verbatim).
+# It asserted the lossy output: accepted, nothing refused, planned without the __proto__ member. SF-1 converts it
+# into a refusal test (the same file, 'C12, converted'). Kept here so the record of the earlier behavior is not lost.
+
+describe("A6.2-D2: what is planned is the record parser's reading, as storage would hold it", () => {
+  it("an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, can hold one) is covered by the hash and dropped by the parser, as storage drops it", async () => {
+    const f = file();
+    const i = item(f);
+    i.versions[0].definition = JSON.parse(JSON.stringify(i.versions[0].definition).replace('"data":{}', '"data":{"__proto__":{"x":1},"kept":"yes"}'));
+    await rehash(i);
+    expect(textOf(f)).toContain('"__proto__"');
+    const p = await plan(f);
+    expect(p.report.refused).toEqual([]);
+    const planned = p.records.versions.find((d) => d.id === "delete-account" && d.version === 1)!;
+    expect(JSON.stringify(planned.scenarios[0]!.data)).toBe('{"kept":"yes"}');
+  });
+
+  it("a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it", async () => {
+    const f = file();
+    const p = await plan(f);
+    for (const d of [...p.records.versions, ...p.records.drafts]) {
+      const inFile = f.compositions.items.find((x: Json) => x.composition === d.id).versions.find((v: Json) => v.definition.version === d.version).definition;
+      expect(JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) => k !== "status")))).toBe(JSON.stringify(inFile));
+    }
+  });
+});

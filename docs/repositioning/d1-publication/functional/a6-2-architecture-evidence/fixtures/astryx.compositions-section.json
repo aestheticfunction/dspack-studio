@@ -1,0 +1,2419 @@
+{
+  "reference": "astryx",
+  "baseSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
+  "hashForm": "sha256:json-stringify/1",
+  "items": [
+    {
+      "composition": "conversion-review",
+      "versions": [
+        {
+          "definition": {
+            "id": "conversion-review",
+            "version": 1,
+            "name": "Conversion review",
+            "summary": "Shows the project an estimate will become, and asks for an explicit confirmation before the conversion runs.",
+            "parameters": [],
+            "data": [
+              {
+                "name": "estimate",
+                "type": "object",
+                "required": true,
+                "props": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  {
+                    "name": "client",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  {
+                    "name": "total",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  {
+                    "name": "status",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  {
+                    "name": "approval",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 20
+                  }
+                ]
+              },
+              {
+                "name": "project",
+                "type": "object",
+                "required": true,
+                "props": [
+                  {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  {
+                    "name": "owner",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  {
+                    "name": "startDate",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 10
+                  }
+                ]
+              }
+            ],
+            "inputs": [],
+            "actions": [
+              {
+                "name": "convert",
+                "node": "convert",
+                "states": [
+                  "confirm"
+                ],
+                "payload": {
+                  "estimateId": {
+                    "$prop": "estimate.id"
+                  }
+                },
+                "consequential": true
+              },
+              {
+                "name": "edit",
+                "node": "edit",
+                "states": [
+                  "confirm"
+                ]
+              },
+              {
+                "name": "cancel",
+                "node": "cancel",
+                "states": [
+                  "confirm"
+                ]
+              }
+            ],
+            "states": [
+              {
+                "id": "confirm",
+                "purpose": "destructive-action",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": "Review the conversion"
+                    },
+                    {
+                      "component": "metadata-list",
+                      "props": {
+                        "items": [
+                          {
+                            "label": "Estimate",
+                            "value": {
+                              "$concat": [
+                                {
+                                  "$prop": "estimate.id"
+                                },
+                                ", ",
+                                {
+                                  "$prop": "estimate.title"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "label": "Client",
+                            "value": {
+                              "$prop": "estimate.client"
+                            }
+                          },
+                          {
+                            "label": "Project name",
+                            "value": {
+                              "$prop": "project.name"
+                            }
+                          },
+                          {
+                            "label": "Project owner",
+                            "value": {
+                              "$prop": "project.owner"
+                            }
+                          },
+                          {
+                            "label": "Start date",
+                            "value": {
+                              "$prop": "project.startDate"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "component": "alert-dialog",
+                      "id": "convert",
+                      "props": {
+                        "title": {
+                          "$concat": [
+                            "Convert ",
+                            {
+                              "$prop": "estimate.id"
+                            },
+                            " to a project?"
+                          ]
+                        },
+                        "description": {
+                          "$concat": [
+                            "“",
+                            {
+                              "$prop": "project.name"
+                            },
+                            "” is created for ",
+                            {
+                              "$prop": "estimate.client"
+                            },
+                            ", and the estimate is marked converted. This cannot be undone."
+                          ]
+                        },
+                        "actionLabel": "Convert to project",
+                        "cancelLabel": "Not now"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "edit",
+                      "props": {
+                        "label": "Change project details",
+                        "variant": "secondary"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "cancel",
+                      "props": {
+                        "label": "Cancel the conversion",
+                        "variant": "ghost"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "confirm",
+                "data": {
+                  "estimate": {
+                    "id": "E-1042",
+                    "title": "Harbor Clinic fit-out",
+                    "client": "Harbor Clinic",
+                    "total": "€48,200",
+                    "status": "approved",
+                    "approval": "pending",
+                    "value": "42"
+                  },
+                  "project": {
+                    "name": "Harbor Clinic fit-out 2027",
+                    "owner": "Avery Lindqvist",
+                    "startDate": "2027-02-01"
+                  }
+                },
+                "expect": "ok",
+                "title": "Ready to convert"
+              }
+            ]
+          },
+          "contentHash": "5397cfaa59829978fd2a5441498766a7b4473ed8379ef097dac598edd9f2c55f"
+        }
+      ],
+      "finalized": [],
+      "convertedFrom": {
+        "screen": {
+          "id": "ex.review",
+          "name": "Review the conversion"
+        },
+        "at": "2026-12-14T10:02:11.000Z",
+        "surface": {
+          "form": "sha256:loader-json/1",
+          "sha256": "abababababababababababababababababababababababababababababababab"
+        }
+      },
+      "itemHash": "20a7bdee756b19823c5e164c66c06fe32cd47dfc6fd001035f28f8b49a4b09e2"
+    },
+    {
+      "composition": "hotel-results",
+      "versions": [
+        {
+          "definition": {
+            "id": "hotel-results",
+            "version": 1,
+            "name": "Hotel results",
+            "summary": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+            "parameters": [],
+            "data": [
+              {
+                "name": "destination",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "name": "nights",
+                "type": "integer",
+                "required": true,
+                "minimum": 1,
+                "maximum": 30
+              },
+              {
+                "name": "hotels",
+                "type": "array",
+                "required": true,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    {
+                      "name": "name",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "area",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "price",
+                      "type": "integer",
+                      "required": true,
+                      "minimum": 1,
+                      "maximum": 5000
+                    },
+                    {
+                      "name": "rating",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 20
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "selection",
+                "type": "object",
+                "props": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  {
+                    "name": "total",
+                    "type": "integer",
+                    "required": true,
+                    "minimum": 1,
+                    "maximum": 150000
+                  }
+                ]
+              }
+            ],
+            "inputs": [
+              {
+                "name": "destination",
+                "node": "new-destination",
+                "kind": "text",
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+              }
+            ],
+            "actions": [
+              {
+                "name": "choose",
+                "node": "choose",
+                "states": [
+                  "ready"
+                ],
+                "repeat": {
+                  "list": "results",
+                  "each": "hotels",
+                  "as": "hotel",
+                  "witness": [
+                    "hotel.name"
+                  ]
+                },
+                "payload": {
+                  "hotelId": {
+                    "$prop": "hotel.id"
+                  }
+                }
+              },
+              {
+                "name": "new_search",
+                "node": "new-search",
+                "states": [
+                  "ready"
+                ]
+              },
+              {
+                "name": "search_again",
+                "node": "search-again",
+                "states": [
+                  "empty"
+                ],
+                "carries": [
+                  "destination"
+                ]
+              },
+              {
+                "name": "reserve",
+                "node": "reserve",
+                "states": [
+                  "confirm"
+                ],
+                "payload": {
+                  "hotelId": {
+                    "$prop": "selection.id"
+                  }
+                },
+                "consequential": true
+              },
+              {
+                "name": "back",
+                "node": "back",
+                "states": [
+                  "confirm"
+                ]
+              }
+            ],
+            "states": [
+              {
+                "id": "confirm",
+                "purpose": "destructive-action",
+                "guard": {
+                  "present": "selection"
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": "Review your reservation"
+                    },
+                    {
+                      "component": "alert-dialog",
+                      "id": "reserve",
+                      "props": {
+                        "title": {
+                          "$concat": [
+                            "Reserve ",
+                            {
+                              "$prop": "selection.name"
+                            },
+                            "?"
+                          ]
+                        },
+                        "description": {
+                          "$concat": [
+                            {
+                              "$prop": "nights"
+                            },
+                            " nights in ",
+                            {
+                              "$prop": "destination"
+                            },
+                            " for $",
+                            {
+                              "$prop": "selection.total"
+                            },
+                            ". Payment is taken when you reserve."
+                          ]
+                        },
+                        "actionLabel": {
+                          "$concat": [
+                            "Reserve ",
+                            {
+                              "$prop": "selection.name"
+                            }
+                          ]
+                        },
+                        "cancelLabel": "Not now"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "back",
+                      "props": {
+                        "label": "Back to results",
+                        "variant": "secondary"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "empty",
+                "purpose": "data-collection",
+                "guard": {
+                  "empty": "hotels"
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$concat": [
+                          "No hotels found in ",
+                          {
+                            "$prop": "destination"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": "Nothing is available for these dates. Try another destination."
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "new-destination",
+                      "props": {
+                        "label": "Another destination",
+                        "placeholder": "City or area"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "search-again",
+                      "props": {
+                        "label": "Search again",
+                        "variant": "primary"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ready",
+                "purpose": "transactional-review",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$concat": [
+                          "Hotels in ",
+                          {
+                            "$prop": "destination"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": {
+                        "$concat": [
+                          {
+                            "$prop": "nights"
+                          },
+                          " nights. Compare and choose one."
+                        ]
+                      }
+                    },
+                    {
+                      "component": "list",
+                      "id": "results",
+                      "children": [
+                        {
+                          "$each": "hotels",
+                          "as": "hotel",
+                          "children": [
+                            {
+                              "component": "selectable-card",
+                              "props": {
+                                "label": {
+                                  "$prop": "hotel.name"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "component": "metadata-list",
+                                  "props": {
+                                    "items": [
+                                      {
+                                        "label": "Area",
+                                        "value": {
+                                          "$prop": "hotel.area"
+                                        }
+                                      },
+                                      {
+                                        "label": "Price per night",
+                                        "value": {
+                                          "$concat": [
+                                            "$",
+                                            {
+                                              "$prop": "hotel.price"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "label": "Guest rating",
+                                        "value": {
+                                          "$prop": "hotel.rating"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "component": "button",
+                                  "id": "choose",
+                                  "props": {
+                                    "label": {
+                                      "$concat": [
+                                        "Choose ",
+                                        {
+                                          "$prop": "hotel.name"
+                                        }
+                                      ]
+                                    },
+                                    "variant": "secondary"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "component": "button",
+                      "id": "new-search",
+                      "props": {
+                        "label": "New search",
+                        "variant": "ghost"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "three",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    },
+                    {
+                      "id": "h-103",
+                      "name": "Lumen Chiado",
+                      "area": "Chiado",
+                      "price": 231,
+                      "rating": "9.0 / 10"
+                    }
+                  ]
+                },
+                "expect": "ok"
+              },
+              {
+                "id": "two",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    }
+                  ]
+                },
+                "expect": "ok"
+              },
+              {
+                "id": "one",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    }
+                  ]
+                },
+                "expect": "refused",
+                "refusedBy": "rule.review-offers-alternatives"
+              },
+              {
+                "id": "none",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": []
+                },
+                "expect": "ok"
+              },
+              {
+                "id": "confirm",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    },
+                    {
+                      "id": "h-103",
+                      "name": "Lumen Chiado",
+                      "area": "Chiado",
+                      "price": 231,
+                      "rating": "9.0 / 10"
+                    }
+                  ],
+                  "selection": {
+                    "id": "h-102",
+                    "name": "Hotel Miradouro",
+                    "total": 564
+                  }
+                },
+                "expect": "ok"
+              }
+            ]
+          },
+          "contentHash": "b2d61e844e73318351ca4ded7e66b1e9dc581cf319ae047606f4eeb59fe04991"
+        },
+        {
+          "definition": {
+            "id": "hotel-results",
+            "version": 2,
+            "name": "Hotel results",
+            "summary": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+            "parameters": [],
+            "data": [
+              {
+                "name": "destination",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "name": "nights",
+                "type": "integer",
+                "required": true,
+                "minimum": 1,
+                "maximum": 30
+              },
+              {
+                "name": "hotels",
+                "type": "array",
+                "required": true,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    {
+                      "name": "name",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "area",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "price",
+                      "type": "integer",
+                      "required": true,
+                      "minimum": 1,
+                      "maximum": 5000
+                    },
+                    {
+                      "name": "rating",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 20
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "selection",
+                "type": "object",
+                "props": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  {
+                    "name": "total",
+                    "type": "integer",
+                    "required": true,
+                    "minimum": 1,
+                    "maximum": 150000
+                  }
+                ]
+              }
+            ],
+            "inputs": [
+              {
+                "name": "destination",
+                "node": "new-destination",
+                "kind": "text",
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+              }
+            ],
+            "actions": [
+              {
+                "name": "choose",
+                "node": "choose",
+                "states": [
+                  "ready"
+                ],
+                "repeat": {
+                  "list": "results",
+                  "each": "hotels",
+                  "as": "hotel",
+                  "witness": [
+                    "hotel.name"
+                  ]
+                },
+                "payload": {
+                  "hotelId": {
+                    "$prop": "hotel.id"
+                  }
+                }
+              },
+              {
+                "name": "new_search",
+                "node": "new-search",
+                "states": [
+                  "ready"
+                ]
+              },
+              {
+                "name": "search_again",
+                "node": "search-again",
+                "states": [
+                  "empty"
+                ],
+                "carries": [
+                  "destination"
+                ]
+              },
+              {
+                "name": "reserve",
+                "node": "reserve",
+                "states": [
+                  "confirm"
+                ],
+                "payload": {
+                  "hotelId": {
+                    "$prop": "selection.id"
+                  }
+                },
+                "consequential": true
+              },
+              {
+                "name": "back",
+                "node": "back",
+                "states": [
+                  "confirm"
+                ]
+              }
+            ],
+            "states": [
+              {
+                "id": "confirm",
+                "purpose": "destructive-action",
+                "guard": {
+                  "present": "selection"
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": "Review your reservation"
+                    },
+                    {
+                      "component": "alert-dialog",
+                      "id": "reserve",
+                      "props": {
+                        "title": {
+                          "$concat": [
+                            "Reserve ",
+                            {
+                              "$prop": "selection.name"
+                            },
+                            "?"
+                          ]
+                        },
+                        "description": {
+                          "$concat": [
+                            {
+                              "$prop": "nights"
+                            },
+                            " nights in ",
+                            {
+                              "$prop": "destination"
+                            },
+                            " for $",
+                            {
+                              "$prop": "selection.total"
+                            },
+                            ". Payment is taken when you reserve."
+                          ]
+                        },
+                        "actionLabel": {
+                          "$concat": [
+                            "Reserve ",
+                            {
+                              "$prop": "selection.name"
+                            }
+                          ]
+                        },
+                        "cancelLabel": "Not now"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "back",
+                      "props": {
+                        "label": "Back to results",
+                        "variant": "secondary"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "empty",
+                "purpose": "data-collection",
+                "guard": {
+                  "empty": "hotels"
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$concat": [
+                          "No hotels found in ",
+                          {
+                            "$prop": "destination"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": "Nothing is available for these dates. Try another destination."
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "new-destination",
+                      "props": {
+                        "label": "Another destination",
+                        "placeholder": "City or area"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "search-again",
+                      "props": {
+                        "label": "Search again",
+                        "variant": "primary"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ready",
+                "purpose": "transactional-review",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$concat": [
+                          "Hotels in ",
+                          {
+                            "$prop": "destination"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": {
+                        "$concat": [
+                          {
+                            "$prop": "nights"
+                          },
+                          " nights. Prices are per night, before taxes."
+                        ]
+                      }
+                    },
+                    {
+                      "component": "list",
+                      "id": "results",
+                      "children": [
+                        {
+                          "$each": "hotels",
+                          "as": "hotel",
+                          "children": [
+                            {
+                              "component": "selectable-card",
+                              "props": {
+                                "label": {
+                                  "$prop": "hotel.name"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "component": "metadata-list",
+                                  "props": {
+                                    "items": [
+                                      {
+                                        "label": "Area",
+                                        "value": {
+                                          "$prop": "hotel.area"
+                                        }
+                                      },
+                                      {
+                                        "label": "Price per night",
+                                        "value": {
+                                          "$concat": [
+                                            "$",
+                                            {
+                                              "$prop": "hotel.price"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "label": "Guest rating",
+                                        "value": {
+                                          "$prop": "hotel.rating"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "component": "button",
+                                  "id": "choose",
+                                  "props": {
+                                    "label": {
+                                      "$concat": [
+                                        "Choose ",
+                                        {
+                                          "$prop": "hotel.name"
+                                        }
+                                      ]
+                                    },
+                                    "variant": "secondary"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "component": "button",
+                      "id": "new-search",
+                      "props": {
+                        "label": "Change search",
+                        "variant": "ghost"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "three",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    },
+                    {
+                      "id": "h-103",
+                      "name": "Lumen Chiado",
+                      "area": "Chiado",
+                      "price": 231,
+                      "rating": "9.0 / 10"
+                    }
+                  ]
+                },
+                "expect": "ok",
+                "title": "Three hotels"
+              },
+              {
+                "id": "two",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    }
+                  ]
+                },
+                "expect": "ok",
+                "title": "Two hotels"
+              },
+              {
+                "id": "one",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    }
+                  ]
+                },
+                "expect": "refused",
+                "refusedBy": "rule.review-offers-alternatives",
+                "title": "One hotel"
+              },
+              {
+                "id": "none",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": []
+                },
+                "expect": "ok",
+                "title": "No hotels found"
+              },
+              {
+                "id": "confirm",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    },
+                    {
+                      "id": "h-103",
+                      "name": "Lumen Chiado",
+                      "area": "Chiado",
+                      "price": 231,
+                      "rating": "9.0 / 10"
+                    }
+                  ],
+                  "selection": {
+                    "id": "h-102",
+                    "name": "Hotel Miradouro",
+                    "total": 564
+                  }
+                },
+                "expect": "ok",
+                "title": "Confirm a reservation"
+              }
+            ]
+          },
+          "contentHash": "6468a4356463669b86a0b3a7b33aa4c5cfaaa15d126f851929789f5eaff3a44b"
+        },
+        {
+          "definition": {
+            "id": "hotel-results",
+            "version": 3,
+            "name": "Hotel results (wider)",
+            "summary": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+            "parameters": [],
+            "data": [
+              {
+                "name": "destination",
+                "type": "string",
+                "required": true,
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "name": "nights",
+                "type": "integer",
+                "required": true,
+                "minimum": 1,
+                "maximum": 30
+              },
+              {
+                "name": "hotels",
+                "type": "array",
+                "required": true,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    {
+                      "name": "name",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "area",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "price",
+                      "type": "integer",
+                      "required": true,
+                      "minimum": 1,
+                      "maximum": 5000
+                    },
+                    {
+                      "name": "rating",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 20
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "selection",
+                "type": "object",
+                "props": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  {
+                    "name": "total",
+                    "type": "integer",
+                    "required": true,
+                    "minimum": 1,
+                    "maximum": 150000
+                  }
+                ]
+              }
+            ],
+            "inputs": [
+              {
+                "name": "destination",
+                "node": "new-destination",
+                "kind": "text",
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+              }
+            ],
+            "actions": [
+              {
+                "name": "choose",
+                "node": "choose",
+                "states": [
+                  "ready"
+                ],
+                "repeat": {
+                  "list": "results",
+                  "each": "hotels",
+                  "as": "hotel",
+                  "witness": [
+                    "hotel.name"
+                  ]
+                },
+                "payload": {
+                  "hotelId": {
+                    "$prop": "hotel.id"
+                  }
+                }
+              },
+              {
+                "name": "new_search",
+                "node": "new-search",
+                "states": [
+                  "ready"
+                ]
+              },
+              {
+                "name": "search_again",
+                "node": "search-again",
+                "states": [
+                  "empty"
+                ],
+                "carries": [
+                  "destination"
+                ]
+              },
+              {
+                "name": "reserve",
+                "node": "reserve",
+                "states": [
+                  "confirm"
+                ],
+                "payload": {
+                  "hotelId": {
+                    "$prop": "selection.id"
+                  }
+                },
+                "consequential": true
+              },
+              {
+                "name": "back",
+                "node": "back",
+                "states": [
+                  "confirm"
+                ]
+              }
+            ],
+            "states": [
+              {
+                "id": "confirm",
+                "purpose": "destructive-action",
+                "guard": {
+                  "present": "selection"
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": "Review your reservation"
+                    },
+                    {
+                      "component": "alert-dialog",
+                      "id": "reserve",
+                      "props": {
+                        "title": {
+                          "$concat": [
+                            "Reserve ",
+                            {
+                              "$prop": "selection.name"
+                            },
+                            "?"
+                          ]
+                        },
+                        "description": {
+                          "$concat": [
+                            {
+                              "$prop": "nights"
+                            },
+                            " nights in ",
+                            {
+                              "$prop": "destination"
+                            },
+                            " for $",
+                            {
+                              "$prop": "selection.total"
+                            },
+                            ". Payment is taken when you reserve."
+                          ]
+                        },
+                        "actionLabel": {
+                          "$concat": [
+                            "Reserve ",
+                            {
+                              "$prop": "selection.name"
+                            }
+                          ]
+                        },
+                        "cancelLabel": "Not now"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "back",
+                      "props": {
+                        "label": "Back to results",
+                        "variant": "secondary"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "empty",
+                "purpose": "data-collection",
+                "guard": {
+                  "empty": "hotels"
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$concat": [
+                          "No hotels found in ",
+                          {
+                            "$prop": "destination"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": "Nothing is available for these dates. Try another destination."
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "new-destination",
+                      "props": {
+                        "label": "Another destination",
+                        "placeholder": "City or area"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "search-again",
+                      "props": {
+                        "label": "Search again",
+                        "variant": "primary"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ready",
+                "purpose": "transactional-review",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$concat": [
+                          "Hotels in ",
+                          {
+                            "$prop": "destination"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": {
+                        "$concat": [
+                          {
+                            "$prop": "nights"
+                          },
+                          " nights. Prices are per night, before taxes."
+                        ]
+                      }
+                    },
+                    {
+                      "component": "list",
+                      "id": "results",
+                      "children": [
+                        {
+                          "$each": "hotels",
+                          "as": "hotel",
+                          "children": [
+                            {
+                              "component": "selectable-card",
+                              "props": {
+                                "label": {
+                                  "$prop": "hotel.name"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "component": "metadata-list",
+                                  "props": {
+                                    "items": [
+                                      {
+                                        "label": "Area",
+                                        "value": {
+                                          "$prop": "hotel.area"
+                                        }
+                                      },
+                                      {
+                                        "label": "Price per night",
+                                        "value": {
+                                          "$concat": [
+                                            "$",
+                                            {
+                                              "$prop": "hotel.price"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "label": "Guest rating",
+                                        "value": {
+                                          "$prop": "hotel.rating"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "component": "button",
+                                  "id": "choose",
+                                  "props": {
+                                    "label": {
+                                      "$concat": [
+                                        "Choose ",
+                                        {
+                                          "$prop": "hotel.name"
+                                        }
+                                      ]
+                                    },
+                                    "variant": "secondary"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "component": "button",
+                      "id": "new-search",
+                      "props": {
+                        "label": "Change search",
+                        "variant": "ghost"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "three",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    },
+                    {
+                      "id": "h-103",
+                      "name": "Lumen Chiado",
+                      "area": "Chiado",
+                      "price": 231,
+                      "rating": "9.0 / 10"
+                    }
+                  ]
+                },
+                "expect": "ok",
+                "title": "Three hotels"
+              },
+              {
+                "id": "two",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    }
+                  ]
+                },
+                "expect": "ok",
+                "title": "Two hotels"
+              },
+              {
+                "id": "one",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    }
+                  ]
+                },
+                "expect": "refused",
+                "refusedBy": "rule.review-offers-alternatives",
+                "title": "One hotel"
+              },
+              {
+                "id": "none",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": []
+                },
+                "expect": "ok",
+                "title": "No hotels found"
+              },
+              {
+                "id": "confirm",
+                "data": {
+                  "destination": "Lisbon",
+                  "nights": 3,
+                  "hotels": [
+                    {
+                      "id": "h-101",
+                      "name": "Casa do Rio",
+                      "area": "Alfama",
+                      "price": 142,
+                      "rating": "8.9 / 10"
+                    },
+                    {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "area": "Graça",
+                      "price": 188,
+                      "rating": "9.2 / 10"
+                    },
+                    {
+                      "id": "h-103",
+                      "name": "Lumen Chiado",
+                      "area": "Chiado",
+                      "price": 231,
+                      "rating": "9.0 / 10"
+                    }
+                  ],
+                  "selection": {
+                    "id": "h-102",
+                    "name": "Hotel Miradouro",
+                    "total": 564
+                  }
+                },
+                "expect": "ok",
+                "title": "Confirm a reservation"
+              }
+            ]
+          },
+          "contentHash": "08dc613b823f740d4ca1e19986f10a17cd32c1e6bf60ba161e75486a85b56719"
+        }
+      ],
+      "finalized": [
+        1,
+        2
+      ],
+      "itemHash": "060378d3cc6935472c2ff9f636fb43407f49870611d2856ad9a30d2d75ee345e"
+    },
+    {
+      "composition": "hotel-search",
+      "versions": [
+        {
+          "definition": {
+            "id": "hotel-search",
+            "version": 1,
+            "name": "Hotel search",
+            "summary": "Asks where and when to stay, and for how many guests, and submits the search.",
+            "parameters": [
+              {
+                "name": "title",
+                "type": "string",
+                "maxLength": 60
+              }
+            ],
+            "data": [
+              {
+                "name": "errors",
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              }
+            ],
+            "inputs": [
+              {
+                "name": "destination",
+                "node": "destination",
+                "kind": "text",
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+              },
+              {
+                "name": "checkIn",
+                "node": "check-in",
+                "kind": "date",
+                "required": true,
+                "maxLength": 10
+              },
+              {
+                "name": "checkOut",
+                "node": "check-out",
+                "kind": "date",
+                "required": true,
+                "maxLength": 10
+              },
+              {
+                "name": "guests",
+                "node": "guests",
+                "kind": "integer",
+                "required": true,
+                "maxLength": 2,
+                "minimum": 1,
+                "maximum": 8
+              },
+              {
+                "name": "memberNumber",
+                "node": "member-number",
+                "kind": "text",
+                "maxLength": 20,
+                "sensitive": true
+              }
+            ],
+            "actions": [
+              {
+                "name": "search",
+                "node": "search",
+                "states": [
+                  "invalid",
+                  "ready"
+                ],
+                "carries": [
+                  "destination",
+                  "checkIn",
+                  "checkOut",
+                  "guests",
+                  "memberNumber"
+                ]
+              }
+            ],
+            "states": [
+              {
+                "id": "invalid",
+                "purpose": "data-collection",
+                "guard": {
+                  "present": "errors"
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$prop": "title",
+                        "default": "Find a hotel"
+                      }
+                    },
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": "Some details need another look:"
+                    },
+                    {
+                      "$each": "errors",
+                      "as": "error",
+                      "children": [
+                        {
+                          "component": "text",
+                          "props": {
+                            "type": "body"
+                          },
+                          "text": {
+                            "$prop": "error"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "destination",
+                      "props": {
+                        "label": "Destination",
+                        "placeholder": "City or area"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "check-in",
+                      "props": {
+                        "label": "Check-in date",
+                        "placeholder": "YYYY-MM-DD"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "check-out",
+                      "props": {
+                        "label": "Check-out date",
+                        "placeholder": "YYYY-MM-DD"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "guests",
+                      "props": {
+                        "label": "Guests",
+                        "placeholder": "1 to 8"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "member-number",
+                      "props": {
+                        "label": "Loyalty number (optional)",
+                        "placeholder": "Not kept after this step"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "search",
+                      "props": {
+                        "label": "Search hotels",
+                        "variant": "primary"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ready",
+                "purpose": "data-collection",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "props": {
+                        "type": "display-2"
+                      },
+                      "text": {
+                        "$prop": "title",
+                        "default": "Find a hotel"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "destination",
+                      "props": {
+                        "label": "Destination",
+                        "placeholder": "City or area"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "check-in",
+                      "props": {
+                        "label": "Check-in date",
+                        "placeholder": "YYYY-MM-DD"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "check-out",
+                      "props": {
+                        "label": "Check-out date",
+                        "placeholder": "YYYY-MM-DD"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "guests",
+                      "props": {
+                        "label": "Guests",
+                        "placeholder": "1 to 8"
+                      }
+                    },
+                    {
+                      "component": "text-input",
+                      "id": "member-number",
+                      "props": {
+                        "label": "Loyalty number (optional)",
+                        "placeholder": "Not kept after this step"
+                      }
+                    },
+                    {
+                      "component": "button",
+                      "id": "search",
+                      "props": {
+                        "label": "Search hotels",
+                        "variant": "primary"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "ready",
+                "data": {},
+                "expect": "ok"
+              },
+              {
+                "id": "invalid",
+                "data": {
+                  "errors": [
+                    "Check-out must be after check-in."
+                  ]
+                },
+                "expect": "ok"
+              }
+            ]
+          },
+          "contentHash": "cb5e1c634514faeb822a28b260c00d7cd3d31602b45e094597e269ff61cfc859"
+        }
+      ],
+      "finalized": [
+        1
+      ],
+      "itemHash": "546ec7e1fd23d0edb17d7632ea4437572691e0c32a4d7293097abd838da8f1c8"
+    },
+    {
+      "composition": "records-table",
+      "versions": [
+        {
+          "definition": {
+            "id": "records-table",
+            "version": 1,
+            "name": "Record manager",
+            "summary": "Many records of one kind, scanned as a captioned table with an optional status column and collection actions.",
+            "parameters": [],
+            "data": [
+              {
+                "name": "title",
+                "required": true,
+                "type": "string",
+                "description": "Heading for the collection.",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "name": "caption",
+                "required": true,
+                "type": "string",
+                "description": "One sentence naming what the table lists.",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "name": "columns",
+                "required": true,
+                "type": "array",
+                "description": "Column headings, in order.",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "minItems": 1,
+                "maxItems": 8
+              },
+              {
+                "name": "rows",
+                "required": true,
+                "type": "array",
+                "description": "One entry per record.",
+                "items": {
+                  "type": "object",
+                  "props": [
+                    {
+                      "name": "cells",
+                      "required": true,
+                      "type": "array",
+                      "description": "Cell text, one per column.",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "minItems": 1,
+                      "maxItems": 8
+                    },
+                    {
+                      "name": "tone",
+                      "type": "enum",
+                      "description": "Status tone for this record.",
+                      "values": [
+                        "neutral",
+                        "info",
+                        "success",
+                        "warning",
+                        "critical"
+                      ]
+                    }
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 50
+              },
+              {
+                "name": "statusColumn",
+                "type": "integer",
+                "description": "1-based column holding each record's status text.",
+                "minimum": 1,
+                "maximum": 8
+              },
+              {
+                "name": "description",
+                "type": "string",
+                "description": "One sentence of context under the heading.",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "name": "actions",
+                "type": "array",
+                "description": "Collection-level actions the host provides.",
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "create",
+                    "export",
+                    "refresh"
+                  ]
+                },
+                "maxItems": 3,
+                "uniqueItems": true
+              }
+            ],
+            "inputs": [],
+            "actions": [],
+            "states": [
+              {
+                "id": "record-collection",
+                "purpose": "record-collection",
+                "guard": {
+                  "always": true
+                },
+                "template": {
+                  "component": "card",
+                  "id": "records-card",
+                  "children": [
+                    {
+                      "component": "text",
+                      "id": "records-title",
+                      "props": {
+                        "type": "display-3"
+                      },
+                      "text": {
+                        "$prop": "title"
+                      }
+                    },
+                    {
+                      "$if": "description",
+                      "children": [
+                        {
+                          "component": "text",
+                          "id": "records-description",
+                          "props": {
+                            "type": "body"
+                          },
+                          "text": {
+                            "$prop": "description"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "component": "text",
+                      "id": "records-caption",
+                      "props": {
+                        "type": "supporting"
+                      },
+                      "text": {
+                        "$prop": "caption"
+                      }
+                    },
+                    {
+                      "component": "table",
+                      "id": "records-table",
+                      "props": {
+                        "columns": {
+                          "$prop": "columns"
+                        },
+                        "data": {
+                          "$map": "rows",
+                          "as": "row",
+                          "value": {
+                            "cells": {
+                              "$prop": "row.cells"
+                            }
+                          }
+                        },
+                        "density": "compact"
+                      }
+                    },
+                    {
+                      "$each": "actions",
+                      "as": "action",
+                      "children": [
+                        {
+                          "component": "button",
+                          "id": {
+                            "$concat": [
+                              "records-",
+                              {
+                                "$prop": "action"
+                              }
+                            ]
+                          },
+                          "props": {
+                            "label": {
+                              "$case": "action",
+                              "map": {
+                                "create": "New record",
+                                "export": "Export",
+                                "refresh": "Refresh"
+                              }
+                            },
+                            "variant": {
+                              "$case": "action",
+                              "map": {
+                                "create": "primary",
+                                "export": "secondary",
+                                "refresh": "secondary"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "support-triage",
+                "data": {
+                  "title": "Open support tickets",
+                  "caption": "Newest first. Statuses update as agents respond.",
+                  "columns": [
+                    "Ticket",
+                    "Subject",
+                    "Status",
+                    "Priority"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "#4812",
+                        "Cannot export session receipts",
+                        "Waiting on support",
+                        "Urgent"
+                      ],
+                      "tone": "critical"
+                    },
+                    {
+                      "cells": [
+                        "#4809",
+                        "Replay stalls at event 12",
+                        "Replied",
+                        "High"
+                      ],
+                      "tone": "info"
+                    },
+                    {
+                      "cells": [
+                        "#4801",
+                        "Billing address will not save",
+                        "Waiting on customer",
+                        "Normal"
+                      ],
+                      "tone": "warning"
+                    }
+                  ],
+                  "statusColumn": 3,
+                  "actions": [
+                    "refresh"
+                  ]
+                },
+                "expect": "ok",
+                "title": "Support triage"
+              }
+            ]
+          },
+          "contentHash": "48b49f21221ad5e177bb8fdb4eca00349130b7d32f694647be3480699b63fe11"
+        }
+      ],
+      "finalized": [],
+      "promotedFrom": {
+        "block": "records-table",
+        "version": 1,
+        "reference": "Astryx"
+      },
+      "itemHash": "b6978226b532aaa489fe9b29f4c9bb79a50343ab0a6fae4e5e3c903dff9ac925"
+    }
+  ]
+}

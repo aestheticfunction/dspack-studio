@@ -1,0 +1,48 @@
+Local browser suites at the candidate (code as at 3ce2d3d), against the artifacts built for the isolation comparison
+(apps/composer/out and out-experimental, each the candidate's build). @playwright/test 1.61.1.
+
+== Attempt 1, preserved: 130 of 131 failed at browser launch (environment); the one that passed opens no browser ==
+pnpm exec playwright test --config playwright.composer-smoke.config.ts --trace off
+Running 131 tests using 2 workers
+Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+  130 failed
+  1 passed (38.6s)
+Cause: the repository's Playwright expects chromium_headless_shell-1228; this environment provides build 1243
+under /opt/pw-browsers (chromium chromium-1243 chromium_headless_shell chromium_headless_shell-1243 ffmpeg-1011 headless_shell_as_downloaded network-process-on-tmp.sh ).
+
+== Attempt 2: the same configuration through a wrapper outside the repository ==
+The wrapper imports the repository's config unchanged and sets only use.launchOptions.executablePath to
+/opt/pw-browsers/chromium (with testDir, outputDir and webServer cwd made absolute so that it can live outside the
+repository). No repository file was changed. Wrapper source:
+  | // Local-only wrapper (not committed): the repository's config, unchanged, with the browser this container has.
+  | // @playwright/test 1.61.1 expects chromium_headless_shell-1228; this container provides /opt/pw-browsers/chromium.
+  | import base from "/home/user/dspack-studio/playwright.composer-smoke.config";
+  | const root = "/home/user/dspack-studio";
+  | export default {
+  |   ...base,
+  |   testDir: root + "/e2e",
+  |   outputDir: "<scratch>/pw/results-composer-smoke",
+  |   use: { ...base.use, launchOptions: { ...(base.use?.launchOptions ?? {}), executablePath: "/opt/pw-browsers/chromium" } },
+  |   webServer: (Array.isArray(base.webServer) ? base.webServer : base.webServer ? [base.webServer] : []).map((w) => ({ ...w, cwd: root })),
+  | };
+
+Smoke and product (default artifact):
+Running 131 tests using 2 workers
+  131 passed (2.0m)
+failed lines: 0
+A6a default-build spec lines passed: 11
+
+Experimental (selected specs, both A2UI versions): composer-a6a-experimental, composer-a6-1, composer-library,
+composer-promotion, composer-a3-conversion, composer-v6a
+Running 139 tests using 2 workers
+  139 passed (4.1m)
+failed lines: 0
+  composer-a6a-experimental: 7 passed
+  composer-a6-1: 14 passed
+  composer-library: 70 passed
+  composer-promotion: 5 passed
+  composer-a3-conversion: 24 passed
+  composer-v6a: 19 passed
+
+The full experimental, agent, web and local-only suites run in CI (section 13 of A6.2.md).

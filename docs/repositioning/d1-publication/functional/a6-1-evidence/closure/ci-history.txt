@@ -1,0 +1,63 @@
+# A6.1: the full CI history of the corrections' heads, including the failed attempts
+
+The cleaned job logs of all five test-job attempts below, the protocol P0 log, the failure blocks with line numbers and
+the earlier history are preserved unedited in the final independent review, `../../../a6-1-corrections-review/ci/`
+(`e8ee0fe`, carried into this branch as `fce251a`):
+
+  run-49655942649-test.txt            5cb1ddb   (last code/test commit)
+  run-49657394711-test.txt            2be2ebce  (documentation only)
+  run-49658699687-test.txt            f01fb86a  (documentation only)
+  run-49664553880-attempt1-test.txt   33c870b   (the accepted head), attempt 1
+  run-49664553880-attempt2-test.txt   33c870b   attempt 2
+  run-49664553880-protocol-p0.txt
+  failures-extract.txt                the failure blocks, with log line numbers
+  earlier-disclosure-failure-48761902150.txt, earlier-failed-runs-*.{txt,tsv}, workflow-runs-last-300.tsv
+
+The four heads carry identical code and tests (no file outside docs/ differs among 5cb1ddb, 2be2ebce, f01fb86a and
+33c870b). This record adds nothing to those logs; it states the history in one place, as the owner directed.
+
+| Run | Head | Test job | Experimental suite | Strip / Overview |
+|---|---|---|---|---|
+| 49655942649 | 5cb1ddb | passed | 946 passed, 5 skipped | 1.05 / 1.60 |
+| 49657394711 | 2be2ebce | passed | 946 passed, 5 skipped | 1.10 / 1.57 |
+| 49658699687 | f01fb86a | FAILED, not re-run (superseded) | 945 passed, 5 skipped, 1 failed | 1.11 / 1.65 |
+| 49664553880 attempt 1 | 33c870b | FAILED | 943 passed, 5 skipped, 3 failed | 0.98 / 1.68 |
+| 49664553880 attempt 2 | 33c870b | passed (the failed job re-run once) | 946 passed, 5 skipped | 1.08 / 1.58 |
+
+In every run, protocol-p0 passed ("baseline unchanged") and production-hosted-ai-off was skipped, as on every pull request.
+
+## The four failures, as observed (no cause is established for any of them)
+
+| Test | Run, protocol | What failed | Status |
+|---|---|---|---|
+| composer-v1-bar.spec.ts:269 (V1.7 at 1440 px) | 49664553880 attempt 1, A2UI 0.9.1 | Test timeout, 60 s, in openOlderPage (e2e/workspace.ts:108): Build's Technical details link was found but not visible (114 retries) | Matches the signature of an inherited disclosure race documented at V6's closure (run 48761902150, composer-v6c.spec.ts:430; commit 236db0d fixed that one test). The reviewer did not reproduce the race; the cause is not conclusively established |
+| composer-v4.spec.ts:63 (section A) | the same attempt, A2UI 0.9.1 | Build's Technical details disclosure held 0 buttons for 5 s (expected "Open Preview", "Open the surface editor") | The same signature as above; not reproduced; not conclusively established |
+| composer-v2-stage.spec.ts:265 (V2.1 at 390 px) | the same attempt, A2UI 0.9.1 | expect(seen.bottom).toBeLessThan(804): the stage's bottom edge was at 1072.98 px | Cause unestablished |
+| composer-playground.spec.ts:561 (at 1280 px) | 49658699687, A2UI 1.0 | Test timeout, 180 s, waiting for agents-more-hotel-results-1: Hotel results v1 was missing from the Sample's Agents | Cause unestablished. It resembles the implementer's earlier local composer-v6d.spec.ts:232 failure at A2UI 1.0: the eligible Sample card missing from Agents has now been observed twice during A6.1 |
+
+The three attempt-1 failures happened within about 90 seconds of one another. No failure artifact exists for any run:
+each failed job ends "No files were found with the provided path: playwright-report/. No artifacts will be uploaded",
+and the API lists none. The logs are the only evidence.
+
+## What the independent review found (e8ee0fe, REVIEW.md section 5)
+
+- No demonstrated causal connection to the authorized corrections: none of the four tests discards a packaged draft in
+  the Sample (the only path to approvedToStore), the registry helper is imported by nothing, and the four spec files and
+  both shared helpers are identical to main. A connection was not conclusively excluded.
+- Focused browser repetitions of the four tests at the accepted head: 60 of 60.
+- The same four and composer-v6d.spec.ts:232 under bounded CPU load (six busy loops, load average about 8): 34 of 34.
+- composer-v6d.spec.ts:232, five repeats: 10 of 10.
+- Targeted regressions, the whole V6d file included: 315 of 315.
+- The implementer's local run of the four tests, three repeats on two workers: 45 of 45.
+- The exact head's re-run passed in full. No further CI was started for the review.
+- None of the four tests failed in the first attempts of the 45 earlier failed or re-run workflow runs among the last 300.
+
+## Recorded follow-up: the pre-Pilot A reliability checkpoint (not authorized for implementation)
+
+1. Correct CI's failure-artifact collection and verify that diagnostic screenshots and traces are actually retained.
+2. Investigate the intermittent Sample Agents presentation at A2UI 1.0.
+3. Review the inherited disclosure test race (the shared showOlderPages helper).
+4. Investigate the unexplained stage-height failure.
+5. Retain the two optional F-1 mutation-coverage gaps (T-1, T-2).
+
+No functional milestone is introduced, and the CI workflow is not changed by A6.1's closure.

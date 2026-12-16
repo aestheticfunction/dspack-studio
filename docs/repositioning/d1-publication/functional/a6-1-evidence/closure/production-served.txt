@@ -1,0 +1,110 @@
+# A6.1 closure: what production serves, against a default build of the merged tree
+
+Fetched read-only at 2026-12-16T02:00Z, after deployment 02187a2f (version 095857fd) was serving 100%. The local build:
+pnpm --filter composer build at fce251a, whose files outside docs/ are b0815a4's (tree 31032699, the accepted head's);
+check-default-artifact: 30 files clean of 123 markers. Production's build id (y2rMl7qzOqN3JLRbWAoxy) differs from the
+one at A6a's closure (WTE8teEEyjDGs2lss_ZqN), so the pages fetched are the new version's.
+
+## The merged default build against main's (1f44d45's, built here in the same directory before A6.1)
+baseline base-out: 30 files, build id TDW82FirOqN-iYBq7i6eY
+candidate closure/merged-out: 30 files, build id qxceJjVEVW89ykS_JKhRa
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False; and the per-build render key: True
+  index.html: equal after normalising the build id: False; and the per-build render key: True
+  index.txt: equal after normalising the build id: False; and the per-build render key: True
+webpack runtime: _next/static/chunks/webpack-b009adc2ee9eca3e.js
+So A6.1's merge leaves the default artifact as main's apart from per-build values: the same 30 paths, 27 files
+byte-identical, the webpack runtime keeping production's name, and the three pages equal once the build id and the
+per-build render key are normalised.
+
+## Production against the merged build (prod-served.py: fetch every file the page references and every file of the local build by name)
+Production / : 200 8258 bytes
+Files production's page references:
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js 175654
+prod-only /_next/static/chunks/app/page-267d1ce63e7dcce8.js 3559 (HTTP 200)
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js 168418
+prod-only /_next/static/chunks/main-app-392e6a9158150230.js 530 (HTTP 200)
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js 112594
+identical /_next/static/chunks/webpack-b009adc2ee9eca3e.js 3587
+identical /_next/static/css/187a16d83569bf31.css 122914
+identical /_next/static/css/31d4f04958e0faa5.css 28405
+identical /_next/static/css/bd69822ffaa2e6c5.css 15874
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2 40240
+identical /_next/static/media/295ddeef6cfadcce.p.woff2 12776
+identical /_next/static/media/98e207f02528a563.p.woff2 10060
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2 10052
+identical /_next/static/media/db96af6b531dc71f.p.woff2 10120
+identical /_next/static/media/dd843ebd3ff03195.p.woff2 9404
+Build ids: local qxceJjVEVW89ykS_JKhRa, production y2rMl7qzOqN3JLRbWAoxy
+Every file of the local build, fetched by its own name:
+differs   /404 10065 10432
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+identical /_next/static/chunks/414.d6a2a8d6f591cf58.js
+identical /_next/static/chunks/690246ab.f7be032e2720f66b.js
+identical /_next/static/chunks/923.fcda34a89fe1c446.js
+identical /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+MISSING   /_next/static/chunks/app/layout-693c02f655d34e93.js HTTP 404
+MISSING   /_next/static/chunks/app/page-a5ad2b04907f67b4.js HTTP 404
+identical /_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js
+identical /_next/static/chunks/framework-9e1f9d888983ce30.js
+MISSING   /_next/static/chunks/main-app-14f7b0750c1523c1.js HTTP 404
+identical /_next/static/chunks/main-ba22ddacde7fbf9d.js
+identical /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+identical /_next/static/chunks/pages/_error-6db8525219b864ad.js
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js
+identical /_next/static/chunks/webpack-b009adc2ee9eca3e.js
+identical /_next/static/css/187a16d83569bf31.css
+identical /_next/static/css/31d4f04958e0faa5.css
+identical /_next/static/css/bd69822ffaa2e6c5.css
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2
+identical /_next/static/media/295ddeef6cfadcce.p.woff2
+identical /_next/static/media/98e207f02528a563.p.woff2
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2
+identical /_next/static/media/db96af6b531dc71f.p.woff2
+identical /_next/static/media/dd843ebd3ff03195.p.woff2
+identical /_next/static/y2rMl7qzOqN3JLRbWAoxy/_buildManifest.js (production build id)
+identical /_next/static/y2rMl7qzOqN3JLRbWAoxy/_ssgManifest.js (production build id)
+differs   / 7891 8258
+differs   /index.txt 4507 4507
+{'identical': 24, 'differs': 3, 'missing': 3} of 30
+
+Build-dependent values masked (the build id, the entry-chunk names, the head's per-build key):
+/404.html: local 10065, production 10432; equal masked: False; and with the edge's analytics beacon removed: True (beacon tags in production: 1)
+/index.html: local 7891, production 8258; equal masked: False; and with the edge's analytics beacon removed: True (beacon tags in production: 1)
+/index.txt: local 4507, production 4507; equal masked: True; and with the edge's analytics beacon removed: True (beacon tags in production: 0)
+
+Reading: 24 of the local build's 30 files are served byte for byte, both build manifests among them under production's
+build id. index.txt equals the local build with the build id, the entry-chunk names and the head's per-build key
+masked; index.html and /404 equal it once Cloudflare's analytics beacon, which the edge inserts before </body>, is also
+removed. The three missing names are the local build's entry chunks (page, main-app, layout); production's entry
+chunks page-267d1ce63e7dcce8.js and main-app-392e6a9158150230.js are the names recorded at A6a's closure, as at F2's,
+A3's, A4's and A5's. That is build-dependent, as before. Chunk 414 and the webpack runtime are the names production
+served at A6a's closure: the deployed default artifact is the merged default build, unchanged from A6a's in content.
+
+## Isolation in production's served files
+check-default-artifact, unmodified, over production's 29 fetched files (swapped into apps/composer/out for the run; the
+local build restored after):
+check-default-artifact: 29 files clean of 123 markers
+  0 file(s): "Finalized · not approved on this device" 
+  0 file(s): "not approved on this device" 
+  0 file(s): "approvedToStore" 
+  0 file(s): "unopenedOf" 
+  0 file(s): "addProjectEntry" 
+  0 file(s): "commit-unconfirmed" 
+  0 file(s): "could not be confirmed" 
+  0 file(s): "project-registry" 
+  0 file(s): "composer.experimental.workspace." 
+  0 file(s): "Try it as an agent would" 
+  0 file(s): "composer-runner" 
+  0 file(s): "local-runner" 
+  0 file(s): "notice-import-warning" 
+  0 file(s): "importWarnings" 
+  1 file(s): "This file has compositions; this build does not keep them" 414.d6a2a8d6f591cf58.js 
+  1 file(s): "importDisclosure" 414.d6a2a8d6f591cf58.js 
+
+A6.1's experimental wording ("not approved on this device"), its writers (approvedToStore, unopenedOf), the unused
+registry helper and its words (addProjectEntry, commit-unconfirmed, "could not be confirmed", project-registry), the
+experimental workspace namespace, A5's simulation and the local runner are in none of production's files. A6a's
+disclosure and its counter are served in chunk 414 alone, as at A6a's closure.

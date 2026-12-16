@@ -1,0 +1,61 @@
+Chromium 158.0.8127.88
+user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+ok   vector baseline: serialized
+ok   vector baseline: UTF-8 bytes
+ok   vector baseline: sha256
+ok   vector whitespace: serialized
+ok   vector whitespace: UTF-8 bytes
+ok   vector whitespace: sha256
+ok   vector keys-reordered: serialized
+ok   vector keys-reordered: UTF-8 bytes
+ok   vector keys-reordered: sha256
+ok   vector nested-keys-reordered-1: serialized
+ok   vector nested-keys-reordered-1: UTF-8 bytes
+ok   vector nested-keys-reordered-1: sha256
+ok   vector nested-keys-reordered-2: serialized
+ok   vector nested-keys-reordered-2: UTF-8 bytes
+ok   vector nested-keys-reordered-2: sha256
+ok   vector array-reordered: serialized
+ok   vector array-reordered: UTF-8 bytes
+ok   vector array-reordered: sha256
+ok   vector integer-like-keys: serialized
+ok   vector integer-like-keys: UTF-8 bytes
+ok   vector integer-like-keys: sha256
+ok   vector duplicate-keys: serialized
+ok   vector duplicate-keys: UTF-8 bytes
+ok   vector duplicate-keys: sha256
+ok   vector string-escapes: serialized
+ok   vector string-escapes: UTF-8 bytes
+ok   vector string-escapes: sha256
+ok   vector surrogates: serialized
+ok   vector surrogates: UTF-8 bytes
+ok   vector surrogates: sha256
+ok   vector numbers: serialized
+ok   vector numbers: UTF-8 bytes
+ok   vector numbers: sha256
+ok   vector proto-key: serialized
+ok   vector proto-key: UTF-8 bytes
+ok   vector proto-key: sha256
+ok   vector empty: serialized
+ok   vector empty: UTF-8 bytes
+ok   vector empty: sha256
+ok   vector unicode-nfc: serialized
+ok   vector unicode-nfc: UTF-8 bytes
+ok   vector unicode-nfc: sha256
+ok   vector unicode-nfd: serialized
+ok   vector unicode-nfd: UTF-8 bytes
+ok   vector unicode-nfd: sha256
+ok   definition vector: contentHash
+ok   item vector: manifest
+ok   item vector: itemHash
+ok   fixture astryx: every contentHash and itemHash (4 items)
+ok   fixture shadcn: every contentHash and itemHash (2 items)
+ok   fixture shadcn-pre-f2: every contentHash and itemHash (1 items)
+ok   fixture empty-bound: every contentHash and itemHash (0 items)
+ok   1e400 parses to Infinity and is refused, not written as null
+ok   -1e400 inside an object is refused
+ok   negative zero serializes as 0
+ok   9007199254740993 is read as 9007199254740992 and written so
+ok   a lone surrogate is escaped in lowercase
+ok   an own __proto__ member is written back
+58 checks, 0 failed; 19 fixture hashes recomputed in the browser

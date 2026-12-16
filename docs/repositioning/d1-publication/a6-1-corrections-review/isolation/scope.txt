@@ -1,0 +1,124 @@
+Scope of the corrections: previously reviewed candidate 0fe84d925a773d9e2fe363e555e568c68ad361d2 .. revised candidate 33c870b1a150ee4cc84468deffb7409e1c49fa65
+
+== every changed path outside docs/ (name-status, numstat)
+M	apps/composer/app/project-registry.test.ts
+M	apps/composer/app/project-registry.ts
+A	apps/composer/experimental/workspace/a6-1-f1.test.ts
+M	apps/composer/experimental/workspace/runtime.ts
+81	2	apps/composer/app/project-registry.test.ts
+19	4	apps/composer/app/project-registry.ts
+259	0	apps/composer/experimental/workspace/a6-1-f1.test.ts
+12	2	apps/composer/experimental/workspace/runtime.ts
+
+== changed paths under docs/, by folder
+      3 docs/repositioning/d1-publication/a6-1-review/ci/…
+      5 docs/repositioning/d1-publication/a6-1-review/identity/…
+      3 docs/repositioning/d1-publication/a6-1-review/isolation/…
+     13 docs/repositioning/d1-publication/a6-1-review/probes/…
+     56 docs/repositioning/d1-publication/a6-1-review/results/…
+     12 docs/repositioning/d1-publication/a6-1-review/screenshots/…
+      1 docs/repositioning/d1-publication/a6-1-review/skills/…
+      2 docs/repositioning/d1-publication/a6-1-review/…
+     17 docs/repositioning/d1-publication/functional/a6-1-evidence/…
+      3 docs/repositioning/d1-publication/functional/…
+
+== the source diff of the two production files
+diff --git a/apps/composer/app/project-registry.ts b/apps/composer/app/project-registry.ts
+index 40f3479..a11a5ca 100644
+--- a/apps/composer/app/project-registry.ts
++++ b/apps/composer/app/project-registry.ts
+@@ -1,12 +1,25 @@
+ /**
+  * A6.1 (G3; docs/repositioning/d1-publication/functional/A6.1.md; A6-ARCHITECTURE.md, W2 and M7): add one project to
+- * the project list, and say truthfully whether it is listed.
++ * the project list, and say truthfully what is known of the write.
+  *
+  * Unlike createProject (projects.ts), whose write is a convenience that may fail silently, this reports success only
+  * when the list was written and reads back exactly as written. It never overwrites a list it cannot read, keeps every
+  * existing entry exactly as stored (one this build does not understand included, in its place), and refuses an id
+  * already listed.
+  *
++ * Three outcomes (S-1, a6-1-review/REVIEW.md):
++ * - Nothing was written: `unavailable`, `invalid`, `unreadable`, `duplicate` (before the write) and `not-written` (the
++ *   store refused the write).
++ * - Written and confirmed: `ok`, the list read back exactly as written.
++ * - Written, not confirmed: `commit-unconfirmed`. The store accepted the write, but the read-back threw or differed (a
++ *   write the store did not keep, another writer between the write and the read-back, or the same list in other
++ *   bytes). The project may be listed or not; this result says neither. Nothing is written again, retried, rolled back
++ *   or removed.
++ *
++ * For A6.3, its first caller (a prerequisite, not implemented here): an unconfirmed commit never by itself authorizes
++ * deleting staged project content. The caller establishes the registry's current state by project id, accounts for
++ * concurrent writers, and defines a safe recovery for a state that stays unreadable.
++ *
+  * Nothing imports this module yet: the import paths keep createProject until a later increment is authorized (A6.3).
+  * It is a module of its own, not an export of projects.ts, so that neither build's module graph changes until then
+  * (an unused export added to projects.ts changed the default build's webpack runtime, by its minified names only).
+@@ -42,7 +55,9 @@ function holdable(p: unknown): p is StoredProject {
+ 
+ export type AddProjectResult =
+   | { ok: true; project: StoredProject }
+-  | { ok: false; code: "unavailable" | "unreadable" | "invalid" | "duplicate" | "not-written" | "not-listed"; reason: string };
++  | { ok: false; code: "unavailable" | "unreadable" | "invalid" | "duplicate" | "not-written"; reason: string }
++  /** Written, but not confirmed: the project may be listed or not (S-1). Never read as absent. */
++  | { ok: false; code: "commit-unconfirmed"; reason: string };
+ 
+ export function addProjectEntry(project: StoredProject): AddProjectResult {
+   const s = storage();
+@@ -78,9 +93,9 @@ export function addProjectEntry(project: StoredProject): AddProjectResult {
+   try {
+     back = s.getItem(KEY);
+   } catch (e) {
+-    return { ok: false, code: "not-listed", reason: `the project list could not be read back (${errorText(e)})` };
++    return { ok: false, code: "commit-unconfirmed", reason: `the project list was written but could not be read back (${errorText(e)}), so the write could not be confirmed: the project may be listed` };
+   }
+-  if (back !== next) return { ok: false, code: "not-listed", reason: "the project list did not read back as written" };
++  if (back !== next) return { ok: false, code: "commit-unconfirmed", reason: "the project list was written but read back differently, so the write could not be confirmed: the project may be listed" };
+   return { ok: true, project };
+ }
+ 
+diff --git a/apps/composer/experimental/workspace/runtime.ts b/apps/composer/experimental/workspace/runtime.ts
+index dea92bd..c49e848 100644
+--- a/apps/composer/experimental/workspace/runtime.ts
++++ b/apps/composer/experimental/workspace/runtime.ts
+@@ -156,8 +156,18 @@ export const unopenedOf = (loaded: Pick<LoadedLibrary, "stored">): { drafts: rea
+ /** A6.1 (G2): the drafts record to write: every stored draft this build cannot open, as stored, then `drafts`. */
+ export const draftsToStore = (loaded: Pick<LoadedLibrary, "stored">, drafts: readonly CompositionDefinition[]): CompositionDefinition[] => [...unopenedOf(loaded).drafts, ...drafts];
+ 
+-/** A6.1 (G2): the approved list of the versions record to write: every stored version this build cannot open, then `approved`. */
+-export const approvedToStore = (loaded: Pick<LoadedLibrary, "stored">, approved: readonly CompositionDefinition[]): CompositionDefinition[] => [...unopenedOf(loaded).approved, ...approved];
++/**
++ * A6.1 (G2): the approved list of the versions record to write: every stored version this build cannot open, then
++ * `approved`. F-1: an approval re-reads the record, kept versions included, and that list becomes the session's
++ * `stored.approved`; so a kept version may already be in `approved`. One there with identical content is the same
++ * definition and is not written again. A differing definition at the same id and version is never taken for it: both
++ * are written, as stored, and the loader's rules decide what a later build makes of them. Copies a record already held
++ * stay as they were; nothing here repairs a record.
++ */
++export function approvedToStore(loaded: Pick<LoadedLibrary, "stored">, approved: readonly CompositionDefinition[]): CompositionDefinition[] {
++  const listed = new Set(approved.map((c) => JSON.stringify(c)));
++  return [...unopenedOf(loaded).approved.filter((c) => !listed.has(JSON.stringify(c))), ...approved];
++}
+ 
+ /**
+  * A6.1 (G2): every composition id this context holds: each the library shows, and each held only by a stored definition
+
+== test files: changed between the failing-first commit b882283 and the revised candidate?
+0
+(0 = unchanged since they were committed failing-first)
+
+== the one earlier assertion that was adapted (project-registry.test.ts, reviewed candidate .. b882283), removed and added lines
+-  it("a write that is accepted but not kept: reported as not listed", () => {
+-    if (!r.ok) expect(r.code).toBe("not-listed");
+
+== importers of the registry helper at the revised candidate
+apps/composer/app/project-registry.test.ts:12:import { addProjectEntry } from "./project-registry";
+
+== words for functionality that is not authorized, in the added lines of the two production files
+0
+(count of added lines naming a saver, restorer, journal, binding or restore report; the module header's sentence about A6.3 is prose)
+
+== Playwright files against main
+ e2e/composer-a6-1.spec.ts                  | 260 +++++++++++++++++++++++++++++
+ playwright.composer-experimental.config.ts |   4 +-
+ 2 files changed, 262 insertions(+), 2 deletions(-)

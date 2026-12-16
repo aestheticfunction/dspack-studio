@@ -1,0 +1,31 @@
+Every SHA256SUMS file under docs/ at the revised candidate 33c870b, verified from a clean extract (git archive).
+Each is checked from its own folder; the nine older ones list paths relative to the folder above and are checked from there.
+
+OK (16 entries, own folder)  docs/blocks/stage3/SHA256SUMS
+OK (41 entries, folder above) docs/repositioning/d1-publication/a1-c-a1-1-review/evidence/SHA256SUMS
+OK (51 entries, folder above) docs/repositioning/d1-publication/a1-c-a1-2-review/evidence/SHA256SUMS
+OK (41 entries, folder above) docs/repositioning/d1-publication/a1-review/evidence/SHA256SUMS
+OK (16 entries, own folder)  docs/repositioning/d1-publication/a3-corrections-review/evidence/SHA256SUMS
+OK (32 entries, own folder)  docs/repositioning/d1-publication/a3-review/evidence/SHA256SUMS
+OK (66 entries, own folder)  docs/repositioning/d1-publication/a4-corrections-review/evidence/SHA256SUMS
+OK (44 entries, own folder)  docs/repositioning/d1-publication/a4-review/evidence/SHA256SUMS
+OK (47 entries, own folder)  docs/repositioning/d1-publication/a4-sf1-review/evidence/SHA256SUMS
+OK (104 entries, own folder)  docs/repositioning/d1-publication/a5-corrections-review/SHA256SUMS
+OK (52 entries, own folder)  docs/repositioning/d1-publication/a5-n1-review/SHA256SUMS
+OK (125 entries, own folder)  docs/repositioning/d1-publication/a5-review/SHA256SUMS
+OK (94 entries, own folder)  docs/repositioning/d1-publication/a6-1-review/SHA256SUMS
+OK (86 entries, own folder)  docs/repositioning/d1-publication/a6a-corrections-review/SHA256SUMS
+OK (102 entries, own folder)  docs/repositioning/d1-publication/a6a-review/SHA256SUMS
+OK (129 entries, own folder)  docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence/SHA256SUMS
+OK (36 entries, folder above) docs/repositioning/d1-publication/f2-emitter-rc-review/evidence/SHA256SUMS
+OK (50 entries, own folder)  docs/repositioning/d1-publication/f2-g1-generator-review/evidence/SHA256SUMS
+OK (38 entries, own folder)  docs/repositioning/d1-publication/f2-s1-review/evidence/SHA256SUMS
+OK (40 entries, own folder)  docs/repositioning/d1-publication/functional/a6-1-evidence/SHA256SUMS
+OK (21 entries, own folder)  docs/repositioning/d1-publication/functional/a6-architecture-evidence/SHA256SUMS
+OK (49 entries, folder above) docs/repositioning/d1-publication/v5-final-review/evidence/SHA256SUMS
+OK (20 entries, folder above) docs/repositioning/d1-publication/v6-c1-review/evidence/SHA256SUMS
+OK (91 entries, folder above) docs/repositioning/d1-publication/v6-final-review/evidence/SHA256SUMS
+OK (28 entries, folder above) docs/repositioning/d1-publication/v6b-m1-review/evidence/SHA256SUMS
+OK (96 entries, folder above) docs/repositioning/d1-publication/v6b-review/evidence/SHA256SUMS
+
+checksum files: 26; verifying: 26

@@ -1,0 +1,20 @@
+{
+ "additions": 54649,
+ "base": "b0815a4af501150509f36ed8f4028bd027f08ea9",
+ "base_ref": "main",
+ "changed_files": 145,
+ "commits": 12,
+ "deletions": 19,
+ "draft": true,
+ "head": "22996f4ed64814e23bec20a39cab38fc99531ede",
+ "head_ref": "claude/brave-shannon-6qog9s",
+ "mergeable_state": "clean",
+ "merged": false,
+ "number": 194,
+ "read_at": [
+  "2026-12-16 before reviewing",
+  "2026-12-16T12:42Z before the verdict (identical)"
+ ],
+ "state": "open",
+ "updated_at": "2026-12-16T10:21:20Z"
+}

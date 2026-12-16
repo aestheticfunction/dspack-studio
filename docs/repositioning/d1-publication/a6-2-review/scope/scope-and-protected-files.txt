@@ -1,0 +1,100 @@
+# text search for the new directory or its exports outside it, in everything tracked that is not documentation
+(end of matches: 0 files)
+
+# positive control: the same search inside the new directory
+14
+
+# main..candidate by status and area
+116 A docs
+21 A new portability directory
+8 M docs
+
+# the 21 files of the new directory
+A	apps/composer/experimental/portability/a6-2-fixtures.test.ts
+A	apps/composer/experimental/portability/a6-2-hash.test.ts
+A	apps/composer/experimental/portability/a6-2-history.test.ts
+A	apps/composer/experimental/portability/a6-2-integrity-limits.test.ts
+A	apps/composer/experimental/portability/a6-2-isolation.test.ts
+A	apps/composer/experimental/portability/a6-2-planner.test.ts
+A	apps/composer/experimental/portability/a6-2-saver.test.ts
+A	apps/composer/experimental/portability/a6-2-validate.test.ts
+A	apps/composer/experimental/portability/contract.ts
+A	apps/composer/experimental/portability/env.ts
+A	apps/composer/experimental/portability/fixtures/astryx.compositions-section.json
+A	apps/composer/experimental/portability/fixtures/empty-bound.compositions-section.json
+A	apps/composer/experimental/portability/fixtures/pre-f2-shadcn.reverse.json
+A	apps/composer/experimental/portability/fixtures/shadcn-pre-f2.compositions-section.json
+A	apps/composer/experimental/portability/fixtures/shadcn.compositions-section.json
+A	apps/composer/experimental/portability/hash.ts
+A	apps/composer/experimental/portability/history.ts
+A	apps/composer/experimental/portability/plan.ts
+A	apps/composer/experimental/portability/save.ts
+A	apps/composer/experimental/portability/test-world.ts
+A	apps/composer/experimental/portability/validate.ts
+
+# protected files: blob at main and at the candidate
+same d9a22c165b7544e129d170fa4f8becaff8c28961 pnpm-lock.yaml
+same 3f79967daa31a20713753d0da4d28c5134a9d3c2 package.json
+same 3ff5faaaf5f139c707e338e7e89e51606e9e0ace pnpm-workspace.yaml
+same c9b6fef917fbcce4c68044bc6365ae47396341ae .github/workflows/ci.yml
+same 2be758a22a8ad52eea8f28493062ba9da64fc95d apps/composer/package.json
+same 2b00da4be915c22ca6c68fb08c2c445c6b120135 apps/composer/next.config.mjs
+same e3a263df681d0d3a06e072da8c07545f149edf82 apps/composer/app/project-portability.ts
+same d33cbd0980342768b018a9e698ba1f2b8d0a238e apps/composer/app/state.tsx
+same ef60fb0aa43f6c36d66ee33a1683028d06d72dad apps/composer/app/projects.ts
+same a11a5ca2adbdc425cc62f230cf5b94dcd20c028f apps/composer/app/project-registry.ts
+same 46bb6cb1f9c8d2e3ddf9e06bed7bfb42fab279dd apps/composer/app/catalog-export.ts
+same 113c68ac81b186373be36f26139e99a867a5952c apps/composer/app/block-provenance.ts
+same 39c47079eb8dcad0a1149dec6f6a5abcdf724498 apps/composer/experimental/workspace/storage.ts
+same c49e84810dba3abd8c9501d89e8b80a9225cbad6 apps/composer/experimental/workspace/runtime.ts
+same 23f9f0962f008e87a93caad104a9570e50d32ee4 apps/composer/experimental/workspace/context.ts
+same 5b85d172095f2f31326330630b0de4ba9e4770f8 apps/composer/experimental/workspace/authority.ts
+same ee27dfd9d6809207868d7ba01ab0a928d8a51c91 apps/composer/experimental/workspace/withdrawal.ts
+same b109209999fa13a9769d916c0bd94a99f325e8e4 apps/composer/experimental/workspace/project-records.ts
+same 4fa90fcd5fc3315693e17baf3988a51fa4102ac5 apps/composer/scripts/check-default-artifact.mjs
+same 53eb31e1586903b4a408c1c11d65b0e38c57240f apps/composer/scripts/check-experimental-deploy.mjs
+same fc347716f15448b45f21b46b7dfe775bd2ca5e32 packages/composer-core/src/compositions/schema.ts
+same 56321745d21ada092b0e1f7dbe2369fe09aedbb2 packages/composer-core/src/compositions/index.ts
+same 1f19d9d0ac6b5f93d5bfe7a4fa62d0e02eac7b85 packages/composer-core/src/index.ts
+same 2b3aee0c043af9f5cb6dec7a438420d03c5f8100 apps/composer/experimental/compositions/astryx.compositions.json
+same 8be7417cb04a5039d7d9059781a5e89a1358dd91 apps/composer/experimental/blocks/astryx.blocks.json
+same 9c5c6c4f48478d602b90e6425128cd0303aed54e apps/composer/experimental/blocks/shadcn-v3.blocks.json
+same a28596a27192b41f566b1d8c7a6bd332e1f60ab2 apps/composer/shadcn-v3-project/shadcn-ui.dspack.json
+same 173f842ef930f71eed48acfd96328b710831ce70 apps/composer/astryx-project/astryx.dspack.json
+same cbb3eb0ecf4f28349aabc8c8a0ee19ba9c385fb0 wrangler.jsonc
+same c35e01f42bd0d6c6a4a91299b009c255dab1b60d wrangler.composer-experimental.jsonc
+
+# whole trees: identical at main and the candidate
+same tree 92bb660c6c6fad8d3f7a13e4e6370a2d9dd5af80 .github
+same tree ca1f7a68f0fe1502a7e1aeaeac98a7f041f154a8 packages
+same tree f2dfa38ca095730feb21048d6fa9ab33dcbeb284 e2e
+same tree 665b1a607035f24872eccef7022eb635ba379b54 acceptance
+same tree 5999defa93f6e417f659e8dcff4c6fa967187e40 apps/web
+same tree 03c00035828e434b3c6dc3a05c83e024106816e8 apps/agent
+same tree ae1692fffad9880e6cde6e2d4f3e51af45974696 apps/authority
+same tree 5efe7da48530cb9b491367895c664748b78374ef apps/composer-runner
+same tree b1fe09b2a89f0af0f7b0769eae41267afa0b7372 apps/composer/app
+same tree bc7ed752a6ed9cc822a8ded74a0cda522bb859d3 apps/composer/scripts
+same tree e8968743769442b9db93f879bef092e6f372ac8d apps/composer/lib
+same tree e81f9a76630f5c042dd710d79a73c9468f977d03 apps/composer/experimental/workspace
+same tree 9c3165996db4e6690114348a1264bb8111b80855 apps/composer/experimental/compositions
+same tree 54851d0785636f5987bb6b2871547c1230e49d74 apps/composer/experimental/blocks
+same tree 12c1a6b81e9fab6552d46af2af97234816d9b95c apps/composer/experimental/design-system
+same tree fc3c69dfc79c5c7745062b7cf3058cf65d09ef45 docs/repositioning/protocol-check
+same tree c0c08cb52013288453804484ba207c2b2da2de1d docs/repositioning/s3
+
+# apps/composer/experimental: the only entry that differs
+5a6
+> 040000 tree 5dda6374da8565e2e6b27e73815030a17ddc9ca7	apps/composer/experimental/portability
+
+# root entries that differ
+10,11c10,11
+< 040000 tree e9984d8fb620ae978303e7efb221567112391e30	apps
+< 040000 tree ab09dc2d80e243e0529c8f784e6de87f0a733616	docs
+---
+> 040000 tree 27d314e6e2e183b46a23484d1051f3a196f5c5c7	apps
+> 040000 tree 2bdac3700d999b2eb5467b0b4f63ae02ac683857	docs
+5c5
+< 040000 tree 44ff8c4c225eef0d5bef80c493b4b7846264ee8e	apps/composer/experimental
+---
+> 040000 tree 8b98092eb33d288329bbdb9b4bc45708876f8d2a	apps/composer/experimental

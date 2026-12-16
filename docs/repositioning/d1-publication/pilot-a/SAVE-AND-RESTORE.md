@@ -4,12 +4,19 @@
 honest part of the composition portability plan ([../d13a/PORTABILITY.md](../d13a/PORTABILITY.md)) that Pilot A
 needs, and leaves the rest of portability where the roadmap schedules it.
 
-**Status, after A6a's closure:** the owner **adopted** this plan and took its decisions PA-1 to PA-4 as recommended
+**Status, during A6.2's acceptance:** the owner **adopted** this plan and took its decisions PA-1 to PA-4 as recommended
 (section 7; [../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.27). **A6a**, section 3.3's notice, is
 **closed**: accepted, merged at `1f44d45` and verified in production, in the default and the experimental readers
 ([../functional/A6a.md](../functional/A6a.md), section 17; roadmap section 7.29). **PA-4's order holds: the notice
-shipped before the writer.** The saver and restorer (A6) are not authorized; A6 begins with a separate, read-only
-architectural reconciliation. The text below is the plan as adopted, unchanged; A6a's reconciliation of it
+shipped before the writer.** A6's architectural reconciliation (`2e8f105`) set three increments, and the owner's
+decisions are in [../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md). **A6.1**, which makes today's
+finalized, approval and draft states truthful and safe and saves or restores nothing, is **closed**: merged at `b0815a4`,
+verified on `main` and in production, experimental only and not activated ([../functional/A6.1.md](../functional/A6.1.md),
+section 17; roadmap section 7.33). **A6.2**, the saver, validator and stage-zero restore planner as unexposed pure
+functions, has had its decision checkpoint (A6.2-D1 to A6.2-D6) and is **authorized and implemented, and under
+independent acceptance** (draft pull request aestheticfunction/dspack-studio#194, with the owner's targeted SF-1 and
+SF-2 corrections; [../functional/A6.2.md](../functional/A6.2.md); roadmap section 7.35): not merged, not closed, and
+nothing a designer can reach. The restorer and the two entry points (A6.3) are not authorized. The text below is the plan as adopted, unchanged; A6a's reconciliation of it
 against today's code is in A6a.md, sections 11 and 12.
 
 | | |

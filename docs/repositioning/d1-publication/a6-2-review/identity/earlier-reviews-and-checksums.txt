@@ -1,0 +1,90 @@
+Every tracked SHA256SUMS file at the candidate 22996f4ed64814e23bec20a39cab38fc99531ede, verified (sha256sum -c) and compared with main b0815a4
+Each list is checked from the directory its paths are relative to (its own folder, or the review folder above an evidence/ folder).
+columns: entries | OK | not OK | base | tracked files under base | tree at main vs candidate | path
+16 | 16 | 0 | docs/blocks/stage3 | 17 | identical | docs/blocks/stage3/SHA256SUMS
+41 | 41 | 0 | docs/repositioning/d1-publication/a1-c-a1-1-review | 43 | identical | docs/repositioning/d1-publication/a1-c-a1-1-review/evidence/SHA256SUMS
+51 | 51 | 0 | docs/repositioning/d1-publication/a1-c-a1-2-review | 53 | identical | docs/repositioning/d1-publication/a1-c-a1-2-review/evidence/SHA256SUMS
+41 | 41 | 0 | docs/repositioning/d1-publication/a1-review | 43 | identical | docs/repositioning/d1-publication/a1-review/evidence/SHA256SUMS
+16 | 16 | 0 | docs/repositioning/d1-publication/a3-corrections-review/evidence | 17 | identical | docs/repositioning/d1-publication/a3-corrections-review/evidence/SHA256SUMS
+32 | 32 | 0 | docs/repositioning/d1-publication/a3-review/evidence | 33 | identical | docs/repositioning/d1-publication/a3-review/evidence/SHA256SUMS
+66 | 66 | 0 | docs/repositioning/d1-publication/a4-corrections-review/evidence | 67 | identical | docs/repositioning/d1-publication/a4-corrections-review/evidence/SHA256SUMS
+44 | 44 | 0 | docs/repositioning/d1-publication/a4-review/evidence | 45 | identical | docs/repositioning/d1-publication/a4-review/evidence/SHA256SUMS
+47 | 47 | 0 | docs/repositioning/d1-publication/a4-sf1-review/evidence | 48 | identical | docs/repositioning/d1-publication/a4-sf1-review/evidence/SHA256SUMS
+104 | 104 | 0 | docs/repositioning/d1-publication/a5-corrections-review | 105 | identical | docs/repositioning/d1-publication/a5-corrections-review/SHA256SUMS
+52 | 52 | 0 | docs/repositioning/d1-publication/a5-n1-review | 53 | identical | docs/repositioning/d1-publication/a5-n1-review/SHA256SUMS
+125 | 125 | 0 | docs/repositioning/d1-publication/a5-review | 126 | identical | docs/repositioning/d1-publication/a5-review/SHA256SUMS
+55 | 55 | 0 | docs/repositioning/d1-publication/a6-1-corrections-review | 56 | new-in-candidate | docs/repositioning/d1-publication/a6-1-corrections-review/SHA256SUMS
+94 | 94 | 0 | docs/repositioning/d1-publication/a6-1-review | 95 | identical | docs/repositioning/d1-publication/a6-1-review/SHA256SUMS
+86 | 86 | 0 | docs/repositioning/d1-publication/a6a-corrections-review | 87 | identical | docs/repositioning/d1-publication/a6a-corrections-review/SHA256SUMS
+102 | 102 | 0 | docs/repositioning/d1-publication/a6a-review | 103 | identical | docs/repositioning/d1-publication/a6a-review/SHA256SUMS
+129 | 129 | 0 | docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence | 130 | identical | docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence/SHA256SUMS
+36 | 36 | 0 | docs/repositioning/d1-publication/f2-emitter-rc-review | 37 | identical | docs/repositioning/d1-publication/f2-emitter-rc-review/evidence/SHA256SUMS
+50 | 50 | 0 | docs/repositioning/d1-publication/f2-g1-generator-review/evidence | 51 | identical | docs/repositioning/d1-publication/f2-g1-generator-review/evidence/SHA256SUMS
+38 | 38 | 0 | docs/repositioning/d1-publication/f2-s1-review/evidence | 39 | identical | docs/repositioning/d1-publication/f2-s1-review/evidence/SHA256SUMS
+47 | 47 | 0 | docs/repositioning/d1-publication/functional/a6-1-evidence | 48 | changed | docs/repositioning/d1-publication/functional/a6-1-evidence/SHA256SUMS
+22 | 22 | 0 | docs/repositioning/d1-publication/functional/a6-2-architecture-evidence | 23 | new-in-candidate | docs/repositioning/d1-publication/functional/a6-2-architecture-evidence/SHA256SUMS
+27 | 27 | 0 | docs/repositioning/d1-publication/functional/a6-2-evidence | 28 | new-in-candidate | docs/repositioning/d1-publication/functional/a6-2-evidence/SHA256SUMS
+21 | 21 | 0 | docs/repositioning/d1-publication/functional/a6-architecture-evidence | 22 | identical | docs/repositioning/d1-publication/functional/a6-architecture-evidence/SHA256SUMS
+49 | 49 | 0 | docs/repositioning/d1-publication/v5-final-review | 52 | identical | docs/repositioning/d1-publication/v5-final-review/evidence/SHA256SUMS
+20 | 20 | 0 | docs/repositioning/d1-publication/v6-c1-review | 22 | identical | docs/repositioning/d1-publication/v6-c1-review/evidence/SHA256SUMS
+91 | 91 | 0 | docs/repositioning/d1-publication/v6-final-review | 93 | identical | docs/repositioning/d1-publication/v6-final-review/evidence/SHA256SUMS
+28 | 28 | 0 | docs/repositioning/d1-publication/v6b-m1-review | 30 | identical | docs/repositioning/d1-publication/v6b-m1-review/evidence/SHA256SUMS
+96 | 96 | 0 | docs/repositioning/d1-publication/v6b-review | 99 | identical | docs/repositioning/d1-publication/v6b-review/evidence/SHA256SUMS
+checksum files: 29, fully OK: 29
+
+The one 'changed' folder, functional/a6-1-evidence: the A6.1 closure commits fce251a and f2472f5 (part of this PR's 12 commits) add closure/ files and update README.md and SHA256SUMS:
+M	docs/repositioning/d1-publication/functional/a6-1-evidence/README.md
+M	docs/repositioning/d1-publication/functional/a6-1-evidence/SHA256SUMS
+A	docs/repositioning/d1-publication/functional/a6-1-evidence/closure/ci-history.txt
+A	docs/repositioning/d1-publication/functional/a6-1-evidence/closure/identities.txt
+A	docs/repositioning/d1-publication/functional/a6-1-evidence/closure/main-ci.txt
+A	docs/repositioning/d1-publication/functional/a6-1-evidence/closure/production-cloudflare.txt
+A	docs/repositioning/d1-publication/functional/a6-1-evidence/closure/production-hosted-ai.txt
+A	docs/repositioning/d1-publication/functional/a6-1-evidence/closure/production-served.txt
+A	docs/repositioning/d1-publication/functional/a6-1-evidence/closure/production-specs.txt
+
+'new-in-candidate': a6-1-corrections-review (the final A6.1 review, preserved by fce251a; compared with e8ee0fe below), a6-2-architecture-evidence, a6-2-evidence.
+a6-1-corrections-review tree at candidate: 10bc1e0aa1c13cd08054ee78ef7162fb45f56d30
+a6-1-corrections-review tree at e8ee0fe:   10bc1e0aa1c13cd08054ee78ef7162fb45f56d30
+a6-2-architecture-evidence tree at candidate: bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6
+a6-2-architecture-evidence tree at 0268b9b:   bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6
+A6.2-ARCHITECTURE.md blob at candidate / 0268b9b: 1d566b74258846feff19c597322845fcee6fb2d6 / 1d566b74258846feff19c597322845fcee6fb2d6
+a6-architecture-evidence tree at candidate / main / 2e8f105: f1c32a111ddc3aedf6d922b130d429d9908e98ff / f1c32a111ddc3aedf6d922b130d429d9908e98ff / f1c32a111ddc3aedf6d922b130d429d9908e98ff
+A6-ARCHITECTURE.md blob at candidate / main / 2e8f105: 028c15be2a45375c5e37c591ce94935d063d7c2e / 028c15be2a45375c5e37c591ce94935d063d7c2e / 028c15be2a45375c5e37c591ce94935d063d7c2e
+
+review folders (docs/repositioning/d1-publication/*-review) present at main, tree compared with the candidate:
+identical docs/repositioning/d1-publication/173-l1-l4-review
+identical docs/repositioning/d1-publication/177-178-review
+identical docs/repositioning/d1-publication/a1-c-a1-1-review
+identical docs/repositioning/d1-publication/a1-c-a1-2-review
+identical docs/repositioning/d1-publication/a1-review
+identical docs/repositioning/d1-publication/a3-corrections-review
+identical docs/repositioning/d1-publication/a3-review
+identical docs/repositioning/d1-publication/a4-corrections-review
+identical docs/repositioning/d1-publication/a4-review
+identical docs/repositioning/d1-publication/a4-sf1-review
+identical docs/repositioning/d1-publication/a5-corrections-review
+identical docs/repositioning/d1-publication/a5-n1-review
+identical docs/repositioning/d1-publication/a5-review
+identical docs/repositioning/d1-publication/a6-1-review
+identical docs/repositioning/d1-publication/a6a-corrections-review
+identical docs/repositioning/d1-publication/a6a-review
+identical docs/repositioning/d1-publication/d11a-review
+identical docs/repositioning/d1-publication/d11b-review
+identical docs/repositioning/d1-publication/d12-review
+identical docs/repositioning/d1-publication/d13a-remediation-review
+identical docs/repositioning/d1-publication/d13a-review
+identical docs/repositioning/d1-publication/f2-composer-acceptance-review
+identical docs/repositioning/d1-publication/f2-emitter-rc-review
+identical docs/repositioning/d1-publication/f2-g1-generator-review
+identical docs/repositioning/d1-publication/f2-s1-review
+identical docs/repositioning/d1-publication/v1-v3-review
+identical docs/repositioning/d1-publication/v4-review
+identical docs/repositioning/d1-publication/v41-c5-review
+identical docs/repositioning/d1-publication/v5-final-review
+identical docs/repositioning/d1-publication/v5-review
+identical docs/repositioning/d1-publication/v6-c1-review
+identical docs/repositioning/d1-publication/v6-final-review
+identical docs/repositioning/d1-publication/v6b-m1-review
+identical docs/repositioning/d1-publication/v6b-review
+review folders at the candidate: 35 (the 34 at main and a6-1-corrections-review)

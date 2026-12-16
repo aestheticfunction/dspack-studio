@@ -1,0 +1,58 @@
+A. One real definition (the packaged conversion-review, as the record parser holds it)
+  runtime compositionSha256 (status: draft): 99998a95744e220d99a00e15239a9d3c348712f3b59237b34ddc004d34046739
+  runtime compositionSha256 (status: approved): a05f068a7b74d2aaf2e9f8af2d88d1599c2d091b437c1785dc3a56f707183535
+  keys of the stored definition: ["id","version","status","name","summary","parameters","data","inputs","actions","states","scenarios"]
+  keys of the travelling definition: ["id","version","name","summary","parameters","data","inputs","actions","states","scenarios"]
+  portable contentHash of the travelling definition: 59ee3108fa9a546a0c8ebcac7c62ca425ede79e8938ad993aa462d6cbc31430c
+  is the portable hash either runtime hash: [false,false]
+  status put back LAST, then parsed: runtime hash as draft equals the original: true
+  status put back LAST, then parsed: runtime hash as approved equals the original's approved: true
+  the travelling definition alone (no status) is refused by the parser: true
+B. The saver's hash survives the file: written with an indent of 2, read again, serialized again
+  serialize(read) === serialize(written): true
+  hash of what was read equals contentHash: true
+  every packaged composition: the same fixed point: 6 of 6
+C. What each change to the FILE does: the portable hash, a sorted-key canonical hash, and the runtime hash after parsing
+  | change | portable hash | sorted-key canonical | runtime hash after parsing |
+  | whitespace: indent 4 and CRLF | same | same | same |
+  | top-level keys reversed | CHANGES | same | same |
+  | keys reversed inside a strict object (a state) | CHANGES | same | same |
+  | keys reversed inside a strict object (an action) | CHANGES | same | same |
+  | keys reversed inside a free-form record (a scenario's data) | CHANGES | same | CHANGES |
+  | keys reversed inside a free-form record (a template's props: one metadata item) | CHANGES | same | CHANGES |
+  | keys reversed inside a data spec | CHANGES | same | CHANGES |
+  | an array reordered (actions) | CHANGES | CHANGES | CHANGES |
+  | a defaulted field removed (inputs: []) | CHANGES | CHANGES | same |
+  | a defaulted field removed (parameters: []) | CHANGES | CHANGES | same |
+  | one character of a label changed | CHANGES | CHANGES | CHANGES |
+  | the version number changed | CHANGES | CHANGES | CHANGES |
+  | a number respelled in the file (maxLength 20 written 2.0e1) | same | same | same |
+  | a string respelled in the file (\u0052eview for Review) | same | same | same |
+  | an unknown key added at the top level | CHANGES | CHANGES | refused by the parser |
+  | `status` present in the travelling definition | CHANGES | CHANGES | CHANGES |
+D. Hashing before or after the parser
+  a file definition with `inputs` removed: hash of the file's value equals contentHash: false
+  the same after the parser filled the default: hash equals contentHash: true
+  so a hash taken AFTER parsing would not see that edit; a hash taken BEFORE parsing does: true
+E. Deterministic test vectors (written to vectors/portable-hash-vectors.json)
+  baseline: 39c40f48225c0bda582175eb3e5f00cc9e58928b59b1cd3d6385276cca4da0d5  {"a":1,"b":[true,false,null]}
+  whitespace: 39c40f48225c0bda582175eb3e5f00cc9e58928b59b1cd3d6385276cca4da0d5  {"a":1,"b":[true,false,null]}
+  keys-reordered: c79706e371ff647797506b6c2146cc173ef096e1e0a9f99725914629a3462e4d  {"b":[true,false,null],"a":1}
+  nested-keys-reordered-1: c73da2a178052e3cdf663913d5760865d83eae7a13d5d7ceaf749d178b349eb2  {"o":{"x":1,"y":2}}
+  nested-keys-reordered-2: 61fbca089687073e93a35888883ed2673b656ef945c21ed3a519f939e92aa3c0  {"o":{"y":2,"x":1}}
+  array-reordered: da919664cf6845b191a91e4d1846e3c268e0b2646e534db17b57dec329862572  {"a":1,"b":[null,false,true]}
+  integer-like-keys: 0ccac13d06f487e500ecba2cecaed7d2f4bd5c95708d96f711b932458821963d  {"0":10,"2":3,"10":2,"4294967294":8,"b":1,"a":4,"01":5,"-1":6,"1.5":7,"4294967295":9}
+  duplicate-keys: 493df656a590967c84d643bdd55ee956fb53262c51b154115083c9bcc4c992e3  {"a":3,"b":2}
+  string-escapes: 82b35fe6004926fab0019640e47057b78b6ad0ad56905998b8c4fe6a2c91d41a  {"s":"é é / /    \" \\ \b\f\n\r\t \u0001 \u001f  "}
+  surrogates: 692224ea319f35200b0e0a337af95b30e7789ce9eb3dc49861ab03002a02e133  {"s":"\ud83d \ude00 😀 \ud83d"}
+  numbers: 4616c306f28f4a9afdb67c93b797bfb7de62309d9cc485ed6158b3c73ff4181f  [1,1000,1e+21,1e-7,0.1,0,1e-7,123456789012345680000,9007199254740992,1.5e+300,5e-324,100,1e+21,0.000001,1.7976…
+  proto-key: 3f2d459210f279bbbbe054375e0896f605eb918d5fb0cc23b456c0d4f4e7d5c4  {"__proto__":{"x":1},"y":2}
+  empty: 7e42344d6323f07bf061237ded4b638037275cdffadd51750bab8da33989deb1  {"o":{},"a":[],"s":"","n":null}
+  unicode-nfc: 86028b41ba792eaf82aa26a45b218f6734f7f1096a86f1746c8296e088a0ccb4  {"s":"é"}
+  unicode-nfd: 1fc0bd7cc93fca8092a2041d7d01842876422aa7e2838acf42c14578e9f2be05  {"s":"é"}
+  whitespace equals baseline: true
+  keys-reordered differs from baseline: true
+  nfc differs from nfd: true
+  definition vector contentHash: 04dbf1be5f4867b85ff52d067fb0249596c0bb65c1612ef41c9d6f698e9c67cd
+  item manifest: {"composition":"delete-account","versions":[{"version":1,"contentHash":"04dbf1be5f4867b85ff52d067fb0249596c0bb65c1612ef41c9d6f698e9c67cd"}],"finalized":[1],"promotedFrom":null,"convertedFrom":{"screen":{"id":"danger-zone","name":"Danger zone"},"at":"2026-12-14T10:02:11.000Z","surface":{"form":"sha256:loader-json/1","sha256":"abababababababababababababababababababababababababababababababab"}}}
+  item vector itemHash: b65455d24990d4a8d6d88823de11b0e393a063a7b6f63f5acc49924cad47e2f1

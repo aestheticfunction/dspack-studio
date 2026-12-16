@@ -1,0 +1,53 @@
+diff --git a/apps/composer/experimental/portability/validate.ts b/apps/composer/experimental/portability/validate.ts
+index c91b6ae..fc41c55 100644
+--- a/apps/composer/experimental/portability/validate.ts
++++ b/apps/composer/experimental/portability/validate.ts
+@@ -13,19 +13,22 @@
+  *   3. a number the hash form cannot write back (A6.2-D2's qualification), before any hash is taken;
+  *   4. each contentHash, naming every version that differs; then the itemHash;
+  *   5. the rules: no status, ids agree, versions and finalized ascending, finalized names versions, one draft at most
+- *      and the highest; then this build's record parser (representable or not); then the promotion entry.
++ *      and the highest; then this build's record parser (representable or not, and, after it accepts, whether its
++ *      reading without `status` serializes as the file's definition: the owner's fixed-point requirement for SF-1);
++ *      then the promotion entry.
+  * A malformed promotion entry refuses the whole composition, finalized versions included, so that nothing arrives
+  * outside a gate the entry would have made applicable. A malformed conversion entry is dropped and named; its
+  * composition is kept.
+  *
+  * The validator evaluates no approval, runs no check, opens nothing under a design system and writes nothing. A
+  * definition it accepts is the record parser's reading of it with the legacy `status` put back from `finalized`
+- * ("approved" says only that the content is final: A6-D1).
++ * ("approved" says only that the content is final: A6-D1); without that `status`, the reading serializes exactly as
++ * the file's definition, the content its contentHash covers.
+  */
+ import { exampleSourceProblems, type ExampleSource } from "@dspack-studio/composer-core";
+ import { CONVERSION_DIGEST_FORM, parseCompositionsSidecar, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
+ import { COMPOSITION_ID, HASH_FORM, HEX64, HISTORY_LIMIT, REFERENCE_IDS, hasKeys, isObject, onlyKeys, own, versionNumber, type CompositionCode, type ConvertedFrom, type PackagedReferences, type PromotedFrom, type ReferenceId, type Refusal, type SectionCode } from "./contract";
+-import { itemHash, portableHash, representable } from "./hash";
++import { itemHash, portableHash, representable, serialize } from "./hash";
+ 
+ export interface ValidItem {
+   position: number;
+@@ -50,12 +53,20 @@ const SCREEN_ID = /^[A-Za-z0-9._-]{1,128}$/;
+ const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+ const aName = (v: unknown): v is string => typeof v === "string" && v.trim().length >= 1 && v.length <= 200 && !/[\u0000-\u001f\u007f]/.test(v);
+ 
+-/** This build's record parser over one definition, with the status the file's `finalized` gives it; null if refused. */
++/**
++ * This build's record parser over one definition, with the status the file's `finalized` gives it; null if refused,
++ * or if the parser would change it. The owner's fixed-point requirement (A6.2-D4 as qualified for SF-1): the parsed
++ * definition without its top-level `status` must serialize exactly as the file's definition does, so that what is
++ * planned is what the content hash covers. A member the parser drops, a string it trims, a default it supplies or
++ * strict members it reorders make the two differ; the file is not changed and neither is the parser.
++ */
+ function parseDefinition(definition: Record<string, unknown>, status: "approved" | "draft"): CompositionDefinition | null {
+   const probe = parseCompositionsSidecar({ compositionsSidecar: "0.3", status, reference: { name: "probe", dspack: "0", version: "0" }, baseSha256: "0".repeat(64), blocks: [], compositions: [{ ...definition, status }] });
+   if (!probe.ok || probe.sidecar.compositions.length !== 1) return null;
+   const parsed = probe.sidecar.compositions[0]!;
+-  return parsed.status === status && parsed.id === definition.id && parsed.version === definition.version ? parsed : null;
++  if (parsed.status !== status || parsed.id !== definition.id || parsed.version !== definition.version) return null;
++  const reading = Object.fromEntries(Object.entries(parsed).filter(([key]) => key !== "status"));
++  return representable(reading) && serialize(reading) === serialize(definition) ? parsed : null;
+ }
+ 
+ /** A promotion entry under the stored record's rules (storage.ts), with a version that names exactly one version. */

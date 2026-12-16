@@ -1,0 +1,94 @@
+== out-local webpack runtime across repeated same-directory builds (chunk hashes normalised)
+   main     normalised runtime sha256 c20828b6848005d3…  first mangled local `d`
+   cand     normalised runtime sha256 6f4877e26eef773a…  first mangled local `i`
+   cand-2   normalised runtime sha256 6f4877e26eef773a…  first mangled local `i`
+   cand-3   normalised runtime sha256 6f4877e26eef773a…  first mangled local `i`
+   main-2   normalised runtime sha256 6f4877e26eef773a…  first mangled local `i`
+   main-3   normalised runtime sha256 6f4877e26eef773a…  first mangled local `i`
+   forms seen at main: 2; at the candidate: 1; shared: 1
+   => the minifier's local-name allocation in the webpack runtime varies between builds of main itself; every candidate build has a form main also produces
+== out: main 30 files (build id de7NOl2jfj-BtPICT-t7M), candidate 30 files (build id u6S_FkFrx1NDHI64LD2_9)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 2 differing ranges
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"de7NOl2jfj-BtPICT-t7M\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"u6S_FkFrx1NDHI64LD2_9\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"GOpu2Lt8OKgD5dIY0M1EG\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"NtSas18zgIZmNQ9ge9Z38\\",{\\"childr'
+   differs: index.html (7891 bytes each): 2 differing ranges
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"de7NOl2jfj-BtPICT-t7M\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"u6S_FkFrx1NDHI64LD2_9\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"CarQDvh3rHxr6dfiFTmS7\\",{\\"childr' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"J7qGBFOb9WK9Ywl5nvboh\\",{\\"childr'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"de7NOl2jfj-BtPICT-t7M","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"u6S_FkFrx1NDHI64LD2_9","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","CarQDvh3rHxr6dfiFTmS7",{"children' -> …'"children":[null,["$","$1","J7qGBFOb9WK9Ywl5nvboh",{"children'
+   byte-identical: 27 of 30 paired files
+== out-experimental: main 59 files (build id ZXUYhwBripjKOoCrmpKlY), candidate 59 files (build id yd_3FAHL2C7xZtMoL5TB3)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js"/><scrip' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js" async="' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"ZXUYhwBripjKOoCrmpKlY\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"yd_3FAHL2C7xZtMoL5TB3\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"86HQGCrzAN-uOIGM9QvJm\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"OUmjK86GsS0w3uh7ChK-P\\",{\\"childr'
+   differs: _next/static/chunks/373.<CONTENT-HASH>.js (62479 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T11:52:58.476Z","validati' -> …'eneratedAt":"2026-12-16T11:56:05.181Z","validati'
+   differs: _next/static/chunks/822.<CONTENT-HASH>.js (270280 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T11:52:58.236Z","validati' -> …'eneratedAt":"2026-12-16T11:56:04.999Z","validati'
+   differs: _next/static/chunks/webpack.<CONTENT-HASH>.js (5503 bytes each): 2 differing ranges
+      [chunk content hash] …'305:"09d07fa1ba5fa093",373:"8dce8e5f18322186",412:"fe3ed' -> …'305:"09d07fa1ba5fa093",373:"a5a1af4ca66d41c4",412:"fe3ed'
+      [chunk content hash] …'808:"5ebf49c57317b5a9",822:"905b1266c49825e4",850:"9b2e4' -> …'808:"5ebf49c57317b5a9",822:"e8713e94a052dd0d",850:"9b2e4'
+   differs: index.html (7891 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js"/><scrip' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-9a9c5a5bc9c0b49c.js" async="' -> …'_next/static/chunks/webpack-d394854c94b3fba9.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"ZXUYhwBripjKOoCrmpKlY\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"yd_3FAHL2C7xZtMoL5TB3\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"3-sqaq2SvdLbjO8JfBn4z\\",{\\"child' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"Sf2jnZbzdeANAYSWgX7pz\\",{\\"child'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"ZXUYhwBripjKOoCrmpKlY","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"yd_3FAHL2C7xZtMoL5TB3","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","3-sqaq2SvdLbjO8JfBn4z",{"childre' -> …'"children":[null,["$","$1","Sf2jnZbzdeANAYSWgX7pz",{"childre'
+   byte-identical: 53 of 59 paired files
+== out-local: main 59 files (build id elTDkK6T4pcs47rcSO-bC), candidate 59 files (build id TZxXtMcNuwF1hC2Cl8hz8)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-0792966d08f0fd89.js"/><scrip' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-0792966d08f0fd89.js" async="' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"elTDkK6T4pcs47rcSO-bC\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"TZxXtMcNuwF1hC2Cl8hz8\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"2-p2JlU9WCYwxrqCz-yeF\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"vql6vc28srANAv_Em5CN2\\",{\\"childr'
+   differs: _next/static/chunks/373.<CONTENT-HASH>.js (62479 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T11:54:02.763Z","validati' -> …'eneratedAt":"2026-12-16T11:57:04.157Z","validati'
+   differs: _next/static/chunks/822.<CONTENT-HASH>.js (270280 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T11:54:02.552Z","validati' -> …'eneratedAt":"2026-12-16T11:57:04.009Z","validati'
+   differs: _next/static/chunks/webpack.<CONTENT-HASH>.js (5503 bytes each): 68 differing ranges
+      [minifier local name in the webpack runtime (varies between builds of main itself: see the table above)] 68 ranges in this file, e.g. …'rts;var o=t[a]={exports:{}},d=!0;try{e[a]' -> …'rts;var o=t[a]={exports:{}},i=!0;try{e[a]'
+      [chunk content hash] …'305:"09d07fa1ba5fa093",373:"0cba0abe2b5aa29b",412:"fe3ed' -> …'305:"09d07fa1ba5fa093",373:"9de16e8d474845d1",412:"fe3ed'
+      [chunk content hash] …'808:"5ebf49c57317b5a9",822:"a8fdfdcf3577b8f0",850:"9b2e4' -> …'808:"5ebf49c57317b5a9",822:"2f66467f154912e6",850:"9b2e4'
+   differs: index.html (7891 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-0792966d08f0fd89.js"/><scrip' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-0792966d08f0fd89.js" async="' -> …'_next/static/chunks/webpack-d306db021cefd1b5.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"elTDkK6T4pcs47rcSO-bC\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"TZxXtMcNuwF1hC2Cl8hz8\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"Wmrfbws5p6XrUGrSge7Xw\\",{\\"childr' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"mpW33hL6SlzHNGwz7PlYr\\",{\\"childr'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"elTDkK6T4pcs47rcSO-bC","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"TZxXtMcNuwF1hC2Cl8hz8","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","Wmrfbws5p6XrUGrSge7Xw",{"children' -> …'"children":[null,["$","$1","mpW33hL6SlzHNGwz7PlYr",{"children'
+   byte-identical: 53 of 59 paired files
+== the new functionality in the artifacts
+   ok   | 'sha256:json-stringify/1': in the modules' source: ['contract.ts', 'hash.ts']; in any artifact file: none
+   ok   | 'conversions-not-included': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'provenance-without-composition': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'leftover-draft-copy': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'promotion-unrepresentable': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'content-hash-mismatch': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'item-hash-mismatch': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'number-not-representable': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'vocabulary-other-system': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'hash-form-unknown': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'definition-status-present': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'duplicate-composition': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'history-malformed': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'a6-2-packaged': in the modules' source: ['env.ts']; in any artifact file: none
+   ok   | 'previousBasesIncomplete': in the modules' source: ['contract.ts', 'validate.ts', 'save.ts', 'plan.ts']; in any artifact file: none
+   ok   | 'previousBases': in the modules' source: ['contract.ts', 'validate.ts', 'history.ts', 'save.ts', 'plan.ts']; in any artifact file: none
+   ok   | 'packagedVersion': in the modules' source: ['plan.ts']; in any artifact file: none
+   ok   | 'upstreamVersion': in the modules' source: ['plan.ts']; in any artifact file: none
+   ok   | 'dspackFormat': in the modules' source: ['plan.ts']; in any artifact file: none
+   ok   | 'itemHash': in the modules' source: ['contract.ts', 'hash.ts', 'validate.ts', 'save.ts']; in any artifact file: none
+   ok   | 'contentHash': in the modules' source: ['contract.ts', 'hash.ts', 'validate.ts', 'save.ts', 'plan.ts']; in any artifact file: none
+   note | history.ts outside its comment holds these string literals: [b'"./contract"', b'"unreadable"', b'"unreadable"'] (none distinctive: a string marker cannot identify it; see the import-graph evidence)
+   control | 'composer.experimental.workspace.' (experimental workspace code, not new) is found by the same search: {'out': False, 'out-experimental': True, 'out-local': True}
+   control | 'sha256:loader-json/1' (experimental workspace code, not new) is found by the same search: {'out': False, 'out-experimental': True, 'out-local': True}
+## nothing unexplained

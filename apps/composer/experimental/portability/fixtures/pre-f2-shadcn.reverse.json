@@ -1,0 +1,252 @@
+{
+  "what": "The real pre-F2 shadcn/ui vocabulary, as operations on this build's packaged files. F2 is commit 92eac91; its parent holds the pre-F2 contract and profile. Applying the operations in order to the packaged files reproduces them exactly: the tests check both digests (sha256 of JSON.stringify, the packaged base digest form).",
+  "derivedFrom": "git show 92eac91^:apps/composer/shadcn-v3-project/shadcn-ui.dspack.json and shadcn-v3.profile.json, diffed against this build's files",
+  "contract": {
+    "packaged": "apps/composer/shadcn-v3-project/shadcn-ui.dspack.json",
+    "sha256": "992b51b8215792bb71cad38af691bc07a01cacd7a4049e256cd20f11fea01e63",
+    "operations": [
+      {
+        "op": "remove",
+        "path": [
+          "components",
+          "alert-dialog",
+          "props",
+          "actionVariant"
+        ]
+      },
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          "alert-dialog",
+          "composition",
+          "subComponents",
+          6,
+          "description"
+        ],
+        "value": "The button that confirms the destructive action."
+      },
+      {
+        "op": "remove",
+        "path": [
+          "examples",
+          0,
+          "surface",
+          "root",
+          "children",
+          0,
+          "props"
+        ]
+      },
+      {
+        "op": "remove",
+        "path": [
+          "examples",
+          1,
+          "surface",
+          "root",
+          "children",
+          2,
+          "children",
+          1,
+          "props"
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "packaged": "apps/composer/shadcn-v3-project/shadcn-v3.profile.json",
+    "sha256": "ebe6b40f758a2c07d6bc487b3dc0f8f0d31fb1fc21f073453b9dd3561e447573",
+    "operations": [
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          0,
+          "propMap",
+          "variant",
+          "targetEnum"
+        ],
+        "value": [
+          "default",
+          "primary",
+          "borderless"
+        ]
+      },
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          0,
+          "propMap",
+          "variant",
+          "valueMap"
+        ],
+        "value": {
+          "default": "primary",
+          "destructive": "default",
+          "outline": "default",
+          "secondary": "default",
+          "ghost": "borderless",
+          "link": "borderless"
+        }
+      },
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          0,
+          "propMap",
+          "variant",
+          "description"
+        ],
+        "value": "Button style hint, projected from shadcn variants onto the A2UI basic vocabulary."
+      },
+      {
+        "op": "remove",
+        "path": [
+          "components",
+          1,
+          "structural",
+          "triggerVariant"
+        ]
+      },
+      {
+        "op": "remove",
+        "path": [
+          "components",
+          1,
+          "structural",
+          "confirmVariant"
+        ]
+      },
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          1,
+          "structural",
+          "confirmLabel",
+          "description"
+        ],
+        "value": "Label of the destructive confirm action."
+      },
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          1,
+          "structural",
+          "action",
+          "description"
+        ],
+        "value": "Event dispatched when the user confirms the destructive action."
+      },
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          1,
+          "surface",
+          "routes"
+        ],
+        "value": [
+          {
+            "from": [
+              "sub(alert-dialog-title).text"
+            ],
+            "to": "prop:title"
+          },
+          {
+            "from": [
+              "sub(alert-dialog-description).text"
+            ],
+            "to": "prop:description"
+          },
+          {
+            "from": [
+              "sub(alert-dialog-cancel).text"
+            ],
+            "to": "prop:cancelLabel"
+          },
+          {
+            "from": [
+              "sub(alert-dialog-action).text"
+            ],
+            "to": "prop:confirmLabel"
+          },
+          {
+            "from": [
+              "sub(alert-dialog-trigger).label",
+              "sub(alert-dialog-trigger).firstText"
+            ],
+            "to": "prop:triggerLabel"
+          },
+          {
+            "from": [
+              "synthesized.action"
+            ],
+            "to": "action:action"
+          }
+        ]
+      },
+      {
+        "op": "remove",
+        "path": [
+          "components",
+          2,
+          "structural",
+          "triggerVariant"
+        ]
+      },
+      {
+        "op": "replace",
+        "path": [
+          "components",
+          2,
+          "surface",
+          "routes"
+        ],
+        "value": [
+          {
+            "from": [
+              "sub(dialog-title).text"
+            ],
+            "to": "prop:title"
+          },
+          {
+            "from": [
+              "sub(dialog-description).text"
+            ],
+            "to": "prop:description"
+          },
+          {
+            "from": [
+              "sub(dialog-trigger).label",
+              "sub(dialog-trigger).firstText"
+            ],
+            "to": "prop:triggerLabel"
+          },
+          {
+            "from": [
+              "sub(dialog-close).text"
+            ],
+            "to": "prop:closeLabel"
+          },
+          {
+            "from": [
+              "sub(dialog-content).children"
+            ],
+            "to": "slot:child"
+          },
+          {
+            "from": [
+              "sub(dialog-footer).children"
+            ],
+            "to": "slot:footer"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+Wed Dec 16 13:49:16 UTC 2026
+candidate: 1f0389783e9dc1aba65f681f0722b1a3f30577a5
+review commit adf2b09: adf2b09a254c8e19c1741ccec2e6e663c2956954  origin/claude/beautiful-mayer-ape0bx: adf2b09a254c8e19c1741ccec2e6e663c2956954  parent: b0815a4af501150509f36ed8f4028bd027f08ea9
+review tree at review: 972498720783553fc6e1fd668416bde2eb1d0d5f  at candidate: 972498720783553fc6e1fd668416bde2eb1d0d5f  equal: yes
+tracked files at candidate: 70
+checksums: 69 OK of 69 listed
+paths the review commit adds outside docs/repositioning/d1-publication/a6-2-review: 0

@@ -1,0 +1,42 @@
+# probe 2g: fabricated approval and authority content (F19)
+ok   | shadcn: outer-file approvals, authorization, authority, checks, sessions and a "restore" record: accepted file, nothing refused | {"ok":true,"refused":[],"planned":["close-workspace","records-table"]}
+ok   | shadcn: none of their content is anywhere in the plan | [false,false,false,false]
+ok   | shadcn: the plan's records are exactly the four kinds | ["conversions","drafts","promotions","versions"]
+ok   | shadcn: the report's state is "planned" | "planned"
+ok   | shadcn: the plan's top-level keys | ["binding","ok","project","records","report"]
+ok   | shadcn: the planned project has no id | false
+ok   | shadcn: every planned definition has exactly the schema's eleven keys | true
+ok   | shadcn: finalized versions carry the legacy literal "approved", drafts "draft" | [["approved"],["draft"]]
+ok   | shadcn: planned promotion entries have only the stored record's fields | true
+ok   | shadcn: planned conversion entries have only the stored record's fields, and no project | true
+ok   | shadcn: fabricated approval content in the section: refused at that level | [{"scope":"section","code":"section-unknown-key"}]
+ok   | shadcn: ... and it is nowhere in the plan | false
+ok   | shadcn: fabricated approval content in an item: refused at that level | [{"scope":"composition","code":"item-unknown-key","position":0,"composition":"close-workspace"}]
+ok   | shadcn: ... and it is nowhere in the plan | false
+ok   | shadcn: fabricated approval content in a version entry: refused at that level | [{"scope":"composition","code":"version-entry-malformed","position":0,"composition":"close-workspace"}]
+ok   | shadcn: ... and it is nowhere in the plan | false
+ok   | shadcn: fabricated approval content in a definition (hashes recomputed): refused at that level | [{"scope":"composition","code":"definition-unrepresentable","position":0,"composition":"close-workspace","version":1}]
+ok   | shadcn: ... and it is nowhere in the plan | false
+ok   | shadcn: fabricated approval content in a promotion entry (hashes recomputed): refused at that level | [{"scope":"composition","code":"promotion-malformed","position":0,"composition":"close-workspace"}]
+ok   | shadcn: ... and it is nowhere in the plan | false
+ok   | astryx: outer-file approvals, authorization, authority, checks, sessions and a "restore" record: accepted file, nothing refused | {"ok":true,"refused":[],"planned":["hotel-results","hotel-search","project-setup","records-table"]}
+ok   | astryx: none of their content is anywhere in the plan | [false,false,false,false]
+ok   | astryx: the plan's records are exactly the four kinds | ["conversions","drafts","promotions","versions"]
+ok   | astryx: the report's state is "planned" | "planned"
+ok   | astryx: the plan's top-level keys | ["binding","ok","project","records","report"]
+ok   | astryx: the planned project has no id | false
+ok   | astryx: every planned definition has exactly the schema's eleven keys | true
+ok   | astryx: finalized versions carry the legacy literal "approved", drafts "draft" | [["approved"],["draft"]]
+ok   | astryx: planned promotion entries have only the stored record's fields | true
+ok   | astryx: planned conversion entries have only the stored record's fields, and no project | true
+ok   | astryx: fabricated approval content in the section: refused at that level | [{"scope":"section","code":"section-unknown-key"}]
+ok   | astryx: ... and it is nowhere in the plan | false
+ok   | astryx: fabricated approval content in an item: refused at that level | [{"scope":"composition","code":"item-unknown-key","position":0,"composition":"hotel-results"}]
+ok   | astryx: ... and it is nowhere in the plan | false
+ok   | astryx: fabricated approval content in a version entry: refused at that level | [{"scope":"composition","code":"version-entry-malformed","position":0,"composition":"hotel-results"}]
+ok   | astryx: ... and it is nowhere in the plan | false
+ok   | astryx: fabricated approval content in a definition (hashes recomputed): refused at that level | [{"scope":"composition","code":"definition-unrepresentable","position":0,"composition":"hotel-results","version":1}]
+ok   | astryx: ... and it is nowhere in the plan | false
+ok   | astryx: fabricated approval content in a promotion entry (hashes recomputed): refused at that level | [{"scope":"composition","code":"promotion-malformed","position":0,"composition":"hotel-results"}]
+ok   | astryx: ... and it is nowhere in the plan | false
+## 40 held, 0 did not
