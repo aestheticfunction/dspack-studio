@@ -1,0 +1,20 @@
+# probe q1b (new candidate): which refusal a file with two faults gets
+ok   | control: padded title, valid hashes | ["definition-unrepresentable@1"]
+ok   | padded title, the content hash left stale: the integrity refusal | ["content-hash-mismatch@1"]
+ok   | padded title, content hash recomputed, the item hash left stale: the item's integrity refusal | ["item-hash-mismatch"]
+ok   | three padded versions, one stale content hash: only the integrity refusal, naming that version | ["content-hash-mismatch@2"]
+ok   | padded title and a legacy status present (valid hashes): the rule's refusal, not the fixed-point one | false
+seen | …its code | ["definition-status-present@1"]
+ok   | padded title and every version finalized… (valid hashes): accepted as finalized or refused by a rule, never silently | true
+seen | …its code | ["definition-unrepresentable@1"]
+ok   | padded title and `finalized` out of order (valid hashes): the rule's refusal | false
+seen | …its code | ["finalized-malformed"]
+ok   | padded title and an unknown key (the parser refuses): the same existing code | ["definition-unrepresentable@1"]
+ok   | a padded item and its duplicate: both refused as duplicates, before anything else | true
+seen | …their codes | ["duplicate-composition","duplicate-composition"]
+ok   | a promoted draft padded AND its promotion entry malformed: the composition is refused either way | 1
+seen | …its code (the definition is read before the promotion entry) | ["definition-unrepresentable@1"]
+ok   | only the draft (version 3) padded: the refusal names version 3 and takes the finalized versions with it | ["definition-unrepresentable@3"]
+seen | versions 1 and 3 both padded: refusals | ["definition-unrepresentable@1"]
+ok   | …the composition is refused once it has any | true
+## 12 held, 0 did not

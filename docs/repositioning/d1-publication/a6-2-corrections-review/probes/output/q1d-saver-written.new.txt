@@ -1,0 +1,51 @@
+# probe q1d (new candidate): saver-written files
+ok   | the reviewer's Astryx world (three finalized and a draft; A3 conversions; A4-authored data; a promoted draft): nothing refused; every version planned; bound | [[],7,"astryx"]
+ok   | the reviewer's Astryx world (three finalized and a draft; A3 conversions; A4-authored data; a promoted draft): each planned definition without status serializes exactly as the file's definition | true
+ok   | the reviewer's Astryx world (three finalized and a draft; A3 conversions; A4-authored data; a promoted draft): each reported content hash is the file's, and is the reviewer's hash of what is planned | true
+ok   | the reviewer's Astryx world (three finalized and a draft; A3 conversions; A4-authored data; a promoted draft): status follows the explicit finalized list (finalized: "approved" in versions; otherwise "draft" in drafts) | true
+seen | the reviewer's Astryx world (three finalized and a draft; A3 conversions; A4-authored data; a promoted draft): versions that open here | 7 of 7
+ok   | the reviewer's Astryx world (three finalized and a draft; A3 conversions; A4-authored data; a promoted draft): stored through the real writers and read back: every definition identical to the planned one | true
+ok   | the reviewer's Astryx world (three finalized and a draft; A3 conversions; A4-authored data; a promoted draft): saved again from the receiving store: the same items, definitions, content hashes and item hashes | true
+ok   | the reviewer's shadcn/ui world (two finalized and a draft; a conversion; a promoted draft): nothing refused; every version planned; bound | [[],4,"shadcn"]
+ok   | the reviewer's shadcn/ui world (two finalized and a draft; a conversion; a promoted draft): each planned definition without status serializes exactly as the file's definition | true
+ok   | the reviewer's shadcn/ui world (two finalized and a draft; a conversion; a promoted draft): each reported content hash is the file's, and is the reviewer's hash of what is planned | true
+ok   | the reviewer's shadcn/ui world (two finalized and a draft; a conversion; a promoted draft): status follows the explicit finalized list (finalized: "approved" in versions; otherwise "draft" in drafts) | true
+seen | the reviewer's shadcn/ui world (two finalized and a draft; a conversion; a promoted draft): versions that open here | 4 of 4
+ok   | the reviewer's shadcn/ui world (two finalized and a draft; a conversion; a promoted draft): stored through the real writers and read back: every definition identical to the planned one | true
+ok   | the reviewer's shadcn/ui world (two finalized and a draft; a conversion; a promoted draft): saved again from the receiving store: the same items, definitions, content hashes and item hashes | true
+ok   | the shadcn/ui world with a finalized version and a draft this build cannot open: nothing refused; every version planned; bound | [[],6,"shadcn"]
+ok   | the shadcn/ui world with a finalized version and a draft this build cannot open: each planned definition without status serializes exactly as the file's definition | true
+ok   | the shadcn/ui world with a finalized version and a draft this build cannot open: each reported content hash is the file's, and is the reviewer's hash of what is planned | true
+ok   | the shadcn/ui world with a finalized version and a draft this build cannot open: status follows the explicit finalized list (finalized: "approved" in versions; otherwise "draft" in drafts) | true
+seen | the shadcn/ui world with a finalized version and a draft this build cannot open: versions that open here | 4 of 6
+ok   | the shadcn/ui world with a finalized version and a draft this build cannot open: stored through the real writers and read back: every definition identical to the planned one | true
+ok   | the shadcn/ui world with a finalized version and a draft this build cannot open: saved again from the receiving store: the same items, definitions, content hashes and item hashes | true
+ok   | the committed Astryx fixture: nothing refused; every version planned; bound | [[],6,"astryx"]
+ok   | the committed Astryx fixture: each planned definition without status serializes exactly as the file's definition | true
+ok   | the committed Astryx fixture: each reported content hash is the file's, and is the reviewer's hash of what is planned | true
+ok   | the committed Astryx fixture: status follows the explicit finalized list (finalized: "approved" in versions; otherwise "draft" in drafts) | true
+seen | the committed Astryx fixture: versions that open here | 6 of 6
+ok   | the committed Astryx fixture: stored through the real writers and read back: every definition identical to the planned one | true
+ok   | the committed Astryx fixture: saved again from the receiving store: the same items, definitions, content hashes and item hashes | true
+ok   | the committed shadcn/ui fixture (post-F2): nothing refused; every version planned; bound | [[],4,"shadcn"]
+ok   | the committed shadcn/ui fixture (post-F2): each planned definition without status serializes exactly as the file's definition | true
+ok   | the committed shadcn/ui fixture (post-F2): each reported content hash is the file's, and is the reviewer's hash of what is planned | true
+ok   | the committed shadcn/ui fixture (post-F2): status follows the explicit finalized list (finalized: "approved" in versions; otherwise "draft" in drafts) | true
+seen | the committed shadcn/ui fixture (post-F2): versions that open here | 4 of 4
+ok   | the committed shadcn/ui fixture (post-F2): stored through the real writers and read back: every definition identical to the planned one | true
+ok   | the committed shadcn/ui fixture (post-F2): saved again from the receiving store: the same items, definitions, content hashes and item hashes | true
+ok   | the committed pre-F2 shadcn/ui fixture, with the genuine pre-F2 vocabulary: nothing refused; every version planned; bound | [[],2,"shadcn"]
+ok   | the committed pre-F2 shadcn/ui fixture, with the genuine pre-F2 vocabulary: each planned definition without status serializes exactly as the file's definition | true
+ok   | the committed pre-F2 shadcn/ui fixture, with the genuine pre-F2 vocabulary: each reported content hash is the file's, and is the reviewer's hash of what is planned | true
+ok   | the committed pre-F2 shadcn/ui fixture, with the genuine pre-F2 vocabulary: status follows the explicit finalized list (finalized: "approved" in versions; otherwise "draft" in drafts) | true
+seen | the committed pre-F2 shadcn/ui fixture, with the genuine pre-F2 vocabulary: versions that open here | 2 of 2
+ok   | the committed pre-F2 shadcn/ui fixture, with the genuine pre-F2 vocabulary: stored through the real writers and read back: every definition identical to the planned one | true
+ok   | the committed pre-F2 shadcn/ui fixture, with the genuine pre-F2 vocabulary: saved again from the receiving store: the same items, definitions, content hashes and item hashes | true
+ok   | the committed empty bound section: nothing refused; every version planned; bound | [[],0,"astryx"]
+ok   | the committed empty bound section: each planned definition without status serializes exactly as the file's definition | true
+ok   | the committed empty bound section: each reported content hash is the file's, and is the reviewer's hash of what is planned | true
+ok   | the committed empty bound section: status follows the explicit finalized list (finalized: "approved" in versions; otherwise "draft" in drafts) | true
+seen | the committed empty bound section: versions that open here | 0 of 0
+ok   | the committed empty bound section: stored through the real writers and read back: every definition identical to the planned one | true
+ok   | the committed empty bound section: saved again from the receiving store: the same items, definitions, content hashes and item hashes | true
+## 42 held, 0 did not
