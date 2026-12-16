@@ -1,0 +1,42 @@
+Default (deploy) artifact: main 1f44d45 against the revised candidate 33c870b, both built in one directory.
+
+main: 30 files, build id B8hE7wp5oDelMdvfd7pS5
+candidate: 30 files, build id KFvVDE5F39sE-tK7kBDFd
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False
+      main '-gg_TLAHFGG4jDjEObiXS'  ->  candidate 'e96K6NYxLnoIw5-gdFp_r'
+  index.html: equal after normalising the build id: False
+      main 'f7itzihiKAIJewJmdODRj'  ->  candidate 'R5YnbjcMQiQ2pKstzsx6v'
+  index.txt: equal after normalising the build id: False
+      main 'f7itzihiKAIJewJmdODRj'  ->  candidate 'R5YnbjcMQiQ2pKstzsx6v'
+webpack runtime (main): ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+webpack runtime (candidate): ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+files containing 'addProjectEntry': candidate 0, main 0
+files containing 'did not read back as written': candidate 0, main 0
+files containing 'can’t be told': candidate 0, main 0
+files containing 'Finalized · not approved': candidate 0, main 0
+files containing 'kept as stored': candidate 0, main 0
+files containing 'finalOnly': candidate 0, main 0
+files containing 'approvalsUnread': candidate 0, main 0
+files containing 'not approved on this device': candidate 0, main 0
+files containing 'composer.experimental.workspace': candidate 0, main 0
+files containing 'Save project': candidate 0, main 0
+files containing 'Restore project': candidate 0, main 0
+files containing 'restore-journal': candidate 0, main 0
+files containing 'project-registry': candidate 0, main 0
+digest of the byte-identical set: 7046658a12ed86bf
+
+404.html: differing 21-character tokens main ['-gg_TLAHFGG4jDjEObiXS'] candidate ['e96K6NYxLnoIw5-gdFp_r']; equal once the build id and those tokens are normalised: True; lengths 10065 / 10065
+index.html: differing 21-character tokens main ['f7itzihiKAIJewJmdODRj'] candidate ['R5YnbjcMQiQ2pKstzsx6v']; equal once the build id and those tokens are normalised: True; lengths 7891 / 7891
+index.txt: differing 21-character tokens main ['f7itzihiKAIJewJmdODRj'] candidate ['R5YnbjcMQiQ2pKstzsx6v']; equal once the build id and those tokens are normalised: True; lengths 4507 / 4507
+files containing 'addProjectEntry': default main 0, default candidate 0, experimental candidate 0
+files containing 'commit-unconfirmed': default main 0, default candidate 0, experimental candidate 0
+files containing 'could not be confirmed': default main 0, default candidate 0, experimental candidate 0
+files containing 'approvedToStore': default main 0, default candidate 0, experimental candidate 0
+files containing 'unopenedOf': default main 0, default candidate 0, experimental candidate 0
+files containing 'not-listed': default main 0, default candidate 0, experimental candidate 0
+files containing 'kept as stored': default main 0, default candidate 0, experimental candidate 1
+files containing 'not approved on this device': default main 0, default candidate 0, experimental candidate 2
+files containing 'composer.experimental.workspace': default main 0, default candidate 0, experimental candidate 4
+files containing 'project-registry': default main 0, default candidate 0, experimental candidate 0

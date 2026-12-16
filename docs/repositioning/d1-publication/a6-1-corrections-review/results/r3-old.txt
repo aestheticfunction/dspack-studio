@@ -1,0 +1,46 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/p2
+
+stdout | r3-registry.probe.test.mts > R3: the registry write
+  1 success, empty store: {"result":"ok","setItemCalls":1,"storedUnchanged":false,"entryActuallyInStorage":true,"stored":"[{\"id\":\"p-new\",\"name\":\"Restored\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1,\"updatedAt\":1,\"lastOpenedAt\":1}]"}
+  2 success, existing entries (one unknown kind, and non-objects): {"result":"ok","setItemCalls":1,"storedUnchanged":false,"entryActuallyInStorage":true,"existingKeptVerbatimAfterTheNewEntry":true}
+  3 duplicate id (a valid existing entry): {"result":"duplicate","reason":"a project with id p-old is already listed","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":true}
+  3b duplicate id (an entry this build does not understand): {"result":"duplicate","reason":"a project with id p-future is already listed","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":true}
+  4 invalid new entry (no id): {"result":"invalid","reason":"the project is not one the project list can hold","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":null}
+  4 invalid new entry (unknown source kind): {"result":"invalid","reason":"the project is not one the project list can hold","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":false}
+  4 invalid new entry (null): {"result":"invalid","reason":"the project is not one the project list can hold","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":null}
+  4 invalid new entry (a string): {"result":"invalid","reason":"the project is not one the project list can hold","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":null}
+  4 invalid new entry (no source): {"result":"invalid","reason":"the project is not one the project list can hold","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":false}
+  5 quota failure on setItem: {"result":"not-written","reason":"the project list could not be written (QuotaExceededError: The quota has been exceeded.)","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":false}
+  6 unavailable: no window: {"result":"unavailable","reason":"this browser keeps no local storage here","setItemCalls":null,"storedUnchanged":true,"entryActuallyInStorage":null}
+  6b unavailable: localStorage access throws: unavailable
+  6c the first read throws: {"result":"unavailable","reason":"the project list could not be read (Error: read refused)","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":false}
+  7 unreadable registry (not JSON): {"result":"unreadable","reason":"the project list is not readable, so it was left as it is","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":"unparseable"}
+  7 unreadable registry (an object, not a list): {"result":"unreadable","reason":"the project list is not a list, so it was left as it is","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":"unparseable"}
+  7 unreadable registry (the empty string): {"result":"unreadable","reason":"the project list is not readable, so it was left as it is","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":false}
+  7 unreadable registry (null literal): {"result":"unreadable","reason":"the project list is not a list, so it was left as it is","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":"unparseable"}
+  7 unreadable registry (a number): {"result":"unreadable","reason":"the project list is not a list, so it was left as it is","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":"unparseable"}
+  8 setItem succeeds; the read-back THROWS: {"result":"not-listed","reason":"the project list could not be read back (Error: read-back refused)","setItemCalls":1,"storedUnchanged":false,"entryActuallyInStorage":true}
+  9a setItem is accepted and nothing is kept; the read-back differs: {"result":"not-listed","reason":"the project list did not read back as written","setItemCalls":0,"storedUnchanged":true,"entryActuallyInStorage":false}
+  9b setItem succeeds; another writer then ADDS a project before the read-back (ours is still listed): {"result":"not-listed","reason":"the project list did not read back as written","setItemCalls":1,"storedUnchanged":false,"entryActuallyInStorage":true,"listedByProjectsTs":["p-other-tab","p-new","p-old"]}
+  9c setItem succeeds; another writer then OVERWRITES the list from its own stale copy (ours is gone): {"result":"not-listed","reason":"the project list did not read back as written","setItemCalls":1,"storedUnchanged":false,"entryActuallyInStorage":false}
+  9d setItem succeeds; the store returns the same list with different bytes (trailing space): {"result":"not-listed","reason":"the project list did not read back as written","setItemCalls":1,"storedUnchanged":false,"entryActuallyInStorage":true}
+  10 key agreement: projects.ts wrote under: ["composer.projects.v1"]
+  10 an entry projects.ts lists is a duplicate to addProjectEntry: duplicate
+  10 source kind reference: addProjectEntry / projects.ts lists it: ["ok",true]
+  10 source kind agent: addProjectEntry / projects.ts lists it: ["ok",true]
+  10 source kind imported: addProjectEntry / projects.ts lists it: ["ok",true]
+  10 source kind repository: addProjectEntry / projects.ts lists it: ["invalid",false]
+  10 source kind undefined: addProjectEntry / projects.ts lists it: ["invalid",false]
+  10 after addProjectEntry, the unknown entry is still stored: true
+  10 after a later createProject (projects.ts, unchanged), the unknown entry is still stored: false
+
+ ✓ r3-registry.probe.test.mts (1 test) 312ms
+   ✓ R3: the registry write  309ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:44:03
+   Duration  635ms (transform 228ms, setup 0ms, collect 45ms, tests 312ms, environment 0ms, prepare 107ms)
+
+exit 0

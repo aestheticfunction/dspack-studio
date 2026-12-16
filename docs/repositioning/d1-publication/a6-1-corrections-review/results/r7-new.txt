@@ -1,0 +1,39 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/004649202193/scratchpad/p2
+
+stdout | r7-registry-contract.probe.test.mts > R7: the registry result contract
+
+== Written and confirmed
+  a success: matching read-back: {"ok":true,"code":"ok","calls":"get,set,get","entryInStorage":true,"storedUnchanged":false,"existingEntriesStillStored":true,"wordsSayAbsent":null}
+  a success: empty store: {"ok":true,"code":"ok","calls":"get,set,get","entryInStorage":true,"storedUnchanged":false,"existingEntriesStillStored":false,"wordsSayAbsent":null}
+
+== Nothing written (definite)
+  b duplicate id: {"ok":false,"code":"duplicate","calls":"get","entryInStorage":true,"storedUnchanged":true,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"a project with id p-old is already listed"}
+  b invalid entry: {"ok":false,"code":"invalid","calls":"","entryInStorage":false,"storedUnchanged":true,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project is not one the project list can hold"}
+  b unreadable list (not JSON): {"ok":false,"code":"unreadable","calls":"get","entryInStorage":"unparseable","storedUnchanged":true,"existingEntriesStillStored":"unparseable","wordsSayAbsent":false,"reason":"the project list is not readable, so it was left as it is"}
+  b unreadable list (an object): {"ok":false,"code":"unreadable","calls":"get","entryInStorage":"unparseable","storedUnchanged":true,"existingEntriesStillStored":null,"wordsSayAbsent":false,"reason":"the project list is not a list, so it was left as it is"}
+  b the first read throws: {"ok":false,"code":"unavailable","calls":"get","entryInStorage":false,"storedUnchanged":true,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project list could not be read (Error: read refused)"}
+  b the store refuses the write (quota): {"ok":false,"code":"not-written","calls":"get,set","entryInStorage":false,"storedUnchanged":true,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project list could not be written (QuotaExceededError: The quota has been exceeded.)"}
+
+== Written, then the read-back throws or differs
+  c read-back throws (the entry is stored): {"ok":false,"code":"commit-unconfirmed","calls":"get,set,get","entryInStorage":true,"storedUnchanged":false,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project list was written but could not be read back (Error: read-back refused), so the write could not be confirmed: the project may be listed"}
+  c read-back differs: another writer added a project (ours is stored): {"ok":false,"code":"commit-unconfirmed","calls":"get,set,get","entryInStorage":true,"storedUnchanged":false,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project list was written but read back differently, so the write could not be confirmed: the project may be listed"}
+  c read-back differs: the same list in other bytes (ours is stored): {"ok":false,"code":"commit-unconfirmed","calls":"get,set,get","entryInStorage":true,"storedUnchanged":false,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project list was written but read back differently, so the write could not be confirmed: the project may be listed"}
+  c read-back differs: another writer overwrote from a stale copy (ours is gone): {"ok":false,"code":"commit-unconfirmed","calls":"get,set,get","entryInStorage":false,"storedUnchanged":false,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project list was written but read back differently, so the write could not be confirmed: the project may be listed"}
+  c read-back differs: the store accepted the write and kept nothing (ours is absent): {"ok":false,"code":"commit-unconfirmed","calls":"get,set,get","entryInStorage":false,"storedUnchanged":true,"existingEntriesStillStored":true,"wordsSayAbsent":false,"reason":"the project list was written but read back differently, so the write could not be confirmed: the project may be listed"}
+  c read-back returns null: the list was removed after the write (ours is gone): {"ok":false,"code":"commit-unconfirmed","calls":"get,set,get","entryInStorage":false,"storedUnchanged":false,"existingEntriesStillStored":null,"wordsSayAbsent":false,"reason":"the project list was written but read back differently, so the write could not be confirmed: the project may be listed"}
+
+== The codes this build's type declares
+
+stdout | r7-registry-contract.probe.test.mts > R7: the registry result contract
+  codes in the source: ["commit-unconfirmed","duplicate","invalid","not-written","unavailable","unreadable"]
+  removeItem / clear / a second setItem in the source: [false,false,1]
+
+ ✓ r7-registry-contract.probe.test.mts (1 test) 39ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:44:04
+   Duration  310ms (transform 67ms, setup 0ms, collect 35ms, tests 39ms, environment 0ms, prepare 58ms)
+
+exit 0

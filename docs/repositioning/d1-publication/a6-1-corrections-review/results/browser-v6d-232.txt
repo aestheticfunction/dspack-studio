@@ -1,0 +1,16 @@
+
+Running 10 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.3s)
+  ✓   1 [composer-experimental] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.4s)
+  ✓   4 [composer-experimental] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.2s)
+  ✓   3 [composer-experimental] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.6s)
+  ✓   5 [composer-experimental] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.3s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.1s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.3s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.2s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.1s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:232:3 › V6d, criterion 14: the Agents cards draw with the shared Thumbnail › 14: inert, hidden, quiet, no dialog semantics; near view only, at most four at once; drawing moves nothing (4.2s)
+
+  10 passed (32.9s)
+exit 0
