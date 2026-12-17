@@ -1,0 +1,160 @@
+checked (UTC): 2026-12-17T21:46:32Z, on the committed record at 920951e31695bb55c2f9689b0a1cc187a35db35f
+== identities ==
+fbe5a5ec873183c512ba8c423c8b03e8059b4cda   -> fbe5a5ec873183c512ba8c423c8b03e8059b4cda  Merge pull request #194: A6.2 the portable file contract, pure saver, validator and restor
+c12c789a02474a1e30b0803867c7ad157539a92b   -> c12c789a02474a1e30b0803867c7ad157539a92b  A6.3a: identities at the final head
+7b080a2                                    -> 7b080a284d01dc01ef00dfd345e9cb133afa0cd6  docs(a6.3a): independent acceptance review of promotion-record safety (TARGETED REVISIONS 
+64587c753c14517580e3478bdc2bdd8a2da043a1   -> 64587c753c14517580e3478bdc2bdd8a2da043a1  A6.3 architecture checkpoint: persistence, recovery, governance safety and the designer's 
+9eaca51183b858e957b89a3b5eb382f8ba4c7f54   -> 9eaca51183b858e957b89a3b5eb382f8ba4c7f54  A6.3a: fail-closed promotion gate and promotion-writer protections
+8f482f5768d280eb46682e8b16e1941ff4535650   -> 8f482f5768d280eb46682e8b16e1941ff4535650  docs(a6.2): say exactly what the end-identities commit changed
+7f8ff99                                    -> 7f8ff998e90a7707bd29bfac56568e6e9e4a3af2  docs(a6.2): formal closure: merge, main CI (both attempts), production, O-6
+85399eb0653d8622bf0fa2a7ffc76acc772219c6   -> 85399eb0653d8622bf0fa2a7ffc76acc772219c6  A6.2: targeted independent acceptance of the SF-1 and SF-2 corrections
+6f11a4a                                    -> 6f11a4aeea244492485f4b98f8d7398180a1a95b  A6.3a: preserve the independent review (7b080a2), unedited
+d082039                                    -> d0820390f3238b4c4359a13a1c34ff20aab1cfb9  A6.3a corrections: failing-first tests for F-1 to F-6 and L-4
+457407c                                    -> 457407c105cc316d518563d301e4fe84305686a9  A6.3a corrections: F-1 to F-6 and the narrow L-4 refusal
+origin/main: fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+origin/claude/zen-cerf-guson4: 64587c753c14517580e3478bdc2bdd8a2da043a1
+origin/claude/charming-fermi-mf1g80: 7b080a284d01dc01ef00dfd345e9cb133afa0cd6
+origin/claude/loving-albattani-nqim54: 920951e31695bb55c2f9689b0a1cc187a35db35f
+c12c789 is an ancestor of 920951e31695bb55c2f9689b0a1cc187a35db35f
+fbe5a5e is an ancestor of 920951e31695bb55c2f9689b0a1cc187a35db35f
+64587c7 is an ancestor of 920951e31695bb55c2f9689b0a1cc187a35db35f
+457407c is an ancestor of 920951e31695bb55c2f9689b0a1cc187a35db35f
+commits c12c789..920951e31695bb55c2f9689b0a1cc187a35db35f:
+  6f11a4a A6.3a: preserve the independent review (7b080a2), unedited
+  d082039 A6.3a corrections: failing-first tests for F-1 to F-6 and L-4
+  457407c A6.3a corrections: F-1 to F-6 and the narrow L-4 refusal
+  920951e A6.3a corrections: the record, its evidence and the roadmap
+== paths changed outside docs/ ==
+c12c789..920951e31695bb55c2f9689b0a1cc187a35db35f:
+  A	apps/composer/experimental/workspace/a6-3a-corrections.test.ts
+  M	apps/composer/experimental/workspace/authoring.ts
+  M	apps/composer/experimental/workspace/library.tsx
+  M	apps/composer/experimental/workspace/project-agents.ts
+  M	apps/composer/experimental/workspace/promotion.test.ts
+  M	apps/composer/experimental/workspace/runtime.ts
+  A	e2e/a6-3a-connected-fixture.json
+  A	e2e/composer-a6-3a-corrections.spec.ts
+  A	e2e/composer-local-a6-3a.spec.ts
+  M	playwright.composer-experimental.config.ts
+  M	playwright.composer-local.config.ts
+457407c..920951e31695bb55c2f9689b0a1cc187a35db35f outside docs/: 0
+main..920951e31695bb55c2f9689b0a1cc187a35db35f:
+  apps/composer/experimental/workspace/a6-3a-corrections.test.ts
+  apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts
+  apps/composer/experimental/workspace/authoring.ts
+  apps/composer/experimental/workspace/library.tsx
+  apps/composer/experimental/workspace/project-agents.ts
+  apps/composer/experimental/workspace/promotion.test.ts
+  apps/composer/experimental/workspace/runtime.ts
+  e2e/a6-3a-connected-fixture.json
+  e2e/a6-3a-fixture.json
+  e2e/composer-a6-3a-corrections.spec.ts
+  e2e/composer-a6-3a.spec.ts
+  e2e/composer-local-a6-3a.spec.ts
+  playwright.composer-experimental.config.ts
+  playwright.composer-local.config.ts
+inside apps/composer/experimental/workspace/ outside runtime.ts, authoring.ts, library.tsx, project-agents.ts and the test files, from c12c789: 0
+new-composition.ts, conversion.ts (R-1, not changed) from c12c789: 0
+protected: storage.ts, discovery.ts, eligibility.ts, context.ts, session.ts, connected/, portability/, packages/, apps/authority/, apps/composer-runner/, .github/, pnpm-lock.yaml, package.json files changed from c12c789: 0
+project-agents.ts from c12c789:
+  +      // A6.3a corrections (F-6): while this project's block information can't be read (or this page's differs from what is
+  +      // saved), nothing in the composition is the cause, and nothing it is said to have come from is known: no block hint.
+  +      if (/block information/.test(reason.text)) return { place: null, words: "Nothing in this composition changes this. Reload the page to read this project’s block information again." };
+== docs changed c12c789..920951e31695bb55c2f9689b0a1cc187a35db35f ==
+  A	docs/repositioning/d1-publication/a6-3a-review/DISCREPANCIES.md
+  A	docs/repositioning/d1-publication/a6-3a-review/ENFORCEMENT-INVENTORY.md
+  A	docs/repositioning/d1-publication/a6-3a-review/LIMITATIONS.md
+  A	docs/repositioning/d1-publication/a6-3a-review/README.md
+  A	docs/repositioning/d1-publication/a6-3a-review/REVIEW.md
+  A	docs/repositioning/d1-publication/a6-3a-review/SHA256SUMS
+  A	docs/repositioning/d1-publication/a6-3a-review/ci/run-49939046646-protocol-p0.summary.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/ci/run-49939046646-test.summary.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/ci/run-49939046646.metadata.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/ci/run-49947931126-protocol-p0.summary.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/ci/run-49947931126-test.summary.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/ci/run-49947931126.metadata.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/failing-first/browser-at-checkpoint.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/failing-first/unit-at-checkpoint.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/identity/checksums-clean-extract-candidate.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/identity/identities.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/identity/manifest-list.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/identity/preservation.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/negative-controls/SUMMARY.md
+  A	docs/repositioning/d1-publication/a6-3a-review/negative-controls/mutation-campaign.json
+  A	docs/repositioning/d1-publication/a6-3a-review/negative-controls/mutation-campaign.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/negative-controls/mutation-detail.json
+  A	docs/repositioning/d1-publication/a6-3a-review/passing/browser-at-candidate.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/passing/regression-at-candidate.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/passing/unit-at-candidate.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/ci-extract.sh
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/compare-artifacts.py
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/mutation-campaign.py
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/mutation-detail.py
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-a-candidate.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-a-candidate.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-a-checkpoint.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-a-checkpoint.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-b-candidate.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-b-candidate.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-b-checkpoint.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-b-checkpoint.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-c-candidate.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-c-candidate.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-c-checkpoint.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-c-checkpoint.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-e-candidate.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-e-candidate.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-k-candidate.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-k-candidate.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-k-checkpoint.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-k-checkpoint.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-k-seed.json
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-u-candidate.jsonl
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-u-candidate.results.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/output/probe-u-seed.json
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/playwright-wrapper-experimental.config.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/playwright-wrapper-local.config.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/summarize.py
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/verify-manifests.py
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-a-states.test.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-b-writers.test.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-c-enforcement.test.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-e-sample-nostorage.test.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-harness.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-k-connected.spec.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-k-fixture.test.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-u-fixture.test.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/probes/zz-review-u-page.spec.ts
+  A	docs/repositioning/d1-publication/a6-3a-review/scope/artifact-compare-default-same-directory.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/scope/artifact-compare-separate-directories.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/scope/production.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/scope/scope-verification.txt
+  A	docs/repositioning/d1-publication/a6-3a-review/skills/revisions.md
+  M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+  M	docs/repositioning/d1-publication/functional/A6.3a.md
+  M	docs/repositioning/d1-publication/functional/ROADMAP.md
+  and a6-3a-evidence/corrections/: 91 files added
+A6-DECISIONS.md: lines removed 0, added 45 (section 12 appended only)
+A6.3a.md: lines removed 1 (the status line), added 259
+== the review's preservation ==
+tree of docs/repositioning/d1-publication/a6-3a-review at 7b080a2: b8d710f9e9ae8dd1f00933698f942da75d491f0d; at 920951e31695bb55c2f9689b0a1cc187a35db35f: b8d710f9e9ae8dd1f00933698f942da75d491f0d
+tracked files at 920951e31695bb55c2f9689b0a1cc187a35db35f: 69; changed after 6f11a4a: 0
+== preserved records, byte-identical ==
+docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md from 64587c7: 0 changed
+docs/repositioning/d1-publication/functional/a6-3-architecture-evidence from 64587c7: 0 changed
+docs/repositioning/d1-publication/functional/A6.2.md from 64587c7: 0 changed
+docs/repositioning/d1-publication/functional/A6.2-ARCHITECTURE.md from 64587c7: 0 changed
+docs/repositioning/d1-publication/functional/a6-2-evidence from 64587c7: 0 changed
+a6-3a-evidence outside corrections/ from c12c789: 0 changed
+the 37 review directories of the checkpoint (every docs/repositioning/d1-publication/*-review): 0 changed
+a6-3-architecture-evidence tracked files at 920951e31695bb55c2f9689b0a1cc187a35db35f: 66
+a6-2-evidence/main-ci-failure: tracked files 27 besides its manifest; manifest entries 28; changed from 64587c7: 0
+== toolchain and runtime identity ==
+"@aestheticfunction/dspack-emit": "^0.10.0"
+dspack-gen": "0.7.1"
+dspack-gen": "^0.7.1"
+dspack-gen-theme": "npm:@aestheticfunction/dspack-gen@0.6.0"
+COMPOSITIONS_RUNTIME_VERSION = "r1a-3"
+"runtime": "r1a-3"
+"runtime": "r1a-3"
+runtime/emitter/generator, package and lockfile changes from 64587c7: 0

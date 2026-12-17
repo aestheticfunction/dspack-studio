@@ -1,0 +1,3 @@
+checked 2026-12-17T21:46Z success True
+latest deployment ca948f8a-982a-4a63-acbd-d7f621a86a83 2026-12-16T17:48:33.804551Z [('8135182a-e55d-46ad-8595-d2a7e9a7d09c', 100)]
+read-only: GET of the Worker's deployments through the Cloudflare API; nothing deployed or changed
