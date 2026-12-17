@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { approveVersion, discardDraftVersion, editDraft, promoteBlockDraft } from "./authoring";
 import { applyActionChange, applyInputChange } from "./interaction";
 import { checkVersion, governorFor, loadLibrary, promotableBlocks, promotionBlockers } from "./runtime";
-import { KEYS, readRecord, type KeyValueStore } from "./storage";
+import { KEYS, readRecord, writeRecord, type KeyValueStore } from "./storage";
 import { applyInsert } from "./template-editing";
 import { promoteBlock } from "@dspack-studio/composer-core/compositions";
 import { parseBlocksSidecar } from "@dspack-studio/composer-core/blocks";
@@ -120,8 +120,16 @@ describe("approval waits until every block action is resolved", () => {
     const store = memory();
     const promoted = await promoteBlockDraft(await loadLibrary(store), await authForm(), "Astryx", store);
     if (!promoted.ok) throw new Error(promoted.reason);
-    const loaded = { ...promoted.loaded, stored: { ...promoted.loaded.stored, promotions: [{ composition: "auth-form", block: "auth-form", version: 9, reference: "Astryx" }] } };
+    const forged = [{ composition: "auth-form", block: "auth-form", version: 9, reference: "Astryx" }];
+    // A6.3a corrections (F-1): the gate reads the stored record again and does not choose between it and this page's
+    // copy where they disagree. So the stored record names the missing block too: one account, the block not found.
+    const disagreeing = { ...promoted.loaded, stored: { ...promoted.loaded.stored, promotions: forged } };
+    writeRecord("promotions", { promoted: forged }, store);
+    const loaded = { ...promoted.loaded, stored: { ...promoted.loaded.stored, promotions: forged } };
     expect(await promotionBlockers(loaded, loaded.library.get("auth-form", 1)!)).toEqual([expect.stringContaining("is not available")]);
+    // With only this page's copy changed (the stored record still names auth-form v1), approval stays blocked as well.
+    writeRecord("promotions", { promoted: [{ composition: "auth-form", block: "auth-form", version: 1, reference: "Astryx" }] }, store);
+    expect(await promotionBlockers(disagreeing, disagreeing.library.get("auth-form", 1)!)).toEqual([expect.stringContaining("name different blocks")]);
   });
 
   it("discarding a promoted draft removes it and its provenance; the block is still offered", async () => {
