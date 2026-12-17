@@ -1,0 +1,165 @@
+PASS | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval valid record, block available: the bl
+PASS | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval valid record, block unavailable: the 
+FAIL | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval invalid JSON: every composition is bl
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval unknown record fields (as a newer bui
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval truncated record: every composition i
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval incompatible envelope (version 2): ev
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval storage access unavailable (its read 
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+PASS | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval genuinely absent record: behaves as n
+PASS | N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval valid record without the composition'
+PASS | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval valid record, block available: the bloc
+PASS | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval valid record, block unavailable: the bl
+FAIL | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval invalid JSON: every composition is bloc
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval unknown record fields (as a newer build
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval truncated record: every composition is 
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval incompatible envelope (version 2): ever
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval storage access unavailable (its read th
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+PASS | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval genuinely absent record: behaves as nev
+PASS | N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval valid record without the composition's 
+PASS | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval valid record, block available: the bl
+PASS | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval valid record, block unavailable: the 
+FAIL | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval invalid JSON: every composition is bl
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval unknown record fields (as a newer bui
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval truncated record: every composition i
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval incompatible envelope (version 2): ev
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval storage access unavailable (its read 
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+PASS | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval genuinely absent record: behaves as n
+PASS | N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval valid record without the composition'
+PASS | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval valid record, block available: the bloc
+PASS | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval valid record, block unavailable: the bl
+FAIL | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval invalid JSON: every composition is bloc
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval unknown record fields (as a newer build
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval truncated record: every composition is 
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval incompatible envelope (version 2): ever
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval storage access unavailable (its read th
+       -> AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+PASS | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval genuinely absent record: behaves as nev
+PASS | N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval valid record without the composition's 
+PASS | N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery control: with a valid record both finalized 
+FAIL | N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery invalid JSON: nothing in the project is offe
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery unknown record fields (as a newer build woul
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery truncated record: nothing in the project is 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery incompatible envelope (version 2): nothing i
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery storage access unavailable (its read throws)
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+PASS | N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery other projects and the Sample are unaffected
+PASS | N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery control: with a valid record both finalized ve
+FAIL | N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery invalid JSON: nothing in the project is offere
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery unknown record fields (as a newer build would 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery truncated record: nothing in the project is of
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery storage access unavailable (its read throws): 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+PASS | N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery other projects and the Sample are unaffected b
+PASS | N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery control: with a valid record both finalized 
+FAIL | N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery invalid JSON: nothing in the project is offe
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery unknown record fields (as a newer build woul
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery truncated record: nothing in the project is 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery incompatible envelope (version 2): nothing i
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery storage access unavailable (its read throws)
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+PASS | N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery other projects and the Sample are unaffected
+PASS | N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery control: with a valid record both finalized ve
+FAIL | N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery invalid JSON: nothing in the project is offere
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery unknown record fields (as a newer build would 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery truncated record: nothing in the project is of
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+FAIL | N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery storage access unavailable (its read throws): 
+       -> AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+PASS | N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery other projects and the Sample are unaffected b
+FAIL | the Sample's own promotions record unreadable: versions made on this device are blocked; the packaged versions, which pr
+       -> AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, invalid JS
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, unknown re
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, truncated 
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, incompatib
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, storage ac
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, invalid JS
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, unknown re
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, truncated 
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, incompatib
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, storage ac
+       -> AssertionError: approved from a stale library: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely the record changes
+       -> AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality
+FAIL | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely control: a library
+       -> AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]
+PASS | F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely control: provenanc
+FAIL | N18 · promote does not replace a record it could not read invalid JSON: the promotion is refused, the record and the dra
+       -> AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+FAIL | N18 · promote does not replace a record it could not read unknown record fields (as a newer build would write): the prom
+       -> AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+FAIL | N18 · promote does not replace a record it could not read truncated record: the promotion is refused, the record and the
+       -> AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+FAIL | N18 · promote does not replace a record it could not read incompatible envelope (version 2): the promotion is refused, t
+       -> AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+FAIL | N18 · promote does not replace a record it could not read storage access unavailable (its read throws): the promotion is
+       -> AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+FAIL | N18 · promote does not replace a record it could not read keeps what another tab promoted since this library loaded
+       -> AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]
+PASS | N18 · promote does not replace a record it could not read control: a genuinely absent record is created, as before
+FAIL | N18 · a failed provenance write leaves nothing that could later be approved without it the promotion's provenance cannot
+       -> AssertionError: astryx: reported as made after its provenance write failed: expected true to be false // Object.is equality
+FAIL | N18 · a failed provenance write leaves nothing that could later be approved without it no sequence after a failed proven
+       -> AssertionError: a block-made draft approved without its provenance: expected true to be false // Object.is equality
+PASS | N18 · a failed provenance write leaves nothing that could later be approved without it control: the provenance is writte
+FAIL | N18 · discard does not replace a record it could not read invalid JSON after the library loaded: the draft is discarded,
+       -> TypeError: .toMatch() expects to receive a string, but got undefined
+FAIL | N18 · discard does not replace a record it could not read unknown record fields (as a newer build would write) after the
+       -> TypeError: .toMatch() expects to receive a string, but got undefined
+FAIL | N18 · discard does not replace a record it could not read truncated record after the library loaded: the draft is discar
+       -> TypeError: .toMatch() expects to receive a string, but got undefined
+FAIL | N18 · discard does not replace a record it could not read incompatible envelope (version 2) after the library loaded: th
+       -> TypeError: .toMatch() expects to receive a string, but got undefined
+FAIL | N18 · discard does not replace a record it could not read storage access unavailable (its read throws) after the library
+       -> TypeError: .toMatch() expects to receive a string, but got undefined
+FAIL | N18 · discard does not replace a record it could not read keeps what another tab promoted since this library loaded
+       -> AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]
+FAIL | N18 · discard does not replace a record it could not read a failed promotions write is reported, never ignored
+       -> TypeError: .toMatch() expects to receive a string, but got undefined
+
+68 failed, 27 passed, 95 total

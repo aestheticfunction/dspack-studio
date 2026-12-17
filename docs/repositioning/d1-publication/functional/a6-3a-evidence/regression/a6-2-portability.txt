@@ -1,0 +1,1 @@
+JSON report written to /tmp/claude-0/s/168696164418/scratchpad/reg/portability.json

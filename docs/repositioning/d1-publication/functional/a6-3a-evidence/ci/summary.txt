@@ -1,0 +1,35 @@
+Exact-head CI for A6.3a's implementation head.
+
+run        49939046646 (attempt 1; event pull_request; aestheticfunction/dspack-studio#195)
+head       9eaca51183b858e957b89a3b5eb382f8ba4c7f54 (claude/loving-albattani-nqim54): the last commit that changes code or tests
+window     2026-12-17T00:12:21Z to 01:03:40Z
+conclusion success. Not rerun; no timeout, workflow, test or threshold changed.
+
+checks at the head (check-runs.json)
+  test                                     success  (job 153921977904; log job-test-153921977904.txt)
+  protocol-p0                              success  (job 153921977511; log job-protocol-p0-153921977511.txt)
+  production-hosted-ai-off                 skipped  (it runs only on main)
+  Workers Builds: dspack-studio-composer   success  (uploaded version ff3b8ab4, not deployed: production-after-ci.txt)
+
+read from the test job's log
+  units            composer-core 1,104; Composer 108 files, 1,981 (1,883 at main + A6.3a's 98); authority 421 (3 skipped);
+                   block-bench 305; worker-runtime 19; composer-runner 35; agent 66; web 6; every other package passed
+  typecheck        pnpm -r typecheck passed
+  prepared gates   "artifact 038449ff… matches its lock" (every prepare-gates run)
+  S3 interop       the independent agent: 2 A2UI versions, 8 journeys, 190/190 checks; 4 of 4 tests
+  browser          web (replay, live-deterministic, interactive, inspectors, break-it, import/export) 109 passed, 4 skipped
+                   default artifact: check-default-artifact "30 files clean of 123 markers"
+                   composer hosted/demo (smoke and product) 131 passed
+                   composer agent mode 90 passed
+                   composer experimental 964 passed, 5 skipped (946 at main + A6.3a's 18), 29.4 min
+                   local-only isolation: "out-local carries all 4 runner markers; out-experimental carries none"
+                   the local demonstration 59 passed
+                   experimental and local-only builds against the real local agent 10 passed
+                   none failed, none flaky; no ##[error] line in the log
+  performance      V5 budget ratio: strip 1.067, Overview 1.644 (inside the 1.40 to 1.70 watch range, below the 2.1 limit;
+                   nothing recalibrated)
+
+read from the protocol-p0 job's log
+  conformance      "baseline unchanged"; every validator's controls ok; fail counts the recorded upstream rows
+                   (spec-runner conformance pass 66, fail 33; python-a2ui-core pass 35, fail 17, n/a 8)
+  S3 validators    s3-mcp controls ok (5), n/a 1, pass 146; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5), pass 128

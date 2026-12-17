@@ -1,0 +1,108 @@
+
+Running 4 tests using 2 workers
+
+[1/4] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): promote and discard keep a block information record they could not read
+[2/4] [composer-experimental] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): promote and discard keep a block information record they could not read
+  1) [composer-experimental] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): promote and discard keep a block information record they could not read 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByTestId('toggle-inspector')
+
+
+       at workspace.ts:244
+
+      242 | /** Open the inspector if it is closed. */
+      243 | export async function showInspector(page: Page) {
+    > 244 |   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+          |                                                                                                                                             ^
+      245 | }
+      246 |
+      247 | /**
+        at showInspector (/home/user/dspack-studio/e2e/workspace.ts:244:141)
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:211:7
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-A6-3a-astry-2aa3d--record-they-could-not-read-composer-experimental/error-context.md
+
+
+[3/4] [composer-experimental] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): promote and discard keep a block information record they could not read
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): promote and discard keep a block information record they could not read 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByTestId('toggle-inspector')
+
+
+       at workspace.ts:244
+
+      242 | /** Open the inspector if it is closed. */
+      243 | export async function showInspector(page: Page) {
+    > 244 |   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+          |                                                                                                                                             ^
+      245 | }
+      246 |
+      247 | /**
+        at showInspector (/home/user/dspack-studio/e2e/workspace.ts:244:141)
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:211:7
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-A6-3a-astry-2aa3d--record-they-could-not-read-composer-experimental-a2ui-1-0/error-context.md
+
+
+[4/4] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): promote and discard keep a block information record they could not read
+  3) [composer-experimental] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): promote and discard keep a block information record they could not read 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByTestId('toggle-inspector')
+
+
+       at workspace.ts:244
+
+      242 | /** Open the inspector if it is closed. */
+      243 | export async function showInspector(page: Page) {
+    > 244 |   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+          |                                                                                                                                             ^
+      245 | }
+      246 |
+      247 | /**
+        at showInspector (/home/user/dspack-studio/e2e/workspace.ts:244:141)
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:211:7
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-A6-3a-shadc-3dfce--record-they-could-not-read-composer-experimental/error-context.md
+
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): promote and discard keep a block information record they could not read 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByTestId('toggle-inspector')
+
+
+       at workspace.ts:244
+
+      242 | /** Open the inspector if it is closed. */
+      243 | export async function showInspector(page: Page) {
+    > 244 |   if ((await page.getByTestId("composition-library").getAttribute("data-inspector")) !== "open") await page.getByTestId("toggle-inspector").click();
+          |                                                                                                                                             ^
+      245 | }
+      246 |
+      247 | /**
+        at showInspector (/home/user/dspack-studio/e2e/workspace.ts:244:141)
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:211:7
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-A6-3a-shadc-3dfce--record-they-could-not-read-composer-experimental-a2ui-1-0/error-context.md
+
+
+  4 failed
+    [composer-experimental] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): promote and discard keep a block information record they could not read 
+    [composer-experimental] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): promote and discard keep a block information record they could not read 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): promote and discard keep a block information record they could not read 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:201:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): promote and discard keep a block information record they could not read 

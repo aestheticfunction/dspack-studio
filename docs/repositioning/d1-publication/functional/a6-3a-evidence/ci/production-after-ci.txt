@@ -1,0 +1,5 @@
+checked (UTC): 2026-12-17T01:05:27Z, after run 49939046646 and its Workers Build
+script: dspack-studio-composer (read-only GET of the deployments list; nothing changed)
+current deployment: ca948f8a-982a-4a63-acbd-d7f621a86a83 created 2026-12-16T17:48:33.804551Z
+  serves version 8135182a-e55d-46ad-8595-d2a7e9a7d09c at 100 %
+The pull request's Workers Build uploaded version ff3b8ab4-fbb7-45a9-ba63-6bf6e46ca5c3 (check-runs.json); it is not deployed.

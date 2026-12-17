@@ -1,0 +1,23 @@
+
+Running 18 tests using 2 workers
+
+[1/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:115:5 › A6.3a (astryx): promotion-record safety › P1 (astryx): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+[2/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:115:5 › A6.3a (astryx): promotion-record safety › P1 (astryx): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+[3/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:134:5 › A6.3a (astryx): promotion-record safety › P2 (astryx): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+[4/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:134:5 › A6.3a (astryx): promotion-record safety › P2 (astryx): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+[5/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:180:5 › A6.3a (astryx): promotion-record safety › P3 (astryx): a page loaded while the record was readable approves nothing once it can't be read
+[6/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:180:5 › A6.3a (astryx): promotion-record safety › P3 (astryx): a page loaded while the record was readable approves nothing once it can't be read
+[7/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+[8/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:115:5 › A6.3a (shadcn): promotion-record safety › P1 (shadcn): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+[9/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+[10/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:134:5 › A6.3a (shadcn): promotion-record safety › P2 (shadcn): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+[11/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:115:5 › A6.3a (shadcn): promotion-record safety › P1 (shadcn): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+[12/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:134:5 › A6.3a (shadcn): promotion-record safety › P2 (shadcn): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+[13/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:180:5 › A6.3a (shadcn): promotion-record safety › P3 (shadcn): a page loaded while the record was readable approves nothing once it can't be read
+[14/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:180:5 › A6.3a (shadcn): promotion-record safety › P3 (shadcn): a page loaded while the record was readable approves nothing once it can't be read
+[15/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+[16/18] [composer-experimental] › e2e/composer-a6-3a.spec.ts:227:3 › A6.3a: what is unaffected › P5: a project that never promoted anything (no promotions record) approves as before, and the Sample is as it was
+[17/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+[18/18] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:227:3 › A6.3a: what is unaffected › P5: a project that never promoted anything (no promotions record) approves as before, and the Sample is as it was
+  18 passed (36.8s)
+exit 0
