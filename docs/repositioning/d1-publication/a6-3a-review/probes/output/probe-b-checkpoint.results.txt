@@ -1,0 +1,140 @@
+   × B1 · astryx · promote over an unreadable record > invalid JSON, damaged before load 24ms
+   × B1 · astryx · promote over an unreadable record > invalid JSON, damaged after load (stale view) 15ms
+   × B1 · astryx · promote over an unreadable record > unknown record fields, damaged before load 15ms
+   × B1 · astryx · promote over an unreadable record > unknown record fields, damaged after load (stale view) 15ms
+   × B1 · astryx · promote over an unreadable record > truncated record, damaged before load 14ms
+   × B1 · astryx · promote over an unreadable record > truncated record, damaged after load (stale view) 13ms
+   × B1 · astryx · promote over an unreadable record > incompatible envelope, damaged before load 10ms
+   × B1 · astryx · promote over an unreadable record > incompatible envelope, damaged after load (stale view) 10ms
+   × B1 · astryx · promote over an unreadable record > storage read unavailable, damaged before load 14ms
+   × B1 · astryx · promote over an unreadable record > storage read unavailable, damaged after load (stale view) 14ms
+   × B2 · astryx · discard over an unreadable record > invalid JSON, damaged before load 12ms
+   × B2 · astryx · discard over an unreadable record > invalid JSON, damaged after load (stale view) 11ms
+   × B2 · astryx · discard over an unreadable record > unknown record fields, damaged before load 10ms
+   × B2 · astryx · discard over an unreadable record > unknown record fields, damaged after load (stale view) 10ms
+   × B2 · astryx · discard over an unreadable record > truncated record, damaged before load 11ms
+   × B2 · astryx · discard over an unreadable record > truncated record, damaged after load (stale view) 11ms
+   × B2 · astryx · discard over an unreadable record > incompatible envelope, damaged before load 10ms
+   × B2 · astryx · discard over an unreadable record > incompatible envelope, damaged after load (stale view) 10ms
+   × B2 · astryx · discard over an unreadable record > storage read unavailable, damaged before load 11ms
+   × B2 · astryx · discard over an unreadable record > storage read unavailable, damaged after load (stale view) 10ms
+   × B3 · astryx · a provenance write that fails > makes nothing, and no later sequence leaves an approvable draft without provenance 22ms
+   × B4 · astryx · a draft-removal failure does not remove provenance > the entry stays while the draft is still stored 17ms
+   ✓ B5 · astryx · readable-record controls > promote adds exactly its entry and draft; discard removes exactly its entry and draft 20ms
+   × B6 · astryx · entries another tab added since this view loaded > are kept by this tab's promote and by this tab's discard 29ms
+   × B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes malformed 12ms
+   × B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes malformed 10ms
+   × B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes incompatible 11ms
+   × B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes incompatible 10ms
+   × B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on) 11ms
+   × B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on) 9ms
+   ✓ B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S1 this tab then promotes another block 276ms
+   ✓ B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S2 this tab then discards a different block-made draft  360ms
+   × B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds 318ms
+   ✓ B9 · astryx · what this tab holds disagrees with what is stored > a stored entry naming a different block; a stored entry this tab never held; a held entry the store lacks 28ms
+   × B1 · shadcn · promote over an unreadable record > invalid JSON, damaged before load 39ms
+   × B1 · shadcn · promote over an unreadable record > invalid JSON, damaged after load (stale view) 29ms
+   × B1 · shadcn · promote over an unreadable record > unknown record fields, damaged before load 35ms
+   × B1 · shadcn · promote over an unreadable record > unknown record fields, damaged after load (stale view) 31ms
+   × B1 · shadcn · promote over an unreadable record > truncated record, damaged before load 31ms
+   × B1 · shadcn · promote over an unreadable record > truncated record, damaged after load (stale view) 34ms
+   × B1 · shadcn · promote over an unreadable record > incompatible envelope, damaged before load 26ms
+   × B1 · shadcn · promote over an unreadable record > incompatible envelope, damaged after load (stale view) 22ms
+   × B1 · shadcn · promote over an unreadable record > storage read unavailable, damaged before load 26ms
+   × B1 · shadcn · promote over an unreadable record > storage read unavailable, damaged after load (stale view) 28ms
+   × B2 · shadcn · discard over an unreadable record > invalid JSON, damaged before load 22ms
+   × B2 · shadcn · discard over an unreadable record > invalid JSON, damaged after load (stale view) 22ms
+   × B2 · shadcn · discard over an unreadable record > unknown record fields, damaged before load 29ms
+   × B2 · shadcn · discard over an unreadable record > unknown record fields, damaged after load (stale view) 28ms
+   × B2 · shadcn · discard over an unreadable record > truncated record, damaged before load 27ms
+   × B2 · shadcn · discard over an unreadable record > truncated record, damaged after load (stale view) 26ms
+   × B2 · shadcn · discard over an unreadable record > incompatible envelope, damaged before load 26ms
+   × B2 · shadcn · discard over an unreadable record > incompatible envelope, damaged after load (stale view) 27ms
+   × B2 · shadcn · discard over an unreadable record > storage read unavailable, damaged before load 27ms
+   × B2 · shadcn · discard over an unreadable record > storage read unavailable, damaged after load (stale view) 26ms
+   × B3 · shadcn · a provenance write that fails > makes nothing, and no later sequence leaves an approvable draft without provenance 60ms
+   × B4 · shadcn · a draft-removal failure does not remove provenance > the entry stays while the draft is still stored 46ms
+   ✓ B5 · shadcn · readable-record controls > promote adds exactly its entry and draft; discard removes exactly its entry and draft 33ms
+   × B6 · shadcn · entries another tab added since this view loaded > are kept by this tab's promote and by this tab's discard 53ms
+   × B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes malformed 24ms
+   × B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes malformed 20ms
+   × B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes incompatible 28ms
+   × B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes incompatible 20ms
+   × B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on) 28ms
+   × B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on) 22ms
+   ✓ B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S1 this tab then promotes another block  422ms
+   ✓ B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S2 this tab then discards a different block-made draft  346ms
+   × B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds 387ms
+   ✓ B9 · shadcn · what this tab holds disagrees with what is stored > a stored entry naming a different block; a stored entry this tab never held; a held entry the store lacks 55ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 60 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > invalid JSON, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > invalid JSON, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > unknown record fields, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > unknown record fields, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > truncated record, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > truncated record, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > storage read unavailable, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > storage read unavailable, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > invalid JSON, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > invalid JSON, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > unknown record fields, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > unknown record fields, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > truncated record, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > truncated record, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > storage read unavailable, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > storage read unavailable, damaged after load (stale view)
+AssertionError: the unreadable record is byte-identical: expected false to be true // Object.is equality
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > incompatible envelope, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > incompatible envelope, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > incompatible envelope, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > incompatible envelope, damaged after load (stale view)
+AssertionError: no draft is made when its provenance cannot be saved: expected true to be false // Object.is equality
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > invalid JSON, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > unknown record fields, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > truncated record, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > incompatible envelope, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > incompatible envelope, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > storage read unavailable, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > invalid JSON, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > unknown record fields, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > truncated record, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > incompatible envelope, damaged before load
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > incompatible envelope, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > storage read unavailable, damaged before load
+AssertionError: the result says the record was left as it is: expected '' to match /block information/
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > invalid JSON, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > unknown record fields, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > truncated record, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > storage read unavailable, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > invalid JSON, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > unknown record fields, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > truncated record, damaged after load (stale view)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > storage read unavailable, damaged after load (stale view)
+AssertionError: the unreadable record is byte-identical: expected false to be true // Object.is equality
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B3 · astryx · a provenance write that fails > makes nothing, and no later sequence leaves an approvable draft without provenance
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B3 · shadcn · a provenance write that fails > makes nothing, and no later sequence leaves an approvable draft without provenance
+AssertionError: the promotion is refused: expected true to be false // Object.is equality
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B4 · astryx · a draft-removal failure does not remove provenance > the entry stays while the draft is still stored
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B4 · shadcn · a draft-removal failure does not remove provenance > the entry stays while the draft is still stored
+AssertionError: a stored draft keeps its provenance: expected false to be true // Object.is equality
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B6 · astryx · entries another tab added since this view loaded > are kept by this tab's promote and by this tab's discard
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B6 · shadcn · entries another tab added since this view loaded > are kept by this tab's promote and by this tab's discard
+AssertionError: after this tab's promote: expected [ Array(4) ] to include 'auth-form'
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes malformed
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes malformed
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes incompatible
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes incompatible
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes malformed
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes malformed
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes incompatible
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes incompatible
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on)
+AssertionError: the change was placed between the two reads: expected false to be true // Object.is equality
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds
+AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  60 failed | 8 passed (68)

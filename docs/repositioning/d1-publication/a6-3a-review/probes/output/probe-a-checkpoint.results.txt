@@ -1,0 +1,62 @@
+   ✓ A · fixture sanity > astryx: block-made drafts pass their own checks at both A2UI versions while block items stay unresolved  566ms
+   ✓ A · fixture sanity > shadcn: block-made drafts pass their own checks at both A2UI versions while block items stay unresolved  637ms
+   ✓ A · astryx · A2UI 0.9.1 > valid, block available 295ms
+   ✓ A · astryx · A2UI 0.9.1 > valid, block unavailable  317ms
+   × A · astryx · A2UI 0.9.1 > invalid JSON 360ms
+   × A · astryx · A2UI 0.9.1 > unknown record fields 404ms
+   × A · astryx · A2UI 0.9.1 > truncated record 285ms
+   × A · astryx · A2UI 0.9.1 > incompatible envelope 305ms
+   × A · astryx · A2UI 0.9.1 > storage read unavailable 287ms
+   ✓ A · astryx · A2UI 0.9.1 > genuinely absent 291ms
+   ✓ A · astryx · A2UI 0.9.1 > valid, no applicable entry 275ms
+   ✓ A · astryx · A2UI 1.0 > valid, block available  348ms
+   ✓ A · astryx · A2UI 1.0 > valid, block unavailable  326ms
+   × A · astryx · A2UI 1.0 > invalid JSON 258ms
+   × A · astryx · A2UI 1.0 > unknown record fields 329ms
+   × A · astryx · A2UI 1.0 > truncated record 359ms
+   × A · astryx · A2UI 1.0 > incompatible envelope 392ms
+   × A · astryx · A2UI 1.0 > storage read unavailable 388ms
+   ✓ A · astryx · A2UI 1.0 > genuinely absent  385ms
+   ✓ A · astryx · A2UI 1.0 > valid, no applicable entry  410ms
+   ✓ A · shadcn · A2UI 0.9.1 > valid, block available  439ms
+   ✓ A · shadcn · A2UI 0.9.1 > valid, block unavailable  445ms
+   × A · shadcn · A2UI 0.9.1 > invalid JSON 391ms
+   × A · shadcn · A2UI 0.9.1 > unknown record fields 364ms
+   × A · shadcn · A2UI 0.9.1 > truncated record 423ms
+   × A · shadcn · A2UI 0.9.1 > incompatible envelope 406ms
+   × A · shadcn · A2UI 0.9.1 > storage read unavailable 346ms
+   ✓ A · shadcn · A2UI 0.9.1 > genuinely absent  397ms
+   ✓ A · shadcn · A2UI 0.9.1 > valid, no applicable entry  374ms
+   ✓ A · shadcn · A2UI 1.0 > valid, block available  369ms
+   ✓ A · shadcn · A2UI 1.0 > valid, block unavailable  354ms
+   × A · shadcn · A2UI 1.0 > invalid JSON 334ms
+   × A · shadcn · A2UI 1.0 > unknown record fields 367ms
+   × A · shadcn · A2UI 1.0 > truncated record 350ms
+   × A · shadcn · A2UI 1.0 > incompatible envelope 443ms
+   × A · shadcn · A2UI 1.0 > storage read unavailable 404ms
+   ✓ A · shadcn · A2UI 1.0 > genuinely absent  407ms
+   ✓ A · shadcn · A2UI 1.0 > valid, no applicable entry  406ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > invalid JSON
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > unknown record fields
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > truncated record
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > incompatible envelope
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > storage read unavailable
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > invalid JSON
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > unknown record fields
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > truncated record
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > incompatible envelope
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > storage read unavailable
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > invalid JSON
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > unknown record fields
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > truncated record
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > incompatible envelope
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > storage read unavailable
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > invalid JSON
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > unknown record fields
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > truncated record
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > incompatible envelope
+ FAIL  experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > storage read unavailable
+AssertionError: expected [ …(6) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  20 failed | 18 passed (38)

@@ -1,0 +1,8 @@
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts (12 tests) 5822ms
+   ✓ E · the packaged Sample and origin > E1 · the Sample's record unreadable: packaged versions are not blocked, every device-origin version is  378ms
+   ✓ E · the packaged Sample and origin > E2 · agents in the Sample over an unreadable record: exactly the packaged versions a readable record offers  553ms
+   ✓ E · the packaged Sample and origin > E4 · origin metadata in the Sample: a device version whose origin entry is missing, wrong or stale  446ms
+   ✓ E · the packaged Sample and origin > E6 · isolation: one project's unreadable record leaves another project and the Sample as they were  2761ms
+   ✓ E · the packaged Sample and origin > E7 · the local runner's adoptStored (local-only build): a version adopted from the authority has no origin entry  304ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)

@@ -1,0 +1,1084 @@
+[
+ {
+  "id": "baseline",
+  "what": "the candidate, unmutated",
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 0,
+    "passed": 98,
+    "error": null
+   },
+   "review": {
+    "total": 194,
+    "failed": 10,
+    "passed": 184,
+    "error": null
+   }
+  }
+ },
+ {
+  "id": "M1",
+  "what": "fail-open unknown state",
+  "file": "runtime.ts",
+  "applied": true,
+  "old": "if (!state.known) return originOf(loaded, versionKey(definition.id, definition.version)) === \"packaged\" ? [] : [unreadablePromotions(loaded)];",
+  "new": "if (!state.known) return [];",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 53,
+    "error": null,
+    "kinds": {
+     "assertion": 53,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval invalid JSON: every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval truncated record: every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval incompatible envelope (version 2): every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 102,
+    "error": null,
+    "kinds": {
+     "assertion": 102,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "A · astryx · A2UI 0.9.1 invalid JSON",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "A · astryx · A2UI 0.9.1 unknown record fields",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "A · astryx · A2UI 0.9.1 truncated record",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "A · astryx · A2UI 0.9.1 incompatible envelope",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M2",
+  "what": "stale loaded promotion information (the gate never re-reads the record)",
+  "file": "runtime.ts",
+  "applied": true,
+  "old": "  if (store === null) return { known: true, promotions: held };\n  let now",
+  "new": "  if (store === null || store !== null) return (loaded.stored.status.promotions ?? \"ok\") === \"ok\" || loaded.stored.status.promotions === \"missing\" ? { known: true, promotions: held } : { known: false, status: loaded.stored.status.promotions as \"malformed\" };\n  let now",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 34,
+    "error": null,
+    "kinds": {
+     "assertion": 34,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 80,
+    "error": null,
+    "kinds": {
+     "assertion": 80,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M3",
+  "what": "missing late approval check",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "  const late = await promotionBlockers(loaded, draft, store);",
+  "new": "  const late: string[] = [];",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 1,
+    "error": null,
+    "kinds": {
+     "assertion": 1,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved",
+      "message": "AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 14,
+    "error": null,
+    "kinds": {
+     "assertion": 14,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M4",
+  "what": "unsafe promotion write (an unreadable record is replaced)",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "  if (now && now.status !== \"ok\" && now.status !== \"missing\") return { ok: false, reason: `${unreadablePromotions(loaded).replace(/^./, (c) => c.toLowerCase()).replace(/\\.$/, \"\")}, so nothing was made` };",
+  "new": "",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 4,
+    "error": null,
+    "kinds": {
+     "assertion": 4,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N18 · promote does not replace a record it could not read invalid JSON: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+      "message": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "N18 · promote does not replace a record it could not read unknown record fields (as a newer build would write): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+      "message": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "N18 · promote does not replace a record it could not read truncated record: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+      "message": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "N18 · promote does not replace a record it could not read storage access unavailable (its read throws): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+      "message": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 26,
+    "error": null,
+    "kinds": {
+     "assertion": 26,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B1 · astryx · promote over an unreadable record invalid JSON, damaged before load",
+      "message": "AssertionError: the unreadable record is byte-identical: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B1 · astryx · promote over an unreadable record invalid JSON, damaged after load (stale view)",
+      "message": "AssertionError: the unreadable record is byte-identical: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B1 · astryx · promote over an unreadable record unknown record fields, damaged before load",
+      "message": "AssertionError: the unreadable record is byte-identical: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B1 · astryx · promote over an unreadable record unknown record fields, damaged after load (stale view)",
+      "message": "AssertionError: the unreadable record is byte-identical: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M5",
+  "what": "a draft is made although its provenance could not be saved",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "  if (!recorded.ok && store) return { ok: false, reason: \"its block information could not be saved on this device, so nothing was made\" };",
+  "new": "",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 2,
+    "error": null,
+    "kinds": {
+     "assertion": 2,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N18 · a failed provenance write leaves nothing that could later be approved without it the promotion's provenance cannot be written: refused, nothing made, nothing stored",
+      "message": "AssertionError: astryx: reported as made after its provenance write failed: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "N18 · a failed provenance write leaves nothing that could later be approved without it no sequence after a failed provenance write approves a block-made draft whose block items are unresolved",
+      "message": "AssertionError: a block-made draft approved without its provenance: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 12,
+    "error": null,
+    "kinds": {
+     "assertion": 12,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B3 · astryx · a provenance write that fails makes nothing, and no later sequence leaves an approvable draft without provenance",
+      "message": "AssertionError: the promotion is refused: expected true to be false // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M6",
+  "what": "unsafe discard sequencing (provenance removed although the draft could not be removed)",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "  if (gone && written.ok) {\n    const now = store ? readRecord(\"promotions\", store) : null;",
+  "new": "  if (gone) {\n    const now = store ? readRecord(\"promotions\", store) : null;",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 1,
+    "error": null,
+    "kinds": {
+     "assertion": 1,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N18+ · no partial mutation, and what a session without device storage keeps a discard whose draft removal cannot be stored keeps the provenance: after a reload the draft is back, still blocked, and cannot be approved",
+      "message": "AssertionError: astryx: its provenance was removed while its draft stayed stored: expected '{\"schema\":\"composer.experimental.work…' to be '{\"schema\":\"composer.experimental.work…' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 12,
+    "error": null,
+    "kinds": {
+     "assertion": 12,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B4 · astryx · a draft-removal failure does not remove provenance the entry stays while the draft is still stored",
+      "message": "AssertionError: a stored draft keeps its provenance: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M7",
+  "what": "discard replaces a record it could not read",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "    if (now && now.status !== \"ok\" && now.status !== \"missing\") provenance = `${unreadablePromotions(loaded)} It was left as it is.`;\n    else {",
+  "new": "    {",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 5,
+    "error": null,
+    "kinds": {
+     "assertion": 5,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N18 · discard does not replace a record it could not read invalid JSON after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+      "message": "AssertionError: astryx: the result says the record was left: expected 'no warning' to match /block information/",
+      "kind": "assertion"
+     },
+     {
+      "test": "N18 · discard does not replace a record it could not read unknown record fields (as a newer build would write) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+      "message": "AssertionError: astryx: the result says the record was left: expected 'no warning' to match /block information/",
+      "kind": "assertion"
+     },
+     {
+      "test": "N18 · discard does not replace a record it could not read truncated record after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+      "message": "AssertionError: astryx: the result says the record was left: expected 'no warning' to match /block information/",
+      "kind": "assertion"
+     },
+     {
+      "test": "N18 · discard does not replace a record it could not read incompatible envelope (version 2) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+      "message": "AssertionError: astryx: the result says the record was left: expected 'no warning' to match /block information/",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 30,
+    "error": null,
+    "kinds": {
+     "assertion": 30,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B2 · astryx · discard over an unreadable record invalid JSON, damaged before load",
+      "message": "AssertionError: the result says the record was left as it is: expected '' to match /block information/",
+      "kind": "assertion"
+     },
+     {
+      "test": "B2 · astryx · discard over an unreadable record invalid JSON, damaged after load (stale view)",
+      "message": "AssertionError: the result says the record was left as it is: expected '' to match /block information/",
+      "kind": "assertion"
+     },
+     {
+      "test": "B2 · astryx · discard over an unreadable record unknown record fields, damaged before load",
+      "message": "AssertionError: the result says the record was left as it is: expected '' to match /block information/",
+      "kind": "assertion"
+     },
+     {
+      "test": "B2 · astryx · discard over an unreadable record unknown record fields, damaged after load (stale view)",
+      "message": "AssertionError: the result says the record was left as it is: expected '' to match /block information/",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M8",
+  "what": "incorrect packaged-origin exemption (an own project's versions can be packaged)",
+  "file": "runtime.ts",
+  "applied": true,
+  "old": "  if (ownProject(loaded)) return \"device\";\n",
+  "new": "",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 0,
+    "error": null,
+    "kinds": {
+     "assertion": 0,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": []
+   },
+   "review": {
+    "total": 194,
+    "failed": 11,
+    "error": null,
+    "kinds": {
+     "assertion": 11,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M9",
+  "what": "the packaged Sample is blocked too (exemption removed)",
+  "file": "runtime.ts",
+  "applied": true,
+  "old": "if (!state.known) return originOf(loaded, versionKey(definition.id, definition.version)) === \"packaged\" ? [] : [unreadablePromotions(loaded)];",
+  "new": "if (!state.known) return [unreadablePromotions(loaded)];",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 1,
+    "error": null,
+    "kinds": {
+     "assertion": 1,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "the Sample's own promotions record unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected",
+      "message": "AssertionError: expected [ Array(1) ] to deeply equal []",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 12,
+    "error": null,
+    "kinds": {
+     "assertion": 12,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M10",
+  "what": "loss of provenance: promote writes this tab's copy, not the stored record",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "  const promotions = [...(now ? now.value.promoted : (loaded.stored.promotions ?? [])).filter((p) => p.composition !== composition.id), promotion];",
+  "new": "  const promotions = [...(loaded.stored.promotions ?? []).filter((p) => p.composition !== composition.id), promotion];",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 1,
+    "error": null,
+    "kinds": {
+     "assertion": 1,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N18 · promote does not replace a record it could not read keeps what another tab promoted since this library loaded",
+      "message": "AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 10,
+    "error": null,
+    "kinds": {
+     "assertion": 10,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B6 · astryx · entries another tab added since this view loaded are kept by this tab's promote and by this tab's discard",
+      "message": "AssertionError: after this tab's promote: expected [ Array(4) ] to include 'auth-form'",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M11",
+  "what": "loss of provenance: discard writes this tab's copy, not the stored record",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "      const recorded = now ? now.value.promoted : (promotions ?? []);",
+  "new": "      const recorded = promotions ?? [];",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 1,
+    "error": null,
+    "kinds": {
+     "assertion": 1,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N18 · discard does not replace a record it could not read keeps what another tab promoted since this library loaded",
+      "message": "AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 8,
+    "error": null,
+    "kinds": {
+     "assertion": 8,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M12",
+  "what": "entries the record gained since load are not counted by the gate",
+  "file": "runtime.ts",
+  "applied": true,
+  "old": "  return { known: true, promotions: [...held, ...stored.filter((p) => !mine.has(p.composition))] };",
+  "new": "  return { known: true, promotions: [...held] };",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 1,
+    "error": null,
+    "kinds": {
+     "assertion": 1,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide",
+      "message": "AssertionError: the promoted draft's own items, from the record as it now reads: expected +0 to be 2 // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 34,
+    "error": null,
+    "kinds": {
+     "assertion": 34,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M13",
+  "what": "storage that refuses the read is treated as never promoted",
+  "file": "runtime.ts",
+  "applied": true,
+  "old": "  if (now !== \"ok\" && now !== \"missing\") return { known: false, status: now };",
+  "new": "  if (now !== \"ok\" && now !== \"missing\" && now !== \"unavailable\") return { known: false, status: now };",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 11,
+    "error": null,
+    "kinds": {
+     "assertion": 11,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is blocked, nothing is written",
+      "message": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 23,
+    "error": null,
+    "kinds": {
+     "assertion": 23,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "A · astryx · A2UI 0.9.1 storage read unavailable",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "A · astryx · A2UI 1.0 storage read unavailable",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "A · shadcn · A2UI 0.9.1 storage read unavailable",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "A · shadcn · A2UI 1.0 storage read unavailable",
+      "message": "AssertionError: expected [ …(6) ] to deeply equal []",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M14",
+  "what": "the first approval gate reads this tab's copy only (no store)",
+  "file": "authoring.ts",
+  "applied": true,
+  "old": "  const unresolved = await promotionBlockers(loaded, draft, store);",
+  "new": "  const unresolved = await promotionBlockers({ ...loaded, source: undefined }, draft, undefined);",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 1,
+    "error": null,
+    "kinds": {
+     "assertion": 1,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide",
+      "message": "AssertionError: expected 'this project’s block information can’…' to be 'approved' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 14,
+    "error": null,
+    "kinds": {
+     "assertion": 14,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M15",
+  "what": "discovery does not consult the promotion gate",
+  "file": "discovery.ts",
+  "applied": true,
+  "old": "promotionBlockers: await promotionBlockers(ctx.loaded, c), origin",
+  "new": "promotionBlockers: [], origin",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 30,
+    "error": null,
+    "kinds": {
+     "assertion": 30,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 74,
+    "error": null,
+    "kinds": {
+     "assertion": 74,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "M16",
+  "what": "the loaded library does not remember its store (no re-read by default)",
+  "file": "runtime.ts",
+  "applied": true,
+  "old": "    source: store,\n",
+  "new": "    source: undefined,\n",
+  "restoredByteForByte": true,
+  "suites": {
+   "implementer": {
+    "total": 98,
+    "failed": 33,
+    "error": null,
+    "kinds": {
+     "assertion": 33,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     },
+     {
+      "test": "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+      "message": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]",
+      "kind": "assertion"
+     }
+    ]
+   },
+   "review": {
+    "total": 194,
+    "failed": 76,
+    "error": null,
+    "kinds": {
+     "assertion": 76,
+     "other": 0,
+     "compile-or-harness": 0
+    },
+    "examples": [
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+      "message": "AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+      "message": "AssertionError: in the stale tab: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     },
+     {
+      "test": "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+      "message": "AssertionError: after a reload: expected 'APPROVED' not to be 'APPROVED' // Object.is equality",
+      "kind": "assertion"
+     }
+    ]
+   }
+  }
+ }
+]

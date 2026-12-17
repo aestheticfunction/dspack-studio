@@ -1,0 +1,10 @@
+build ids: Z73pabhHbNxJoUhEEeXRe | 7G-t9W_oSHHnQqpCNIAOD
+files: 30 | 30; only in a: []; only in b: []
+  DIFFERS: 404.html (10065 | 10065 bytes)
+  DIFFERS: index.html (7891 | 7891 bytes)
+  DIFFERS: index.txt (4507 | 4507 bytes)
+byte-identical: 27; equal after normalisation: 0; differing: 3
+token differences in the three files that are not byte-identical:
+  404.html 4254 tokens; [('Z73pabhHbNxJoUhEEeXRe', '7G-t9W_oSHHnQqpCNIAOD'), ('lqj3tWm8pp77TkKjLMhWJ', 'eobO_Iam7Wem0PWsKt87E')]
+  index.html 3375 tokens; [('7tHWPZDYil6MkVZURQIFp', 'IudRPvfCUeGbKhMGE-lyH'), ('Z73pabhHbNxJoUhEEeXRe', '7G-t9W_oSHHnQqpCNIAOD')]
+  index.txt 1899 tokens; [('7tHWPZDYil6MkVZURQIFp', 'IudRPvfCUeGbKhMGE-lyH'), ('Z73pabhHbNxJoUhEEeXRe', '7G-t9W_oSHHnQqpCNIAOD')]

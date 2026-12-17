@@ -1,0 +1,14 @@
+# probe K, connected-mode Send, candidate local-only artifact (c12c789): playwright; expected 5, unexpected 3, flaky 0, skipped 0
+# by status: {'passed': 5, 'failed': 3}
+# failures whose first line is an assertion (AssertionError / Error: expect / a named expectation): 3 of 3
+PASSED   [composer-local] K1 · a block-made DRAFT with an unresolved block item, record readable: Send is refused before anything leaves
+PASSED   [composer-local] K2 · an ordinary DRAFT, the record made unreadable while the confirmation is open: Send is refused, nothing leaves
+FAILED   [composer-local] K3 · an already FINALIZED device version, record unreadable before the page loads: what the runner receives
+         Error: no definition leaves while promotion state is unknown
+FAILED   [composer-local] K3 · an already FINALIZED device version, record unreadable after the page loaded (stale view): what the runner receives
+         Error: no definition leaves while promotion state is unknown
+FAILED   [composer-local] K4 · a FINALIZED block-made version with unresolved block items, record readable: what the runner receives
+         Error: no definition with unresolved block items leaves
+PASSED   [composer-local] K5 · Send as the next number from a finalized version, record unreadable: the new draft is refused, nothing leaves
+PASSED   [composer-local] K6 · the record becomes unreadable DURING preparation (after the draft is final here, as the first call leaves)
+PASSED   [composer-local] K7 · a genuinely packaged Sample version, record unreadable: sent as before (the owner's accepted exemption)

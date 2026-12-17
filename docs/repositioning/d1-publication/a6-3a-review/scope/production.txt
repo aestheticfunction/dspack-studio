@@ -1,0 +1,19 @@
+Production, read-only (independent execution, 2026-12-17T17:56:18Z)
+
+Cloudflare Workers, script dspack-studio-composer (GET .../deployments and GET .../versions; nothing written):
+  active deployment  ca948f8a-982a-4a63-acbd-d7f621a86a83  created 2026-12-16T17:48:33Z
+  serves             version 8135182a-e55d-46ad-8595-d2a7e9a7d09c (number 682) at 100%
+  later versions uploaded and NOT deployed (previews; no exposure inferred from them):
+                     36a7000d (683), c9526980 (684), e438d240 (685), ff3b8ab4 (686, 2026-12-17T00:14Z), 9bda88ef (687, 2026-12-17T01:10Z)
+
+What production serves at https://composer.aesthetic-function.com/ (GET only):
+  index.html         200, 7,891 bytes (the default artifact's size)
+  files fetched      26 (the index, index.txt and every /_next/static file the index references or that the
+                     review's own build of the checkpoint's default artifact names and production also serves)
+  byte-identical to the review's checkpoint default build: 22 chunk files (the entry chunks differ in webpack module
+                     ids, which follow the build directory; see scope/artifact-compare-separate-directories.txt and scope/artifact-compare-default-same-directory.txt)
+  marker scan        the repository's own check-default-artifact.mjs (candidate revision; only its two path constants
+                     changed to point at the fetched files): 26 files clean of 123 markers
+  A6.3a strings      "block information", "X-Composer-Runner", "composer.experimental.workspace": in 0 fetched files
+
+The account identifier and the raw API responses are not preserved.

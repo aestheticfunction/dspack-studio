@@ -1,0 +1,31 @@
+ ✓ experimental/workspace/zz-review-a-states.test.ts (38 tests) 15524ms
+   ✓ A · fixture sanity > astryx: block-made drafts pass their own checks at both A2UI versions while block items stay unresolved  617ms
+   ✓ A · fixture sanity > shadcn: block-made drafts pass their own checks at both A2UI versions while block items stay unresolved  695ms
+   ✓ A · astryx · A2UI 0.9.1 > valid, block available  318ms
+   ✓ A · astryx · A2UI 0.9.1 > valid, block unavailable  309ms
+   ✓ A · astryx · A2UI 0.9.1 > storage read unavailable  312ms
+   ✓ A · astryx · A2UI 0.9.1 > genuinely absent  322ms
+   ✓ A · astryx · A2UI 0.9.1 > valid, no applicable entry  376ms
+   ✓ A · astryx · A2UI 1.0 > valid, block unavailable  305ms
+   ✓ A · astryx · A2UI 1.0 > truncated record  346ms
+   ✓ A · astryx · A2UI 1.0 > genuinely absent  317ms
+   ✓ A · shadcn · A2UI 0.9.1 > valid, block available  350ms
+   ✓ A · shadcn · A2UI 0.9.1 > valid, block unavailable  405ms
+   ✓ A · shadcn · A2UI 0.9.1 > invalid JSON  378ms
+   ✓ A · shadcn · A2UI 0.9.1 > unknown record fields  304ms
+   ✓ A · shadcn · A2UI 0.9.1 > truncated record  319ms
+   ✓ A · shadcn · A2UI 0.9.1 > incompatible envelope  339ms
+   ✓ A · shadcn · A2UI 0.9.1 > storage read unavailable  351ms
+   ✓ A · shadcn · A2UI 0.9.1 > genuinely absent  390ms
+   ✓ A · shadcn · A2UI 0.9.1 > valid, no applicable entry  347ms
+   ✓ A · shadcn · A2UI 1.0 > valid, block available  364ms
+   ✓ A · shadcn · A2UI 1.0 > valid, block unavailable  360ms
+   ✓ A · shadcn · A2UI 1.0 > invalid JSON  392ms
+   ✓ A · shadcn · A2UI 1.0 > unknown record fields  359ms
+   ✓ A · shadcn · A2UI 1.0 > truncated record  358ms
+   ✓ A · shadcn · A2UI 1.0 > incompatible envelope  327ms
+   ✓ A · shadcn · A2UI 1.0 > storage read unavailable  369ms
+   ✓ A · shadcn · A2UI 1.0 > genuinely absent  434ms
+   ✓ A · shadcn · A2UI 1.0 > valid, no applicable entry  368ms
+ Test Files  1 passed (1)
+      Tests  38 passed (38)

@@ -1,0 +1,68 @@
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts (76 tests) 51802ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > control: with a readable record the existing rules decide  799ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > invalid JSON (same context, no reload)  724ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > invalid JSON (reloaded)  1098ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > unknown record fields (same context, no reload)  1100ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > unknown record fields (reloaded)  1002ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > truncated record (same context, no reload)  870ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > truncated record (reloaded)  959ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > incompatible envelope (same context, no reload)  798ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > incompatible envelope (reloaded)  927ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > storage read unavailable (same context, no reload)  472ms
+   ✓ C · astryx · A2UI 0.9.1 · agents and approved versions > storage read unavailable (reloaded)  835ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > control: with a readable record the existing rules decide  1000ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > invalid JSON (same context, no reload)  777ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > invalid JSON (reloaded)  974ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > unknown record fields (same context, no reload)  608ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > unknown record fields (reloaded)  1006ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > truncated record (same context, no reload)  800ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > truncated record (reloaded)  932ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > incompatible envelope (same context, no reload)  509ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > incompatible envelope (reloaded)  781ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > storage read unavailable (same context, no reload)  590ms
+   ✓ C · astryx · A2UI 1.0 · agents and approved versions > storage read unavailable (reloaded)  627ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > control: with a readable record the existing rules decide  533ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > invalid JSON (same context, no reload)  557ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > invalid JSON (reloaded)  686ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > unknown record fields (same context, no reload)  629ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > unknown record fields (reloaded)  925ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > truncated record (same context, no reload)  714ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > truncated record (reloaded)  862ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > incompatible envelope (same context, no reload)  587ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > incompatible envelope (reloaded)  904ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > storage read unavailable (same context, no reload)  676ms
+   ✓ C · shadcn · A2UI 0.9.1 · agents and approved versions > storage read unavailable (reloaded)  810ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > control: with a readable record the existing rules decide  992ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > invalid JSON (same context, no reload)  625ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > invalid JSON (reloaded)  804ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > unknown record fields (same context, no reload)  565ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > unknown record fields (reloaded)  902ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > truncated record (same context, no reload)  584ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > truncated record (reloaded)  1053ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > incompatible envelope (same context, no reload)  980ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > incompatible envelope (reloaded)  911ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > storage read unavailable (same context, no reload)  557ms
+   ✓ C · shadcn · A2UI 1.0 · agents and approved versions > storage read unavailable (reloaded)  755ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 astryx 0.9.1 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded)  900ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 astryx 0.9.1 · discovery: the record becomes unreadable after the first version was judged  548ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 astryx 0.9.1 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation)  521ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 astryx 0.9.1 · resolution: the record becomes unreadable after authorization, before the governed host renders  505ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 astryx 0.9.1 · the simulated agent: the record becomes unreadable between its discovery and its use  484ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 astryx 1.0 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded)  812ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 astryx 1.0 · discovery: the record becomes unreadable after the first version was judged  579ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 astryx 1.0 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation)  594ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 astryx 1.0 · resolution: the record becomes unreadable after authorization, before the governed host renders  554ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 astryx 1.0 · the simulated agent: the record becomes unreadable between its discovery and its use  517ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 shadcn 0.9.1 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded)  938ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 shadcn 0.9.1 · discovery: the record becomes unreadable after the first version was judged  559ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 shadcn 0.9.1 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation)  532ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 shadcn 0.9.1 · resolution: the record becomes unreadable after authorization, before the governed host renders  603ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 shadcn 0.9.1 · the simulated agent: the record becomes unreadable between its discovery and its use  667ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 shadcn 1.0 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded)  951ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 shadcn 1.0 · discovery: the record becomes unreadable after the first version was judged  606ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 shadcn 1.0 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation)  615ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 shadcn 1.0 · resolution: the record becomes unreadable after authorization, before the governed host renders  656ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 shadcn 1.0 · the simulated agent: the record becomes unreadable between its discovery and its use  673ms
+   ✓ D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D8 shadcn 1.0 · a library loaded while the record was unreadable follows the existing rules once it reads, without a reload  300ms
+ Test Files  1 passed (1)
+      Tests  76 passed (76)
