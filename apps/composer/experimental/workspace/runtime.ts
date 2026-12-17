@@ -205,20 +205,42 @@ export function promotionOf(loaded: LoadedLibrary, id: string): Promotion | unde
 }
 
 /**
+ * A6.3a corrections (F-1): whether two entries say the same thing about one composition: the same block, version,
+ * reference and source. Entries that differ in any of these are two accounts of where it came from.
+ */
+export function samePromotion(a: Promotion, b: Promotion): boolean {
+  return a.composition === b.composition && a.block === b.block && a.version === b.version && a.reference === b.reference && a.source?.surface === b.source?.surface && a.source?.expansionDigest === b.source?.expansionDigest;
+}
+
+/**
+ * A6.3a corrections (F-1): one account of this library's provenance, used alike by the gate and by both writers. Every
+ * entry this library holds, and every entry the stored record holds that this library lacks (another tab's promotion
+ * since it loaded): neither side is dropped because the other no longer lists it. Where the two hold different entries
+ * for one composition, neither is chosen: the composition is named in `conflicts`, the gate holds it, and the writers
+ * write nothing until a reload reads what is stored. This settles no other concurrency: two tabs' drafts are still
+ * written last-writer-wins, as before.
+ */
+export function reconcilePromotions(held: readonly Promotion[], stored: readonly Promotion[]): { promotions: Promotion[]; conflicts: string[] } {
+  const conflicts = held.filter((h) => stored.some((s) => s.composition === h.composition && !samePromotion(h, s))).map((h) => h.composition);
+  const mine = new Set(held.map((p) => p.composition));
+  return { promotions: [...held, ...stored.filter((p) => !mine.has(p.composition))], conflicts };
+}
+
+/**
  * A6.3a (D6): what is known about where this library's compositions came from. Known: the promotions record read (or
  * is absent: nothing was ever promoted here), and its entries are what this library holds plus any the record adds
- * (another tab's discard never makes this one forget an entry it holds). Unknown: the record is there but cannot be
- * read (malformed, written by another version, or storage refused the read); nothing it holds can be relied on, so no
- * composition of this device can be shown to be free of a block's unresolved items.
+ * (reconcilePromotions; another tab's discard never makes this one forget an entry it holds). Unknown: the record is
+ * there but cannot be read (malformed, written by another version, or storage refused the read); nothing it holds can
+ * be relied on, so no composition of this device can be shown to be free of a block's unresolved items.
  *
  * Read from `store` now, by default the store the library was read from: a record that became unreadable, or readable
  * again, since the library loaded counts at once. A session with no device storage (null) holds all there is. A
  * library built by hand (no source) keeps the status it states.
  */
-export type PromotionState = { known: true; promotions: Promotion[] } | { known: false; status: "malformed" | "incompatible" | "unavailable" };
+export type PromotionState = { known: true; promotions: Promotion[]; conflicts: string[] } | { known: false; status: "malformed" | "incompatible" | "unavailable" };
 export function promotionState(loaded: LoadedLibrary, store: KeyValueStore | null | undefined = loaded.source): PromotionState {
   const held = loaded.stored.promotions ?? [];
-  if (store === null) return { known: true, promotions: held };
+  if (store === null) return { known: true, promotions: held, conflicts: [] };
   let now: ReadResult<unknown>["status"] = loaded.stored.status.promotions ?? "ok";
   let stored: Promotion[] = [];
   if (store !== undefined) {
@@ -227,13 +249,20 @@ export function promotionState(loaded: LoadedLibrary, store: KeyValueStore | nul
     if (read.status === "ok") stored = read.value.promoted;
   }
   if (now !== "ok" && now !== "missing") return { known: false, status: now };
-  const mine = new Set(held.map((p) => p.composition));
-  return { known: true, promotions: [...held, ...stored.filter((p) => !mine.has(p.composition))] };
+  return { known: true, ...reconcilePromotions(held, stored) };
 }
 
 /** A6.3a (D6): the blocker of every composition of this device while the promotions record cannot be read. */
 export function unreadablePromotions(loaded: Pick<LoadedLibrary, "binding">): string {
   return `${ownProject(loaded) ? "This project’s" : "The Sample’s"} block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.`;
+}
+
+/**
+ * A6.3a corrections (F-1): the blocker of a composition for which this page and the stored record hold different block
+ * information. Neither is chosen; a reload reads what is stored, and the existing rules decide from it.
+ */
+export function conflictingPromotions(loaded: Pick<LoadedLibrary, "binding">): string {
+  return `This page and ${ownProject(loaded) ? "this project’s" : "the Sample’s"} saved block information name different blocks for this composition, so Composer can’t tell which block’s items apply. Reload the page to read what is saved.`;
 }
 
 /**
@@ -250,11 +279,26 @@ export function unreadablePromotions(loaded: Pick<LoadedLibrary, "binding">): st
 export async function promotionBlockers(loaded: LoadedLibrary, definition: CompositionDefinition, store: KeyValueStore | null | undefined = loaded.source): Promise<string[]> {
   const state = promotionState(loaded, store);
   if (!state.known) return originOf(loaded, versionKey(definition.id, definition.version)) === "packaged" ? [] : [unreadablePromotions(loaded)];
+  if (state.conflicts.includes(definition.id)) return [conflictingPromotions(loaded)];
   const p = state.promotions.find((x) => x.composition === definition.id);
   if (!p) return [];
   const block = (await promotableBlocks(loaded.binding)).find((b) => b.id === p.block && b.version === p.version);
   if (!block) return [`The block it was promoted from (${p.block} v${p.version}) is not available, so its actions cannot be checked.`];
   return promotionIssues(definition, block.actions ?? [], block.constraints);
+}
+
+/**
+ * A6.3a corrections (F-2, L-5): the promotion gate for a definition about to leave this device (connected Send). The
+ * same gate, with one difference: the packaged exemption holds only for a version this library loaded from the package,
+ * with exactly that content. A version with no origin entry, such as one adopted from the authority
+ * (connected/index.ts, adoptStored), is not thereby packaged, and is held as this device's would be. Elsewhere the
+ * exemption is as it was.
+ */
+export async function promotionBlockersToSend(loaded: LoadedLibrary, definition: CompositionDefinition): Promise<string[]> {
+  const key = versionKey(definition.id, definition.version);
+  const text = JSON.stringify(definition);
+  const packaged = originOf(loaded, key) === "packaged" && loaded.packaged.some((c) => versionKey(c.id, c.version) === key && JSON.stringify(c) === text);
+  return promotionBlockers(packaged ? loaded : { ...loaded, origin: new Map(loaded.origin).set(key, "device") }, definition);
 }
 
 /**

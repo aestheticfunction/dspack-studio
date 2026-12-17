@@ -59,7 +59,7 @@ import {
 import { canvasScopeFor, registryFor, wireframedNames } from "./registries";
 import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
-import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, originOf as originIn, ownProject, promotableBlocks, promotionBlockers, promotionState, takenIds, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, originOf as originIn, ownProject, promotableBlocks, promotionBlockers, promotionBlockersToSend, promotionState, takenIds, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { A2UI_VERSION_KEY, conversionDay, conversionNeeds, conversionOf } from "./conversion";
 import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
@@ -159,6 +159,8 @@ function humanize(name: string): string {
     .trim();
 }
 const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+/** A6.3a corrections (F-6): a sentence continued after a colon: its first word in lower case, unless it is a name such as A2UI. */
+const clause = (s: string) => s.replace(/^([A-Z])(?=[a-z’'])/, (c) => c.toLowerCase());
 
 /**
  * A status sentence that wraps as a sentence should: each "·" ends a line instead of starting the next, an A2UI
@@ -1234,7 +1236,11 @@ export function LibraryWorkspace({
     if (!ready || !definition) return;
     const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, deviceStore());
     setConfirm(null);
-    if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
+    if (!r.ok) {
+      setNotice({ tone: "bad", text: sentence(r.reason) });
+      setAnnounce(sentence(r.reason));
+      return;
+    }
     forgetHistory(key);
     const entry = r.loaded.library.entry(definition.id);
     setReady(adopt(ready, r.loaded));
@@ -1242,7 +1248,8 @@ export function LibraryWorkspace({
     persist({ ...prefs, version: entry?.approved?.version ?? entry?.versions[0]?.version ?? null, scenario: null, state: null });
     setTab("design");
     setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${definition.version} discarded. The ${isSample ? "approved" : "finalized"} versions are unchanged.` });
-    setAnnounce(`Draft v${definition.version} discarded.`);
+    // A6.3a corrections (F-4): the same outcome is announced, not only shown.
+    setAnnounce(r.warning ? `Draft v${definition.version} discarded. ${r.warning}` : `Draft v${definition.version} discarded.`);
     setTimeout(() => canvasHeading.current?.focus(), 0);
   };
 
@@ -1379,8 +1386,13 @@ export function LibraryWorkspace({
       setNotice({ tone, text });
       setAnnounce(text);
     };
-    if (blocking.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${blocking[0]!.text}`);
+    if (blocking.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${clause(blocking[0]!.text)}`);
     if (e.protocol?.approved) return say("ok", `v${definition.version} is already approved for A2UI ${a2uiVersion} ${e.protocol.source === "packaged" ? "in the sample" : "on this device"}.`);
+    // A6.3a corrections (F-3): the promotion gate once more, immediately before the approval is recorded: a record that
+    // became unreadable, or changed, while eligibility was evaluated stops it here. No transaction joins this read to the
+    // authority's write; recorded approvals and withdrawals are untouched either way.
+    const late = await promotionBlockers(current.loaded, definition);
+    if (late.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${clause(late[0]!)}`);
     const u = await authority.update(approveProtocolChange(definition, e.technical.compositionSha256, a2uiVersion, origin));
     if (!u.ok) return say("bad", `Not approved for A2UI ${a2uiVersion}: it could not be recorded on this device (${u.reason}).`);
     if (!u.changed) return say("bad", `Not approved for A2UI ${a2uiVersion}: it changed in another tab (withdrawn, or already approved). Nothing was recorded here.`);
@@ -1454,6 +1466,11 @@ export function LibraryWorkspace({
     if (declaresPrivate(definition)) return notifyConnected({ tone: "bad", text: "Not sent. A masked private input may be approved and simulated on this device, but this definition cannot be sent for publication to agents." });
     const held = connection.unresolvedFor({ id: definition.id, version: definition.version });
     if (held) return notifyConnected(held);
+    // A6.3a corrections (F-2): the promotion gate on what would be sent, before anything changes, so a refused draft is
+    // not finalized and no next number is made for a version that could not be sent. A version adopted from the
+    // authority with no origin information is not taken for a packaged one (promotionBlockersToSend; L-5).
+    const early = await promotionBlockersToSend(current.loaded, definition);
+    if (early.length > 0) return notifyConnected({ tone: "bad", text: `Not sent: ${clause(early[0]!)}` });
     const id = definition.id;
     let state = current;
     let final = definition;
@@ -1488,6 +1505,11 @@ export function LibraryWorkspace({
     if (final.version !== definition.version) persist({ ...prefs, version: final.version, scenario: null, state: null });
     const sha = state.shas.get(versionKey(id, final.version)) ?? (await shaOf(final));
     const after = Math.max(final.version + 1, ...(state.loaded.library.entry(id)?.versions.map((v) => v.version + 1) ?? []), ...(cstate?.definitions ?? []).filter((d) => d.composition === id).map((d) => d.version + 1));
+    // A6.3a corrections (F-2): once more, immediately before the request leaves this page, on exactly the definition it
+    // carries: a record that became unreadable, or changed, during the preparation above stops it here. Once the request
+    // has left, nothing here can withdraw it.
+    const late = await promotionBlockersToSend(state.loaded, final);
+    if (late.length > 0) return notifyConnected({ tone: "bad", text: final.version !== definition.version || definition.status === "draft" ? `v${final.version} is final on this device, and was not sent: ${clause(late[0]!)}` : `Not sent: ${clause(late[0]!)}` });
     notifyConnected(await connection.send({ id, version: final.version, name: final.name, sha }, JSON.parse(JSON.stringify(final)), a2uiVersion, after));
   };
 
@@ -2666,6 +2688,12 @@ export function LibraryWorkspace({
       {!definition || !entry ? (
         !isSample && ready.loaded.library.entries.length === 0 ? (
           <>
+            {/* A6.3a corrections (F-4): what a discard that left no composition at all had to say is said here too. */}
+            {notice && (
+              <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
+                {notice.text}
+              </p>
+            )}
             <Empty title="No compositions yet">Make one with New composition, in the Compositions list.</Empty>
             {!open.library && (
               <button ref={emptyOpen} className="st-btn cl-empty-open" aria-controls="cl-library" aria-expanded={false} onClick={() => togglePanel("library")} data-testid="empty-open-list">
@@ -3909,6 +3937,12 @@ export function LibraryWorkspace({
           }
           empty={
             <div className="cg-empty" data-testid="project-empty">
+              {/* A6.3a corrections (F-4): what a discard that left no composition at all had to say is said here. */}
+              {notice && (
+                <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
+                  {notice.text}
+                </p>
+              )}
               <h2 className="cg-empty__title">No compositions yet</h2>
               <p>
                 A composition is a screen made to be reused: an agent fills it with different data, and each version is checked against {binding.label}&rsquo;s

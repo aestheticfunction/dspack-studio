@@ -78,6 +78,9 @@ export function reasonPath(reason: EligibilityReason, status: "draft" | "approve
     case "intent":
       return { place: "examples", words: status === "draft" ? "In Examples: add an example that reaches that state." : "In a new draft: add an example that reaches that state. A finalized version is not changed." };
     case "promotion":
+      // A6.3a corrections (F-6): while this project's block information can't be read (or this page's differs from what is
+      // saved), nothing in the composition is the cause, and nothing it is said to have come from is known: no block hint.
+      if (/block information/.test(reason.text)) return { place: null, words: "Nothing in this composition changes this. Reload the page to read this project’s block information again." };
       return { place: "design", words: status === "draft" ? "In Design: resolve what the block it came from left open." : "In a new draft: resolve what the block left open. A finalized version is not changed." };
     case "safety":
       // S4: the device-local simulation and an authority's agents said apart (R22). No masking advice: an authority does
