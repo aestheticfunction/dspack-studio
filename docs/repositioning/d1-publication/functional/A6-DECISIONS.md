@@ -308,3 +308,94 @@ written: no accepted decision is rewritten, and the portable file contract is no
 | Pre-Pilot A reliability checkpoint | Gains a sixth item: the block-bench dry-run timeout on `main`, an additional observed failure with an unestablished cause. Recorded, not authorized. No reliability change, timeout, workflow or threshold is changed |
 | Retained | Every previous optional and inherited finding. A6.2-D1's integrity limitations. All seven before-A6.3 checkpoints of sections 4 and 8.5. The mandatory registry commit-uncertainty rule and the disclosure of every saver qualification before download. SF-1 is not an eighth checkpoint |
 | Not authorized | A6.3. It requires a separate architectural reconciliation, product-owner decisions and then its own implementation authorization |
+
+## 11. A6.3: the owner's decisions on the architecture, and the authorization of A6.3a
+
+The product owner accepted the architectural direction of the A6.3 checkpoint
+([A6.3-ARCHITECTURE.md](A6.3-ARCHITECTURE.md), `64587c753c14517580e3478bdc2bdd8a2da043a1` on `claude/zen-cerf-guson4`,
+preserved **unedited** with [its evidence](a6-3-architecture-evidence/)), **subject to the explicit qualifications
+below**, and disposed of its fourteen decisions (its section 13). Sections 1 to 10 stand as written; the architecture
+records are not rewritten.
+
+| | |
+|---|---|
+| Decided on | The A6.3 checkpoint at `64587c7`, over `main` at `fbe5a5e` (A6.2's accepted head `8f482f5`, closure `7f8ff99`, final review `85399eb`) |
+| Authorized | **A6.3a only: promotion-record safety** (A6.3-D6 and A6.3-D7, 11.2) |
+| Not authorized | A6.3b: persistence, recovery, Save and Restore interactions. Any merge, deployment, activation of experimental functionality, hosted AI, authority provisioning, paid model call or package release |
+| Sequencing | A6.3a is independently accepted, merged and closed **before** any A6.3b implementation (A6.3-D13) |
+
+### 11.1 The fourteen decisions
+
+The qualifications to D1 to D5, D8 to D12 and D14 are **architectural decisions for the A6.3b reconciliation, not
+implementation authorization**. Only D6 and D7 are authorized for implementation, in A6.3a.
+
+| # | Disposition | The owner's decision and qualifications |
+|---|---|---|
+| **A6.3-D1** Registry commitment | Accepted, with qualification | A successful add is insufficient: the registry entry is reestablished by its exact id and its content verified. An entry that may have committed and is subsequently absent is **not** automatically re-added; the staged content is preserved and an explicit **Finish restoring** is offered instead. An unconfirmed registry commit never directly authorizes deletion |
+| **A6.3-D2** Web Locks | Accepted: restore-specific coordination for bounded Pilot A use | Web Locks for cooperating restores and recovery. No claim of protection from writers that do not acquire the same locks. Simultaneous unrelated project-list mutation across tabs is **outside the supported Pilot A operating model**, and the limitation is stated explicitly. Shared registry writers are not redesigned and the default build is not modernized |
+| **A6.3-D3** Journal and cleanup | Accepted, with qualification | Cleanup acquires and **holds** the relevant restore lock throughout its destructive work; observing a free lock is insufficient. An unreadable journal, an unreadable registry, an uncertain commitment or an active restore requires preservation. Without reliable locking, destructive cleanup and recovery are disabled; manual confirmation is not a substitute for establishing safe ownership |
+| **A6.3-D4** Recovery | Accepted: the proposed Projects recovery rows | **Finish restoring** establishes the identity, binding and integrity of the staged content before listing it. **Remove what was copied** is explicit, confirmed, narrowly scoped and safely coordinated. Deliberately removed projects are not automatically resurrected |
+| **A6.3-D5** Persistence limitations | Accepted for controlled Pilot A use: the observed browser crash-durability, quota and noncooperating-writer limitations | No claim of guaranteed persistence, universal quota or atomic restoration. No arbitrary disk-flush delay as a guarantee. The source file remains untouched and should be retained |
+| **A6.3-D6** Fail-closed promotion gate | **Accepted and explicitly authorized for A6.3a** | When promotion state is malformed, incompatible or unavailable, approval and agent eligibility are prevented for all affected compositions, **already approved versions included**. This **suspends** eligibility; it does not delete, rewrite or permanently revoke existing approval records. Normal behavior is preserved for genuinely absent and valid promotion records. Eligibility is reevaluated through the existing rules when the record becomes readable again |
+| **A6.3-D7** Promotion writers | **Accepted and explicitly authorized for A6.3a** | Promotion and discard paths do not overwrite a promotion record whose state cannot be established. Its original content is preserved and the failure reported truthfully |
+| **A6.3-D8** Save preview | Accepted | The preview describes the exact prepared bytes. If relevant inputs change, nothing is downloaded, a fresh preview is prepared and another explicit Save is required, accounting for changes during asynchronous preparation as well as while the dialog is open. No claim of a transactional snapshot against noncooperating writers |
+| **A6.3-D9** Screens-and-journeys-only fallback | Accepted, as an explicit qualification to the saver-stop decision | Offered only as a separately chosen fallback, clearly disclosing that **all** compositions are excluded, not merely the problematic one, with a distinguishable suggested filename. A complete project copy is never silently downgraded into it |
+| **A6.3-D10** Wording | Accepted: the experimental A6a warning is replaced with truthful restore reporting | The default build remains unchanged. An integrity mismatch is not described as proof that someone changed the file after saving it. Future save success is not promised for unavailable but retained versions. A loader's successful opening is not described as a passed check |
+| **A6.3-D11** Persistent report | Accepted | **What arrived** opens once after restoration, is retained through the project chip, with a dismissible Compositions notice. Historical restore facts and current approval or eligibility state stay distinct. Technical details secondary and normally collapsed; required save qualifications and material restoration exceptions stay visible |
+| **A6.3-D12** Older-build compatibility | Accepted: the proposed limited policy | Tested behavior of the current default and experimental artifacts is distinguished from the unverified behavior of actual historical builds. Sequential compatibility is bounded by the accepted reader and storage behavior. Concurrent mutation by older builds is unsupported |
+| **A6.3-D13** Sequencing | Accepted: two increments | **A6.3a**, promotion-record safety; **A6.3b**, persistence, recovery and designer experience. A6.3a is independently accepted, merged and closed before A6.3b implementation |
+| **A6.3-D14** Stored shapes | Accepted, with qualifications | The A6.2 planner's not-stated release comparison values are preserved. Recovery requires sufficient recorded information and read-back validation to establish whether staged content is intact. These details are reconciled **before** A6.3b is authorized. No portable-format change and no foundational migration |
+
+### 11.2 The authorization of A6.3a
+
+**Scope.** `experimental/workspace/runtime.ts`, `experimental/workspace/authoring.ts`, the relevant existing
+presentation in `experimental/workspace/library.tsx`, focused tests and acceptance evidence. The architecture's proposed
+file list is not permission to modify unrelated behavior. Any further source location materially necessary to prevent
+an actual bypass is identified, with the smallest change explained, **before** proceeding outside this boundary.
+
+**Not authorized in A6.3a.** A foundational authority policy change, a schema change, a record-envelope change, a
+runtime-hash change or a storage migration; a repair editor or the recovery of lost historical provenance; a new
+governance destination; Save and Restore features; restore metadata or restored-project behavior.
+
+**What it must do.**
+1. Reproduce, failing first, the checkpoint's real approval bypass with valid compositions that pass their own checks
+   but have unresolved promotion blockers, across the nine record states (valid record with the block available or
+   unavailable; invalid JSON; unknown record fields; a truncated record; an incompatible envelope; storage access
+   unavailable; a genuinely absent record; a valid record without the composition's entry), through the real approval
+   path, and the writer behavior that overwrites an unreadable record and loses gate-relevant provenance. The
+   disposable architecture prototype is research evidence, not an acceptance oracle.
+2. Carry the actual read status through the loaded workspace state and distinguish a genuinely non-promoted
+   composition, known promotion provenance, and **unknown** promotion state, which the existing gate mechanism blocks.
+   Verify every enforcement boundary (draft approval, finalization, protocol-specific approval, existing approved
+   versions, discovery and eligibility, reference authorization and resolution, presentation), and establish a
+   freshness or revalidation boundary where stale loaded state could bypass the correction, not merely disabled
+   controls. A broader foundational change returns to the owner.
+3. Promote and discard never replace an unreadable record with an empty or stale list; no misleading success after a
+   failed promotion-record write; no partial mutation that leaves a newly promoted composition usable without its
+   provenance. A sequence that cannot satisfy this within the correction returns to the owner as the smallest
+   sequencing decision.
+4. Use the existing storage-warning pattern, in plain language, with a retry or reload path; do not suggest every
+   composition was promoted, claim a suspended approval was withdrawn, or recommend deleting browser data.
+5. Acceptance: N17 to N19 failing first with the immediate safety extensions, at both A2UI versions and on both
+   packaged design systems; negative controls; the regression and isolation baselines (A6.2's 272 tests and portable
+   contract, the prepared-gates locks, the Protocol P0 baseline, S3 validation, the default artifact's isolation and
+   its 123 markers, experimental and local-only separation, performance thresholds and watches); exact-head CI with
+   its logs read, and no automatic rerun or change of timeouts, workflows, tests or thresholds to obtain a pass.
+
+**Kept separate.** The unsigned-file limitation (8.4). A6.3b's restored projects will always receive an explicit
+promotions record, an empty one included; whether a later absence of that expected record needs its own fail-closed
+state is an **A6.3b reconciliation requirement**, not part of A6.3a.
+
+### 11.3 The inherited checksum discrepancy, acknowledged
+
+From a clean extract of the checkpoint, every evidence manifest verifies except one inherited from A6.2:
+`a6-2-evidence/main-ci-failure/SHA256SUMS` lists 28 files, of which **27 are tracked and match**; the 28th,
+`production/prod-specs.log`, was never committed (the repository ignores `*.log`). The owner acknowledged it. The
+original evidence is preserved; the missing log is not fabricated, the historical evidence is not rewritten, and no
+28/28 verification is claimed from a clean extract.
+
+### 11.4 Retained
+
+The pre-Pilot A reliability checkpoint stays at **six** items. The Overview ratio of 1.714 stays recorded as an
+excursion, not a hard-limit failure. Every earlier exclusion, finding, deferral, performance watch and accessibility
+obligation stands. What A6.3a did is in [A6.3a.md](A6.3a.md).
