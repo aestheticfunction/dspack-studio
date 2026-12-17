@@ -43,7 +43,7 @@ import {
   type Governor,
   type OptionalValueStanding,
 } from "@dspack-studio/composer-core/compositions";
-import { plainDataIssue } from "./authoring";
+import { plainDataIssue, staleDrafts } from "./authoring";
 import { missingValueOf, optionalPlace, placeInWords } from "./data-fields";
 import { slotsOf } from "./honest-wireframe";
 import { draftsToStore, takenIds, validated, type Binding, type LoadedLibrary } from "./runtime";
@@ -207,13 +207,18 @@ export async function storeConversion(loaded: LoadedLibrary, definition: Composi
   const before = readRecord("conversions", store);
   if (before.status === "unavailable") return { ok: false, reason: "this browser’s storage cannot be used, so the draft could not be kept" };
   if (before.status === "incompatible") return { ok: false, reason: "this device’s conversion records were written by a newer version of Composer, which this one does not overwrite" };
+  // A6.3a supplemental (R-1): the drafts write below stores every draft this page holds; one made from a block that
+  // another tab discarded with its block information is not stored again without it (authoring.ts, staleDrafts: the L-4
+  // check). Checked before either record is written; nothing is awaited between this check and those writes.
+  const drafts = [...loaded.stored.drafts.filter((d) => versionKey(d.id, d.version) !== versionKey(composition.id, composition.version)), composition];
+  const stale = staleDrafts(loaded, draftsToStore(loaded, drafts), store);
+  if (stale) return { ok: false, reason: `the draft was not made: ${stale}` };
   // A6.1 (G2): a composition kept only as a stored definition this build cannot open keeps its record.
   const known = takenIds({ library, stored: loaded.stored });
   // A record whose composition is gone is dropped here; one for this id (a discarded draft's leftover) is replaced.
   const converted = [...before.value.converted.filter((c) => c.composition !== composition.id && known.has(c.composition)), record];
   const recorded = writeRecord("conversions", { converted }, store);
   if (!recorded.ok) return { ok: false, reason: `the draft was not made: ${recorded.reason}` };
-  const drafts = [...loaded.stored.drafts.filter((d) => versionKey(d.id, d.version) !== versionKey(composition.id, composition.version)), composition];
   const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
   if (!written.ok) {
     // Put the provenance record back as it was. If even that fails, the record names no composition and is ignored.

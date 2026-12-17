@@ -98,8 +98,10 @@ function storedDefinitionOf(id: string, store: KeyValueStore | null): boolean {
  * with its draft, or recorded it differently), storing it again would leave a block-made draft without its block
  * information. The write is refused instead, with reload guidance, and nothing is written. A record that cannot be read
  * is left to the gate, which holds every composition of this device until it can be read; nothing here writes it.
+ * A6.3a supplemental (R-1): the two drafts writers outside this file, New composition (new-composition.ts) and Convert a
+ * screen (conversion.ts), store every held draft the same way, and use this same check.
  */
-function staleDrafts(loaded: LoadedLibrary, drafts: readonly CompositionDefinition[], store: KeyValueStore | null): string | null {
+export function staleDrafts(loaded: LoadedLibrary, drafts: readonly CompositionDefinition[], store: KeyValueStore | null): string | null {
   const held = loaded.stored.promotions ?? [];
   if (!store || held.length === 0) return null;
   const now = readRecord("promotions", store);
