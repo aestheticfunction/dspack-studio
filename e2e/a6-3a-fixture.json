@@ -1,0 +1,2406 @@
+{
+  "astryx": {
+    "ids": {
+      "ordinary": "hotel-results",
+      "ordinaryDraft": 2,
+      "promoted": "records-table",
+      "promotedFinal": "guide-steps"
+    },
+    "records": {
+      "versions": {
+        "schema": "composer.experimental.workspace/versions",
+        "version": 1,
+        "data": {
+          "approved": [
+            {
+              "id": "hotel-results",
+              "version": 1,
+              "status": "approved",
+              "name": "Hotel results",
+              "summary": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+              "parameters": [],
+              "data": [
+                {
+                  "name": "destination",
+                  "type": "string",
+                  "required": true,
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                {
+                  "name": "nights",
+                  "type": "integer",
+                  "required": true,
+                  "minimum": 1,
+                  "maximum": 30
+                },
+                {
+                  "name": "hotels",
+                  "type": "array",
+                  "required": true,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "props": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 40
+                      },
+                      {
+                        "name": "name",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      {
+                        "name": "area",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      {
+                        "name": "price",
+                        "type": "integer",
+                        "required": true,
+                        "minimum": 1,
+                        "maximum": 5000
+                      },
+                      {
+                        "name": "rating",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 20
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "selection",
+                  "type": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    {
+                      "name": "name",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "total",
+                      "type": "integer",
+                      "required": true,
+                      "minimum": 1,
+                      "maximum": 150000
+                    }
+                  ]
+                }
+              ],
+              "inputs": [
+                {
+                  "name": "destination",
+                  "node": "new-destination",
+                  "kind": "text",
+                  "required": true,
+                  "minLength": 2,
+                  "maxLength": 80
+                }
+              ],
+              "actions": [
+                {
+                  "name": "choose",
+                  "node": "choose",
+                  "states": [
+                    "ready"
+                  ],
+                  "repeat": {
+                    "list": "results",
+                    "each": "hotels",
+                    "as": "hotel",
+                    "witness": [
+                      "hotel.name"
+                    ]
+                  },
+                  "payload": {
+                    "hotelId": {
+                      "$prop": "hotel.id"
+                    }
+                  }
+                },
+                {
+                  "name": "new_search",
+                  "node": "new-search",
+                  "states": [
+                    "ready"
+                  ]
+                },
+                {
+                  "name": "search_again",
+                  "node": "search-again",
+                  "states": [
+                    "empty"
+                  ],
+                  "carries": [
+                    "destination"
+                  ]
+                },
+                {
+                  "name": "reserve",
+                  "node": "reserve",
+                  "states": [
+                    "confirm"
+                  ],
+                  "payload": {
+                    "hotelId": {
+                      "$prop": "selection.id"
+                    }
+                  },
+                  "consequential": true
+                },
+                {
+                  "name": "back",
+                  "node": "back",
+                  "states": [
+                    "confirm"
+                  ]
+                }
+              ],
+              "states": [
+                {
+                  "id": "confirm",
+                  "purpose": "destructive-action",
+                  "guard": {
+                    "present": "selection"
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "display-2"
+                        },
+                        "text": "Review your reservation"
+                      },
+                      {
+                        "component": "alert-dialog",
+                        "id": "reserve",
+                        "props": {
+                          "title": {
+                            "$concat": [
+                              "Reserve ",
+                              {
+                                "$prop": "selection.name"
+                              },
+                              "?"
+                            ]
+                          },
+                          "description": {
+                            "$concat": [
+                              {
+                                "$prop": "nights"
+                              },
+                              " nights in ",
+                              {
+                                "$prop": "destination"
+                              },
+                              " for $",
+                              {
+                                "$prop": "selection.total"
+                              },
+                              ". Payment is taken when you reserve."
+                            ]
+                          },
+                          "actionLabel": {
+                            "$concat": [
+                              "Reserve ",
+                              {
+                                "$prop": "selection.name"
+                              }
+                            ]
+                          },
+                          "cancelLabel": "Not now"
+                        }
+                      },
+                      {
+                        "component": "button",
+                        "id": "back",
+                        "props": {
+                          "label": "Back to results",
+                          "variant": "secondary"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "empty",
+                  "purpose": "data-collection",
+                  "guard": {
+                    "empty": "hotels"
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "display-2"
+                        },
+                        "text": {
+                          "$concat": [
+                            "No hotels found in ",
+                            {
+                              "$prop": "destination"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "supporting"
+                        },
+                        "text": "Nothing is available for these dates. Try another destination."
+                      },
+                      {
+                        "component": "text-input",
+                        "id": "new-destination",
+                        "props": {
+                          "label": "Another destination",
+                          "placeholder": "City or area"
+                        }
+                      },
+                      {
+                        "component": "button",
+                        "id": "search-again",
+                        "props": {
+                          "label": "Search again",
+                          "variant": "primary"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "ready",
+                  "purpose": "transactional-review",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "display-2"
+                        },
+                        "text": {
+                          "$concat": [
+                            "Hotels in ",
+                            {
+                              "$prop": "destination"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "supporting"
+                        },
+                        "text": {
+                          "$concat": [
+                            {
+                              "$prop": "nights"
+                            },
+                            " nights. Compare and choose one."
+                          ]
+                        }
+                      },
+                      {
+                        "component": "list",
+                        "id": "results",
+                        "children": [
+                          {
+                            "$each": "hotels",
+                            "as": "hotel",
+                            "children": [
+                              {
+                                "component": "selectable-card",
+                                "props": {
+                                  "label": {
+                                    "$prop": "hotel.name"
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "component": "metadata-list",
+                                    "props": {
+                                      "items": [
+                                        {
+                                          "label": "Area",
+                                          "value": {
+                                            "$prop": "hotel.area"
+                                          }
+                                        },
+                                        {
+                                          "label": "Price per night",
+                                          "value": {
+                                            "$concat": [
+                                              "$",
+                                              {
+                                                "$prop": "hotel.price"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "label": "Guest rating",
+                                          "value": {
+                                            "$prop": "hotel.rating"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "component": "button",
+                                    "id": "choose",
+                                    "props": {
+                                      "label": {
+                                        "$concat": [
+                                          "Choose ",
+                                          {
+                                            "$prop": "hotel.name"
+                                          }
+                                        ]
+                                      },
+                                      "variant": "secondary"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "component": "button",
+                        "id": "new-search",
+                        "props": {
+                          "label": "New search",
+                          "variant": "ghost"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "three",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      },
+                      {
+                        "id": "h-102",
+                        "name": "Hotel Miradouro",
+                        "area": "Graça",
+                        "price": 188,
+                        "rating": "9.2 / 10"
+                      },
+                      {
+                        "id": "h-103",
+                        "name": "Lumen Chiado",
+                        "area": "Chiado",
+                        "price": 231,
+                        "rating": "9.0 / 10"
+                      }
+                    ]
+                  },
+                  "expect": "ok"
+                },
+                {
+                  "id": "two",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      },
+                      {
+                        "id": "h-102",
+                        "name": "Hotel Miradouro",
+                        "area": "Graça",
+                        "price": 188,
+                        "rating": "9.2 / 10"
+                      }
+                    ]
+                  },
+                  "expect": "ok"
+                },
+                {
+                  "id": "one",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      }
+                    ]
+                  },
+                  "expect": "refused",
+                  "refusedBy": "rule.review-offers-alternatives"
+                },
+                {
+                  "id": "none",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": []
+                  },
+                  "expect": "ok"
+                },
+                {
+                  "id": "confirm",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      },
+                      {
+                        "id": "h-102",
+                        "name": "Hotel Miradouro",
+                        "area": "Graça",
+                        "price": 188,
+                        "rating": "9.2 / 10"
+                      },
+                      {
+                        "id": "h-103",
+                        "name": "Lumen Chiado",
+                        "area": "Chiado",
+                        "price": 231,
+                        "rating": "9.0 / 10"
+                      }
+                    ],
+                    "selection": {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "total": 564
+                    }
+                  },
+                  "expect": "ok"
+                }
+              ]
+            },
+            {
+              "id": "guide-steps",
+              "version": 1,
+              "status": "approved",
+              "name": "Step-by-step guide",
+              "summary": "One guide read in order: what you need, then numbered steps, with optional facts and actions. Recipes, setup, repair, onboarding.",
+              "parameters": [],
+              "data": [
+                {
+                  "name": "title",
+                  "required": true,
+                  "type": "string",
+                  "description": "The guide's name.",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                {
+                  "name": "steps",
+                  "required": true,
+                  "type": "array",
+                  "description": "Instructions, in order.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                },
+                {
+                  "name": "summary",
+                  "type": "string",
+                  "description": "One sentence on what the guide produces.",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                {
+                  "name": "items",
+                  "type": "array",
+                  "description": "Supplies or ingredients, one per entry.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "maxItems": 40
+                },
+                {
+                  "name": "itemsHeading",
+                  "type": "string",
+                  "description": "Heading for the items. Defaults to 'What you need'.",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                {
+                  "name": "meta",
+                  "type": "array",
+                  "description": "Short facts such as servings or duration.",
+                  "items": {
+                    "type": "object",
+                    "props": [
+                      {
+                        "name": "label",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40
+                      },
+                      {
+                        "name": "detail",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      }
+                    ]
+                  },
+                  "maxItems": 4
+                },
+                {
+                  "name": "actions",
+                  "type": "array",
+                  "description": "Guide-level actions the host provides.",
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "start",
+                      "save"
+                    ]
+                  },
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              ],
+              "inputs": [],
+              "actions": [],
+              "states": [
+                {
+                  "id": "structured-editing",
+                  "purpose": "structured-editing",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "id": "guide-card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "id": "guide-title",
+                        "props": {
+                          "type": "display-3"
+                        },
+                        "text": {
+                          "$prop": "title"
+                        }
+                      },
+                      {
+                        "$if": "summary",
+                        "children": [
+                          {
+                            "component": "text",
+                            "id": "guide-summary",
+                            "props": {
+                              "type": "body"
+                            },
+                            "text": {
+                              "$prop": "summary"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "$each": "meta",
+                        "as": "fact",
+                        "children": [
+                          {
+                            "component": "badge",
+                            "id": {
+                              "$concat": [
+                                "guide-fact-",
+                                {
+                                  "$index": "fact"
+                                }
+                              ]
+                            },
+                            "props": {
+                              "label": {
+                                "$concat": [
+                                  {
+                                    "$prop": "fact.label"
+                                  },
+                                  ": ",
+                                  {
+                                    "$prop": "fact.detail"
+                                  }
+                                ]
+                              },
+                              "variant": "neutral"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "$if": "items",
+                        "children": [
+                          {
+                            "component": "table",
+                            "id": "guide-items",
+                            "props": {
+                              "columns": [
+                                {
+                                  "$prop": "itemsHeading",
+                                  "default": "What you need"
+                                }
+                              ],
+                              "data": {
+                                "$map": "items",
+                                "as": "item",
+                                "value": {
+                                  "cells": [
+                                    {
+                                      "$prop": "item"
+                                    }
+                                  ]
+                                }
+                              },
+                              "density": "compact"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "component": "table",
+                        "id": "guide-steps",
+                        "props": {
+                          "columns": [
+                            "Step",
+                            "Instruction"
+                          ],
+                          "data": {
+                            "$map": "steps",
+                            "as": "step",
+                            "value": {
+                              "cells": [
+                                {
+                                  "$concat": [
+                                    {
+                                      "$index": "step"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$prop": "step"
+                                }
+                              ]
+                            }
+                          },
+                          "density": "compact"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "weeknight-pasta",
+                  "data": {
+                    "title": "Weeknight pasta",
+                    "steps": [
+                      "Boil the spaghetti for 9 minutes.",
+                      "Crisp the pancetta in a dry pan.",
+                      "Toss the pasta with the pancetta, tomatoes and parmesan."
+                    ],
+                    "summary": "Dinner for two in 25 minutes.",
+                    "items": [
+                      "180 g spaghetti",
+                      "80 g pancetta",
+                      "50 g parmesan",
+                      "240 g cherry tomatoes"
+                    ],
+                    "itemsHeading": "Ingredients",
+                    "meta": [
+                      {
+                        "label": "Servings",
+                        "detail": "2"
+                      },
+                      {
+                        "label": "Time",
+                        "detail": "25 min"
+                      }
+                    ],
+                    "actions": [
+                      "start",
+                      "save"
+                    ]
+                  },
+                  "expect": "ok",
+                  "title": "Weeknight pasta"
+                }
+              ]
+            }
+          ],
+          "retired": []
+        }
+      },
+      "drafts": {
+        "schema": "composer.experimental.workspace/drafts",
+        "version": 1,
+        "data": {
+          "drafts": [
+            {
+              "id": "hotel-results",
+              "version": 2,
+              "status": "draft",
+              "name": "Hotel results",
+              "summary": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
+              "parameters": [],
+              "data": [
+                {
+                  "name": "destination",
+                  "type": "string",
+                  "required": true,
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                {
+                  "name": "nights",
+                  "type": "integer",
+                  "required": true,
+                  "minimum": 1,
+                  "maximum": 30
+                },
+                {
+                  "name": "hotels",
+                  "type": "array",
+                  "required": true,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "props": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 40
+                      },
+                      {
+                        "name": "name",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      {
+                        "name": "area",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      {
+                        "name": "price",
+                        "type": "integer",
+                        "required": true,
+                        "minimum": 1,
+                        "maximum": 5000
+                      },
+                      {
+                        "name": "rating",
+                        "type": "string",
+                        "required": true,
+                        "minLength": 1,
+                        "maxLength": 20
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "selection",
+                  "type": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    {
+                      "name": "name",
+                      "type": "string",
+                      "required": true,
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "name": "total",
+                      "type": "integer",
+                      "required": true,
+                      "minimum": 1,
+                      "maximum": 150000
+                    }
+                  ]
+                }
+              ],
+              "inputs": [
+                {
+                  "name": "destination",
+                  "node": "new-destination",
+                  "kind": "text",
+                  "required": true,
+                  "minLength": 2,
+                  "maxLength": 80
+                }
+              ],
+              "actions": [
+                {
+                  "name": "choose",
+                  "node": "choose",
+                  "states": [
+                    "ready"
+                  ],
+                  "repeat": {
+                    "list": "results",
+                    "each": "hotels",
+                    "as": "hotel",
+                    "witness": [
+                      "hotel.name"
+                    ]
+                  },
+                  "payload": {
+                    "hotelId": {
+                      "$prop": "hotel.id"
+                    }
+                  }
+                },
+                {
+                  "name": "new_search",
+                  "node": "new-search",
+                  "states": [
+                    "ready"
+                  ]
+                },
+                {
+                  "name": "search_again",
+                  "node": "search-again",
+                  "states": [
+                    "empty"
+                  ],
+                  "carries": [
+                    "destination"
+                  ]
+                },
+                {
+                  "name": "reserve",
+                  "node": "reserve",
+                  "states": [
+                    "confirm"
+                  ],
+                  "payload": {
+                    "hotelId": {
+                      "$prop": "selection.id"
+                    }
+                  },
+                  "consequential": true
+                },
+                {
+                  "name": "back",
+                  "node": "back",
+                  "states": [
+                    "confirm"
+                  ]
+                }
+              ],
+              "states": [
+                {
+                  "id": "confirm",
+                  "purpose": "destructive-action",
+                  "guard": {
+                    "present": "selection"
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "display-2"
+                        },
+                        "text": "Review your reservation"
+                      },
+                      {
+                        "component": "alert-dialog",
+                        "id": "reserve",
+                        "props": {
+                          "title": {
+                            "$concat": [
+                              "Reserve ",
+                              {
+                                "$prop": "selection.name"
+                              },
+                              "?"
+                            ]
+                          },
+                          "description": {
+                            "$concat": [
+                              {
+                                "$prop": "nights"
+                              },
+                              " nights in ",
+                              {
+                                "$prop": "destination"
+                              },
+                              " for $",
+                              {
+                                "$prop": "selection.total"
+                              },
+                              ". Payment is taken when you reserve."
+                            ]
+                          },
+                          "actionLabel": {
+                            "$concat": [
+                              "Reserve ",
+                              {
+                                "$prop": "selection.name"
+                              }
+                            ]
+                          },
+                          "cancelLabel": "Not now"
+                        }
+                      },
+                      {
+                        "component": "button",
+                        "id": "back",
+                        "props": {
+                          "label": "Back to results",
+                          "variant": "secondary"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "empty",
+                  "purpose": "data-collection",
+                  "guard": {
+                    "empty": "hotels"
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "display-2"
+                        },
+                        "text": {
+                          "$concat": [
+                            "No hotels found in ",
+                            {
+                              "$prop": "destination"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "supporting"
+                        },
+                        "text": "Nothing is available for these dates. Try another destination."
+                      },
+                      {
+                        "component": "text-input",
+                        "id": "new-destination",
+                        "props": {
+                          "label": "Another destination",
+                          "placeholder": "City or area"
+                        }
+                      },
+                      {
+                        "component": "button",
+                        "id": "search-again",
+                        "props": {
+                          "label": "Search again",
+                          "variant": "primary"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "ready",
+                  "purpose": "transactional-review",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "display-2"
+                        },
+                        "text": {
+                          "$concat": [
+                            "Hotels in ",
+                            {
+                              "$prop": "destination"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "component": "text",
+                        "props": {
+                          "type": "supporting"
+                        },
+                        "text": {
+                          "$concat": [
+                            {
+                              "$prop": "nights"
+                            },
+                            " nights. Compare and choose one."
+                          ]
+                        }
+                      },
+                      {
+                        "component": "list",
+                        "id": "results",
+                        "children": [
+                          {
+                            "$each": "hotels",
+                            "as": "hotel",
+                            "children": [
+                              {
+                                "component": "selectable-card",
+                                "props": {
+                                  "label": {
+                                    "$prop": "hotel.name"
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "component": "metadata-list",
+                                    "props": {
+                                      "items": [
+                                        {
+                                          "label": "Area",
+                                          "value": {
+                                            "$prop": "hotel.area"
+                                          }
+                                        },
+                                        {
+                                          "label": "Price per night",
+                                          "value": {
+                                            "$concat": [
+                                              "$",
+                                              {
+                                                "$prop": "hotel.price"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "label": "Guest rating",
+                                          "value": {
+                                            "$prop": "hotel.rating"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "component": "button",
+                                    "id": "choose",
+                                    "props": {
+                                      "label": {
+                                        "$concat": [
+                                          "Choose ",
+                                          {
+                                            "$prop": "hotel.name"
+                                          }
+                                        ]
+                                      },
+                                      "variant": "secondary"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "component": "button",
+                        "id": "new-search",
+                        "props": {
+                          "label": "New search",
+                          "variant": "ghost"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "three",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      },
+                      {
+                        "id": "h-102",
+                        "name": "Hotel Miradouro",
+                        "area": "Graça",
+                        "price": 188,
+                        "rating": "9.2 / 10"
+                      },
+                      {
+                        "id": "h-103",
+                        "name": "Lumen Chiado",
+                        "area": "Chiado",
+                        "price": 231,
+                        "rating": "9.0 / 10"
+                      }
+                    ]
+                  },
+                  "expect": "ok"
+                },
+                {
+                  "id": "two",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      },
+                      {
+                        "id": "h-102",
+                        "name": "Hotel Miradouro",
+                        "area": "Graça",
+                        "price": 188,
+                        "rating": "9.2 / 10"
+                      }
+                    ]
+                  },
+                  "expect": "ok"
+                },
+                {
+                  "id": "one",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      }
+                    ]
+                  },
+                  "expect": "refused",
+                  "refusedBy": "rule.review-offers-alternatives"
+                },
+                {
+                  "id": "none",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": []
+                  },
+                  "expect": "ok"
+                },
+                {
+                  "id": "confirm",
+                  "data": {
+                    "destination": "Lisbon",
+                    "nights": 3,
+                    "hotels": [
+                      {
+                        "id": "h-101",
+                        "name": "Casa do Rio",
+                        "area": "Alfama",
+                        "price": 142,
+                        "rating": "8.9 / 10"
+                      },
+                      {
+                        "id": "h-102",
+                        "name": "Hotel Miradouro",
+                        "area": "Graça",
+                        "price": 188,
+                        "rating": "9.2 / 10"
+                      },
+                      {
+                        "id": "h-103",
+                        "name": "Lumen Chiado",
+                        "area": "Chiado",
+                        "price": 231,
+                        "rating": "9.0 / 10"
+                      }
+                    ],
+                    "selection": {
+                      "id": "h-102",
+                      "name": "Hotel Miradouro",
+                      "total": 564
+                    }
+                  },
+                  "expect": "ok"
+                }
+              ]
+            },
+            {
+              "id": "records-table",
+              "version": 1,
+              "status": "draft",
+              "name": "Record manager",
+              "summary": "Many records of one kind, scanned as a captioned table with an optional status column and collection actions.",
+              "parameters": [],
+              "data": [
+                {
+                  "name": "title",
+                  "required": true,
+                  "type": "string",
+                  "description": "Heading for the collection.",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                {
+                  "name": "caption",
+                  "required": true,
+                  "type": "string",
+                  "description": "One sentence naming what the table lists.",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                {
+                  "name": "columns",
+                  "required": true,
+                  "type": "array",
+                  "description": "Column headings, in order.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "minItems": 1,
+                  "maxItems": 8
+                },
+                {
+                  "name": "rows",
+                  "required": true,
+                  "type": "array",
+                  "description": "One entry per record.",
+                  "items": {
+                    "type": "object",
+                    "props": [
+                      {
+                        "name": "cells",
+                        "required": true,
+                        "type": "array",
+                        "description": "Cell text, one per column.",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "minItems": 1,
+                        "maxItems": 8
+                      },
+                      {
+                        "name": "tone",
+                        "type": "enum",
+                        "description": "Status tone for this record.",
+                        "values": [
+                          "neutral",
+                          "info",
+                          "success",
+                          "warning",
+                          "critical"
+                        ]
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 50
+                },
+                {
+                  "name": "statusColumn",
+                  "type": "integer",
+                  "description": "1-based column holding each record's status text.",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "description": "One sentence of context under the heading.",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "name": "actions",
+                  "type": "array",
+                  "description": "Collection-level actions the host provides.",
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "create",
+                      "export",
+                      "refresh"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "uniqueItems": true
+                }
+              ],
+              "inputs": [],
+              "actions": [],
+              "states": [
+                {
+                  "id": "record-collection",
+                  "purpose": "record-collection",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "id": "records-card",
+                    "children": [
+                      {
+                        "component": "text",
+                        "id": "records-title",
+                        "props": {
+                          "type": "display-3"
+                        },
+                        "text": {
+                          "$prop": "title"
+                        }
+                      },
+                      {
+                        "$if": "description",
+                        "children": [
+                          {
+                            "component": "text",
+                            "id": "records-description",
+                            "props": {
+                              "type": "body"
+                            },
+                            "text": {
+                              "$prop": "description"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "component": "text",
+                        "id": "records-caption",
+                        "props": {
+                          "type": "supporting"
+                        },
+                        "text": {
+                          "$prop": "caption"
+                        }
+                      },
+                      {
+                        "component": "table",
+                        "id": "records-table",
+                        "props": {
+                          "columns": {
+                            "$prop": "columns"
+                          },
+                          "data": {
+                            "$map": "rows",
+                            "as": "row",
+                            "value": {
+                              "cells": {
+                                "$prop": "row.cells"
+                              }
+                            }
+                          },
+                          "density": "compact"
+                        }
+                      },
+                      {
+                        "$each": "actions",
+                        "as": "action",
+                        "children": [
+                          {
+                            "component": "button",
+                            "id": {
+                              "$concat": [
+                                "records-",
+                                {
+                                  "$prop": "action"
+                                }
+                              ]
+                            },
+                            "props": {
+                              "label": {
+                                "$case": "action",
+                                "map": {
+                                  "create": "New record",
+                                  "export": "Export",
+                                  "refresh": "Refresh"
+                                }
+                              },
+                              "variant": {
+                                "$case": "action",
+                                "map": {
+                                  "create": "primary",
+                                  "export": "secondary",
+                                  "refresh": "secondary"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "support-triage",
+                  "data": {
+                    "title": "Open support tickets",
+                    "caption": "Newest first. Statuses update as agents respond.",
+                    "columns": [
+                      "Ticket",
+                      "Subject",
+                      "Status",
+                      "Priority"
+                    ],
+                    "rows": [
+                      {
+                        "cells": [
+                          "#4812",
+                          "Cannot export session receipts",
+                          "Waiting on support",
+                          "Urgent"
+                        ],
+                        "tone": "critical"
+                      },
+                      {
+                        "cells": [
+                          "#4809",
+                          "Replay stalls at event 12",
+                          "Replied",
+                          "High"
+                        ],
+                        "tone": "info"
+                      },
+                      {
+                        "cells": [
+                          "#4801",
+                          "Billing address will not save",
+                          "Waiting on customer",
+                          "Normal"
+                        ],
+                        "tone": "warning"
+                      }
+                    ],
+                    "statusColumn": 3,
+                    "actions": []
+                  },
+                  "expect": "ok",
+                  "title": "Support triage"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "promotions": {
+        "schema": "composer.experimental.workspace/promotions",
+        "version": 1,
+        "data": {
+          "promoted": [
+            {
+              "composition": "records-table",
+              "block": "records-table",
+              "version": 1,
+              "reference": "Astryx"
+            },
+            {
+              "composition": "guide-steps",
+              "block": "guide-steps",
+              "version": 1,
+              "reference": "Astryx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "shadcn": {
+    "ids": {
+      "ordinary": "notification-settings",
+      "ordinaryDraft": 2,
+      "promoted": "records-table",
+      "promotedFinal": "guide-steps"
+    },
+    "records": {
+      "versions": {
+        "schema": "composer.experimental.workspace/versions",
+        "version": 1,
+        "data": {
+          "approved": [
+            {
+              "id": "notification-settings",
+              "version": 1,
+              "status": "approved",
+              "name": "Notification settings",
+              "summary": "Choose how often to hear from us.",
+              "parameters": [],
+              "data": [],
+              "inputs": [],
+              "actions": [],
+              "states": [
+                {
+                  "id": "start",
+                  "purpose": "preference-settings",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "card-header",
+                        "children": [
+                          {
+                            "component": "card-title",
+                            "text": "Notification settings"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "example",
+                  "data": {},
+                  "expect": "ok"
+                }
+              ]
+            },
+            {
+              "id": "guide-steps",
+              "version": 1,
+              "status": "approved",
+              "name": "Step-by-step guide",
+              "summary": "One guide read in order: what you need, then numbered steps, with optional facts and actions. Recipes, setup, repair, onboarding.",
+              "parameters": [],
+              "data": [
+                {
+                  "name": "title",
+                  "required": true,
+                  "type": "string",
+                  "description": "The guide's name.",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                {
+                  "name": "steps",
+                  "required": true,
+                  "type": "array",
+                  "description": "Instructions, in order.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                },
+                {
+                  "name": "summary",
+                  "type": "string",
+                  "description": "One sentence on what the guide produces.",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                {
+                  "name": "items",
+                  "type": "array",
+                  "description": "Supplies or ingredients, one per entry.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "maxItems": 40
+                },
+                {
+                  "name": "itemsHeading",
+                  "type": "string",
+                  "description": "Heading for the items. Defaults to 'What you need'.",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                {
+                  "name": "meta",
+                  "type": "array",
+                  "description": "Short facts such as servings or duration.",
+                  "items": {
+                    "type": "object",
+                    "props": [
+                      {
+                        "name": "label",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40
+                      },
+                      {
+                        "name": "detail",
+                        "required": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      }
+                    ]
+                  },
+                  "maxItems": 4
+                },
+                {
+                  "name": "actions",
+                  "type": "array",
+                  "description": "Guide-level actions the host provides.",
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "start",
+                      "save"
+                    ]
+                  },
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              ],
+              "inputs": [],
+              "actions": [],
+              "states": [
+                {
+                  "id": "record-detail",
+                  "purpose": "record-detail",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "card-header",
+                        "children": [
+                          {
+                            "component": "card-title",
+                            "text": {
+                              "$prop": "title"
+                            }
+                          },
+                          {
+                            "$if": "summary",
+                            "children": [
+                              {
+                                "component": "card-description",
+                                "text": {
+                                  "$prop": "summary"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "$each": "meta",
+                            "as": "fact",
+                            "children": [
+                              {
+                                "component": "badge",
+                                "props": {
+                                  "variant": "secondary"
+                                },
+                                "text": {
+                                  "$concat": [
+                                    {
+                                      "$prop": "fact.label"
+                                    },
+                                    ": ",
+                                    {
+                                      "$prop": "fact.detail"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "component": "card-content",
+                        "children": [
+                          {
+                            "$if": "items",
+                            "children": [
+                              {
+                                "component": "table",
+                                "children": [
+                                  {
+                                    "component": "table-caption",
+                                    "text": {
+                                      "$prop": "itemsHeading",
+                                      "default": "What you need"
+                                    }
+                                  },
+                                  {
+                                    "component": "table-header",
+                                    "children": [
+                                      {
+                                        "component": "table-row",
+                                        "children": [
+                                          {
+                                            "component": "table-head",
+                                            "text": "Item"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "component": "table-body",
+                                    "children": [
+                                      {
+                                        "$each": "items",
+                                        "as": "item",
+                                        "children": [
+                                          {
+                                            "component": "table-row",
+                                            "children": [
+                                              {
+                                                "component": "table-cell",
+                                                "text": {
+                                                  "$prop": "item"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "separator",
+                                "props": {
+                                  "decorative": true,
+                                  "orientation": "horizontal"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "component": "table",
+                            "children": [
+                              {
+                                "component": "table-caption",
+                                "text": "Steps, in order."
+                              },
+                              {
+                                "component": "table-header",
+                                "children": [
+                                  {
+                                    "component": "table-row",
+                                    "children": [
+                                      {
+                                        "component": "table-head",
+                                        "text": "Step"
+                                      },
+                                      {
+                                        "component": "table-head",
+                                        "text": "Instruction"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "table-body",
+                                "children": [
+                                  {
+                                    "$each": "steps",
+                                    "as": "step",
+                                    "children": [
+                                      {
+                                        "component": "table-row",
+                                        "children": [
+                                          {
+                                            "component": "table-cell",
+                                            "text": {
+                                              "$concat": [
+                                                {
+                                                  "$index": "step"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "component": "table-cell",
+                                            "text": {
+                                              "$prop": "step"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "$if": "actions",
+                        "children": [
+                          {
+                            "component": "card-footer",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "tomato-pasta",
+                  "data": {
+                    "title": "Tomato pasta",
+                    "steps": [
+                      "Boil the spaghetti in salted water for 9 minutes.",
+                      "Cook the tomatoes and garlic in the olive oil until soft.",
+                      "Toss the drained pasta with the sauce and serve."
+                    ],
+                    "summary": "A weeknight pasta for two in about 30 minutes.",
+                    "items": [
+                      "200 g spaghetti",
+                      "2 tomatoes",
+                      "1 garlic clove",
+                      "1 tbsp olive oil"
+                    ],
+                    "meta": [
+                      {
+                        "label": "Servings",
+                        "detail": "2"
+                      },
+                      {
+                        "label": "Time",
+                        "detail": "30 min"
+                      }
+                    ],
+                    "actions": [
+                      "start"
+                    ]
+                  },
+                  "expect": "ok",
+                  "title": "Tomato pasta"
+                }
+              ]
+            }
+          ],
+          "retired": []
+        }
+      },
+      "drafts": {
+        "schema": "composer.experimental.workspace/drafts",
+        "version": 1,
+        "data": {
+          "drafts": [
+            {
+              "id": "notification-settings",
+              "version": 2,
+              "status": "draft",
+              "name": "Notification settings",
+              "summary": "Choose how often to hear from us.",
+              "parameters": [],
+              "data": [],
+              "inputs": [],
+              "actions": [],
+              "states": [
+                {
+                  "id": "start",
+                  "purpose": "preference-settings",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "card-header",
+                        "children": [
+                          {
+                            "component": "card-title",
+                            "text": "Notification settings"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "example",
+                  "data": {},
+                  "expect": "ok"
+                }
+              ]
+            },
+            {
+              "id": "records-table",
+              "version": 1,
+              "status": "draft",
+              "name": "Record manager",
+              "summary": "Many records of one kind, scanned as a captioned table with an optional status column and collection actions.",
+              "parameters": [],
+              "data": [
+                {
+                  "name": "title",
+                  "required": true,
+                  "type": "string",
+                  "description": "Heading for the collection.",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                {
+                  "name": "caption",
+                  "required": true,
+                  "type": "string",
+                  "description": "One sentence naming what the table lists.",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                {
+                  "name": "columns",
+                  "required": true,
+                  "type": "array",
+                  "description": "Column headings, in order.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "minItems": 1,
+                  "maxItems": 8
+                },
+                {
+                  "name": "rows",
+                  "required": true,
+                  "type": "array",
+                  "description": "One entry per record.",
+                  "items": {
+                    "type": "object",
+                    "props": [
+                      {
+                        "name": "cells",
+                        "required": true,
+                        "type": "array",
+                        "description": "Cell text, one per column.",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "minItems": 1,
+                        "maxItems": 8
+                      },
+                      {
+                        "name": "tone",
+                        "type": "enum",
+                        "description": "Status tone for this record.",
+                        "values": [
+                          "neutral",
+                          "info",
+                          "success",
+                          "warning",
+                          "critical"
+                        ]
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 50
+                },
+                {
+                  "name": "statusColumn",
+                  "type": "integer",
+                  "description": "1-based column holding each record's status text.",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "description": "One sentence of context under the heading.",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "name": "actions",
+                  "type": "array",
+                  "description": "Collection-level actions the host provides.",
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "create",
+                      "export",
+                      "refresh"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "uniqueItems": true
+                }
+              ],
+              "inputs": [],
+              "actions": [],
+              "states": [
+                {
+                  "id": "record-collection",
+                  "purpose": "record-collection",
+                  "guard": {
+                    "always": true
+                  },
+                  "template": {
+                    "component": "card",
+                    "children": [
+                      {
+                        "component": "card-header",
+                        "children": [
+                          {
+                            "component": "card-title",
+                            "text": {
+                              "$prop": "title"
+                            }
+                          },
+                          {
+                            "$if": "description",
+                            "children": [
+                              {
+                                "component": "card-description",
+                                "text": {
+                                  "$prop": "description"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "component": "card-content",
+                        "children": [
+                          {
+                            "component": "table",
+                            "children": [
+                              {
+                                "component": "table-caption",
+                                "text": {
+                                  "$prop": "caption"
+                                }
+                              },
+                              {
+                                "component": "table-header",
+                                "children": [
+                                  {
+                                    "component": "table-row",
+                                    "children": [
+                                      {
+                                        "$each": "columns",
+                                        "as": "column",
+                                        "children": [
+                                          {
+                                            "component": "table-head",
+                                            "text": {
+                                              "$prop": "column"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "table-body",
+                                "children": [
+                                  {
+                                    "$each": "rows",
+                                    "as": "row",
+                                    "children": [
+                                      {
+                                        "component": "table-row",
+                                        "children": [
+                                          {
+                                            "$each": "row.cells",
+                                            "as": "cell",
+                                            "children": [
+                                              {
+                                                "$if": {
+                                                  "$eq": [
+                                                    {
+                                                      "$index": "cell"
+                                                    },
+                                                    {
+                                                      "$prop": "statusColumn"
+                                                    }
+                                                  ]
+                                                },
+                                                "children": [
+                                                  {
+                                                    "component": "table-cell",
+                                                    "children": [
+                                                      {
+                                                        "component": "badge",
+                                                        "props": {
+                                                          "variant": {
+                                                            "$case": "row.tone",
+                                                            "map": {
+                                                              "neutral": "outline",
+                                                              "info": "secondary",
+                                                              "success": "default",
+                                                              "warning": "secondary",
+                                                              "critical": "destructive"
+                                                            },
+                                                            "default": "outline"
+                                                          }
+                                                        },
+                                                        "text": {
+                                                          "$prop": "cell"
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "component": "table-cell",
+                                                    "text": {
+                                                      "$prop": "cell"
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "$if": "actions",
+                        "children": [
+                          {
+                            "component": "card-footer",
+                            "children": [
+                              {
+                                "$each": "actions",
+                                "as": "action",
+                                "children": [
+                                  {
+                                    "component": "button",
+                                    "id": {
+                                      "$concat": [
+                                        "records-",
+                                        {
+                                          "$prop": "action"
+                                        }
+                                      ]
+                                    },
+                                    "props": {
+                                      "variant": {
+                                        "$case": "action",
+                                        "map": {
+                                          "create": "default",
+                                          "export": "outline",
+                                          "refresh": "outline"
+                                        }
+                                      }
+                                    },
+                                    "text": {
+                                      "$case": "action",
+                                      "map": {
+                                        "create": "New record",
+                                        "export": "Export",
+                                        "refresh": "Refresh"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "id": "support-queue",
+                  "data": {
+                    "title": "Support queue",
+                    "caption": "Open support tickets, newest first.",
+                    "columns": [
+                      "Ticket",
+                      "Subject",
+                      "Status",
+                      "Priority"
+                    ],
+                    "rows": [
+                      {
+                        "cells": [
+                          "#4812",
+                          "Cannot export billing statement",
+                          "Urgent",
+                          "P1"
+                        ],
+                        "tone": "critical"
+                      },
+                      {
+                        "cells": [
+                          "#4809",
+                          "Two-factor codes arrive late",
+                          "Waiting on customer",
+                          "P2"
+                        ],
+                        "tone": "warning"
+                      },
+                      {
+                        "cells": [
+                          "#4801",
+                          "Dark mode contrast on invoices",
+                          "Open",
+                          "P3"
+                        ],
+                        "tone": "neutral"
+                      }
+                    ],
+                    "statusColumn": 3,
+                    "actions": []
+                  },
+                  "expect": "ok",
+                  "title": "Support queue"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "promotions": {
+        "schema": "composer.experimental.workspace/promotions",
+        "version": 1,
+        "data": {
+          "promoted": [
+            {
+              "composition": "records-table",
+              "block": "records-table",
+              "version": 1,
+              "reference": "shadcn/ui"
+            },
+            {
+              "composition": "guide-steps",
+              "block": "guide-steps",
+              "version": 1,
+              "reference": "shadcn/ui"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
