@@ -7,7 +7,7 @@ directory under `/tmp`); nothing in them is needed to read the results.
 
 | Directory | What it holds |
 |---|---|
-| [identity/](identity/) | The baseline identities, tree equality and preservation (`identities.txt`); the checksum manifests from a clean extract of the checkpoint, with the inherited 27-of-28 discrepancy (`checksums-clean-extract.txt`); production (`production.txt`, a read-only GET) and `main`'s CI run (`main-ci.txt`) |
+| [identity/](identity/) | The baseline identities, tree equality and preservation (`identities.txt`); the checksum manifests from a clean extract of the checkpoint, with the inherited 27-of-28 discrepancy (`checksums-clean-extract.txt`); production (`production.txt`, a read-only GET) and `main`'s CI run (`main-ci.txt`); the same checks on the committed record (`*-at-final-head.txt`, A6.3a.md section 16) |
 | [failing-first/](failing-first/) | The new tests against the checkpoint's source and artifact, before any change, in the order they were run (below) |
 | [passing/](passing/) | The same tests and the Composer and composer-core units and typecheck with the correction, the first post-correction runs included |
 | [negative-controls/](negative-controls/) | `negative-controls.py`, which reverts one protection at a time, runs the A6.3a suite and restores the file byte for byte (SHA-256 checked); `summary.txt` and `summary.json`; one vitest JSON report per control |

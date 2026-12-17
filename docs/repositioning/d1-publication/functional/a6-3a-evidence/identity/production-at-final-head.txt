@@ -1,0 +1,5 @@
+checked (UTC): 2026-12-17T01:08:14Z at the committed record 327468582f3d1eed9bb7ae120efb27b46e0ea866
+script: dspack-studio-composer (read-only GET of the deployments list; nothing changed)
+current deployment: ca948f8a-982a-4a63-acbd-d7f621a86a83 created 2026-12-16T17:48:33.804551Z
+  serves version 8135182a-e55d-46ad-8595-d2a7e9a7d09c at 100 %
+expected: version 8135182a on deployment ca948f8a, as at the start
