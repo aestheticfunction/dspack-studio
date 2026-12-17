@@ -113,6 +113,12 @@ export interface LoadedLibrary {
    * out (each named in the Library), and the packaged draft it leaves out.
    */
   sample?: { added: string[]; skipped: SampleSkip[]; excluded: readonly { key: string; reason: string }[] };
+  /**
+   * A6.3a (D6): the store this library was read from (null: this session has no device storage, so what it holds is all
+   * there is). The promotion gate reads the promotions record from it again at every use, so what a page loaded is not
+   * authoritative indefinitely. Absent only in a library built by hand, which keeps what `stored` says.
+   */
+  source?: KeyValueStore | null;
   /** What the two authoring records held when read, and how they read. */
   stored: {
     drafts: CompositionDefinition[];
@@ -120,7 +126,8 @@ export interface LoadedLibrary {
     retired: string[];
     promotions?: Promotion[];
     conversions?: Conversion[];
-    status: { drafts: ReadResult<unknown>["status"]; versions: ReadResult<unknown>["status"] };
+    /** A6.3a (D6): how the promotions record read too. Absent only in a library built by hand: it read as stated. */
+    status: { drafts: ReadResult<unknown>["status"]; versions: ReadResult<unknown>["status"]; promotions?: ReadResult<unknown>["status"] };
     /**
      * A6.1 (G2): the stored definitions this build could not open, exactly as stored. Their records read (the
      * envelope and every definition are well formed); this context's design system refuses them. They are left out
@@ -198,13 +205,52 @@ export function promotionOf(loaded: LoadedLibrary, id: string): Promotion | unde
 }
 
 /**
+ * A6.3a (D6): what is known about where this library's compositions came from. Known: the promotions record read (or
+ * is absent: nothing was ever promoted here), and its entries are what this library holds plus any the record adds
+ * (another tab's discard never makes this one forget an entry it holds). Unknown: the record is there but cannot be
+ * read (malformed, written by another version, or storage refused the read); nothing it holds can be relied on, so no
+ * composition of this device can be shown to be free of a block's unresolved items.
+ *
+ * Read from `store` now, by default the store the library was read from: a record that became unreadable, or readable
+ * again, since the library loaded counts at once. A session with no device storage (null) holds all there is. A
+ * library built by hand (no source) keeps the status it states.
+ */
+export type PromotionState = { known: true; promotions: Promotion[] } | { known: false; status: "malformed" | "incompatible" | "unavailable" };
+export function promotionState(loaded: LoadedLibrary, store: KeyValueStore | null | undefined = loaded.source): PromotionState {
+  const held = loaded.stored.promotions ?? [];
+  if (store === null) return { known: true, promotions: held };
+  let now: ReadResult<unknown>["status"] = loaded.stored.status.promotions ?? "ok";
+  let stored: Promotion[] = [];
+  if (store !== undefined) {
+    const read = readRecord("promotions", store);
+    now = read.status;
+    if (read.status === "ok") stored = read.value.promoted;
+  }
+  if (now !== "ok" && now !== "missing") return { known: false, status: now };
+  const mine = new Set(held.map((p) => p.composition));
+  return { known: true, promotions: [...held, ...stored.filter((p) => !mine.has(p.composition))] };
+}
+
+/** A6.3a (D6): the blocker of every composition of this device while the promotions record cannot be read. */
+export function unreadablePromotions(loaded: Pick<LoadedLibrary, "binding">): string {
+  return `${ownProject(loaded) ? "This project’s" : "The Sample’s"} block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.`;
+}
+
+/**
  * What still blocks approving a promoted composition: each block action its elements emit must be declared,
  * and no element may have an id computed from data (composer-core promotion.ts). Empty for a composition that
  * was not promoted, or once everything is resolved. If the block can no longer be found, approval stays
  * blocked rather than passing unchecked.
+ *
+ * A6.3a (D6): the promotions record is read again here (promotionState). While it cannot be read, every composition of
+ * this device is blocked, whether or not it was promoted, approved versions included: their approval records are not
+ * touched, and the existing rules decide again once the record can be read. Packaged versions are never promoted here
+ * (a promotion never takes a packaged id), so they are not blocked.
  */
-export async function promotionBlockers(loaded: LoadedLibrary, definition: CompositionDefinition): Promise<string[]> {
-  const p = promotionOf(loaded, definition.id);
+export async function promotionBlockers(loaded: LoadedLibrary, definition: CompositionDefinition, store: KeyValueStore | null | undefined = loaded.source): Promise<string[]> {
+  const state = promotionState(loaded, store);
+  if (!state.known) return originOf(loaded, versionKey(definition.id, definition.version)) === "packaged" ? [] : [unreadablePromotions(loaded)];
+  const p = state.promotions.find((x) => x.composition === definition.id);
   if (!p) return [];
   const block = (await promotableBlocks(loaded.binding)).find((b) => b.id === p.block && b.version === p.version);
   if (!block) return [`The block it was promoted from (${p.block} v${p.version}) is not available, so its actions cannot be checked.`];
@@ -297,7 +343,8 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
     origin,
     packaged: [...loaded.usable, ...added],
     ...(sample ? { sample } : {}),
-    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, conversions: conversions.value.converted, status: { drafts: drafts.status, versions: versions.status }, unopened },
+    source: store,
+    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, conversions: conversions.value.converted, status: { drafts: drafts.status, versions: versions.status, promotions: promotions.status }, unopened },
   };
 }
 

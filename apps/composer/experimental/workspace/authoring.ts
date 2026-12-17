@@ -36,7 +36,7 @@ import {
 import { approveProtocolChange, type Authority } from "./authority";
 import { interactionIssues } from "./interaction";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
-import { approvedToStore, definitionIssues, draftsToStore, ownProject, promotionBlockers, takenIds, unopenedOf, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { approvedToStore, definitionIssues, draftsToStore, ownProject, promotionBlockers, takenIds, unopenedOf, unreadablePromotions, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { readRecord, withApproval, writeRecord, type KeyValueStore, type Promotion } from "./storage";
 
 type Json = Record<string, any>;
@@ -144,10 +144,22 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
   // composition with a stored version this build cannot open is not gone, and keeps its provenance.
   const gone = !r.library.entry(id) && !takenIds({ library: r.library, stored: loaded.stored }).has(id);
   let promotions = loaded.stored.promotions;
-  if (gone && promotions?.some((p) => p.composition === id)) {
-    promotions = promotions.filter((p) => p.composition !== id);
-    writeRecord("promotions", { promoted: promotions.map((p) => ({ ...p })) }, store);
+  // A6.3a (D7): the record as stored now, not this tab's copy, so what another tab promoted since is kept; one that
+  // cannot be read is left exactly as it is, and the result says so. Provenance goes only once the draft is gone from
+  // storage too: a stored draft without it could later be approved without its block's items resolved.
+  let provenance: string | null = null;
+  if (gone && written.ok) {
+    const now = store ? readRecord("promotions", store) : null;
+    if (now && now.status !== "ok" && now.status !== "missing") provenance = `${unreadablePromotions(loaded)} It was left as it is.`;
+    else {
+      const recorded = now ? now.value.promoted : (promotions ?? []);
+      if (recorded.some((p) => p.composition === id)) {
+        const w = writeRecord("promotions", { promoted: recorded.filter((p) => p.composition !== id).map((p) => ({ ...p })) }, store);
+        if (!w.ok && store) provenance = "Its block information could not be updated on this device, so it still names this composition.";
+      }
+    }
   }
+  if (gone && promotions?.some((p) => p.composition === id)) promotions = promotions.filter((p) => p.composition !== id);
   // A3: the same for a composition made from a screen. The record is read as stored now, since Build writes it too.
   let conversions = loaded.stored.conversions;
   if (gone) {
@@ -157,7 +169,8 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
       writeRecord("conversions", { converted: conversions }, store);
     } else if (conversions?.some((c) => c.composition === id)) conversions = conversions.filter((c) => c.composition !== id);
   }
-  return { ok: true, loaded: withLibrary(loaded, r.library, { drafts, retired, promotions, conversions }, origin), version, ...(written.ok ? {} : { warning: `Discarded for this session; ${written.reason}.` }) };
+  const warning = [written.ok ? null : `Discarded for this session; ${written.reason}.`, provenance].filter(Boolean).join(" ");
+  return { ok: true, loaded: withLibrary(loaded, r.library, { drafts, retired, promotions, conversions }, origin), version, ...(warning ? { warning } : {}) };
 }
 
 /**
@@ -210,9 +223,16 @@ export async function promoteBlockDraft(
   if (rules.length > 0) return { ok: false, reason: rules[0]!.message };
   const drafts = draftsWith(loaded, composition);
   const promotion: Promotion = { composition: composition.id, block: block.id, version: block.version, reference, ...(build ? { source: { surface: build.surface, expansionDigest: build.expansionDigest } } : {}) };
-  const promotions = [...(loaded.stored.promotions ?? []).filter((p) => p.composition !== composition.id), promotion];
+  // A6.3a (D7): the record as stored now, not this tab's copy: what another tab promoted since is kept, and a record
+  // that cannot be read is never replaced. With no device storage (null) this session's own copy is all there is.
+  const now = store ? readRecord("promotions", store) : null;
+  if (now && now.status !== "ok" && now.status !== "missing") return { ok: false, reason: `${unreadablePromotions(loaded).replace(/^./, (c) => c.toLowerCase()).replace(/\.$/, "")}, so nothing was made` };
+  const promotions = [...(now ? now.value.promoted : (loaded.stored.promotions ?? [])).filter((p) => p.composition !== composition.id), promotion];
   // Provenance first: a stored draft without it could later be approved without its block actions resolved.
   const recorded = writeRecord("promotions", { promoted: promotions.map((p) => ({ ...p })) }, store);
+  // A6.3a: so a draft whose provenance could not be stored is not made at all. Kept for this session only, it would be
+  // stored by its next edit, and approvable after a reload with nothing to say it came from a block.
+  if (!recorded.ok && store) return { ok: false, reason: "its block information could not be saved on this device, so nothing was made" };
   const written = recorded.ok ? writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store) : recorded;
   const origin = new Map(loaded.origin).set(keyOf(composition), "device");
   return {
@@ -254,7 +274,8 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   const unreachable = transitionIssues(draft);
   if (unreachable.length > 0) return { ok: false, reason: unreachable[0]!.replace(/^./, (c) => c.toLowerCase()) };
   // A promoted composition: every block action resolved first (slice D). Never fabricated, never skipped.
-  const unresolved = await promotionBlockers(loaded, draft);
+  // A6.3a (D6): read from where the approval will be written, as stored now.
+  const unresolved = await promotionBlockers(loaded, draft, store);
   if (unresolved.length > 0) return { ok: false, reason: unresolved[0]!.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase()) };
   const r = approveDraft(loaded.library, id, version);
   if (!r.ok) return { ok: false, reason: r.reason };
@@ -272,6 +293,10 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   const storedRetired = stored.value.retired.length ? stored.value.retired : loaded.stored.retired;
   const retired = loaded.packaged.some((c) => keyOf(c) === key) && !storedRetired.includes(key) ? [...storedRetired, key] : storedRetired;
   const approved = [...stored.value.approved.filter((c) => keyOf(c) !== key), r.approved];
+  // A6.3a (D6): once more, as late as it can be: a record that became unreadable (or changed) while the checks ran
+  // stops the approval here, before anything is written.
+  const late = await promotionBlockers(loaded, draft, store);
+  if (late.length > 0) return { ok: false, reason: `nothing was approved: ${late[0]!.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}` };
   const written = writeRecord("versions", { approved: approved.map((c) => structuredClone(c)), retired }, store);
   if (!written.ok) return { ok: false, reason: `nothing was approved: ${written.reason}` };
   const drafts = loaded.stored.drafts.filter((d) => keyOf(d) !== key);
