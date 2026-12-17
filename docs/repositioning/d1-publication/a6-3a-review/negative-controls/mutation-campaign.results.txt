@@ -1,0 +1,18 @@
+{"id": "baseline", "what": "the candidate, unmutated", "suites": {"implementer": {"total": 98, "failed": 0, "passed": 98, "error": null}, "review": {"total": 194, "failed": 10, "passed": 184, "error": null}}}
+{"id": "M1", "restored": true, "implementer": [53, {"assertion": 53, "other": 0, "compile-or-harness": 0}], "review": [102, {"assertion": 102, "other": 0, "compile-or-harness": 0}]}
+{"id": "M2", "restored": true, "implementer": [34, {"assertion": 34, "other": 0, "compile-or-harness": 0}], "review": [80, {"assertion": 80, "other": 0, "compile-or-harness": 0}]}
+{"id": "M3", "restored": true, "implementer": [1, {"assertion": 1, "other": 0, "compile-or-harness": 0}], "review": [14, {"assertion": 14, "other": 0, "compile-or-harness": 0}]}
+{"id": "M4", "restored": true, "implementer": [4, {"assertion": 4, "other": 0, "compile-or-harness": 0}], "review": [26, {"assertion": 26, "other": 0, "compile-or-harness": 0}]}
+{"id": "M5", "restored": true, "implementer": [2, {"assertion": 2, "other": 0, "compile-or-harness": 0}], "review": [12, {"assertion": 12, "other": 0, "compile-or-harness": 0}]}
+{"id": "M6", "restored": true, "implementer": [1, {"assertion": 1, "other": 0, "compile-or-harness": 0}], "review": [12, {"assertion": 12, "other": 0, "compile-or-harness": 0}]}
+{"id": "M7", "restored": true, "implementer": [5, {"assertion": 5, "other": 0, "compile-or-harness": 0}], "review": [30, {"assertion": 30, "other": 0, "compile-or-harness": 0}]}
+{"id": "M8", "restored": true, "implementer": [0, {"assertion": 0, "other": 0, "compile-or-harness": 0}], "review": [11, {"assertion": 11, "other": 0, "compile-or-harness": 0}]}
+{"id": "M9", "restored": true, "implementer": [1, {"assertion": 1, "other": 0, "compile-or-harness": 0}], "review": [12, {"assertion": 12, "other": 0, "compile-or-harness": 0}]}
+{"id": "M10", "restored": true, "implementer": [1, {"assertion": 1, "other": 0, "compile-or-harness": 0}], "review": [10, {"assertion": 10, "other": 0, "compile-or-harness": 0}]}
+{"id": "M11", "restored": true, "implementer": [1, {"assertion": 1, "other": 0, "compile-or-harness": 0}], "review": [8, {"assertion": 8, "other": 0, "compile-or-harness": 0}]}
+{"id": "M12", "restored": true, "implementer": [1, {"assertion": 1, "other": 0, "compile-or-harness": 0}], "review": [34, {"assertion": 34, "other": 0, "compile-or-harness": 0}]}
+{"id": "M13", "restored": true, "implementer": [11, {"assertion": 11, "other": 0, "compile-or-harness": 0}], "review": [23, {"assertion": 23, "other": 0, "compile-or-harness": 0}]}
+{"id": "M14", "restored": true, "implementer": [1, {"assertion": 1, "other": 0, "compile-or-harness": 0}], "review": [14, {"assertion": 14, "other": 0, "compile-or-harness": 0}]}
+{"id": "M15", "restored": true, "implementer": [30, {"assertion": 30, "other": 0, "compile-or-harness": 0}], "review": [74, {"assertion": 74, "other": 0, "compile-or-harness": 0}]}
+{"id": "M16", "restored": true, "implementer": [33, {"assertion": 33, "other": 0, "compile-or-harness": 0}], "review": [76, {"assertion": 76, "other": 0, "compile-or-harness": 0}]}
+exit 0

@@ -1,0 +1,55 @@
+## preserved reviews: tree identity between origin commit and candidate (c12c789a02474a1e30b0803867c7ad157539a92b)
+a6-2-review: origin adf2b09 tree=972498720783553fc6e1fd668416bde2eb1d0d5f candidate tree=972498720783553fc6e1fd668416bde2eb1d0d5f files=70 IDENTICAL
+a6-2-corrections-review: origin 85399eb0653d8622bf0fa2a7ffc76acc772219c6 tree=1ac03737358890d807bef016da4e708068d1d070 candidate tree=1ac03737358890d807bef016da4e708068d1d070 files=32 IDENTICAL
+## every review directory: main (fbe5a5ec873183c512ba8c423c8b03e8059b4cda) tree vs candidate tree
+173-l1-l4-review: files=13 IDENTICAL-TO-MAIN
+177-178-review: files=73 IDENTICAL-TO-MAIN
+a1-c-a1-1-review: files=43 IDENTICAL-TO-MAIN
+a1-c-a1-2-review: files=53 IDENTICAL-TO-MAIN
+a1-review: files=43 IDENTICAL-TO-MAIN
+a3-corrections-review: files=18 IDENTICAL-TO-MAIN
+a3-review: files=34 IDENTICAL-TO-MAIN
+a4-corrections-review: files=68 IDENTICAL-TO-MAIN
+a4-review: files=46 IDENTICAL-TO-MAIN
+a4-sf1-review: files=49 IDENTICAL-TO-MAIN
+a5-corrections-review: files=105 IDENTICAL-TO-MAIN
+a5-n1-review: files=53 IDENTICAL-TO-MAIN
+a5-review: files=126 IDENTICAL-TO-MAIN
+a6-1-corrections-review: files=56 IDENTICAL-TO-MAIN
+a6-1-review: files=95 IDENTICAL-TO-MAIN
+a6-2-corrections-review: files=32 main=ABSENT-ON-MAIN cand=1ac03737358890d807bef016da4e708068d1d070
+a6-2-review: files=70 IDENTICAL-TO-MAIN
+a6a-corrections-review: files=87 IDENTICAL-TO-MAIN
+a6a-review: files=103 IDENTICAL-TO-MAIN
+d11a-review: files=42 IDENTICAL-TO-MAIN
+d11b-review: files=24 IDENTICAL-TO-MAIN
+d12-review: files=18 IDENTICAL-TO-MAIN
+d13a-remediation-review: files=19 IDENTICAL-TO-MAIN
+d13a-review: files=21 IDENTICAL-TO-MAIN
+f2-composer-acceptance-review: files=131 IDENTICAL-TO-MAIN
+f2-emitter-rc-review: files=37 IDENTICAL-TO-MAIN
+f2-g1-generator-review: files=52 IDENTICAL-TO-MAIN
+f2-s1-review: files=40 IDENTICAL-TO-MAIN
+v1-v3-review: files=28 IDENTICAL-TO-MAIN
+v4-review: files=34 IDENTICAL-TO-MAIN
+v41-c5-review: files=83 IDENTICAL-TO-MAIN
+v5-final-review: files=52 IDENTICAL-TO-MAIN
+v5-review: files=187 IDENTICAL-TO-MAIN
+v6-c1-review: files=22 IDENTICAL-TO-MAIN
+v6-final-review: files=93 IDENTICAL-TO-MAIN
+v6b-m1-review: files=30 IDENTICAL-TO-MAIN
+v6b-review: files=99 IDENTICAL-TO-MAIN
+## architecture records, checkpoint vs candidate (blob ids)
+A6-ARCHITECTURE.md 028c15be2a45375c5e37c591ce94935d063d7c2e 028c15be2a45375c5e37c591ce94935d063d7c2e main=028c15be2a45375c5e37c591ce94935d063d7c2e
+A6.2-ARCHITECTURE.md 1d566b74258846feff19c597322845fcee6fb2d6 1d566b74258846feff19c597322845fcee6fb2d6 main=1d566b74258846feff19c597322845fcee6fb2d6
+A6.3-ARCHITECTURE.md 5f7d0eae804d4970c2a124c7e45e39b21611edba 5f7d0eae804d4970c2a124c7e45e39b21611edba main=fbe5a5ec873183c512ba8c423c8b03e8059b4cda:docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+absent
+A6.2.md d20f3158af4305c408efd45b827af7fd8fae0e69 d20f3158af4305c408efd45b827af7fd8fae0e69 main=f4b4e73f90bbd4a801231117e5bbafd7c8bf4208
+A6.1.md ebabb05a47115f3c4b36b9adf3c6a5e5704437e3 ebabb05a47115f3c4b36b9adf3c6a5e5704437e3 main=ebabb05a47115f3c4b36b9adf3c6a5e5704437e3
+A5.md 872844bada8bbdf23afd68d927bc879df2de2edd 872844bada8bbdf23afd68d927bc879df2de2edd main=872844bada8bbdf23afd68d927bc879df2de2edd
+a6-architecture-evidence f1c32a111ddc3aedf6d922b130d429d9908e98ff f1c32a111ddc3aedf6d922b130d429d9908e98ff files=22
+a6-2-architecture-evidence bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6 bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6 files=23
+a6-3-architecture-evidence 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb files=66
+a6-2-evidence 094d71c4146fb22313f2a5da6ca2663d74ecc23f 094d71c4146fb22313f2a5da6ca2663d74ecc23f files=93
+a6-1-evidence 3794f7107d5f1610502f2524c0d540929f7e1fba 3794f7107d5f1610502f2524c0d540929f7e1fba files=48
+a5-evidence 5be8ef3742175279889d4c2ca106e6a8fc18d97e 5be8ef3742175279889d4c2ca106e6a8fc18d97e files=67

@@ -1,0 +1,58 @@
+A6.3a independent acceptance review: identities
+================================================
+
+Verified at the start of the review (2026-12-17, before any probe) and again before the verdict
+(2026-12-17T18:12Z). Both verifications agree; nothing moved during the review.
+Evidence class: independent execution (git ls-remote, git rev-parse, the hosting API read-only, the provider's API
+read-only). Nothing was written anywhere but this review's own branch.
+
+Repository                     aestheticfunction/dspack-studio
+
+Remote heads (git ls-remote, at both verifications)
+  main                                   fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+  claude/loving-albattani-nqim54         c12c789a02474a1e30b0803867c7ad157539a92b   (the candidate; implementation branch)
+  claude/zen-cerf-guson4                 64587c753c14517580e3478bdc2bdd8a2da043a1   (the architecture checkpoint)
+  claude/beautiful-mayer-ape0bx          85399eb0653d8622bf0fa2a7ffc76acc772219c6   (the final A6.2 review)
+
+Draft pull request 195 (read-only, at both verifications)
+  state open, draft true, merged false
+  head  c12c789a02474a1e30b0803867c7ad157539a92b (claude/loving-albattani-nqim54)
+  base  main at fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+  last updated 2026-12-17T01:52:47Z (before this review began; this review did not modify it)
+
+Commits, short form as given and full form as resolved
+  candidate                 c12c789   c12c789a02474a1e30b0803867c7ad157539a92b   A6.3a: identities at the final head
+  implementation record     3274685   327468582f3d1eed9bb7ae120efb27b46e0ea866   A6.3a: the record, its evidence and the roadmap
+  last code-bearing         9eaca51   9eaca51183b858e957b89a3b5eb382f8ba4c7f54   A6.3a: fail-closed promotion gate and promotion-writer protections
+  failing-first             efade00   efade000f56df3b7537a80ff8fc4592bd85e9f9b   A6.3a: failing-first tests for promotion-record safety
+  owner decisions           b0c526b   b0c526bdae204119f87e38c29bc2ca35524650dd   A6.3a: the owner's decisions on A6.3 and the authorization of A6.3a
+  architecture checkpoint             64587c753c14517580e3478bdc2bdd8a2da043a1   A6.3 architecture checkpoint
+  A6.2 closure                        7f8ff998e90a7707bd29bfac56568e6e9e4a3af2   docs(a6.2): formal closure
+  final A6.2 review                   85399eb0653d8622bf0fa2a7ffc76acc772219c6   A6.2: targeted independent acceptance of the SF-1 and SF-2 corrections
+  A6.2 review                         adf2b09a254c8e19c1741ccec2e6e663c2956954   docs(a6.2): independent acceptance review (ACCEPT)
+  main                                fbe5a5ec873183c512ba8c423c8b03e8059b4cda   Merge pull request #194
+
+Ancestry
+  main -> A6.2 closure -> architecture checkpoint -> b0c526b -> efade00 -> 9eaca51 -> 3274685 -> c12c789 (linear from the checkpoint: 5 commits)
+  85399eb is not an ancestor of the checkpoint; the directory it added (a6-2-corrections-review) is tree-identical at
+  85399eb and at the candidate (identity/preservation.txt)
+
+CI (read-only; neither run was rerun)
+  49939046646   ci, pull_request, head 9eaca51183b858e957b89a3b5eb382f8ba4c7f54, attempt 1, completed, success
+  49947931126   ci, pull_request, head c12c789a02474a1e30b0803867c7ad157539a92b, attempt 1, completed, success
+
+Production (read-only, 2026-12-17T17:56Z and again 2026-12-17T18:12Z)
+  active deployment   ca948f8a-982a-4a63-acbd-d7f621a86a83, created 2026-12-16T17:48:33Z
+  serves              version 8135182a-e55d-46ad-8595-d2a7e9a7d09c at 100%
+  public index        200, 7,891 bytes, SHA-256 bee269e09427d0aea10fec038039ee670be31966249633774b1cc0590e3dbc35 at both
+                      verifications; no A6.3a, experimental or runner string
+  The account identifier and the raw API responses are not preserved.
+
+Carried by unchanged files (scope/scope-verification.txt)
+  emitter     @aestheticfunction/dspack-emit ^0.10.0
+  generator   @aestheticfunction/dspack-gen ^0.7.1
+  runtime     COMPOSITIONS_RUNTIME_VERSION = "r1a-3"; both prepared-gates locks name r1a-3 and are unchanged
+
+This review's branch
+  claude/charming-fermi-mf1g80, new, based on main at fbe5a5ec873183c512ba8c423c8b03e8059b4cda; it adds only
+  docs/repositioning/d1-publication/a6-3a-review/. The candidate branch and pull request 195 are not touched.

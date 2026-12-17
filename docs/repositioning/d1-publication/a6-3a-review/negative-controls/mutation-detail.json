@@ -1,0 +1,76 @@
+[
+ {
+  "id": "baseline",
+  "tests": 292,
+  "failing": [
+   "review | B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+   "review | B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+   "review | B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+   "review | B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+   "review | B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+   "review | B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+   "review | B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+   "review | B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+   "review | B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+   "review | B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+  ]
+ },
+ {
+  "id": "M8",
+  "what": "an own project's versions can be packaged (the own-project line of originOf removed)",
+  "file": "runtime.ts",
+  "restoredByteForByte": true,
+  "newlyFailing": [
+   {
+    "test": "review | E · the packaged Sample and origin E5 · an own project is this device's whatever its origin map says",
+    "first": "AssertionError: expected +0 to be 5 // Object.is equality",
+    "assertion": true
+   }
+  ],
+  "newlyPassing": []
+ },
+ {
+  "id": "M10",
+  "what": "promote writes this tab's copy, not the stored record",
+  "file": "authoring.ts",
+  "restoredByteForByte": true,
+  "newlyFailing": [
+   {
+    "test": "implementer | N18 · promote does not replace a record it could not read keeps what another tab promoted since this library loaded",
+    "first": "AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]",
+    "assertion": true
+   },
+   {
+    "test": "review | B6 · astryx · entries another tab added since this view loaded are kept by this tab's promote and by this tab's discard",
+    "first": "AssertionError: after this tab's promote: expected [ Array(4) ] to include 'auth-form'",
+    "assertion": true
+   },
+   {
+    "test": "review | B6 · shadcn · entries another tab added since this view loaded are kept by this tab's promote and by this tab's discard",
+    "first": "AssertionError: after this tab's promote: expected [ Array(4) ] to include 'auth-form'",
+    "assertion": true
+   }
+  ],
+  "newlyPassing": [
+   "review | B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+   "review | B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block"
+  ]
+ },
+ {
+  "id": "M11",
+  "what": "discard writes this tab's copy, not the stored record",
+  "file": "authoring.ts",
+  "restoredByteForByte": true,
+  "newlyFailing": [
+   {
+    "test": "implementer | N18 · discard does not replace a record it could not read keeps what another tab promoted since this library loaded",
+    "first": "AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]",
+    "assertion": true
+   }
+  ],
+  "newlyPassing": [
+   "review | B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+   "review | B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft"
+  ]
+ }
+]
