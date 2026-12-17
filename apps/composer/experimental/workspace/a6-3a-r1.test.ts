@@ -257,15 +257,17 @@ describe("R-1 · Convert a screen from a stale workspace does not store a block-
       await invariantHolds(p, mine, "Convert a screen");
     });
 
-    it(`${ref} · Build's own flow (convert-run.ts): another tab's discard lands while it prepares, after it read the project again: refused, nothing written`, async () => {
+    it(`${ref} · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written`, async () => {
       const p = copy(projects[ref]);
       const s = await session(p);
       expect(s.plan.outcome).toBe("made");
       const other = await load(p);
       let landed: string | null = null;
       p.base.hooks.onRead = (k) => {
-        // The moment `make` reads the conversions record, after its own fresh read of the project: another tab discards X
-        // (the writer's body runs to its end at once: it awaits nothing), and what that leaves is what make starts from.
+        // The first time `make` reads the conversions record, inside its own fresh read of the project (loadLibrary reads
+        // drafts, versions and block information first): another tab discards X. The fresh library now holds X and its
+        // entry, which storage no longer does, and make goes on preparing (awaits) before it stores. The other tab's
+        // writer runs to its end at once (it awaits nothing), and what that leaves is what make must not write over.
         if (landed !== null || k !== keyOf(p.id, "conversions")) return;
         landed = "";
         void discardDraftVersion(other, p.x, 1, storeOf(p));
