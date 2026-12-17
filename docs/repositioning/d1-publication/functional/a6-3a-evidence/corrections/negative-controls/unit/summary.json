@@ -1,0 +1,1665 @@
+[
+  {
+    "id": "NC1",
+    "group": "original",
+    "what": "gate: an unreadable record blocks nothing (the unknown state is dropped)",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 57,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'",
+        "first": "AssertionError: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-2 (L-5) \u00b7 what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version",
+        "first": "AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > astryx \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > shadcn \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected",
+        "first": "AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved",
+        "first": "AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide",
+        "first": "AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]"
+      }
+    ]
+  },
+  {
+    "id": "NC2",
+    "group": "original",
+    "what": "gate: an unreadable record blocks only what this tab held as promoted",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 57,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'",
+        "first": "AssertionError: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-2 (L-5) \u00b7 what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version",
+        "first": "AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > astryx \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: hotel-results@1: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > shadcn \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: notification-settings@1: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 astryx at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N17 \u00b7 shadcn at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written",
+        "first": "AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: nothing is offered to agents: expected [ { reference: { \u2026(3) }, \u2026(7) } ] to deeply equal []"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected",
+        "first": "AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved",
+        "first": "AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide",
+        "first": "AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]"
+      }
+    ]
+  },
+  {
+    "id": "NC3",
+    "group": "original",
+    "what": "freshness: the gate keeps what the library loaded and never reads the record again",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 38,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'",
+        "first": "AssertionError: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-2 (L-5) \u00b7 what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version",
+        "first": "AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > astryx \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: guide-steps@1: expected [ Array(1) ] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > shadcn \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: guide-steps@1: expected [ Array(1) ] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 astryx at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N19 \u00b7 shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads",
+        "first": "AssertionError: expected [] to deeply equal [ 'notification-settings@1' ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected",
+        "first": "AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again",
+        "first": "AssertionError: approved from a stale library: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved",
+        "first": "AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide",
+        "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+      },
+      {
+        "file": "promotion.test.ts",
+        "test": "approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked",
+        "first": "AssertionError: expected [ Array(1) ] to deeply equal [ StringContaining{\u2026} ]"
+      }
+    ]
+  },
+  {
+    "id": "NC4",
+    "group": "original",
+    "what": "freshness: the record as stored replaces what this tab holds",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 4,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: provenance this library knew is not forgotten because another tab's record no longer lists it",
+        "first": "AssertionError: expected 'this project\u2019s block information chan\u2026' to match /block's/"
+      },
+      {
+        "file": "promotion.test.ts",
+        "test": "approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked",
+        "first": "AssertionError: expected [ \u2026(5) ] to deeply equal [ StringContaining{\u2026} ]"
+      }
+    ]
+  },
+  {
+    "id": "NC5",
+    "group": "original",
+    "what": "approval: the late re-check before the versions write is removed",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'",
+        "first": "AssertionError: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "F \u00b7 the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved",
+        "first": "AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality"
+      }
+    ]
+  },
+  {
+    "id": "NC6",
+    "group": "original",
+    "what": "promote: a record that cannot be read is replaced (taken as empty)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 5,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > a promotion refused over an unreadable record: one reason, one consequence",
+        "first": "AssertionError: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 promote does not replace a record it could not read > invalid JSON: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+        "first": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 promote does not replace a record it could not read > unknown record fields (as a newer build would write): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+        "first": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 promote does not replace a record it could not read > truncated record: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+        "first": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 promote does not replace a record it could not read > storage access unavailable (its read throws): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside",
+        "first": "AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality"
+      }
+    ]
+  },
+  {
+    "id": "NC7",
+    "group": "original",
+    "what": "promote: writes this tab's loaded list, not the record as stored now",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 3,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 promote does not replace a record it could not read > keeps what another tab promoted since this library loaded",
+        "first": "AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', \u2026(2) ]"
+      }
+    ]
+  },
+  {
+    "id": "NC8",
+    "group": "original",
+    "what": "promote: a failed provenance write still makes the draft (kept for this session)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 4,
+    "error_kinds": [
+      "AssertionError",
+      "Error"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-5 \u00b7 persistent storage that becomes inaccessible is not session-only storage > astryx \u00b7 a persistent workspace whose adapter is gone at the promotion: refused, nothing made",
+        "first": "AssertionError: expected 'made auth-form (The new draft is kept\u2026' to match /could not be saved|can\u2019t be saved/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-5 \u00b7 persistent storage that becomes inaccessible is not session-only storage > shadcn \u00b7 a persistent workspace whose adapter is gone at the promotion: refused, nothing made",
+        "first": "AssertionError: expected 'made auth-form (The new draft is kept\u2026' to match /could not be saved|can\u2019t be saved/"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 a failed provenance write leaves nothing that could later be approved without it > the promotion's provenance cannot be written: refused, nothing made, nothing stored",
+        "first": "AssertionError: astryx: reported as made after its provenance write failed: expected true to be false // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 a failed provenance write leaves nothing that could later be approved without it > no sequence after a failed provenance write approves a block-made draft whose block items are unresolved",
+        "first": "Error: this project\u2019s block information changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved"
+      }
+    ]
+  },
+  {
+    "id": "NC9",
+    "group": "original",
+    "what": "discard: a record that cannot be read is replaced (taken as empty)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 5,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > invalid JSON after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+        "first": "AssertionError: astryx: the record is unchanged: expected '{\"schema\":\"composer.experimental.work\u2026' to be '{not json' // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > unknown record fields (as a newer build would write) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+        "first": "AssertionError: astryx: the record is unchanged: expected '{\"schema\":\"composer.experimental.work\u2026' to be '{\"schema\":\"composer.experimental.work\u2026' // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > truncated record after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+        "first": "AssertionError: astryx: the record is unchanged: expected '{\"schema\":\"composer.experimental.work\u2026' to be '{\"schema\":\"composer.experimental.work\u2026' // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > incompatible envelope (version 2) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+        "first": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > storage access unavailable (its read throws) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so",
+        "first": "AssertionError: astryx: the record is unchanged: expected '{\"schema\":\"composer.experimental.work\u2026' to be '{\"schema\":\"composer.experimental.work\u2026' // Object.is equality"
+      }
+    ]
+  },
+  {
+    "id": "NC10",
+    "group": "original",
+    "what": "discard: writes this tab's loaded list, not the record as stored now",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 3,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: discard: the other tab's new entry: expected [ 'guide-steps-2', \u2026(2) ] to include 'auth-form'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: discard: the other tab's new entry: expected [ 'guide-steps-2', \u2026(2) ] to include 'auth-form'"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > keeps what another tab promoted since this library loaded",
+        "first": "AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]"
+      }
+    ]
+  },
+  {
+    "id": "NC11",
+    "group": "original",
+    "what": "discard: provenance is removed even when the draft's removal could not be stored",
+    "file": "authoring.ts",
+    "exit": 0,
+    "tests": 166,
+    "failed": 0,
+    "error_kinds": [],
+    "harness_errors": [],
+    "caught_by": []
+  },
+  {
+    "id": "NC12",
+    "group": "original",
+    "what": "discard: a failed promotions write is not reported",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 1,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > a failed promotions write is reported, never ignored",
+        "first": "AssertionError: expected 'no warning' to match /could not be updated/"
+      }
+    ]
+  },
+  {
+    "id": "C1",
+    "group": "F-1",
+    "what": "reconciliation: conflicting entries are not detected (no conflicts reported)",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 3,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: promote: expected 'made' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: promote: expected 'made' to match /[Rr]eload/"
+      },
+      {
+        "file": "promotion.test.ts",
+        "test": "approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked",
+        "first": "AssertionError: expected [ Array(1) ] to deeply equal [ StringContaining{\u2026} ]"
+      }
+    ]
+  },
+  {
+    "id": "C2",
+    "group": "F-1",
+    "what": "gate: a conflict is not a blocker (the held entry silently wins)",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 1,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "promotion.test.ts",
+        "test": "approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked",
+        "first": "AssertionError: expected [ Array(1) ] to deeply equal [ StringContaining{\u2026} ]"
+      }
+    ]
+  },
+  {
+    "id": "C3",
+    "group": "F-1",
+    "what": "writers: the stored record replaces what this tab holds (held direction dropped)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 10,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload",
+        "first": "AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload",
+        "first": "AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload",
+        "first": "AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: promote: the entry this tab holds: expected [ 'auth-form', 'guide-steps', \u2026(3) ] to include 'records-table'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload",
+        "first": "AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload",
+        "first": "AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload",
+        "first": "AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: promote: the entry this tab holds: expected [ 'auth-form', 'guide-steps', \u2026(3) ] to include 'records-table'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it",
+        "first": "AssertionError: expected 'discarded' to match /not discarded/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it",
+        "first": "AssertionError: expected 'discarded' to match /not discarded/"
+      }
+    ]
+  },
+  {
+    "id": "C4",
+    "group": "F-1",
+    "what": "writers: what this tab holds replaces the stored record (stored direction dropped)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 6,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard",
+        "first": "AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written",
+        "first": "AssertionError: expected 'made auth-form' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written",
+        "first": "AssertionError: expected 'made auth-form' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 promote does not replace a record it could not read > keeps what another tab promoted since this library loaded",
+        "first": "AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', \u2026(2) ]"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18 \u00b7 discard does not replace a record it could not read > keeps what another tab promoted since this library loaded",
+        "first": "AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]"
+      }
+    ]
+  },
+  {
+    "id": "C5",
+    "group": "F-1",
+    "what": "discard: the held entries are not written back before the drafts write",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 4,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx \u00b7 S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload",
+        "first": "AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn \u00b7 S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload",
+        "first": "AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it",
+        "first": "AssertionError: expected 'discarded' to match /not discarded/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it",
+        "first": "AssertionError: expected 'discarded' to match /not discarded/"
+      }
+    ]
+  },
+  {
+    "id": "C6",
+    "group": "F-1",
+    "what": "discard: a failed write-back does not stop the discard",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it",
+        "first": "AssertionError: expected 'discarded' to match /not discarded/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it",
+        "first": "AssertionError: expected 'discarded' to match /not discarded/"
+      }
+    ]
+  },
+  {
+    "id": "C7",
+    "group": "F-1",
+    "what": "discard: conflicting provenance is not refused",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: discard: expected 'discarded' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: discard: expected 'discarded' to match /[Rr]eload/"
+      }
+    ]
+  },
+  {
+    "id": "C8",
+    "group": "F-1",
+    "what": "discard: provenance removed although a definition of its composition is still stored",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 discard keeps the entry while a version of the composition is still stored (another tab finalized it)",
+        "first": "AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 discard keeps the entry while a version of the composition is still stored (another tab finalized it)",
+        "first": "AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'"
+      }
+    ]
+  },
+  {
+    "id": "C9",
+    "group": "F-1",
+    "what": "promote: an entry for the new id that governs a stored composition is overwritten",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written",
+        "first": "AssertionError: expected 'made auth-form' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written",
+        "first": "AssertionError: expected 'made auth-form' to match /[Rr]eload/"
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "group": "F-1",
+    "what": "promote: conflicting provenance is not refused (stale taken as known)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: promote: expected 'made' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored",
+        "first": "AssertionError: promote: expected 'made' to match /[Rr]eload/"
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "group": "L-4",
+    "what": "stale-edit guard disabled in every writer (staleDrafts never refuses)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 4,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/"
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "group": "L-4",
+    "what": "stale-edit guard removed from editDraft only",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 4,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/"
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "group": "L-4",
+    "what": "stale-edit guard removed from createDraft only",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: a new draft: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: a new draft: expected 'stored' to match /[Rr]eload/"
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "group": "L-4",
+    "what": "stale-edit guard removed from approveVersion only",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: an approval: expected 'approved' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: an approval: expected 'approved' to match /[Rr]eload/"
+      }
+    ]
+  },
+  {
+    "id": "C15",
+    "group": "F-5",
+    "what": "a persistent library whose adapter is gone keeps a promotion for the session (candidate rule)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-5 \u00b7 persistent storage that becomes inaccessible is not session-only storage > astryx \u00b7 a persistent workspace whose adapter is gone at the promotion: refused, nothing made",
+        "first": "AssertionError: expected 'made auth-form (The new draft is kept\u2026' to match /could not be saved|can\u2019t be saved/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-5 \u00b7 persistent storage that becomes inaccessible is not session-only storage > shadcn \u00b7 a persistent workspace whose adapter is gone at the promotion: refused, nothing made",
+        "first": "AssertionError: expected 'made auth-form (The new draft is kept\u2026' to match /could not be saved|can\u2019t be saved/"
+      }
+    ]
+  },
+  {
+    "id": "C16",
+    "group": "F-2/L-5",
+    "what": "send gate: missing origin information counts as packaged",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 1,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-2 (L-5) \u00b7 what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version",
+        "first": "AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]"
+      }
+    ]
+  },
+  {
+    "id": "C17",
+    "group": "F-2/L-5",
+    "what": "send gate: a packaged id with different content counts as packaged",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 1,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-2 (L-5) \u00b7 what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version",
+        "first": "AssertionError: a lookalike of a packaged version: expected 0 to be greater than 0"
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "group": "F-6",
+    "what": "approval refusal says 'nothing was approved' again",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 1,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'",
+        "first": "AssertionError: expected 'Not approved: nothing was approved: t\u2026' not to match /nothing was approved/i"
+      }
+    ]
+  },
+  {
+    "id": "C19",
+    "group": "F-6",
+    "what": "promotion refusal over an unreadable record: the duplicated 'so' again",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 1,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > a promotion refused over an unreadable record: one reason, one consequence",
+        "first": "AssertionError: this project\u2019s block information can\u2019t be read, so Composer can\u2019t tell whether this composition was made from a block with items to resolve, so nothing was made: expected [ 'so', 'so' ] to have a length o"
+      }
+    ]
+  },
+  {
+    "id": "C20",
+    "group": "F-6",
+    "what": "Agents: the block-resolution hint follows the unknown-state reason again",
+    "file": "project-agents.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 1,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-6 \u00b7 the refusals say what happened once, plainly > Agents: the unknown-state reason is not followed by the block hint; a block's own items still are",
+        "first": "AssertionError: draft: expected 'In Design: resolve what the block it \u2026' not to match /left open|block it came from|block le\u2026/"
+      }
+    ]
+  },
+  {
+    "id": "M8",
+    "group": "review",
+    "what": "originOf: the own-project rule removed (an own project's versions can read as packaged)",
+    "file": "runtime.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 2,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > astryx \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "M8 \u00b7 an own project's versions are this device's whatever its origin map says (focused regression) > shadcn \u00b7 record unreadable: with the origin map forged to \"packaged\", and emptied, every version is held and the draft is not approved",
+        "first": "AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]"
+      }
+    ]
+  }
+]

@@ -1,0 +1,458 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "/tmp/claude-0/s/168696164418/scratchpad/pw/wrap-composer-local.config.ts",
+      "composer-local-a6-3a.spec.ts",
+      "--trace",
+      "off",
+      "--reporter=json"
+    ],
+    "configFile": "/tmp/claude-0/s/168696164418/scratchpad/pw/wrap-composer-local.config.ts",
+    "rootDir": "/home/user/dspack-studio/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-local",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "composer-local",
+        "name": "composer-local",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-local.spec.ts",
+          "composer-local-agents.spec.ts",
+          "composer-local-d13a.spec.ts",
+          "composer-local-v6d.spec.ts",
+          "composer-local-a6-3a.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-local-a6-3a.spec.ts",
+      "file": "composer-local-a6-3a.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1 · an ordinary finalized device version, record readable: sent and stored, as before",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:32.247Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-9e861262ca55244c0a55",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 161,
+          "column": 1
+        },
+        {
+          "title": "S2 · the same version, record unreadable before the page loads: refused, nothing leaves, the record is kept",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:35.015Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-7af0f37a2f71ca312bbb",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 173,
+          "column": 3
+        },
+        {
+          "title": "S2 · the same version, record unreadable after the page loaded: refused, nothing leaves, the record is kept",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3725,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:38.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-edabc4c8894cd0d4f830",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 173,
+          "column": 3
+        },
+        {
+          "title": "S3 · a finalized block-made version with unresolved block items, record readable: refused, nothing leaves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3709,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:42.459Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-b07ca57a9864813f8c15",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 188,
+          "column": 1
+        },
+        {
+          "title": "S4 · a genuinely packaged Sample version, record unreadable: sent, as the owner accepts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3802,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:46.178Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-5dd2a8b71a1d3eb75dcf",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "S5 · an ordinary draft, record made unreadable while the confirmation is open: refused before it is finalized",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:49.997Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-a451a17aa9e74f3ff528",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 213,
+          "column": 1
+        },
+        {
+          "title": "S6 · the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4137,
+                  "error": {
+                    "message": "Error: nothing leaves\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"carries\": \"hotel-results@6\",\u001b[39m\n\u001b[31m+     \"method\": \"POST\",\u001b[39m\n\u001b[31m+     \"path\": \"candidates\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: nothing leaves\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"carries\": \"hotel-results@6\",\u001b[39m\n\u001b[31m+     \"method\": \"POST\",\u001b[39m\n\u001b[31m+     \"path\": \"candidates\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-local-a6-3a.spec.ts:251:42",
+                    "location": {
+                      "file": "/home/user/dspack-studio/e2e/composer-local-a6-3a.spec.ts",
+                      "column": 42,
+                      "line": 251
+                    },
+                    "snippet": "  249 |   observe(\"S6 unreadable during preparation\", { events, writes, notice: said, runnerHolds: runner.includes(n), status: await text(page, \"version-status\") });\n  250 |   expect(events, \"the record changed after the draft was finalized\").toEqual([\"versions written; record made unreadable\"]);\n> 251 |   expect(sent(writes), \"nothing leaves\").toEqual([]);\n      |                                          ^\n  252 |   expect(runner).not.toContain(n);\n  253 |   expect(said ?? \"\").toMatch(/final on this device.*not sent: .*block information/i);\n  254 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/dspack-studio/e2e/composer-local-a6-3a.spec.ts",
+                        "column": 42,
+                        "line": 251
+                      },
+                      "message": "Error: nothing leaves\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"carries\": \"hotel-results@6\",\u001b[39m\n\u001b[31m+     \"method\": \"POST\",\u001b[39m\n\u001b[31m+     \"path\": \"candidates\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  249 |   observe(\"S6 unreadable during preparation\", { events, writes, notice: said, runnerHolds: runner.includes(n), status: await text(page, \"version-status\") });\n  250 |   expect(events, \"the record changed after the draft was finalized\").toEqual([\"versions written; record made unreadable\"]);\n> 251 |   expect(sent(writes), \"nothing leaves\").toEqual([]);\n      |                                          ^\n  252 |   expect(runner).not.toContain(n);\n  253 |   expect(said ?? \"\").toMatch(/final on this device.*not sent: .*block information/i);\n  254 | });\n    at /home/user/dspack-studio/e2e/composer-local-a6-3a.spec.ts:251:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:54.103Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-local/composer-local-a6-3a-S6-·--ebd4f-he-late-gate-nothing-leaves-composer-local/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/dspack-studio/e2e/composer-local-a6-3a.spec.ts",
+                    "column": 42,
+                    "line": 251
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-88d1e71ae631f9cd747e",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 234,
+          "column": 1
+        },
+        {
+          "title": "S7 · Send as the next number from a finalized version, record unreadable: refused before a new draft is made",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3795,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:35:58.723Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-a95778291f4b102cbf85",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 256,
+          "column": 1
+        },
+        {
+          "title": "S8 · a block-made draft with an unresolved block item, record readable: Send is not offered, nothing leaves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3529,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:36:02.671Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-5a18414c42b6a61dbcc9",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 273,
+          "column": 1
+        },
+        {
+          "title": "recorded · the record made unreadable as the request leaves the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-local",
+              "projectName": "composer-local",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3635,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:36:06.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07e21e6f8e0ced95a966-4a5eeaa067f7bae73d39",
+          "file": "composer-local-a6-3a.spec.ts",
+          "line": 289,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T20:35:28.897Z",
+    "duration": 41079.885,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,31 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+stderr | experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stdout | experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts > residual L-4 class (astryx) > New composition (createComposition)
+{"writer":"New composition (createComposition)","ok":true,"xStoredAgain":true,"xHasEntry":false,"gateAfterReload":"NOT HELD"}
+
+stdout | experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts > residual L-4 class (astryx) > Convert a screen (storeConversion)
+{"writer":"Convert a screen (storeConversion)","ok":true,"xStoredAgain":true,"xHasEntry":false,"gateAfterReload":"NOT HELD"}
+
+stdout | experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts > residual L-4 class (astryx) > control: an edit (editDraft, corrected)
+{"writer":"control: an edit (editDraft, corrected)","ok":false,"reason":"this project’s block information changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved","xStoredAgain":false,"xHasEntry":false,"gateAfterReload":"X not stored"}
+
+stdout | experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts > residual L-4 class (shadcn) > New composition (createComposition)
+{"writer":"New composition (createComposition)","ok":true,"xStoredAgain":true,"xHasEntry":false,"gateAfterReload":"NOT HELD"}
+
+stdout | experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts > residual L-4 class (shadcn) > Convert a screen (storeConversion)
+{"writer":"Convert a screen (storeConversion)","ok":true,"xStoredAgain":true,"xHasEntry":false,"gateAfterReload":"NOT HELD"}
+
+stdout | experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts > residual L-4 class (shadcn) > control: an edit (editDraft, corrected)
+{"writer":"control: an edit (editDraft, corrected)","ok":false,"reason":"this project’s block information changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved","xStoredAgain":false,"xHasEntry":false,"gateAfterReload":"X not stored"}
+
+ ✓ experimental/workspace/a6-3a-residual-drafts-writers.probe.test.ts (6 tests) 257ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  20:32:47
+   Duration  2.36s (transform 924ms, setup 0ms, collect 1.85s, tests 257ms, environment 0ms, prepare 57ms)
+

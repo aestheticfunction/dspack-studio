@@ -399,3 +399,58 @@ original evidence is preserved; the missing log is not fabricated, the historica
 The pre-Pilot A reliability checkpoint stays at **six** items. The Overview ratio of 1.714 stays recorded as an
 excursion, not a hard-limit failure. Every earlier exclusion, finding, deferral, performance watch and accessibility
 obligation stands. What A6.3a did is in [A6.3a.md](A6.3a.md).
+
+## 12. The A6.3a review and the owner's dispositions: bounded safety corrections
+
+The independent review of the A6.3a candidate ([REVIEW.md](../a6-3a-review/REVIEW.md), `7b080a284d01dc01ef00dfd345e9cb133afa0cd6`
+on `claude/charming-fermi-mf1g80`, of candidate `c12c789a02474a1e30b0803867c7ad157539a92b`, pull request 195) returned
+**TARGETED REVISIONS REQUIRED**. The product owner accepted that verdict. The independently accepted portions of A6.3a
+stay accepted; the original architecture is not reopened and unrelated implementation is not repeated. The review is
+preserved **unedited** (69 tracked files, 68 valid checksums, tree equal to `7b080a2`'s), with every architecture
+record and earlier review.
+
+| | |
+|---|---|
+| Authorized | **F-1 to F-6**, with the qualifications below, and a **narrow extension for L-4** (stale-edit provenance loss) |
+| Additional file | `experimental/workspace/project-agents.ts`, **for the Agents hint of F-6 only** |
+| Not authorized | A6.3b. A server-side promotion policy, runner redesign, publication-protocol change, historical authority repair or retroactive unpublication. A cross-store transactional redesign. Automatic repair, a migration, a new storage subsystem, restoration metadata, a repair interface or a governance destination. Discovery changes. Any merge, deployment, activation of experimental functionality, hosted AI, authority provisioning or package publication |
+
+### 12.1 The dispositions
+
+| | Finding | The owner's disposition and qualifications |
+|---|---|---|
+| **F-1** | A stale tab's promote or discard drops provenance it holds | **Accepted; correction authorized.** Both writers preserve valid stored entries added since the workspace loaded and applicable entries the workspace holds that the stored list lacks, by one reconciliation mechanism shared with the gate: the union, then the operation's own addition or removal. Neither writer silently discards applicable provenance while persisting composition content it still holds. Qualifications: conflicting entries whose meaning cannot be established are **not** silently chosen between; provenance is not removed while any corresponding authored definition remains stored; the protections against unreadable records and a failed draft removal stay; no claim to resolve general last-writer-wins concurrency; no automatic repair or migration. Reproduced failing first on both design systems; gate behavior verified in the current workspace and after a reload; the existing controls for entries added by another workspace kept |
+| **L-4** (narrow extension) | An ordinary edit in a stale tab stores again a draft another tab discarded, without its entry | **Not deferred to A6.3b.** The smallest safe correction within `authoring.ts` that prevents an ordinary edit from persisting a known promoted composition without its applicable provenance: preferably a truthful stale-state refusal with reload guidance, not a synchronization mechanism. The designer's stored content and provenance are preserved. Failing-first coverage includes the receiving workspace after a reload. Unrelated stale-draft editing, project-list coordination and multi-tab conflicts are not solved. If the invariant cannot be met within a narrow authoring correction, the architectural decision returns to the owner |
+| **F-2** | Connected Send transmits a finalized device version the local gate refuses | **Narrow client-side correction in `library.tsx` authorized.** The existing promotion gate is evaluated for the actual final definition before `connection.send`, for both unknown promotion state and known provenance with unresolved obligations; revalidated after asynchronous preparation, immediately before the outgoing send; refused early enough, where appropriate, to avoid creating or finalizing an unnecessary version; presented with the existing connected refusal. Verified in the local-only connected workflow with the outgoing transport observed: a refused operation does not transmit its definition. Valid connected behavior and the genuinely packaged Sample exemption are preserved. **Connected origin (L-5):** F-2 must not be bypassable through versions adopted from the authority without an origin entry; missing origin information is not evidence that a version is genuinely packaged. A minimal client-side origin distinction, if necessary, is documented with its exact scope and impact; one that would modify the connected adoption architecture returns to the owner. No claim that the client can prevent a storage change after a request has been transmitted |
+| **F-3** | `approveProtocolNow` has no late gate before `authority.update` | **Authorized:** one more gate evaluation immediately before the consequential authority update, keeping the original evaluation and the protocol-specific approval rules. The asynchronous-boundary finding reproduced independently. No claim of transactional isolation between browser storage and authority persistence. Recorded approvals and withdrawals untouched |
+| **F-4** | A discard that removes the project's only composition shows no notice | **Authorized:** the existing discard outcome notice is shown, and the outcome announced, when the only composition is removed; the absence of a selected definition does not hide it. No new notification system |
+| **F-5** | A promotion made while the storage adapter is missing in a persistent workspace loses its provenance | **Authorized.** Genuine session-only behavior is accepted; a previously persistent workspace is **not** converted into an unrestricted session-only one. A workspace loaded without persistent storage is distinguished from a persistent workspace whose adapter becomes inaccessible; in the latter, a promotion whose provenance cannot be saved is refused, and no later edit or reload exposes the composition without it. The existing loaded-library storage information is used; no new storage subsystem or restoration metadata |
+| **F-6** | Copy | **Authorized:** remove the duplicated "so"; remove "Not approved: nothing was approved"; correct the capital after the protocol-approval refusal's colon; correct the block-resolution hint in `project-agents.ts`. An unknown state does not imply that a composition was promoted or that resolving block actions repairs an unreadable record; suspended eligibility stays distinct from withdrawn approval. No repair interface, governance destination or unrelated redesign |
+
+### 12.2 Retained limitations
+
+| | Limitation | Disposition |
+|---|---|---|
+| L-1 | A writer landing after `approveVersion`'s late gate | Retained: the transaction limitation. No cross-store transactional redesign |
+| **L-2** | `authorizeReference` and `resolve` decide once per call | Recorded as a **required, separately authorized pre-Pilot authorization-safety obligation** for in-flight reference authorization and resolution, including the existing before/after host-rendering precedent in `session.ts`. **Not** an authorized reliability implementation, and no discovery change in this correction |
+| L-3 | The generic writer's internal read; an unavailable read treated as writable | Retained and documented; no stronger conditional-write guarantee is claimed than the implementation provides |
+| L-4 | Stale-edit provenance loss | Corrected **only** in the narrow case of 12.1 |
+| L-5 | Adopted versions without an origin entry | Verified as part of F-2; broader adoption changes need a separate decision |
+| L-6 | Accessibility observations (notification announcement, focus recovery) | Retained under A8 |
+| M8 | The defence-in-depth origin mutation the candidate's tests missed | A focused regression assertion; the accepted packaged exemption is not changed |
+
+### 12.3 Acceptance and stop
+
+Failing-first tests for every behavioral correction; the review's reproduced findings used as evidence, not as a
+substitute for acceptance; both A2UI versions and both packaged design systems where applicable; bounded mutation or
+fault-injection controls for the new protections; every original test and its meaningful assertions preserved, and no
+test weakened because it exposes another defect, with newly discovered issues disclosed and material blockers
+distinguished from inherited limitations. The regression, isolation and CI baselines of 11.2 apply, with the connected
+correction exercised against the real local-only artifact and runner in an isolated synthetic environment, and
+outgoing-request evidence recorded without credentials or unrelated data. Hosted-AI-off is **skipped** on the pull
+request, not passed. Production is unchanged.
+
+The seven A6.3b reconciliation checkpoints, the six pre-Pilot reliability observations, and the mandatory registry and
+save-qualification rules are preserved; L-2 is recorded separately from them (12.2). The corrected candidate is pushed
+to draft pull request 195 and stops at the **targeted independent review checkpoint**, which covers these corrections
+and their immediate regression boundary only. What was done is in [A6.3a.md](A6.3a.md), section 18.

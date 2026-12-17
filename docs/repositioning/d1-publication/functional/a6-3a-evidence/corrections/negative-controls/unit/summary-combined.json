@@ -1,0 +1,32 @@
+[
+  {
+    "id": "NC11+C8",
+    "group": "overlap",
+    "what": "discard: provenance removed with the draft's removal unstored AND with a definition still stored (both guards removed)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 166,
+    "failed": 3,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx \u00b7 discard keeps the entry while a version of the composition is still stored (another tab finalized it)",
+        "first": "AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "F-1 \u00b7 provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn \u00b7 discard keeps the entry while a version of the composition is still stored (another tab finalized it)",
+        "first": "AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'"
+      },
+      {
+        "file": "a6-3a-promotion-safety.test.ts",
+        "test": "N18+ \u00b7 no partial mutation, and what a session without device storage keeps > a discard whose draft removal cannot be stored keeps the provenance: after a reload the draft is back, still blocked, and cannot be approved",
+        "first": "AssertionError: astryx: its provenance was removed while its draft stayed stored: expected '{\"schema\":\"composer.experimental.work\u2026' to be '{\"schema\":\"composer.experimental.work\u2026' // Object.is equality"
+      }
+    ]
+  }
+]

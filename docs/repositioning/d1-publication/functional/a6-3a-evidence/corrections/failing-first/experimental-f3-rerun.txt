@@ -1,0 +1,90 @@
+
+Running 4 tests using 2 workers
+
+  ✘  2 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (2.8s)
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (3.0s)
+  ✘  3 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (3.1s)
+  ✘  4 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (2.8s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: nothing was recorded
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "device"
+
+      133 |       expect(damageAt, "the record was made unreadable during the approval").toBeGreaterThan(0);
+      134 |       expect(events.slice(0, damageAt), "the eligibility evaluation read the record before it changed").toContain("record read");
+    > 135 |       expect(during.approvalLine, "nothing was recorded").not.toBe("device");
+          |                                                               ^
+      136 |       expect(during.standing).toBe("not-here");
+      137 |       expect(said ?? "").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(".", "\\.")}: this project’s block information can’t be read`));
+      138 |       // Readable again: the existing rules approve it.
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:135:63
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-e8057-s-recorded-nothing-recorded-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: nothing was recorded
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "device"
+
+      133 |       expect(damageAt, "the record was made unreadable during the approval").toBeGreaterThan(0);
+      134 |       expect(events.slice(0, damageAt), "the eligibility evaluation read the record before it changed").toContain("record read");
+    > 135 |       expect(during.approvalLine, "nothing was recorded").not.toBe("device");
+          |                                                               ^
+      136 |       expect(during.standing).toBe("not-here");
+      137 |       expect(said ?? "").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(".", "\\.")}: this project’s block information can’t be read`));
+      138 |       // Readable again: the existing rules approve it.
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:135:63
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-06ddc-s-recorded-nothing-recorded-composer-experimental/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: nothing was recorded
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "device"
+
+      133 |       expect(damageAt, "the record was made unreadable during the approval").toBeGreaterThan(0);
+      134 |       expect(events.slice(0, damageAt), "the eligibility evaluation read the record before it changed").toContain("record read");
+    > 135 |       expect(during.approvalLine, "nothing was recorded").not.toBe("device");
+          |                                                               ^
+      136 |       expect(during.standing).toBe("not-here");
+      137 |       expect(said ?? "").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(".", "\\.")}: this project’s block information can’t be read`));
+      138 |       // Readable again: the existing rules approve it.
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:135:63
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-e8057-s-recorded-nothing-recorded-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: nothing was recorded
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "device"
+
+      133 |       expect(damageAt, "the record was made unreadable during the approval").toBeGreaterThan(0);
+      134 |       expect(events.slice(0, damageAt), "the eligibility evaluation read the record before it changed").toContain("record read");
+    > 135 |       expect(during.approvalLine, "nothing was recorded").not.toBe("device");
+          |                                                               ^
+      136 |       expect(during.standing).toBe("not-here");
+      137 |       expect(said ?? "").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(".", "\\.")}: this project’s block information can’t be read`));
+      138 |       // Readable again: the existing rules approve it.
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:135:63
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-06ddc-s-recorded-nothing-recorded-composer-experimental-a2ui-1-0/error-context.md
+
+  4 failed
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 

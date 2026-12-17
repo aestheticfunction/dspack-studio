@@ -1,0 +1,50 @@
+B1  [F-2]  Send: the early gate removed (the late gate stays)
+     local artifact, composer-local-a6-3a.spec.ts: 1 fail, 9 pass (exit 1)
+       - S7 · Send as the next number from a finalized version, record unreadable: refused before a new draft is made [composer-local]
+           Error: expect(received).toMatch(expected)
+B2  [F-2]  Send: the late gate removed (the early gate stays)
+     local artifact, composer-local-a6-3a.spec.ts: 1 fail, 9 pass (exit 1)
+       - S6 · the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves [composer-local]
+           Error: nothing leaves
+B3  [F-2]  Send: both gates removed (the candidate's Send)
+     local artifact, composer-local-a6-3a.spec.ts: 5 fail, 5 pass (exit 1)
+       - S2 · the same version, record unreadable before the page loads: refused, nothing leaves, the record is kept [composer-local]
+           Error: nothing leaves while promotion state is unknown
+       - S2 · the same version, record unreadable after the page loaded: refused, nothing leaves, the record is kept [composer-local]
+           Error: nothing leaves while promotion state is unknown
+       - S3 · a finalized block-made version with unresolved block items, record readable: refused, nothing leaves [composer-local]
+           Error: no definition with unresolved block items leaves
+       - S6 · the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves [composer-local]
+           Error: nothing leaves
+       - S7 · Send as the next number from a finalized version, record unreadable: refused before a new draft is made [composer-local]
+           Error: expect(received).toMatch(expected)
+B4  [F-3]  A2UI-version approval: the late gate before authority.update removed
+     experimental artifact, composer-a6-3a-corrections.spec.ts: 4 fail, 10 pass (exit 1)
+       - A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: nothing was recorded
+       - A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: nothing was recorded
+       - A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: nothing was recorded
+       - A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: nothing was recorded
+B5  [F-6]  A2UI-version approval: the refusal keeps the capital after its colon
+     experimental artifact, composer-a6-3a-corrections.spec.ts: 4 fail, 10 pass (exit 1)
+       - A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: expect(received).toMatch(expected)
+       - A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: expect(received).toMatch(expected)
+       - A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: expect(received).toMatch(expected)
+       - A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothin
+           Error: expect(received).toMatch(expected)
+B6  [F-4]  the empty project's outcome notice removed (gallery)
+     experimental artifact, composer-a6-3a-corrections.spec.ts: 4 fail, 10 pass (exit 1)
+       - A6.3a corrections (astryx) > F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental]
+           Error: the discard's outcome, with no composition left
+       - A6.3a corrections (astryx) > F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental-
+           Error: the discard's outcome, with no composition left
+       - A6.3a corrections (shadcn) > F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental]
+           Error: the discard's outcome, with no composition left
+       - A6.3a corrections (shadcn) > F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental-
+           Error: the discard's outcome, with no composition left

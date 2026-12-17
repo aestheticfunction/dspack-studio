@@ -1,0 +1,376 @@
+
+Running 14 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (32.9s)
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (32.9s)
+  ✘   3 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced (7.9s)
+  ✘   5 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.7s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced (8.0s)
+  ✘   7 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.7s)
+  ✘   6 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (33.2s)
+  ✘   9 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced (8.0s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (33.3s)
+  ✘  10 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.9s)
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced (7.9s)
+  ✘  13 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.8s)
+  ✘  12 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made (32.0s)
+  ✘  14 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made (32.1s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('authoring-notice')
+    Expected: visible
+    Received: hidden
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">Approved on this device for A2UI 0.9.1: v1. Its a…</p>
+           - unexpected value "hidden"
+
+
+      122 |       await page.getByTestId("approve-confirm-button").click();
+      123 |       await expect(page.getByTestId("approve-confirm")).toBeHidden();
+    > 124 |       await expect(page.getByTestId("authoring-notice")).toBeVisible({ timeout: 30_000 });
+          |                                                          ^
+      125 |       const events = await page.evaluate(() => {
+      126 |         const z = (window as unknown as { __a63c: { watch: string | null; events: string[] } }).__a63c;
+      127 |         z.watch = null;
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:124:58
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-e8057-s-recorded-nothing-recorded-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+
+    Error: the discard's outcome, with no composition left
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard's outcome, with no composition left with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      158 |       await expect(page.getByText("No compositions yet")).toBeVisible();
+      159 |       const notice = page.getByTestId("authoring-notice");
+    > 160 |       await expect(notice, "the discard's outcome, with no composition left").toBeVisible();
+          |                                                                               ^
+      161 |       await expect(notice).toContainText("block information");
+      162 |       await expect(notice).toContainText("left as it is");
+      163 |       await expect.poll(async () => (await announced(page)).join(" | "), { timeout: 10_000 }).toMatch(/discarded.*block information/);
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:160:79
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-1d526-come-is-shown-and-announced-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /left open/
+    Received string:      "In a new draft: resolve what the block left open. A finalized version is not changed. | In Checks: approve it for this A2UI version."
+
+      177 |       await expect(excluded.locator('[data-kind="promotion"]')).toContainText("block information");
+      178 |       const paths = (await excluded.getByTestId("agents-reason-path").allInnerTexts()).join(" | ");
+    > 179 |       expect(paths).not.toMatch(/left open/);
+          |                         ^
+      180 |       expect(paths).toMatch(/[Rr]eload/);
+      181 |     });
+      182 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:179:25
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-633d2-te-and-how-to-read-it-again-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('authoring-notice')
+    Expected: visible
+    Received: hidden
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">Approved on this device for A2UI 0.9.1: v1. Its a…</p>
+           - unexpected value "hidden"
+
+
+      122 |       await page.getByTestId("approve-confirm-button").click();
+      123 |       await expect(page.getByTestId("approve-confirm")).toBeHidden();
+    > 124 |       await expect(page.getByTestId("authoring-notice")).toBeVisible({ timeout: 30_000 });
+          |                                                          ^
+      125 |       const events = await page.evaluate(() => {
+      126 |         const z = (window as unknown as { __a63c: { watch: string | null; events: string[] } }).__a63c;
+      127 |         z.watch = null;
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:124:58
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-06ddc-s-recorded-nothing-recorded-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+
+    Error: the discard's outcome, with no composition left
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard's outcome, with no composition left with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      158 |       await expect(page.getByText("No compositions yet")).toBeVisible();
+      159 |       const notice = page.getByTestId("authoring-notice");
+    > 160 |       await expect(notice, "the discard's outcome, with no composition left").toBeVisible();
+          |                                                                               ^
+      161 |       await expect(notice).toContainText("block information");
+      162 |       await expect(notice).toContainText("left as it is");
+      163 |       await expect.poll(async () => (await announced(page)).join(" | "), { timeout: 10_000 }).toMatch(/discarded.*block information/);
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:160:79
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-c1f99-come-is-shown-and-announced-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /left open/
+    Received string:      "In a new draft: resolve what the block left open. A finalized version is not changed. | In Checks: approve it for this A2UI version."
+
+      177 |       await expect(excluded.locator('[data-kind="promotion"]')).toContainText("block information");
+      178 |       const paths = (await excluded.getByTestId("agents-reason-path").allInnerTexts()).join(" | ");
+    > 179 |       expect(paths).not.toMatch(/left open/);
+          |                         ^
+      180 |       expect(paths).toMatch(/[Rr]eload/);
+      181 |     });
+      182 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:179:25
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-98d71-te-and-how-to-read-it-again-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made 
+
+    Error: the refusal is said
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('alert').filter({ hasText: /block information/ }).first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - the refusal is said with timeout 30000ms
+      - waiting for getByRole('alert').filter({ hasText: /block information/ }).first()
+
+
+      208 |   await page.getByTestId("promote-confirm-button").click();
+      209 |   const alert = page.getByRole("alert").filter({ hasText: /block information/ });
+    > 210 |   await expect(alert.first(), "the refusal is said").toBeVisible({ timeout: 30_000 });
+          |                                                      ^
+      211 |   await expect(alert.first()).toContainText(/could not be saved|can’t be saved/);
+      212 |   await page.evaluate(() => void ((window as unknown as { __a63cGone: boolean }).__a63cGone = false));
+      213 |   expect({ entries: await entries(), drafts: await drafts() }, "nothing stored changed").toEqual(before);
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:210:54
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-8ec61-motion-refused-nothing-made-composer-experimental/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('authoring-notice')
+    Expected: visible
+    Received: hidden
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">Approved on this device for A2UI 1.0: v1. Its app…</p>
+           - unexpected value "hidden"
+
+
+      122 |       await page.getByTestId("approve-confirm-button").click();
+      123 |       await expect(page.getByTestId("approve-confirm")).toBeHidden();
+    > 124 |       await expect(page.getByTestId("authoring-notice")).toBeVisible({ timeout: 30_000 });
+          |                                                          ^
+      125 |       const events = await page.evaluate(() => {
+      126 |         const z = (window as unknown as { __a63c: { watch: string | null; events: string[] } }).__a63c;
+      127 |         z.watch = null;
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:124:58
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-e8057-s-recorded-nothing-recorded-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+
+    Error: the discard's outcome, with no composition left
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard's outcome, with no composition left with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      158 |       await expect(page.getByText("No compositions yet")).toBeVisible();
+      159 |       const notice = page.getByTestId("authoring-notice");
+    > 160 |       await expect(notice, "the discard's outcome, with no composition left").toBeVisible();
+          |                                                                               ^
+      161 |       await expect(notice).toContainText("block information");
+      162 |       await expect(notice).toContainText("left as it is");
+      163 |       await expect.poll(async () => (await announced(page)).join(" | "), { timeout: 10_000 }).toMatch(/discarded.*block information/);
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:160:79
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-1d526-come-is-shown-and-announced-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /left open/
+    Received string:      "In a new draft: resolve what the block left open. A finalized version is not changed. | In Checks: approve it for this A2UI version."
+
+      177 |       await expect(excluded.locator('[data-kind="promotion"]')).toContainText("block information");
+      178 |       const paths = (await excluded.getByTestId("agents-reason-path").allInnerTexts()).join(" | ");
+    > 179 |       expect(paths).not.toMatch(/left open/);
+          |                         ^
+      180 |       expect(paths).toMatch(/[Rr]eload/);
+      181 |     });
+      182 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:179:25
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-633d2-te-and-how-to-read-it-again-composer-experimental-a2ui-1-0/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('authoring-notice')
+    Expected: visible
+    Received: hidden
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('authoring-notice')
+        63 × locator resolved to <p role="status" data-testid="authoring-notice" class="cl-notice cl-notice--ok">Approved on this device for A2UI 1.0: v1. Its app…</p>
+           - unexpected value "hidden"
+
+
+      122 |       await page.getByTestId("approve-confirm-button").click();
+      123 |       await expect(page.getByTestId("approve-confirm")).toBeHidden();
+    > 124 |       await expect(page.getByTestId("authoring-notice")).toBeVisible({ timeout: 30_000 });
+          |                                                          ^
+      125 |       const events = await page.evaluate(() => {
+      126 |         const z = (window as unknown as { __a63c: { watch: string | null; events: string[] } }).__a63c;
+      127 |         z.watch = null;
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:124:58
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-06ddc-s-recorded-nothing-recorded-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+
+    Error: the discard's outcome, with no composition left
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard's outcome, with no composition left with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      158 |       await expect(page.getByText("No compositions yet")).toBeVisible();
+      159 |       const notice = page.getByTestId("authoring-notice");
+    > 160 |       await expect(notice, "the discard's outcome, with no composition left").toBeVisible();
+          |                                                                               ^
+      161 |       await expect(notice).toContainText("block information");
+      162 |       await expect(notice).toContainText("left as it is");
+      163 |       await expect.poll(async () => (await announced(page)).join(" | "), { timeout: 10_000 }).toMatch(/discarded.*block information/);
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:160:79
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-c1f99-come-is-shown-and-announced-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /left open/
+    Received string:      "In a new draft: resolve what the block left open. A finalized version is not changed. | In Checks: approve it for this A2UI version."
+
+      177 |       await expect(excluded.locator('[data-kind="promotion"]')).toContainText("block information");
+      178 |       const paths = (await excluded.getByTestId("agents-reason-path").allInnerTexts()).join(" | ");
+    > 179 |       expect(paths).not.toMatch(/left open/);
+          |                         ^
+      180 |       expect(paths).toMatch(/[Rr]eload/);
+      181 |     });
+      182 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:179:25
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-98d71-te-and-how-to-read-it-again-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made 
+
+    Error: the refusal is said
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('alert').filter({ hasText: /block information/ }).first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - the refusal is said with timeout 30000ms
+      - waiting for getByRole('alert').filter({ hasText: /block information/ }).first()
+
+
+      208 |   await page.getByTestId("promote-confirm-button").click();
+      209 |   const alert = page.getByRole("alert").filter({ hasText: /block information/ });
+    > 210 |   await expect(alert.first(), "the refusal is said").toBeVisible({ timeout: 30_000 });
+          |                                                      ^
+      211 |   await expect(alert.first()).toContainText(/could not be saved|can’t be saved/);
+      212 |   await page.evaluate(() => void ((window as unknown as { __a63cGone: boolean }).__a63cGone = false));
+      213 |   expect({ entries: await entries(), drafts: await drafts() }, "nothing stored changed").toEqual(before);
+        at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:210:54
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-8ec61-motion-refused-nothing-made-composer-experimental-a2ui-1-0/error-context.md
+
+  14 failed
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+    [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made 
