@@ -13,6 +13,7 @@ import { addProjectEntry } from "../../app/project-registry";
 import { receivingEnv } from "../portability/env";
 import type { Locks } from "../portability/locks";
 import { restoreCopy } from "../portability/restore";
+import { itemHash } from "../portability/hash";
 import { clone, fileWith, readJson, textOf } from "../portability/test-world";
 import { approveVersion, discardDraftVersion, promoteBlockDraft } from "./authoring";
 import { scopedStore } from "./context";
@@ -48,8 +49,10 @@ afterEach(() => {
   delete (globalThis as { window?: unknown }).window;
 });
 
-async function restored() {
-  const text = textOf(fileWith("shadcn", clone(readJson("../portability/fixtures/shadcn.compositions-section.json"))));
+async function restored(edit?: (section: Record<string, any>) => Promise<void>) {
+  const section = clone(readJson("../portability/fixtures/shadcn.compositions-section.json")) as Record<string, any>;
+  if (edit) await edit(section);
+  const text = textOf(fileWith("shadcn", section));
   const o = await restoreCopy(text, { base, locks, plan: receivingEnv(), now: () => new Date("2026-12-18T12:00:00.000Z"), newId: () => "restored-rd5", wait: async () => {}, add: addProjectEntry, provenance: async () => ({}), digest: async () => "0".repeat(64) });
   if (o.kind !== "restored") throw new Error(JSON.stringify(o));
   const ctx = { kind: "project" as const, id: o.id, name: o.name, referenceId: "shadcn" as const };
@@ -132,5 +135,31 @@ describe("A6.3b RD-5, negative controls: a genuinely absent record is unchanged 
     const loaded = await loadLibrary(p.store, { binding: p.binding });
     expect(await promotionBlockers(loaded, loaded.library.get("delete-account", 3)!)).toEqual([]);
     expect(writeRecord("promotions", readRecord("promotions", p.store).value, p.store).ok).toBe(true);
+  });
+});
+
+describe("A6.3b R13: a promoted draft whose block this build lacks stays closed in the restored project", () => {
+  it("the copy names a block this build does not bundle: the draft restores, and its gate holds it", async () => {
+    const p = await restored(async (section) => {
+      const item = section.items.find((i: { composition: string }) => i.composition === "guide-steps");
+      item.promotedFrom = { ...item.promotedFrom, block: "retired-steps" };
+      delete item.itemHash;
+      item.itemHash = await itemHash(item);
+    });
+    const loaded = await loadLibrary(p.store, { binding: p.binding });
+    const promoted = loaded.library.get("guide-steps", 1)!;
+    expect(promoted, "the draft arrived").toBeTruthy();
+    const blockers = await promotionBlockers(loaded, promoted);
+    expect(blockers.length, "held by its gate").toBeGreaterThan(0);
+    expect(blockers).toContain("The block it was promoted from (retired-steps v1) is not available, so its actions cannot be checked.");
+    // Control: the same copy with the block this build has. Held too (by the items it must resolve), but not for
+    // a missing block: the reason above is the missing block's.
+    base = memory();
+    (globalThis as { window?: unknown }).window = { localStorage: base };
+    const control = await restored();
+    const loadedControl = await loadLibrary(control.store, { binding: control.binding });
+    const held = await promotionBlockers(loadedControl, loadedControl.library.get("guide-steps", 1)!);
+    expect(held.length).toBeGreaterThan(0);
+    expect(held.join(" ")).not.toContain("is not available");
   });
 });
