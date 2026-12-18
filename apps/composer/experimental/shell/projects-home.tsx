@@ -289,7 +289,15 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
             </p>
             {failure.next && <p className="ph__next">{failure.next}</p>}
           </div>
-          <button className="sh-btn sh-btn--quiet" onClick={() => setFailure(null)} data-testid="import-error-dismiss">
+          <button
+            className="sh-btn sh-btn--quiet"
+            onClick={() => {
+              setFailure(null);
+              // The button goes with the message: focus returns to Restore a copy…, where it came from.
+              focusLater(() => restoreRef.current, { frames: 1 });
+            }}
+            data-testid="import-error-dismiss"
+          >
             {RESTORE.dismiss}
           </button>
         </div>

@@ -19,32 +19,17 @@
  */
 import type { Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { newProject, start } from "./v5";
-import { PROJECTS_KEY, WORKSPACE, asUpload, closeArrived, download, local, openSave, restoreThroughChooser, seedProject, toProjects } from "./a6-3b";
+import { PROJECTS_KEY, UUID, WORKSPACE, asUpload, closeArrived, listedIds, local, newIds, restoreThroughChooser, seededCopy, storedKeys, toProjects } from "./a6-3b";
 
-type Json = Record<string, any>;
 const NAME = "Pilot copy";
 const FULL = "“Pilot copy” was not restored: this browser’s storage for Composer is full. Nothing was added to your projects, and what had been copied was removed.";
 const OTHER = "“Pilot copy” was not restored: Composer could not keep part of it in this browser. Nothing was added to your projects, and what had been copied was removed.";
 const LEFTOVER = "“Pilot copy” was not restored: this browser’s storage for Composer is full. Nothing was added to your projects. Part of what had been copied could not be removed yet; Composer will remove it when it next can.";
 const NOT_FINISHED = "A restore of “Pilot copy” did not finish. Everything in the file was copied to this browser, but the project was not added to your list.";
-const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
 
-/** A copy of a seeded shadcn/ui project, saved through the real dialog; the page is left on Projects. */
-async function copy(page: Page): Promise<string> {
-  await start(page, { blocks: true });
-  const id = await newProject(page, NAME, "shadcn");
-  await seedProject(page, "shadcn", id);
-  await toProjects(page);
-  await openSave(page, { card: id });
-  const { text } = await download(page);
-  return text;
-}
-
-const keys = async (page: Page) => Object.keys(await local(page)).sort();
-const listed = async (page: Page) => (JSON.parse((await local(page))[PROJECTS_KEY] ?? "[]") as Array<{ id: string; name: string }>).map((p) => p.id);
-/** The ids a set of keys names that another set does not. */
-const newIds = (before: string[], after: string[]) => [...new Set(after.filter((k) => !before.includes(k)).map((k) => k.match(UUID)?.[0]).filter(Boolean) as string[])];
+const copy = async (page: Page) => (await seededCopy(page, NAME)).text;
+const keys = storedKeys;
+const listed = listedIds;
 
 /** Patch this page's localStorage methods; the patch is removed by `unpatch`. */
 async function patch(page: Page, kind: "fail-set" | "fail-remove" | "unreadable-after-add" | "drop-after-add", pattern: string, error = "QuotaExceededError") {
@@ -412,4 +397,3 @@ test.describe("A6.3b RD-2: a browser without Web Locks", () => {
   });
 });
 
-void ({} as Json);

@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { expect, type Browser, type Page, type TestInfo } from "@playwright/test";
+import { newProject, start } from "./v5";
 
 export const PROJECTS_KEY = "composer.projects.v1";
 export const WORKSPACE = "composer.experimental.workspace.";
@@ -157,3 +158,22 @@ export async function freshPage(browser: Browser, info: TestInfo) {
 
 /** Every IndexedDB database's name. */
 export const databases = (page: Page) => page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name ?? "").sort());
+
+/** A copy of a seeded project, saved through the real Save a copy dialog from its card; the page is left on Projects. */
+export async function seededCopy(page: Page, name: string, ref: Ref = "shadcn", started = false): Promise<{ id: string; text: string }> {
+  if (!started) await start(page, { blocks: true });
+  const id = await newProject(page, name, ref);
+  await seedProject(page, ref, id);
+  await toProjects(page);
+  await openSave(page, { card: id });
+  const { text } = await download(page);
+  return { id, text };
+}
+
+export const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
+export const storedKeys = async (page: Page) => Object.keys(await local(page)).sort();
+export const listedIds = async (page: Page) => (JSON.parse((await local(page))[PROJECTS_KEY] ?? "[]") as Array<{ id: string }>).map((p) => p.id);
+/** The ids that keys in `after` name and keys in `before` do not. */
+export const newIds = (before: string[], after: string[]) => [...new Set(after.filter((k) => !before.includes(k)).map((k) => k.match(UUID)?.[0]).filter(Boolean) as string[])];
+/** Every key of one project id, without the view state a page writes when it is shown. */
+export const keysOf = async (page: Page, id: string) => Object.keys(await local(page)).filter((k) => k.includes(id) && !/\.(view|library|context)$/.test(k)).sort();

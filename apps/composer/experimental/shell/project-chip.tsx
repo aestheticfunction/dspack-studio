@@ -5,7 +5,7 @@
  * details and its Export. The facts the old "Opened …" notice repeated on every visit (where the work is kept, what it
  * draws with, how to connect the local agent) are here, one press away, and the bar keeps its room.
  *
- * The chip is a button with `aria-haspopup="dialog"` and `aria-expanded`; its name says it holds the details and Export.
+ * The chip is a button with `aria-haspopup="dialog"` and `aria-expanded`; its name says it holds the details and Save a copy (Export, for a project an agent made).
  * The popover is a non-modal dialog placed under the chip, inside the window. It opens on a press, from the keyboard, or
  * from a toast's Project details (notices.tsx). Focus moves into it; Escape closes it and returns focus to the chip; a
  * press outside closes it where the press lands. Every control in it is at least 44 px tall.
