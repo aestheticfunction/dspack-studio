@@ -474,3 +474,28 @@ The candidate stops at the **targeted independent acceptance checkpoint**, not s
 of 12.2, L-2 as a separately authorized pre-Pilot authorization-safety obligation, the seven A6.3b reconciliation
 checkpoints, the six pre-Pilot reliability observations and the mandatory registry and save-qualification rules stand
 unchanged. What was done is in [A6.3a.md](A6.3a.md), section 19.
+
+## 14. A6.3a accepted and closed
+
+The product owner accepted the final independent review of the corrections and R-1
+([../a6-3a-corrections-review/REVIEW.md](../a6-3a-corrections-review/REVIEW.md), `3637a973d220a2ff79a124b110dadf13c613b97c`,
+ACCEPT) and authorized:
+- the merge of pull request 195 at its exact accepted head `217464fbe490de75ed7ab6cfd1558a935cb74cf7`, following the
+  A6.2 merge and closure procedure;
+- its verification on `main` and in production;
+- A6.3a's documentation-only closure.
+
+A6.3a merged as `e2ecfde`; main CI passed on its first attempt; production serves the merge, with the default artifact
+unchanged in content and A6.3a absent. A6.3a is closed ([A6.3a.md](A6.3a.md), section 20). Sections 11 to 13 stand as
+written: no accepted decision is rewritten, and the accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| A6.3-D6 and A6.3-D7 | Implemented and accepted as corrected: the fail-closed promotion gate and the protected promotion writers, with F-1 to F-6, the narrow L-4 extension, L-5 under F-2 (12.1) and R-1 (13) |
+| **O-1** | No test fails if `approveVersion`'s stale check stops covering the draft being approved (the review's mutant M08). Recorded as an **optional test-hardening opportunity**; not authorized, not implemented. The code is correct (the review's probe R2) |
+| **O-2** | No test fails if `samePromotion` stops comparing the Build source (the review's mutant M33). Recorded as an **optional test-hardening opportunity**; not authorized, not implemented. The code is correct (the review's probe W) |
+| **O-3** | The stale refusal names "another tab or window" as the cause, also for a record changed by other means. Recorded as a **deferred UX refinement**; the wording is unchanged. The guidance, reload, is correct either way |
+| Retained | The review's inherited limitations I-1 to I-6: a stale discard or promotion writes back a draft another tab discarded, with its entry (I-1); no automatic repair of a stored definition whose entry was removed by something other than the product (I-2); L-1, L-3 and L-6 (I-3); the unreachable canvas empty-project notice (I-4); the in-flight cases after the late Send gate or inside the authority's write (I-5); the inherited manifest at 27 of 28 (I-6). Every limitation of 12.2, and every earlier optional and inherited finding |
+| **L-2** | Unchanged: a **required, separately authorized pre-Pilot authorization-safety obligation** for in-flight reference authorization and resolution. Not implemented; not one of the six reliability items |
+| Carried | The seven A6.3b reconciliation checkpoints, including multi-tab coordination; the pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; the mandatory registry commit-uncertainty rule and the disclosure of every saver qualification before download; the existing performance thresholds and the Overview watch, with its excursions recorded and nothing recalibrated |
+| Not authorized | O-1, O-2 and O-3 themselves; any further functionality; experimental activation, hosted AI, authority provisioning, package publication; **A6.3b**, which requires its focused reconciliation of the owner's qualifications and a separate implementation authorization |

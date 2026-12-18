@@ -1,0 +1,29 @@
+# A6.3a closure: identities (each verified directly, 2026-12-18)
+
+Repository            aestheticfunction/dspack-studio
+Pull request          #195, merged 2026-12-18T10:38:36Z (marked ready, then merged by merge commit, pinned with sha=217464f…)
+Merge commit (main)   e2ecfde444dac1baed658836c1b78b8d59c0d600
+  parent 1            fbe5a5ec873183c512ba8c423c8b03e8059b4cda  (the expected base, main before the merge, unmoved)
+  parent 2            217464fbe490de75ed7ab6cfd1558a935cb74cf7  (the accepted head)
+  tree                89ed0aa495375edfc50e6c946a2c6b176c3b9235  = the accepted head's tree; git diff 217464f e2ecfde is empty
+Main at closure       e2ecfde (unmoved, checked before these records)
+Last code/test commit 5575b610838c2424a55b692bc88ecdd2a6a4226c  (nothing outside docs/ changed after it)
+Implementation branch claude/loving-albattani-nqim54
+Architecture          64587c753c14517580e3478bdc2bdd8a2da043a1 (claude/zen-cerf-guson4); A6.3-ARCHITECTURE.md and
+                      a6-3-architecture-evidence/ (66 tracked files) unchanged
+First review          7b080a284d01dc01ef00dfd345e9cb133afa0cd6 (claude/charming-fermi-mf1g80): TARGETED REVISIONS REQUIRED
+                      a6-3a-review/: 69 files, 68/68 checksums, tree b8d710f9e9ae8dd1f00933698f942da75d491f0d = 7b080a2's
+Final review          3637a973d220a2ff79a124b110dadf13c613b97c (claude/zen-brahmagupta-vy01ax): ACCEPT, ready for merge authorization
+                      a6-3a-corrections-review/: 57 files, 56/56 checksums, tree 52fec488c8a93a2a87520fa356fdffdd61b5f51b = 3637a97's
+Earlier candidates    c12c789a02474a1e30b0803867c7ad157539a92b (first review's candidate); a3acba2a198e7d024b8b24191a48e07264245e15
+                      (the corrections' head); 9eaca51 and 457407c (the first round's and the corrections' last code commits)
+A6.2                  accepted head 8f482f5, merge fbe5a5e, closure 7f8ff99, final review 85399eb (unchanged)
+Branch commits after the merge (documentation only, not on main):
+  09ea49e940e121c37036f47637004836ecd78889  the final review preserved, unedited
+  then this closure commit
+Main CI               run 50277902691, attempt 1: success (test, protocol-p0, production-hosted-ai-off, Workers Builds)
+Production before     version 8135182a-e55d-46ad-8595-d2a7e9a7d09c, deployment ca948f8a-982a-4a63-acbd-d7f621a86a83 (10:37:29Z)
+Production after      version 7907a785-ee86-4d45-9a51-25fceffdb624, deployment cd6501a0-8431-4fcd-8963-ee242cc05d53
+                      (10:40:50Z, by the existing Workers Builds integration, build 1f5ad72d-00e5-44a0-ad54-7f0e78e24502);
+                      unchanged at 11:35:42Z
+Toolchain             emitter 0.10.0, generator 0.7.1, runtime r1a-3 (unchanged)

@@ -1,0 +1,57 @@
+# A6.3a closure: production, read-only (GET requests to Cloudflare's API and the live site; nothing deployed or changed by hand)
+
+## Before the merge (../merge/cf-premerge.txt), 10:37:29Z
+Deployment ca948f8a serves 8135182a at 100%. Latest uploads are previews (fe478dda from the final review's branch;
+93d3bf66 and earlier from the implementation branch), not deployed.
+
+## After the merge, 10:41Z to 10:49Z
+Deployment (cf-postmerge.txt, workers-build.txt): cd6501a0-8431-4fcd-8963-ee242cc05d53 at 10:40:50Z serves
+7907a785-ee86-4d45-9a51-25fceffdb624 at 100%, made by the existing Workers Builds integration (build 1f5ad72d) 2 min 14 s
+after the merge. Bindings (AI, ASSETS, BETA_OPERATOR_LOG "off", HOSTED_AI "off", PROPOSE_RATE_LIMIT), compatibility
+date 2026-08-08 with nodejs_compat and handler fetch identical to 8135182a's.
+Default artifact (masked-comparison.txt, prod-served-raw.txt, prod-mirror-log.txt, prod-mirror-sha256.txt,
+served-against-a6-2.txt): the merged tree's default build against main's (fbe5a5e) built in the same directory
+(../isolation/builds.txt): same 30 paths, 27 byte-identical, the three pages equal with the build id and render key
+normalised. Production serves 24 of the local build's 30 files byte for byte; the three local names it does not serve
+are the entry chunks (page, main-app, layout); its three pages equal the local ones with the build id, render key,
+entry-chunk names and the edge's analytics beacon masked. Against A6.2's closure mirror of 8135182a
+(a6-2-evidence/main-ci-failure/production/prod-mirror-sha256.txt), 26 of the 29 served files are byte-identical,
+including both build manifests (under the build-id directory) and the entry chunks page-267d1ce63e7dcce8.js and
+main-app-392e6a9158150230.js; the other three are the pages.
+Isolation (prod-check-default.txt, prod-a6-3a-markers.txt, prod-spot-checks.txt): check-default-artifact (unmodified)
+over production's 29 served files: "29 files clean of 123 markers" (the files were placed in apps/composer/out for the
+run and removed after). A6.3a's three committed scanners, each with its source control passing: the first round's 12
+markers, the corrections' 6 and R-1's 1 occur in 0 of production's 29 files, 0 of the merged and main's default builds'
+30, and in the merged experimental and local-only builds (every marker seen). Spot checks: 0 files for each of
+composer.experimental.workspace., "Try it as an agent would", composer-runner, local-runner, approvedToStore,
+/api/authority, "block information", staleDrafts, reconcilePromotions.
+Hosted AI (prod-hosted-ai.txt; the repository's verify-hosted-ai-off.mjs, unmodified, with NODE_USE_ENV_PROXY=1 for
+this session's proxy): active 7907a785 HOSTED_AI "off"; the latest upload is the active version; /api/models
+["scripted"]; /api/propose 503 "unavailable" before any provider call. Also production-hosted-ai-off on main
+(../ci/main-ci.txt): 20 rounds spanning the deployment.
+Authority (authority.txt): no D1 database; one Durable Object namespace, af-site's; no Worker routes on the zone;
+composer.aesthetic-function.com belongs to dspack-studio-composer; /api/authority and /api/authority/health 404.
+Specs against the live site (prod-specs.txt; ../tools/prod-closure.config.ts, a scratch config, not committed to the
+product; A6.1's, A6a's and A6.2's arrangement: Chromium, 2 workers, reduced motion, retries 1, 90 s, --trace off;
+97 tests), 10:47:39Z to 10:49:11Z: 96 passed, 1 failed, 0 flaky.
+  smoke 31 of 32: the clean-load test failed in both attempts on "net::ERR_TUNNEL_CONNECTION_FAILED" (this session's
+    proxy refuses static.cloudflareinsights.com, 20 refusals), and in the first attempt also "the server responded with
+    a status of 404 ()": Chromium's own /favicon.ico request (prod-404-probe.txt, identical in content to A6.2's). The
+    known environmental exception of earlier closures.
+  production (rendering) 54 of 54; a6a (A6a's default spec) 11 of 11.
+  A first run (prod-specs-first-run-no-local-build.txt, 10:46:00Z) also failed "the default build ships no
+    interface-block code", which reads the LOCAL default build in apps/composer/out: my build script had removed that
+    folder. With the merge's default build put back, the whole suite was run again; that run is the result above.
+  Both logs were written as .log and renamed .txt: the repository's .gitignore ignores *.log.
+
+## After main CI, 11:35Z (cf-final.txt, prod-hosted-ai-final.txt, prod-mirror-final-log.txt, served-final.txt)
+Deployment cd6501a0 still serves 7907a785 at 100%; bindings, compatibility and handlers unchanged. The only later
+upload, 534b7ff2 (10:42:55Z, alias claude-loving-albattani-nqim54), is the preview from pushing 09ea49e (the final
+review preserved) to the implementation branch; not deployed; HOSTED_AI "off".
+Hosted AI: active 7907a785 "off"; /api/models ["scripted"]; /api/propose 503 before any provider call.
+Served artifact: the 29 files fetched again are byte-identical to the first reading.
+
+## Not claimed
+A6.3a was not exercised through production: it is experimental only and in no served file. Its acceptance rests on the
+independent reviews, the failing-first and passing tests, negative controls, regression, connected enforcement evidence
+and artifact isolation.

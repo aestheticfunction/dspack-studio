@@ -1,0 +1,40 @@
+checked (UTC): 2026-12-18T10:38:16Z
+== identities resolved ==
+fbe5a5ec873183c512ba8c423c8b03e8059b4cda   -> fbe5a5ec873183c512ba8c423c8b03e8059b4cda  Merge pull request #194: A6.2 the portable file contract, pure saver, validator and restor
+217464fbe490de75ed7ab6cfd1558a935cb74cf7   -> 217464fbe490de75ed7ab6cfd1558a935cb74cf7  A6.3a supplemental (R-1): three corrections to section 19's wording
+3637a97                                    -> 3637a973d220a2ff79a124b110dadf13c613b97c  A6.3a: final independent acceptance review of the corrections and R-1 (#195 at 217464f)
+7b080a2                                    -> 7b080a284d01dc01ef00dfd345e9cb133afa0cd6  docs(a6.3a): independent acceptance review of promotion-record safety (TARGETED REVISIONS 
+64587c753c14517580e3478bdc2bdd8a2da043a1   -> 64587c753c14517580e3478bdc2bdd8a2da043a1  A6.3 architecture checkpoint: persistence, recovery, governance safety and the designer's 
+5575b61                                    -> 5575b610838c2424a55b692bc88ecdd2a6a4226c  A6.3a supplemental (R-1): Convert a screen in the page, with its control
+9eaca51183b858e957b89a3b5eb382f8ba4c7f54   -> 9eaca51183b858e957b89a3b5eb382f8ba4c7f54  A6.3a: fail-closed promotion gate and promotion-writer protections
+c12c789a02474a1e30b0803867c7ad157539a92b   -> c12c789a02474a1e30b0803867c7ad157539a92b  A6.3a: identities at the final head
+a3acba2                                    -> a3acba2a198e7d024b8b24191a48e07264245e15  A6.3a corrections: identities at the final head
+8f482f5768d280eb46682e8b16e1941ff4535650   -> 8f482f5768d280eb46682e8b16e1941ff4535650  docs(a6.2): say exactly what the end-identities commit changed
+7f8ff99                                    -> 7f8ff998e90a7707bd29bfac56568e6e9e4a3af2  docs(a6.2): formal closure: merge, main CI (both attempts), production, O-6
+85399eb0653d8622bf0fa2a7ffc76acc772219c6   -> 85399eb0653d8622bf0fa2a7ffc76acc772219c6  A6.2: targeted independent acceptance of the SF-1 and SF-2 corrections
+== toolchain at the accepted head ==
+"@aestheticfunction/dspack-emit": "^0.10.0"
+dspack-gen": "0.7.1"
+dspack-gen": "^0.7.1"
+runtime identity in governance.ts: r1a-3
+paths changed fbe5a5e..accepted head outside docs/:
+  A	apps/composer/experimental/workspace/a6-3a-corrections.test.ts
+  A	apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts
+  A	apps/composer/experimental/workspace/a6-3a-r1-await.test.ts
+  A	apps/composer/experimental/workspace/a6-3a-r1.test.ts
+  M	apps/composer/experimental/workspace/authoring.ts
+  M	apps/composer/experimental/workspace/conversion.ts
+  M	apps/composer/experimental/workspace/library.tsx
+  M	apps/composer/experimental/workspace/new-composition.ts
+  M	apps/composer/experimental/workspace/project-agents.ts
+  M	apps/composer/experimental/workspace/promotion.test.ts
+  M	apps/composer/experimental/workspace/runtime.ts
+  A	e2e/a6-3a-connected-fixture.json
+  A	e2e/a6-3a-fixture.json
+  A	e2e/composer-a6-3a-corrections.spec.ts
+  A	e2e/composer-a6-3a-r1.spec.ts
+  A	e2e/composer-a6-3a.spec.ts
+  A	e2e/composer-local-a6-3a.spec.ts
+  M	playwright.composer-experimental.config.ts
+  M	playwright.composer-local.config.ts
+packages/, apps/authority/, apps/composer-runner/, .github/, pnpm-lock.yaml, package.json files, prepared-gates locks changed fbe5a5e..accepted head: 0

@@ -1,0 +1,43 @@
+# A6.3a closure: main CI run 50277902691 on the merge e2ecfde, read from the job logs (main/)
+
+Run 50277902691 ("ci", push, branch main), head e2ecfde444dac1baed658836c1b78b8d59c0d600, attempt 1,
+2026-12-18T10:38:39Z to 11:31:51Z. Conclusion: SUCCESS. One attempt; nothing was rerun; no timeout, workflow,
+threshold, test or dependency version was changed.
+
+test (10:38:48Z to 11:31:50Z): success. Every step 1-24 success; step 25 "Upload Playwright report on failure"
+  skipped (nothing failed). main/steps.txt.
+  Unit tests (pnpm -r test): Composer 2,058 passed (111 files); composer-core 1,104; authority 421 passed, 3 skipped;
+    block-bench 305; shadcn-renderers 107; agent 66; shadcn-form-renderers 37; composer-runner 35; replay 25;
+    a2ui-ingest 24; worker-runtime 19; wireframe-renderers 11; agui-bridge 10; web 6; scenarios 5; a2ui-versions 2;
+    contracts 2
+  Prepared gates: "prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock"
+  Typecheck: pnpm -r typecheck, 18 packages Done, no "error TS"
+  S3 interop: "independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed"; s3-interop.test.ts 4 of 4
+  Browser suites: web 109 passed, 4 skipped; composer smoke and product 131; agent mode 90; experimental 1,002 passed,
+    5 skipped (both A2UI versions); local-only 69; against the real local agent 10. No failed, flaky or retried test.
+  Default artifact: "check-default-artifact: 30 files clean of 123 markers"
+  Isolation: "check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none"
+  Performance (the V5 budget line): "ratio":{"strip":1.0638,"overview":1.6383}; counts exactly as recorded (mounted
+    6/12/6/20; stage elements 531/831/598/1,368); medians 12 steps 61.9 / 385.3 ms, 20 steps 65.85 / 631.25 ms.
+    Strip below its 1.35 limit; Overview below its 2.1 limit and inside the 1.40-1.70 watch range.
+  The only annotation is GitHub's Node.js 20 deprecation warning on the actions; no ##[error] line.
+
+protocol-p0 (10:38:58Z to 10:43:05Z): success. "baseline unchanged".
+  catalog-schema controls ok; conformance pass 2, n/a 2
+  spec-runner controls ok; conformance pass 66, fail 33; diagnostic pass 14, fail 32   (the recorded upstream rows)
+  python-a2ui-core controls ok; conformance pass 35, fail 17, n/a 8
+  web-core controls ok; conformance pass 59
+  dart-a2ui-lint controls ok; conformance pass 4; diagnostic pass 2
+  mcp-transport controls ok; conformance pass 48
+  S3 validators: s3-mcp controls ok (5), n/a 1, pass 146; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5), pass 128
+
+production-hosted-ai-off (10:38:48Z to 10:48:45Z): success. Ran on main:
+  node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600; 20 rounds from 10:39:09Z to 10:48:42Z,
+  spanning the deployment at 10:40:50Z; every round /api/models ["scripted"] and /api/propose 503 "unavailable" before
+  any provider call; "Hosted generation is off."
+
+Workers Builds: dspack-studio-composer: success; build 1f5ad72d-00e5-44a0-ad54-7f0e78e24502, version
+  7907a785-ee86-4d45-9a51-25fceffdb624 (../production/workers-build.txt), deployed by the existing integration.
+
+Raw logs: main/run-50277902691-{test,protocol-p0,production-hosted-ai-off}.txt (colour codes stripped; secrets masked
+by GitHub as "***"). Jobs: main/jobs.tsv; steps: main/steps.txt; check-runs: main/check-runs.txt.
