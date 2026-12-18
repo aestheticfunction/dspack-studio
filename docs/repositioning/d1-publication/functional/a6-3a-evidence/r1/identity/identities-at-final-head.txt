@@ -1,0 +1,66 @@
+checked (UTC): 2026-12-18T01:25:04Z, on the committed record at 44df67adadca02729fb4c3de6ba3c33a2c2c4b43
+== identities ==
+fbe5a5ec873183c512ba8c423c8b03e8059b4cda   -> fbe5a5ec873183c512ba8c423c8b03e8059b4cda  Merge pull request #194: A6.2 the portable file contract, pure saver, validator and restor
+a3acba2a198e7d024b8b24191a48e07264245e15   -> a3acba2a198e7d024b8b24191a48e07264245e15  A6.3a corrections: identities at the final head
+c12c789a02474a1e30b0803867c7ad157539a92b   -> c12c789a02474a1e30b0803867c7ad157539a92b  A6.3a: identities at the final head
+7b080a2                                    -> 7b080a284d01dc01ef00dfd345e9cb133afa0cd6  docs(a6.3a): independent acceptance review of promotion-record safety (TARGETED REVISIONS 
+64587c753c14517580e3478bdc2bdd8a2da043a1   -> 64587c753c14517580e3478bdc2bdd8a2da043a1  A6.3 architecture checkpoint: persistence, recovery, governance safety and the designer's 
+9eaca51183b858e957b89a3b5eb382f8ba4c7f54   -> 9eaca51183b858e957b89a3b5eb382f8ba4c7f54  A6.3a: fail-closed promotion gate and promotion-writer protections
+457407c                                    -> 457407c105cc316d518563d301e4fe84305686a9  A6.3a corrections: F-1 to F-6 and the narrow L-4 refusal
+8f482f5768d280eb46682e8b16e1941ff4535650   -> 8f482f5768d280eb46682e8b16e1941ff4535650  docs(a6.2): say exactly what the end-identities commit changed
+7f8ff99                                    -> 7f8ff998e90a7707bd29bfac56568e6e9e4a3af2  docs(a6.2): formal closure: merge, main CI (both attempts), production, O-6
+85399eb0653d8622bf0fa2a7ffc76acc772219c6   -> 85399eb0653d8622bf0fa2a7ffc76acc772219c6  A6.2: targeted independent acceptance of the SF-1 and SF-2 corrections
+d94c828                                    -> d94c8281807ecb2769b07b60e888849d469f1c1a  A6.3a supplemental (R-1): failing-first tests for New composition and Convert a screen
+6ed8444                                    -> 6ed8444a4e2440c6d339aeb460a5958eb44e32dd  A6.3a supplemental (R-1): New composition and Convert a screen keep block provenance
+e18e8e7                                    -> e18e8e76227d2c2d42f734cb6db5315492d0c2cc  A6.3a supplemental (R-1): a test for a discard landing during the writer's own await
+5575b61                                    -> 5575b610838c2424a55b692bc88ecdd2a6a4226c  A6.3a supplemental (R-1): Convert a screen in the page, with its control
+origin/main: fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+origin/claude/zen-cerf-guson4: 64587c753c14517580e3478bdc2bdd8a2da043a1
+origin/claude/charming-fermi-mf1g80: 7b080a284d01dc01ef00dfd345e9cb133afa0cd6
+origin/claude/loving-albattani-nqim54: 5575b610838c2424a55b692bc88ecdd2a6a4226c
+a3acba2 is an ancestor of 44df67adadca02729fb4c3de6ba3c33a2c2c4b43
+fbe5a5e is an ancestor of 44df67adadca02729fb4c3de6ba3c33a2c2c4b43
+64587c7 is an ancestor of 44df67adadca02729fb4c3de6ba3c33a2c2c4b43
+5575b61 is an ancestor of 44df67adadca02729fb4c3de6ba3c33a2c2c4b43
+commits a3acba2..44df67adadca02729fb4c3de6ba3c33a2c2c4b43:
+  d94c8281 A6.3a supplemental (R-1): failing-first tests for New composition and Convert a screen
+  6ed8444a A6.3a supplemental (R-1): New composition and Convert a screen keep block provenance
+  e18e8e76 A6.3a supplemental (R-1): a test for a discard landing during the writer's own await
+  5575b610 A6.3a supplemental (R-1): Convert a screen in the page, with its control
+  44df67ad A6.3a supplemental (R-1): the record, evidence and roadmap
+== paths changed outside docs/ ==
+a3acba2..44df67adadca02729fb4c3de6ba3c33a2c2c4b43:
+  A	apps/composer/experimental/workspace/a6-3a-r1-await.test.ts
+  A	apps/composer/experimental/workspace/a6-3a-r1.test.ts
+  M	apps/composer/experimental/workspace/authoring.ts
+  M	apps/composer/experimental/workspace/conversion.ts
+  M	apps/composer/experimental/workspace/new-composition.ts
+  A	e2e/composer-a6-3a-r1.spec.ts
+  M	playwright.composer-experimental.config.ts
+5575b61..44df67adadca02729fb4c3de6ba3c33a2c2c4b43 outside docs/: 0
+source files changed from a3acba2 (not tests): apps/composer/experimental/workspace/authoring.ts apps/composer/experimental/workspace/conversion.ts apps/composer/experimental/workspace/new-composition.ts 
+inside apps/composer/experimental/workspace/ outside authoring.ts, new-composition.ts, conversion.ts and the test files, from a3acba2: 0
+library.tsx, runtime.ts, project-agents.ts from a3acba2: 0
+protected: storage.ts, discovery.ts, eligibility.ts, context.ts, session.ts, connected/, portability/, packages/, apps/authority/, apps/composer-runner/, .github/, pnpm-lock.yaml, package.json files changed from a3acba2: 0
+existing test files changed from a3acba2 (added files excluded): 0
+== docs changed a3acba2..44df67adadca02729fb4c3de6ba3c33a2c2c4b43 ==
+  M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+  M	docs/repositioning/d1-publication/functional/A6.3a.md
+  M	docs/repositioning/d1-publication/functional/ROADMAP.md
+  plus 96 added files under docs/repositioning/d1-publication/functional/a6-3a-evidence/r1/
+== preserved (tree at a3acba2 = tree at 44df67adadca02729fb4c3de6ba3c33a2c2c4b43) ==
+  same b8d710f9e9ae8dd1f00933698f942da75d491f0d docs/repositioning/d1-publication/a6-3a-review
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same 75fcaa0c0df428f1e7d68d8bf98599f9cdd20094 docs/repositioning/d1-publication/functional/a6-3a-evidence/corrections
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  the first round's evidence (docs/repositioning/d1-publication/functional/a6-3a-evidence/ without r1/): 0 files changed
+  the review: 69 tracked files, tree b8d710f9e9ae8dd1f00933698f942da75d491f0d (7b080a2's: b8d710f9e9ae8dd1f00933698f942da75d491f0d)
+  review directories under d1-publication/ unchanged from a3acba2: 38
+  A6-DECISIONS.md appended only: True (456 lines kept, 20 added)
+  A6.3a.md: section 19 appended; before it, lines changed: 4
+    -18); under targeted independent review. Not merged.** When a project's record of which compositions
+    +18); R-1 corrected under the owner's supplemental authorization (section 19); under targeted independent acceptance
+    +review. Not merged.** When a project's record of which compositions
+    +| Supplemental correction | R-1, returned for decision in 18.10: New composition and Convert a screen use the same L-4 check, authorized in [A6-DECISIONS.md](A
