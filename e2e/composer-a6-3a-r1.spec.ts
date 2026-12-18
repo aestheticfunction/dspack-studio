@@ -6,6 +6,13 @@
  * - R-1  New composition from a page that loaded before another tab discarded a block-made draft, with its block
  *        information, through the real Discard: the new composition is refused with reload guidance, nothing is
  *        written, and after a reload the discarded draft stays discarded.
+ * - R-1  Convert a screen (Build). Build's own flow reads the project afresh when Make the draft is chosen, so a page
+ *        that loaded earlier is not what it stores from; what it is exposed to is a write landing while it prepares,
+ *        after that fresh read. A real tab's timing cannot be held at that moment in a page, so the write of another
+ *        tab's Discard (the drafts record without the block-made draft, the block information without its entry) is
+ *        made in the page the moment Build's flow reads the conversions record, the last record of its fresh read:
+ *        Make the draft is refused with reload guidance, nothing else is written, and after a reload the discarded
+ *        draft stays discarded. The control: the same project, nothing written meanwhile, is converted as before.
  * - F-4  The empty-project notice. A project with no composition always shows the gallery's empty state
  *        (library.tsx: `galleryOn`), so the canvas's own empty state cannot be reached in a project. Every route that
  *        ends with no composition (a discard from the editor at a wide and at a narrow width, and a reload with the
@@ -15,7 +22,7 @@
 import { readFileSync } from "node:fs";
 import type { BrowserContext, Page } from "@playwright/test";
 import { expect, test } from "./a2ui-version";
-import { newProject, start } from "./v5";
+import { newProject, screen, seed, start } from "./v5";
 import { openVersionMenu } from "./workspace";
 
 type Json = Record<string, any>;
@@ -93,6 +100,56 @@ async function anotherTab(context: BrowserContext): Promise<Page> {
   return other;
 }
 
+/** A screen kept in Build that Convert makes a draft from, on each design system (as in the R-1 unit tests). */
+const KEPT: Record<Ref, { from: string; id: string; name: string }> = {
+  astryx: { from: "ex.signup-basic", id: "ex.kept-r1", name: "Sign up" },
+  shadcn: { from: "ex.order-detail-summary", id: "ex.kept-r1", name: "Order detail" },
+};
+/**
+ * Before the page's own scripts: once armed (`__r1`), the first read of the armed key writes the armed records first,
+ * as another tab's writes landing at that moment would, and counts that it did (`__r1Fired`).
+ */
+const LANDING = () => {
+  const w = window as unknown as { __r1: { key: string; writes: Array<[string, string]> } | null; __r1Fired: number };
+  w.__r1 = null;
+  w.__r1Fired = 0;
+  const read = Storage.prototype.getItem;
+  Storage.prototype.getItem = function (this: Storage, key: string) {
+    const armed = w.__r1;
+    if (armed && this === window.localStorage && key === armed.key) {
+      w.__r1 = null;
+      for (const [k, v] of armed.writes) Storage.prototype.setItem.call(this, k, v);
+      w.__r1Fired += 1;
+    }
+    return read.call(this, key);
+  };
+};
+/** The records another tab's Discard of `composition` leaves: its draft and its block information entry gone. */
+async function discardedRecords(page: Page, id: string, composition: string): Promise<Array<[string, string]>> {
+  const drafts = JSON.parse((await stored(page, keyOf(id, "drafts")))!);
+  const promotions = JSON.parse((await stored(page, keyOf(id, "promotions")))!);
+  drafts.data.drafts = drafts.data.drafts.filter((d: Json) => d.id !== composition);
+  promotions.data.promoted = promotions.data.promoted.filter((p: Json) => p.composition !== composition);
+  return [
+    [keyOf(id, "drafts"), JSON.stringify(drafts)],
+    [keyOf(id, "promotions"), JSON.stringify(promotions)],
+  ];
+}
+/** A project with the fixture's records and one kept screen, in Build, on that screen, its conversion dialog read. */
+async function convertible(page: Page, ref: Ref, name: string): Promise<string> {
+  // Wide enough for Build's list of screens to show beside the screen (as the A3 conversion tests run it).
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(LANDING);
+  const id = await seeded(page, ref, name, full(ref));
+  await seed(page, id, { screens: [screen(KEPT[ref].from, KEPT[ref].id, KEPT[ref].name, ref)] });
+  await page.getByTestId(`bw-screen-${KEPT[ref].id}`).click();
+  await expect(page.getByTestId(`bw-screen-${KEPT[ref].id}`)).toHaveAttribute("aria-current", "true");
+  await page.getByTestId("bw-make-composition").click();
+  await expect(page.getByTestId("bw-convert")).toBeVisible();
+  await expect(page.getByTestId("bw-convert-report")).toHaveAttribute("data-outcome", "made", { timeout: 30_000 });
+  return id;
+}
+
 for (const ref of ["astryx", "shadcn"] as const) {
   const { promoted } = FIXTURE[ref].ids;
 
@@ -148,6 +205,45 @@ for (const ref of ["astryx", "shadcn"] as const) {
       await expect.poll(() => draftIds(page, id), { timeout: 30_000 }).toContain("made-in-a-current-tab");
       expect(await draftIds(page, id), "the block-made draft is kept").toContain(promoted);
       expect(await entryIds(page, id), "and its block information").toContain(promoted);
+    });
+
+    test(`R-1 (${ref}): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded`, async ({ page }) => {
+      test.setTimeout(300_000);
+      const id = await convertible(page, ref, `A6.3a R-1 convert ${ref}`);
+      const writes = await discardedRecords(page, id, promoted);
+      const before = await projectRecords(page, id);
+      const landed = { ...before, ...Object.fromEntries(writes) };
+      await page.evaluate(([key, w]) => ((window as unknown as { __r1: unknown }).__r1 = { key, writes: w }), [keyOf(id, "conversions"), writes] as const);
+      await page.getByTestId("bw-convert-make").click();
+      const failed = page.getByTestId("bw-convert-failed");
+      await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId("bw-convert").count()) === 0, { timeout: 30_000 }).toBe(true);
+      expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), "the other tab's Discard landed once, during Build's fresh read").toBe(1);
+      expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+      expect(await projectRecords(page, id), "nothing written but the other tab's Discard").toEqual(landed);
+      await expect(failed, "refused, in the dialog").toBeVisible();
+      await expect(failed).toContainText("The draft was not made: this project’s block information changed in another tab or window");
+      await expect(failed).toContainText("Reload the page");
+      await expect(failed).toContainText("Nothing was changed.");
+      await page.getByTestId("bw-convert-cancel").click();
+      await page.reload();
+      await settled(page);
+      await gallery(page);
+      await expect(page.getByTestId(`gallery-card-${FIXTURE[ref].ids.ordinary}`)).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByTestId(`gallery-card-${promoted}`), "after a reload, the discarded draft stays discarded").toHaveCount(0);
+    });
+
+    test(`R-1 control (${ref}): Convert a screen with nothing written meanwhile: the draft is made and opened, as before`, async ({ page }) => {
+      test.setTimeout(240_000);
+      const id = await convertible(page, ref, `A6.3a R-1 convert control ${ref}`);
+      const before = await draftIds(page, id);
+      await page.getByTestId("bw-convert-make").click();
+      await expect(page.getByTestId("nav-compositions")).toHaveAttribute("aria-current", "page", { timeout: 30_000 });
+      await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft", { timeout: 30_000 });
+      await expect.poll(async () => (await draftIds(page, id)).length, { timeout: 30_000 }).toBe(before.length + 1);
+      expect(await draftIds(page, id), "the block-made draft is kept").toContain(promoted);
+      expect(await entryIds(page, id), "and its block information").toContain(promoted);
+      const conversions = JSON.parse((await stored(page, keyOf(id, "conversions"))) ?? "null");
+      expect(conversions?.data?.converted?.length, "the conversion is recorded").toBe(1);
     });
 
     for (const width of ["wide", "narrow"] as const) {
