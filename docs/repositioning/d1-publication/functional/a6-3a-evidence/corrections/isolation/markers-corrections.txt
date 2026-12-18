@@ -1,0 +1,15 @@
+control: the markers in the source of apps/composer/experimental/workspace/runtime.ts, apps/composer/experimental/workspace/authoring.ts, apps/composer/experimental/workspace/library.tsx, apps/composer/experimental/workspace/project-agents.ts
+  head / not in checkpoint: " block information changed in another tab or window after this page loaded. Reload the page to see what is saved"
+  head / not in checkpoint: " saved block information name different blocks for this composition, so Composer can’t tell which block’s items apply. Reload the page to read what is saved."
+  head / not in checkpoint: "the draft was not discarded: its block information could not be saved on this device"
+  head / not in checkpoint: " block information can’t be read, so nothing was made. It was left as it is"
+  head / not in checkpoint: " is final on this device, and was not sent: "
+  head / not in checkpoint: "Nothing in this composition changes this. Reload the page to read this project’s block information again."
+head-default: 30 files; files carrying a marker: 0; markers seen: 0 of 6
+head-experimental: 59 files; files carrying a marker: 3 [_next/static/chunks/244.f66be3dc5e814506.js (3), _next/static/chunks/37.73fa74f5ad6eb012.js (1), _next/static/chunks/728.d3e462dc6adf475c.js (2)]; markers seen: 6 of 6
+head-local: 59 files; files carrying a marker: 3 [_next/static/chunks/206.06cd54de728a06cf.js (2), _next/static/chunks/244.f66be3dc5e814506.js (3), _next/static/chunks/37.73fa74f5ad6eb012.js (1)]; markers seen: 6 of 6
+main-default: 30 files; files carrying a marker: 0; markers seen: 0 of 6
+main-experimental: 59 files; files carrying a marker: 0; markers seen: 0 of 6
+main-local: 59 files; files carrying a marker: 0; markers seen: 0 of 6
+ok
+exit 0

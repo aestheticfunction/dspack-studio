@@ -1,0 +1,21 @@
+
+Running 16 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:100:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (5.9s)
+  ✓   3 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:136:5 › A6.3a R-1 (astryx) › R-1 control (astryx): New composition in a current page is made and opened, as before (2.8s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:100:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (6.0s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:136:5 › A6.3a R-1 (astryx) › R-1 control (astryx): New composition in a current page is made and opened, as before (2.9s)
+  ✓   4 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (astryx) › F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.4s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (astryx) › F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.4s)
+  ✓   7 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (astryx) › F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.4s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (astryx) › F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.2s)
+  ✓   9 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:100:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (5.5s)
+  ✓  11 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:136:5 › A6.3a R-1 (shadcn) › R-1 control (shadcn): New composition in a current page is made and opened, as before (3.1s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:100:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (6.1s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:136:5 › A6.3a R-1 (shadcn) › R-1 control (shadcn): New composition in a current page is made and opened, as before (3.2s)
+  ✓  12 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.6s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.9s)
+  ✓  15 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.9s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:154:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.5s)
+
+  16 passed (40.3s)

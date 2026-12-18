@@ -1,0 +1,151 @@
+== out: main 30 files (build id 0oVrEmsgFEBIYhSMShHMr), candidate 30 files (build id i19mZMspQwjU5ssbbQ1-q)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 2 differing ranges
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"0oVrEmsgFEBIYhSMShHMr\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"i19mZMspQwjU5ssbbQ1-q\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"7lWcK9eokIJ0imfwSYN4J\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"69RM-o3TqTNWK4pOviq6F\\",{\\"childr'
+   differs: index.html (7891 bytes each): 2 differing ranges
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"0oVrEmsgFEBIYhSMShHMr\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"i19mZMspQwjU5ssbbQ1-q\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"8OMvuRyq8Rg19Ibx44RFH\\",{\\"childr' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"SFNYLvuuYjBcCRpVT48N_\\",{\\"childr'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"0oVrEmsgFEBIYhSMShHMr","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"i19mZMspQwjU5ssbbQ1-q","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","8OMvuRyq8Rg19Ibx44RFH",{"children' -> …'"children":[null,["$","$1","SFNYLvuuYjBcCRpVT48N_",{"children'
+   byte-identical: 27 of 30 paired files
+== out-experimental: main 59 files (build id gX0SRtcw7d-7aw7NMIhq8), candidate 59 files (build id 1U91NXDZqrgGP7vAhIz_6)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-b5940e5fdd4b6067.js"/><scri' -> …'_next/static/chunks/webpack-eb3613b779b87bb7.js"/><scri'
+      [chunk content hash] …'_next/static/chunks/webpack-b5940e5fdd4b6067.js" async=' -> …'_next/static/chunks/webpack-eb3613b779b87bb7.js" async='
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"gX0SRtcw7d-7aw7NMIhq8\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"1U91NXDZqrgGP7vAhIz_6\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"Tjhr-V8HJkEWyRsZuBejU\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"dcZwhycZ43haTTP9qycbp\\",{\\"childr'
+   differs: _next/static/chunks/373.<CONTENT-HASH>.js (62479 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T16:40:10.011Z","validati' -> …'eneratedAt":"2026-12-16T16:43:24.655Z","validati'
+   differs: _next/static/chunks/822.<CONTENT-HASH>.js (270280 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T16:40:09.847Z","validati' -> …'eneratedAt":"2026-12-16T16:43:24.435Z","validati'
+   differs: _next/static/chunks/webpack.<CONTENT-HASH>.js (5503 bytes each): 2 differing ranges
+      [chunk content hash] …'305:"09d07fa1ba5fa093",373:"a10227ecf08f2a62",412:"fe3ed' -> …'305:"09d07fa1ba5fa093",373:"500ddd378649c3e9",412:"fe3ed'
+      [chunk content hash] …'808:"5ebf49c57317b5a9",822:"da199c0729f0c0f3",850:"9b2e4' -> …'808:"5ebf49c57317b5a9",822:"9252a1ba878ced1d",850:"9b2e4'
+   differs: index.html (7891 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-b5940e5fdd4b6067.js"/><scri' -> …'_next/static/chunks/webpack-eb3613b779b87bb7.js"/><scri'
+      [chunk content hash] …'_next/static/chunks/webpack-b5940e5fdd4b6067.js" async=' -> …'_next/static/chunks/webpack-eb3613b779b87bb7.js" async='
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"gX0SRtcw7d-7aw7NMIhq8\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"1U91NXDZqrgGP7vAhIz_6\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"jlPdYaqkTEhDbvQ_QS27A\\",{\\"childr' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"CazPhre8QlC8JcrzC_dTe\\",{\\"childr'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"gX0SRtcw7d-7aw7NMIhq8","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"1U91NXDZqrgGP7vAhIz_6","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","jlPdYaqkTEhDbvQ_QS27A",{"children' -> …'"children":[null,["$","$1","CazPhre8QlC8JcrzC_dTe",{"children'
+   byte-identical: 53 of 59 paired files
+== out-local: main 59 files (build id VhBxymwO9hrGjcDVuwvjU), candidate 59 files (build id xbRsj7ItDujEvpteSihi5)
+   unpaired names: []
+   differs: 404.html (10065 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-86b63d9df522f683.js"/><scrip' -> …'_next/static/chunks/webpack-0e85f1f5a0efb0ad.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-86b63d9df522f683.js" async="' -> …'_next/static/chunks/webpack-0e85f1f5a0efb0ad.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"VhBxymwO9hrGjcDVuwvjU\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"xbRsj7ItDujEvpteSihi5\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'noindex\\"}],[\\"$\\",\\"$1\\",\\"cdcAyJ2u9nK00u95KIVlt\\",{\\"childr' -> …'noindex\\"}],[\\"$\\",\\"$1\\",\\"C9wADm0T41BLLdhTRjyf_\\",{\\"childr'
+   differs: _next/static/chunks/373.<CONTENT-HASH>.js (62479 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T16:41:18.492Z","validati' -> …'eneratedAt":"2026-12-16T16:44:26.274Z","validati'
+   differs: _next/static/chunks/822.<CONTENT-HASH>.js (270280 bytes each): 1 differing ranges
+      [build timestamp] …'eneratedAt":"2026-12-16T16:41:18.320Z","valida' -> …'eneratedAt":"2026-12-16T16:44:26.120Z","valida'
+   differs: _next/static/chunks/webpack.<CONTENT-HASH>.js (5503 bytes each): 50 differing ranges
+      [other] …'e[i]=[a,n,o];return}for(var d=1/0,i=0;i<e' -> …'e[i]=[a,n,o];return}for(var f=1/0,i=0;i<e'
+      [other] …'th;i++){for(var[a,n,o]=e[i],f=!0,c=0;c<a.' -> …'th;i++){for(var[a,n,o]=e[i],d=!0,c=0;c<a.'
+      [other] …'0,c=0;c<a.length;c++)(!1&o||d>=o)&&Object' -> …'0,c=0;c<a.length;c++)(!1&o||f>=o)&&Object'
+      [other] …'[e](a[c]))?a.splice(c--,1):(f=!1,o<d&&(d=o));if(f){e' -> …'[e](a[c]))?a.splice(c--,1):(d=!1,o<f&&(f=o));if(d){e'
+      [other] …'c--,1):(f=!1,o<d&&(d=o));if(f){e.splice(i' -> …'c--,1):(d=!1,o<f&&(f=o));if(d){e.splice(i'
+      [other] …'l,t({}),t([]),t(t)];for(var d=2&n&&a;"obj' -> …'l,t({}),t([]),t(t)];for(var f=2&n&&a;"obj'
+      [other] …'r d=2&n&&a;"object"==typeof d&&!~e.indexO' -> …'r f=2&n&&a;"object"==typeof f&&!~e.indexO'
+      [other] …'ect"==typeof d&&!~e.indexOf(d);d=t(d))Object.get' -> …'ect"==typeof f&&!~e.indexOf(f);f=t(f))Object.get'
+      [other] …')Object.getOwnPropertyNames(d).forEach(e=' -> …')Object.getOwnPropertyNames(f).forEach(e='
+      [chunk content hash] …'305:"09d07fa1ba5fa093",373:"445723dda963d6ae",412:"fe3e' -> …'305:"09d07fa1ba5fa093",373:"5784ddfd7014e99e",412:"fe3e'
+      [chunk content hash] …'808:"5ebf49c57317b5a9",822:"03058af880f34615",850:"9b2e4' -> …'808:"5ebf49c57317b5a9",822:"e54d84a215ec5446",850:"9b2e4'
+      [other] …'sh(n);if(void 0!==o)for(var d,f,c=document.' -> …'sh(n);if(void 0!==o)for(var f,d,c=document.'
+      [other] …'ibute("data-webpack")==t+o){d=u;break}}d|' -> …'ibute("data-webpack")==t+o){f=u;break}}f|'
+      [other] …'-webpack")==t+o){d=u;break}}d||(f=!0,(d=document.cr' -> …'-webpack")==t+o){f=u;break}}f||(d=!0,(f=document.cr'
+      [other] …'("script")).charset="utf-8",d.timeout=120' -> …'("script")).charset="utf-8",f.timeout=120'
+      [other] …'"utf-8",d.timeout=120,r.nc&&d.setAttribut' -> …'"utf-8",f.timeout=120,r.nc&&f.setAttribut'
+      [other] …'.setAttribute("nonce",r.nc),d.setAttribut' -> …'.setAttribute("nonce",r.nc),f.setAttribut'
+      [other] …'tribute("data-webpack",t+o),d.src=r.tu(a)' -> …'tribute("data-webpack",t+o),f.src=r.tu(a)'
+      [other] …'(a)),e[a]=[n];var s=(t,r)=>{d.onerror=d.o' -> …'(a)),e[a]=[n];var s=(t,r)=>{f.onerror=f.o'
+      [other] …'[n];var s=(t,r)=>{d.onerror=d.onload=null' -> …'[n];var s=(t,r)=>{f.onerror=f.onload=null'
+      [other] …');var n=e[a];if(delete e[a],d.parentNode&' -> …');var n=e[a];if(delete e[a],f.parentNode&'
+      [other] …'f(delete e[a],d.parentNode&&d.parentNode.' -> …'f(delete e[a],f.parentNode&&f.parentNode.'
+      [other] …'e&&d.parentNode.removeChild(d),n&&n.forEa' -> …'e&&f.parentNode.removeChild(f),n&&n.forEa'
+      [other] …'id 0,{type:"timeout",target:d}),12e4);d.o' -> …'id 0,{type:"timeout",target:f}),12e4);f.o'
+      [other] …':"timeout",target:d}),12e4);d.onerror=s.b' -> …':"timeout",target:f}),12e4);f.onerror=s.b'
+      [other] …'12e4);d.onerror=s.bind(null,d.onerror),d.' -> …'12e4);f.onerror=s.bind(null,f.onerror),f.'
+      [other] …'rror=s.bind(null,d.onerror),d.onload=s.bi' -> …'rror=s.bind(null,f.onerror),f.onload=s.bi'
+      [other] …'error),d.onload=s.bind(null,d.onload),f&&' -> …'error),f.onload=s.bind(null,f.onload),d&&'
+      [other] …'nload=s.bind(null,d.onload),f&&document.h' -> …'nload=s.bind(null,f.onload),d&&document.h'
+      [other] …'&&document.head.appendChild(d)}})(),r.r=e' -> …'&&document.head.appendChild(f)}})(),r.r=e'
+      [other] …'===o.type?"missing":o.type),d=o&&o.target' -> …'===o.type?"missing":o.type),f=o&&o.target'
+      [other] …'&o.target&&o.target.href||t,f=Error("Load' -> …'&o.target&&o.target.href||t,d=Error("Load'
+      [other] …'CSS chunk "+e+" failed.\\n("+d+")");f.code="CSS_C' -> …'CSS chunk "+e+" failed.\\n("+f+")");d.code="CSS_C'
+      [other] …'ode="CSS_CHUNK_LOAD_FAILED",f.type=i,f.re' -> …'ode="CSS_CHUNK_LOAD_FAILED",d.type=i,d.re'
+      [other] …'CHUNK_LOAD_FAILED",f.type=i,f.request=d,n' -> …'CHUNK_LOAD_FAILED",d.type=i,d.request=f,n'
+      [other] …'_FAILED",f.type=i,f.request=d,n.parentNod' -> …'_FAILED",d.type=i,d.request=f,n.parentNod'
+      [other] …'parentNode.removeChild(n),a(f)}},n.href=t' -> …'parentNode.removeChild(n),a(d)}},n.href=t'
+      [other] …'(n,o)=>{var i=r.miniCssF(a),d=r.p+i;if(t(' -> …'(n,o)=>{var i=r.miniCssF(a),f=r.p+i;if(t('
+      [other] …'.miniCssF(a),d=r.p+i;if(t(i,d))return n()' -> …'.miniCssF(a),f=r.p+i;if(t(i,f))return n()'
+      [other] …'+i;if(t(i,d))return n();e(a,d,n,o)}),n={6' -> …'+i;if(t(i,f))return n();e(a,f,n,o)}),n={6'
+      [other] …'sh(n[2]=o);var i=r.p+r.u(t),d=Error();r.l' -> …'sh(n[2]=o);var i=r.p+r.u(t),f=Error();r.l'
+      [other] …'i=a&&a.target&&a.target.src;d.message="Lo' -> …'i=a&&a.target&&a.target.src;f.message="Lo'
+      [other] …'+" failed.\\n("+o+": "+i+")",d.name="Chunk' -> …'+" failed.\\n("+o+": "+i+")",f.name="Chunk'
+      [other] …'")",d.name="ChunkLoadError",d.type=o,d.re' -> …'")",f.name="ChunkLoadError",f.type=o,f.re'
+      [other] …'e="ChunkLoadError",d.type=o,d.request=i,n' -> …'e="ChunkLoadError",f.type=o,f.request=i,n'
+      [other] …'",d.type=o,d.request=i,n[1](d)}},"chunk-"' -> …'",f.type=o,f.request=i,n[1](f)}},"chunk-"'
+      [other] …'t];var t=(t,a)=>{var n,o,[i,d,f]=a,c=0;if(i' -> …'t];var t=(t,a)=>{var n,o,[i,f,d]=a,c=0;if(i'
+      [other] …'some(t=>0!==e[t])){for(n in d)r.o(d,n)&&(r.m[n]' -> …'some(t=>0!==e[t])){for(n in f)r.o(f,n)&&(r.m[n]'
+      [other] …'or(n in d)r.o(d,n)&&(r.m[n]=d[n]);if(f)va' -> …'or(n in f)r.o(f,n)&&(r.m[n]=f[n]);if(d)va'
+      [other] …')r.o(d,n)&&(r.m[n]=d[n]);if(f)var l=f(r)}for(t&&t' -> …')r.o(f,n)&&(r.m[n]=f[n]);if(d)var l=d(r)}for(t&&t'
+   differs: index.html (7891 bytes each): 4 differing ranges
+      [chunk content hash] …'_next/static/chunks/webpack-86b63d9df522f683.js"/><scrip' -> …'_next/static/chunks/webpack-0e85f1f5a0efb0ad.js"/><scrip'
+      [chunk content hash] …'_next/static/chunks/webpack-86b63d9df522f683.js" async="' -> …'_next/static/chunks/webpack-0e85f1f5a0efb0ad.js" async="'
+      [build id] …'h([1,"0:{\\"P\\":null,\\"b\\":\\"VhBxymwO9hrGjcDVuwvjU\\",\\"p\\":\\"\\' -> …'h([1,"0:{\\"P\\":null,\\"b\\":\\"xbRsj7ItDujEvpteSihi5\\",\\"p\\":\\"\\'
+      [per-build token (21 characters)] …'ren\\":[null,[\\"$\\",\\"$1\\",\\"OtDiFexMenT_e7m86JWSd\\",{\\"childr' -> …'ren\\":[null,[\\"$\\",\\"$1\\",\\"v7d7FoLKi8NsAL0gKWIVv\\",{\\"childr'
+   differs: index.txt (4507 bytes each): 2 differing ranges
+      [build id] …'","style"]\n0:{"P":null,"b":"VhBxymwO9hrGjcDVuwvjU","p":"","c"' -> …'","style"]\n0:{"P":null,"b":"xbRsj7ItDujEvpteSihi5","p":"","c"'
+      [per-build token (21 characters)] …'"children":[null,["$","$1","OtDiFexMenT_e7m86JWSd",{"children' -> …'"children":[null,["$","$1","v7d7FoLKi8NsAL0gKWIVv",{"children'
+   byte-identical: 53 of 59 paired files
+== the new functionality in the artifacts
+   ok   | 'sha256:json-stringify/1': in the modules' source: ['contract.ts', 'hash.ts']; in any artifact file: none
+   ok   | 'conversions-not-included': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'provenance-without-composition': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'leftover-draft-copy': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'promotion-unrepresentable': in the modules' source: ['save.ts']; in any artifact file: none
+   ok   | 'content-hash-mismatch': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'item-hash-mismatch': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'number-not-representable': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'vocabulary-other-system': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'hash-form-unknown': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'definition-status-present': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'duplicate-composition': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'history-malformed': in the modules' source: ['contract.ts', 'validate.ts']; in any artifact file: none
+   ok   | 'a6-2-packaged': in the modules' source: ['env.ts']; in any artifact file: none
+   ok   | 'previousBasesIncomplete': in the modules' source: ['contract.ts', 'validate.ts', 'save.ts', 'plan.ts']; in any artifact file: none
+   ok   | 'previousBases': in the modules' source: ['contract.ts', 'validate.ts', 'history.ts', 'save.ts', 'plan.ts']; in any artifact file: none
+   ok   | 'packagedVersion': in the modules' source: ['plan.ts']; in any artifact file: none
+   ok   | 'upstreamVersion': in the modules' source: ['plan.ts']; in any artifact file: none
+   ok   | 'dspackFormat': in the modules' source: ['plan.ts']; in any artifact file: none
+   ok   | 'itemHash': in the modules' source: ['contract.ts', 'hash.ts', 'validate.ts', 'save.ts']; in any artifact file: none
+   ok   | 'contentHash': in the modules' source: ['contract.ts', 'hash.ts', 'validate.ts', 'save.ts', 'plan.ts']; in any artifact file: none
+   note | history.ts outside its comment holds these string literals: [b'"./contract"', b'"unreadable"', b'"unreadable"'] (none distinctive: a string marker cannot identify it; see the import-graph evidence)
+   control | 'composer.experimental.workspace.' (experimental workspace code, not new) is found by the same search: {'out': False, 'out-experimental': True, 'out-local': True}
+   control | 'sha256:loader-json/1' (experimental workspace code, not new) is found by the same search: {'out': False, 'out-experimental': True, 'out-local': True}
+## 48 unexplained differences or failed checks
+
+== addendum: the local-only runtime file, rebuilt
+The 48 spans above are all in out-local's webpack runtime file (single-letter local names exchanged by the minifier).
+The candidate's local-only artifact was rebuilt three more times in the same directory; the runtime file, with content hashes masked, hashed:
+   0248904ede9d25c2  main (first build)
+   8ab7165c34d330bb  candidate (first build)
+   0248904ede9d25c2  candidate rebuild 1
+   0248904ede9d25c2  candidate rebuild 2
+   0248904ede9d25c2  candidate rebuild 3
+All three rebuilds give main's form. Comparing main with the candidate's first rebuild in place of its first build:
+   == out: main 30 files (build id 0oVrEmsgFEBIYhSMShHMr), candidate 30 files (build id i19mZMspQwjU5ssbbQ1-q)
+      byte-identical: 27 of 30 paired files
+   == out-experimental: main 59 files (build id gX0SRtcw7d-7aw7NMIhq8), candidate 59 files (build id 1U91NXDZqrgGP7vAhIz_6)
+      byte-identical: 53 of 59 paired files
+   == out-local: main 59 files (build id VhBxymwO9hrGjcDVuwvjU), candidate 59 files (build id qItU8NLz3JKrrEGaQG7BB)
+      byte-identical: 53 of 59 paired files
+   == the new functionality in the artifacts
+   ## nothing unexplained
+So the difference is the build-to-build variance of the runtime file recorded in the original review (inherited I-5), not a difference between main and the candidate.

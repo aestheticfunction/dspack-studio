@@ -1,0 +1,42 @@
+# A6.2 closure: main CI run 49863271135 on the merge fbe5a5e, both attempts, read from the job logs
+
+## Attempt 1 (2026-12-16T17:46:06Z to 17:56:05Z): FAILURE
+test                      failure at step 9, "Unit tests": block-bench 1 failed | 304 passed (305). Every other package
+                          passed (Composer 1,883, composer-core 1,104, authority 421 + 3 skipped). Steps 10-24 were skipped
+                          by the failure: typecheck, static export, S3 interop, every browser suite, the experimental and
+                          local-only exports, the isolation and artifact checks, the performance measurement.
+protocol-p0               success: "baseline unchanged"; spec-runner conformance pass 66 / fail 33, diagnostic 14 / 32;
+                          python-a2ui-core pass 35 / fail 17 / n/a 8 (the recorded upstream rows); S3 validators:
+                          s3-mcp controls ok (5), n/a 1, pass 146; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5), pass 128
+production-hosted-ai-off  success: ran on main, 20 rounds from 17:46:28Z to 17:56:03Z, spanning the deployment at 17:48:33Z;
+                          every round /api/models ["scripted"] and /api/propose 503 "unavailable" before any provider call
+Workers Builds            success: build ccf46431, version 8135182a
+Raw logs: ../main-ci-failure/ci/ (unchanged)
+
+## Attempt 2 (test job alone, rerun once with the owner's authorization; 19:47:20Z to 20:40:04Z): SUCCESS
+Every step 1-24 success; "Upload Playwright report on failure" skipped (nothing failed). Raw log: ci/run-49863271135-attempt2-test.txt
+Unit tests (pnpm -r test):
+  Composer 1,883 passed (A6.2's eight files: integrity-limits 44, saver 43, validate 89, planner 29, hash 39, isolation 11,
+    fixtures 8, history 9 = 272); composer-core 1,104; authority 421 passed, 3 skipped; block-bench 305 (the attempt-1 test
+    passed in 3,692 ms; its file 90.7 s); shadcn-renderers 107; agent 66; shadcn-form-renderers 37; composer-runner 35;
+    replay 25; a2ui-ingest 24; worker-runtime 19; wireframe-renderers 11; agui-bridge 10; web 6; scenarios 5;
+    a2ui-versions 2; contracts 2
+Typecheck                 pnpm -r typecheck: 18 packages Done, no "error TS"
+Prepared gates            "prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock"
+S3 interop                "independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed"; s3-interop.test.ts 4 of 4
+Browser suites            web 109 passed, 4 skipped; composer smoke and product 131; agent mode 90; experimental 946 passed,
+                          5 skipped (both A2UI versions); local-only 59; against the real local agent 10.
+                          No failed, flaky, retried or did-not-run line.
+Default artifact          "check-default-artifact: 30 files clean of 123 markers"
+Isolation                 "check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none"
+Performance               "ratio":{"strip":1.0729,"overview":1.7138}; counts exactly as recorded (mounted 6/12/6/20; stage
+                          elements 531/831/598/1,368); medians 12 steps 71.3 / 418.6 ms, 20 steps 76.5 / 717.4 ms.
+                          Strip below its 1.35 limit; Overview below its 2.1 limit and ABOVE the 1.40-1.70 watch range by
+                          0.014. Recorded as such, as A4's (1.74), A5's (1.72, 1.77) and A6a's (1.73) excursions were;
+                          the watch is kept, nothing recalibrated, no run repeated for it.
+
+## Combined
+Every check the owner listed has a passing result on the merge commit fbe5a5e: the unit suites, typecheck, prepared
+gates, interop, browser suites, artifact and isolation checks and performance from attempt 2; protocol-p0,
+production-hosted-ai-off and Workers Builds from the single execution in attempt 1. Attempt 1 did not run them all
+successfully: its test job failed, and its downstream steps never ran.

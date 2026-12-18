@@ -1,0 +1,4 @@
+Built from a3acba2's three source files (the rest of the working tree at e18e8e76227d2c2d42f734cb6db5315492d0c2cc, with the uncommitted spec change):
+4f548150c982e0e2ac1305b504450b9397c7004e7d14fe550dec3550dad949fc  apps/composer/experimental/workspace/authoring.ts
+7d1e314a6fadd390010ccebc5c1c59053b829a9808828e99d208d89a51c70a09  apps/composer/experimental/workspace/new-composition.ts
+1ba5ec814ee0f020caee3bd6eaa98357f3a99e7f76802435170a3af4054d8b4a  apps/composer/experimental/workspace/conversion.ts

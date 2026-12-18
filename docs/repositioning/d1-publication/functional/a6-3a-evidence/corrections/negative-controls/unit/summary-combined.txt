@@ -1,0 +1,8 @@
+NC11+C8  [overlap]  discard: provenance removed with the draft's removal unstored AND with a definition still stored (both guards removed)
+     source: experimental/workspace/authoring.ts; 3 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · discard keeps the entry whil
+           AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · discard keeps the entry whil
+           AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'
+       - a6-3a-promotion-safety.test.ts: N18+ · no partial mutation, and what a session without device storage keeps > a discard whose draft removal cannot be stored keeps the provenance: after a reloa
+           AssertionError: astryx: its provenance was removed while its draft stayed stored: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimenta

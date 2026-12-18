@@ -1,0 +1,51 @@
+Chromium 158.0.8127.88
+SAVE astryx/fixture: screens 6, journeys 1, compositions 4, versions 6 (finalized 3, drafts 3), promoted 1, converted 1; qualifications []; notes 0
+  file: 162329 bytes as downloaded (2-space indented), 74967 code units compact; source project stored 27263 code units in 5 keys
+SAVE astryx/small: screens 10, journeys 2, compositions 7, versions 15 (finalized 9, drafts 6), promoted 1, converted 1; qualifications []; notes 0
+  file: 343814 bytes as downloaded (2-space indented), 131418 code units compact; source project stored 82669 code units in 6 keys
+SAVE astryx/medium: screens 18, journeys 4, compositions 16, versions 54 (finalized 39, drafts 15), promoted 1, converted 1; qualifications []; notes 0
+  file: 1099211 bytes as downloaded (2-space indented), 360580 code units compact; source project stored 307561 code units in 6 keys
+SAVE astryx/large: screens 36, journeys 8, compositions 44, versions 246 (finalized 203, drafts 43), promoted 1, converted 1; qualifications []; notes 0
+  file: 4740090 bytes as downloaded (2-space indented), 1452290 code units compact; source project stored 1380460 code units in 6 keys
+SAVE shadcn/fixture: screens 14, journeys 1, compositions 2, versions 4 (finalized 2, drafts 2), promoted 1, converted 1; qualifications []; notes 0
+  file: 573547 bytes as downloaded (2-space indented), 375938 code units compact; source project stored 9492 code units in 5 keys
+SAVE shadcn/small: screens 18, journeys 2, compositions 5, versions 13 (finalized 8, drafts 5), promoted 1, converted 1; qualifications []; notes 0
+  file: 637744 bytes as downloaded (2-space indented), 397873 code units compact; source project stored 30382 code units in 6 keys
+SAVE shadcn/medium: screens 26, journeys 4, compositions 14, versions 52 (finalized 38, drafts 14), promoted 1, converted 1; qualifications []; notes 0
+  file: 854547 bytes as downloaded (2-space indented), 470010 code units compact; source project stored 98249 code units in 6 keys
+SAVE shadcn/large: screens 44, journeys 8, compositions 42, versions 244 (finalized 202, drafts 42), promoted 1, converted 1; qualifications []; notes 0
+  file: 1752628 bytes as downloaded (2-space indented), 757664 code units compact; source project stored 367092 code units in 6 keys
+fresh profile: 0 keys before any restore
+RESTORE astryx/fixture: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"astryx"}}; record counts {"screens":6,"journeys":1,"blockRecords":0,"compositions":4,"finalized":3,"drafts":3,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 6 versions (3 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 76379 code units in 7 keys: flows.<id>=945, conversions=473, restore=1859, drafts=11625, promotions=265, versions=13955, vocab.<id>=47257
+  saved again from the restored project: items identical to the first copy: true; counts {"c":4,"v":6,"f":3,"d":3}; qualifications []
+RESTORE astryx/small: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"astryx"}}; record counts {"screens":10,"journeys":2,"blockRecords":0,"compositions":7,"finalized":9,"drafts":6,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 15 versions (9 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 133146 code units in 7 keys: promotions=265, restore=3283, versions=46589, drafts=27933, flows.<id>=1830, conversions=473, vocab.<id>=52773
+  saved again from the restored project: items identical to the first copy: true; counts {"c":7,"v":15,"f":9,"d":6}; qualifications []
+RESTORE astryx/medium: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"astryx"}}; record counts {"screens":18,"journeys":4,"blockRecords":0,"compositions":16,"finalized":39,"drafts":15,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 54 versions (39 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 363823 code units in 7 keys: restore=9068, drafts=76863, conversions=473, promotions=265, flows.<id>=3600, vocab.<id>=63777, versions=209777
+  saved again from the restored project: items identical to the first copy: true; counts {"c":16,"v":54,"f":39,"d":15}; qualifications []
+RESTORE astryx/large: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"astryx"}}; record counts {"screens":36,"journeys":8,"blockRecords":0,"compositions":44,"finalized":203,"drafts":43,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 246 versions (203 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 1463578 code units in 7 keys: flows.<id>=7140, drafts=229127, restore=35924, vocab.<id>=88584, versions=1102065, conversions=473, promotions=265
+  saved again from the restored project: items identical to the first copy: true; counts {"c":44,"v":246,"f":203,"d":43}; qualifications []
+RESTORE shadcn/fixture: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"shadcn"}}; record counts {"screens":14,"journeys":1,"blockRecords":0,"compositions":2,"finalized":2,"drafts":2,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 4 versions (2 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 377325 code units in 7 keys: versions=2463, vocab.<id>=366430, drafts=5174, promotions=387, flows.<id>=1006, restore=1403, conversions=462
+  saved again from the restored project: items identical to the first copy: true; counts {"c":2,"v":4,"f":2,"d":2}; qualifications []
+RESTORE shadcn/small: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"shadcn"}}; record counts {"screens":18,"journeys":2,"blockRecords":0,"compositions":5,"finalized":8,"drafts":5,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 13 versions (8 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 399575 code units in 7 keys: versions=9381, promotions=387, drafts=8624, vocab.<id>=375943, flows.<id>=1952, conversions=462, restore=2826
+  saved again from the restored project: items identical to the first copy: true; counts {"c":5,"v":13,"f":8,"d":5}; qualifications []
+RESTORE shadcn/medium: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"shadcn"}}; record counts {"screens":26,"journeys":4,"blockRecords":0,"compositions":14,"finalized":38,"drafts":14,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 52 versions (38 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 473227 code units in 7 keys: flows.<id>=3844, restore=8611, vocab.<id>=396954, conversions=462, promotions=387, versions=43989, drafts=18980
+  saved again from the restored project: items identical to the first copy: true; counts {"c":14,"v":52,"f":38,"d":14}; qualifications []
+RESTORE shadcn/large: restored (listed, journal removed); entry source {"kind":"imported","compositions":{"reference":"shadcn"}}; record counts {"screens":44,"journeys":8,"blockRecords":0,"compositions":42,"finalized":202,"drafts":42,"promoted":1,"converted":1}; refused 0; release {"packagedVersion":"same","upstreamVersion":"same","dspackFormat":"same"}
+  opened by loadLibrary: 244 versions (202 finalized), 0 issues, 0 unopened; approvals record absent; IndexedDB databases after restore and load: []
+  restored project stored 768926 code units in 7 keys: flows.<id>=7628, drafts=51236, vocab.<id>=440373, promotions=387, restore=35467, conversions=462, versions=233373
+  saved again from the restored project: items identical to the first copy: true; counts {"c":42,"v":244,"f":202,"d":42}; qualifications []
+keys left with a journal suffix: 0; projects listed: 8

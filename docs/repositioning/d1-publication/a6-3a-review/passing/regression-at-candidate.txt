@@ -1,0 +1,63 @@
+# Independent execution at the candidate (c12c789), in an isolated worktree: 'pnpm test' at the repository root (exit 0)
+packages/a2ui-versions test: Test Files 1 passed (1)
+packages/a2ui-versions test: Tests 2 passed (2)
+packages/contracts test: Test Files 1 passed (1)
+packages/contracts test: Tests 2 passed (2)
+packages/agui-bridge test: Test Files 3 passed (3)
+packages/agui-bridge test: Tests 10 passed (10)
+packages/a2ui-ingest test: Test Files 4 passed (4)
+packages/a2ui-ingest test: Tests 24 passed (24)
+packages/composer-core test: Test Files 54 passed (54)
+packages/composer-core test: Tests 1104 passed (1104)
+packages/replay test: Test Files 6 passed (6)
+packages/replay test: Tests 25 passed (25)
+packages/wireframe-renderers test: Test Files 1 passed (1)
+packages/wireframe-renderers test: Tests 11 passed (11)
+packages/shadcn-renderers test: Test Files 8 passed (8)
+packages/shadcn-renderers test: Tests 107 passed (107)
+packages/worker-runtime test: Test Files 1 passed (1)
+packages/worker-runtime test: Tests 19 passed (19)
+packages/block-bench test: Test Files 20 passed (20)
+packages/block-bench test: Tests 305 passed (305)
+apps/authority test: Test Files 41 passed (41)
+apps/authority test: Tests 421 passed | 3 skipped (424)
+packages/scenarios test: Test Files 1 passed (1)
+packages/scenarios test: Tests 5 passed (5)
+packages/shadcn-form-renderers test: Test Files 5 passed (5)
+packages/shadcn-form-renderers test: Tests 37 passed (37)
+apps/composer-runner test: Test Files 4 passed (4)
+apps/composer-runner test: Tests 35 passed (35)
+apps/web test: Test Files 1 passed (1)
+apps/web test: Tests 6 passed (6)
+apps/agent test: Test Files 4 passed (4)
+apps/agent test: Tests 66 passed (66)
+apps/composer test: Test Files 108 passed (108)
+apps/composer test: Tests 1981 passed (1981)
+
+# the A6.3a unit file and A6.2's portability files inside that run
+apps/composer test: ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests)
+apps/composer test: ✓ experimental/portability/a6-2-hash.test.ts (39 tests)
+apps/composer test: ✓ experimental/portability/a6-2-history.test.ts (9 tests)
+apps/composer test: ✓ experimental/portability/a6-2-integrity-limits.test.ts (44 tests)
+apps/composer test: ✓ experimental/portability/a6-2-isolation.test.ts (11 tests)
+apps/composer test: ✓ experimental/portability/a6-2-planner.test.ts (29 tests)
+apps/composer test: ✓ experimental/portability/a6-2-saver.test.ts (43 tests)
+apps/composer test: ✓ experimental/portability/a6-2-validate.test.ts (89 tests)
+apps/composer test: ✓ experimental/workspace/a6-3a-promotion-safety.test.ts (98 tests)
+# A6.2 portability total: 272 tests in 8 files
+
+# 'pnpm -r typecheck' (exit 0): last lines
+apps/composer typecheck: [composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+apps/composer typecheck: [composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+apps/agent typecheck: Done
+apps/web typecheck: Done
+apps/composer typecheck: Done
+exit 0
+
+# builds (exit 0 each), candidate and checkpoint: check lines
+cand-build-default: > pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs check-default-artifact: 30 files clean of 123 markers 
+cand-build-exp: 
+cand-build-local: 
+arch-build-default: > pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs check-default-artifact: 30 files clean of 123 markers 
+arch-build-exp: 
+arch-build-local: 

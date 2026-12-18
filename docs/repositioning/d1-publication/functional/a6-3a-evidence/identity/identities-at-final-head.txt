@@ -1,0 +1,63 @@
+checked (UTC): 2026-12-17T01:08:00Z, on the committed record at 327468582f3d1eed9bb7ae120efb27b46e0ea866
+== identities ==
+fbe5a5ec873183c512ba8c423c8b03e8059b4cda   -> fbe5a5ec873183c512ba8c423c8b03e8059b4cda  Merge pull request #194: A6.2 the portable file contract, pure saver, validator and restor
+8f482f5768d280eb46682e8b16e1941ff4535650   -> 8f482f5768d280eb46682e8b16e1941ff4535650  docs(a6.2): say exactly what the end-identities commit changed
+7f8ff99                                    -> 7f8ff998e90a7707bd29bfac56568e6e9e4a3af2  docs(a6.2): formal closure: merge, main CI (both attempts), production, O-6
+85399eb0653d8622bf0fa2a7ffc76acc772219c6   -> 85399eb0653d8622bf0fa2a7ffc76acc772219c6  A6.2: targeted independent acceptance of the SF-1 and SF-2 corrections
+64587c7                                    -> 64587c753c14517580e3478bdc2bdd8a2da043a1  A6.3 architecture checkpoint: persistence, recovery, governance safety and the designer's 
+9eaca51                                    -> 9eaca51183b858e957b89a3b5eb382f8ba4c7f54  A6.3a: fail-closed promotion gate and promotion-writer protections
+origin/main: fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+origin/claude/zen-cerf-guson4: 64587c753c14517580e3478bdc2bdd8a2da043a1
+tree 8f482f5: 7040217882d4d7d0b74e37d92fdaa66f8f116a23; tree fbe5a5e: 7040217882d4d7d0b74e37d92fdaa66f8f116a23
+the checkpoint 64587c7 is an ancestor of 327468582f3d1eed9bb7ae120efb27b46e0ea866
+main fbe5a5e is an ancestor of 327468582f3d1eed9bb7ae120efb27b46e0ea866
+== paths changed outside docs/ ==
+main..327468582f3d1eed9bb7ae120efb27b46e0ea866:
+  apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts
+  apps/composer/experimental/workspace/authoring.ts
+  apps/composer/experimental/workspace/library.tsx
+  apps/composer/experimental/workspace/runtime.ts
+  e2e/a6-3a-fixture.json
+  e2e/composer-a6-3a.spec.ts
+  playwright.composer-experimental.config.ts
+64587c7..327468582f3d1eed9bb7ae120efb27b46e0ea866:
+  apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts
+  apps/composer/experimental/workspace/authoring.ts
+  apps/composer/experimental/workspace/library.tsx
+  apps/composer/experimental/workspace/runtime.ts
+  e2e/a6-3a-fixture.json
+  e2e/composer-a6-3a.spec.ts
+  playwright.composer-experimental.config.ts
+inside apps/composer/experimental/workspace/ outside runtime.ts, authoring.ts, library.tsx and the new test: 0
+protected: storage.ts, discovery.ts, eligibility.ts, context.ts, portability/, packages/, apps/authority/, workflows, lockfile changed: 0
+== docs changed 64587c7..327468582f3d1eed9bb7ae120efb27b46e0ea866 ==
+  M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+  A	docs/repositioning/d1-publication/functional/A6.3a.md
+  M	docs/repositioning/d1-publication/functional/ROADMAP.md
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/README.md
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/SHA256SUMS
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/ci/check-runs.json
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/ci/job-protocol-p0-153921977511.txt
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/ci/job-test-153921977904.txt
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/ci/jobs.json
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/ci/production-after-ci.txt
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/ci/run.json
+  A	docs/repositioning/d1-publication/functional/a6-3a-evidence/ci/summary.txt
+  (69 paths)
+A6-DECISIONS.md: lines removed 0, added 91 (section 11 appended only)
+== preserved records, byte-identical to the checkpoint at 327468582f3d1eed9bb7ae120efb27b46e0ea866 ==
+docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md: 0 changed
+docs/repositioning/d1-publication/functional/a6-3-architecture-evidence: 0 changed
+docs/repositioning/d1-publication/a6-2-review: 0 changed
+docs/repositioning/d1-publication/a6-2-corrections-review: 0 changed
+docs/repositioning/d1-publication/functional/a6-2-evidence: 0 changed
+docs/repositioning/d1-publication/functional/A6.2.md: 0 changed
+docs/repositioning/d1-publication/functional/A6.2-ARCHITECTURE.md: 0 changed
+a6-3-architecture-evidence tracked files at 327468582f3d1eed9bb7ae120efb27b46e0ea866: 66
+a6-2-review vs adf2b09: 0 differ; a6-2-corrections-review vs 85399eb: 0 differ
+== toolchain ==
+"@aestheticfunction/dspack-emit": "^0.10.0"
+dspack-gen": "0.7.1"
+dspack-gen": "^0.7.1"
+dspack-gen-theme": "npm:@aestheticfunction/dspack-gen@0.6.0"
+runtime/emitter/generator files changed 64587c7..327468582f3d1eed9bb7ae120efb27b46e0ea866: 0

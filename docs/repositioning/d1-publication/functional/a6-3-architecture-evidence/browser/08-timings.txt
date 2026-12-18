@@ -1,0 +1,7 @@
+Chromium 158.0.8127.88 (headless, Linux). Times are from this machine and are indicative only.
+astryx/fixture: 6 versions, 160738 bytes; prepare the copy 19 ms; re-check its inputs 0 ms (current true); plan the restore 57 ms (ok true); the whole restore, planning again and one 50 ms wait included, 83 ms → restored
+astryx/medium: 54 versions, 1097637 bytes; prepare the copy 92 ms; re-check its inputs 0 ms (current true); plan the restore 149 ms (ok true); the whole restore, planning again and one 50 ms wait included, 229 ms → restored
+astryx/large: 246 versions, 4738516 bytes; prepare the copy 403 ms; re-check its inputs 0 ms (current true); plan the restore 485 ms (ok true); the whole restore, planning again and one 50 ms wait included, 687 ms → restored
+shadcn/fixture: 4 versions, 571895 bytes; prepare the copy 12 ms; re-check its inputs 0 ms (current true); plan the restore 62 ms (ok true); the whole restore, planning again and one 50 ms wait included, 84 ms → restored
+shadcn/medium: 52 versions, 852912 bytes; prepare the copy 28 ms; re-check its inputs 0 ms (current true); plan the restore 187 ms (ok true); the whole restore, planning again and one 50 ms wait included, 201 ms → restored
+shadcn/large: 244 versions, 1750993 bytes; prepare the copy 61 ms; re-check its inputs 0 ms (current true); plan the restore 616 ms (ok true); the whole restore, planning again and one 50 ms wait included, 687 ms → restored

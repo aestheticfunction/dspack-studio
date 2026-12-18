@@ -1,0 +1,8 @@
+# probe q1e (new candidate): stored text in another form, read by the existing reader, saved, then planned
+The stored text is written past the writer (as a hand-edited browser store could hold it). That the existing reader normalizes it is inherited behavior, outside this correction; what is shown is that the saver's output is nevertheless a fixed point and is not refused.
+ok   | the existing reader reads the record | "ok"
+ok   | what it returns is the parser's form: schema order, trimmed, the top-level __proto__ gone, the default present | ["id","Zone",false,true]
+ok   | the saver saves it with no stop, qualification or note | {"ok":true,"qualifications":[],"notes":[]}
+ok   | the travelling definition is the reader's reading without status | true
+ok   | planned: nothing refused; the planned definition is the file's | [[],true]
+## 5 held, 0 did not

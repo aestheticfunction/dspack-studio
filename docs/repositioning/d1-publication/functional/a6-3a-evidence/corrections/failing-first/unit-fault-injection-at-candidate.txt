@@ -1,0 +1,73 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts (38 tests | 2 failed | 36 skipped) 779ms
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload
+   ↓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · control: an entry that names no stored composition (left by an earlier session) is replaced by the new promotion
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · discard keeps the entry while a version of the composition is still stored (another tab finalized it)
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · control: discard of a block-made draft that nothing else holds removes exactly its entry, as before
+   × F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it 47ms
+     → expected 'discarded' to match /not discarded/
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · control: an entry that names no stored composition (left by an earlier session) is replaced by the new promotion
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · discard keeps the entry while a version of the composition is still stored (another tab finalized it)
+   ↓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · control: discard of a block-made draft that nothing else holds removes exactly its entry, as before
+   × F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it 54ms
+     → expected 'discarded' to match /not discarded/
+   ↓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X
+   ↓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval
+   ↓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · controls: a current tab edits as before; a tab that only missed another tab's new entry edits as before
+   ↓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X
+   ↓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval
+   ↓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · controls: a current tab edits as before; a tab that only missed another tab's new entry edits as before
+   ↓ F-5 · persistent storage that becomes inaccessible is not session-only storage > astryx · a persistent workspace whose adapter is gone at the promotion: refused, nothing made
+   ↓ F-5 · persistent storage that becomes inaccessible is not session-only storage > astryx · control: a workspace loaded without persistent storage keeps a promotion for the session, gated by what it holds
+   ↓ F-5 · persistent storage that becomes inaccessible is not session-only storage > shadcn · a persistent workspace whose adapter is gone at the promotion: refused, nothing made
+   ↓ F-5 · persistent storage that becomes inaccessible is not session-only storage > shadcn · control: a workspace loaded without persistent storage keeps a promotion for the session, gated by what it holds
+   ↓ F-6 · the refusals say what happened once, plainly > a promotion refused over an unreadable record: one reason, one consequence
+   ↓ F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'
+   ↓ F-6 · the refusals say what happened once, plainly > Agents: the unknown-state reason is not followed by the block hint; a block's own items still are
+   ↓ F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version
+   ↓ F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record readable: a block-made version is held by its block's items; an ordinary device version is not
+   ↓ M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved
+   ↓ M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved
+   ↓ the connected browser fixture > is exactly what the real writers store in the Sample (A6_3A_WRITE_FIXTURE=1 writes it)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · fault injection: the entry this tab holds cannot be written back before its discard: nothing is discarded, X is not stored again without it
+AssertionError: expected 'discarded' to match /not discarded/
+
+[32m- Expected:[39m 
+/not discarded/
+
+[31m+ Received:[39m 
+"discarded"
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:310:51
+    308|       const gone = await discardDraftVersion(mine, p.ordinary, p.ordin…
+    309|       p.base.throwOnWrite.clear();
+    310|       expect(gone.ok ? "discarded" : gone.reason).toMatch(/not discard…
+       |                                                   ^
+    311|       expect(snapshot(p.base), "nothing written: no draft discarded, X…
+    312|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 36 skipped (38)
+   Start at  20:11:19
+   Duration  1.84s (transform 568ms, setup 0ms, collect 865ms, tests 779ms, environment 0ms, prepare 43ms)
+

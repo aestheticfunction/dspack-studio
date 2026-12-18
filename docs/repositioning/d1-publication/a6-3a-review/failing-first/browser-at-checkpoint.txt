@@ -1,0 +1,37 @@
+# focused browser spec against the checkpoint's experimental artifact (64587c7): playwright; expected 2, unexpected 16, flaky 0, skipped 0
+# by status: {'failed': 16, 'passed': 2}
+# failures whose first line is an assertion (AssertionError / Error: expect / a named expectation): 16 of 16
+FAILED   [composer-experimental] A6.3a (astryx): promotion-record safety › P1 (astryx): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+         Error: the block-made draft is offered approval
+FAILED   [composer-experimental] A6.3a (astryx): promotion-record safety › P2 (astryx): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+         Error: still offered to agents over an unreadable record
+FAILED   [composer-experimental] A6.3a (astryx): promotion-record safety › P3 (astryx): a page loaded while the record was readable approves nothing once it can't be read
+         Error: a stale page approved a draft over an unreadable record
+FAILED   [composer-experimental] A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+         Error: discard replaced a record it could not read
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (astryx): promotion-record safety › P1 (astryx): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+         Error: the block-made draft is offered approval
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (astryx): promotion-record safety › P2 (astryx): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+         Error: still offered to agents over an unreadable record
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (astryx): promotion-record safety › P3 (astryx): a page loaded while the record was readable approves nothing once it can't be read
+         Error: a stale page approved a draft over an unreadable record
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+         Error: discard replaced a record it could not read
+FAILED   [composer-experimental] A6.3a (shadcn): promotion-record safety › P1 (shadcn): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+         Error: the block-made draft is offered approval
+FAILED   [composer-experimental] A6.3a (shadcn): promotion-record safety › P2 (shadcn): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+         Error: still offered to agents over an unreadable record
+FAILED   [composer-experimental] A6.3a (shadcn): promotion-record safety › P3 (shadcn): a page loaded while the record was readable approves nothing once it can't be read
+         Error: a stale page approved a draft over an unreadable record
+FAILED   [composer-experimental] A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+         Error: discard replaced a record it could not read
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (shadcn): promotion-record safety › P1 (shadcn): over an unreadable block information record, the block-made draft is not offered approval and cannot be approved; nothing stored changes
+         Error: the block-made draft is offered approval
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (shadcn): promotion-record safety › P2 (shadcn): an approved version's use by agents is suspended, not withdrawn, while the record can't be read, and Try again restores it
+         Error: still offered to agents over an unreadable record
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (shadcn): promotion-record safety › P3 (shadcn): a page loaded while the record was readable approves nothing once it can't be read
+         Error: a stale page approved a draft over an unreadable record
+FAILED   [composer-experimental-a2ui-1.0] A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+         Error: discard replaced a record it could not read
+PASSED   [composer-experimental] A6.3a: what is unaffected › P5: a project that never promoted anything (no promotions record) approves as before, and the Sample is as it was
+PASSED   [composer-experimental-a2ui-1.0] A6.3a: what is unaffected › P5: a project that never promoted anything (no promotions record) approves as before, and the Sample is as it was

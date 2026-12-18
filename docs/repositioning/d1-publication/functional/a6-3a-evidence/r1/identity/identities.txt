@@ -1,0 +1,50 @@
+A6.3a supplemental (R-1): identities, checked 2026-12-17T23:47Z in a clone of aestheticfunction/dspack-studio
+
+== The reviewed identities
+a3acba2  a3acba2a198e7d024b8b24191a48e07264245e15  A6.3a corrections: identities at the final head
+c12c789  c12c789a02474a1e30b0803867c7ad157539a92b  A6.3a: identities at the final head
+9eaca51  9eaca51183b858e957b89a3b5eb382f8ba4c7f54  A6.3a: fail-closed promotion gate and promotion-writer protections
+457407c  457407c105cc316d518563d301e4fe84305686a9  A6.3a corrections: F-1 to F-6 and the narrow L-4 refusal
+7b080a2  7b080a284d01dc01ef00dfd345e9cb133afa0cd6  docs(a6.3a): independent acceptance review of promotion-record safety (TARGETED REVISIONS 
+64587c7  64587c753c14517580e3478bdc2bdd8a2da043a1  A6.3 architecture checkpoint: persistence, recovery, governance safety and the designer's 
+fbe5a5e  fbe5a5ec873183c512ba8c423c8b03e8059b4cda  Merge pull request #194: A6.2 the portable file contract, pure saver, validator and restor
+8f482f5  8f482f5768d280eb46682e8b16e1941ff4535650  docs(a6.2): say exactly what the end-identities commit changed
+7f8ff99  7f8ff998e90a7707bd29bfac56568e6e9e4a3af2  docs(a6.2): formal closure: merge, main CI (both attempts), production, O-6
+85399eb  85399eb0653d8622bf0fa2a7ffc76acc772219c6  A6.2: targeted independent acceptance of the SF-1 and SF-2 corrections
+
+origin/main                         fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+origin/claude/charming-fermi-mf1g80 7b080a284d01dc01ef00dfd345e9cb133afa0cd6  (the review)
+origin/claude/zen-cerf-guson4       64587c753c14517580e3478bdc2bdd8a2da043a1  (the architecture checkpoint)
+This round started from a3acba2 (the head of claude/loving-albattani-nqim54 and of pull request 195 when R-1 was authorized)
+merge-base(a3acba2, origin/main) = fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+
+== Pull request 195 (REST)
+state=open draft=true merged=false base=main head=claude/loving-albattani-nqim54
+
+== Existing evidence preserved: trees at a3acba2 and at the working head
+docs/repositioning/d1-publication/a6-3a-review
+  a3acba2 b8d710f9e9ae8dd1f00933698f942da75d491f0d
+  HEAD    b8d710f9e9ae8dd1f00933698f942da75d491f0d
+docs/repositioning/d1-publication/functional/a6-3a-evidence
+  a3acba2 7c1cbaa988d3bac552c1f038fdf9b9d6e3baa03f
+  HEAD    7c1cbaa988d3bac552c1f038fdf9b9d6e3baa03f
+docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  a3acba2 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb
+  HEAD    2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb
+docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  a3acba2 5f7d0eae804d4970c2a124c7e45e39b21611edba
+  HEAD    5f7d0eae804d4970c2a124c7e45e39b21611edba
+docs/repositioning/d1-publication/functional/A6.3a.md
+  a3acba2 add29ff3c7cc52ecca6b1e9c9b8495bcf80f0a8c
+  HEAD    add29ff3c7cc52ecca6b1e9c9b8495bcf80f0a8c
+review tree at 7b080a2: b8d710f9e9ae8dd1f00933698f942da75d491f0d  tracked files: 69
+
+== Paths changed since a3acba2 (committed)
+ .../experimental/workspace/a6-3a-r1-await.test.ts  | 121 ++++++
+ .../experimental/workspace/a6-3a-r1.test.ts        | 434 +++++++++++++++++++++
+ apps/composer/experimental/workspace/authoring.ts  |   4 +-
+ apps/composer/experimental/workspace/conversion.ts |   9 +-
+ .../experimental/workspace/new-composition.ts      |   6 +-
+ e2e/composer-a6-3a-r1.spec.ts                      | 186 +++++++++
+ playwright.composer-experimental.config.ts         |   4 +-
+ 7 files changed, 758 insertions(+), 6 deletions(-)

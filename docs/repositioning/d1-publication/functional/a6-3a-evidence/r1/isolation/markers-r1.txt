@@ -1,0 +1,12 @@
+control: the markers in the source of apps/composer/experimental/workspace/authoring.ts, apps/composer/experimental/workspace/new-composition.ts, apps/composer/experimental/workspace/conversion.ts
+  head / not in the reviewed head: ". No composition was made"
+head-default: 30 files; files carrying a marker: 0; markers seen: 0 of 1
+head-experimental: 59 files; files carrying a marker: 1 [_next/static/chunks/728.29fbb5c55e27d3b8.js (1)]; markers seen: 1 of 1
+head-local: 59 files; files carrying a marker: 1 [_next/static/chunks/206.345d8d1f78593def.js (1)]; markers seen: 1 of 1
+reviewed-default: 30 files; files carrying a marker: 0; markers seen: 0 of 1
+reviewed-experimental: 59 files; files carrying a marker: 0; markers seen: 0 of 1
+reviewed-local: 59 files; files carrying a marker: 0; markers seen: 0 of 1
+main-default: 30 files; files carrying a marker: 0; markers seen: 0 of 1
+main-experimental: 59 files; files carrying a marker: 0; markers seen: 0 of 1
+main-local: 59 files; files carrying a marker: 0; markers seen: 0 of 1
+ok

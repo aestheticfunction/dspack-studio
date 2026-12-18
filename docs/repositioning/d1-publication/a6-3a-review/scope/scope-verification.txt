@@ -1,0 +1,94 @@
+# Scope verification (independent execution: git, read-only). main=fbe5a5ec873183c512ba8c423c8b03e8059b4cda checkpoint=64587c753c14517580e3478bdc2bdd8a2da043a1 candidate=c12c789a02474a1e30b0803867c7ad157539a92b
+
+## paths changed outside docs/, checkpoint..candidate (name-status, then numstat)
+A	apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts
+M	apps/composer/experimental/workspace/authoring.ts
+M	apps/composer/experimental/workspace/library.tsx
+M	apps/composer/experimental/workspace/runtime.ts
+A	e2e/a6-3a-fixture.json
+A	e2e/composer-a6-3a.spec.ts
+M	playwright.composer-experimental.config.ts
+641	0	apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts
+32	7	apps/composer/experimental/workspace/authoring.ts
+43	5	apps/composer/experimental/workspace/library.tsx
+51	4	apps/composer/experimental/workspace/runtime.ts
+2406	0	e2e/a6-3a-fixture.json
+249	0	e2e/composer-a6-3a.spec.ts
+2	2	playwright.composer-experimental.config.ts
+
+## paths changed outside docs/, main..candidate
+A	apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts
+M	apps/composer/experimental/workspace/authoring.ts
+M	apps/composer/experimental/workspace/library.tsx
+M	apps/composer/experimental/workspace/runtime.ts
+A	e2e/a6-3a-fixture.json
+A	e2e/composer-a6-3a.spec.ts
+M	playwright.composer-experimental.config.ts
+
+## paths changed outside docs/, main..checkpoint: 0
+
+## the two testMatch lines
+--- a/playwright.composer-experimental.config.ts
++++ b/playwright.composer-experimental.config.ts
+-  projects: [{ name: "composer-experimental", testMatch: ["composer-blocks.spec.ts", "composer-blocks-provenance.spec.ts", "composer-blocks-receipts.spec.ts", "composer-blocks-a11y.spec.ts", "composer-beta.spec.ts", "composer-library.spec.ts", "composer-authoring.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-withdrawal.spec.ts", "composer-template.spec.ts", "c
++  projects: [{ name: "composer-experimental", testMatch: ["composer-blocks.spec.ts", "composer-blocks-provenance.spec.ts", "composer-blocks-receipts.spec.ts", "composer-blocks-a11y.spec.ts", "composer-beta.spec.ts", "composer-library.spec.ts", "composer-authoring.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-withdrawal.spec.ts", "composer-template.spec.ts", "c
+-      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts", "composer-v6d.spec.ts", "composer-v6e.spec.ts", "composer-f2-buttons-experimenta
++      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts", "composer-v6d.spec.ts", "composer-v6e.spec.ts", "composer-f2-buttons-experimenta
+
+## commits checkpoint..candidate, with the paths each changes outside docs/
+b0c526bdae204119f87e38c29bc2ca35524650dd A6.3a: the owner's decisions on A6.3 and the authorization of A6.3a; baseline identities
+    outside docs/: 
+    files changed in all: 5
+efade000f56df3b7537a80ff8fc4592bd85e9f9b A6.3a: failing-first tests for promotion-record safety (N17-N19, freshness, writers)
+    outside docs/: apps/composer/experimental/workspace/a6-3a-promotion-safety.test.ts e2e/a6-3a-fixture.json e2e/composer-a6-3a.spec.ts playwright.composer-experimental.config.ts 
+    files changed in all: 4
+9eaca51183b858e957b89a3b5eb382f8ba4c7f54 A6.3a: fail-closed promotion gate and promotion-writer protections
+    outside docs/: apps/composer/experimental/workspace/authoring.ts apps/composer/experimental/workspace/library.tsx apps/composer/experimental/workspace/runtime.ts 
+    files changed in all: 3
+327468582f3d1eed9bb7ae120efb27b46e0ea866 A6.3a: the record, its evidence and the roadmap
+    outside docs/: 
+    files changed in all: 64
+c12c789a02474a1e30b0803867c7ad157539a92b A6.3a: identities at the final head
+    outside docs/: 
+    files changed in all: 6
+
+## test files unchanged since the failing-first commit efade00 (empty = unchanged)
+(end)
+
+## trees and blobs that must not change: main | checkpoint | candidate
+SAME apps/composer/experimental/workspace/storage.ts 39c47079eb8dcad0a1149dec6f6a5abcdf724498 39c47079eb8dcad0a1149dec6f6a5abcdf724498 39c47079eb8dcad0a1149dec6f6a5abcdf724498
+SAME apps/composer/experimental/workspace/discovery.ts 41b1c0f405855cd5edf8409324dbb9a3a04de5fb 41b1c0f405855cd5edf8409324dbb9a3a04de5fb 41b1c0f405855cd5edf8409324dbb9a3a04de5fb
+SAME apps/composer/experimental/workspace/eligibility.ts aba98ad415cbef8256e11ca511b2290c4c3c2a6f aba98ad415cbef8256e11ca511b2290c4c3c2a6f aba98ad415cbef8256e11ca511b2290c4c3c2a6f
+SAME apps/composer/experimental/workspace/context.ts 23f9f0962f008e87a93caad104a9570e50d32ee4 23f9f0962f008e87a93caad104a9570e50d32ee4 23f9f0962f008e87a93caad104a9570e50d32ee4
+SAME apps/composer/experimental/workspace/authority.ts 5b85d172095f2f31326330630b0de4ba9e4770f8 5b85d172095f2f31326330630b0de4ba9e4770f8 5b85d172095f2f31326330630b0de4ba9e4770f8
+SAME apps/composer/experimental/workspace/session.ts 79093d8f874d914c22fd330e2783f9849e8a0fbe 79093d8f874d914c22fd330e2783f9849e8a0fbe 79093d8f874d914c22fd330e2783f9849e8a0fbe
+SAME apps/composer/experimental/workspace/project-agents.ts 1aae9e7de6edbfd7ffe91b1d0ee1e6e8543c12fc 1aae9e7de6edbfd7ffe91b1d0ee1e6e8543c12fc 1aae9e7de6edbfd7ffe91b1d0ee1e6e8543c12fc
+SAME apps/composer/experimental/workspace/connected 0a4d48b6d2e1b788c852f0f155326a29529a54cd 0a4d48b6d2e1b788c852f0f155326a29529a54cd 0a4d48b6d2e1b788c852f0f155326a29529a54cd
+SAME apps/composer/experimental/portability d6eeea966fca5c41ad219132653de81f0e04b199 d6eeea966fca5c41ad219132653de81f0e04b199 d6eeea966fca5c41ad219132653de81f0e04b199
+SAME apps/composer/experimental/blocks 54851d0785636f5987bb6b2871547c1230e49d74 54851d0785636f5987bb6b2871547c1230e49d74 54851d0785636f5987bb6b2871547c1230e49d74
+SAME apps/composer/scripts bc7ed752a6ed9cc822a8ded74a0cda522bb859d3 bc7ed752a6ed9cc822a8ded74a0cda522bb859d3 bc7ed752a6ed9cc822a8ded74a0cda522bb859d3
+SAME apps/authority ae1692fffad9880e6cde6e2d4f3e51af45974696 ae1692fffad9880e6cde6e2d4f3e51af45974696 ae1692fffad9880e6cde6e2d4f3e51af45974696
+SAME apps/composer-runner 5efe7da48530cb9b491367895c664748b78374ef 5efe7da48530cb9b491367895c664748b78374ef 5efe7da48530cb9b491367895c664748b78374ef
+SAME apps/agent 03c00035828e434b3c6dc3a05c83e024106816e8 03c00035828e434b3c6dc3a05c83e024106816e8 03c00035828e434b3c6dc3a05c83e024106816e8
+SAME apps/web 5999defa93f6e417f659e8dcff4c6fa967187e40 5999defa93f6e417f659e8dcff4c6fa967187e40 5999defa93f6e417f659e8dcff4c6fa967187e40
+SAME packages ca1f7a68f0fe1502a7e1aeaeac98a7f041f154a8 ca1f7a68f0fe1502a7e1aeaeac98a7f041f154a8 ca1f7a68f0fe1502a7e1aeaeac98a7f041f154a8
+SAME pnpm-lock.yaml d9a22c165b7544e129d170fa4f8becaff8c28961 d9a22c165b7544e129d170fa4f8becaff8c28961 d9a22c165b7544e129d170fa4f8becaff8c28961
+SAME .github 92bb660c6c6fad8d3f7a13e4e6370a2d9dd5af80 92bb660c6c6fad8d3f7a13e4e6370a2d9dd5af80 92bb660c6c6fad8d3f7a13e4e6370a2d9dd5af80
+SAME playwright.composer-local.config.ts 7bf9530efaa12e1744ccbc0098b7e04da929ff45 7bf9530efaa12e1744ccbc0098b7e04da929ff45 7bf9530efaa12e1744ccbc0098b7e04da929ff45
+SAME playwright.composer-smoke.config.ts 6ab8e241593a78816727050445cd7d7a244b8c88 6ab8e241593a78816727050445cd7d7a244b8c88 6ab8e241593a78816727050445cd7d7a244b8c88
+SAME playwright.config.ts 912600e013629607b33af2aa1049d599b0e7c8f2 912600e013629607b33af2aa1049d599b0e7c8f2 912600e013629607b33af2aa1049d599b0e7c8f2
+SAME apps/authority/prepared-gates.lock.json be5568f04182fb39f8c337dfa0f612e3d9b0911d be5568f04182fb39f8c337dfa0f612e3d9b0911d be5568f04182fb39f8c337dfa0f612e3d9b0911d
+SAME packages/worker-runtime/prepared-gates.lock.json be5568f04182fb39f8c337dfa0f612e3d9b0911d be5568f04182fb39f8c337dfa0f612e3d9b0911d be5568f04182fb39f8c337dfa0f612e3d9b0911d
+SAME packages/composer-core/src/compositions/governance.ts bea0ae6950bce61a211620824f98405c60bc3fa9 bea0ae6950bce61a211620824f98405c60bc3fa9 bea0ae6950bce61a211620824f98405c60bc3fa9
+SAME apps/composer/package.json 2be758a22a8ad52eea8f28493062ba9da64fc95d 2be758a22a8ad52eea8f28493062ba9da64fc95d 2be758a22a8ad52eea8f28493062ba9da64fc95d
+
+## identities carried by unchanged files
+runtime: 56:export const COMPOSITIONS_RUNTIME_VERSION = "r1a-3";
+prepared-gates locks name runtime:    "runtime": "r1a-3" /    "runtime": "r1a-3"
+emitter and generator pins (apps/composer/package.json):  "@aestheticfunction/dspack-gen": "^0.7.1",  "dspack-gen-theme": "npm:@aestheticfunction/dspack-gen@0.6.0",  "@aestheticfunction/dspack-emit": "^0.10.0", 
+
+## docs modified (not added) checkpoint..candidate
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+## docs deleted or renamed: 0
+## docs added: 70

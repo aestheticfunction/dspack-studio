@@ -1,0 +1,90 @@
+## file job-153952243013.log lines=2626
+## ##[error] lines: 0
+## vitest package totals (Test Files / Tests)
+packages/a2ui-versions test: Test Files 1 passed (1)
+packages/a2ui-versions test: Tests 2 passed (2)
+packages/contracts test: Test Files 1 passed (1)
+packages/contracts test: Tests 2 passed (2)
+packages/agui-bridge test: Test Files 3 passed (3)
+packages/agui-bridge test: Tests 10 passed (10)
+packages/a2ui-ingest test: Test Files 4 passed (4)
+packages/a2ui-ingest test: Tests 24 passed (24)
+packages/composer-core test: Test Files 54 passed (54)
+packages/composer-core test: Tests 1104 passed (1104)
+packages/replay test: Test Files 6 passed (6)
+packages/replay test: Tests 25 passed (25)
+packages/wireframe-renderers test: Test Files 1 passed (1)
+packages/wireframe-renderers test: Tests 11 passed (11)
+packages/shadcn-renderers test: Test Files 8 passed (8)
+packages/shadcn-renderers test: Tests 107 passed (107)
+packages/worker-runtime test: Test Files 1 passed (1)
+packages/worker-runtime test: Tests 19 passed (19)
+packages/block-bench test: Test Files 20 passed (20)
+packages/block-bench test: Tests 305 passed (305)
+apps/authority test: Test Files 41 passed (41)
+apps/authority test: Tests 421 passed | 3 skipped (424)
+packages/scenarios test: Test Files 1 passed (1)
+packages/scenarios test: Tests 5 passed (5)
+packages/shadcn-form-renderers test: Test Files 5 passed (5)
+packages/shadcn-form-renderers test: Tests 37 passed (37)
+apps/composer-runner test: Test Files 4 passed (4)
+apps/composer-runner test: Tests 35 passed (35)
+apps/web test: Test Files 1 passed (1)
+apps/web test: Tests 6 passed (6)
+apps/agent test: Test Files 4 passed (4)
+apps/agent test: Tests 66 passed (66)
+apps/composer test: Test Files 108 passed (108)
+apps/composer test: Tests 1981 passed (1981)
+## playwright totals
+2247:  4 skipped
+2248:  109 passed (1.4m)
+2312:  131 passed (1.6m)
+2323:  90 passed (2.5m)
+2400:  5 skipped
+2401:  964 passed (24.1m)
+2590:  59 passed (3.2m)
+2600:  10 passed (54.2s)
+## flaky/retry/failed mentions
+0
+## artifact and isolation checks
+      1 ##[group]Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+      1 > pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+      1 [WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/authority test:    ✓ Reviewed confirmation contracts over the real routes > the legitimate journeys still complete in 0.9.1 and 1.0: hotel-results v3 and conversion-review v2, each confirmation showing every server value under its own label  791ms
+      1 apps/authority test:  ✓ test/s2b-journeys.test.ts (4 tests) 1768ms
+      1 apps/authority test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/authority typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/composer test:  ✓ experimental/shell/journeys/model.test.ts (44 tests) 17ms
+      1 apps/composer test:  ✓ experimental/shell/journeys/names.test.ts (16 tests) 5ms
+      1 apps/composer test:  ✓ experimental/shell/journeys/outliner.test.ts (15 tests) 6ms
+      1 apps/composer test:  ✓ experimental/shell/journeys/place.test.ts (5 tests) 7ms
+      1 apps/composer test:  ✓ experimental/shell/journeys/provenance.test.ts (7 tests) 5ms
+      1 apps/composer test:  ✓ experimental/shell/journeys/suggest.test.ts (39 tests) 17ms
+      1 apps/composer test:  ✓ experimental/workspace/task-journeys.test.ts (29 tests) 14330ms
+      1 apps/composer-runner test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/composer-runner typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 check-default-artifact: 30 files clean of 123 markers
+      1 check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+      1 independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+      1 node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+## performance ratios
+packages/contracts test:    Duration  1.45s (transform 234ms, setup 0ms, collect 326ms, tests 261ms, environment 0ms, prepare 266ms)
+packages/agui-bridge test:    Duration  1.65s (transform 696ms, setup 0ms, collect 1.55s, tests 463ms, environment 1ms, prepare 879ms)
+packages/a2ui-ingest test:    Duration  2.44s (transform 339ms, setup 0ms, collect 2.45s, tests 371ms, environment 1ms, prepare 834ms)
+packages/composer-core test:    Duration  23.40s (transform 2.98s, setup 0ms, collect 11.55s, tests 42.94s, environment 21ms, prepare 5.71s)
+packages/replay test:    Duration  2.32s (transform 554ms, setup 0ms, collect 2.08s, tests 204ms, environment 1ms, prepare 1.42s)
+packages/wireframe-renderers test:    Duration  2.25s (transform 412ms, setup 0ms, collect 1.21s, tests 110ms, environment 0ms, prepare 298ms)
+packages/shadcn-renderers test:    Duration  9.13s (transform 982ms, setup 0ms, collect 12.05s, tests 5.42s, environment 1ms, prepare 2.27s)
+packages/worker-runtime test:    Duration  35.32s (transform 725ms, setup 0ms, collect 2.43s, tests 32.13s, environment 0ms, prepare 210ms)
+packages/block-bench test:    Duration  65.79s (transform 3.53s, setup 0ms, collect 33.09s, tests 134.32s, environment 19ms, prepare 4.41s)
+apps/authority test:    Duration  104.40s (transform 4.81s, setup 0ms, collect 41.50s, tests 247.16s, environment 11ms, prepare 4.70s)
+packages/shadcn-form-renderers test:    Duration  1.74s (transform 555ms, setup 0ms, collect 2.20s, tests 228ms, environment 1ms, prepare 798ms)
+apps/composer-runner test:    Duration  8.89s (transform 311ms, setup 0ms, collect 1.10s, tests 7.06s, environment 0ms, prepare 239ms)
+apps/agent test:    Duration  19.14s (transform 647ms, setup 0ms, collect 2.06s, tests 16.85s, environment 1ms, prepare 551ms)
+apps/composer test:    Duration  78.31s (transform 4.19s, setup 0ms, collect 32.74s, tests 174.55s, environment 24ms, prepare 9.26s)
+   Duration  8.45s (transform 141ms, setup 0ms, collect 562ms, tests 7.67s, environment 0ms, prepare 57ms)
+······················V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":47.89999999990687,"overview":273.79999999993015},"20":{"strip":53.60000000009313,"overview":440.8499999999767}},"ratio":{"strip":1.1189979123214477,"overview":1.6101168736307128}}
+[WebServer] composer-runner: seeded demonstration 2b913d6b at 2026-12-17T01:46:29.138Z
+[WebServer] composer-runner: seeded demonstration e05e21f3 at 2026-12-17T01:46:30.190Z
+·[WebServer] composer-runner: seeded demonstration bf440892 at 2026-12-17T01:46:33.084Z
+·[WebServer] composer-runner: seeded demonstration c61561d8 at 2026-12-17T01:46:36.212Z

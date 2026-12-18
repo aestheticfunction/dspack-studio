@@ -1,0 +1,97 @@
+NC1  gate: an unreadable record blocks nothing (the unknown state is dropped)
+     source: experimental/workspace/runtime.ts; 53 of 98 tests fail (exit 1)
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, n
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing i
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       … and 47 more
+NC2  gate: an unreadable record blocks only what this tab held as promoted (not every composition of the device)
+     source: experimental/workspace/runtime.ts; 53 of 98 tests fail (exit 1)
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, n
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing i
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       … and 47 more
+NC3  freshness: the gate keeps what the library loaded and never reads the record again
+     source: experimental/workspace/runtime.ts; 33 of 98 tests fail (exit 1)
+       - N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; autho
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       - N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to a
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       - N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; a
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       - N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved ver
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       - N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, a
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       - N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authori
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       … and 27 more
+NC4  freshness: the record as stored replaces what this tab holds (another tab's discard makes it forget)
+     source: experimental/workspace/runtime.ts; 1 of 98 tests fail (exit 1)
+       - F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: provenance this library knew is not forgotten because ano
+           AssertionError: expected true to be false // Object.is equality
+NC5  approval: the late re-check before the versions write is removed
+     source: experimental/workspace/authoring.ts; 1 of 98 tests fail (exit 1)
+       - F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluate
+           AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality
+NC6  promote: a record that cannot be read is replaced (the writer guard is removed)
+     source: experimental/workspace/authoring.ts; 4 of 98 tests fail (exit 1)
+       - N18 · promote does not replace a record it could not read > invalid JSON: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is s
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+       - N18 · promote does not replace a record it could not read > unknown record fields (as a newer build would write): the promotion is refused, the record and the drafts are 
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+       - N18 · promote does not replace a record it could not read > truncated record: the promotion is refused, the record and the drafts are byte for byte as they were, nothing 
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+       - N18 · promote does not replace a record it could not read > storage access unavailable (its read throws): the promotion is refused, the record and the drafts are byte for
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+NC7  promote: writes this tab's loaded list, not the record as stored now
+     source: experimental/workspace/authoring.ts; 1 of 98 tests fail (exit 1)
+       - N18 · promote does not replace a record it could not read > keeps what another tab promoted since this library loaded
+           AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]
+NC8  promote: a failed provenance write still makes the draft (kept for this session)
+     source: experimental/workspace/authoring.ts; 2 of 98 tests fail (exit 1)
+       - N18 · a failed provenance write leaves nothing that could later be approved without it > the promotion's provenance cannot be written: refused, nothing made, nothing stor
+           AssertionError: astryx: reported as made after its provenance write failed: expected true to be false // Object.is equality
+       - N18 · a failed provenance write leaves nothing that could later be approved without it > no sequence after a failed provenance write approves a block-made draft whose blo
+           AssertionError: a block-made draft approved without its provenance: expected true to be false // Object.is equality
+NC9  discard: a record that cannot be read is replaced (the writer guard is removed)
+     source: experimental/workspace/authoring.ts; 5 of 98 tests fail (exit 1)
+       - N18 · discard does not replace a record it could not read > invalid JSON after the library loaded: the draft is discarded, the record is byte for byte as it was, and the 
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{not json' // Object.is equality
+       - N18 · discard does not replace a record it could not read > unknown record fields (as a newer build would write) after the library loaded: the draft is discarded, the rec
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+       - N18 · discard does not replace a record it could not read > truncated record after the library loaded: the draft is discarded, the record is byte for byte as it was, and 
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+       - N18 · discard does not replace a record it could not read > storage access unavailable (its read throws) after the library loaded: the draft is discarded, the record is b
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+       - N18 · discard does not replace a record it could not read > keeps what another tab promoted since this library loaded
+           AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]
+NC10  discard: writes this tab's loaded list, not the record as stored now
+     source: experimental/workspace/authoring.ts; 1 of 98 tests fail (exit 1)
+       - N18 · discard does not replace a record it could not read > keeps what another tab promoted since this library loaded
+           AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]
+NC11  discard: provenance is removed even when the draft's removal could not be stored
+     source: experimental/workspace/authoring.ts; 1 of 98 tests fail (exit 1)
+       - N18+ · no partial mutation, and what a session without device storage keeps > a discard whose draft removal cannot be stored keeps the provenance: after a reload the draf
+           AssertionError: astryx: its provenance was removed while its draft stayed stored: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimenta
+NC12  discard: a failed promotions write is not reported
+     source: experimental/workspace/authoring.ts; 1 of 98 tests fail (exit 1)
+       - N18 · discard does not replace a record it could not read > a failed promotions write is reported, never ignored
+           AssertionError: expected 'no warning' to match /could not be updated/

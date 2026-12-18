@@ -1,0 +1,45 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+stderr | experimental/workspace/a6-3a-r1-await.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · New composition (createComposition) 28ms
+   → expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · Convert a screen (storeConversion) 14ms
+   → expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · New composition (createComposition) 20ms
+   → expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · Convert a screen (storeConversion) 21ms
+   → expected 'made' to match /[Rr]eload/
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · New composition (createComposition)
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · Convert a screen (storeConversion)
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · New composition (createComposition)
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · Convert a screen (storeConversion)
+AssertionError: expected 'made' to match /[Rr]eload/
+
+- Expected: 
+/[Rr]eload/
+
++ Received: 
+"made"
+
+ ❯ experimental/workspace/a6-3a-r1-await.test.ts:115:42
+    113|         expect(after, "the other tab's discard landed inside the write…
+    114|         expect(entries(p), "the discard removed X's entry").not.toCont…
+    115|         expect(r.ok ? "made" : r.reason).toMatch(RELOAD);
+       |                                          ^
+    116|         expect(snapshot(p), "nothing written after the discard").toBe(…
+    117|         expect(drafts(p), "X is not stored again").not.toContain(p.x);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  23:40:15
+   Duration  2.01s (transform 869ms, setup 0ms, collect 1.68s, tests 137ms, environment 0ms, prepare 50ms)
+

@@ -1,0 +1,262 @@
+NC1  [original]  gate: an unreadable record blocks nothing (the unknown state is dropped)
+     source: experimental/workspace/runtime.ts; 57 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'
+           AssertionError: expected true to be false // Object.is equality
+       - a6-3a-corrections.test.ts: F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from
+           AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "
+           AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "
+           AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-promotion-safety.test.ts: N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-promotion-safety.test.ts: N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is 
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       … and 51 more
+NC2  [original]  gate: an unreadable record blocks only what this tab held as promoted
+     source: experimental/workspace/runtime.ts; 57 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'
+           AssertionError: expected true to be false // Object.is equality
+       - a6-3a-corrections.test.ts: F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from
+           AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "
+           AssertionError: hotel-results@1: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "
+           AssertionError: notification-settings@1: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-promotion-safety.test.ts: N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-promotion-safety.test.ts: N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is 
+           AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+       … and 51 more
+NC3  [original]  freshness: the gate keeps what the library loaded and never reads the record again
+     source: experimental/workspace/runtime.ts; 38 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'
+           AssertionError: expected true to be false // Object.is equality
+       - a6-3a-corrections.test.ts: F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from
+           AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "
+           AssertionError: guide-steps@1: expected [ Array(1) ] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "
+           AssertionError: guide-steps@1: expected [ Array(1) ] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-promotion-safety.test.ts: N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions inclu
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       - a6-3a-promotion-safety.test.ts: N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is of
+           AssertionError: expected [] to deeply equal [ 'hotel-results@1' ]
+       … and 32 more
+NC4  [original]  freshness: the record as stored replaces what this tab holds
+     source: experimental/workspace/runtime.ts; 4 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored reco
+           AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored reco
+           AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-promotion-safety.test.ts: F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: provenance this library knew is not forgotten b
+           AssertionError: expected 'this project’s block information chan…' to match /block's/
+       - promotion.test.ts: approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked
+           AssertionError: expected [ …(5) ] to deeply equal [ StringContaining{…} ]
+NC5  [original]  approval: the late re-check before the versions write is removed
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'
+           AssertionError: expected true to be false // Object.is equality
+       - a6-3a-promotion-safety.test.ts: F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate wa
+           AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality
+NC6  [original]  promote: a record that cannot be read is replaced (taken as empty)
+     source: experimental/workspace/authoring.ts; 5 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > a promotion refused over an unreadable record: one reason, one consequence
+           AssertionError: expected true to be false // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · promote does not replace a record it could not read > invalid JSON: the promotion is refused, the record and the drafts are byte for byte as they were, no
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · promote does not replace a record it could not read > unknown record fields (as a newer build would write): the promotion is refused, the record and the d
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · promote does not replace a record it could not read > truncated record: the promotion is refused, the record and the drafts are byte for byte as they were
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · promote does not replace a record it could not read > storage access unavailable (its read throws): the promotion is refused, the record and the drafts ar
+           AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+NC7  [original]  promote: writes this tab's loaded list, not the record as stored now
+     source: experimental/workspace/authoring.ts; 3 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · both directions at once: entries another tab added are kept, 
+           AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · both directions at once: entries another tab added are kept, 
+           AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'
+       - a6-3a-promotion-safety.test.ts: N18 · promote does not replace a record it could not read > keeps what another tab promoted since this library loaded
+           AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]
+NC8  [original]  promote: a failed provenance write still makes the draft (kept for this session)
+     source: experimental/workspace/authoring.ts; 4 of 166 tests fail (exit 1); error kinds ['AssertionError', 'Error']
+       - a6-3a-corrections.test.ts: F-5 · persistent storage that becomes inaccessible is not session-only storage > astryx · a persistent workspace whose adapter is gone at the promotion: refused
+           AssertionError: expected 'made auth-form (The new draft is kept…' to match /could not be saved|can’t be saved/
+       - a6-3a-corrections.test.ts: F-5 · persistent storage that becomes inaccessible is not session-only storage > shadcn · a persistent workspace whose adapter is gone at the promotion: refused
+           AssertionError: expected 'made auth-form (The new draft is kept…' to match /could not be saved|can’t be saved/
+       - a6-3a-promotion-safety.test.ts: N18 · a failed provenance write leaves nothing that could later be approved without it > the promotion's provenance cannot be written: refused, nothing made, no
+           AssertionError: astryx: reported as made after its provenance write failed: expected true to be false // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · a failed provenance write leaves nothing that could later be approved without it > no sequence after a failed provenance write approves a block-made draft
+           Error: this project’s block information changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved
+NC9  [original]  discard: a record that cannot be read is replaced (taken as empty)
+     source: experimental/workspace/authoring.ts; 5 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > invalid JSON after the library loaded: the draft is discarded, the record is byte for byte as it was
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{not json' // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > unknown record fields (as a newer build would write) after the library loaded: the draft is discarde
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > truncated record after the library loaded: the draft is discarded, the record is byte for byte as it
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > incompatible envelope (version 2) after the library loaded: the draft is discarded, the record is by
+           AssertionError: expected false to be true // Object.is equality
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > storage access unavailable (its read throws) after the library loaded: the draft is discarded, the r
+           AssertionError: astryx: the record is unchanged: expected '{"schema":"composer.experimental.work…' to be '{"schema":"composer.experimental.work…' // Object.is equality
+NC10  [original]  discard: writes this tab's loaded list, not the record as stored now
+     source: experimental/workspace/authoring.ts; 3 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · both directions at once: entries another tab added are kept, 
+           AssertionError: discard: the other tab's new entry: expected [ 'guide-steps-2', …(2) ] to include 'auth-form'
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · both directions at once: entries another tab added are kept, 
+           AssertionError: discard: the other tab's new entry: expected [ 'guide-steps-2', …(2) ] to include 'auth-form'
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > keeps what another tab promoted since this library loaded
+           AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]
+NC11  [original]  discard: provenance is removed even when the draft's removal could not be stored
+     source: experimental/workspace/authoring.ts; 0 of 166 tests fail (exit 0); error kinds []  <-- NOT CAUGHT
+NC12  [original]  discard: a failed promotions write is not reported
+     source: experimental/workspace/authoring.ts; 1 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > a failed promotions write is reported, never ignored
+           AssertionError: expected 'no warning' to match /could not be updated/
+C1  [F-1]  reconciliation: conflicting entries are not detected (no conflicts reported)
+     source: experimental/workspace/runtime.ts; 3 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored reco
+           AssertionError: promote: expected 'made' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored reco
+           AssertionError: promote: expected 'made' to match /[Rr]eload/
+       - promotion.test.ts: approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked
+           AssertionError: expected [ Array(1) ] to deeply equal [ StringContaining{…} ]
+C2  [F-1]  gate: a conflict is not a blocker (the held entry silently wins)
+     source: experimental/workspace/runtime.ts; 1 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - promotion.test.ts: approval waits until every block action is resolved > if the block it came from cannot be found, approval stays blocked
+           AssertionError: expected [ Array(1) ] to deeply equal [ StringContaining{…} ]
+C3  [F-1]  writers: the stored record replaces what this tab holds (held direction dropped)
+     source: experimental/workspace/authoring.ts; 10 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S1: another tab discards X; this tab then promotes another bl
+           AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2: another tab discards X; this tab then discards a differen
+           AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2, an ordinary draft: another tab discards X; this tab then 
+           AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · both directions at once: entries another tab added are kept, 
+           AssertionError: promote: the entry this tab holds: expected [ 'auth-form', 'guide-steps', …(3) ] to include 'records-table'
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S1: another tab discards X; this tab then promotes another bl
+           AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2: another tab discards X; this tab then discards a differen
+           AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0
+       … and 4 more
+C4  [F-1]  writers: what this tab holds replaces the stored record (stored direction dropped)
+     source: experimental/workspace/authoring.ts; 6 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · both directions at once: entries another tab added are kept, 
+           AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · both directions at once: entries another tab added are kept, 
+           AssertionError: promote: the other tab's new entry: expected [ Array(5) ] to include 'auth-form'
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · the promotion's own new comp
+           AssertionError: expected 'made auth-form' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · the promotion's own new comp
+           AssertionError: expected 'made auth-form' to match /[Rr]eload/
+       - a6-3a-promotion-safety.test.ts: N18 · promote does not replace a record it could not read > keeps what another tab promoted since this library loaded
+           AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]
+       - a6-3a-promotion-safety.test.ts: N18 · discard does not replace a record it could not read > keeps what another tab promoted since this library loaded
+           AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]
+C5  [F-1]  discard: the held entries are not written back before the drafts write
+     source: experimental/workspace/authoring.ts; 4 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2, an ordinary draft: another tab discards X; this tab then 
+           AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-corrections.test.ts: F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2, an ordinary draft: another tab discards X; this tab then 
+           AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · fault injection: the entry t
+           AssertionError: expected 'discarded' to match /not discarded/
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · fault injection: the entry t
+           AssertionError: expected 'discarded' to match /not discarded/
+C6  [F-1]  discard: a failed write-back does not stop the discard
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · fault injection: the entry t
+           AssertionError: expected 'discarded' to match /not discarded/
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · fault injection: the entry t
+           AssertionError: expected 'discarded' to match /not discarded/
+C7  [F-1]  discard: conflicting provenance is not refused
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored reco
+           AssertionError: discard: expected 'discarded' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored reco
+           AssertionError: discard: expected 'discarded' to match /[Rr]eload/
+C8  [F-1]  discard: provenance removed although a definition of its composition is still stored
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · discard keeps the entry whil
+           AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · discard keeps the entry whil
+           AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'
+C9  [F-1]  promote: an entry for the new id that governs a stored composition is overwritten
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · the promotion's own new comp
+           AssertionError: expected 'made auth-form' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · the promotion's own new comp
+           AssertionError: expected 'made auth-form' to match /[Rr]eload/
+C10  [F-1]  promote: conflicting provenance is not refused (stale taken as known)
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored reco
+           AssertionError: promote: expected 'made' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored reco
+           AssertionError: promote: expected 'made' to match /[Rr]eload/
+C11  [L-4]  stale-edit guard disabled in every writer (staleDrafts never refuses)
+     source: experimental/workspace/authoring.ts; 4 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · another tab discards X; t
+           AssertionError: expected 'stored' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordina
+           AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · another tab discards X; t
+           AssertionError: expected 'stored' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordina
+           AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/
+C12  [L-4]  stale-edit guard removed from editDraft only
+     source: experimental/workspace/authoring.ts; 4 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · another tab discards X; t
+           AssertionError: expected 'stored' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordina
+           AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · another tab discards X; t
+           AssertionError: expected 'stored' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordina
+           AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/
+C13  [L-4]  stale-edit guard removed from createDraft only
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordina
+           AssertionError: a new draft: expected 'stored' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordina
+           AssertionError: a new draft: expected 'stored' to match /[Rr]eload/
+C14  [L-4]  stale-edit guard removed from approveVersion only
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordina
+           AssertionError: an approval: expected 'approved' to match /[Rr]eload/
+       - a6-3a-corrections.test.ts: L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordina
+           AssertionError: an approval: expected 'approved' to match /[Rr]eload/
+C15  [F-5]  a persistent library whose adapter is gone keeps a promotion for the session (candidate rule)
+     source: experimental/workspace/authoring.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-5 · persistent storage that becomes inaccessible is not session-only storage > astryx · a persistent workspace whose adapter is gone at the promotion: refused
+           AssertionError: expected 'made auth-form (The new draft is kept…' to match /could not be saved|can’t be saved/
+       - a6-3a-corrections.test.ts: F-5 · persistent storage that becomes inaccessible is not session-only storage > shadcn · a persistent workspace whose adapter is gone at the promotion: refused
+           AssertionError: expected 'made auth-form (The new draft is kept…' to match /could not be saved|can’t be saved/
+C16  [F-2/L-5]  send gate: missing origin information counts as packaged
+     source: experimental/workspace/runtime.ts; 1 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from
+           AssertionError: adopted, unknown state: expected [] to deeply equal [ StringMatching /block information/ ]
+C17  [F-2/L-5]  send gate: a packaged id with different content counts as packaged
+     source: experimental/workspace/runtime.ts; 1 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from
+           AssertionError: a lookalike of a packaged version: expected 0 to be greater than 0
+C18  [F-6]  approval refusal says 'nothing was approved' again
+     source: experimental/workspace/authoring.ts; 1 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'
+           AssertionError: expected 'Not approved: nothing was approved: t…' not to match /nothing was approved/i
+C19  [F-6]  promotion refusal over an unreadable record: the duplicated 'so' again
+     source: experimental/workspace/authoring.ts; 1 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > a promotion refused over an unreadable record: one reason, one consequence
+           AssertionError: this project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve, so nothing wa
+C20  [F-6]  Agents: the block-resolution hint follows the unknown-state reason again
+     source: experimental/workspace/project-agents.ts; 1 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: F-6 · the refusals say what happened once, plainly > Agents: the unknown-state reason is not followed by the block hint; a block's own items still are
+           AssertionError: draft: expected 'In Design: resolve what the block it …' not to match /left open|block it came from|block le…/
+M8  [review]  originOf: the own-project rule removed (an own project's versions can read as packaged)
+     source: experimental/workspace/runtime.ts; 2 of 166 tests fail (exit 1); error kinds ['AssertionError']
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "
+           AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]
+       - a6-3a-corrections.test.ts: M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "
+           AssertionError: guide-steps@1: expected [] to deeply equal [ StringMatching /block information/ ]

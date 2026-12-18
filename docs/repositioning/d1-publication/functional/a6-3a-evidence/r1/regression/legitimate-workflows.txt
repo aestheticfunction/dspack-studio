@@ -1,0 +1,20 @@
+The specs that use New composition (new-composition-open) or Convert a screen (bw-convert-make), from
+experimental-full.txt at the corrected head: tests per spec and project (✓ passed, ✘ failed, - skipped).
+composer-local-d13a (New composition in the local-only artifact) is in browser-local.txt.
+  composer-a3-conversion.spec.ts: composer-experimental ✓12, composer-experimental-a2ui-1.0 ✓12
+  composer-a3-corrections.spec.ts: composer-experimental ✓6, composer-experimental-a2ui-1.0 ✓6
+  composer-a4-data-fields.spec.ts: composer-experimental ✓14, composer-experimental-a2ui-1.0 ✓14
+  composer-a5-agents.spec.ts: composer-experimental ✓7, composer-experimental-a2ui-1.0 ✓7
+  composer-a6a-experimental.spec.ts: composer-experimental ✓7
+  composer-c5.spec.ts: composer-experimental ✓8
+  composer-d13a.spec.ts: composer-experimental ✓18
+  composer-v2-stage.spec.ts: composer-experimental ✓12
+  composer-v3-toolbar.spec.ts: composer-experimental ✓18
+  composer-v4.spec.ts: composer-experimental ✓16
+  composer-v40.spec.ts: composer-experimental ✓7
+  composer-v41.spec.ts: composer-experimental ✓15
+  composer-v5-journeys.spec.ts: composer-experimental ✓36
+  composer-v6-close.spec.ts: composer-experimental ✓58
+  composer-a6-3a-r1.spec.ts: composer-experimental ✓12, composer-experimental-a2ui-1.0 ✓12
+total: {'✓': 297}
+existing specs only (all but composer-a6-3a-r1, this round's own): 273 passed, none failed or skipped

@@ -1,0 +1,597 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged) 363ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged) 327ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written 17ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written 11ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written 16ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written 14ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written 11ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged) 391ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged) 449ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged) 336ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged) 282ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written 9ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written 9ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written 7ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written 8ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written 8ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged) 287ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged) 321ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged) 322ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged) 295ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written 12ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written 12ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written 11ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written 13ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written 13ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged) 303ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged) 287ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged) 264ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged) 264ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written 13ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written 12ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written 13ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written 11ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written 11ms
+   → the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged) 270ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged) 269ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > control: with a valid record both finalized versions a person approved are usable by agents 131ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 263ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 250ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 287ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 248ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 331ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record 675ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > control: with a valid record both finalized versions a person approved are usable by agents 167ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 266ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 246ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 253ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 242ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 241ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record 559ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > control: with a valid record both finalized versions a person approved are usable by agents 153ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 276ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 275ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 301ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 355ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 310ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record 588ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > control: with a valid record both finalized versions a person approved are usable by agents 166ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 340ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 279ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 299ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 311ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads 329ms
+   → nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record 579ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected 11ms
+   → expected [] to deeply equal [ StringMatching /block information/ ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again 241ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again 255ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again 254ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again 277ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again 283ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again 277ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again 283ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again 287ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again 269ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again 300ms
+   → approved from a stale library: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved 157ms
+   → astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide 9ms
+   → expected [] to deeply equal [ StringMatching /block information/ ]
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: provenance this library knew is not forgotten because another tab's record no longer lists it 131ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > invalid JSON: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside 14ms
+   → astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > unknown record fields (as a newer build would write): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside 13ms
+   → astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > truncated record: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside 14ms
+   → astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > incompatible envelope (version 2): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside 9ms
+   → astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > storage access unavailable (its read throws): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside 14ms
+   → astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > keeps what another tab promoted since this library loaded 29ms
+   → astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > control: a genuinely absent record is created, as before 13ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · a failed provenance write leaves nothing that could later be approved without it > the promotion's provenance cannot be written: refused, nothing made, nothing stored 10ms
+   → astryx: reported as made after its provenance write failed: expected true to be false // Object.is equality
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · a failed provenance write leaves nothing that could later be approved without it > no sequence after a failed provenance write approves a block-made draft whose block items are unresolved 146ms
+   → a block-made draft approved without its provenance: expected true to be false // Object.is equality
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · a failed provenance write leaves nothing that could later be approved without it > control: the provenance is written and the drafts write fails: provenance stays, no composition is stored, nothing becomes approvable 21ms
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > invalid JSON after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so 12ms
+   → .toMatch() expects to receive a string, but got undefined
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > unknown record fields (as a newer build would write) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so 11ms
+   → .toMatch() expects to receive a string, but got undefined
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > truncated record after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so 11ms
+   → .toMatch() expects to receive a string, but got undefined
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > incompatible envelope (version 2) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so 11ms
+   → .toMatch() expects to receive a string, but got undefined
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > storage access unavailable (its read throws) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so 10ms
+   → .toMatch() expects to receive a string, but got undefined
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > keeps what another tab promoted since this library loaded 24ms
+   → astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]
+ × experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > a failed promotions write is reported, never ignored 11ms
+   → .toMatch() expects to receive a string, but got undefined
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 68 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written
+AssertionError: the promoted draft: one blocker, the record's: expected [] to deeply equal [ StringMatching /block information/ ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /block information/,
+- ]
++ []
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:244:83
+    242|           if (state.expect === "known-block-missing") expect(gatePromo…
+    243|           if (state.expect === "unknown") {
+    244|             expect(gatePromoted, "the promoted draft: one blocker, the…
+       |                                                                                   ^
+    245|             expect(gateOrdinary, "an ordinary draft in the same projec…
+    246|           } else expect(gateOrdinary).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads
+AssertionError: nothing is offered to agents: expected [ { reference: { …(3) }, …(7) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "actions": [
++       {
++         "carriesInputs": [],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "choose",
++         "sends": [
++           "hotelId",
++         ],
++         "sentFrom": [
++           "ready",
++         ],
++       },
++       {
++         "carriesInputs": [],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "new_search",
++         "sends": [],
++         "sentFrom": [
++           "ready",
++         ],
++       },
++       {
++         "carriesInputs": [
++           "destination",
++         ],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "search_again",
++         "sends": [],
++         "sentFrom": [
++           "empty",
++         ],
++       },
++       {
++         "carriesInputs": [],
++         "consequential": true,
++         "intendedNext": [],
++         "name": "reserve",
++         "sends": [
++           "hotelId",
++         ],
++         "sentFrom": [
++           "confirm",
++         ],
++       },
++       {
++         "carriesInputs": [],
++         "consequential": false,
++         "intendedNext": [],
++         "name": "back",
++         "sends": [],
++         "sentFrom": [
++           "confirm",
++         ],
++       },
++     ],
++     "compatibility": {
++       "compositionsSidecar": "0.2",
++       "contractSha256": "4c6ce46dcdb23854a191a4f783166ee6c188a402b74f4ecbf9755d29c09c1889",
++       "interactionSha256": "def08ab6d03024de8b54693bfab6cc24f11a524c246dd6a9171b1e28258403b0",
++       "profileSha256": "221426c9c90d2319fc90735668077137f0548f04403c5d0105a85093f7e078e9",
++       "toolchainSha256": "4e3c10c66cad2cd13c4d2c85bf5a364810fb60e9659fbb166dee08c63191239a",
++     },
++     "data": [
++       {
++         "name": "destination",
++         "required": true,
++         "type": "string",
++       },
++       {
++         "name": "nights",
++         "required": true,
++         "type": "integer",
++       },
++       {
++         "name": "hotels",
++         "required": true,
++         "type": "array",
++       },
++       {
++         "name": "selection",
++         "required": false,
++         "type": "object",
++       },
++     ],
++     "inputs": [
++       {
++         "kind": "text",
++         "name": "destination",
++         "private": false,
++         "required": true,
++       },
++     ],
++     "purpose": "Compares the hotels a search found, lets the person choose one, and confirms the reservation.",
++     "reference": {
++       "composition": "hotel-results",
++       "definitionSha256": "232a1fe4fced886cf199eef6fca846cde693cda5071be0b8737e39dfbe0ed913",
++       "version": 1,
++     },
++     "states": [
++       {
++         "id": "confirm",
++         "purpose": "destructive-action",
++         "shownWhen": "'selection' is present",
++       },
++       {
++         "id": "empty",
++         "purpose": "data-collection",
++         "shownWhen": "'hotels' is empty",
++       },
++       {
++         "id": "ready",
++         "purpose": "transactional-review",
++         "shownWhen": "always",
++       },
++     ],
++     "title": "Hotel results",
++   },
++ ]
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:301:62
+    299|           const ctx = await contextFor(reloaded, line, s.binding, shar…
+    300|           const d = await discover(ctx);
+    301|           expect(d.eligible, "nothing is offered to agents").toEqual([…
+       |                                                              ^
+    302|           const ordinary = d.excluded.find((x) => x.reference.composit…
+    303|           expect(ordinary.status).toBe("approved");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected
+AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /block information/,
+- ]
++ []
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:359:53
+    357|     expect(loaded.origin.get(`hotel-results@${d.version}`)).toBe("devi…
+    358|     expect(loaded.origin.get("hotel-results@1")).toBe("packaged");
+    359|     expect(await promotionBlockers(loaded, device)).toEqual([expect.st…
+       |                                                     ^
+    360|     expect(await promotionBlockers(loaded, packaged)).toEqual([]);
+    361|     const governor = await governorFor();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again
+AssertionError: approved from a stale library: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:386:55
+    384|         const before = snapshot(s.base);
+    385|         const r = await approve(s, loaded, s.ordinary, s.ordinaryDraft…
+    386|         expect(r.ok, "approved from a stale library").toBe(false);
+       |                                                       ^
+    387|         if (!r.ok) expect(r.reason).toMatch(UNKNOWN);
+    388|         expect(snapshot(s.base)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved
+AssertionError: astryx: approved over a record damaged during the approval: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:417:82
+    415|       const r = await approveVersion(loaded, governor, s.ordinary, s.o…
+    416|       expect(armed, `${ref}: the approval reached its write`).toBe(fal…
+    417|       expect(r.ok, `${ref}: approved over a record damaged during the …
+       |                                                                                  ^
+    418|       if (!r.ok) expect(r.reason).toMatch(UNKNOWN);
+    419|       expect(readRecord("versions", storeOf(s)).value.approved.map((c)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide
+AssertionError: expected [] to deeply equal [ StringMatching /block information/ ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /block information/,
+- ]
++ []
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:428:95
+    426|     s.base.throwOnRead.add(keyOf(s.id, "promotions"));
+    427|     const loaded = await load(s);
+    428|     expect(await promotionBlockers(loaded, loaded.library.get(s.ordina…
+       |                                                                                               ^
+    429|     s.base.throwOnRead.clear();
+    430|     expect(await promotionBlockers(loaded, loaded.library.get(s.ordina…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > invalid JSON: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > unknown record fields (as a newer build would write): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > truncated record: the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > incompatible envelope (version 2): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > storage access unavailable (its read throws): the promotion is refused, the record and the drafts are byte for byte as they were, nothing is set aside
+AssertionError: astryx, before the library loaded: a promotion over a record that could not be read: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:464:91
+    462|         const block = (await promotableBlocks(s.binding)).find((b) => …
+    463|         const r = await promoteBlockDraft(loaded, block, s.binding.lab…
+    464|         expect(r.ok, `${ref}, ${when}: a promotion over a record that …
+       |                                                                                           ^
+    465|         if (!r.ok) expect(r.reason).toMatch(UNKNOWN);
+    466|         expect(snapshot(s.base), `${ref}, ${when}: nothing stored chan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · promote does not replace a record it could not read > keeps what another tab promoted since this library loaded
+AssertionError: astryx: every entry is kept: expected [ Array(3) ] to deeply equal [ 'auth-form', 'guide-steps', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "auth-form",
+    "guide-steps",
+    "records-table",
+    "records-table-2",
+  ]
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:481:53
+    479|       expect(r.ok).toBe(true);
+    480|       const listed = readRecord("promotions", storeOf(s)).value.promot…
+    481|       expect(listed, `${ref}: every entry is kept`).toEqual([s.promote…
+       |                                                     ^
+    482|     }
+    483|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · a failed provenance write leaves nothing that could later be approved without it > the promotion's provenance cannot be written: refused, nothing made, nothing stored
+AssertionError: astryx: reported as made after its provenance write failed: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:503:82
+    501|       const before = snapshot(s.base);
+    502|       const r = await promoteBlockDraft(loaded, (await promotableBlock…
+    503|       expect(r.ok, `${ref}: reported as made after its provenance writ…
+       |                                                                                  ^
+    504|       expect(snapshot(s.base)).toBe(before);
+    505|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · a failed provenance write leaves nothing that could later be approved without it > no sequence after a failed provenance write approves a block-made draft whose block items are unresolved
+AssertionError: a block-made draft approved without its provenance: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:521:74
+    519|       expect(reloaded.library.get(p.id, 1), "the draft was persisted")…
+    520|       const r = await approve(s, reloaded, p.id, 1, "0.9.1");
+    521|       expect(r.ok, "a block-made draft approved without its provenance…
+       |                                                                          ^
+    522|     } else {
+    523|       const drafts = readRecord("drafts", storeOf(s)).value.drafts.map…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > invalid JSON after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > unknown record fields (as a newer build would write) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > truncated record after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > incompatible envelope (version 2) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > storage access unavailable (its read throws) after the library loaded: the draft is discarded, the record is byte for byte as it was, and the result says so
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:552:84
+    550|         const r = await discardDraftVersion(loaded, s.promoted, 1, sto…
+    551|         expect(r.ok).toBe(true);
+    552|         if (r.ok) expect(r.warning, `${ref}: the result says the recor…
+       |                                                                                    ^
+    553|         expect(s.base.data.get(keyOf(s.id, "promotions")), `${ref}: th…
+    554|         expect(s.base.data.has(`${keyOf(s.id, "promotions")}.preserved…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > keeps what another tab promoted since this library loaded
+AssertionError: astryx: only the discarded composition's entry left: expected [ 'guide-steps' ] to deeply equal [ 'auth-form', 'guide-steps' ]
+
+- Expected
++ Received
+
+  [
+-   "auth-form",
+    "guide-steps",
+  ]
+
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:568:155
+    566|       const r = await discardDraftVersion(mine, s.promoted, 1, storeOf…
+    567|       expect(r.ok).toBe(true);
+    568|       expect(readRecord("promotions", storeOf(s)).value.promoted.map((…
+       |                                                                                                                                                           ^
+    569|     }
+    570|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/68]⎯
+
+ FAIL  experimental/workspace/a6-3a-promotion-safety.test.ts > N18 · discard does not replace a record it could not read > a failed promotions write is reported, never ignored
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ experimental/workspace/a6-3a-promotion-safety.test.ts:578:33
+    576|     const r = await discardDraftVersion(loaded, s.promoted, 1, storeOf…
+    577|     expect(r.ok).toBe(true);
+    578|     if (r.ok) expect(r.warning).toMatch(/could not be updated/);
+       |                                 ^
+    579|     expect(s.base.data.get(keyOf(s.id, "promotions"))).toBe(s.record);
+    580|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/68]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  68 failed | 27 passed (95)
+   Start at  23:09:30
+   Duration  19.13s (transform 576ms, setup 0ms, collect 874ms, tests 18.06s, environment 0ms, prepare 55ms)
+

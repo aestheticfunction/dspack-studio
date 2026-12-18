@@ -1,0 +1,788 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "/tmp/claude-0/s/168696164418/scratchpad/pw/wrap-composer-experimental.config.ts",
+      "composer-a6-3a-corrections.spec.ts",
+      "--trace",
+      "off",
+      "--reporter=json",
+      "--workers=2"
+    ],
+    "configFile": "/tmp/claude-0/s/168696164418/scratchpad/pw/wrap-composer-experimental.config.ts",
+    "rootDir": "/home/user/dspack-studio/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "composer-experimental",
+        "name": "composer-experimental",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-blocks.spec.ts",
+          "composer-blocks-provenance.spec.ts",
+          "composer-blocks-receipts.spec.ts",
+          "composer-blocks-a11y.spec.ts",
+          "composer-beta.spec.ts",
+          "composer-library.spec.ts",
+          "composer-authoring.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-template.spec.ts",
+          "composer-refinement.spec.ts",
+          "composer-promotion.spec.ts",
+          "composer-states.spec.ts",
+          "composer-transitions.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-renderer-fidelity.spec.ts",
+          "composer-p2b.spec.ts",
+          "composer-p2b-review.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-d13a.spec.ts",
+          "composer-v1-bar.spec.ts",
+          "composer-v2-stage.spec.ts",
+          "composer-v3-toolbar.spec.ts",
+          "composer-v40.spec.ts",
+          "composer-v4.spec.ts",
+          "composer-v41.spec.ts",
+          "composer-c5.spec.ts",
+          "composer-layer-order-workspace.spec.ts",
+          "composer-v5-journeys.spec.ts",
+          "composer-v5-layout.spec.ts",
+          "composer-v5-drawing.spec.ts",
+          "composer-v6a.spec.ts",
+          "composer-v6b.spec.ts",
+          "composer-v6b-b1.spec.ts",
+          "composer-v6c.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-v6-close.spec.ts",
+          "composer-a1-experimental.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6a-experimental.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "a2uiVersion": "1.0"
+        },
+        "id": "composer-experimental-a2ui-1.0",
+        "name": "composer-experimental-a2ui-1.0",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-library.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-a6-3a-corrections.spec.ts",
+      "file": "composer-a6-3a-corrections.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-experimental",
+              "projectName": "composer-experimental",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:40:27.905Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07c59de278a38216e48f-4678589e5206441ef27a",
+          "file": "composer-a6-3a-corrections.spec.ts",
+          "line": 185,
+          "column": 1
+        },
+        {
+          "title": "F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "composer-experimental-a2ui-1.0",
+              "projectName": "composer-experimental-a2ui-1.0",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2507,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T20:40:37.076Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "07c59de278a38216e48f-486a8cb5d905ed3dacbc",
+          "file": "composer-a6-3a-corrections.spec.ts",
+          "line": 185,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "A6.3a corrections (astryx)",
+          "file": "composer-a6-3a-corrections.spec.ts",
+          "line": 85,
+          "column": 8,
+          "specs": [
+            {
+              "title": "F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3059,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 0\\.9.1: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 0.9.1: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 0\\.9.1: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 0.9.1: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                          "column": 26,
+                          "line": 137
+                        },
+                        "snippet": "  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                            "column": 26,
+                            "line": 137
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 0\\.9.1: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 0.9.1: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n\n  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:05.205Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-e8057-s-recorded-nothing-recorded-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                        "column": 26,
+                        "line": 137
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-b8d977b1b4b4ba891f19",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 86,
+              "column": 5
+            },
+            {
+              "title": "F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3209,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:09.041Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-dfa70009314752f2629e",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 148,
+              "column": 5
+            },
+            {
+              "title": "F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3935,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:12.443Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-e91855cccd3dfa4e28f7",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 167,
+              "column": 5
+            },
+            {
+              "title": "F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 3132,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 1\\.0: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 1.0: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 1\\.0: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 1.0: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                          "column": 26,
+                          "line": 137
+                        },
+                        "snippet": "  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                            "column": 26,
+                            "line": 137
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 1\\.0: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 1.0: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n\n  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:05.192Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-e8057-s-recorded-nothing-recorded-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                        "column": 26,
+                        "line": 137
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-840e0c8cf127075a757b",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 86,
+              "column": 5
+            },
+            {
+              "title": "F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3385,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:12.176Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-73b08700b0e80e0e1b29",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 148,
+              "column": 5
+            },
+            {
+              "title": "F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3881,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:18.895Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-433f9001151e968b7239",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 167,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "A6.3a corrections (shadcn)",
+          "file": "composer-a6-3a-corrections.spec.ts",
+          "line": 85,
+          "column": 8,
+          "specs": [
+            {
+              "title": "F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3348,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 0\\.9.1: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 0.9.1: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 0\\.9.1: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 0.9.1: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                          "column": 26,
+                          "line": 137
+                        },
+                        "snippet": "  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                            "column": 26,
+                            "line": 137
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 0\\.9.1: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 0.9.1: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n\n  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:16.392Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-06ddc-s-recorded-nothing-recorded-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                        "column": 26,
+                        "line": 137
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-759bb14db9a669dfa70e",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 86,
+              "column": 5
+            },
+            {
+              "title": "F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3305,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:20.257Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-451076a2d22d69cb450f",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 148,
+              "column": 5
+            },
+            {
+              "title": "F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4143,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:23.746Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-737bac3188d573651805",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 167,
+              "column": 5
+            },
+            {
+              "title": "F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 3478,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 1\\.0: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 1.0: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 1\\.0: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 1.0: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                          "column": 26,
+                          "line": 137
+                        },
+                        "snippet": "  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                            "column": 26,
+                            "line": 137
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^Not approved for A2UI 1\\.0: this project’s block information can’t be read/\u001b[39m\nReceived string:  \u001b[31m\"Not approved for A2UI 1.0: This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.\"\u001b[39m\n\n  135 |       expect(during.approvalLine, \"nothing was recorded\").not.toBe(\"device\");\n  136 |       expect(during.standing).toBe(\"not-here\");\n> 137 |       expect(said ?? \"\").toMatch(new RegExp(`^Not approved for A2UI ${version().replace(\".\", \"\\\\.\")}: this project’s block information can’t be read`));\n      |                          ^\n  138 |       // Readable again: the existing rules approve it.\n  139 |       await put(page, keyOf(id, \"promotions\"), good);\n  140 |       await page.reload();\n    at /home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts:137:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:22.790Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-corrections-06ddc-s-recorded-nothing-recorded-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-corrections.spec.ts",
+                        "column": 26,
+                        "line": 137
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-1e22ccbc3acab5cc2b92",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 86,
+              "column": 5
+            },
+            {
+              "title": "F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3170,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:26.885Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-b8a7106babeea3010a48",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 148,
+              "column": 5
+            },
+            {
+              "title": "F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3847,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T20:40:33.212Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07c59de278a38216e48f-57afcafa015330bbbc9d",
+              "file": "composer-a6-3a-corrections.spec.ts",
+              "line": 167,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T20:40:04.612Z",
+    "duration": 35064.754,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

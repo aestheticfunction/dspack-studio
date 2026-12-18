@@ -1,0 +1,199 @@
+
+Running 24 tests using 2 workers
+
+  ✘   2 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (4.3s)
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (4.3s)
+  ✓   3 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:193:5 › A6.3a R-1 (astryx) › R-1 control (astryx): New composition in a current page is made and opened, as before (2.6s)
+  ✘   5 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (astryx) › R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded (2.8s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:193:5 › A6.3a R-1 (astryx) › R-1 control (astryx): New composition in a current page is made and opened, as before (2.8s)
+  ✓   6 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:235:5 › A6.3a R-1 (astryx) › R-1 control (astryx): Convert a screen with nothing written meanwhile: the draft is made and opened, as before (3.9s)
+  ✘   7 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (astryx) › R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded (2.8s)
+  ✓   8 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (astryx) › F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.1s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:235:5 › A6.3a R-1 (astryx) › R-1 control (astryx): Convert a screen with nothing written meanwhile: the draft is made and opened, as before (3.6s)
+  ✓  10 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (astryx) › F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.1s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (astryx) › F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.3s)
+  ✘  12 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (4.2s)
+  ✓  14 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:193:5 › A6.3a R-1 (shadcn) › R-1 control (shadcn): New composition in a current page is made and opened, as before (2.9s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (astryx) › F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.1s)
+  ✘  15 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded (3.0s)
+  ✘  16 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded (4.4s)
+  ✓  17 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:235:5 › A6.3a R-1 (shadcn) › R-1 control (shadcn): Convert a screen with nothing written meanwhile: the draft is made and opened, as before (4.2s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:193:5 › A6.3a R-1 (shadcn) › R-1 control (shadcn): New composition in a current page is made and opened, as before (2.9s)
+  ✓  19 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.3s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded (3.1s)
+  ✓  21 [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.3s)
+  ✓  22 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:235:5 › A6.3a R-1 (shadcn) › R-1 control (shadcn): Convert a screen with nothing written meanwhile: the draft is made and opened, as before (3.7s)
+  ✓  23 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.3s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:250:7 › A6.3a R-1 (shadcn) › F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it (4.2s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["hotel-results", "records-table", "made-in-a-stale-tab"]
+
+      177 |       const form = page.getByTestId("new-composition-form");
+      178 |       await expect.poll(async () => (await problem.count()) > 0 || (await form.count()) === 0, { timeout: 30_000 }).toBe(true);
+    > 179 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      180 |       expect(await projectRecords(page, id), "nothing written").toEqual(before);
+      181 |       await expect(problem, "refused, in the dialog").toBeVisible();
+      182 |       await expect(problem).toContainText("block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:179:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--71813-arded-draft-stays-discarded-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (astryx) › R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["hotel-results", "records-table", "sign-up"]
+
+      219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId("bw-convert").count()) === 0, { timeout: 30_000 }).toBe(true);
+      220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), "the other tab's Discard landed once, during Build's fresh read").toBe(1);
+    > 221 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      222 |       expect(await projectRecords(page, id), "nothing written but the other tab's Discard").toEqual(landed);
+      223 |       await expect(failed, "refused, in the dialog").toBeVisible();
+      224 |       await expect(failed).toContainText("The draft was not made: this project’s block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--6e934-arded-draft-stays-discarded-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["notification-settings", "records-table", "made-in-a-stale-tab"]
+
+      177 |       const form = page.getByTestId("new-composition-form");
+      178 |       await expect.poll(async () => (await problem.count()) > 0 || (await form.count()) === 0, { timeout: 30_000 }).toBe(true);
+    > 179 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      180 |       expect(await projectRecords(page, id), "nothing written").toEqual(before);
+      181 |       await expect(problem, "refused, in the dialog").toBeVisible();
+      182 |       await expect(problem).toContainText("block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:179:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--1f7d2-arded-draft-stays-discarded-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["notification-settings", "records-table", "order-detail"]
+
+      219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId("bw-convert").count()) === 0, { timeout: 30_000 }).toBe(true);
+      220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), "the other tab's Discard landed once, during Build's fresh read").toBe(1);
+    > 221 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      222 |       expect(await projectRecords(page, id), "nothing written but the other tab's Discard").toEqual(landed);
+      223 |       await expect(failed, "refused, in the dialog").toBeVisible();
+      224 |       await expect(failed).toContainText("The draft was not made: this project’s block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--4b5eb-arded-draft-stays-discarded-composer-experimental/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["hotel-results", "records-table", "made-in-a-stale-tab"]
+
+      177 |       const form = page.getByTestId("new-composition-form");
+      178 |       await expect.poll(async () => (await problem.count()) > 0 || (await form.count()) === 0, { timeout: 30_000 }).toBe(true);
+    > 179 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      180 |       expect(await projectRecords(page, id), "nothing written").toEqual(before);
+      181 |       await expect(problem, "refused, in the dialog").toBeVisible();
+      182 |       await expect(problem).toContainText("block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:179:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--71813-arded-draft-stays-discarded-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (astryx) › R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["hotel-results", "records-table", "sign-up"]
+
+      219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId("bw-convert").count()) === 0, { timeout: 30_000 }).toBe(true);
+      220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), "the other tab's Discard landed once, during Build's fresh read").toBe(1);
+    > 221 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      222 |       expect(await projectRecords(page, id), "nothing written but the other tab's Discard").toEqual(landed);
+      223 |       await expect(failed, "refused, in the dialog").toBeVisible();
+      224 |       await expect(failed).toContainText("The draft was not made: this project’s block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--6e934-arded-draft-stays-discarded-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["notification-settings", "records-table", "made-in-a-stale-tab"]
+
+      177 |       const form = page.getByTestId("new-composition-form");
+      178 |       await expect.poll(async () => (await problem.count()) > 0 || (await form.count()) === 0, { timeout: 30_000 }).toBe(true);
+    > 179 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      180 |       expect(await projectRecords(page, id), "nothing written").toEqual(before);
+      181 |       await expect(problem, "refused, in the dialog").toBeVisible();
+      182 |       await expect(problem).toContainText("block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:179:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--1f7d2-arded-draft-stays-discarded-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+
+    Error: the discarded block-made draft is not stored again
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "records-table"
+    Received array:     ["notification-settings", "records-table", "order-detail"]
+
+      219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId("bw-convert").count()) === 0, { timeout: 30_000 }).toBe(true);
+      220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), "the other tab's Discard landed once, during Build's fresh read").toBe(1);
+    > 221 |       expect(await draftIds(page, id), "the discarded block-made draft is not stored again").not.toContain(promoted);
+          |                                                                                                  ^
+      222 |       expect(await projectRecords(page, id), "nothing written but the other tab's Discard").toEqual(landed);
+      223 |       await expect(failed, "refused, in the dialog").toBeVisible();
+      224 |       await expect(failed).toContainText("The draft was not made: this project’s block information changed in another tab or window");
+        at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--4b5eb-arded-draft-stays-discarded-composer-experimental-a2ui-1-0/error-context.md
+
+  8 failed
+    [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+    [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (astryx) › R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+    [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+    [composer-experimental] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (astryx) › R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (astryx) › R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:157:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-r1.spec.ts:210:5 › A6.3a R-1 (shadcn) › R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded 
+  16 passed (1.0m)

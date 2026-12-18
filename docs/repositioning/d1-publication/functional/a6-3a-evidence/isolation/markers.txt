@@ -1,0 +1,21 @@
+control: the markers in the source of apps/composer/experimental/workspace/runtime.ts, apps/composer/experimental/workspace/authoring.ts, apps/composer/experimental/workspace/library.tsx
+  head / not in checkpoint: " block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve."
+  head / not in checkpoint: " block information can’t be read, so Composer can’t tell whether this draft has anything from a block to resolve."
+  head / not in checkpoint: " It was left as it is."
+  head / not in checkpoint: "Its block information could not be updated on this device, so it still names this composition."
+  head / not in checkpoint: "its block information could not be saved on this device, so nothing was made"
+  head / not in checkpoint: "Composer couldn’t read this project’s block information."
+  head / not in checkpoint: "Composer couldn’t read the Sample’s block information."
+  head / not in checkpoint: "The block information can be read again. Approval and agent use follow the usual rules."
+  head / not in checkpoint: "The block information still can’t be read."
+  head / not in checkpoint: "promotion-storage-note"
+  head / not in checkpoint: "promotion-storage-retry"
+  head / not in checkpoint: "promotion-unreadable"
+head-default: 30 files; files carrying a marker: 0; markers seen: 0 of 12
+head-experimental: 59 files; files carrying a marker: 3 [_next/static/chunks/244.b73f059bfe54ba35.js (3), _next/static/chunks/37.6fa15c3ca76086bf.js (1), _next/static/chunks/728.5fecde04122677b9.js (8)]; markers seen: 12 of 12
+head-local: 59 files; files carrying a marker: 3 [_next/static/chunks/206.650afe2e95c6b44d.js (8), _next/static/chunks/244.b73f059bfe54ba35.js (3), _next/static/chunks/37.6fa15c3ca76086bf.js (1)]; markers seen: 12 of 12
+base-default: 30 files; files carrying a marker: 0; markers seen: 0 of 12
+base-experimental: 59 files; files carrying a marker: 0; markers seen: 0 of 12
+base-local: 59 files; files carrying a marker: 0; markers seen: 0 of 12
+ok
+exit 0

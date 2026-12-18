@@ -1,0 +1,24 @@
+##### out
+build ids: Z73pabhHbNxJoUhEEeXRe | lmPWWMT-YcR5eHEXJYQyq
+files: 30 | 30; only in a: ['_next/static/chunks/app/layout-11c051c8f3acb108.js', '_next/static/chunks/app/page-74fa0a529c3cd2ee.js', '_next/static/chunks/main-app-c3ae9ec969d7a6d7.js']; only in b: ['_next/static/chunks/app/layout-9aa2b3571a9ddda1.js', '_next/static/chunks/app/page-60c07bb65bd26b01.js', '_next/static/chunks/main-app-f1c88d633d955de8.js']
+  DIFFERS: 404.html (10065 | 10065 bytes)
+  DIFFERS: index.html (7891 | 7891 bytes)
+  DIFFERS: index.txt (4507 | 4507 bytes)
+byte-identical: 24; equal after normalisation: 0; differing: 3
+exit 1
+##### out-experimental
+build ids: cfwRsCz3-6IGL_pj7pzUa | 4xbUX3sPPYo45QwuaAYYq
+files: 59 | 59; only in a: ['_next/static/chunks/244.658b40b39b98b4ed.js', '_next/static/chunks/37.6ec19737b3cde442.js', '_next/static/chunks/373.be515fcd13669f85.js', '_next/static/chunks/728.9cde08cd14c61d06.js', '_next/static/chunks/822.5ab190d7b02eeca5.js', '_next/static/chunks/app/layout-11c051c8f3acb108.js', '_next/static/chunks/app/page-588ae93c9f832df2.js', '_next/static/chunks/main-app-c3ae9ec969d7a6d7.js', '_next/static/chunks/webpack-b0fbb2f8cb3943ca.js']; only in b: ['_next/static/chunks/244.b73f059bfe54ba35.js', '_next/static/chunks/37.6fa15c3ca76086bf.js', '_next/static/chunks/373.f94e3449e32bf21c.js', '_next/static/chunks/728.5fecde04122677b9.js', '_next/static/chunks/822.2d47f29605611536.js', '_next/static/chunks/app/layout-9aa2b3571a9ddda1.js', '_next/static/chunks/app/page-eebeec9b077448a9.js', '_next/static/chunks/main-app-f1c88d633d955de8.js', '_next/static/chunks/webpack-0ab05faccb747576.js']
+  DIFFERS: 404.html (10065 | 10065 bytes)
+  DIFFERS: index.html (7891 | 7891 bytes)
+  DIFFERS: index.txt (4507 | 4507 bytes)
+byte-identical: 47; equal after normalisation: 0; differing: 3
+exit 1
+##### out-local
+build ids: pu45kut_OxCe6nJoYC3G7 | Lw5orV92H6y-L4Bus2koP
+files: 59 | 59; only in a: ['_next/static/chunks/206.9403f4af91d574f7.js', '_next/static/chunks/244.658b40b39b98b4ed.js', '_next/static/chunks/37.6ec19737b3cde442.js', '_next/static/chunks/373.0e9b885502710798.js', '_next/static/chunks/822.36c2566df4115016.js', '_next/static/chunks/app/layout-11c051c8f3acb108.js', '_next/static/chunks/app/page-588ae93c9f832df2.js', '_next/static/chunks/main-app-c3ae9ec969d7a6d7.js', '_next/static/chunks/webpack-03fba0a2175928fe.js']; only in b: ['_next/static/chunks/206.650afe2e95c6b44d.js', '_next/static/chunks/244.b73f059bfe54ba35.js', '_next/static/chunks/37.6fa15c3ca76086bf.js', '_next/static/chunks/373.9c388835790e698a.js', '_next/static/chunks/822.34af26476340ed92.js', '_next/static/chunks/app/layout-9aa2b3571a9ddda1.js', '_next/static/chunks/app/page-eebeec9b077448a9.js', '_next/static/chunks/main-app-f1c88d633d955de8.js', '_next/static/chunks/webpack-b9351b16a91b3c56.js']
+  DIFFERS: 404.html (10065 | 10065 bytes)
+  DIFFERS: index.html (7891 | 7891 bytes)
+  DIFFERS: index.txt (4507 | 4507 bytes)
+byte-identical: 47; equal after normalisation: 0; differing: 3
+exit 1

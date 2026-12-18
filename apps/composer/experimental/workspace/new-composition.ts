@@ -11,7 +11,7 @@
  */
 import { createLibrary, versionKey, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
 import { wireframeFallbackNames } from "./registries";
-import { exampleId } from "./authoring";
+import { exampleId, staleDrafts } from "./authoring";
 import { draftsToStore, takenIds, validated, type Binding, type LoadedLibrary } from "./runtime";
 import { writeRecord, type KeyValueStore } from "./storage";
 import { contractNames, paletteFor, type PaletteId } from "./template-editing";
@@ -118,6 +118,10 @@ export async function createComposition(
   const { library, issues } = createLibrary([...loaded.library.entries.flatMap((e) => e.versions), composition]);
   if (issues.length > 0) return { ok: false, reason: issues[0]!.message };
   const drafts = [...loaded.stored.drafts, composition];
+  // A6.3a supplemental (R-1): this stores every draft the page holds; one made from a block that another tab discarded
+  // with its block information is not stored again without it (authoring.ts, staleDrafts: the L-4 check).
+  const stale = staleDrafts(loaded, draftsToStore(loaded, drafts), store);
+  if (stale) return { ok: false, reason: `${stale}. No composition was made` };
   const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
   const origin = new Map(loaded.origin).set(versionKey(composition.id, composition.version), "device");
   return {

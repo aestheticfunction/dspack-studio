@@ -1,0 +1,66 @@
+# A6.3a corrections: identities and the review's preservation (2026-12-17T20:15:15Z)
+## identities
+origin/main                              fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+fbe5a5e                                  fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+7b080a2                                  7b080a284d01dc01ef00dfd345e9cb133afa0cd6
+origin/claude/charming-fermi-mf1g80      7b080a284d01dc01ef00dfd345e9cb133afa0cd6
+c12c789                                  c12c789a02474a1e30b0803867c7ad157539a92b
+origin/claude/loving-albattani-nqim54    6f11a4aeea244492485f4b98f8d7398180a1a95b
+6f11a4a                                  6f11a4aeea244492485f4b98f8d7398180a1a95b
+64587c7                                  64587c753c14517580e3478bdc2bdd8a2da043a1
+origin/claude/zen-cerf-guson4            64587c753c14517580e3478bdc2bdd8a2da043a1
+9eaca51                                  9eaca51183b858e957b89a3b5eb382f8ba4c7f54
+8f482f5                                  8f482f5768d280eb46682e8b16e1941ff4535650
+7f8ff99                                  7f8ff998e90a7707bd29bfac56568e6e9e4a3af2
+85399eb                                  85399eb0653d8622bf0fa2a7ffc76acc772219c6
+6f11a4a parent: c12c789a02474a1e30b0803867c7ad157539a92b  (c12c789, the reviewed candidate)
+7b080a2 parent: fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+## the review directory
+tree at 7b080a2:  b8d710f9e9ae8dd1f00933698f942da75d491f0d
+tree at 6f11a4a:  b8d710f9e9ae8dd1f00933698f942da75d491f0d
+tree at worktree: n/a
+tracked files at 6f11a4a: 69
+files changed in 6f11a4a: 69, all under docs/repositioning/d1-publication/a6-3a-review: 0-outside
+## checksums from a clean extract of 6f11a4a
+manifest ./SHA256SUMS: 68 entries
+  OK: 68
+## preserved records, checkpoint 64587c7 to candidate c12c789 to 6f11a4a
+docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md: unchanged (5f7d0eae804d4970c2a124c7e45e39b21611edba)
+docs/repositioning/d1-publication/functional/a6-3-architecture-evidence: unchanged (2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb)
+docs/repositioning/d1-publication/173-l1-l4-review: unchanged (c62a019012352db01ec64e839530f48528756887)
+docs/repositioning/d1-publication/177-178-review: unchanged (58878872994ee43c47e15dcc80635061ee33d895)
+docs/repositioning/d1-publication/a1-c-a1-1-review: unchanged (650bdc96acb1ba29f7625b474e54a8f7750f5464)
+docs/repositioning/d1-publication/a1-c-a1-2-review: unchanged (2db2a9c30a13339f06934c4f5a059aad57b3afd7)
+docs/repositioning/d1-publication/a1-review: unchanged (2d3904ed8bb4edb2160d2d7af199dfa3005e926c)
+docs/repositioning/d1-publication/a3-corrections-review: unchanged (1f7c494302ca4e169a7b78a9ae94f953b265e295)
+docs/repositioning/d1-publication/a3-review: unchanged (1e2fd7e7342fca98fc2d82ad1f60f3c3b3120151)
+docs/repositioning/d1-publication/a4-corrections-review: unchanged (765e98ac04c79ceb87e8cbfd888b5b7168aa54ac)
+docs/repositioning/d1-publication/a4-review: unchanged (c1a85074fe737c318ade60fd98d0044619e191b2)
+docs/repositioning/d1-publication/a4-sf1-review: unchanged (74f35c5903841b1da58898a65c9b3bc5c6f90939)
+docs/repositioning/d1-publication/a5-corrections-review: unchanged (198273687d7928251dd46d14c42d400ee30207fb)
+docs/repositioning/d1-publication/a5-n1-review: unchanged (4aebe45cac380845222bcdfe1c5472e12c817c66)
+docs/repositioning/d1-publication/a5-review: unchanged (a37cd109a99a520dbadc0d1128f8e91b5a1f2fa4)
+docs/repositioning/d1-publication/a6-1-corrections-review: unchanged (10bc1e0aa1c13cd08054ee78ef7162fb45f56d30)
+docs/repositioning/d1-publication/a6-1-review: unchanged (e7560f6641a60cfb2ca78cf01c3a0d92592ae03f)
+docs/repositioning/d1-publication/a6-2-corrections-review: unchanged (1ac03737358890d807bef016da4e708068d1d070)
+docs/repositioning/d1-publication/a6-2-review: unchanged (972498720783553fc6e1fd668416bde2eb1d0d5f)
+docs/repositioning/d1-publication/a6a-corrections-review: unchanged (5b9ec55d328a9d39d1db51a2c34262e31e5c406f)
+docs/repositioning/d1-publication/a6a-review: unchanged (81affcbca74545b834644bf1e3852152c4670634)
+docs/repositioning/d1-publication/d11a-review: unchanged (c839a3f9a05cf67a5a37a7b5d3ec5e813bd6953e)
+docs/repositioning/d1-publication/d11b-review: unchanged (33ea5cc003c1851d4d476bea2cda0c96da8e170f)
+docs/repositioning/d1-publication/d12-review: unchanged (22eb7680aaf509a3dfc37968aa00b71f0233ffa4)
+docs/repositioning/d1-publication/d13a-remediation-review: unchanged (185f1c21e6e0471096954d20aab29c1a798d2377)
+docs/repositioning/d1-publication/d13a-review: unchanged (d14d4a5043a10846c9f1b47e035e6794ec63b010)
+docs/repositioning/d1-publication/f2-composer-acceptance-review: unchanged (b4f2295a1ade5a6fdf541c72bec69de1fc980900)
+docs/repositioning/d1-publication/f2-emitter-rc-review: unchanged (f54f0d0e7e2a3d82cd904104be4a0cc308c964de)
+docs/repositioning/d1-publication/f2-g1-generator-review: unchanged (e08bace923886fb74cf3db28e0c2d261d931c17b)
+docs/repositioning/d1-publication/f2-s1-review: unchanged (d7a98113805894aea1aa46ff7c15f1e888d639a6)
+docs/repositioning/d1-publication/v1-v3-review: unchanged (0b780dca9d73e6674582924852017cae2cbce887)
+docs/repositioning/d1-publication/v4-review: unchanged (5cc628f120e19e3d3e9a578b4bd6653d15d8c6f0)
+docs/repositioning/d1-publication/v41-c5-review: unchanged (bf8a9d76d2c45fcb59f11064f5b2f5c43189b85f)
+docs/repositioning/d1-publication/v5-final-review: unchanged (01129ffebc74214f7f696af43c690af37f5fa3bf)
+docs/repositioning/d1-publication/v5-review: unchanged (87282da1ad86fd15579ddefc01a55706ad29e790)
+docs/repositioning/d1-publication/v6-c1-review: unchanged (e3abac7c9bcd4ed6f4d99c856dd2c607b845c1d9)
+docs/repositioning/d1-publication/v6-final-review: unchanged (90af9653b7353b540dee0fe839789b505b0c2069)
+docs/repositioning/d1-publication/v6b-m1-review: unchanged (9c8538fb528da7db444dca214b1c0df411f8a1b9)
+docs/repositioning/d1-publication/v6b-review: unchanged (6728ac05ccc964c409e3e32e657912639e5fe36a)

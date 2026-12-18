@@ -1,0 +1,21 @@
+Chromium 158.0.8127.88; artifacts from builds/out-default and out-experimental, one origin http://localhost:4173.
+A0 a project restored by the prototype: entry {"kind":"imported","compositions":{"reference":"astryx"}}; keys ["p:flows.<id>","p:vocab.<id>","ws:<id>.conversions","ws:<id>.drafts","ws:<id>.promotions","ws:<id>.restore","ws:<id>.versions"]
+A1 default build lists it: true; card text: "IMPORTED Restored copy A synthetic project for the A6.3 checkpoint. Opened just now OPEN RENAME DUPLICATE EXPORT REMOVE"
+A2 opened in the default build: notice "Opened “Restored copy”. This project was imported; it works in this browser. Export again to move it on."; entry source afterwards {"kind":"imported","compositions":{"reference":"astryx"}}; composition records unchanged true
+A3 its navigation in the default build: ["Projects","Build","Preview","Surfaces","Flows","Catalog","Governance","Checks","Settings"]
+A4 renamed in the default build: name "Renamed in the default build"; source {"kind":"imported","compositions":{"reference":"astryx"}}; composition records unchanged true
+A5 duplicated in the default build: the copy's source {"kind":"imported","compositions":{"reference":"astryx"}}; the copy's keys ["p:flows.<id>","p:vocab.<id>"]
+A6 exported from the default build as "renamed-in-the-default-build.composerproject.json": top-level keys ["composerProjectExport","exportedAt","name","description","previewRegistry","contract","profile","flows"]; has a compositions section false; screens 6; journeys 1
+A7 that export, planned for restore: {"binding":null,"section":"absent","compositions":0}
+A8 removed in the default build: entry null; keys left ["ws:<id>.conversions","ws:<id>.drafts","ws:<id>.promotions","ws:<id>.restore","ws:<id>.versions"]; the prototype's unlisted-restore finder → [{"name":"astryx source","registry":"not-listed"}]; vocabulary present false
+A9 an A6.3 copy imported through the default build's chooser: notice "Opened “astryx source”. This file has compositions; this build does not keep them. This version of Composer imported the project without them; it works in this browser. The file you imported still has them; an export from this project will not include them."
+A10 the project that import made: source {"kind":"imported"}; keys ["p:flows.<id>","p:vocab.<id>"]
+B1 the pre-A6.3 experimental build lists the restored project: true
+B2 opened there; places: ["nav-projects=Projects","nav-build=Build","nav-compositions=Compositions","nav-design-system=Design system","nav-settings=Settings"]
+B3 its Compositions page there: "Compositions Compositions need a packaged design system, shadcn/ui or Astryx: its contract checks a composition and its renderers draw it. This project’s vocabulary is imported or comes from a repository, so Composer has neither here."
+B4 afterwards: entry source {"kind":"imported","compositions":{"reference":"astryx"}}; composition records unchanged true; authority databases []
+B5 its Remove dialog there: "Remove “astryx source”? Its surfaces, flows and settings are removed from this device. 4 compositions on this device go too. This cannot be undone here. Keep it Remove project"
+B6 removed there: entry null; keys left []
+B7 an A6.3 copy imported through the pre-A6.3 experimental build's Import…: warning "This file has compositions; this build does not keep them. This version of Composer imported “astryx source” without them. The file you imported still has them; an export from this project will not include them. Dismiss"
+C1 the existing reader lists: ["ordinary","bound-inside-imported"]
+C2 after the existing writer renamed and touched: [{"id":"ordinary","source":{"kind":"reference","referenceId":"astryx"}},{"id":"bound-inside-imported","source":{"kind":"imported","compositions":{"reference":"astryx"}},"restoredAt":5}]

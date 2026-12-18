@@ -1,0 +1,86 @@
+The six probes of the original review (a6-2-review/probes/, unchanged, 27 tests) run against the revised candidate 8f482f5
+Result: 26 of 27 tests pass. The one that fails is probe 3 part A, the differential that expected the previously
+reviewed behavior; its output is compared below. Each output file is compared byte for byte with the one recorded
+in the original review (a6-2-review/probes/output/).
+
+identical  p1a-hash-crosscheck.txt
+identical  p1b-specification-probes.txt
+identical  p1c-item-manifest.txt
+identical  p2a-file-level.txt
+identical  p2b-section-level.txt
+identical  p2c-composition-level.txt
+identical  p2d-duplicates.txt
+identical  p2e-numbers.txt
+identical  p2f-version-and-provenance.txt
+identical  p2g-fabricated-approval.txt
+identical  p2h-a6a-reader.txt
+DIFFERS    p3a-hashed-against-planned.txt (28 differing lines)
+DIFFERS    p3b-planned-records-through-storage.txt (2 differing lines)
+identical  p3c-saver-written-roundtrip.txt
+identical  p3d-stored-proto.txt
+identical  p3e-provenance-boundaries.txt
+identical  p3f-scratch-boundary-rule.txt
+identical  p4a-saver-dispositions.txt
+identical  p4b-saver-numbers.txt
+identical  p4c-structural-privacy.txt
+identical  p4d-negative-controls.txt
+identical  p4e-determinism-and-history-fields.txt
+identical  p5-planner-side-effects.txt
+DIFFERS    p6a-release-history.txt (2 differing lines)
+identical  p6b-accepted-integrity-limits.txt
+identical  p6c-pre-and-post-f2.txt
+identical  p6d-project-content-carried.txt
+
+== diff: original (<) against the revised candidate (>): p3a-hashed-against-planned.txt ==
+4c4
+< seen | __proto__ at the top of a scenario's data | ACCEPTED | planned equals hashed: NO | CONTENT DROPPED: the __proto__ member and everything under it | contentHash reported 9b6a3bf70636…, hash of what is planned 3335431410d3…
+---
+> seen | __proto__ at the top of a scenario's data | REFUSED definition-unrepresentable
+6c6
+< seen | __proto__ at the top of a template | ACCEPTED | planned equals hashed: NO | CONTENT DROPPED: the __proto__ member and everything under it | contentHash reported bda55efc9839…, hash of what is planned 3335431410d3…
+---
+> seen | __proto__ at the top of a template | REFUSED definition-unrepresentable
+9,11c9,11
+< seen | __proto__ at the top of a data spec | ACCEPTED | planned equals hashed: NO | CONTENT DROPPED: the __proto__ member and everything under it | contentHash reported e201be1f822c…, hash of what is planned 3335431410d3…
+< seen | __proto__ at the top of a parameter spec | ACCEPTED | planned equals hashed: NO | CONTENT DROPPED: the __proto__ member and everything under it | contentHash reported 684ecbcd5943…, hash of what is planned 3335431410d3…
+< seen | __proto__ in an action's payload | ACCEPTED | planned equals hashed: NO | CONTENT DROPPED: the __proto__ member and everything under it | contentHash reported ad90b0c1bb45…, hash of what is planned 3335431410d3…
+---
+> seen | __proto__ at the top of a data spec | REFUSED definition-unrepresentable
+> seen | __proto__ at the top of a parameter spec | REFUSED definition-unrepresentable
+> seen | __proto__ in an action's payload | REFUSED definition-unrepresentable
+16,18c16,18
+< seen | a state's title with surrounding spaces | ACCEPTED | planned equals hashed: NO | CONTENT CHANGED: surrounding whitespace trimmed from a string | contentHash reported b72ac7e80103…, hash of what is planned 3335431410d3…
+< seen | a state's description with a trailing newline | ACCEPTED | planned equals hashed: NO | CONTENT CHANGED: surrounding whitespace trimmed from a string | contentHash reported d3519b2d7a29…, hash of what is planned 3335431410d3…
+< seen | a scenario's title with surrounding tabs | ACCEPTED | planned equals hashed: NO | CONTENT CHANGED: surrounding whitespace trimmed from a string | contentHash reported 16bd82d65676…, hash of what is planned 3335431410d3…
+---
+> seen | a state's title with surrounding spaces | REFUSED definition-unrepresentable
+> seen | a state's description with a trailing newline | REFUSED definition-unrepresentable
+> seen | a scenario's title with surrounding tabs | REFUSED definition-unrepresentable
+21,25c21,25
+< seen | `inputs` omitted (a default) | ACCEPTED | planned equals hashed: NO | FORM: defaults added | contentHash reported 388b2795a945…, hash of what is planned 3335431410d3…
+< seen | `parameters`, `data`, `inputs`, `actions`, `scenarios` omitted (defaults) | ACCEPTED | planned equals hashed: NO | FORM: defaults added | contentHash reported 378a06ef3a74…, hash of what is planned c84b6d621391…
+< seen | top-level keys in another order | ACCEPTED | planned equals hashed: NO | FORM: member order only | contentHash reported ea2e39cc272f…, hash of what is planned 3335431410d3…
+< seen | a strict object's keys in another order (a state) | ACCEPTED | planned equals hashed: NO | FORM: member order only | contentHash reported 8cb1cc28486d…, hash of what is planned 3335431410d3…
+< seen | a strict object's keys in another order (an action) | ACCEPTED | planned equals hashed: NO | FORM: member order only | contentHash reported ee37530bd92f…, hash of what is planned 3335431410d3…
+---
+> seen | `inputs` omitted (a default) | REFUSED definition-unrepresentable
+> seen | `parameters`, `data`, `inputs`, `actions`, `scenarios` omitted (defaults) | REFUSED definition-unrepresentable
+> seen | top-level keys in another order | REFUSED definition-unrepresentable
+> seen | a strict object's keys in another order (a state) | REFUSED definition-unrepresentable
+> seen | a strict object's keys in another order (an action) | REFUSED definition-unrepresentable
+38c38
+< seen | accepted files whose planned definition lost or changed CONTENT the content hash covers | ["__proto__ at the top of a scenario's data","__proto__ at the top of a template","__proto__ at the top of a data spec","__proto__ at the top of a parameter spec","__proto__ in an action's payload","a state's title with surrounding spaces","a state's description with a trailing newline","a scenario's title with surround
+---
+> seen | accepted files whose planned definition lost or changed CONTENT the content hash covers | []
+
+== diff: original (<) against the revised candidate (>): p3b-planned-records-through-storage.txt ==
+59c59
+< ok   | hand-made: a top-level __proto__ in scenario data (dropped at planning): drafts read back identical to the plan's | "[{\"id\":\"rich\",\"version\":1,\"status\":\"draft\",\"name\":\"Rich\",\"summary\":\"A definition with something in every free-form record.\",\"parameters\":[{\"name\":\"heading\",\"type\":\"string\",\"required\":true,\"minLength\":1,\"maxLength\":40}],\"data\":[{\"name\":\"rows\",\"type\":\"a
+---
+> ok   | hand-made: a top-level __proto__ in scenario data (dropped at planning): drafts read back identical to the plan's | "[]"
+
+== diff: original (<) against the revised candidate (>): p6a-release-history.txt ==
+14c14
+< ok   | never more than eight entries anywhere in a twenty-build lineage | true
+---
+> ok   | never more than eight entries anywhere in a twenty-build lineage over sixteen digests | true

@@ -1,0 +1,41 @@
+A6.3a targeted corrections: exact-head CI, read from the job logs (not the badges)
+
+Run 50153672029 ("ci", pull_request), attempt 1, head 457407c105cc316d518563d301e4fe84305686a9 (the last
+code-bearing commit: the corrections). Created 2026-12-17T20:45:44Z, completed 21:28:28Z. Conclusion: success.
+Nothing was rerun; no timeout, workflow, threshold, test or dependency version was changed.
+
+protocol-p0 (job 154657725163): success
+  catalog-schema    controls ok; conformance pass 2, n/a 2
+  spec-runner       controls ok; conformance pass 66, fail 33; diagnostic pass 14, fail 32   (the recorded upstream rows)
+  python-a2ui-core  controls ok; conformance pass 35, fail 17, n/a 8
+  web-core          controls ok; conformance pass 59
+  dart-a2ui-lint    controls ok; conformance pass 4; diagnostic pass 2
+  mcp-transport     controls ok; conformance pass 48
+  -> "baseline unchanged"
+  S3 validators: s3-mcp controls ok (5), pass 146, n/a 1; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5), pass 128
+
+test (job 154657725498): success
+  contracts build, check:sync, drift-check: pass
+  pnpm test: composer 2019 passed (1,981 + 38 new); composer-core 1104; authority 421 passed, 3 skipped; block-bench 305;
+    agent 66; composer-runner 35; shadcn-renderers 107; shadcn-form-renderers 37; a2ui-ingest 24; replay 25;
+    worker-runtime 19; wireframe-renderers 11; agui-bridge 10; scenarios 5; web 6; a2ui-versions 2; contracts 2
+  prepare-gates: artifact 038449ff...aea6 matches its lock (authority, worker-runtime, composer-runner)
+  pnpm -r typecheck: pass
+  S3_INTEROP authority s3-interop: 4 passed; independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+  web browser: 109 passed, 4 skipped
+  composer build: check-default-artifact: 30 files clean of 123 markers
+  composer smoke and product: 131 passed
+  composer agent mode: 90 passed
+  composer experimental: 978 passed, 5 skipped (964 before + the 14 new); V5 budget ratio strip 0.99, Overview 1.68
+    (inside the 1.40 to 1.70 watch range; the 1.714 on main stays recorded as an excursion)
+  composer build:local; check-experimental-deploy --local-artifact: out-local carries all 4 runner markers; out-experimental carries none
+  composer local-only: 69 passed (59 before + the 10 new connected Send tests)
+  composer agent-experimental (against the real agent): 10 passed
+  No test failed or was flaky. The only annotation is GitHub's Node.js 20 deprecation warning on the actions.
+
+production-hosted-ai-off (job 154657728238): skipped. It runs only on a push to main. Skipped, not passed.
+
+Workers Builds: dspack-studio-composer: success (a preview upload by the Cloudflare integration; nothing deployed by
+this branch; production checked separately, read-only).
+
+Secrets in the logs are masked by GitHub ("***"); the word "token" elsewhere is test-case text.

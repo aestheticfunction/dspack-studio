@@ -1,0 +1,50 @@
+Production / : 200 8258 bytes
+Build ids: local -tNuLRKtqckW3VsnkwaRi, production WD97JPW9ciCL4l0vM7D3Z
+Files production's page references:
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js 175654
+prod-only /_next/static/chunks/app/page-267d1ce63e7dcce8.js 3559 (HTTP 200)
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js 168418
+prod-only /_next/static/chunks/main-app-392e6a9158150230.js 530 (HTTP 200)
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js 112594
+identical /_next/static/chunks/webpack-b009adc2ee9eca3e.js 3587
+identical /_next/static/css/187a16d83569bf31.css 122914
+identical /_next/static/css/31d4f04958e0faa5.css 28405
+identical /_next/static/css/bd69822ffaa2e6c5.css 15874
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2 40240
+identical /_next/static/media/295ddeef6cfadcce.p.woff2 12776
+identical /_next/static/media/98e207f02528a563.p.woff2 10060
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2 10052
+identical /_next/static/media/db96af6b531dc71f.p.woff2 10120
+identical /_next/static/media/dd843ebd3ff03195.p.woff2 9404
+Every file of the local build, fetched by its own name:
+DIFFERENT /404.html -> /404 10065/10432
+DIFFERENT /index.html -> / 7891/8258
+DIFFERENT /index.txt -> /index.txt 4507/4507
+identical /_next/static/media/26d4368bf94c0ec4.p.woff2 -> /_next/static/media/26d4368bf94c0ec4.p.woff2 40240/40240
+identical /_next/static/media/295ddeef6cfadcce.p.woff2 -> /_next/static/media/295ddeef6cfadcce.p.woff2 12776/12776
+identical /_next/static/media/98e207f02528a563.p.woff2 -> /_next/static/media/98e207f02528a563.p.woff2 10060/10060
+identical /_next/static/media/d3ebbfd689654d3a.p.woff2 -> /_next/static/media/d3ebbfd689654d3a.p.woff2 10052/10052
+identical /_next/static/media/db96af6b531dc71f.p.woff2 -> /_next/static/media/db96af6b531dc71f.p.woff2 10120/10120
+identical /_next/static/media/dd843ebd3ff03195.p.woff2 -> /_next/static/media/dd843ebd3ff03195.p.woff2 9404/9404
+identical /_next/static/chunks/306-9f4e5b9dbc23e6f8.js -> /_next/static/chunks/306-9f4e5b9dbc23e6f8.js 175654/175654
+identical /_next/static/chunks/414.d6a2a8d6f591cf58.js -> /_next/static/chunks/414.d6a2a8d6f591cf58.js 693442/693442
+identical /_next/static/chunks/690246ab.f7be032e2720f66b.js -> /_next/static/chunks/690246ab.f7be032e2720f66b.js 90832/90832
+identical /_next/static/chunks/923.fcda34a89fe1c446.js -> /_next/static/chunks/923.fcda34a89fe1c446.js 1810550/1810550
+identical /_next/static/chunks/c76334c5.bc46fd541d8533cf.js -> /_next/static/chunks/c76334c5.bc46fd541d8533cf.js 162020/162020
+identical /_next/static/chunks/fa638812-86c14648ca955a2a.js -> /_next/static/chunks/fa638812-86c14648ca955a2a.js 168418/168418
+identical /_next/static/chunks/framework-9e1f9d888983ce30.js -> /_next/static/chunks/framework-9e1f9d888983ce30.js 189832/189832
+HTTP 404 /_next/static/chunks/main-app-14f7b0750c1523c1.js -> /_next/static/chunks/main-app-14f7b0750c1523c1.js 530/10432
+identical /_next/static/chunks/main-ba22ddacde7fbf9d.js -> /_next/static/chunks/main-ba22ddacde7fbf9d.js 119642/119642
+identical /_next/static/chunks/polyfills-42372ed130431b0a.js -> /_next/static/chunks/polyfills-42372ed130431b0a.js 112594/112594
+identical /_next/static/chunks/webpack-b009adc2ee9eca3e.js -> /_next/static/chunks/webpack-b009adc2ee9eca3e.js 3587/3587
+HTTP 404 /_next/static/chunks/app/layout-693c02f655d34e93.js -> /_next/static/chunks/app/layout-693c02f655d34e93.js 1345/10432
+HTTP 404 /_next/static/chunks/app/page-a5ad2b04907f67b4.js -> /_next/static/chunks/app/page-a5ad2b04907f67b4.js 3559/10432
+identical /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js -> /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js 2245/2245
+identical /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js -> /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js 240/240
+identical /_next/static/chunks/pages/_error-6db8525219b864ad.js -> /_next/static/chunks/pages/_error-6db8525219b864ad.js 235/235
+identical /_next/static/-tNuLRKtqckW3VsnkwaRi/_buildManifest.js -> /_next/static/WD97JPW9ciCL4l0vM7D3Z/_buildManifest.js 505/505
+identical /_next/static/-tNuLRKtqckW3VsnkwaRi/_ssgManifest.js -> /_next/static/WD97JPW9ciCL4l0vM7D3Z/_ssgManifest.js 80/80
+identical /_next/static/css/187a16d83569bf31.css -> /_next/static/css/187a16d83569bf31.css 122914/122914
+identical /_next/static/css/31d4f04958e0faa5.css -> /_next/static/css/31d4f04958e0faa5.css 28405/28405
+identical /_next/static/css/bd69822ffaa2e6c5.css -> /_next/static/css/bd69822ffaa2e6c5.css 15874/15874
+Summary: {'DIFFERENT': 3, 'identical': 24, 'HTTP': 3}

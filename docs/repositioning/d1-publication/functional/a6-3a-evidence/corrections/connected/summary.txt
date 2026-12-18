@@ -1,0 +1,83 @@
+A6.3a corrections: connected Send, observed where each write leaves the page (method, path, the id@version the body
+carried; never a body, header or credential), the notice shown, and whether the runner holds the definition after.
+Local-only artifact against the local demonstration runner on loopback, seeded fresh before each test. Candidate = the
+reviewed candidate c12c789 (failing first); corrected = 457407c (the final local-only run).
+
+S1 ordinary, readable
+  candidate  writes: POST candidates [hotel-results@5], POST definitions/hotel-results/5/validations
+             notice: Sent: v5 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True
+  corrected  writes: POST candidates [hotel-results@5], POST definitions/hotel-results/5/validations
+             notice: Sent: v5 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True
+
+S2 ordinary, unreadable before the page loads
+  candidate  writes: POST candidates [hotel-results@5], POST definitions/hotel-results/5/validations
+             notice: Sent: v5 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True; record: kept
+  corrected  writes: none
+             notice: Not sent: the Sample’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.
+             runner holds it: False; record: kept
+
+S2 ordinary, unreadable after the page loaded
+  candidate  writes: POST candidates [hotel-results@5], POST definitions/hotel-results/5/validations
+             notice: Sent: v5 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True; record: kept
+  corrected  writes: none
+             notice: Not sent: the Sample’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.
+             runner holds it: False; record: kept
+
+S3 finalized block-made, readable
+  candidate  writes: POST candidates [records-table@1], POST definitions/records-table/1/validations
+             notice: Sent: v1 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True; Send offered: True
+  corrected  writes: none
+             notice: Not sent: the block's actions “records_create”, “records_export”, “records_refresh” come from buttons whose ids are computed for each item in “actions”: they cannot be bound. Remove them, or replace them with buttons of their own.
+             runner holds it: False; Send offered: True
+
+S4 packaged, unreadable
+  candidate  writes: POST candidates [hotel-results@3], POST definitions/hotel-results/3/validations
+             notice: Sent: v3 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True
+  corrected  writes: POST candidates [hotel-results@3], POST definitions/hotel-results/3/validations
+             notice: Sent: v3 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True
+
+S5 draft, unreadable at Send
+  candidate  writes: none
+             notice: Not sent: the Sample’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.
+             runner holds it: False
+  corrected  writes: none
+             notice: Not sent: the Sample’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.
+             runner holds it: False
+
+S6 unreadable during preparation
+  candidate  writes: POST candidates [hotel-results@6], POST definitions/hotel-results/6/validations
+             notice: Sent: v6 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True
+  corrected  writes: none
+             notice: v6 is final on this device, and was not sent: the Sample’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.
+             runner holds it: False
+
+S7 next number, unreadable
+  candidate  writes: none
+             notice: Draft v6 was made from v5, and not sent: the Sample’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.
+             drafts: ['guide-steps@1', 'hotel-results@6']
+  corrected  writes: none
+             notice: Not sent: the Sample’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve.
+             drafts: ['guide-steps@1']
+
+S8 block-made draft, readable
+  candidate  writes: none
+             Send offered: False
+  corrected  writes: none
+             Send offered: False
+
+recorded: unreadable as the request leaves
+  candidate  writes: POST candidates [hotel-results@5], POST definitions/hotel-results/5/validations
+             notice: Sent: v5 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True
+  corrected  writes: POST candidates [hotel-results@5], POST definitions/hotel-results/5/validations
+             notice: Sent: v5 is stored on the authority and can’t change. Its checks for A2UI 0.9.1 pass there. It is not approved yet.
+             runner holds it: True
+

@@ -1,0 +1,27 @@
+# probes U and V, the page, candidate experimental artifact (c12c789): playwright; expected 16, unexpected 4, flaky 0, skipped 0
+# by status: {'passed': 16, 'failed': 4}
+# failures whose first line is an assertion (AssertionError / Error: expect / a named expectation): 4 of 4
+PASSED   [composer-experimental] U1 an approved version over an unreadable record: suspended, not withdrawn; what the page says
+PASSED   [composer-experimental] U2 Try again by keyboard: announced while still unreadable, and once readable; the existing rules decide
+PASSED   [composer-experimental] U3 a promotion refused from a view that loaded the record while readable (the Sample): nothing made, the record kept, said
+FAILED   [composer-experimental] U4 discarding a block-made draft over an unreadable record: is the notice shown? (the project's only composition: no compositions remain)
+         Error: the discard says what it left as it is
+PASSED   [composer-experimental] U4 discarding a block-made draft over an unreadable record: is the notice shown? (other compositions remain: nothing selected)
+PASSED   [composer-experimental] U5 refusal sentences as shown: a draft approval and an approval for an A2UI version, from a stale view
+PASSED   [composer-experimental] V1 approval for an A2UI version: the record becomes unreadable as the approval is being recorded
+PASSED   [composer-experimental] V2 the record's reads start to throw after load (a scoped store whose reads throw): unknown, refused, said
+PASSED   [composer-experimental] V3 no storage adapter from the start (window.localStorage throws): what the workspace is
+FAILED   [composer-experimental] V4 the storage adapter goes away after load for one promotion, then returns (the Sample): is the new draft's provenance kept?
+         Error: the stored draft has its stored block information
+PASSED   [composer-experimental-a2ui-1.0] U1 an approved version over an unreadable record: suspended, not withdrawn; what the page says
+PASSED   [composer-experimental-a2ui-1.0] U2 Try again by keyboard: announced while still unreadable, and once readable; the existing rules decide
+PASSED   [composer-experimental-a2ui-1.0] U3 a promotion refused from a view that loaded the record while readable (the Sample): nothing made, the record kept, said
+FAILED   [composer-experimental-a2ui-1.0] U4 discarding a block-made draft over an unreadable record: is the notice shown? (the project's only composition: no compositions remain)
+         Error: the discard says what it left as it is
+PASSED   [composer-experimental-a2ui-1.0] U4 discarding a block-made draft over an unreadable record: is the notice shown? (other compositions remain: nothing selected)
+PASSED   [composer-experimental-a2ui-1.0] U5 refusal sentences as shown: a draft approval and an approval for an A2UI version, from a stale view
+PASSED   [composer-experimental-a2ui-1.0] V1 approval for an A2UI version: the record becomes unreadable as the approval is being recorded
+PASSED   [composer-experimental-a2ui-1.0] V2 the record's reads start to throw after load (a scoped store whose reads throw): unknown, refused, said
+PASSED   [composer-experimental-a2ui-1.0] V3 no storage adapter from the start (window.localStorage throws): what the workspace is
+FAILED   [composer-experimental-a2ui-1.0] V4 the storage adapter goes away after load for one promotion, then returns (the Sample): is the new draft's provenance kept?
+         Error: the stored draft has its stored block information

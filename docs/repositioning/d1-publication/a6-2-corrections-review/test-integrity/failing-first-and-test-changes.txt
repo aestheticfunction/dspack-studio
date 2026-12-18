@@ -1,0 +1,128 @@
+Test integrity of the SF-1 correction: failing-first at eb84430, the test changes, and what was kept
+
+== failing-first at eb844305b5790012938022be260692cf59626a44 (the tests of eb84430 against the unchanged validate.ts) ==
+ Test Files  1 failed | 7 passed (8)
+      Tests  19 failed | 251 passed (270)
+per test: passed 251, failed 19, skipped 0; total 270
+validate.ts blob at eb84430 = at 22996f4: True
+
+the failures, each with the first line of its error:
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > C12, converted: an own __proto__ in a free-form record (scenario data) is refused by name, n
+      AssertionError: expected [] to deeply equal [ { scope: 'composition', …(4) } ]
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx conversion-review@1: an own __proto__ at the top of a data spec (draft, A4-authored d
+      AssertionError: expected { refused: [], …(2) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@1: an action's members in another order (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: a scenario's title with surrounding tabs (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@2: an own __proto__ in an action's payload (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-results@3: a scenario's title with surrounding spaces (draft)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > astryx hotel-search@1: an own __proto__ at the top of a parameter spec (finalized)
+      AssertionError: expected { refused: [], …(2) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > several compositions altered in one file: each is refused by name; the rest are planned
+      AssertionError: expected [] to deeply equal [ [ …(3) ], [ …(3) ] ]
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: `inputs` omitted, a defaulted member (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: a state's title with surrounding spaces (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@1: an own __proto__ at the top of a scenario's data (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: a state's description with a trailing newline (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: an own __proto__ at the top of a state's template (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@2: the definition's own members in another order (finalized)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: `parameters`, `data` and `inputs` omitted, defaulted members (draft
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: a state's description with surrounding spaces (draft)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: a state's members in another order (draft)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn delete-account@3: an own __proto__ at the top of a scenario's data (draft)
+      AssertionError: expected { Object (refused, planned, ...) } to deeply equal { refused: [ { …(3) } ], …(2) }
+  x SF-1: the owner's fixed-point requirement; a definition the record parser would change is refused by name > shadcn guide-steps@1: a state's title with surrounding spaces (draft, promoted)
+      AssertionError: expected { refused: [], …(2) } to deeply equal { refused: [ { …(3) } ], …(2) }
+error kinds: {'AssertionError': 19} (an AssertionError is a behavioral expectation not met; no TypeError, ReferenceError, import or fixture error)
+failing files: ['experimental/portability/a6-2-integrity-limits.test.ts']
+
+== test names: 22996f4 (240) -> eb84430 -> the revised candidate ==
+22996f4: 240; eb84430: 270; candidate: 272
+names of 22996f4 still present at the candidate: 238
+names of 22996f4 not at the candidate:
+  - experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D2: what is planned is the record parser's reading, as storage would hold it > a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it
+  - experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D2: what is planned is the record parser's reading, as storage would hold it > an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, can hold one) is covered by th
+names of 22996f4 not at eb84430 (the accidental removal among them):
+  - experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D2: what is planned is the record parser's reading, as storage would hold it > a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it
+  - experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D2: what is planned is the record parser's reading, as storage would hold it > an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, can hold one) is covered by th
+names added at the candidate: 34 (all in a6-2-integrity-limits.test.ts: True)
+names added between eb84430 and the candidate:
+  + experimental/portability/a6-2-integrity-limits.test.ts > A6.2-D2: what the saver writes is what the record parser holds (kept unchanged from 22996f4) > a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file 
+  + experimental/portability/a6-2-integrity-limits.test.ts > SF-1 positive controls: what the saver writes, beyond the fixtures, its own validator and the planner accept > stored text in another form (members reordered, defaults omitted, trimmed fields padded, a t
+every test of 22996f4 in the other seven files passes at the candidate: True (228 tests)
+
+== files changed outside docs/, 22996f4..candidate ==
+ .../portability/a6-2-integrity-limits.test.ts      | 380 ++++++++++++++++++++-
+ apps/composer/experimental/portability/validate.ts |  21 +-
+ 2 files changed, 382 insertions(+), 19 deletions(-)
+
+== the fixed-point test of 22996f4, and the same test at the candidate ==
+  it("a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it", async () => {
+    const f = file();
+    const p = await plan(f);
+    for (const d of [...p.records.versions, ...p.records.drafts]) {
+      const inFile = f.compositions.items.find((x: Json) => x.composition === d.id).versions.find((v: Json) => v.definition.version === d.version).definition;
+      expect(JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) => k !== "status")))).toBe(JSON.stringify(inFile));
+    }
+  });
+present at eb84430: False
+the it(...) block at the candidate is character for character the block of 22996f4: True
+the it(...) block at d5ef1ed is the same: True
+
+== the original C12 characterization (22996f4), as preserved in the candidate's evidence ==
+the block of 22996f4 occurs verbatim in a6-2-evidence/corrections/c12-original-characterization.txt: True
+it is no longer in the test file at the candidate: True
+its replacement at the candidate:
+  it("C12, converted: an own __proto__ in a free-form record (scenario data) is refused by name, not planned without it", async () => {
+    const f = file();
+    const i = item(f);
+    i.versions[0].definition = JSON.parse(JSON.stringify(i.versions[0].definition).replace('"data":{}', '"data":{"__proto__":{"x":1},"kept":"yes"}'));
+    await rehash(i);
+    expect(textOf(f)).toContain('"__proto__"');
+    const p = await plan(f);
+    // At 22996f4 this was accepted, nothing refused, and planned as {"kept":"yes"} (the original characterization is
+    // preserved in a6-2-evidence/corrections/).
+    expect(p.report.refused).toEqual([{ scope: "composition", code: "definition-unrepresentable", position: 0, composition: "delete-account", version: 1 }]);
+    expect(p.records.versions.concat(p.records.drafts).filter((d) => d.id === "delete-account")).toEqual([]);
+    expect(p.records.conversions).toEqual([]);
+    expect(p.report.compositions.map((c) => c.composition)).toEqual(["guide-steps"]);
+  });
+
+== expect( calls, skip/only/todo, per test file: 22996f4 -> candidate ==
+  a6-2-fixtures.test.ts: expect( 7 -> 7; skip/only/todo 0 -> 0; unchanged blob
+  a6-2-hash.test.ts: expect( 46 -> 46; skip/only/todo 0 -> 0; unchanged blob
+  a6-2-history.test.ts: expect( 13 -> 13; skip/only/todo 0 -> 0; unchanged blob
+  a6-2-integrity-limits.test.ts: expect( 24 -> 82; skip/only/todo 0 -> 0; changed
+  a6-2-isolation.test.ts: expect( 11 -> 11; skip/only/todo 0 -> 0; unchanged blob
+  a6-2-planner.test.ts: expect( 85 -> 85; skip/only/todo 0 -> 0; unchanged blob
+  a6-2-saver.test.ts: expect( 76 -> 76; skip/only/todo 0 -> 0; unchanged blob
+  a6-2-validate.test.ts: expect( 56 -> 56; skip/only/todo 0 -> 0; unchanged blob
+  test-world.ts: expect( 0 -> 0; skip/only/todo 0 -> 0; unchanged blob
+
+== lines removed from the test file, 22996f4..candidate (complete) ==
+-import { receivingEnv } from "./env";
+-import { itemHash, portableHash } from "./hash";
+-import { clone, fileWith, readJson, textOf, type Json } from "./test-world";
+-async function plan(f: Json): Promise<Planned> {
+-  const p = await planRestore(textOf(f), env());
+-describe("A6.2-D2: what is planned is the record parser's reading, as storage would hold it", () => {
+-  it("an own __proto__ member in a free-form record (only a hand-made file, hashes recomputed, can hold one) is covered by the hash and dropped by the parser, as storage drops it", async () => {
+-    expect(p.report.refused).toEqual([]);
+-    const planned = p.records.versions.find((d) => d.id === "delete-account" && d.version === 1)!;
+-    expect(JSON.stringify(planned.scenarios[0]!.data)).toBe('{"kept":"yes"}');
+-  it("a definition the saver writes is a fixed point: planned, it serializes (without status) exactly as the file holds it", async () => {
+-    for (const d of [...p.records.versions, ...p.records.drafts]) {
+-      const inFile = f.compositions.items.find((x: Json) => x.composition === d.id).versions.find((v: Json) => v.definition.version === d.version).definition;
+-      expect(JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) => k !== "status")))).toBe(JSON.stringify(inFile));

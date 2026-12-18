@@ -1,0 +1,249 @@
+
+Running 4 tests using 2 workers
+
+[1/4] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+[2/4] [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+  1) [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+
+    Error: discard replaced a record it could not read
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "{not json"
+    Received: "{\"schema\":\"composer.experimental.workspace/promotions\",\"version\":1,\"data\":{\"promoted\":[{\"composition\":\"guide-steps\",\"block\":\"guide-steps\",\"version\":1,\"reference\":\"Astryx\"}]}}"
+
+      217 |       const drafts = async () => (JSON.parse((await stored(page, keyOf(id, "drafts"))) ?? "{}").data?.drafts ?? []).map((d: Json) => d.id);
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+    > 219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+          |                                                                                                               ^
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:219:111
+
+    Error: discard set the record aside and replaced it
+
+    expect(received).toBeNull()
+
+    Received: "{not json"
+
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+    > 220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+          |                                                                                                                          ^
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+      223 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:220:122
+
+    Error: the discard says nothing of the record it kept
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "block information"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard says nothing of the record it kept with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+    > 221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+          |                                                                                                                 ^
+      222 |     });
+      223 |   });
+      224 | }
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:221:113
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-prefix/composer-a6-3a-A6-3a-astry-b2b96-d-byte-for-byte-and-says-so-composer-experimental/error-context.md
+
+
+[3/4] [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+
+    Error: discard replaced a record it could not read
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "{not json"
+    Received: "{\"schema\":\"composer.experimental.workspace/promotions\",\"version\":1,\"data\":{\"promoted\":[{\"composition\":\"guide-steps\",\"block\":\"guide-steps\",\"version\":1,\"reference\":\"Astryx\"}]}}"
+
+      217 |       const drafts = async () => (JSON.parse((await stored(page, keyOf(id, "drafts"))) ?? "{}").data?.drafts ?? []).map((d: Json) => d.id);
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+    > 219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+          |                                                                                                               ^
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:219:111
+
+    Error: discard set the record aside and replaced it
+
+    expect(received).toBeNull()
+
+    Received: "{not json"
+
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+    > 220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+          |                                                                                                                          ^
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+      223 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:220:122
+
+    Error: the discard says nothing of the record it kept
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "block information"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard says nothing of the record it kept with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+    > 221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+          |                                                                                                                 ^
+      222 |     });
+      223 |   });
+      224 | }
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:221:113
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-prefix/composer-a6-3a-A6-3a-astry-b2b96-d-byte-for-byte-and-says-so-composer-experimental-a2ui-1-0/error-context.md
+
+
+[4/4] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so
+  3) [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+
+    Error: discard replaced a record it could not read
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "{not json"
+    Received: "{\"schema\":\"composer.experimental.workspace/promotions\",\"version\":1,\"data\":{\"promoted\":[{\"composition\":\"guide-steps\",\"block\":\"guide-steps\",\"version\":1,\"reference\":\"shadcn/ui\"}]}}"
+
+      217 |       const drafts = async () => (JSON.parse((await stored(page, keyOf(id, "drafts"))) ?? "{}").data?.drafts ?? []).map((d: Json) => d.id);
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+    > 219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+          |                                                                                                               ^
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:219:111
+
+    Error: discard set the record aside and replaced it
+
+    expect(received).toBeNull()
+
+    Received: "{not json"
+
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+    > 220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+          |                                                                                                                          ^
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+      223 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:220:122
+
+    Error: the discard says nothing of the record it kept
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "block information"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard says nothing of the record it kept with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+    > 221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+          |                                                                                                                 ^
+      222 |     });
+      223 |   });
+      224 | }
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:221:113
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-prefix/composer-a6-3a-A6-3a-shadc-9ed9a-d-byte-for-byte-and-says-so-composer-experimental/error-context.md
+
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+
+    Error: discard replaced a record it could not read
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "{not json"
+    Received: "{\"schema\":\"composer.experimental.workspace/promotions\",\"version\":1,\"data\":{\"promoted\":[{\"composition\":\"guide-steps\",\"block\":\"guide-steps\",\"version\":1,\"reference\":\"shadcn/ui\"}]}}"
+
+      217 |       const drafts = async () => (JSON.parse((await stored(page, keyOf(id, "drafts"))) ?? "{}").data?.drafts ?? []).map((d: Json) => d.id);
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+    > 219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+          |                                                                                                               ^
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:219:111
+
+    Error: discard set the record aside and replaced it
+
+    expect(received).toBeNull()
+
+    Received: "{not json"
+
+      218 |       await expect.poll(drafts, { timeout: 30_000 }).not.toContain(promoted);
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+    > 220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+          |                                                                                                                          ^
+      221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+      222 |     });
+      223 |   });
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:220:122
+
+    Error: the discard says nothing of the record it kept
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('authoring-notice')
+    Expected substring: "block information"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the discard says nothing of the record it kept with timeout 5000ms
+      - waiting for getByTestId('authoring-notice')
+
+
+      219 |       expect.soft(await stored(page, keyOf(id, "promotions")), "discard replaced a record it could not read").toBe(UNREADABLE);
+      220 |       expect.soft(await stored(page, keyOf(id, "promotions.preserved")), "discard set the record aside and replaced it").toBeNull();
+    > 221 |       await expect.soft(page.getByTestId("authoring-notice"), "the discard says nothing of the record it kept").toContainText("block information");
+          |                                                                                                                 ^
+      222 |     });
+      223 |   });
+      224 | }
+        at /home/user/dspack-studio/e2e/composer-a6-3a.spec.ts:221:113
+
+    Error Context: ../../../tmp/claude-0/s/168696164418/scratchpad/pw/results-prefix/composer-a6-3a-A6-3a-shadc-9ed9a-d-byte-for-byte-and-says-so-composer-experimental-a2ui-1-0/error-context.md
+
+
+  4 failed
+    [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+    [composer-experimental] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (astryx): promotion-record safety › P4 (astryx): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a.spec.ts:208:5 › A6.3a (shadcn): promotion-record safety › P4 (shadcn): a discard from a page that loaded the record before it became unreadable keeps that record byte for byte, and says so 
+exit 1

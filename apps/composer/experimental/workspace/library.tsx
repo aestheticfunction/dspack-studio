@@ -59,7 +59,7 @@ import {
 import { canvasScopeFor, registryFor, wireframedNames } from "./registries";
 import { ShownNoteText, shownSentence, useShownPress } from "./shown-note";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
-import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, originOf as originIn, ownProject, promotableBlocks, promotionBlockers, promotionOf, takenIds, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { bindingFor, checkVersion, definitionIssues, governorFor, hostFor, loadLibrary, originOf as originIn, ownProject, promotableBlocks, promotionBlockers, promotionBlockersToSend, promotionState, takenIds, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { authorityDatabase, contextKey, SAMPLE_CONTEXT, scopedStore, type WorkspaceContext } from "./context";
 import { A2UI_VERSION_KEY, conversionDay, conversionNeeds, conversionOf } from "./conversion";
 import { CONVERSION_PANEL_CSS, ConversionDetails } from "./conversion-panel";
@@ -159,6 +159,8 @@ function humanize(name: string): string {
     .trim();
 }
 const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+/** A6.3a corrections (F-6): a sentence continued after a colon: its first word in lower case, unless it is a name such as A2UI. */
+const clause = (s: string) => s.replace(/^([A-Z])(?=[a-z’'])/, (c) => c.toLowerCase());
 
 /**
  * A status sentence that wraps as a sentence should: each "·" ends a line instead of starting the next, an A2UI
@@ -766,6 +768,12 @@ export function LibraryWorkspace({
     setSwitchNote(switchedText(switched.from, switched.to));
   }, [switched, ready, failed]);
   const definition: CompositionDefinition | undefined = ready && prefs.composition && prefs.version ? ready.loaded.library.get(prefs.composition, prefs.version) : undefined;
+  // A6.3a (D6): the project's block information (its promotions record), read as stored now at every render, never only
+  // as this page loaded it. While it cannot be read, approval and agent use of this device's versions are unavailable;
+  // Try again reads it once more (promotionTick), and what agents may use is worked out again when it changes.
+  const [promotionTick, setPromotionTick] = useState(0);
+  const promotionRead = ready ? promotionState(ready.loaded) : null;
+  const promotionsKnown = promotionRead?.known ?? true;
   useEffect(() => {
     const authority = authorityRef.current;
     if (!ready || !definition || !authority) return;
@@ -791,7 +799,7 @@ export function LibraryWorkspace({
     return () => {
       live = false;
     };
-  }, [ready, definition]);
+  }, [ready, definition, promotionsKnown, promotionTick]);
   const key = definition ? versionKey(definition.id, definition.version) : "";
   // One authoritative result per version and rule set; undefined means not checked under these rules yet.
   const check = ready?.checks.get(whatIf)?.get(key);
@@ -1228,7 +1236,11 @@ export function LibraryWorkspace({
     if (!ready || !definition) return;
     const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, deviceStore());
     setConfirm(null);
-    if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
+    if (!r.ok) {
+      setNotice({ tone: "bad", text: sentence(r.reason) });
+      setAnnounce(sentence(r.reason));
+      return;
+    }
     forgetHistory(key);
     const entry = r.loaded.library.entry(definition.id);
     setReady(adopt(ready, r.loaded));
@@ -1236,7 +1248,8 @@ export function LibraryWorkspace({
     persist({ ...prefs, version: entry?.approved?.version ?? entry?.versions[0]?.version ?? null, scenario: null, state: null });
     setTab("design");
     setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${definition.version} discarded. The ${isSample ? "approved" : "finalized"} versions are unchanged.` });
-    setAnnounce(`Draft v${definition.version} discarded.`);
+    // A6.3a corrections (F-4): the same outcome is announced, not only shown.
+    setAnnounce(r.warning ? `Draft v${definition.version} discarded. ${r.warning}` : `Draft v${definition.version} discarded.`);
     setTimeout(() => canvasHeading.current?.focus(), 0);
   };
 
@@ -1373,8 +1386,13 @@ export function LibraryWorkspace({
       setNotice({ tone, text });
       setAnnounce(text);
     };
-    if (blocking.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${blocking[0]!.text}`);
+    if (blocking.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${clause(blocking[0]!.text)}`);
     if (e.protocol?.approved) return say("ok", `v${definition.version} is already approved for A2UI ${a2uiVersion} ${e.protocol.source === "packaged" ? "in the sample" : "on this device"}.`);
+    // A6.3a corrections (F-3): the promotion gate once more, immediately before the approval is recorded: a record that
+    // became unreadable, or changed, while eligibility was evaluated stops it here. No transaction joins this read to the
+    // authority's write; recorded approvals and withdrawals are untouched either way.
+    const late = await promotionBlockers(current.loaded, definition);
+    if (late.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${clause(late[0]!)}`);
     const u = await authority.update(approveProtocolChange(definition, e.technical.compositionSha256, a2uiVersion, origin));
     if (!u.ok) return say("bad", `Not approved for A2UI ${a2uiVersion}: it could not be recorded on this device (${u.reason}).`);
     if (!u.changed) return say("bad", `Not approved for A2UI ${a2uiVersion}: it changed in another tab (withdrawn, or already approved). Nothing was recorded here.`);
@@ -1448,6 +1466,11 @@ export function LibraryWorkspace({
     if (declaresPrivate(definition)) return notifyConnected({ tone: "bad", text: "Not sent. A masked private input may be approved and simulated on this device, but this definition cannot be sent for publication to agents." });
     const held = connection.unresolvedFor({ id: definition.id, version: definition.version });
     if (held) return notifyConnected(held);
+    // A6.3a corrections (F-2): the promotion gate on what would be sent, before anything changes, so a refused draft is
+    // not finalized and no next number is made for a version that could not be sent. A version adopted from the
+    // authority with no origin information is not taken for a packaged one (promotionBlockersToSend; L-5).
+    const early = await promotionBlockersToSend(current.loaded, definition);
+    if (early.length > 0) return notifyConnected({ tone: "bad", text: `Not sent: ${clause(early[0]!)}` });
     const id = definition.id;
     let state = current;
     let final = definition;
@@ -1482,6 +1505,11 @@ export function LibraryWorkspace({
     if (final.version !== definition.version) persist({ ...prefs, version: final.version, scenario: null, state: null });
     const sha = state.shas.get(versionKey(id, final.version)) ?? (await shaOf(final));
     const after = Math.max(final.version + 1, ...(state.loaded.library.entry(id)?.versions.map((v) => v.version + 1) ?? []), ...(cstate?.definitions ?? []).filter((d) => d.composition === id).map((d) => d.version + 1));
+    // A6.3a corrections (F-2): once more, immediately before the request leaves this page, on exactly the definition it
+    // carries: a record that became unreadable, or changed, during the preparation above stops it here. Once the request
+    // has left, nothing here can withdraw it.
+    const late = await promotionBlockersToSend(state.loaded, final);
+    if (late.length > 0) return notifyConnected({ tone: "bad", text: final.version !== definition.version || definition.status === "draft" ? `v${final.version} is final on this device, and was not sent: ${clause(late[0]!)}` : `Not sent: ${clause(late[0]!)}` });
     notifyConnected(await connection.send({ id, version: final.version, name: final.name, sha }, JSON.parse(JSON.stringify(final)), a2uiVersion, after));
   };
 
@@ -1908,7 +1936,10 @@ export function LibraryWorkspace({
   // ---- Template editing (draft) ------------------------------------------------------------------------------
   const editable = !!definition && definition.status === "draft" && governed;
   // Slice D: a composition promoted from a block, and what is left to resolve before a draft of it is approved.
-  const promotion = definition ? promotionOf(ready.loaded, definition.id) : undefined;
+  // A6.3a: what is known of where it came from, as stored now (promotionState); while that cannot be read, what this tab holds.
+  const promotion = definition ? (promotionRead?.known ? promotionRead.promotions : (ready.loaded.stored.promotions ?? [])).find((p) => p.composition === definition.id) : undefined;
+  // A6.3a (D6): this device's versions can't be approved or used by agents while the block information can't be read.
+  const promotionsUnread = !promotionsKnown && !!definition && originIn(ready.loaded, versionKey(definition.id, definition.version)) !== "packaged";
   // A3: a composition made from a screen kept in Build: where it came from, shown and never trusted (conversion-panel.tsx).
   const conversion = definition ? conversionOf(ready.loaded, definition.id) : undefined;
   const promotionBlock = promotion ? (blocks === null ? undefined : (blocks.find((b) => b.id === promotion.block && b.version === promotion.version) ?? null)) : undefined;
@@ -2291,7 +2322,7 @@ export function LibraryWorkspace({
   const failCount = definition?.status === "draft" && checkCurrent && check ? check.scenarios.filter((x) => !x.matches).length : 0;
   const draftFacts: DraftFacts | null =
     definition?.status === "draft"
-      ? { checking: checking === key, checked: !!check, current: checkCurrent, passed: !!check?.approval, failing: failCount, unresolved: unresolved.length, left: interactionIssues(definition).length > 0 || intentIssues.length > 0 }
+      ? { checking: checking === key, checked: !!check, current: checkCurrent, passed: !!check?.approval, failing: failCount, unresolved: unresolved.length, left: interactionIssues(definition).length > 0 || intentIssues.length > 0 || promotionsUnread }
       : null;
   // A draft's checks, the second clause of its status (decision 27); the connected sentence says it its own way.
   const checksClause = draftFacts ? checksClauseOf(draftFacts) : null;
@@ -2312,6 +2343,11 @@ export function LibraryWorkspace({
   const showFails = () => {
     setTab("checks");
     showInspector();
+  };
+  /** A6.3a: read the project's block information once more; the existing rules decide again once it can be read. */
+  const retryPromotions = () => {
+    setPromotionTick((t) => t + 1);
+    setAnnounce(promotionState(ready.loaded).known ? "The block information can be read again. Approval and agent use follow the usual rules." : "The block information still can’t be read.");
   };
   /** V4.0 (C3): what is left before approval is said where the status opens, so "Show what's left" opens there. */
   const showLeft = () => {
@@ -2652,6 +2688,12 @@ export function LibraryWorkspace({
       {!definition || !entry ? (
         !isSample && ready.loaded.library.entries.length === 0 ? (
           <>
+            {/* A6.3a corrections (F-4): what a discard that left no composition at all had to say is said here too. */}
+            {notice && (
+              <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
+                {notice.text}
+              </p>
+            )}
             <Empty title="No compositions yet">Make one with New composition, in the Compositions list.</Empty>
             {!open.library && (
               <button ref={emptyOpen} className="st-btn cl-empty-open" aria-controls="cl-library" aria-expanded={false} onClick={() => togglePanel("library")} data-testid="empty-open-list">
@@ -2662,6 +2704,12 @@ export function LibraryWorkspace({
         ) : (
           // V4: with nothing selected (the one shown was discarded or removed), the way back to every composition.
           <>
+            {/* A6.3a: what a discard that left nothing selected had to say (a record it kept, a write that failed) is said here. */}
+            {notice && (
+              <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
+                {notice.text}
+              </p>
+            )}
             <Empty title="Nothing selected">Choose a composition from the list, or see them all.</Empty>
             <button className="st-btn cl-empty-open" onClick={openGallery} data-testid="gallery-open">
               All compositions
@@ -2821,10 +2869,15 @@ export function LibraryWorkspace({
     const first = blocking[0];
     if (first && definition) void applyEdit((d) => applyInputChange(d, first.fix)).then((problem) => setAnnounce(problem ? `Not applied: ${problem}` : `${first.fixLabel}: done. Run the checks again.`));
   };
-  const readiness = definition?.status === "draft" && governed && (unresolved.length > 0 || intentIssues.length > 0 || blocking.length > 0) && (
+  const readiness = definition?.status === "draft" && governed && (unresolved.length > 0 || intentIssues.length > 0 || blocking.length > 0 || promotionsUnread) && (
     <div className="cl-readiness" id="cl-readiness" data-testid="draft-readiness">
       <p className="cl-readiness__lead">Before it can be approved</p>
       <ul className="cl-plain">
+        {promotionsUnread && (
+          <li data-testid="promotion-unreadable">
+            {isSample ? "The Sample’s" : "This project’s"} block information can’t be read, so Composer can’t tell whether this draft has anything from a block to resolve.
+          </li>
+        )}
         {unresolved.length > 0 && (
           <li data-testid="promotion-blocked">
             {unresolved.length === 1 ? "1 thing" : `${unresolved.length} things`} from the block to resolve.{" "}
@@ -3564,6 +3617,19 @@ export function LibraryWorkspace({
               Drafts or {isSample ? "approvals" : "finalized versions"} saved on this device could not be read, so they are not shown. They are kept as they are.
             </p>
           )}
+          {/* A6.3a (D6): the project's block information can't be read. Approvals are suspended, never withdrawn here; the
+              record and the project are kept as they are, and Try again reads the record once more. */}
+          {!promotionsKnown && (
+            <p className="cl-notice cl-notice--warn" data-testid="promotion-storage-note">
+              {isSample
+                ? "Composer couldn’t read the Sample’s block information. Approval and agent use of versions made on this device are unavailable until that information can be read. "
+                : "Composer couldn’t read this project’s block information. Approval and agent use are unavailable until that information can be read. "}
+              Your compositions and their approvals are kept as they are.{" "}
+              <button className="cl-link" onClick={retryPromotions} data-testid="promotion-storage-retry">
+                Try again
+              </button>
+            </p>
+          )}
           {/* V4.0 (C3): no authoring foot; the toolbar owns the status, Run checks and Approve. On a phone the inspector
               is a modal sheet over the toolbar, so the sheet carries the toolbar's one next step, as Undo and Redo are
               carried into whichever sheet is open. */}
@@ -3871,6 +3937,12 @@ export function LibraryWorkspace({
           }
           empty={
             <div className="cg-empty" data-testid="project-empty">
+              {/* A6.3a corrections (F-4): what a discard that left no composition at all had to say is said here. */}
+              {notice && (
+                <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
+                  {notice.text}
+                </p>
+              )}
               <h2 className="cg-empty__title">No compositions yet</h2>
               <p>
                 A composition is a screen made to be reused: an agent fills it with different data, and each version is checked against {binding.label}&rsquo;s

@@ -1,0 +1,28 @@
+A6.3a supplemental (R-1): isolation, read from builds.txt, compare-*.txt, markers-*.txt and chunks.txt
+
+Built in the repository directory at the corrected head (5575b610838c2424a55b692bc88ecdd2a6a4226c), the reviewed head
+(a3acba2a198e7d024b8b24191a48e07264245e15) and main (fbe5a5ec873183c512ba8c423c8b03e8059b4cda) by
+build-head-reviewed-main.sh, each output copied aside; compared with compare-artifacts.py (the first round's, unchanged).
+
+Default artifact
+  check-default-artifact: 30 files clean of 123 markers, at all three commits.
+  head vs main:     30 files; 27 byte-identical; 404.html, index.html, index.txt differ only in the build id and the
+                    render key; 0 differences unexplained.
+  head vs reviewed: the same: 27 byte-identical, the other 3 per-build values only, 0 unexplained.
+  R-1's marker, the corrections' six and the first round's twelve: in no default artifact.
+
+Experimental and local-only artifacts against the reviewed head
+  experimental: 59 files; 51 byte-identical; 2 differences not explained by per-build values: chunks 244 and 728.
+  local-only:   59 files; 51 byte-identical; 3 not explained: chunks 206 and 244, and the webpack runtime that maps
+                their new content hashes.
+  Chunk 244 carries conversion.ts and authoring.ts; chunk 728 (experimental) and 206 (local-only) carry
+  new-composition.ts (chunks.txt): exactly the three changed files. R-1's marker (". No composition was made") is in
+  728 and 206 only.
+
+Separation
+  check-experimental-deploy --local-artifact: out-local carries all 4 runner markers; out-experimental carries none
+  (all three commits). check-experimental-deploy: configs and artifact pass (all three commits).
+  The corrections' six markers (markers-corrections.txt): only in the head's experimental and local-only artifacts.
+
+Nothing under packages/, apps/authority/, apps/composer-runner/, portability/, storage.ts, discovery.ts,
+eligibility.ts, context.ts or connected/ changed (identity/paths-changed.txt, at the final head).

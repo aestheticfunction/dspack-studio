@@ -1,0 +1,28 @@
+== head default (457407c105cc316d518563d301e4fe84305686a9) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 123 markers
+== head experimental ==
+ ✓ Compiled successfully in 23.0s
+== head local-only ==
+ ✓ Compiled successfully in 21.0s
+== head check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== head check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== main default (fbe5a5ec873183c512ba8c423c8b03e8059b4cda) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 123 markers
+== main experimental ==
+ ✓ Compiled successfully in 23.0s
+== main local-only ==
+ ✓ Compiled successfully in 24.0s
+== main check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== main check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+back at 457407c105cc316d518563d301e4fe84305686a9 (was 457407c105cc316d518563d301e4fe84305686a9)
+ M docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+ M docs/repositioning/d1-publication/functional/ROADMAP.md
+?? docs/repositioning/d1-publication/functional/a6-3a-evidence/corrections/
+done
+exit 0

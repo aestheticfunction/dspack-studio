@@ -1,0 +1,18 @@
+The corrections spec's 14 tests, as they ran within the full experimental suite at 457407c (regression/experimental-full.txt).
+
+  ✓  205 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (4.3s)
+  ✓  207 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced (3.0s)
+  ✓  209 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.8s)
+  ✓  210 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (4.6s)
+  ✓  212 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced (2.9s)
+  ✓  214 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.7s)
+  ✓  215 [composer-experimental] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made (2.5s)
+  ✓  790 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (astryx) › F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (4.2s)
+  ✓  792 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (astryx) › F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced (2.9s)
+  ✓  793 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (astryx) › F-6 (astryx): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.7s)
+  ✓  795 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:86:5 › A6.3a corrections (shadcn) › F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded (4.4s)
+  ✓  797 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:148:5 › A6.3a corrections (shadcn) › F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced (3.1s)
+  ✓  798 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:167:5 › A6.3a corrections (shadcn) › F-6 (shadcn): Agents, over an unreadable record: no block hint for the unknown state, and how to read it again (3.9s)
+  ✓  800 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3a-corrections.spec.ts:185:1 › F-5 (the Sample): the storage adapter becomes inaccessible after load for one promotion: refused, nothing made (2.5s)
+
+14 of 14 passed.

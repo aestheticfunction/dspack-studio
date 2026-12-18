@@ -1060,3 +1060,75 @@ its tree (`31032699`) equals the accepted head's.
 **Next: A6.2,** which requires a separate product-owner decision checkpoint and then its own implementation
 authorization. Nothing in it has started; no experimental activation, hosted AI, authority provisioning, package
 publication or paid inference.
+
+## 25. A6.2 accepted, integrated and closed
+
+After A6.1's closure, A6.2's architecture checkpoint (`0268b9b`) was accepted with all six decisions, A6.2-D1 to
+A6.2-D6, with qualifications ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 8). A6.2 alone was
+authorized: the portable file contract, the pure saver, the strict validator and the stage-zero restore planner, as
+unexposed pure functions ([../functional/A6.2.md](../functional/A6.2.md)).
+
+Its independent review (`adf2b09`) returned ACCEPT, with SF-1 (parser normalization of travelling definitions) and
+SF-2 (four record corrections) should-fix. The owner resolved both before merging, adding the fixed-point requirement
+to A6.2-D4 (A6-DECISIONS.md, section 9). The final targeted review (`85399eb`, ACCEPT) accepted them, and with them
+A6.2.
+
+**Before merging**, #194 met every condition:
+- it was still at the accepted head `8f482f5768d280eb46682e8b16e1941ff4535650`, with its base `main` at `b0815a4`;
+- it was mergeable and clean, with no reviews or review threads;
+- both correction CI runs (49813653026 at `d5ef1ed`, 49823270219 at `8f482f5`) passed on attempt 1, with protocol P0
+  "baseline unchanged";
+- nothing outside `docs/` changed after `d5ef1ed`;
+- the final review's 32 files and 31 checksums verify, the original review is byte-identical to `adf2b09` (70 files,
+  69 checksums), and every earlier review and both architecture records are unchanged;
+- production served `095857fd`.
+
+**The merge.** aestheticfunction/dspack-studio#194 was marked ready and merged by merge commit
+`fbe5a5ec873183c512ba8c423c8b03e8059b4cda`, pinned to the accepted head. Its parents are `b0815a4` and `8f482f5`, and
+its tree (`70402178`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a6-2-evidence/closure/` and
+`../functional/a6-2-evidence/main-ci-failure/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 49863271135), attempt 1 | **Failed:** one block-bench test, `live/dry-run.test.ts`, timed out (5,450 ms against vitest's 5,000 ms default), and every later step of `test` was skipped. `protocol-p0` ("baseline unchanged", the S3 validators passing), `production-hosted-ai-off` (ran on `main`, 20 rounds) and Workers Builds passed. Closure stopped; the evidence is preserved unchanged |
+| Main CI, attempt 2 | The owner authorized exactly one rerun of the failed job. **Passed every step.** Units: Composer 1,883 (A6.2 272), composer-core 1,104, authority 421 (3 skipped), block-bench 305. Typecheck passed; the prepared gates match their lock; the independent agent 190 of 190; S3 interop 4 of 4. Browser suites: web 109 (4 skipped), smoke and product 131, agent mode 90, experimental 946 (5 skipped), local-only 59, against the real agent 10; none failed or flaky. Default artifact clean of 123 markers; experimental and local-only isolation hold. Strip 1.07; Overview 1.71, above the watch range and below the limit; nothing recalibrated |
+| The timeout's cause | **Not established.** The merge changed nothing block-bench uses. Earlier CI times were 2.3 to 3.7 s; alone, about 0.7 s. The rerun's success erases nothing |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `8135182a`, and deployment `ca948f8a` serves it at 100%, with bindings and settings identical to `095857fd`'s |
+| Default artifact | **Unchanged in content.** Its pages equal the merged build's apart from build-dependent values and the edge's analytics beacon. No A6.2 module, experimental, A5 or local-runner marker is in anything production serves; the scan is clean of all 123 markers |
+| A6.2 in production | **Not present and not exercised.** The functions are unexposed; their acceptance rests on the independent reviews, the tests, the regression evidence and artifact isolation |
+| Production smoke | 31 of 32, the one failure environmental: the proxy refuses Cloudflare's analytics beacon, and Chromium's own favicon request answers 404 |
+| Production rendering | 54 of 54 |
+| A6a's default build | A6a's default spec against the live site, 11 of 11 |
+| Hosted AI | Off: `HOSTED_AI` is `off`, `/api/models` offers only `scripted`, and `/api/propose` is refused before any provider call |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+
+**Recorded at the owner's direction:**
+
+1. **A6.2 is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.36) and in
+   A6.2.md section 19.
+   - The portable file contract is implemented and independently accepted.
+   - The pure functions remain unexposed.
+   - No Save or Restore interaction exists.
+   - A6.3 has not begun.
+2. **The final review is preserved unedited** under `../a6-2-corrections-review/`, with its tree and 31 checksums
+   verified. The earlier reviews remain byte-identical.
+3. **The dispositions:**
+   - SF-1 and SF-2 are accepted.
+   - O-5 (only the first non-fixed-point version is named) is recorded and deferred.
+   - O-6 is resolved: every candidate, correction and main CI run is distinguished (A6.2.md section 19.6).
+4. **The pre-Pilot A reliability checkpoint** gains a sixth item: the block-bench dry-run timeout on `main`, an
+   observed failure with an unestablished cause. It is recorded, not authorized.
+5. **Carried, unchanged:**
+   - all seven before-A6.3 checkpoints, with the mandatory registry commit-uncertainty rule and the disclosure of every
+     saver qualification before download;
+   - R9 before P4 and external consumption; P3 and P5; PROJECT-AGENTS P3 and P4; C5c; catalog expansion;
+   - the native shadcn/ui typed-input and table-text decisions;
+   - O6/A8's accessibility and real-device obligations;
+   - every retained A6.1 and A6.2 finding;
+   - the Overview performance watch.
+
+**Next: A6.3,** which requires a separate architectural reconciliation, product-owner decisions and then its own
+implementation authorization. Nothing in it has started. No experimental activation, hosted AI, authority
+provisioning, package publication or paid inference.

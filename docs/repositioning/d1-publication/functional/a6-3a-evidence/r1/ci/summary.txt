@@ -1,0 +1,50 @@
+A6.3a supplemental (R-1): exact-head CI, read from the job logs (not the badges)
+
+Run 50192325528 ("ci", pull_request), attempt 1, head 5575b610838c2424a55b692bc88ecdd2a6a4226c (the last commit that
+changes code or tests: Convert a screen's page test; every later commit touches docs/ only). Created
+2026-12-18T00:26:32Z, completed 01:12:12Z. Conclusion: success. Nothing was rerun; no timeout, workflow, threshold,
+test or dependency version was changed.
+
+Earlier pushes of this round, each attempt 1, success (not read beyond their conclusion):
+  50184392133 at 6ed8444 (the correction), 50185842739 at e18e8e7 (the await test).
+
+protocol-p0 (job 154792561646): success
+  catalog-schema    controls ok; conformance pass 2, n/a 2
+  spec-runner       controls ok; conformance pass 66, fail 33; diagnostic pass 14, fail 32   (the recorded upstream rows)
+  python-a2ui-core  controls ok; conformance pass 35, fail 17, n/a 8
+  web-core          controls ok; conformance pass 59
+  dart-a2ui-lint    controls ok; conformance pass 4; diagnostic pass 2
+  mcp-transport     controls ok; conformance pass 48
+  -> "baseline unchanged"
+  S3 validators: s3-mcp controls ok (5), pass 146, n/a 1; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5), pass 128
+
+test (job 154792562052): success
+  pnpm test: composer 2058 passed (2,019 + the 39 new unit tests), 111 files; composer-core 1104; authority 421 passed,
+    3 skipped; block-bench 305; agent 66; composer-runner 35; shadcn-renderers 107; shadcn-form-renderers 37;
+    a2ui-ingest 24; replay 25; worker-runtime 19; wireframe-renderers 11; agui-bridge 10; scenarios 5; web 6;
+    a2ui-versions 2; contracts 2
+  prepare-gates: artifact 038449ff...aea6 matches its lock (authority, worker-runtime, composer-runner)
+  pnpm -r typecheck: pass
+  S3_INTEROP authority s3-interop: independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed
+  web browser: 109 passed, 4 skipped
+  composer build: check-default-artifact: 30 files clean of 123 markers
+  composer smoke and product: 131 passed
+  composer agent mode: 90 passed
+  composer experimental: 1002 passed, 5 skipped (978 before + the 24 tests of the R-1 spec)
+  composer build:local; check-experimental-deploy --local-artifact: out-local carries all 4 runner markers; out-experimental carries none
+  composer local-only: 69 passed
+  composer agent-experimental (against the real agent): 10 passed
+  No test failed or was flaky (no retry line, no failure mark); no ##[error] line. The only annotation is GitHub's
+  Node.js 20 deprecation warning on the actions.
+
+Performance (the V5 budget line of the experimental step): strip 1.08 (1.0751; limit 1.35); Overview 1.70 (1.7005;
+  limit 2.1). The Overview ratio is just above the top of its 1.40 to 1.70 watch range: a watch excursion, as the
+  1.714 on main is recorded, not a limit failure. Medians: strip 42.6 and 45.8 ms, Overview 247.9 and 421.7 ms at 12
+  and 20 steps. R-1 changes no rendering code. Nothing recalibrated or rerun.
+
+production-hosted-ai-off (job 154792564765): skipped. It runs only on a push to main. Skipped, not passed.
+
+Workers Builds: dspack-studio-composer: success; it uploaded version d712f74e, which is not deployed: production still
+serves 8135182a at 100% (deployment ca948f8a), checked read-only at 01:16Z (production-after-r1.txt).
+
+Secrets in the logs are masked by GitHub ("***"); the word "token" elsewhere is test-case text.

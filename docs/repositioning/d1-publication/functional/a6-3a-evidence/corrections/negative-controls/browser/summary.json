@@ -1,0 +1,175 @@
+[
+  {
+    "id": "B1",
+    "group": "F-2",
+    "what": "Send: the early gate removed (the late gate stays)",
+    "artifact": "local",
+    "spec": "composer-local-a6-3a.spec.ts",
+    "exit": 1,
+    "passed": 9,
+    "failed": 1,
+    "caught_by": [
+      {
+        "test": "S7 \u00b7 Send as the next number from a finalized version, record unreadable: refused before a new draft is made [composer-local]",
+        "status": "failed",
+        "first": "Error: expect(received).toMatch(expected)"
+      }
+    ],
+    "minutes": 1.6
+  },
+  {
+    "id": "B2",
+    "group": "F-2",
+    "what": "Send: the late gate removed (the early gate stays)",
+    "artifact": "local",
+    "spec": "composer-local-a6-3a.spec.ts",
+    "exit": 1,
+    "passed": 9,
+    "failed": 1,
+    "caught_by": [
+      {
+        "test": "S6 \u00b7 the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves [composer-local]",
+        "status": "failed",
+        "first": "Error: nothing leaves"
+      }
+    ],
+    "minutes": 1.5
+  },
+  {
+    "id": "B3",
+    "group": "F-2",
+    "what": "Send: both gates removed (the candidate's Send)",
+    "artifact": "local",
+    "spec": "composer-local-a6-3a.spec.ts",
+    "exit": 1,
+    "passed": 5,
+    "failed": 5,
+    "caught_by": [
+      {
+        "test": "S2 \u00b7 the same version, record unreadable before the page loads: refused, nothing leaves, the record is kept [composer-local]",
+        "status": "failed",
+        "first": "Error: nothing leaves while promotion state is unknown"
+      },
+      {
+        "test": "S2 \u00b7 the same version, record unreadable after the page loaded: refused, nothing leaves, the record is kept [composer-local]",
+        "status": "failed",
+        "first": "Error: nothing leaves while promotion state is unknown"
+      },
+      {
+        "test": "S3 \u00b7 a finalized block-made version with unresolved block items, record readable: refused, nothing leaves [composer-local]",
+        "status": "failed",
+        "first": "Error: no definition with unresolved block items leaves"
+      },
+      {
+        "test": "S6 \u00b7 the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves [composer-local]",
+        "status": "failed",
+        "first": "Error: nothing leaves"
+      },
+      {
+        "test": "S7 \u00b7 Send as the next number from a finalized version, record unreadable: refused before a new draft is made [composer-local]",
+        "status": "failed",
+        "first": "Error: expect(received).toMatch(expected)"
+      }
+    ],
+    "minutes": 1.5
+  },
+  {
+    "id": "B4",
+    "group": "F-3",
+    "what": "A2UI-version approval: the late gate before authority.update removed",
+    "artifact": "experimental",
+    "spec": "composer-a6-3a-corrections.spec.ts",
+    "exit": 1,
+    "passed": 10,
+    "failed": 4,
+    "caught_by": [
+      {
+        "test": "A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: nothing was recorded"
+      },
+      {
+        "test": "A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: nothing was recorded"
+      },
+      {
+        "test": "A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: nothing was recorded"
+      },
+      {
+        "test": "A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: nothing was recorded"
+      }
+    ],
+    "minutes": 1.6
+  },
+  {
+    "id": "B5",
+    "group": "F-6",
+    "what": "A2UI-version approval: the refusal keeps the capital after its colon",
+    "artifact": "experimental",
+    "spec": "composer-a6-3a-corrections.spec.ts",
+    "exit": 1,
+    "passed": 10,
+    "failed": 4,
+    "caught_by": [
+      {
+        "test": "A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: expect(received).toMatch(expected)"
+      },
+      {
+        "test": "A6.3a corrections (astryx) > F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: expect(received).toMatch(expected)"
+      },
+      {
+        "test": "A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: expect(received).toMatch(expected)"
+      },
+      {
+        "test": "A6.3a corrections (shadcn) > F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: expect(received).toMatch(expected)"
+      }
+    ],
+    "minutes": 1.4
+  },
+  {
+    "id": "B6",
+    "group": "F-4",
+    "what": "the empty project's outcome notice removed (gallery)",
+    "artifact": "experimental",
+    "spec": "composer-a6-3a-corrections.spec.ts",
+    "exit": 1,
+    "passed": 10,
+    "failed": 4,
+    "caught_by": [
+      {
+        "test": "A6.3a corrections (astryx) > F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a corrections (astryx) > F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a corrections (shadcn) > F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a corrections (shadcn) > F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      }
+    ],
+    "minutes": 1.5
+  }
+]

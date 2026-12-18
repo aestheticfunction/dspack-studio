@@ -1,0 +1,5 @@
+========== run-49813653026-protocol-p0.log (400 lines)
+-- step: actions/checkout@v4
+-- step: bash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"
+-- step: bash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"
+-- step: bash docs/repositioning/s3/interop/validate/run.sh "$RUNNER_TEMP/p0"

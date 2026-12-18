@@ -1,0 +1,325 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload 51ms
+   → this tab: the gate holds records-table: expected 0 to be greater than 0
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload 346ms
+   → after a reload: the gate holds records-table: expected 0 to be greater than 0
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload 60ms
+   → after a reload: the gate holds records-table: expected 0 to be greater than 0
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard 60ms
+   → promote: the entry this tab holds: expected [ 'auth-form', 'guide-steps', …(3) ] to include 'records-table'
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload 80ms
+   → this tab: the gate holds records-table: expected 0 to be greater than 0
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload 478ms
+   → after a reload: the gate holds records-table: expected 0 to be greater than 0
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload 78ms
+   → after a reload: the gate holds records-table: expected 0 to be greater than 0
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard 70ms
+   → promote: the entry this tab holds: expected [ 'auth-form', 'guide-steps', …(3) ] to include 'records-table'
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored 28ms
+   → promote: expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written 55ms
+   → expected 'made auth-form' to match /[Rr]eload/
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · control: an entry that names no stored composition (left by an earlier session) is replaced by the new promotion 24ms
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · discard keeps the entry while a version of the composition is still stored (another tab finalized it) 195ms
+   → W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · control: discard of a block-made draft that nothing else holds removes exactly its entry, as before 19ms
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored 32ms
+   → promote: expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written 68ms
+   → expected 'made auth-form' to match /[Rr]eload/
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · control: an entry that names no stored composition (left by an earlier session) is replaced by the new promotion 37ms
+ × experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · discard keeps the entry while a version of the composition is still stored (another tab finalized it) 246ms
+   → W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · control: discard of a block-made draft that nothing else holds removes exactly its entry, as before 29ms
+ × experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X 45ms
+   → expected 'stored' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval 52ms
+   → edit of another draft: expected 'stored' to match /[Rr]eload/
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · controls: a current tab edits as before; a tab that only missed another tab's new entry edits as before 82ms
+ × experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X 74ms
+   → expected 'stored' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval 69ms
+   → edit of another draft: expected 'stored' to match /[Rr]eload/
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · controls: a current tab edits as before; a tab that only missed another tab's new entry edits as before 124ms
+ × experimental/workspace/a6-3a-corrections.test.ts > F-5 · persistent storage that becomes inaccessible is not session-only storage > astryx · a persistent workspace whose adapter is gone at the promotion: refused, nothing made 19ms
+   → expected 'made auth-form (The new draft is kept…' to match /could not be saved|can’t be saved/
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > F-5 · persistent storage that becomes inaccessible is not session-only storage > astryx · control: a workspace loaded without persistent storage keeps a promotion for the session, gated by what it holds 2ms
+ × experimental/workspace/a6-3a-corrections.test.ts > F-5 · persistent storage that becomes inaccessible is not session-only storage > shadcn · a persistent workspace whose adapter is gone at the promotion: refused, nothing made 30ms
+   → expected 'made auth-form (The new draft is kept…' to match /could not be saved|can’t be saved/
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > F-5 · persistent storage that becomes inaccessible is not session-only storage > shadcn · control: a workspace loaded without persistent storage keeps a promotion for the session, gated by what it holds 5ms
+ × experimental/workspace/a6-3a-corrections.test.ts > F-6 · the refusals say what happened once, plainly > a promotion refused over an unreadable record: one reason, one consequence 20ms
+   → this project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve, so nothing was made: expected [ 'so', 'so' ] to have a length of 1 but got 2
+ × experimental/workspace/a6-3a-corrections.test.ts > F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved' 194ms
+   → expected 'Not approved: nothing was approved: t…' not to match /nothing was approved/i
+ × experimental/workspace/a6-3a-corrections.test.ts > F-6 · the refusals say what happened once, plainly > Agents: the unknown-state reason is not followed by the block hint; a block's own items still are 15ms
+   → draft: expected 'In Design: resolve what the block it …' not to match /left open|block it came from|block le…/
+ × experimental/workspace/a6-3a-corrections.test.ts > F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version 2ms
+   → runtime.promotionBlockersToSend: expected 'undefined' to be 'function' // Object.is equality
+ × experimental/workspace/a6-3a-corrections.test.ts > F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record readable: a block-made version is held by its block's items; an ordinary device version is not 23ms
+   → sendGate is not a function
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved 321ms
+ ✓ experimental/workspace/a6-3a-corrections.test.ts > M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved 318ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload
+AssertionError: this tab: the gate holds records-table: expected 0 to be greater than 0
+ ❯ stillGated experimental/workspace/a6-3a-corrections.test.ts:179:93
+    177|   const held = loaded.library.get(id, 1);
+    178|   expect(held, `${where}: ${id} is held`).toBeDefined();
+    179|   expect((await promotionBlockers(loaded, held!)).length, `${where}: t…
+       |                                                                                             ^
+    180|   for (const line of LINES) {
+    181|     const r = await approve(copy(p), loaded, id, 1, line);
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:201:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload
+AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0
+ ❯ stillGated experimental/workspace/a6-3a-corrections.test.ts:179:93
+    177|   const held = loaded.library.get(id, 1);
+    178|   expect(held, `${where}: ${id} is held`).toBeDefined();
+    179|   expect((await promotionBlockers(loaded, held!)).length, `${where}: t…
+       |                                                                                             ^
+    180|   for (const line of LINES) {
+    181|     const r = await approve(copy(p), loaded, id, 1, line);
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:216:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload
+AssertionError: after a reload: the gate holds records-table: expected 0 to be greater than 0
+ ❯ stillGated experimental/workspace/a6-3a-corrections.test.ts:179:93
+    177|   const held = loaded.library.get(id, 1);
+    178|   expect(held, `${where}: ${id} is held`).toBeDefined();
+    179|   expect((await promotionBlockers(loaded, held!)).length, `${where}: t…
+       |                                                                                             ^
+    180|   for (const line of LINES) {
+    181|     const r = await approve(copy(p), loaded, id, 1, line);
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:226:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard
+AssertionError: promote: the entry this tab holds: expected [ 'auth-form', 'guide-steps', …(3) ] to include 'records-table'
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:239:67
+    237|         else must(await discardDraftVersion(mine, p.y, 1, storeOf(p)),…
+    238|         expect(entries(p), `${writer}: the other tab's new entry`).toC…
+    239|         expect(entries(p), `${writer}: the entry this tab holds`).toCo…
+       |                                                                   ^
+    240|       }
+    241|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored
+AssertionError: promote: expected 'made' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made"
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:253:57
+    251|       const before = snapshot(p.base);
+    252|       const made = await promoteBlockDraft(mine, await blockOf(p.bindi…
+    253|       expect(made.ok ? "made" : made.reason, "promote").toMatch(RELOAD…
+       |                                                         ^
+    254|       expect(snapshot(p.base), "nothing written by the refused promoti…
+    255|       const gone = await discardDraftVersion(mine, p.y, 1, storeOf(p));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · the promotion's own new composition is already recorded, differently, for a composition another tab stored: refused, nothing written
+AssertionError: expected 'made auth-form' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made auth-form"
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:271:57
+    269|       const before = snapshot(p.base);
+    270|       const made = await promoteBlockDraft(mine, await blockOf(p.bindi…
+    271|       expect(made.ok ? `made ${made.id}` : made.reason).toMatch(RELOAD…
+       |                                                         ^
+    272|       expect(snapshot(p.base), "the other tab's composition and its en…
+    273|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · discard keeps the entry while a version of the composition is still stored (another tab finalized it)
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · discard keeps the entry while a version of the composition is still stored (another tab finalized it)
+AssertionError: W's provenance is kept while W is stored: expected [ Array(3) ] to include 'guide-steps-2'
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:292:70
+    290|       must(await discardDraftVersion(mine, p.w, 1, storeOf(p)), "this …
+    291|       expect(readRecord("versions", storeOf(p)).value.approved.map((c)…
+    292|       expect(entries(p), "W's provenance is kept while W is stored").t…
+       |                                                                      ^
+    293|     });
+    294| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X
+AssertionError: expected 'stored' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"stored"
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:314:42
+    312|       const before = snapshot(p.base);
+    313|       const e = await editDraft(mine, p.x, 1, (d) => void (d.summary =…
+    314|       expect(e.ok ? "stored" : e.reason).toMatch(RELOAD);
+       |                                          ^
+    315|       expect(snapshot(p.base), "nothing written").toBe(before);
+    316|       const receiving = await load(p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval
+AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"stored"
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:327:73
+    325|       const before = snapshot(p.base);
+    326|       const edit = await editDraft(mine, p.ordinary, p.ordinaryDraft, …
+    327|       expect(edit.ok ? "stored" : edit.reason, "edit of another draft"…
+       |                                                                         ^
+    328|       const fresh = await createDraft(mine, p.f, storeOf(p));
+    329|       expect(fresh.ok ? "stored" : fresh.reason, "a new draft").toMatc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-5 · persistent storage that becomes inaccessible is not session-only storage > astryx · a persistent workspace whose adapter is gone at the promotion: refused, nothing made
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-5 · persistent storage that becomes inaccessible is not session-only storage > shadcn · a persistent workspace whose adapter is gone at the promotion: refused, nothing made
+AssertionError: expected 'made auth-form (The new draft is kept…' to match /could not be saved|can’t be saved/
+
+[32m- Expected:[39m 
+/could not be saved|can’t be saved/
+
+[31m+ Received:[39m 
+"made auth-form (The new draft is kept for this session only: storage is unavailable; kept for this session only.)"
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:358:91
+    356|       const before = snapshot(p.base);
+    357|       const made = await promoteBlockDraft(loaded, await blockOf(p.bin…
+    358|       expect(made.ok ? `made ${made.id} (${made.warning ?? "no warning…
+       |                                                                                           ^
+    359|       expect(snapshot(p.base)).toBe(before);
+    360|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-6 · the refusals say what happened once, plainly > a promotion refused over an unreadable record: one reason, one consequence
+AssertionError: this project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve, so nothing was made: expected [ 'so', 'so' ] to have a length of 1 but got 2
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:383:61
+    381|     if (made.ok) return;
+    382|     expect(made.reason).toMatch(UNKNOWN);
+    383|     expect(made.reason.match(/\bso\b/g) ?? [], made.reason).toHaveLeng…
+       |                                                             ^
+    384|     expect(made.reason).toMatch(/nothing was made/);
+    385|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-6 · the refusals say what happened once, plainly > an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'
+AssertionError: expected 'Not approved: nothing was approved: t…' not to match /nothing was approved/i
+
+[32m- Expected:[39m 
+/nothing was approved/i
+
+[31m+ Received:[39m 
+"Not approved: nothing was approved: this project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve."
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:406:46
+    404|     if (r.ok) return;
+    405|     expect(r.reason).toMatch(UNKNOWN);
+    406|     expect(`Not approved: ${r.reason}.`).not.toMatch(/nothing was appr…
+       |                                              ^
+    407|   });
+    408| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-6 · the refusals say what happened once, plainly > Agents: the unknown-state reason is not followed by the block hint; a block's own items still are
+AssertionError: draft: expected 'In Design: resolve what the block it …' not to match /left open|block it came from|block le…/
+
+[32m- Expected:[39m 
+/left open|block it came from|block left/
+
+[31m+ Received:[39m 
+"In Design: resolve what the block it came from left open."
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:415:38
+    413|     for (const status of ["draft", "approved"] as const) {
+    414|       const path = reasonPath(unknown, status);
+    415|       expect(path.words, status).not.toMatch(/left open|block it came …
+       |                                      ^
+    416|       expect(path.words, status).toMatch(RELOAD);
+    417|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record unreadable: a version adopted from the authority is held; a packaged version is not; known provenance holds a block-made version
+AssertionError: runtime.promotionBlockersToSend: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: [32m"[7mf[27mun[7mction[27m"[39m
+Received: [31m"un[7mdefined[27m"[39m
+
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:430:64
+    428| 
+    429|   it("the Sample, record unreadable: a version adopted from the author…
+    430|     expect(typeof sendGate, "runtime.promotionBlockersToSend").toBe("f…
+       |                                                                ^
+    431|     const base = memory();
+    432|     const store = base.store as KeyValueStore;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  experimental/workspace/a6-3a-corrections.test.ts > F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version > the Sample, record readable: a block-made version is held by its block's items; an ordinary device version is not
+TypeError: sendGate is not a function
+ ❯ experimental/workspace/a6-3a-corrections.test.ts:456:19
+    454|     const made = must(await promoteBlockDraft(loaded, await blockOf(SA…
+    455|     loaded = must(await editDraft(made.loaded, made.id, 1, emptied, st…
+    456|     expect((await sendGate!(loaded, loaded.library.get(made.id, 1)!)).…
+       |                   ^
+    457|     expect(await sendGate!(loaded, loaded.library.get("hotel-results",…
+    458|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  25 failed | 10 passed (35)
+   Start at  19:42:09
+   Duration  5.53s (transform 742ms, setup 0ms, collect 1.14s, tests 4.17s, environment 0ms, prepare 49ms)
+
