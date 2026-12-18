@@ -1,0 +1,25 @@
+Three page-level negative controls in ONE rebuilt pair of artifacts (experimental and local-only), library.tsx only
+(three-page-mutants.diff): PB1 the F-3 late gate's refusal removed from approveProtocolNow; PB2 the late Send gate's
+refusal removed from sendNow; PB3 the outcome notice removed from the gallery's empty state. The three touch disjoint
+paths; each is attributed by the tests that fail. The source was restored from git and the artifacts rebuilt at head.
+
+== experimental-mutated: 56 tests, 40 pass, 16 fail
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental] F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental] F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental] F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental] F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental-a2ui-1.0] F-3 (astryx): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental-a2ui-1.0] F-3 (shadcn): approval for an A2UI version, the record made unreadable after the eligibility read and before the approval is recorded: nothing recorded
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental-a2ui-1.0] F-4 (astryx): discarding the project's only composition over an unreadable record: the outcome is shown and announced
+   FAIL composer-a6-3a-corrections.spec.ts [composer-experimental-a2ui-1.0] F-4 (shadcn): discarding the project's only composition over an unreadable record: the outcome is shown and announced
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental] F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental] F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental] F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental] F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental-a2ui-1.0] F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental-a2ui-1.0] F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental-a2ui-1.0] F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+   FAIL composer-a6-3a-r1.spec.ts [composer-experimental-a2ui-1.0] F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it
+
+== local-mutated: 10 tests, 9 pass, 1 fail
+   FAIL composer-local-a6-3a.spec.ts [composer-local] S6 · the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves

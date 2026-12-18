@@ -1,0 +1,31 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index 78d0184..e14f53b 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -1392,7 +1392,7 @@ export function LibraryWorkspace({
+     // became unreadable, or changed, while eligibility was evaluated stops it here. No transaction joins this read to the
+     // authority's write; recorded approvals and withdrawals are untouched either way.
+     const late = await promotionBlockers(current.loaded, definition);
+-    if (late.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${clause(late[0]!)}`);
++    void late;
+     const u = await authority.update(approveProtocolChange(definition, e.technical.compositionSha256, a2uiVersion, origin));
+     if (!u.ok) return say("bad", `Not approved for A2UI ${a2uiVersion}: it could not be recorded on this device (${u.reason}).`);
+     if (!u.changed) return say("bad", `Not approved for A2UI ${a2uiVersion}: it changed in another tab (withdrawn, or already approved). Nothing was recorded here.`);
+@@ -1509,7 +1509,7 @@ export function LibraryWorkspace({
+     // carries: a record that became unreadable, or changed, during the preparation above stops it here. Once the request
+     // has left, nothing here can withdraw it.
+     const late = await promotionBlockersToSend(state.loaded, final);
+-    if (late.length > 0) return notifyConnected({ tone: "bad", text: final.version !== definition.version || definition.status === "draft" ? `v${final.version} is final on this device, and was not sent: ${clause(late[0]!)}` : `Not sent: ${clause(late[0]!)}` });
++    if ((false as boolean) && late.length > 0) return notifyConnected({ tone: "bad", text: final.version !== definition.version || definition.status === "draft" ? `v${final.version} is final on this device, and was not sent: ${clause(late[0]!)}` : `Not sent: ${clause(late[0]!)}` });
+     notifyConnected(await connection.send({ id, version: final.version, name: final.name, sha }, JSON.parse(JSON.stringify(final)), a2uiVersion, after));
+   };
+ 
+@@ -3938,7 +3938,7 @@ export function LibraryWorkspace({
+           empty={
+             <div className="cg-empty" data-testid="project-empty">
+               {/* A6.3a corrections (F-4): what a discard that left no composition at all had to say is said here. */}
+-              {notice && (
++              {(false as boolean) && notice && (
+                 <p className={`cl-notice cl-notice--${notice.tone}`} role={notice.tone === "bad" ? "alert" : "status"} data-testid="authoring-notice">
+                   {notice.text}
+                 </p>

@@ -1,0 +1,73 @@
+Single-change mutants of the corrected source at 217464f. Each was applied, run against (A) the implementer's nine unit
+files (286 tests, all passing unmutated) and (B) this review's probes (zz-accept-writers, 116 tests, all passing
+unmutated; zz-review-b-writers, the first review's probe, 68 tests with 6 expected failures unmutated), then the file
+restored from git and verified by checksum. 'B new' counts failures beyond the 6 expected ones.
+
+baseline: {'a6-3a-corrections': '0/38', 'a6-3a-promotion-safety': '0/98', 'a6-3a-r1-await': '0/4', 'a6-3a-r1': '0/35', 'conversion-corrections': '0/25', 'conversion': '0/37', 'new-composition': '0/19', 'project-agents': '0/23', 'promotion': '0/7', 'zz-accept-writers': '0/116', 'zz-review-b-writers': '6/68'}
+
+M01 [L-4/R-1] the shared stale check never refuses (authoring.ts; applied True, restored True)
+     A: 26 fail (a6-3a-corrections:4, a6-3a-r1:18, a6-3a-r1-await:4); B new: 34 (accept-writers 34); kinds ['assertion']; suite errors none
+M02 [L-4/R-1] the shared check misses an entry that left the record (authoring.ts; applied True, restored True)
+     A: 24 fail (a6-3a-corrections:4, a6-3a-r1:16, a6-3a-r1-await:4); B new: 24 (accept-writers 24); kinds ['assertion']; suite errors none
+M03 [L-4/R-1] the shared check misses an entry recorded differently (authoring.ts; applied True, restored True)
+     A: 2 fail (a6-3a-r1:2); B new: 10 (accept-writers 10); kinds ['assertion', 'thrown']; suite errors none
+M04 [L-4] editDraft: check not acted on (authoring.ts; applied True, restored True)
+     A: 6 fail (a6-3a-corrections:4, a6-3a-r1:2); B new: 6 (accept-writers 6); kinds ['assertion']; suite errors none
+M05 [L-4] createDraft: check not acted on (authoring.ts; applied True, restored True)
+     A: 4 fail (a6-3a-corrections:2, a6-3a-r1:2); B new: 6 (accept-writers 6); kinds ['assertion', 'thrown']; suite errors none
+M06 [L-4] approveVersion: check not acted on (authoring.ts; applied True, restored True)
+     A: 4 fail (a6-3a-corrections:2, a6-3a-r1:2); B new: 10 (accept-writers 10); kinds ['assertion', 'thrown']; suite errors none
+M07 [L-4] approveVersion: only the approved draft checked, not the others it stores (authoring.ts; applied True, restored True)
+     A: 4 fail (a6-3a-corrections:2, a6-3a-r1:2); B new: 8 (accept-writers 8); kinds ['assertion', 'thrown']; suite errors none
+M08 [L-4] approveVersion: the approved draft itself not checked (authoring.ts; applied True, restored True)
+     A: 0 fail (none)   <-- NOT CAUGHT by the implementer suites; B new: 2 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M09 [R-1] New composition: check not acted on (new-composition.ts; applied True, restored True)
+     A: 8 fail (a6-3a-r1:6, a6-3a-r1-await:2); B new: 6 (accept-writers 6); kinds ['assertion', 'thrown']; suite errors none
+M10 [R-1] Convert a screen: check not acted on (conversion.ts; applied True, restored True)
+     A: 8 fail (a6-3a-r1:6, a6-3a-r1-await:2); B new: 6 (accept-writers 6); kinds ['assertion', 'thrown']; suite errors none
+M11 [R-1] New composition: check moved before its await (new-composition.ts; applied True, restored True)
+     A: 2 fail (a6-3a-r1-await:2); B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M12 [R-1] Convert a screen: check moved before its await (conversion.ts; applied True, restored True)
+     A: 2 fail (a6-3a-r1-await:2); B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M13 [R-1] Convert a screen: check moved after the conversions write (conversion.ts; applied True, restored True)
+     A: 6 fail (a6-3a-r1:4, a6-3a-r1-await:2); B new: 6 (accept-writers 6); kinds ['assertion', 'thrown']; suite errors none
+M14 [F-1] writers start from the stored list only (held entries dropped) (authoring.ts; applied True, restored True)
+     A: 14 fail (a6-3a-corrections:10, a6-3a-r1:4); B new: 16 (accept-writers 12); kinds ['assertion', 'thrown']; suite errors none
+M15 [F-1] reconciliation drops entries the record added (runtime.ts; applied True, restored True)
+     A: 7 fail (a6-3a-promotion-safety:3, a6-3a-corrections:4); B new: 6 (accept-writers 4); kinds ['assertion', 'thrown']; suite errors none
+M16 [F-1] conflicts never detected (runtime.ts; applied True, restored True)
+     A: 3 fail (a6-3a-corrections:2, promotion:1); B new: 2 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M17 [F-1] the gate ignores a conflict (runtime.ts; applied True, restored True)
+     A: 1 fail (promotion:1); B new: 2 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M18 [F-1] writers do not refuse on a conflict (authoring.ts; applied True, restored True)
+     A: 2 fail (a6-3a-corrections:2); B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M19 [F-1] discard: no write-back of held entries (authoring.ts; applied True, restored True)
+     A: 4 fail (a6-3a-corrections:4); B new: 2 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M20 [F-1] discard: a failed write-back is ignored (authoring.ts; applied True, restored True)
+     A: 2 fail (a6-3a-corrections:2); B new: 2 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M21 [F-1 (C8)] discard: provenance removed while a definition is stored (authoring.ts; applied True, restored True)
+     A: 2 fail (a6-3a-corrections:2); B new: 2 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M22 [D7 (NC11)] discard: provenance removed although the draft removal was not stored (authoring.ts; applied True, restored True)
+     A: 0 fail (none)   <-- NOT CAUGHT by the implementer suites; B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M23 [NC11+C8] both discard guards removed (authoring.ts; applied True, restored True)
+     A: 3 fail (a6-3a-promotion-safety:1, a6-3a-corrections:2); B new: 4 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M24 [F-1] promote: a stored composition's differing entry is overwritten (authoring.ts; applied True, restored True)
+     A: 2 fail (a6-3a-corrections:2); B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M25 [F-5] only a present store refuses a failed provenance write (authoring.ts; applied True, restored True)
+     A: 2 fail (a6-3a-corrections:2); B new: 2 (accept-writers 2); kinds ['assertion', 'thrown']; suite errors none
+M26 [L-5] the send gate takes any packaged origin for packaged (runtime.ts; applied True, restored True)
+     A: 1 fail (a6-3a-corrections:1); B new: 1 (accept-writers 1); kinds ['assertion', 'thrown']; suite errors none
+M27 [L-5] the send gate does not compare content (runtime.ts; applied True, restored True)
+     A: 1 fail (a6-3a-corrections:1); B new: 1 (accept-writers 1); kinds ['assertion', 'thrown']; suite errors none
+M28 [M8] originOf: the own-project rule removed (runtime.ts; applied True, restored True)
+     A: 2 fail (a6-3a-corrections:2); B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M29 [D6] unknown state fails open in the gate (runtime.ts; applied True, restored True)
+     A: 57 fail (a6-3a-promotion-safety:53, a6-3a-corrections:4); B new: 11 (accept-writers 11); kinds ['assertion', 'thrown']; suite errors none
+M30 [D6] approveVersion: the late gate removed (authoring.ts; applied True, restored True)
+     A: 2 fail (a6-3a-promotion-safety:1, a6-3a-corrections:1); B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M31 [D7] writers treat an unreadable record as readable (authoring.ts; applied True, restored True)
+     A: 10 fail (a6-3a-promotion-safety:9, a6-3a-corrections:1); B new: 44 (accept-writers 8); kinds ['assertion', 'thrown']; suite errors none
+M32 [F-6] Agents: the block hint follows the unknown-state reason again (project-agents.ts; applied True, restored True)
+     A: 1 fail (a6-3a-corrections:1); B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
+M33 [F-1] samePromotion ignores the Build source (runtime.ts; applied True, restored True)
+     A: 0 fail (none)   <-- NOT CAUGHT by the implementer suites; B new: 0 (accept-writers 0); kinds ['assertion', 'thrown']; suite errors none
