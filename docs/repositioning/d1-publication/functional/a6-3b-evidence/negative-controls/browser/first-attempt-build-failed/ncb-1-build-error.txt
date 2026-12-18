@@ -1,0 +1,9 @@
+
+./experimental/shell/save-copy-dialog.tsx:58:40
+Type error: 'd' is possibly 'null'.
+
+[0m [90m 56 |[39m     setBusy([36mtrue[39m)[33m;[39m[0m
+[0m [90m 57 |[39m     [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 58 |[39m       [36mif[39m ([36mfalse[39m [33m&&[39m inputsOf(projectId[33m,[39m d[33m.[39mbase) [33m!==[39m inputs) {[0m
+[0m [90m    |[39m                                        [31m[1m^[22m[39m[0m
+[0m [90m 59 |[39m         setChanged([36mtrue[39m)[33m;[39m[0m

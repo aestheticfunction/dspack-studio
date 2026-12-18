@@ -1,0 +1,27 @@
+== NCB-1: no comparison at the press (A6.3-D8)
+ apps/composer/experimental/shell/save-copy-dialog.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+build exit 1
+exit 1
+restored apps/composer/experimental/shell/save-copy-dialog.tsx (a80fb44f6b21042d1a68e9c9f23929ed9b5dfc2a4cc6109be7579aa12317793a)
+== NCB-2: the qualifications not said before the button (N21)
+ apps/composer/experimental/shell/save-copy-dialog.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+build exit 1
+exit 1
+restored apps/composer/experimental/shell/save-copy-dialog.tsx (a80fb44f6b21042d1a68e9c9f23929ed9b5dfc2a4cc6109be7579aa12317793a)
+== rebuild with the source as committed
+build exit 0
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact/cross-artifact-run.json
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact/cross-artifact-run.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/failing-first/browser-baseline-artifact.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/builds.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/compare-default.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/compare-experimental.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/compare-local.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/explain-chunks.py
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/explain-experimental.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/explain-local.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/isolation/markers.txt
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/passing/
+?? docs/repositioning/d1-publication/functional/a6-3b-evidence/regression/

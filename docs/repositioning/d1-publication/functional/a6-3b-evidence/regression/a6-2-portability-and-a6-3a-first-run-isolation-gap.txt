@@ -1,0 +1,154 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+stderr | experimental/workspace/a6-3a-r1.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/a6-3a-r1.test.ts (35 tests) 5129ms
+   ✓ R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written  350ms
+   ✓ R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written  392ms
+   ✓ controls · New composition and Convert a screen, as before > astryx · Build's own flow after another tab's discard (it reads the project again first): made, and X stays discarded  351ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts (44 tests) 1697ms
+ ✓ experimental/workspace/a6-3a-corrections.test.ts (38 tests) 10116ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload  902ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload  787ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload  416ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload  998ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload  997ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload  478ms
+   ✓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored  391ms
+   ✓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored  435ms
+   ✓ M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved  335ms
+   ✓ M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved  467ms
+ ✓ experimental/portability/a6-2-planner.test.ts (29 tests) 1533ms
+ ✓ experimental/portability/a6-2-saver.test.ts (43 tests) 597ms
+ ✓ experimental/portability/a6-2-validate.test.ts (89 tests) 273ms
+stderr | experimental/workspace/a6-3a-r1-await.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests) 150ms
+ ✓ experimental/workspace/a6-3a-r1-await.test.ts (4 tests) 147ms
+ ✓ experimental/portability/a6-2-hash.test.ts (39 tests) 54ms
+ ✓ experimental/portability/a6-2-history.test.ts (9 tests) 6ms
+ ❯ experimental/portability/a6-2-isolation.test.ts (12 tests | 1 failed) 105ms
+   ✓ A6.2 F32: nothing outside the new modules' tests reaches them > the new directory holds exactly the declared modules (A6.2's and A6.3b's), their tests, the test world and fixtures 2ms
+   ✓ A6.2 F32: nothing outside the new modules' tests reaches them > in apps/composer (outside experimental/portability), only the sources A6.3b declares import or name them 38ms
+   ✓ A6.2 F32: nothing outside the new modules' tests reaches them > in packages, only the sources A6.3b declares import or name them 43ms
+   ✓ A6.2 F32: nothing outside the new modules' tests reaches them > in apps/web, only the sources A6.3b declares import or name them 3ms
+   × A6.2 F32: nothing outside the new modules' tests reaches them > A6.3b: each declared source imports exactly its declared modules of the directory, and the interface reaches no A6.2 module 10ms
+     → apps/composer/experimental/workspace/a6-3b-rd5.test.ts: expected [ '../portability/env', …(4) ] to deeply equal [ '../portability/env', …(3) ]
+   ✓ A6.2 F32: nothing outside the new modules' tests reaches them > no module of the new directory imports the test world or a test 2ms
+   ✓ A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > each module's value imports from outside the directory are exactly these 1ms
+   ✓ A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > only env.ts reaches the workspace runtime (to open a definition under a packaged binding); the saver reaches no loader 1ms
+   ✓ A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > the saver is given a reader: it imports nothing from storage but types 1ms
+   ✓ A6.2: what the new modules import (no storage writer, no loader in the saver, no authority anywhere) > no module's code names checkVersion, the authority, withdrawal, approval writing or storage writes 1ms
+   ✓ A6.2 F32: the exporters write no compositions until A6.3 > buildProjectExport, with flows and block provenance, writes no compositions key 1ms
+   ✓ A6.2 F32: the exporters write no compositions until A6.3 > no exporter call site passes compositions 1ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts (98 tests) 33408ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  461ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  553ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  401ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  379ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  390ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  402ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  362ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  437ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  485ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  529ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  470ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  378ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  414ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  489ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  406ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  387ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  387ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  402ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  459ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  511ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  409ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  357ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  388ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  417ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  509ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  509ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  468ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  433ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  395ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  343ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  341ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  368ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  370ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  383ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  382ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  466ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  375ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  312ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  334ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  331ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  324ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  714ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  325ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  312ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  320ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  336ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  327ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  718ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  427ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  408ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  322ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  388ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  341ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  735ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  406ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  406ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  427ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  390ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  327ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  827ms
+   ✓ the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected  510ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again  344ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again  332ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again  314ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again  333ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again  362ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again  434ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again  471ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again  468ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again  368ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again  325ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved  311ms
+   ✓ N18+ · no partial mutation, and what a session without device storage keeps > a discard whose draft removal cannot be stored keeps the provenance: after a reload the draft is back, still blocked, and cannot be approved  405ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-2-isolation.test.ts > A6.2 F32: nothing outside the new modules' tests reaches them > A6.3b: each declared source imports exactly its declared modules of the directory, and the interface reaches no A6.2 module
+AssertionError: apps/composer/experimental/workspace/a6-3b-rd5.test.ts: expected [ '../portability/env', …(4) ] to deeply equal [ '../portability/env', …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "../portability/env",[22m
+[31m+   "../portability/hash",[39m
+[2m    "../portability/locks",[22m
+[2m    "../portability/restore",[22m
+[2m    "../portability/test-world",[22m
+[2m  ][22m
+
+ ❯ experimental/portability/a6-2-isolation.test.ts:66:47
+     64|     for (const [file, modules] of Object.entries(A63B_REACHERS)) {
+     65|       const from = [...readFileSync(join(REPO, file), "utf8").matchAll…
+     66|       expect([...new Set(from)].sort(), file).toEqual(modules);
+       |                                               ^
+     67|     }
+     68|     const a62 = new Set(MODULES.map((m) => `../portability/${m.replace…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 447 passed (448)
+   Start at  15:16:33
+   Duration  34.72s (transform 2.03s, setup 0ms, collect 7.28s, tests 53.22s, environment 2ms, prepare 871ms)
+
+exit 1

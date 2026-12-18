@@ -1,0 +1,36 @@
+[local]
+main: 59 files, build id JKMUQ3PDrLZJ2P7wqX8AF
+candidate: 58 files, build id 8hA2XskVmhYPuJvEESdIK
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: False
+  renamed: _next/static/chunks/14.0ea369186dd25f09.js -> _next/static/chunks/14.90918872a04fae48.js
+  renamed: _next/static/chunks/176.528e2745aafee5b7.js -> _next/static/chunks/176.f3e3160218ef7c58.js
+  renamed: _next/static/chunks/244.080b934840885a3c.js -> _next/static/chunks/244.c4192e22cd5ebf2d.js
+  renamed: _next/static/chunks/31.74a6b164f77e4a79.js -> _next/static/chunks/31.a0366b76590e89c9.js
+  renamed: _next/static/chunks/373.fa3a3d7b71e02ed8.js -> _next/static/chunks/373.054c90c2fde2325d.js
+  renamed: _next/static/chunks/560.d30b5caa7dc644d2.js -> _next/static/chunks/560.f62a78062aa0a041.js
+  renamed: _next/static/chunks/58.46b5f99a3d15ef6f.js -> _next/static/chunks/58.8fad1e0cf783d6b7.js
+  renamed: _next/static/chunks/822.810ba68a2ddf85b1.js -> _next/static/chunks/822.e8fee07b532cc44c.js
+  renamed: _next/static/chunks/850.9b2e4a37c430dccf.js -> _next/static/chunks/850.e9d327e7a7bc5ccb.js
+  renamed: _next/static/chunks/855.fa5eb257d9ee3f54.js -> _next/static/chunks/855.407773679dfc784a.js
+  renamed: _next/static/chunks/webpack-c6409195c391dbd9.js -> _next/static/chunks/webpack-ad1e55fa2ec9925d.js
+  only in main: ['_next/static/chunks/206.<hash>.js', '_next/static/chunks/208.<hash>.js', '_next/static/chunks/37.<hash>.js', '_next/static/chunks/412.<hash>.js', '_next/static/chunks/727.<hash>.js', '_next/static/chunks/729.<hash>.js']
+  only in candidate: ['_next/static/chunks/113.<hash>.js', '_next/static/chunks/271.<hash>.js', '_next/static/chunks/547.<hash>.js', '_next/static/chunks/812.<hash>.js', '_next/static/chunks/972.<hash>.js']
+byte-identical: 39; differing: 14
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/14.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/176.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/244.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/31.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/560.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/58.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/850.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/855.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-c6409195c391dbd9.js']; candidate ['_next/static/chunks/webpack-ad1e55fa2ec9925d.js']
+differences not explained by these per-build values: 9
+local exit 1

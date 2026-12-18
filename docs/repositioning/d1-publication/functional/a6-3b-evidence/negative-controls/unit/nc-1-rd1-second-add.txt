@@ -1,0 +1,571 @@
+# nc-1-rd1-second-add
+# file: experimental/portability/restore.ts
+# removed:
+    // RD-1: the add answered ok or could not confirm, and the id is absent: preserved; no second add.
+    return { kind: "did-not-finish" };
+# replaced with:
+    // NEGATIVE CONTROL: a second add.
+    { const again = deps.add(entry); if (again.ok) return { kind: "restored" }; }
+    return { kind: "did-not-finish" };
+# test: experimental/portability/a6-3b-restore.test.ts
+# exit: 1
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > astryx: listed once, bound, every record written and read back, nothing outside the new id 172ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > shadcn: listed once, bound, every record written and read back, nothing outside the new id 118ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N16: the write order: vocabulary, journeys, promotions, versions, drafts, conversions, the restore record; the registry last 40ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a copy with no compositions restores as an ordinary imported project, unbound, with its promotions record 13ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a bound, empty section restores composable 4ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > a refused section restores the screens and journeys, unbound, and records what was refused 13ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > RD-7: the plain keys are byte-identical to what saveVocab, saveFlows and saveBlockProvenance write, and read back through them 63ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > R8, X19: the same copy restored twice makes two projects with separate ids and scopes 86ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > D2: the restore holds its own lock throughout, and the registry lock only around the commit 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N9, X16: a journal that cannot be removed after success does not change the outcome 36ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X1: a file that is not a project copy 1ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > RD-2: without Web Locks no restore starts 25ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X2: storage that does not answer 24ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X3: a project list that cannot be read 56ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > a minted id that is already listed, or holds a key, is never used 37ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal: not restored (quota), clean 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the vocabulary: not restored (quota), clean 33ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journeys: not restored (quota), clean 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the block provenance: not restored (quota), clean 31ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the promotions record: not restored (quota), clean 31ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the versions record: not restored (quota), clean 31ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the drafts record: not restored (quota), clean 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the conversions record: not restored (quota), clean 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the restore record: not restored (quota), clean 37ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal marked staged: not restored (quota), clean 37ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal: not restored (write), clean 27ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the vocabulary: not restored (write), clean 30ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journeys: not restored (write), clean 33ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the block provenance: not restored (write), clean 26ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the promotions record: not restored (write), clean 28ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the versions record: not restored (write), clean 25ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the drafts record: not restored (write), clean 29ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the conversions record: not restored (write), clean 30ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the restore record: not restored (write), clean 30ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal marked staged: not restored (write), clean 33ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: the registry write is refused for lack of space, and the registry then reads without the id: clean 37ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: refused for another reason 43ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > R18: a write that does not read back as written fails the restore, clean 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > N15: the block provenance is awaited, and its failure fails the restore 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X8: content that vanished before the commit (storage cleared elsewhere) is not restored 49ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X7, N8: a rollback that cannot remove a key marks the journal, and the next sweep finishes 47ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X10, N3: the registry cannot be read after the commit attempt: nothing is deleted, journal 'unconfirmed' 43ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered not-written, registry unreadable afterwards: everything kept 49ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unavailable, registry unreadable afterwards: everything kept 74ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered invalid, registry unreadable afterwards: everything kept 49ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unreadable, registry unreadable afterwards: everything kept 50ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > duplicate, which a new id should never meet, is unconfirmed: nothing is deleted 41ms
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered ok, and another tab's write removed the entry: did not finish, no second add, everything kept 52ms
+   → expected { kind: 'restored', …(3) } to deeply equal { kind: 'did-not-finish', …(2) }
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered commit-unconfirmed, and another tab's write removed the entry: did not finish, no second add, everything kept 38ms
+   → expected 2 to be 1 // Object.is equality
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > RD-1: listed at first, removed before the settle read: did not finish, no second add 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > D1: an entry listed with other content is not taken as this restore's: unconfirmed 49ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X15, N13: listed, then storage cleared before the content check: listed, content missing 38ms
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal before 'staged', id not listed, lock free: its content and journal are removed, under the held lock 40ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N6: a live restore in another tab (its lock held) is never touched, however old its journal 39ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > 'staged' and not listed: preserved, and offered as a restore that did not finish 47ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N3: 'unconfirmed', and the registry now reads without the id: offered as did not finish; nothing removed 42ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal whose id is listed: only the journal is removed 43ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable journal is preserved and shown, removable only when the registry is readable and does not list it 35ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable registry: nothing is classified and nothing removed 37ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N12: without Web Locks nothing is removed, and no recovery action is offered 42ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: ids abc and abc-2: cleaning abc never touches abc-2 38ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: content with no journal is never removed; a vocabulary and a restore record, not listed, are offered back 35ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > X15 after a reload: a listed entry with the binding member and no vocabulary is shown 0ms
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > lists the project with all its content, bound, and removes the journal 34ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses when a recorded key's text changed since staging, and changes nothing 34ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (listed) and changes nothing 35ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (registry-unreadable) and changes nothing 41ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (journal-unreadable) and changes nothing 34ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (busy) and changes nothing 37ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > RD-2: refuses without Web Locks 33ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > D1: an add that does not hold is not repeated: did not finish again, everything kept 34ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > an orphan is added back after its content is found in its readers' form 36ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > removes only that id's keys, the journal last, and writes no project list 34ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (listed) and changes nothing 35ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (registry-unreadable) and changes nothing 35ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (busy) and changes nothing 33ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > RD-2: refuses without Web Locks 36ms
+   → expected 'restored' to be 'did-not-finish' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  26 failed | 51 passed (77)
+   Start at  15:15:45
+   Duration  4.37s (transform 740ms, setup 0ms, collect 1.10s, tests 3.00s, environment 0ms, prepare 72ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered ok, and another tab's write removed the entry: did not finish, no second add, everything kept
+AssertionError: expected { kind: 'restored', …(3) } to deeply equal { kind: 'did-not-finish', …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "id": "restored-1",[22m
+[32m-   "kind": "did-not-finish",[39m
+[31m+   "kind": "restored",[39m
+[31m+   "name": "shadcn pilot copy",[39m
+[31m+   "record": {[39m
+[31m+     "at": "2026-12-18T12:00:00.000Z",[39m
+[31m+     "base": {[39m
+[31m+       "file": "17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7",[39m
+[31m+       "here": "17f6d6d6d74255afab1943a43c93601d2656bcd65688ccaf4d3a1a3c96ff96e7",[39m
+[31m+       "incomplete": false,[39m
+[31m+       "previous": [],[39m
+[31m+     },[39m
+[31m+     "compositions": [[39m
+[31m+       {[39m
+[31m+         "composition": "delete-account",[39m
+[31m+         "converted": true,[39m
+[31m+         "name": "Delete account (clearer)",[39m
+[31m+         "promoted": false,[39m
+[31m+         "versions": [[39m
+[31m+           {[39m
+[31m+             "contentHash": "13bcc6f47bbda8b42e60856c1ba57559017b7c2f81c84b2c9e1f210679d98938",[39m
+[31m+             "finalized": true,[39m
+[31m+             "identity": "fda88fe6b2da28b06fefbc4746eb3203f791187c270c6d585a59203d3ee3036a",[39m
+[31m+             "opens": true,[39m
+[31m+             "version": 1,[39m
+[31m+           },[39m
+[31m+           {[39m
+[31m+             "contentHash": "80682ac1974650f63156d371d16229283c2ff316fbba99f8602059f840f35a39",[39m
+[31m+             "finalized": true,[39m
+[31m+             "identity": "bb1cc3cd9877a1ecf11207301c135c1efd2905b36dfb1084c7308c44ad479693",[39m
+[31m+             "opens": true,[39m
+[31m+             "version": 2,[39m
+[31m+           },[39m
+[31m+           {[39m
+[31m+             "contentHash": "c7f549ce5e950f954f0c5a99a6bd684ad802af8a68b6a23ce7f36137b759663c",[39m
+[31m+             "finalized": false,[39m
+[31m+             "identity": "4fd4986316b8c052c5d4dc313bf772fe5dc7f165e90095770032a85e9c08f4c8",[39m
+[31m+             "opens": true,[39m
+[31m+             "version": 3,[39m
+[31m+           },[39m
+[31m+         ],[39m
+[31m+       },[39m
+[31m+       {[39m
+[31m+         "composition": "guide-steps",[39m
+[31m+         "converted": false,[39m
+[31m+         "name": "Step-by-step guide",[39m
+[31m+         "promoted": true,[39m
+[31m+         "versions": [[39m
+[31m+           {[39m
+[31m+             "contentHash": "a1a8e35391bb933e547de9e32c03efe1689c26d034e29acd3670cefb410b2882",[39m
+[31m+             "finalized": false,[39m
+[31m+             "identity": "dd07abf6b59e76f578d26e3b2583c9fe6b92268ca9e06d7db6f365774a2378ff",[39m
+[31m+             "opens": true,[39m
+[31m+             "version": 1,[39m
+[31m+           },[39m
+[31m+         ],[39m
+[31m+       },[39m
+[31m+     ],[39m
+[31m+     "counts": {[39m
+[31m+       "blockRecords": 0,[39m
+[31m+       "compositions": 2,[39m
+[31m+       "converted": 1,[39m
+[31m+       "drafts": 2,[39m
+[31m+       "finalized": 2,[39m
+[31m+       "journeys": 1,[39m
+[31m+       "promoted": 1,[39m
+[31m+       "screens": 14,[39m
+[31m+     },[39m
+[2m      "name": "shadcn pilot copy",[22m
+[31m+     "reference": "shadcn",[39m
+[31m+     "refused": [],[39m
+[31m+     "release": {[39m
+[31m+       "dspackFormat": "same",[39m
+[31m+       "packagedVersion": "same",[39m
+[31m+       "upstreamVersion": "same",[39m
+[31m+     },[39m
+[31m+     "section": "restored",[39m
+[31m+   },[39m
+[2m  }[22m
+
+ ❯ experimental/portability/a6-3b-restore.test.ts:460:17
+    458|       };
+    459|       const o = await restoreCopy(copyOf(), deps({ add }));
+    460|       expect(o).toEqual({ kind: "did-not-finish", id: "restored-1", na…
+       |                 ^
+    461|       expect(adds).toBe(1);
+    462|       expect(journalOf("restored-1").stage).toBe("staged");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered commit-unconfirmed, and another tab's write removed the entry: did not finish, no second add, everything kept
+AssertionError: expected 2 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ experimental/portability/a6-3b-restore.test.ts:461:20
+    459|       const o = await restoreCopy(copyOf(), deps({ add }));
+    460|       expect(o).toEqual({ kind: "did-not-finish", id: "restored-1", na…
+    461|       expect(adds).toBe(1);
+       |                    ^
+    462|       expect(journalOf("restored-1").stage).toBe("staged");
+    463|       expect(journalOf("restored-1").keys.length).toBeGreaterThan(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal before 'staged', id not listed, lock free: its content and journal are removed, under the held lock
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:514:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N6: a live restore in another tab (its lock held) is never touched, however old its journal
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:526:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > 'staged' and not listed: preserved, and offered as a restore that did not finish
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:537:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N3: 'unconfirmed', and the registry now reads without the id: offered as did not finish; nothing removed
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:544:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal whose id is listed: only the journal is removed
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:551:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable journal is preserved and shown, removable only when the registry is readable and does not list it
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:561:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable registry: nothing is classified and nothing removed
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:569:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N12: without Web Locks nothing is removed, and no recovery action is offered
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:577:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: ids abc and abc-2: cleaning abc never touches abc-2
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:587:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: content with no journal is never removed; a vocabulary and a restore record, not listed, are offered back
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:597:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > lists the project with all its content, bound, and removes the journal
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:617:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses when a recorded key's text changed since staging, and changes nothing
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:629:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (listed) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (registry-unreadable) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (journal-unreadable) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (busy) and changes nothing
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:643:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > RD-2: refuses without Web Locks
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:652:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > D1: an add that does not hold is not repeated: did not finish again, everything kept
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:659:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > an orphan is added back after its content is found in its readers' form
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:668:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > removes only that id's keys, the journal last, and writes no project list
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:679:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (listed) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (registry-unreadable) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (busy) and changes nothing
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:700:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > RD-2: refuses without Web Locks
+AssertionError: expected 'restored' to be 'did-not-finish' // Object.is equality
+
+Expected: [32m"did-not-finish"[39m
+Received: [31m"restored"[39m
+
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:505:18
+    503|   // A restore that stopped after staging: run one whose add never lan…
+    504|   const o = await restoreCopy(copyOf(), deps({ newId: () => id, add: (…
+    505|   expect(o.kind).toBe("did-not-finish");
+       |                  ^
+    506|   const j = JSON.parse(base.data.get(journalKey(id))!);
+    507|   j.data.stage = stage;
+ ❯ experimental/portability/a6-3b-restore.test.ts:709:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯
+

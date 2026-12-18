@@ -1,0 +1,113 @@
+# nc-4-rd5-no-restore-record-check
+# file: experimental/workspace/runtime.ts
+# removed:
+  return readRecord("restore", store).status === "missing" ? { status: "missing", promoted: [] } : { status: "expected-missing" };
+# replaced with:
+  return { status: "missing", promoted: [] }; // NEGATIVE CONTROL: a restored project's missing record reads as absent.
+# test: experimental/workspace/a6-3b-rd5.test.ts
+# exit: 1
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ × experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the gate holds every composition of the project (a promoted draft and an ordinary one), with the unreadable-record reason 158ms
+   → expected [] to deeply equal [ StringMatching{…} ]
+ × experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written 326ms
+   → expected true to be false // Object.is equality
+ × experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > promote and discard do not write a promotions record in its place 71ms
+   → expected true to be false // Object.is equality
+ × experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > once a promotions record reads again, the existing rules decide again 55ms
+   → expected [] to deeply equal [ StringMatching{…} ]
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5, negative controls: a genuinely absent record is unchanged (A6.3-D6) > the same project without its restore record: a missing promotions record is never promoted, as before 59ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5, negative controls: a genuinely absent record is unchanged (A6.3-D6) > a project made here (no restore record) with no promotions record can promote, as before 6ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5, negative controls: a genuinely absent record is unchanged (A6.3-D6) > a restored project with its promotions record present is unchanged 52ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b R13: a promoted draft whose block this build lacks stays closed in the restored project > the copy names a block this build does not bundle: the draft restores, and its gate holds it 113ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  15:16:00
+   Duration  2.04s (transform 664ms, setup 0ms, collect 981ms, tests 842ms, environment 0ms, prepare 49ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the gate holds every composition of the project (a promoted draft and an ordinary one), with the unreadable-record reason
+AssertionError: expected [] to deeply equal [ StringMatching{…} ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   StringMatching /block information can’t be read/,[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ experimental/workspace/a6-3b-rd5.test.ts:71:55
+     69|     const ordinary = loaded.library.get("delete-account", 3)!;
+     70|     const promoted = loaded.library.get("guide-steps", 1)!;
+     71|     expect(await promotionBlockers(loaded, ordinary)).toEqual([expect.…
+       |                                                       ^
+     72|     expect(await promotionBlockers(loaded, promoted)).toEqual([expect.…
+     73|     expect(await promotionBlockers(loaded, loaded.library.get("delete-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ experimental/workspace/a6-3b-rd5.test.ts:84:18
+     82|     const before = new Map(base.data);
+     83|     const r = await approveVersion(loaded, governor, "delete-account",…
+     84|     expect(r.ok).toBe(false);
+       |                  ^
+     85|     if (!r.ok) expect(r.reason).toMatch(UNKNOWN);
+     86|     expect(new Map(base.data)).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > promote and discard do not write a promotions record in its place
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ experimental/workspace/a6-3b-rd5.test.ts:95:21
+     93|     const block = (await promotableBlocks(p.binding)).find((b) => b.id…
+     94|     const made = await promoteBlockDraft(loaded, block, p.binding.labe…
+     95|     expect(made.ok).toBe(false);
+       |                     ^
+     96|     expect(base.getItem(p.promotionsKey)).toBeNull();
+     97|     await discardDraftVersion(loaded, "guide-steps", 1, p.store);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > once a promotions record reads again, the existing rules decide again
+AssertionError: expected [] to deeply equal [ StringMatching{…} ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   StringMatching /block information can’t be read/,[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ experimental/workspace/a6-3b-rd5.test.ts:106:87
+    104|     base.removeItem(p.promotionsKey);
+    105|     const loaded = await loadLibrary(p.store, { binding: p.binding });
+    106|     expect(await promotionBlockers(loaded, loaded.library.get("delete-…
+       |                                                                                       ^
+    107|     base.setItem(p.promotionsKey, kept);
+    108|     expect(await promotionBlockers(loaded, loaded.library.get("delete-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

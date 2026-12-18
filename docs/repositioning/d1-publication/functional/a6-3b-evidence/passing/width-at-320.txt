@@ -1,0 +1,40 @@
+# A one-off measurement at 2ac4a5a, head experimental artifact; the spec (copied into e2e/ for the run, then removed):
+#   // A one-off measurement, not part of the suite: the document's width at 320 px with each A6.3b dialog open and closed.
+#   import { expect, test } from "@playwright/test";
+#   import { asUpload, closeArrived, openSave, restoreThroughChooser, seededCopy, toProjects } from "./a6-3b";
+#   const width = (page: import("@playwright/test").Page, sel?: string) => page.evaluate((s) => {
+#     const d = document.documentElement;
+#     const box = s ? document.querySelector(`[data-testid="${s}"]`)?.getBoundingClientRect() : null;
+#     const wide = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > d.clientWidth + 0.5).slice(0, 6).map((e) => `${e.tagName.toLowerCase()}${e.getAttribute("data-testid") ? "[" + e.getAttribute("data-testid") + "]" : ""}.${(e.className && typeof e.className === "string" ? e.className : "").split(" ")[0]} r=${Math.round(e.getBoundingClientRect().right)}`);
+#     return { scroll: d.scrollWidth, client: d.clientWidth, dialog: box ? { left: Math.round(box.left), right: Math.round(box.right) } : null, wide };
+#   }, sel);
+#   test("widths at 320 px", async ({ page }) => {
+#     test.setTimeout(240_000);
+#     const { text } = await seededCopy(page, "Pilot copy");
+#     await page.setViewportSize({ width: 320, height: 720 });
+#     await toProjects(page);
+#     console.log("projects", JSON.stringify(await width(page)));
+#     await restoreThroughChooser(page, asUpload("Pilot copy", text));
+#     const arrived = page.getByTestId("what-arrived");
+#     await expect(arrived).toBeVisible({ timeout: 30_000 });
+#     for (const t of [0, 300, 1500]) { await page.waitForTimeout(t); console.log(`what-arrived open +${t}`, JSON.stringify(await width(page, "what-arrived"))); }
+#     await closeArrived(page);
+#     for (const t of [0, 300, 1500]) { await page.waitForTimeout(t); console.log(`build, closed +${t}`, JSON.stringify(await width(page))); }
+#     await openSave(page, "chip");
+#     console.log("save open", JSON.stringify(await width(page, "save-copy-dialog")));
+#   });
+
+Running 1 test using 1 worker
+
+projects {"scroll":320,"client":320,"dialog":null,"wide":[]}
+what-arrived open +0 {"scroll":320,"client":320,"dialog":{"left":17,"right":303},"wide":[]}
+what-arrived open +300 {"scroll":320,"client":320,"dialog":{"left":17,"right":303},"wide":[]}
+what-arrived open +1500 {"scroll":320,"client":320,"dialog":{"left":17,"right":303},"wide":[]}
+build, closed +0 {"scroll":320,"client":320,"dialog":null,"wide":[]}
+build, closed +300 {"scroll":320,"client":320,"dialog":null,"wide":[]}
+build, closed +1500 {"scroll":320,"client":320,"dialog":null,"wide":[]}
+save open {"scroll":320,"client":320,"dialog":{"left":17,"right":303},"wide":[]}
+  ✓  1 [x] › e2e/zz-scratch-width.spec.ts:10:1 › widths at 320 px (6.7s)
+
+  1 passed (7.6s)
+exit 0

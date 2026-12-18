@@ -1,0 +1,204 @@
+{
+ "config": {
+  "argv": [
+   "/opt/node22/bin/node",
+   "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+   "test",
+   "--config",
+   "docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact/cross-artifact.config.ts",
+   "--reporter=list,json"
+  ],
+  "configFile": "/home/user/dspack-studio/docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact/cross-artifact.config.ts",
+  "rootDir": "/home/user/dspack-studio/docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact",
+  "failOnFlakyTests": false,
+  "forbidOnly": false,
+  "fullyParallel": false,
+  "globalSetup": null,
+  "globalTeardown": null,
+  "globalTimeout": 0,
+  "grep": {},
+  "grepInvert": null,
+  "maxFailures": 0,
+  "metadata": {
+   "actualWorkers": 1
+  },
+  "preserveOutput": "always",
+  "projects": [
+   {
+    "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-cross",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "actualWorkers": 1
+    },
+    "id": "",
+    "name": "",
+    "testDir": "/home/user/dspack-studio/docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact",
+    "testIgnore": [],
+    "testMatch": [
+     "cross-artifact.spec.ts"
+    ],
+    "timeout": 240000
+   }
+  ],
+  "quiet": false,
+  "reporter": [
+   [
+    "list"
+   ],
+   [
+    "json"
+   ]
+  ],
+  "reportSlowTests": {
+   "max": 5,
+   "threshold": 300000
+  },
+  "shard": null,
+  "tags": [],
+  "updateSnapshots": "missing",
+  "updateSourceMethod": "patch",
+  "version": "1.61.1",
+  "workers": 1,
+  "webServer": null
+ },
+ "suites": [
+  {
+   "title": "cross-artifact.spec.ts",
+   "file": "cross-artifact.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "R20: the default build's A6a notice is unchanged for an A6.3b copy",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 240000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3224,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-18T14:47:50.038Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "e77a474570915d59c103-ce53cf4a569bf3679eb8",
+     "file": "cross-artifact.spec.ts",
+     "line": 50,
+     "column": 1
+    },
+    {
+     "title": "R23: the default build renames and opens a restored project; back in this build its binding and records survive",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 240000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 5730,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-18T14:47:53.406Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "e77a474570915d59c103-23f6e5445d87157ea06e",
+     "file": "cross-artifact.spec.ts",
+     "line": 61,
+     "column": 1
+    },
+    {
+     "title": "N25: main's experimental build removes every key of a restored project; what the default build's Remove leaves is never offered back",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 240000,
+       "annotations": [
+        {
+         "type": "N25: keys left by main's experimental Remove",
+         "description": "[]"
+        },
+        {
+         "type": "N25: keys left by the default build's Remove",
+         "description": "[\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.conversions\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.drafts\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.promotions\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.restore\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.versions\"]"
+        }
+       ],
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 5217,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-18T14:47:59.150Z",
+         "annotations": [
+          {
+           "type": "N25: keys left by main's experimental Remove",
+           "description": "[]"
+          },
+          {
+           "type": "N25: keys left by the default build's Remove",
+           "description": "[\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.conversions\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.drafts\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.promotions\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.restore\",\"composer.experimental.workspace.project.10769025-cd8e-4988-8f72-caea44068e15.versions\"]"
+          }
+         ],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "e77a474570915d59c103-6108866002659da1a65c",
+     "file": "cross-artifact.spec.ts",
+     "line": 93,
+     "column": 1
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-12-18T14:47:49.290Z",
+  "duration": 15183.262999999999,
+  "expected": 3,
+  "skipped": 0,
+  "unexpected": 0,
+  "flaky": 0
+ }
+}

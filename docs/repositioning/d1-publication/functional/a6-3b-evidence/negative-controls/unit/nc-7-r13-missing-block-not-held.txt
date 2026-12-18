@@ -1,0 +1,42 @@
+# nc-7-r13-missing-block-not-held
+# file: experimental/workspace/runtime.ts
+# removed:
+  if (!block) return [`The block it was promoted from (${p.block} v${p.version}) is not available, so its actions cannot be checked.`];
+# replaced with:
+  if (!block) return []; // NEGATIVE CONTROL: a promoted draft whose block is missing is not held.
+# test: experimental/workspace/a6-3b-rd5.test.ts
+# exit: 1
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the gate holds every composition of the project (a promoted draft and an ordinary one), with the unreadable-record reason 145ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written 319ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > promote and discard do not write a promotions record in its place 82ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5: a restored project whose promotions record is later missing fails closed > once a promotions record reads again, the existing rules decide again 57ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5, negative controls: a genuinely absent record is unchanged (A6.3-D6) > the same project without its restore record: a missing promotions record is never promoted, as before 51ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5, negative controls: a genuinely absent record is unchanged (A6.3-D6) > a project made here (no restore record) with no promotions record can promote, as before 6ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts > A6.3b RD-5, negative controls: a genuinely absent record is unchanged (A6.3-D6) > a restored project with its promotions record present is unchanged 51ms
+ × experimental/workspace/a6-3b-rd5.test.ts > A6.3b R13: a promoted draft whose block this build lacks stays closed in the restored project > the copy names a block this build does not bundle: the draft restores, and its gate holds it 54ms
+   → held by its gate: expected 0 to be greater than 0
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  15:16:07
+   Duration  2.02s (transform 716ms, setup 0ms, collect 1.04s, tests 766ms, environment 0ms, prepare 63ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3b-rd5.test.ts > A6.3b R13: a promoted draft whose block this build lacks stays closed in the restored project > the copy names a block this build does not bundle: the draft restores, and its gate holds it
+AssertionError: held by its gate: expected 0 to be greater than 0
+ ❯ experimental/workspace/a6-3b-rd5.test.ts:153:49
+    151|     expect(promoted, "the draft arrived").toBeTruthy();
+    152|     const blockers = await promotionBlockers(loaded, promoted);
+    153|     expect(blockers.length, "held by its gate").toBeGreaterThan(0);
+       |                                                 ^
+    154|     expect(blockers).toContain("The block it was promoted from (retire…
+    155|     // Control: the same copy with the block this build has. Held too …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
