@@ -1,0 +1,16 @@
+
+Running 12 tests using 1 worker
+
+[1/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[2/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+[3/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[4/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+[5/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[6/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+[7/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[8/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+[9/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[10/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+[11/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[12/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+  12 passed (2.5m)

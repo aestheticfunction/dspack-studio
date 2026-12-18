@@ -1,0 +1,6 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-what-b.spec.ts:207:1 › What the reloaded tab shows
+[2/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-what-b.spec.ts:207:1 › What the reloaded tab shows
+  2 passed (25.8s)

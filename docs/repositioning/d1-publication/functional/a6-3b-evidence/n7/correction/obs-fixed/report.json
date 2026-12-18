@@ -1,0 +1,981 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+      "--grep",
+      "N7:",
+      "--repeat-each",
+      "20",
+      "--trace",
+      "retain-on-failure",
+      "--output",
+      "/tmp/claude-0/s/011906504873/scratchpad/n7c/obs-fixed/results",
+      "--reporter=line,json"
+    ],
+    "configFile": "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+    "rootDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/n7c/obs-fixed/results",
+        "repeatEach": 20,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "x",
+        "name": "x",
+        "testDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+        "testIgnore": [],
+        "testMatch": [
+          "n7-fixed.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "n7-fixed.spec.ts",
+      "file": "n7-fixed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: two tabs",
+          "file": "n7-fixed.spec.ts",
+          "line": 228,
+          "column": 6,
+          "specs": [
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12463,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T21:59:50.930Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-91f486cac2062c006599",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11469,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:00:04.009Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-fad6b94294eda0808650",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11511,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:00:16.166Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-76e3124a7bd5c6af99a1",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:00:28.354Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-331bc087a1716a71f6e4",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13366,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:00:41.274Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-c6233f1cafb5625e8f31",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:00:55.400Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-cff9d367886c7472512d",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12667,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:01:09.700Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-808dcf75632db7202d99",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed with the journal still present"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12221,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:01:23.072Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed with the journal still present"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-8e1f38e8fe700315b8dc",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12940,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:01:36.046Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-0e6d9bef41bd07792a7a",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13488,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:01:49.691Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-9c7206c9c17ff49cf9d3",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13078,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:02:03.911Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-e2f15bc3687cf1e3870d",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13549,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:02:17.751Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-c031a77b36b1fa992864",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13650,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:02:32.085Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-fae665b2a7fd6a0c0073",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12787,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:02:46.485Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-6768c8f878c65e96444b",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12714,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:03:00.008Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-a0ed05f7a2ba765a0623",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed with the journal still present"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:03:13.444Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed with the journal still present"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-f33f99725142e0dfea46",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13080,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:03:28.525Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-18fb3b806b5ba38b28b3",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 17,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13441,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:03:42.315Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-aa459563de4ddc056ef4",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 18,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13442,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:03:56.424Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-09e09019f60daf3dad38",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 19,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13851,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:10.597Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-34f728f31b5ec5b4ed34",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T21:59:50.319Z",
+    "duration": 274441.501,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

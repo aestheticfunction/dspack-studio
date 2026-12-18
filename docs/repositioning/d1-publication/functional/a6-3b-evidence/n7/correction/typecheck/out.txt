@@ -1,0 +1,7 @@
+e2e/a6-3b.ts(30,90): error TS2488: Type 'HTMLOptionsCollection' must have a '[Symbol.iterator]()' method that returns an iterator.
+e2e/v5.ts(179,23): error TS2488: Type 'NodeListOf<Element>' must have a '[Symbol.iterator]()' method that returns an iterator.
+e2e/v5.ts(183,49): error TS2347: Untyped function calls may not accept type arguments.
+e2e/v5.ts(236,20): error TS2488: Type 'NodeListOf<Element>' must have a '[Symbol.iterator]()' method that returns an iterator.
+e2e/v5.ts(251,18): error TS2488: Type 'NodeListOf<HTMLElement>' must have a '[Symbol.iterator]()' method that returns an iterator.
+e2e/v5.ts(283,18): error TS2488: Type 'NodeListOf<HTMLElement>' must have a '[Symbol.iterator]()' method that returns an iterator.
+e2e/workspace.ts(264,22): error TS2488: Type 'NodeListOf<Element>' must have a '[Symbol.iterator]()' method that returns an iterator.

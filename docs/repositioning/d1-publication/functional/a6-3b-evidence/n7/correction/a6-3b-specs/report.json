@@ -1,0 +1,1904 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/tmp/claude-0/s/011906504873/scratchpad/pw/exp.config.ts",
+      "--output",
+      "/tmp/claude-0/s/011906504873/scratchpad/n7c/a6-3b-specs/results",
+      "--reporter=line,json",
+      "e2e/composer-a6-3b"
+    ],
+    "configFile": "/tmp/claude-0/s/011906504873/scratchpad/pw/exp.config.ts",
+    "rootDir": "/home/user/dspack-studio/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/n7c/a6-3b-specs/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "composer-experimental",
+        "name": "composer-experimental",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-blocks.spec.ts",
+          "composer-blocks-provenance.spec.ts",
+          "composer-blocks-receipts.spec.ts",
+          "composer-blocks-a11y.spec.ts",
+          "composer-beta.spec.ts",
+          "composer-library.spec.ts",
+          "composer-authoring.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-template.spec.ts",
+          "composer-refinement.spec.ts",
+          "composer-promotion.spec.ts",
+          "composer-states.spec.ts",
+          "composer-transitions.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-renderer-fidelity.spec.ts",
+          "composer-p2b.spec.ts",
+          "composer-p2b-review.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-d13a.spec.ts",
+          "composer-v1-bar.spec.ts",
+          "composer-v2-stage.spec.ts",
+          "composer-v3-toolbar.spec.ts",
+          "composer-v40.spec.ts",
+          "composer-v4.spec.ts",
+          "composer-v41.spec.ts",
+          "composer-c5.spec.ts",
+          "composer-layer-order-workspace.spec.ts",
+          "composer-v5-journeys.spec.ts",
+          "composer-v5-layout.spec.ts",
+          "composer-v5-drawing.spec.ts",
+          "composer-v6a.spec.ts",
+          "composer-v6b.spec.ts",
+          "composer-v6b-b1.spec.ts",
+          "composer-v6c.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-v6-close.spec.ts",
+          "composer-a1-experimental.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6a-experimental.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts",
+          "composer-a6-3b.spec.ts",
+          "composer-a6-3b-recovery.spec.ts",
+          "composer-a6-3b-tabs.spec.ts",
+          "composer-a6-3b-a11y.spec.ts",
+          "composer-a6-3b-standing.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/n7c/a6-3b-specs/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "a2uiVersion": "1.0"
+        },
+        "id": "composer-experimental-a2ui-1.0",
+        "name": "composer-experimental-a2ui-1.0",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-library.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts",
+          "composer-a6-3b.spec.ts",
+          "composer-a6-3b-standing.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-a6-3b-a11y.spec.ts",
+      "file": "composer-a6-3b-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: keyboard, names, roles and narrow screens",
+          "file": "composer-a6-3b-a11y.spec.ts",
+          "line": 108,
+          "column": 6,
+          "specs": [
+            {
+              "title": "R27, N28, N21 at 1440 px: Save a copy by keyboard from a card; the qualification is a note above the button; Escape saves nothing; focus comes back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4623,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:35.894Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "eabe5f7bf9dc5cdb7504-af355c241c0bb5953450",
+              "file": "composer-a6-3b-a11y.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "R27, N28, N21 at 390 px: Save a copy by keyboard from a card; the qualification is a note above the button; Escape saves nothing; focus comes back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4132,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:40.744Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "eabe5f7bf9dc5cdb7504-2998ddef107d3aa60375",
+              "file": "composer-a6-3b-a11y.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "R27, N28, N21 at 320 px: Save a copy by keyboard from a card; the qualification is a note above the button; Escape saves nothing; focus comes back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3899,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:44.886Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "eabe5f7bf9dc5cdb7504-5b33c10c9573fd12cd48",
+              "file": "composer-a6-3b-a11y.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "N22, R25 at 390 px: a save that cannot be faithful downloads nothing; the alert says why first; the screens-and-journeys file only when chosen, and without compositions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:48.809Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "eabe5f7bf9dc5cdb7504-67afc7765e6f70e9d603",
+              "file": "composer-a6-3b-a11y.spec.ts",
+              "line": 157,
+              "column": 3
+            },
+            {
+              "title": "R27, N28 at 320 px: Restore a copy by keyboard; What arrived opens at its top with focus on its title; Escape returns focus to the chip; a refused file is an alert whose Dismiss returns focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "the page behind the dialogs at 320 px (Build, not changed by A6.3b)",
+                      "description": "320 px wide in a 320 px viewport"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6391,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:52.098Z",
+                      "annotations": [
+                        {
+                          "type": "the page behind the dialogs at 320 px (Build, not changed by A6.3b)",
+                          "description": "320 px wide in a 320 px viewport"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "eabe5f7bf9dc5cdb7504-d259ebb498ebc734bc81",
+              "file": "composer-a6-3b-a11y.spec.ts",
+              "line": 189,
+              "column": 3
+            },
+            {
+              "title": "R27, N28 at 390 px: the rows of restores that did not finish are named groups; Remove asks first with Keep it focused; Escape keeps everything and returns focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2874,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:58.511Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "eabe5f7bf9dc5cdb7504-6a1638992352d568c6e1",
+              "file": "composer-a6-3b-a11y.spec.ts",
+              "line": 249,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "composer-a6-3b-recovery.spec.ts",
+      "file": "composer-a6-3b-recovery.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: a restore that cannot finish",
+          "file": "composer-a6-3b-recovery.spec.ts",
+          "line": 152,
+          "column": 6,
+          "specs": [
+            {
+              "title": "N14, X4, X5: this browser's real quota, met before and during copying: storage is full, nothing listed, no key of a new id; with room again, the same file restores",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6865,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:35.846Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-e7657ee62a691069826a",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 153,
+              "column": 3
+            },
+            {
+              "title": "X6: a write that fails for another reason: the other sentence, never “full”",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3042,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:42.921Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-cf36fa38bbb852ffe594",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 201,
+              "column": 3
+            },
+            {
+              "title": "X7, N8: rollback that cannot remove a key says so and marks the journal; the next showing of Projects finishes it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:45.975Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-7504dee4770f03b86fe7",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 213,
+              "column": 3
+            },
+            {
+              "title": "X3: the project list cannot be read before starting: nothing is changed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2953,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:49.584Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-a586da878b75d920317c",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 235,
+              "column": 3
+            },
+            {
+              "title": "X10, N3: the list cannot be read after the commit attempt: nothing is removed; Check again resolves to listed, or to did not finish",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3789,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:52.558Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-c8efbfedb730c90ceb2e",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 247,
+              "column": 3
+            },
+            {
+              "title": "X11, N2, N10: listed, then removed by another write: did not finish, everything kept; Finish restoring lists it with all its content and opens it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4609,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:04:56.370Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-a1404bd12dab63d10f26",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 287,
+              "column": 3
+            },
+            {
+              "title": "X11, N10: Remove what was copied asks first, then removes only that restore's keys and writes no project list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3914,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:00.992Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-50bf1b797462156bbb17",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 319,
+              "column": 3
+            },
+            {
+              "title": "X15: listed, and its content no longer there: said, and Remove from the list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4029,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:04.916Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-f8c828c45f2ddee6a1f5",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 348,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "A6.3b RD-2: a browser without Web Locks",
+          "file": "composer-a6-3b-recovery.spec.ts",
+          "line": 369,
+          "column": 6,
+          "specs": [
+            {
+              "title": "N12: no restore starts and nothing is written; a journal found is explained, with Check again only, and nothing is removed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3872,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:08.957Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d2eb5b497cbf8b38708-2c982363b11c095aef63",
+              "file": "composer-a6-3b-recovery.spec.ts",
+              "line": 370,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "composer-a6-3b-standing.spec.ts",
+      "file": "composer-a6-3b-standing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: what a restored project's compositions stand for here",
+          "file": "composer-a6-3b-standing.spec.ts",
+          "line": 81,
+          "column": 6,
+          "specs": [
+            {
+              "title": "R6, R7: agents see nothing usable before a person approves here; after, the version is eligible for this A2UI version only; the original is not approved by it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6000,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:01.426Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16407b408049be500ab5-c0e99853db839584fe3b",
+              "file": "composer-a6-3b-standing.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "R9: the Sample's own Hotel results v1 in a copy is ineligible in the restored project, and the Sample's records and authority are byte-identical before and after",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5498,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:07.441Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16407b408049be500ab5-a91c34287da68047a6d8",
+              "file": "composer-a6-3b-standing.spec.ts",
+              "line": 118,
+              "column": 3
+            },
+            {
+              "title": "R11, R19: A6.2's pre-F2 section restores with nothing refused and the earlier digest reported; saved and restored again, the definition is unchanged and the first digest is still shown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4354,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:12.955Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16407b408049be500ab5-00e2fe15e061f1f0a269",
+              "file": "composer-a6-3b-standing.spec.ts",
+              "line": 154,
+              "column": 3
+            },
+            {
+              "title": "R6, R7: agents see nothing usable before a person approves here; after, the version is eligible for this A2UI version only; the original is not approved by it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6424,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:10.340Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16407b408049be500ab5-8bb5837d033c733d17c1",
+              "file": "composer-a6-3b-standing.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "R9: the Sample's own Hotel results v1 in a copy is ineligible in the restored project, and the Sample's records and authority are byte-identical before and after",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:20.329Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16407b408049be500ab5-040c6682725f01304f70",
+              "file": "composer-a6-3b-standing.spec.ts",
+              "line": 118,
+              "column": 3
+            },
+            {
+              "title": "R11, R19: A6.2's pre-F2 section restores with nothing refused and the earlier digest reported; saved and restored again, the definition is unchanged and the first digest is still shown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4705,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:26.127Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16407b408049be500ab5-330f7af6a49f324f801f",
+              "file": "composer-a6-3b-standing.spec.ts",
+              "line": 154,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "composer-a6-3b-tabs.spec.ts",
+      "file": "composer-a6-3b-tabs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: two tabs",
+          "file": "composer-a6-3b-tabs.spec.ts",
+          "line": 120,
+          "column": 6,
+          "specs": [
+            {
+              "title": "R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 21812,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:12.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2e72091b14078969351e-c60ce5b405dcff5bf258",
+              "file": "composer-a6-3b-tabs.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "N5: another tab creates, renames, duplicates and removes while a restore is held: the restore ends listed, and no project's content changes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 35227,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:34.669Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2e72091b14078969351e-e4faf6ce9d9e43807585",
+              "file": "composer-a6-3b-tabs.spec.ts",
+              "line": 156,
+              "column": 3
+            },
+            {
+              "title": "N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:09.923Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2e72091b14078969351e-d159aeb7fdef8d284d76",
+              "file": "composer-a6-3b-tabs.spec.ts",
+              "line": 210,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed with the journal still present"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 16858,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:21.781Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed with the journal still present"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2e72091b14078969351e-bd9ab1d95d9421e70474",
+              "file": "composer-a6-3b-tabs.spec.ts",
+              "line": 247,
+              "column": 3
+            },
+            {
+              "title": "N13: storage cleared by another tab: before the commit, not restored; after it, listed with no content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5395,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:38.665Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2e72091b14078969351e-dba1e76c94efda3c8103",
+              "file": "composer-a6-3b-tabs.spec.ts",
+              "line": 305,
+              "column": 3
+            },
+            {
+              "title": "D8: another tab changes the project while Save a copy is open: nothing downloads, the dialog says so, and the next press saves it as it is now",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:44.073Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2e72091b14078969351e-9fa2396891a25d3ed74c",
+              "file": "composer-a6-3b-tabs.spec.ts",
+              "line": 341,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "composer-a6-3b.spec.ts",
+      "file": "composer-a6-3b.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b (astryx): save a copy, restore it in another browser",
+          "file": "composer-a6-3b.spec.ts",
+          "line": 87,
+          "column": 8,
+          "specs": [
+            {
+              "title": "R1, R2, R24, R3, R4, R5, N20, R12, R21 (astryx): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5737,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:17.338Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-6cd55c2ce8ab14bb0212",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 88,
+              "column": 5
+            },
+            {
+              "title": "R17, N23, N24 (astryx): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8113,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:23.099Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-96d357fc1a7a9425f71e",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 179,
+              "column": 5
+            },
+            {
+              "title": "R15, N23 (astryx): a composition the file cannot be trusted for does not arrive and is named; the rest arrives",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2826,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:31.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-fb054d1be0b4d707de1e",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 250,
+              "column": 5
+            },
+            {
+              "title": "N26 (astryx): a copy with no compositions restores unbound; a bound, empty section restores composable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:34.059Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-0be46bce366ae95cd7fa",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 274,
+              "column": 5
+            },
+            {
+              "title": "R1, R2, R24, R3, R4, R5, N20, R12, R21 (astryx): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5918,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:30.863Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-5410776a28816455eb2f",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 88,
+              "column": 5
+            },
+            {
+              "title": "R17, N23, N24 (astryx): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8066,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:36.791Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-5ecdafffffdcd9cf3528",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 179,
+              "column": 5
+            },
+            {
+              "title": "R15, N23 (astryx): a composition the file cannot be trusted for does not arrive and is named; the rest arrives",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3043,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:44.867Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-03ea167e344245815ae5",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 250,
+              "column": 5
+            },
+            {
+              "title": "N26 (astryx): a copy with no compositions restores unbound; a bound, empty section restores composable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4153,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:47.921Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-455cda7b78c5397435c3",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 274,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "A6.3b (shadcn): save a copy, restore it in another browser",
+          "file": "composer-a6-3b.spec.ts",
+          "line": 87,
+          "column": 8,
+          "specs": [
+            {
+              "title": "R1, R2, R24, R3, R4, R5, N20, R12, R21 (shadcn): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:38.302Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-31c1164d4644d7dadac1",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 88,
+              "column": 5
+            },
+            {
+              "title": "R17, N23, N24 (shadcn): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8998,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:44.558Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-94e4c180039b2e28d569",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 179,
+              "column": 5
+            },
+            {
+              "title": "R15, N23 (shadcn): a composition the file cannot be trusted for does not arrive and is named; the rest arrives",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3129,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:53.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-214477b7f828fc8e1370",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 250,
+              "column": 5
+            },
+            {
+              "title": "N26 (shadcn): a copy with no compositions restores unbound; a bound, empty section restores composable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4454,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:05:56.705Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-f15649a17c0b88903677",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 274,
+              "column": 5
+            },
+            {
+              "title": "R1, R2, R24, R3, R4, R5, N20, R12, R21 (shadcn): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6383,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:52.087Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-d654e76a4191ca7b2e28",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 88,
+              "column": 5
+            },
+            {
+              "title": "R17, N23, N24 (shadcn): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8942,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:58.492Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-b4ab65210f3387ddcef7",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 179,
+              "column": 5
+            },
+            {
+              "title": "R15, N23 (shadcn): a composition the file cannot be trusted for does not arrive and is named; the rest arrives",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3204,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:07:07.450Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-0b2dfe53f8ad62036b1b",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 250,
+              "column": 5
+            },
+            {
+              "title": "N26 (shadcn): a copy with no compositions restores unbound; a bound, empty section restores composable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4677,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:07:10.667Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-8c99ad6029ec7ffee176",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 274,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "A6.3b: a copy carries no approval and nothing it must not",
+          "file": "composer-a6-3b.spec.ts",
+          "line": 318,
+          "column": 6,
+          "specs": [
+            {
+              "title": "R10, N1: a project with a real approval and planted sentinels; the copy saved through the real dialog carries neither, and restored here it imports no approval",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6028,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:01.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-4da384ab4038d73dbf37",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 319,
+              "column": 3
+            },
+            {
+              "title": "N1, negative control: a sentinel planted where the copy does read is found in the file, so the check above can see a leak",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2603,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:06:07.212Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-27439e92aca1a7d01ef5",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 395,
+              "column": 3
+            },
+            {
+              "title": "R10, N1: a project with a real approval and planted sentinels; the copy saved through the real dialog carries neither, and restored here it imports no approval",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6147,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:07:15.354Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-6b5a6fbf4fd3060fb627",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 319,
+              "column": 3
+            },
+            {
+              "title": "N1, negative control: a sentinel planted where the copy does read is found in the file, so the check above can see a leak",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2580,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T22:07:21.516Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "becaf486cdfe3f5c676c-e5c257dbf8cd8ef4ee39",
+              "file": "composer-a6-3b.spec.ts",
+              "line": 395,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T22:04:35.113Z",
+    "duration": 169099.928,
+    "expected": 47,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

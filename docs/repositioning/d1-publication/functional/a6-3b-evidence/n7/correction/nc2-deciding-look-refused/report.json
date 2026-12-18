@@ -1,0 +1,239 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+      "--grep",
+      "N7:",
+      "--repeat-each",
+      "2",
+      "--trace",
+      "retain-on-failure",
+      "--output",
+      "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc2-deciding-look-refused/results",
+      "--reporter=line,json"
+    ],
+    "configFile": "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+    "rootDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc2-deciding-look-refused/results",
+        "repeatEach": 2,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "x",
+        "name": "x",
+        "testDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+        "testIgnore": [],
+        "testMatch": [
+          "n7-fixed.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "n7-fixed.spec.ts",
+      "file": "n7-fixed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: two tabs",
+          "file": "n7-fixed.spec.ts",
+          "line": 228,
+          "column": 6,
+          "specs": [
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16395,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('restore-row-did-not-finish')\nExpected: \u001b[32m\"3cefc322-ed2e-4660-94b8-6965fb97f80c\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('restore-row-did-not-finish')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('restore-row-did-not-finish')\nExpected: \u001b[32m\"3cefc322-ed2e-4660-94b8-6965fb97f80c\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('restore-row-did-not-finish')\u001b[22m\n\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:388:23",
+                        "location": {
+                          "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                          "column": 23,
+                          "line": 388
+                        },
+                        "snippet": "  386 |     await afterPageShowing(page);\n  387 |     const row = page.getByTestId(\"restore-row-did-not-finish\");\n> 388 |     await expect(row).toHaveAttribute(\"data-id\", staged);\n      |                       ^\n  389 |     await recordLooks(page, staged);\n  390 |     await expect(row).toContainText(\"A restore of “Pilot copy” did not finish.\");\n  391 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                            "column": 23,
+                            "line": 388
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('restore-row-did-not-finish')\nExpected: \u001b[32m\"3cefc322-ed2e-4660-94b8-6965fb97f80c\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('restore-row-did-not-finish')\u001b[22m\n\n\n  386 |     await afterPageShowing(page);\n  387 |     const row = page.getByTestId(\"restore-row-did-not-finish\");\n> 388 |     await expect(row).toHaveAttribute(\"data-id\", staged);\n      |                       ^\n  389 |     await recordLooks(page, staged);\n  390 |     await expect(row).toContainText(\"A restore of “Pilot copy” did not finish.\");\n  391 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:388:23"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T21:39:15.594Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc2-deciding-look-refused/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc2-deciding-look-refused/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                        "column": 23,
+                        "line": 388
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-91f486cac2062c006599",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16172,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('restore-row-did-not-finish')\nExpected: \u001b[32m\"babb46b1-5eab-45d6-ad8a-2b02f59f37e5\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('restore-row-did-not-finish')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('restore-row-did-not-finish')\nExpected: \u001b[32m\"babb46b1-5eab-45d6-ad8a-2b02f59f37e5\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('restore-row-did-not-finish')\u001b[22m\n\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:388:23",
+                        "location": {
+                          "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                          "column": 23,
+                          "line": 388
+                        },
+                        "snippet": "  386 |     await afterPageShowing(page);\n  387 |     const row = page.getByTestId(\"restore-row-did-not-finish\");\n> 388 |     await expect(row).toHaveAttribute(\"data-id\", staged);\n      |                       ^\n  389 |     await recordLooks(page, staged);\n  390 |     await expect(row).toContainText(\"A restore of “Pilot copy” did not finish.\");\n  391 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                            "column": 23,
+                            "line": 388
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('restore-row-did-not-finish')\nExpected: \u001b[32m\"babb46b1-5eab-45d6-ad8a-2b02f59f37e5\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('restore-row-did-not-finish')\u001b[22m\n\n\n  386 |     await afterPageShowing(page);\n  387 |     const row = page.getByTestId(\"restore-row-did-not-finish\");\n> 388 |     await expect(row).toHaveAttribute(\"data-id\", staged);\n      |                       ^\n  389 |     await recordLooks(page, staged);\n  390 |     await expect(row).toContainText(\"A restore of “Pilot copy” did not finish.\");\n  391 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:388:23"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T21:39:33.205Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc2-deciding-look-refused/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc2-deciding-look-refused/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                        "column": 23,
+                        "line": 388
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-fad6b94294eda0808650",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T21:39:15.057Z",
+    "duration": 35014.055,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

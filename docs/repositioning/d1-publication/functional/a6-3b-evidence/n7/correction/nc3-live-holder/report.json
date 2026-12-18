@@ -1,0 +1,239 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+      "--grep",
+      "N7:",
+      "--repeat-each",
+      "2",
+      "--trace",
+      "retain-on-failure",
+      "--output",
+      "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results",
+      "--reporter=line,json"
+    ],
+    "configFile": "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+    "rootDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results",
+        "repeatEach": 2,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "x",
+        "name": "x",
+        "testDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+        "testIgnore": [],
+        "testMatch": [
+          "n7-fixed.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "n7-fixed.spec.ts",
+      "file": "n7-fixed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: two tabs",
+          "file": "n7-fixed.spec.ts",
+          "line": 228,
+          "column": 6,
+          "specs": [
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 40763,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n    at lockIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:104:6)\n    at reshowOnceIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:116:9)\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:385:5",
+                        "location": {
+                          "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                          "column": 6,
+                          "line": 104
+                        },
+                        "snippet": "  102 |       { timeout: 30_000 },\n  103 |     )\n> 104 |     .toBe(0);\n      |      ^\n  105 | /**\n  106 |  * N7 only (A6.3b.md section 19.4): as `reshow`, with one precondition. A tab reloaded with a project open renders Projects\n  107 |  * for a moment before it reopens the project, and that look at the restores takes each restore's lock briefly; a look"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                            "column": 6,
+                            "line": 104
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n\n  102 |       { timeout: 30_000 },\n  103 |     )\n> 104 |     .toBe(0);\n      |      ^\n  105 | /**\n  106 |  * N7 only (A6.3b.md section 19.4): as `reshow`, with one precondition. A tab reloaded with a project open renders Projects\n  107 |  * for a moment before it reopens the project, and that look at the restores takes each restore's lock briefly; a look\n    at lockIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:104:6)\n    at reshowOnceIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:116:9)\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:385:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T21:39:51.874Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                        "column": 6,
+                        "line": 104
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-91f486cac2062c006599",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 40307,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n    at lockIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:104:6)\n    at reshowOnceIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:116:9)\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:385:5",
+                        "location": {
+                          "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                          "column": 6,
+                          "line": 104
+                        },
+                        "snippet": "  102 |       { timeout: 30_000 },\n  103 |     )\n> 104 |     .toBe(0);\n      |      ^\n  105 | /**\n  106 |  * N7 only (A6.3b.md section 19.4): as `reshow`, with one precondition. A tab reloaded with a project open renders Projects\n  107 |  * for a moment before it reopens the project, and that look at the restores takes each restore's lock briefly; a look"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                            "column": 6,
+                            "line": 104
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n\n  102 |       { timeout: 30_000 },\n  103 |     )\n> 104 |     .toBe(0);\n      |      ^\n  105 | /**\n  106 |  * N7 only (A6.3b.md section 19.4): as `reshow`, with one precondition. A tab reloaded with a project open renders Projects\n  107 |  * for a moment before it reopens the project, and that look at the restores takes each restore's lock briefly; a look\n    at lockIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:104:6)\n    at reshowOnceIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:116:9)\n    at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:385:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T21:40:33.913Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts",
+                        "column": 6,
+                        "line": 104
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-fad6b94294eda0808650",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T21:39:51.301Z",
+    "duration": 83650.557,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

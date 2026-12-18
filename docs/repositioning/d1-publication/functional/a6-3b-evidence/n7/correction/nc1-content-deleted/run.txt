@@ -1,0 +1,76 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  1) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('restore-row-did-not-finish')
+    Expected: "7f360b59-4042-4bdf-ae90-c68c3875eb02"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('restore-row-did-not-finish')
+
+
+      386 |     await afterPageShowing(page);
+      387 |     const row = page.getByTestId("restore-row-did-not-finish");
+    > 388 |     await expect(row).toHaveAttribute("data-id", staged);
+          |                       ^
+      389 |     await recordLooks(page, staged);
+      390 |     await expect(row).toContainText("A restore of “Pilot copy” did not finish.");
+      391 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:388:23
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc1-content-deleted/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc1-content-deleted/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc1-content-deleted/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  2) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('restore-row-did-not-finish')
+    Expected: "1893c50f-7cf1-4549-8439-45a23553c0be"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('restore-row-did-not-finish')
+
+
+      386 |     await afterPageShowing(page);
+      387 |     const row = page.getByTestId("restore-row-did-not-finish");
+    > 388 |     await expect(row).toHaveAttribute("data-id", staged);
+          |                       ^
+      389 |     await recordLooks(page, staged);
+      390 |     await expect(row).toContainText("A restore of “Pilot copy” did not finish.");
+      391 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:388:23
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc1-content-deleted/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc1-content-deleted/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc1-content-deleted/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2 failed
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 

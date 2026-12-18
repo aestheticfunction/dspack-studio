@@ -1,0 +1,6 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[2/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+  2 passed (24.2s)

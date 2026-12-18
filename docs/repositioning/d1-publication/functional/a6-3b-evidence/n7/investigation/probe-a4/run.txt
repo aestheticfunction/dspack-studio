@@ -1,0 +1,9 @@
+
+Running 5 tests using 1 worker
+
+[1/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[2/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[3/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[4/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[5/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+  5 passed (1.3m)
