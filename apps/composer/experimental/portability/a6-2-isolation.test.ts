@@ -37,8 +37,9 @@ const A63B_REACHERS: Record<string, string[]> = {
   "apps/composer/experimental/workspace/restore-line.tsx": ["../portability/report", "../portability/words"],
   // The restore record's refusals are validated against the contract's closed code lists (RD-3, RD-4).
   "apps/composer/experimental/workspace/storage.ts": ["../portability/contract"],
-  // RD-5's test makes a real restore to show the gate fails closed on what it writes.
-  "apps/composer/experimental/workspace/a6-3b-rd5.test.ts": ["../portability/env", "../portability/locks", "../portability/restore", "../portability/test-world"],
+  // RD-5's test makes a real restore to show the gate fails closed on what it writes. Its R13 case edits a copy's item
+  // and recomputes that item's hash with A6.2's own function, so the copy is one the planner accepts.
+  "apps/composer/experimental/workspace/a6-3b-rd5.test.ts": ["../portability/env", "../portability/hash", "../portability/locks", "../portability/restore", "../portability/test-world"],
 };
 const NAMES = /\b(planRestore|buildCompositionsSection|validateSection|historyForSave|portableHash|itemHash|itemManifest|receivingEnv|packagedReferences)\b|sha256:json-stringify\/1|previousBasesIncomplete|experimental\/portability|\.\/portability\b|\.\.\/portability\b/;
 
