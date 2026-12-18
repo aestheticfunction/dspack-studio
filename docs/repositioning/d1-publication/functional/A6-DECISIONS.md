@@ -499,3 +499,25 @@ written: no accepted decision is rewritten, and the accepted architecture is not
 | **L-2** | Unchanged: a **required, separately authorized pre-Pilot authorization-safety obligation** for in-flight reference authorization and resolution. Not implemented; not one of the six reliability items |
 | Carried | The seven A6.3b reconciliation checkpoints, including multi-tab coordination; the pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; the mandatory registry commit-uncertainty rule and the disclosure of every saver qualification before download; the existing performance thresholds and the Overview watch, with its excursions recorded and nothing recalibrated |
 | Not authorized | O-1, O-2 and O-3 themselves; any further functionality; experimental activation, hosted AI, authority provisioning, package publication; **A6.3b**, which requires its focused reconciliation of the owner's qualifications and a separate implementation authorization |
+
+## 15. A6.3b authorized
+
+The product owner accepted A6.3a's formal closure (section 14) and **authorized the implementation of A6.3b strictly
+within the accepted architecture ([A6.3-ARCHITECTURE.md](A6.3-ARCHITECTURE.md)) and the owner's decisions** (11.1,
+12, 13 and 14). Sections 1 to 14 stand as written; no accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Code baseline | Merged `main` at `e2ecfde444dac1baed658836c1b78b8d59c0d600` |
+| Closure-record reference | `b534210` (A6.3a's closure) |
+| Authorized | **A6.3b: persistence, recovery and the Save and Restore experience**, including the accepted designer-facing specifications (the architecture's sections 5, 6, 10 and 11, as qualified by A6.3-D1 to D5 and D8 to D14) |
+| Before implementation | Verify the baseline identities, the production configuration and the preservation of the governing records; read the architecture, this record through section 14, the A6.2 and A6.3a closure records and the applicable evidence; reconcile all seven A6.3b checkpoints against the accepted decisions and the current source; establish the implementation sequence, the affected-file inventory and the acceptance matrix |
+| Invariants | The established provenance and approval invariants. Existing projects preserved. **Every saver qualification disclosed before download.** **An unconfirmed registry commit is never treated as authorization to delete staged content** |
+| Attention | Accessibility, responsive layouts, understandable recovery guidance and the normal designer workflow |
+| Procedure | Failing-first tests, independent negative controls, real-browser verification, regression, artifact isolation and evidence preservation, as established |
+| Retained | Every previously accepted limitation, deferred obligation and performance threshold |
+| Not authorized | Broadened storage coordination; hosted AI; authority infrastructure; unrelated improvements. Any merge, deployment or activation of the functionality. Self-acceptance |
+| Conflicts | A material architectural conflict returns to the product owner for a decision; the contract is not silently redefined |
+| Stop | A draft pull request, at the **independent acceptance checkpoint** |
+
+What the reconciliation found and what was done are in [A6.3b.md](A6.3b.md).
