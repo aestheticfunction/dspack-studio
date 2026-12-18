@@ -1,0 +1,125 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/592674766503/scratchpad/mut/apps/composer
+
+stderr | experimental/workspace/zz-review-b-writers.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > invalid JSON, damaged before load 24ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > invalid JSON, damaged after load (stale view) 28ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > unknown record fields, damaged before load 15ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > unknown record fields, damaged after load (stale view) 20ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > truncated record, damaged before load 24ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > truncated record, damaged after load (stale view) 29ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > incompatible envelope, damaged before load 26ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > incompatible envelope, damaged after load (stale view) 19ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > storage read unavailable, damaged before load 21ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · astryx · promote over an unreadable record > storage read unavailable, damaged after load (stale view) 20ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > invalid JSON, damaged before load 22ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > invalid JSON, damaged after load (stale view) 21ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > unknown record fields, damaged before load 20ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > unknown record fields, damaged after load (stale view) 22ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > truncated record, damaged before load 21ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > truncated record, damaged after load (stale view) 16ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > incompatible envelope, damaged before load 22ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > incompatible envelope, damaged after load (stale view) 27ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > storage read unavailable, damaged before load 24ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · astryx · discard over an unreadable record > storage read unavailable, damaged after load (stale view) 16ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B3 · astryx · a provenance write that fails > makes nothing, and no later sequence leaves an approvable draft without provenance 25ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B4 · astryx · a draft-removal failure does not remove provenance > the entry stays while the draft is still stored 41ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B5 · astryx · readable-record controls > promote adds exactly its entry and draft; discard removes exactly its entry and draft 61ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B6 · astryx · entries another tab added since this view loaded > are kept by this tab's promote and by this tab's discard 72ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes malformed 23ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes malformed 37ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes incompatible 18ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes incompatible 28ms
+ × experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on) 32ms
+   → the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality
+ × experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on) 37ms
+   → the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S1 this tab then promotes another block 456ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S2 this tab then discards a different block-made draft 421ms
+ × experimental/workspace/zz-review-b-writers.test.ts > B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds 73ms
+   → this project’s block information changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B9 · astryx · what this tab holds disagrees with what is stored > a stored entry naming a different block; a stored entry this tab never held; a held entry the store lacks 48ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > invalid JSON, damaged before load 32ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > invalid JSON, damaged after load (stale view) 36ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > unknown record fields, damaged before load 36ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > unknown record fields, damaged after load (stale view) 35ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > truncated record, damaged before load 48ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > truncated record, damaged after load (stale view) 31ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > incompatible envelope, damaged before load 38ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > incompatible envelope, damaged after load (stale view) 37ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > storage read unavailable, damaged before load 29ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B1 · shadcn · promote over an unreadable record > storage read unavailable, damaged after load (stale view) 31ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > invalid JSON, damaged before load 27ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > invalid JSON, damaged after load (stale view) 33ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > unknown record fields, damaged before load 34ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > unknown record fields, damaged after load (stale view) 40ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > truncated record, damaged before load 34ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > truncated record, damaged after load (stale view) 29ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > incompatible envelope, damaged before load 31ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > incompatible envelope, damaged after load (stale view) 38ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > storage read unavailable, damaged before load 35ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B2 · shadcn · discard over an unreadable record > storage read unavailable, damaged after load (stale view) 39ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B3 · shadcn · a provenance write that fails > makes nothing, and no later sequence leaves an approvable draft without provenance 34ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B4 · shadcn · a draft-removal failure does not remove provenance > the entry stays while the draft is still stored 55ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B5 · shadcn · readable-record controls > promote adds exactly its entry and draft; discard removes exactly its entry and draft 71ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B6 · shadcn · entries another tab added since this view loaded > are kept by this tab's promote and by this tab's discard 98ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes malformed 40ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes malformed 50ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes incompatible 23ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes incompatible 44ms
+ × experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on) 41ms
+   → the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality
+ × experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on) 35ms
+   → the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S1 this tab then promotes another block 549ms
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S2 this tab then discards a different block-made draft 520ms
+ × experimental/workspace/zz-review-b-writers.test.ts > B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds 60ms
+   → this project’s block information changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved
+ ✓ experimental/workspace/zz-review-b-writers.test.ts > B9 · shadcn · what this tab holds disagrees with what is stored > a stored entry naming a different block; a stored entry this tab never held; a held entry the store lacks 116ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · astryx · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > promote: becomes unavailable (reads throw from now on)
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B7 · shadcn · the record changes between the writer's read and writeRecord()'s read > discard: becomes unavailable (reads throw from now on)
+AssertionError: the other writer's bytes survive, live or preserved: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ experimental/workspace/zz-review-b-writers.test.ts:196:137
+    194|           // Recorded, and classified in REVIEW.md: the other tab's by…
+    195|           expect(o.injected, "the change was placed between the two re…
+    196|           expect(o.liveRecordIsTheOtherTabs || o.preservedCopyHoldsThe…
+       |                                                                                                                                         ^
+    197|         });
+    198|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds
+ FAIL  experimental/workspace/zz-review-b-writers.test.ts > B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it > S3 this tab then edits the draft it still holds
+Error: this project’s block information changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved
+ ❯ Object.act experimental/workspace/zz-review-b-writers.test.ts:222:28
+    220|         act: async (f, mine) => {
+    221|           const e = await editDraft(mine, f.guide, 1, (d) => void (d.s…
+    222|           if (!e.ok) throw new Error(e.reason);
+       |                            ^
+    223|           return e.loaded;
+    224|         },
+ ❯ experimental/workspace/zz-review-b-writers.test.ts:235:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 62 passed (68)
+   Start at  03:02:07
+   Duration  9.95s (transform 1.25s, setup 0ms, collect 2.37s, tests 7.13s, environment 0ms, prepare 109ms)
+
