@@ -90,6 +90,32 @@ async function reshow(page: Page) {
   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
   await toProjects(page);
 }
+/** No tab of this origin holds or waits for this Web Lock now (navigator.locks.query sees every tab). */
+const lockIdle = (page: Page, name: string) =>
+  expect
+    .poll(
+      () =>
+        page.evaluate(async (n) => {
+          const q = await navigator.locks.query();
+          return [...(q.held ?? []), ...(q.pending ?? [])].filter((l) => l.name === n).length;
+        }, name),
+      { timeout: 30_000 },
+    )
+    .toBe(0);
+/**
+ * N7 only (A6.3b.md section 19.4): as `reshow`, with one precondition. A tab reloaded with a project open renders Projects
+ * for a moment before it reopens the project, and that look at the restores takes each restore's lock briefly; a look
+ * that finds the lock held leaves that restore alone (A6.3-ARCHITECTURE.md section 5: "Its lock is held | Live. Left
+ * alone"). Projects is shown only once this page has reopened its project and no look at this restore's lock is held or
+ * waiting in any tab, so that the showing asserted is one whose look finds the lock free.
+ */
+async function reshowOnceIdle(page: Page, id: string) {
+  await page.reload();
+  await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+  await expect(page.getByTestId("build-frame")).toBeVisible();
+  await lockIdle(page, `composer.experimental.restore.${id}`);
+  await toProjects(page);
+}
 
 test.describe("A6.3b: two tabs", () => {
   test("R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope", async ({ page, context }) => {
@@ -230,7 +256,7 @@ test.describe("A6.3b: two tabs", () => {
     await held(b);
     const early = await newJournal(page, before);
     await b.close();
-    await reshow(page);
+    await reshowOnceIdle(page, early);
     await expect(page.getByTestId("restore-rows")).toHaveCount(0);
     await expect.poll(() => keysOf(page, early)).toEqual([]);
     expect(await listedIds(page)).not.toContain(early);
@@ -243,8 +269,9 @@ test.describe("A6.3b: two tabs", () => {
     const staged = await newJournal(page, before);
     await expect.poll(async () => (await journalOf(page, staged))?.stage, { timeout: 30_000 }).toBe("staged");
     await b.reload();
+    await expect(b.getByTestId("build-frame")).toBeVisible();
     await free(page);
-    await reshow(page);
+    await reshowOnceIdle(page, staged);
     const row = page.getByTestId("restore-row-did-not-finish");
     await expect(row).toHaveAttribute("data-id", staged);
     await expect(row).toContainText("A restore of “Pilot copy” did not finish.");
@@ -270,7 +297,7 @@ test.describe("A6.3b: two tabs", () => {
     const journalLeft = (await journalOf(page, late)) !== null;
     await b.close();
     test.info().annotations.push({ type: "N7, after the commit", description: journalLeft ? "the tab closed with the journal still present" : "the tab closed after it removed the journal" });
-    await reshow(page);
+    await reshowOnceIdle(page, late);
     await expect(page.getByTestId("restore-rows")).toHaveCount(0);
     await expect.poll(() => keysOf(page, late)).toEqual(contentOf(late));
   });
