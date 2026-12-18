@@ -1,0 +1,121 @@
+[
+  {
+    "id": "BR1",
+    "group": "R-1",
+    "what": "New composition: the check removed",
+    "artifact": "experimental",
+    "spec": "composer-a6-3a-r1.spec.ts",
+    "exit": 1,
+    "passed": 20,
+    "failed": 4,
+    "caught_by": [
+      {
+        "test": "A6.3a R-1 (astryx) > R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      },
+      {
+        "test": "A6.3a R-1 (astryx) > R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      }
+    ],
+    "minutes": 1.6
+  },
+  {
+    "id": "BR2",
+    "group": "R-1",
+    "what": "Convert a screen: the check removed",
+    "artifact": "experimental",
+    "spec": "composer-a6-3a-r1.spec.ts",
+    "exit": 1,
+    "passed": 20,
+    "failed": 4,
+    "caught_by": [
+      {
+        "test": "A6.3a R-1 (astryx) > R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      },
+      {
+        "test": "A6.3a R-1 (astryx) > R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discarded block-made draft is not stored again"
+      }
+    ],
+    "minutes": 1.6
+  },
+  {
+    "id": "BR3",
+    "group": "F-4",
+    "what": "the empty project's outcome notice removed (the gallery's empty state; as the corrections' B6)",
+    "artifact": "experimental",
+    "spec": "composer-a6-3a-r1.spec.ts",
+    "exit": 1,
+    "passed": 16,
+    "failed": 8,
+    "caught_by": [
+      {
+        "test": "A6.3a R-1 (astryx) > F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a R-1 (astryx) > F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a R-1 (astryx) > F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a R-1 (astryx) > F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      },
+      {
+        "test": "A6.3a R-1 (shadcn) > F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it [composer-experimental-a2ui-1.0]",
+        "status": "failed",
+        "first": "Error: the discard's outcome, with no composition left"
+      }
+    ],
+    "minutes": 1.9
+  }
+]

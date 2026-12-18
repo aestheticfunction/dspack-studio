@@ -454,3 +454,23 @@ The seven A6.3b reconciliation checkpoints, the six pre-Pilot reliability observ
 save-qualification rules are preserved; L-2 is recorded separately from them (12.2). The corrected candidate is pushed
 to draft pull request 195 and stops at the **targeted independent review checkpoint**, which covers these corrections
 and their immediate regression boundary only. What was done is in [A6.3a.md](A6.3a.md), section 18.
+
+## 13. R-1: the owner's supplemental authorization
+
+The corrected candidate (`a3acba2a198e7d024b8b24191a48e07264245e15`, pull request 195) returned **R-1** for the owner's
+decision ([A6.3a.md](A6.3a.md), section 18.10): New composition (`new-composition.ts`) and Convert a screen
+(`conversion.ts`) store every draft the page holds, as the L-4 writers did, so a stale tab could store a block-made
+draft without its block information. The product owner authorized a **narrowly bounded A6.3a supplemental correction
+for R-1**, including changes to those two files.
+
+| | |
+|---|---|
+| Authorized | The established provenance-preservation invariant applied consistently across both remaining draft writers, **reusing the existing protection** (the L-4 check of 12.1) rather than introducing another independent mechanism |
+| Additional files | `experimental/workspace/new-composition.ts` and `experimental/workspace/conversion.ts` |
+| Required | The reviewed identities verified and all existing evidence preserved. Failing-first regression tests for both affected writers across both design systems. The legitimate New composition and Convert a screen workflows verified unaffected. Focused coverage for the outstanding empty-project canvas notice. Every draft-writing pathway confirmed to respect the same invariant. Existing tests, architecture decisions, scope boundaries and deferred obligations preserved. The relevant negative controls, regression suites, artifact isolation checks and exact-head CI repeated. The supplemental authorization, implementation, evidence and remaining limitations recorded |
+| Not authorized | Broader multi-tab coordination, a storage redesign, any change to authority semantics, A6.3b. A merge, deployment or activation; the pull request stays in draft |
+
+The candidate stops at the **targeted independent acceptance checkpoint**, not self-accepted. The retained limitations
+of 12.2, L-2 as a separately authorized pre-Pilot authorization-safety obligation, the seven A6.3b reconciliation
+checkpoints, the six pre-Pilot reliability observations and the mandatory registry and save-qualification rules stand
+unchanged. What was done is in [A6.3a.md](A6.3a.md), section 19.

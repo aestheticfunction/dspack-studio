@@ -1,0 +1,10 @@
+Which chunks carry each changed file's code (a string literal only that file carries), head artifacts:
+  conversion.ts  "conversion records were written by a newer version of Composer"
+    head-experimental: 244.080b934840885a3c.js 
+    head-local: 244.080b934840885a3c.js 
+  authoring.ts  "block information changed in another tab or window after this page loaded"
+    head-experimental: 244.080b934840885a3c.js 
+    head-local: 244.080b934840885a3c.js 
+  new-composition.ts  ". No composition was made"
+    head-experimental: 728.29fbb5c55e27d3b8.js 
+    head-local: 206.345d8d1f78593def.js 

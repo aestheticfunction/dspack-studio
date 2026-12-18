@@ -1,0 +1,9 @@
+The first run of R-1's own unit controls, at 6ed8444 (the correction), before a6-3a-r1-await.test.ts existed: the
+three A6.3a unit files with the R-1 suite and both writers' existing suites, 282 tests. Kept as run.
+
+R4 here moved Convert's check from after the conversions record's read to before it (no await between the two places).
+It was NOT caught: 0 of 282 failed. The code between those places is synchronous, so another tab's write cannot land
+between them within one page's event loop; that placement is not observable by any test (the L-3 class). What can be
+observed is the check's place relative to the writer's own await (validated): R4 was replaced in the final run
+(../unit/) by R4a and R4b, which move each writer's check before its await, with a6-3a-r1-await.test.ts written to
+detect it (4 of 4 fail at a3acba2). R1, R2, R3 and R5 were run again in the final run with the added test (286 tests).

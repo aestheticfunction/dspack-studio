@@ -1,0 +1,264 @@
+[
+  {
+    "id": "R1",
+    "group": "R-1",
+    "what": "New composition: the check removed (createComposition stores every held draft unchecked)",
+    "file": "new-composition.ts",
+    "exit": 1,
+    "tests": 282,
+    "failed": 6,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'made made-in-a-tab-that-did-not-see-t\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 this tab and the stored record name different blocks for X: refused, nothing written",
+        "first": "AssertionError: expected 'made made-over-a-changed-record' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'made made-in-a-tab-that-did-not-see-t\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 this tab and the stored record name different blocks for X: refused, nothing written",
+        "first": "AssertionError: expected 'made made-over-a-changed-record' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx \u00b7 createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: createComposition (New composition): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn \u00b7 createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: createComposition (New composition): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      }
+    ]
+  },
+  {
+    "id": "R2",
+    "group": "R-1",
+    "what": "Convert a screen: the check removed (storeConversion stores every held draft unchecked)",
+    "file": "conversion.ts",
+    "exit": 1,
+    "tests": 282,
+    "failed": 6,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X",
+        "first": "AssertionError: expected 'made converted-in-a-tab-that-did-not-\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 Build's own flow (convert-run.ts): another tab's discard lands while it prepares, after it read the project again: refused, nothing written",
+        "first": "AssertionError: expected 'made signup-name-and-email' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X",
+        "first": "AssertionError: expected 'made converted-in-a-tab-that-did-not-\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 Build's own flow (convert-run.ts): another tab's discard lands while it prepares, after it read the project again: refused, nothing written",
+        "first": "AssertionError: expected 'made customer-order-detail' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx \u00b7 storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: storeConversion (Convert a screen): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn \u00b7 storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: storeConversion (Convert a screen): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      }
+    ]
+  },
+  {
+    "id": "R3",
+    "group": "R-1",
+    "what": "Convert a screen: the check moved after the conversion record is written (a refusal leaves a record behind)",
+    "file": "conversion.ts",
+    "exit": 1,
+    "tests": 282,
+    "failed": 4,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X",
+        "first": "AssertionError: nothing written: no draft, no conversion record: expected '[[\"composer.experimental.workspace.pr\u2026' to be '[[\"composer.experimental.workspace.pr\u2026' // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 Build's own flow (convert-run.ts): another tab's discard lands while it prepares, after it read the project again: refused, nothing written",
+        "first": "AssertionError: make wrote nothing after the other tab's discard: expected '[[\"composer.experimental.workspace.pr\u2026' to be '[[\"composer.experimental.workspace.pr\u2026' // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X",
+        "first": "AssertionError: nothing written: no draft, no conversion record: expected '[[\"composer.experimental.workspace.pr\u2026' to be '[[\"composer.experimental.workspace.pr\u2026' // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 Build's own flow (convert-run.ts): another tab's discard lands while it prepares, after it read the project again: refused, nothing written",
+        "first": "AssertionError: make wrote nothing after the other tab's discard: expected '[[\"composer.experimental.workspace.pr\u2026' to be '[[\"composer.experimental.workspace.pr\u2026' // Object.is equality"
+      }
+    ]
+  },
+  {
+    "id": "R4",
+    "group": "R-1",
+    "what": "Convert a screen: the check moved before the last read (a discard landing while Build's flow prepares is missed)",
+    "file": "conversion.ts",
+    "exit": 0,
+    "tests": 282,
+    "failed": 0,
+    "error_kinds": [],
+    "harness_errors": [],
+    "caught_by": []
+  },
+  {
+    "id": "R5",
+    "group": "R-1",
+    "what": "the shared check disabled (staleDrafts never refuses, in every writer that uses it)",
+    "file": "authoring.ts",
+    "exit": 1,
+    "tests": 282,
+    "failed": 22,
+    "error_kinds": [
+      "AssertionError"
+    ],
+    "harness_errors": [],
+    "caught_by": [
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 another tab discards X; this tab edits X: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-corrections.test.ts",
+        "test": "L-4 \u00b7 an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn \u00b7 the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval",
+        "first": "AssertionError: edit of another draft: expected 'stored' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'made made-in-a-tab-that-did-not-see-t\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 this tab and the stored record name different blocks for X: refused, nothing written",
+        "first": "AssertionError: expected 'made made-over-a-changed-record' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X",
+        "first": "AssertionError: expected 'made made-in-a-tab-that-did-not-see-t\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 New composition from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 this tab and the stored record name different blocks for X: refused, nothing written",
+        "first": "AssertionError: expected 'made made-over-a-changed-record' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X",
+        "first": "AssertionError: expected 'made converted-in-a-tab-that-did-not-\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx \u00b7 Build's own flow (convert-run.ts): another tab's discard lands while it prepares, after it read the project again: refused, nothing written",
+        "first": "AssertionError: expected 'made signup-name-and-email' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X",
+        "first": "AssertionError: expected 'made converted-in-a-tab-that-did-not-\u2026' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "R-1 \u00b7 Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn \u00b7 Build's own flow (convert-run.ts): another tab's discard lands while it prepares, after it read the project again: refused, nothing written",
+        "first": "AssertionError: expected 'made customer-order-detail' to match /[Rr]eload/"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx \u00b7 createDraft (a new draft): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: createDraft (a new draft): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx \u00b7 editDraft (an edit of another draft): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: editDraft (an edit of another draft): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx \u00b7 approveVersion (an approval): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: approveVersion (an approval): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx \u00b7 createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: createComposition (New composition): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx \u00b7 storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: storeConversion (Convert a screen): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn \u00b7 createDraft (a new draft): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: createDraft (a new draft): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn \u00b7 editDraft (an edit of another draft): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: editDraft (an edit of another draft): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn \u00b7 approveVersion (an approval): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: approveVersion (an approval): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn \u00b7 createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: createComposition (New composition): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      },
+      {
+        "file": "a6-3a-r1.test.ts",
+        "test": "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn \u00b7 storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload",
+        "first": "AssertionError: storeConversion (Convert a screen): records-table is stored, so its entry is too: expected false to be true // Object.is equality"
+      }
+    ]
+  }
+]

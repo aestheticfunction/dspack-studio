@@ -1,0 +1,1129 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "/tmp/claude-0/s/168696164418/scratchpad/pw/wrap-composer-experimental.config.ts",
+      "composer-a6-3a-r1.spec.ts",
+      "--trace",
+      "off",
+      "--reporter=json",
+      "--workers=2"
+    ],
+    "configFile": "/tmp/claude-0/s/168696164418/scratchpad/pw/wrap-composer-experimental.config.ts",
+    "rootDir": "/home/user/dspack-studio/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "composer-experimental",
+        "name": "composer-experimental",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-blocks.spec.ts",
+          "composer-blocks-provenance.spec.ts",
+          "composer-blocks-receipts.spec.ts",
+          "composer-blocks-a11y.spec.ts",
+          "composer-beta.spec.ts",
+          "composer-library.spec.ts",
+          "composer-authoring.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-template.spec.ts",
+          "composer-refinement.spec.ts",
+          "composer-promotion.spec.ts",
+          "composer-states.spec.ts",
+          "composer-transitions.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-renderer-fidelity.spec.ts",
+          "composer-p2b.spec.ts",
+          "composer-p2b-review.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-d13a.spec.ts",
+          "composer-v1-bar.spec.ts",
+          "composer-v2-stage.spec.ts",
+          "composer-v3-toolbar.spec.ts",
+          "composer-v40.spec.ts",
+          "composer-v4.spec.ts",
+          "composer-v41.spec.ts",
+          "composer-c5.spec.ts",
+          "composer-layer-order-workspace.spec.ts",
+          "composer-v5-journeys.spec.ts",
+          "composer-v5-layout.spec.ts",
+          "composer-v5-drawing.spec.ts",
+          "composer-v6a.spec.ts",
+          "composer-v6b.spec.ts",
+          "composer-v6b-b1.spec.ts",
+          "composer-v6c.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-v6-close.spec.ts",
+          "composer-a1-experimental.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6a-experimental.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "a2uiVersion": "1.0"
+        },
+        "id": "composer-experimental-a2ui-1.0",
+        "name": "composer-experimental-a2ui-1.0",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-library.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-a6-3a-r1.spec.ts",
+      "file": "composer-a6-3a-r1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3a R-1 (astryx)",
+          "file": "composer-a6-3a-r1.spec.ts",
+          "line": 156,
+          "column": 8,
+          "specs": [
+            {
+              "title": "R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:11.231Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-b1b0feb7980ac4c78a9a",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 157,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (astryx): New composition in a current page is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2624,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:16.982Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-65dfb0d40865648e65ab",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 193,
+              "column": 5
+            },
+            {
+              "title": "R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2815,
+                      "error": {
+                        "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"hotel-results\", \u001b[7m\"records-table\"\u001b[27m, \"sign-up\"]\u001b[39m",
+                        "stack": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"hotel-results\", \u001b[7m\"records-table\"\u001b[27m, \"sign-up\"]\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                          "column": 98,
+                          "line": 221
+                        },
+                        "snippet": "  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                            "column": 98,
+                            "line": 221
+                          },
+                          "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"hotel-results\", \u001b[7m\"records-table\"\u001b[27m, \"sign-up\"]\u001b[39m\n\n  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:19.616Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--6e934-arded-draft-stays-discarded-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                        "column": 98,
+                        "line": 221
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "02e388835449c88db790-6196dfcfbeb9f5843b01",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 210,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (astryx): Convert a screen with nothing written meanwhile: the draft is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3662,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:22.832Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-409a900f2949d90d7f89",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 235,
+              "column": 5
+            },
+            {
+              "title": "F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4002,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:26.641Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-7db34a8ae525151f50f8",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            },
+            {
+              "title": "F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4010,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:30.651Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-b348e8cbae417f6c4a05",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            },
+            {
+              "title": "R-1 (astryx): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5347,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:11.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-a7f6a008db84d643e21b",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 157,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (astryx): New composition in a current page is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:19.499Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-163a0c3791826b10bae7",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 193,
+              "column": 5
+            },
+            {
+              "title": "R-1 (astryx): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 2785,
+                      "error": {
+                        "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"hotel-results\", \u001b[7m\"records-table\"\u001b[27m, \"sign-up\"]\u001b[39m",
+                        "stack": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"hotel-results\", \u001b[7m\"records-table\"\u001b[27m, \"sign-up\"]\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                          "column": 98,
+                          "line": 221
+                        },
+                        "snippet": "  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                            "column": 98,
+                            "line": 221
+                          },
+                          "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"hotel-results\", \u001b[7m\"records-table\"\u001b[27m, \"sign-up\"]\u001b[39m\n\n  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:22.080Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--6e934-arded-draft-stays-discarded-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                        "column": 98,
+                        "line": 221
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "02e388835449c88db790-6df3b33e9c04a687ad9e",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 210,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (astryx): Convert a screen with nothing written meanwhile: the draft is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3589,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:25.340Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-ac5ff53fa804907fecf2",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 235,
+              "column": 5
+            },
+            {
+              "title": "F-4 (astryx, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4147,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:31.875Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-31e281d7b867fddba62c",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            },
+            {
+              "title": "F-4 (astryx, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:36.031Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-69aa3e0b02ea3d7f9b44",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "A6.3a R-1 (shadcn)",
+          "file": "composer-a6-3a-r1.spec.ts",
+          "line": 156,
+          "column": 8,
+          "specs": [
+            {
+              "title": "R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5267,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:34.673Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-0e1257f3bc5a59e89f84",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 157,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (shadcn): New composition in a current page is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2661,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:39.951Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-d700c9dc16ccfd4c14cd",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 193,
+              "column": 5
+            },
+            {
+              "title": "R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2935,
+                      "error": {
+                        "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"notification-settings\", \u001b[7m\"records-table\"\u001b[27m, \"order-detail\"]\u001b[39m",
+                        "stack": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"notification-settings\", \u001b[7m\"records-table\"\u001b[27m, \"order-detail\"]\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                          "column": 98,
+                          "line": 221
+                        },
+                        "snippet": "  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                            "column": 98,
+                            "line": 221
+                          },
+                          "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"notification-settings\", \u001b[7m\"records-table\"\u001b[27m, \"order-detail\"]\u001b[39m\n\n  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:42.621Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--4b5eb-arded-draft-stays-discarded-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                        "column": 98,
+                        "line": 221
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "02e388835449c88db790-9b51ea169cc4072c507a",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 210,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (shadcn): Convert a screen with nothing written meanwhile: the draft is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4094,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:46.024Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-3bef5ab2ce01ef0452ed",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 235,
+              "column": 5
+            },
+            {
+              "title": "F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4338,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:50.277Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-82ab568f2f3445088236",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            },
+            {
+              "title": "F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4543,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:54.627Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-6b9cd4fb1da742c85d82",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            },
+            {
+              "title": "R-1 (shadcn): New composition from a page that loaded before another tab's Discard: refused with reload guidance, nothing written, the discarded draft stays discarded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:40.099Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-3cc58f2b568778bf4162",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 157,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (shadcn): New composition in a current page is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2800,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:45.586Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-6757708d8e7e9e5cdc82",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 193,
+              "column": 5
+            },
+            {
+              "title": "R-1 (shadcn): Convert a screen: another tab's Discard lands while Build's flow prepares, after its fresh read: refused with reload guidance, nothing else written, the discarded draft stays discarded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 3102,
+                      "error": {
+                        "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"notification-settings\", \u001b[7m\"records-table\"\u001b[27m, \"order-detail\"]\u001b[39m",
+                        "stack": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"notification-settings\", \u001b[7m\"records-table\"\u001b[27m, \"order-detail\"]\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                          "column": 98,
+                          "line": 221
+                        },
+                        "snippet": "  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                            "column": 98,
+                            "line": 221
+                          },
+                          "message": "Error: the discarded block-made draft is not stored again\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"records-table\"\u001b[39m\nReceived array:     \u001b[31m[\"notification-settings\", \u001b[7m\"records-table\"\u001b[27m, \"order-detail\"]\u001b[39m\n\n  219 |       await expect.poll(async () => (await failed.count()) > 0 || (await page.getByTestId(\"bw-convert\").count()) === 0, { timeout: 30_000 }).toBe(true);\n  220 |       expect(await page.evaluate(() => (window as unknown as { __r1Fired: number }).__r1Fired), \"the other tab's Discard landed once, during Build's fresh read\").toBe(1);\n> 221 |       expect(await draftIds(page, id), \"the discarded block-made draft is not stored again\").not.toContain(promoted);\n      |                                                                                                  ^\n  222 |       expect(await projectRecords(page, id), \"nothing written but the other tab's Discard\").toEqual(landed);\n  223 |       await expect(failed, \"refused, in the dialog\").toBeVisible();\n  224 |       await expect(failed).toContainText(\"The draft was not made: this project’s block information changed in another tab or window\");\n    at /home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts:221:98"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:48.398Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/168696164418/scratchpad/pw/results-composer-experimental/composer-a6-3a-r1-A6-3a-R--4b5eb-arded-draft-stays-discarded-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3a-r1.spec.ts",
+                        "column": 98,
+                        "line": 221
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "02e388835449c88db790-d27b27c05cd5a31203cc",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 210,
+              "column": 5
+            },
+            {
+              "title": "R-1 control (shadcn): Convert a screen with nothing written meanwhile: the draft is made and opened, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4037,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:51.978Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-e532c6d052e06816a01d",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 235,
+              "column": 5
+            },
+            {
+              "title": "F-4 (shadcn, wide): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4369,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:23:58.925Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-a07ec52cceca9faefed7",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            },
+            {
+              "title": "F-4 (shadcn, narrow): the only composition discarded from the editor: the gallery's empty state, with the outcome shown and announced; never a canvas without it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4372,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:24:03.303Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e388835449c88db790-3a0a466874077566968d",
+              "file": "composer-a6-3a-r1.spec.ts",
+              "line": 250,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T00:23:10.798Z",
+    "duration": 56965.441,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
