@@ -1,0 +1,61 @@
+Exact-head CI for A6.3b (aestheticfunction/dspack-studio#196), read from the job logs as GitHub served them.
+
+run        50326313562 (attempt 1; event pull_request)
+head       087c4b736a066007af4b543e52aa5ebcdcb14cea: the documentation-complete head whose record this summary completes
+           (tested as the pull request's merge ref 234497e, "Merge 087c4b7 into e2ecfde"; main has not moved, so its tree
+           is the head's)
+window     2026-12-18T15:25:43Z to 16:24:00Z
+conclusion success. Not rerun; no timeout, workflow, test or threshold changed.
+
+also read  run 50326109859 (attempt 1; event pull_request) at 61bffc996726dd622d535d0411afede302588716, the first run
+           after 3b678be, the last commit that changes code or tests (no run exists at 3b678be itself: CI runs on
+           pull requests and on main, and the pull request was opened at 61bffc9). 61bffc9 and 087c4b7 differ from
+           3b678be only under docs/. Merge ref 2604fd2. Window 15:24:39Z to 16:10:42Z. Conclusion success, attempt 1.
+
+checks at both heads (checks-*.json; the Cloudflare account id in dashboard links is written <account>)
+  test                                     success  (087c4b7: job 155242020357; 61bffc9: job 155241316718)
+  protocol-p0                              success  (087c4b7: job 155242019729; 61bffc9: job 155241316889)
+  production-hosted-ai-off                 SKIPPED, not passed: its condition is a push to main
+                                           (ci.yml: github.event_name == 'push' && github.ref == 'refs/heads/main')
+  Workers Builds: dspack-studio-composer   success; uploaded versions 294e46c8 (087c4b7) and 9e16882a (61bffc9), each
+                                           a preview under the branch's alias, neither deployed (production-after-ci.txt)
+  in the test job, one step skipped at both: "Upload Playwright report on failure" (it runs only on failure)
+
+read from the test job's log (identical at both heads unless shown)
+  units            Composer 116 files, 2,277 (2,058 at main, A6.3b's 218 and the isolation test's added case);
+                   composer-core 1,104; authority 421 passed, 3 skipped (424); block-bench 305; shadcn-renderers 107;
+                   agent 66; shadcn-form-renderers 37; composer-runner 35; replay 25; a2ui-ingest 24;
+                   worker-runtime 19; wireframe-renderers 11; agui-bridge 10; web 6; scenarios 5; a2ui-versions 2;
+                   contracts 2. Every package passed
+  typecheck        pnpm -r typecheck passed
+  prepared gates   "artifact 038449ff… matches its lock" at every prepare-gates run
+  S3 interop       the independent agent: 2 A2UI versions, 8 journeys, 190/190 checks; 4 of 4 tests
+  browser          web 109 passed, 4 skipped (the manual benchmark and live recordings, which skip without their
+                   environment variables)
+                   default artifact: "check-default-artifact: 30 files clean of 134 markers" (A6.3a's 123, A6.3b's 11)
+                   composer hosted/demo (smoke and product) 131 passed
+                   composer agent mode 90 passed
+                   composer experimental 1,047 passed, 5 skipped, of 1,052; 34.8 min at 087c4b7, 27.3 min at 61bffc9.
+                   A6.3b's specs are in it (the five A6.3b specs at 0.9.1, two at 1.0, and the rewritten A6a spec).
+                   The 5 skipped are existing conditional skips at A2UI 1.0 in earlier specs (five on main too); no A6.3b
+                   test is skipped
+                   local-only isolation: "out-local carries all 4 runner markers; out-experimental carries none"
+                   the local demonstration 69 passed
+                   experimental and local-only builds against the real local agent 10 passed
+                   none failed, none flaky, none retried; no ##[error] line in either log
+  performance      V5 budget ratio (limits: strip 1.35; Overview 2.1, with a 1.40 to 1.70 watch range):
+                   087c4b7  strip 1.055, Overview 1.642  (medians: strip 67.8 / 71.5 ms; Overview 392.4 / 644.2 ms)
+                            inside the watch range
+                   61bffc9  strip 0.975, Overview 1.763  (medians: strip 51.1 / 49.8 ms; Overview 281.0 / 495.4 ms)
+                            ABOVE the watch range, below the 2.1 limit: an excursion, recorded. The same code as
+                            087c4b7 (only docs/ differ), which read 1.642. Nothing rerun or recalibrated
+
+read from the protocol-p0 job's log (identical at both heads)
+  conformance      "baseline unchanged"; every validator's controls ok; fail counts the recorded upstream rows
+                   (spec-runner conformance pass 66, fail 33, diagnostic pass 14, fail 32; python-a2ui-core pass 35,
+                   fail 17, n/a 8; web-core 59; dart-a2ui-lint 4, diagnostic 2; mcp-transport 48; catalog-schema 2, n/a 2)
+  S3 validators    s3-mcp controls ok (5), n/a 1, pass 146; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5),
+                   pass 128
+
+not executed anywhere: R28 and N29 (real devices, under A8). Not run in CI by design: the cross-artifact R20, R23 and
+N25 spec (local evidence, cross-artifact/), the browser negative controls and the isolation builds against main.
