@@ -32,6 +32,7 @@
 import { exampleSourceProblems, type ExampleSource } from "@dspack-studio/composer-core";
 import { CONVERSION_DIGEST_FORM, parseCompositionsSidecar, type ApprovalRecord, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
 import { BASES, CUSTOM_ENUMS, WORKSPACE_ENUMS, type AppearanceRecord } from "./appearance-enums";
+import { COMPOSITION_CODES, CONVERSION_CODES, SECTION_CODES, type CompositionCode, type ConversionCode, type Refusal, type SectionCode } from "../portability/contract";
 
 export const NAMESPACE = "composer.experimental.workspace.";
 export const KEYS = {
@@ -48,11 +49,14 @@ export const KEYS = {
   context: `${NAMESPACE}context`,
   journeyPlace: `${NAMESPACE}journeyPlace`,
   conversions: `${NAMESPACE}conversions`,
+  restoring: `${NAMESPACE}restoring`,
+  restore: `${NAMESPACE}restore`,
+  restoreNotice: `${NAMESPACE}restore-notice`,
 } as const;
 export type RecordKind = keyof typeof KEYS;
 
 /** The schema version this build reads and writes, per record. */
-export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, buildIntro: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1, journeyPlace: 1, conversions: 1 };
+export const VERSIONS: Record<RecordKind, number> = { library: 1, approvals: 1, drafts: 1, onboarding: 1, buildIntro: 1, view: 1, versions: 1, appearance: 1, authorization: 1, promotions: 1, context: 1, journeyPlace: 1, conversions: 1, restoring: 1, restore: 1, restoreNotice: 1 };
 
 export interface LibraryPrefs {
   composition: string | null;
@@ -169,6 +173,61 @@ export interface JourneyPlace {
   place: { journey: string; step: string; at: number } | null;
 }
 
+/**
+ * A6.3b (A6.3-ARCHITECTURE.md section 10; A6.3b.md RD-3): a restore in progress, or one that did not finish, under the
+ * project id the restore minted. Only a restore writes it, and only the restore, the sweep and the designer's recovery
+ * actions read it. `keys` is every storage key the restore wrote, each with the SHA-256 of its stored text, recorded
+ * once staging finished, so that recovery can establish whether the staged content is still intact. Every key named is
+ * one of the id's own (`restoreKeys`), so nothing recorded here can lead a removal outside the restore's own project.
+ * `startedAt` is shown, never used to decide anything.
+ */
+export type RestoreStage = "staging" | "staged" | "unconfirmed" | "rollback-incomplete";
+export interface RestoreJournal {
+  id: string;
+  name: string;
+  description: string;
+  startedAt: string;
+  stage: RestoreStage;
+  keys: Array<{ key: string; sha256: string }>;
+}
+
+/** A6.3b: the keys a restore under `id` may write, outside the workspace's own records and inside them. */
+export function restoreKeys(id: string): { plain: string[]; records: string[] } {
+  return {
+    plain: ["vocab", "examples", "flows", "blocks"].map((k) => `composer.project.${k}.${id}`),
+    records: ["promotions", "versions", "drafts", "conversions", "restore"].map((k) => `${NAMESPACE}project.${id}.${k}`),
+  };
+}
+
+/**
+ * A6.3b (section 10; RD-4): what a restore brought into the project it made, written once by the restore and never
+ * edited. Counts, ids, hashes, codes and the names the copy carried. `opens` says the receiving build's loader accepted a
+ * definition: it is not a passed check, and nothing derived from this record says "verified", "authentic", "approved"
+ * or "complete". `release` keeps the planner's "not-stated" (A6.3-D14).
+ */
+export interface RestoreRecord {
+  at: string;
+  name: string;
+  reference: "astryx" | "shadcn" | null;
+  section: "restored" | "absent" | "refused";
+  base: { file: string; here: string; previous: string[]; incomplete: boolean } | null;
+  release: { packagedVersion: "same" | "different"; upstreamVersion: "same" | "different" | "not-stated"; dspackFormat: "same" | "different" | "not-stated" } | null;
+  counts: { screens: number; journeys: number; blockRecords: number; compositions: number; finalized: number; drafts: number; promoted: number; converted: number };
+  compositions: Array<{
+    composition: string;
+    name: string;
+    promoted: boolean;
+    converted: boolean;
+    versions: Array<{ version: number; finalized: boolean; contentHash: string; identity: string | null; opens: boolean }>;
+  }>;
+  refused: Refusal[];
+}
+
+/** A6.3b: the designer put away the Compositions line about a restore. A device preference; never saved into a copy. */
+export interface RestoreNotice {
+  dismissedAt: string;
+}
+
 interface Shapes {
   library: LibraryPrefs;
   approvals: StoredApprovals;
@@ -183,6 +242,9 @@ interface Shapes {
   context: ContextRecord;
   journeyPlace: JourneyPlace;
   conversions: StoredConversions;
+  restoring: RestoreJournal;
+  restore: RestoreRecord;
+  restoreNotice: RestoreNotice;
 }
 
 const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
@@ -198,6 +260,10 @@ const DEFAULTS: { [K in RecordKind]: Shapes[K] } = {
   context: { kind: "sample" },
   journeyPlace: { place: null },
   conversions: { converted: [] },
+  // A6.3b: never used as such. Each is read only for an `ok` status; these exist so that every kind has a value.
+  restoring: { id: "none", name: "", description: "", startedAt: "1970-01-01T00:00:00.000Z", stage: "staging", keys: [] },
+  restore: { at: "1970-01-01T00:00:00.000Z", name: "", reference: null, section: "absent", base: null, release: null, counts: { screens: 0, journeys: 0, blockRecords: 0, compositions: 0, finalized: 0, drafts: 0, promoted: 0, converted: 0 }, compositions: [], refused: [] },
+  restoreNotice: { dismissedAt: "1970-01-01T00:00:00.000Z" },
   // Never used as such: a missing appearance record starts from the default build's preference (appearance.ts).
   appearance: {
     base: "default",
@@ -234,6 +300,11 @@ const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v =
 const onlyKeys = (o: Record<string, unknown>, allowed: string[]) => Object.keys(o).every((k) => allowed.includes(k));
 const nullableId = (v: unknown) => v === null || (typeof v === "string" && ID.test(v));
 const nullableVersion = (v: unknown) => v === null || (Number.isSafeInteger(v) && (v as number) >= 1);
+/** A6.3b: as context.ts PROJECT_ID, which this module cannot import (context.ts imports it). */
+const PROJECT_ID_FORM = /^[A-Za-z0-9_-]{1,64}$/;
+/** A6.3b: a name or description as the copy carried it. The import parser accepts any string, so these do too; they are bounded and escaped where shown. */
+const text = (v: unknown): v is string => typeof v === "string";
+const instant = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(v) && !Number.isNaN(Date.parse(v));
 
 /** Each validator returns the value, rebuilt from the fields it allows, or a reason. Unknown fields are refused. */
 const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shapes[K] } | { ok: false; reason: string } } = {
@@ -394,6 +465,78 @@ const VALIDATE: { [K in RecordKind]: (data: unknown) => { ok: true; value: Shape
   buildIntro(data) {
     if (!isObject(data) || !onlyKeys(data, ["dismissed"]) || typeof data.dismissed !== "boolean") return { ok: false, reason: "buildIntro: not the introduction's shape" };
     return { ok: true, value: { dismissed: data.dismissed } };
+  },
+  restoring(data) {
+    const no = (why: string) => ({ ok: false as const, reason: `restoring: ${why}` });
+    if (!isObject(data) || !onlyKeys(data, ["id", "name", "description", "startedAt", "stage", "keys"])) return no("not the journal's shape");
+    if (typeof data.id !== "string" || !PROJECT_ID_FORM.test(data.id)) return no("the id is not a project id");
+    if (!text(data.name) || !text(data.description)) return no("the name or description is not text");
+    if (!instant(data.startedAt)) return no("startedAt is not an ISO 8601 instant");
+    if (!(["staging", "staged", "unconfirmed", "rollback-incomplete"] as const).includes(data.stage as never)) return no("an unknown stage");
+    if (!Array.isArray(data.keys) || data.keys.length > 16) return no("keys is not a short list");
+    const own = restoreKeys(data.id);
+    const allowed = new Set([...own.plain, ...own.records]);
+    const keys: RestoreJournal["keys"] = [];
+    for (const k of data.keys) {
+      if (!isObject(k) || !onlyKeys(k, ["key", "sha256"]) || typeof k.key !== "string" || !allowed.has(k.key) || typeof k.sha256 !== "string" || !HEX64.test(k.sha256)) return no("a key is not one of this restore's own, with its digest");
+      if (keys.some((x) => x.key === k.key)) return no("a key is listed twice");
+      keys.push({ key: k.key, sha256: k.sha256 });
+    }
+    return { ok: true, value: { id: data.id, name: data.name, description: data.description, startedAt: data.startedAt, stage: data.stage as RestoreStage, keys } };
+  },
+  restore(data) {
+    const no = (why: string) => ({ ok: false as const, reason: `restore: ${why}` });
+    if (!isObject(data) || !onlyKeys(data, ["at", "name", "reference", "section", "base", "release", "counts", "compositions", "refused"])) return no("not the restore record's shape");
+    if (!instant(data.at) || !text(data.name)) return no("its date or name");
+    if (!(data.reference === null || data.reference === "astryx" || data.reference === "shadcn")) return no("an unknown reference");
+    if (!(["restored", "absent", "refused"] as const).includes(data.section as never)) return no("an unknown section state");
+    if ((data.section === "restored") !== (data.reference !== null)) return no("a reference only for a restored section");
+    let base: RestoreRecord["base"] = null;
+    if (data.base !== null) {
+      const b = data.base;
+      if (!isObject(b) || !onlyKeys(b, ["file", "here", "previous", "incomplete"]) || typeof b.file !== "string" || !HEX64.test(b.file) || typeof b.here !== "string" || !HEX64.test(b.here) || typeof b.incomplete !== "boolean") return no("its base digests");
+      if (!Array.isArray(b.previous) || b.previous.length > 8 || b.previous.some((x) => typeof x !== "string" || !HEX64.test(x))) return no("its earlier digests");
+      base = { file: b.file, here: b.here, previous: [...(b.previous as string[])], incomplete: b.incomplete };
+    }
+    let release: RestoreRecord["release"] = null;
+    if (data.release !== null) {
+      const r = data.release;
+      const cmp = (v: unknown, stated: boolean) => v === "same" || v === "different" || (stated && v === "not-stated");
+      if (!isObject(r) || !onlyKeys(r, ["packagedVersion", "upstreamVersion", "dspackFormat"]) || !cmp(r.packagedVersion, false) || !cmp(r.upstreamVersion, true) || !cmp(r.dspackFormat, true)) return no("its release comparison");
+      release = { packagedVersion: r.packagedVersion as "same" | "different", upstreamVersion: r.upstreamVersion as "same" | "different" | "not-stated", dspackFormat: r.dspackFormat as "same" | "different" | "not-stated" };
+    }
+    if ((data.section === "restored") !== (base !== null && release !== null)) return no("base and release only for a restored section");
+    const c = data.counts;
+    const COUNTS = ["screens", "journeys", "blockRecords", "compositions", "finalized", "drafts", "promoted", "converted"] as const;
+    if (!isObject(c) || !onlyKeys(c, [...COUNTS]) || COUNTS.some((k) => !Number.isSafeInteger(c[k]) || (c[k] as number) < 0)) return no("its counts");
+    const counts = Object.fromEntries(COUNTS.map((k) => [k, c[k] as number])) as RestoreRecord["counts"];
+    if (!Array.isArray(data.compositions) || data.compositions.length > 2000) return no("its compositions");
+    const compositions: RestoreRecord["compositions"] = [];
+    for (const item of data.compositions) {
+      if (!isObject(item) || !onlyKeys(item, ["composition", "name", "promoted", "converted", "versions"]) || typeof item.composition !== "string" || !ID.test(item.composition) || !text(item.name) || typeof item.promoted !== "boolean" || typeof item.converted !== "boolean" || !Array.isArray(item.versions)) return no("a composition's entry");
+      const versions: RestoreRecord["compositions"][number]["versions"] = [];
+      for (const v of item.versions) {
+        if (!isObject(v) || !onlyKeys(v, ["version", "finalized", "contentHash", "identity", "opens"]) || !Number.isSafeInteger(v.version) || (v.version as number) < 1 || typeof v.finalized !== "boolean" || typeof v.contentHash !== "string" || !HEX64.test(v.contentHash) || !(v.identity === null || (typeof v.identity === "string" && HEX64.test(v.identity))) || typeof v.opens !== "boolean") return no("a version's entry");
+        versions.push({ version: v.version as number, finalized: v.finalized, contentHash: v.contentHash, identity: v.identity as string | null, opens: v.opens });
+      }
+      compositions.push({ composition: item.composition, name: item.name, promoted: item.promoted, converted: item.converted, versions });
+    }
+    if (!Array.isArray(data.refused) || data.refused.length > 2000) return no("its refusals");
+    const refused: Refusal[] = [];
+    for (const r of data.refused) {
+      const position = (v: unknown) => Number.isSafeInteger(v) && (v as number) >= 0;
+      if (isObject(r) && r.scope === "section" && onlyKeys(r, ["scope", "code"]) && (SECTION_CODES as readonly unknown[]).includes(r.code)) refused.push({ scope: "section", code: r.code as SectionCode });
+      else if (isObject(r) && r.scope === "composition" && onlyKeys(r, ["scope", "code", "position", "composition", "version"]) && (COMPOSITION_CODES as readonly unknown[]).includes(r.code) && position(r.position) && (r.composition === undefined || (typeof r.composition === "string" && ID.test(r.composition))) && (r.version === undefined || (Number.isSafeInteger(r.version) && (r.version as number) >= 1)))
+        refused.push({ scope: "composition", code: r.code as CompositionCode, position: r.position as number, ...(r.composition !== undefined ? { composition: r.composition as string } : {}), ...(r.version !== undefined ? { version: r.version as number } : {}) });
+      else if (isObject(r) && r.scope === "conversion" && onlyKeys(r, ["scope", "code", "position", "composition"]) && (CONVERSION_CODES as readonly unknown[]).includes(r.code) && position(r.position) && typeof r.composition === "string" && ID.test(r.composition))
+        refused.push({ scope: "conversion", code: r.code as ConversionCode, position: r.position as number, composition: r.composition });
+      else return no("a refusal is not one A6.2 makes");
+    }
+    return { ok: true, value: { at: data.at as string, name: data.name as string, reference: data.reference as RestoreRecord["reference"], section: data.section as RestoreRecord["section"], base, release, counts, compositions, refused } };
+  },
+  restoreNotice(data) {
+    if (!isObject(data) || !onlyKeys(data, ["dismissedAt"]) || !instant(data.dismissedAt)) return { ok: false, reason: "restoreNotice: a date, and nothing else" };
+    return { ok: true, value: { dismissedAt: data.dismissedAt as string } };
   },
   drafts(data) {
     if (!isObject(data) || !onlyKeys(data, ["drafts"]) || !Array.isArray(data.drafts)) return { ok: false, reason: "drafts: not the drafts shape" };

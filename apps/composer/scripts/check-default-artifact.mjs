@@ -184,6 +184,20 @@ const markers = new Set([
   "sim-set-aside",
   "sim-form-knows-more",
   "Consequential: an agent cannot commit this from a composition alone.",
+  // A6.3b (docs/repositioning/d1-publication/functional/A6.3b.md): Save a copy, Restore a copy, What arrived and the
+  // restore's recovery are experimental only. Each marker is present in the experimental artifact: the dialogs' test
+  // ids and headings, the fallback's file name, the restore lock's name, the recovery rows and the Compositions line.
+  "save-copy-dialog",
+  "save-blocked-alert",
+  "This project cannot be saved yet",
+  "-screens-and-journeys",
+  "what-arrived",
+  "Before an agent can use them",
+  "Kept, but this build cannot open it",
+  "composer.experimental.restore.",
+  "restore-rows",
+  "restore-line",
+  "Restored copy",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

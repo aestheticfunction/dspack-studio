@@ -237,19 +237,33 @@ export function reconcilePromotions(held: readonly Promotion[], stored: readonly
  * again, since the library loaded counts at once. A session with no device storage (null) holds all there is. A
  * library built by hand (no source) keeps the status it states.
  */
-export type PromotionState = { known: true; promotions: Promotion[]; conflicts: string[] } | { known: false; status: "malformed" | "incompatible" | "unavailable" };
+export type PromotionState = { known: true; promotions: Promotion[]; conflicts: string[] } | { known: false; status: "malformed" | "incompatible" | "unavailable" | "expected-missing" };
 export function promotionState(loaded: LoadedLibrary, store: KeyValueStore | null | undefined = loaded.source): PromotionState {
   const held = loaded.stored.promotions ?? [];
   if (store === null) return { known: true, promotions: held, conflicts: [] };
-  let now: ReadResult<unknown>["status"] = loaded.stored.status.promotions ?? "ok";
+  let now: PromotionsRead["status"] = loaded.stored.status.promotions ?? "ok";
   let stored: Promotion[] = [];
   if (store !== undefined) {
-    const read = readRecord("promotions", store);
+    const read = promotionsRead(store);
     now = read.status;
-    if (read.status === "ok") stored = read.value.promoted;
+    if (read.status === "ok") stored = read.promoted;
   }
   if (now !== "ok" && now !== "missing") return { known: false, status: now };
   return { known: true, ...reconcilePromotions(held, stored) };
+}
+
+/**
+ * A6.3b (RD-5; A6.3-D14's open question): the promotions record as the gate and its writers read it. A restore always
+ * writes it, so for a project that holds a restore record a missing promotions record is not a genuine absence (A6-D12):
+ * it reads "expected-missing", which the gate and the writers treat as a record that cannot be read. Every other project
+ * reads exactly as `readRecord` says, a genuinely absent record included (A6.3-D6).
+ */
+export type PromotionsRead = { status: "ok"; promoted: Promotion[] } | { status: "missing"; promoted: [] } | { status: "malformed" | "incompatible" | "unavailable" | "expected-missing" };
+export function promotionsRead(store: KeyValueStore): PromotionsRead {
+  const read = readRecord("promotions", store);
+  if (read.status === "ok") return { status: "ok", promoted: read.value.promoted };
+  if (read.status !== "missing") return { status: read.status };
+  return readRecord("restore", store).status === "missing" ? { status: "missing", promoted: [] } : { status: "expected-missing" };
 }
 
 /** A6.3a (D6): the blocker of every composition of this device while the promotions record cannot be read. */

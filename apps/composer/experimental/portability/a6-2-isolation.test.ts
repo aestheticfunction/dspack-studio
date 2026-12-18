@@ -22,28 +22,55 @@ const sourcesOf = (dir: string): string[] =>
   });
 
 const MODULES = ["contract.ts", "env.ts", "hash.ts", "history.ts", "plan.ts", "save.ts", "validate.ts"];
+/**
+ * A6.3b (A6.3b.md section 6): the modules A6.3b adds here, and the only sources outside this directory that may reach
+ * the directory, each for a declared reason. Changed in A6.3b, which wires A6.2 into the experimental interface: before
+ * A6.3b no outside source might name the directory at all. The A6.2 modules' own import rules below are unchanged.
+ */
+const A63B_MODULES = ["locks.ts", "report.ts", "restore.ts", "save-copy.ts", "words.ts"];
+const A63B_REACHERS: Record<string, string[]> = {
+  "apps/composer/experimental/shell/project-chip.tsx": ["../portability/report", "../portability/words"],
+  "apps/composer/experimental/shell/projects-home.tsx": ["../portability/report", "../portability/restore", "../portability/words"],
+  "apps/composer/experimental/shell/restore-rows.tsx": ["../portability/restore", "../portability/words"],
+  "apps/composer/experimental/shell/save-copy-dialog.tsx": ["../portability/save-copy", "../portability/words"],
+  "apps/composer/experimental/shell/what-arrived.tsx": ["../portability/report", "../portability/words"],
+  "apps/composer/experimental/workspace/restore-line.tsx": ["../portability/report", "../portability/words"],
+  // The restore record's refusals are validated against the contract's closed code lists (RD-3, RD-4).
+  "apps/composer/experimental/workspace/storage.ts": ["../portability/contract"],
+  // RD-5's test makes a real restore to show the gate fails closed on what it writes.
+  "apps/composer/experimental/workspace/a6-3b-rd5.test.ts": ["../portability/env", "../portability/locks", "../portability/restore", "../portability/test-world"],
+};
 const NAMES = /\b(planRestore|buildCompositionsSection|validateSection|historyForSave|portableHash|itemHash|itemManifest|receivingEnv|packagedReferences)\b|sha256:json-stringify\/1|previousBasesIncomplete|experimental\/portability|\.\/portability\b|\.\.\/portability\b/;
 
 describe("A6.2 F32: nothing outside the new modules' tests reaches them", () => {
-  it("the new directory holds exactly the declared modules, their tests, the test world and fixtures", () => {
+  it("the new directory holds exactly the declared modules (A6.2's and A6.3b's), their tests, the test world and fixtures", () => {
     const own = readdirSync(HERE).filter((f) => statSync(join(HERE, f)).isFile());
-    expect(own.filter((f) => !f.endsWith(".test.ts")).sort()).toEqual([...MODULES, "test-world.ts"].sort());
+    expect(own.filter((f) => !f.endsWith(".test.ts")).sort()).toEqual([...MODULES, ...A63B_MODULES, "test-world.ts"].sort());
   });
 
-  for (const [name, root] of [
-    ["apps/composer (outside experimental/portability)", COMPOSER],
-    ["packages", join(REPO, "packages")],
-    ["apps/web", join(REPO, "apps/web")],
+  for (const [name, root, declared] of [
+    ["apps/composer (outside experimental/portability)", COMPOSER, Object.keys(A63B_REACHERS)],
+    ["packages", join(REPO, "packages"), []],
+    ["apps/web", join(REPO, "apps/web"), []],
   ] as const) {
-    it(`no source in ${name} imports or names them`, () => {
+    it(`in ${name}, only the sources A6.3b declares import or name them`, () => {
       const sources = sourcesOf(root).filter((f) => !f.startsWith(HERE));
       expect(sources.length).toBeGreaterThan(10);
-      expect(sources.filter((f) => NAMES.test(readFileSync(f, "utf8"))).map((f) => relative(REPO, f))).toEqual([]);
+      expect(sources.filter((f) => NAMES.test(readFileSync(f, "utf8"))).map((f) => relative(REPO, f)).sort()).toEqual([...declared].sort());
     });
   }
 
+  it("A6.3b: each declared source imports exactly its declared modules of the directory, and the interface reaches no A6.2 module", () => {
+    for (const [file, modules] of Object.entries(A63B_REACHERS)) {
+      const from = [...readFileSync(join(REPO, file), "utf8").matchAll(/from\s+"(\.\.\/portability\/[^"]+)"/g)].map((m) => m[1]!);
+      expect([...new Set(from)].sort(), file).toEqual(modules);
+    }
+    const a62 = new Set(MODULES.map((m) => `../portability/${m.replace(/\.ts$/, "")}`));
+    for (const [file, modules] of Object.entries(A63B_REACHERS)) if (file.endsWith(".tsx")) expect(modules.filter((m) => a62.has(m)), file).toEqual([]);
+  });
+
   it("no module of the new directory imports the test world or a test", () => {
-    for (const m of MODULES) expect(readFileSync(join(HERE, m), "utf8"), m).not.toMatch(/from "\.\/(test-world|[^"]+\.test)"/);
+    for (const m of [...MODULES, ...A63B_MODULES]) expect(readFileSync(join(HERE, m), "utf8"), m).not.toMatch(/from "\.\/(test-world|[^"]+\.test)"/);
   });
 });
 

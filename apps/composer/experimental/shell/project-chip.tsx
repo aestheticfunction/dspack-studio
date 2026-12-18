@@ -9,11 +9,24 @@
  * The popover is a non-modal dialog placed under the chip, inside the window. It opens on a press, from the keyboard, or
  * from a toast's Project details (notices.tsx). Focus moves into it; Escape closes it and returns focus to the chip; a
  * press outside closes it where the press lands. Every control in it is at least 44 px tall.
+ *
+ * A6.3b (A6.3-ARCHITECTURE.md 11.1 and 11.3): a project kept in this browser has **Save a copy…** where Export was (the
+ * same test id), and a project made by a restore has **What arrived…**, which opens its report. The report also opens
+ * once, by itself, when the restore completes. Both dialogs return focus to the chip, since the popover that opened them
+ * has closed. A repository (agent) project keeps Export unchanged (RD-9).
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useComposer } from "../../app/state";
+import type { RestoreRecord } from "../workspace/storage";
+import { restoreDate, restoreRecordOf, takeReport } from "../portability/report";
+import { ARRIVED } from "../portability/words";
 import { PROJECT_DETAILS_EVENT } from "./notices";
 import { focusLater } from "./focus-later";
+import { SaveCopyDialog } from "./save-copy-dialog";
+import { WhatArrivedDialog } from "./what-arrived";
+
+/** A6.3b: the Save a copy hint, which replaces Export's (A6.3-ARCHITECTURE.md 11.3's table of rewritten sentences). */
+export const SAVE_HINT = "A file with this project’s screens, journeys and compositions. Approvals stay on this device";
 
 export interface ProjectChipProps {
   name: string;
@@ -33,8 +46,14 @@ export interface ProjectChipProps {
 export const LOCAL_AGENT_SENTENCE = "This project works in your browser; connect the local agent to work on real files.";
 
 export function ProjectChip({ name, title, kept, system, agent, exportable, onExport, onConnect, onProjects }: ProjectChipProps) {
-  const { activeProject, renameProject, projectPath } = useComposer();
+  const { activeProject, renameProject, projectPath, references } = useComposer();
   const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [report, setReport] = useState<RestoreRecord | null>(null);
+  const [record, setRecord] = useState<RestoreRecord | null>(null);
+  const [said, setSaid] = useState<string | null>(null);
+  const projectId = activeProject?.id ?? null;
+  const saveable = exportable && !agent;
   const [renaming, setRenaming] = useState(false);
   const [draft, setDraft] = useState(name);
   const [place, setPlace] = useState<{ top: number; left: number; width: number } | null>(null);
@@ -51,8 +70,25 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
   const show = () => {
     setDraft(name);
     setRenaming(false);
+    // The report is the restore record as stored now, read when the details open.
+    setRecord(projectId && !example ? restoreRecordOf(projectId) : null);
     setOpen(true);
   };
+  const labelOf = (r: RestoreRecord) => (r.reference ? (references.find((x) => x.id === r.reference)?.label ?? r.reference) : null);
+
+  // A6.3-D11: What arrived opens once, by itself, when the restore that made this project completes.
+  useEffect(() => {
+    if (!projectId || !takeReport(projectId)) return;
+    const r = restoreRecordOf(projectId);
+    if (r) setReport(r);
+  }, [projectId]);
+
+  // The confirmation after a save leaves by itself.
+  useEffect(() => {
+    if (!said) return;
+    const t = setTimeout(() => setSaid(null), 6000);
+    return () => clearTimeout(t);
+  }, [said]);
 
   // Placed under the chip, inside the window, and kept there while the window changes.
   useLayoutEffect(() => {
@@ -118,7 +154,7 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? "ab-details" : undefined}
-        aria-label={`${name}, ${kept.text} · ${system}: project details${exportable ? " and Export" : ""}`}
+        aria-label={`${name}, ${kept.text} · ${system}: project details${saveable ? " and Save a copy" : exportable ? " and Export" : ""}`}
         onClick={() => (open ? close(false) : show())}
         onKeyDown={(e) => {
           if (e.key === "Escape" && open) {
@@ -209,7 +245,25 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
                 Rename…
               </button>
             )}
-            {exportable && (
+            {saveable && (
+              <button
+                type="button"
+                className="ab-pop__item"
+                aria-label="Save a copy…"
+                aria-describedby="ab-details-save-hint"
+                onClick={() => {
+                  close(false);
+                  setSaving(true);
+                }}
+                data-testid="project-export"
+              >
+                Save a copy…
+                <span className="ab-pop__hint" id="ab-details-save-hint">
+                  {SAVE_HINT}
+                </span>
+              </button>
+            )}
+            {exportable && agent && (
               <button
                 type="button"
                 className="ab-pop__item"
@@ -224,11 +278,38 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
                 <span className="ab-pop__hint">A portable file; compositions and approvals stay on this device</span>
               </button>
             )}
+            {record && (
+              <button
+                type="button"
+                className="ab-pop__item"
+                aria-label={ARRIVED.chipItem}
+                aria-describedby="ab-details-arrived-hint"
+                onClick={() => {
+                  close(false);
+                  setReport(record);
+                }}
+                data-testid="project-what-arrived"
+              >
+                {ARRIVED.chipItem}
+                <span className="ab-pop__hint" id="ab-details-arrived-hint">
+                  {ARRIVED.chipHint(restoreDate(record.at))}
+                </span>
+              </button>
+            )}
             <button type="button" className="ab-pop__item" onClick={() => (close(false), onProjects())} data-testid="project-all">
               All projects
             </button>
           </div>
         </div>
+      )}
+      {saving && projectId && (
+        <SaveCopyDialog projectId={projectId} name={name} onClose={() => setSaving(false)} onSaved={setSaid} returnTo={() => chip.current} />
+      )}
+      {report && <WhatArrivedDialog record={report} label={labelOf(report)} onClose={() => setReport(null)} returnTo={() => chip.current} />}
+      {said && (
+        <p className="ab-saved" role="status" data-testid="save-confirmation">
+          {said}
+        </p>
       )}
     </>
   );
@@ -260,5 +341,6 @@ export const CHIP_CSS = `
 .ab-pop__btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg-body); font: inherit; cursor: pointer; }
 .ab-pop__btn--primary { background: var(--green); border-color: var(--green); color: var(--on-accent, #10120c); font-weight: 600; }
 .ab-pop :focus-visible { outline: 2px solid var(--green-bright); outline-offset: -2px; }
-@media (forced-colors: active) { .ab-pop { border-color: CanvasText; } }
+.ab-saved { position: fixed; z-index: 57; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: calc(100vw - 32px); box-sizing: border-box; margin: 0; padding: 10px 14px; background: var(--bg-1); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-menu, 0 8px 24px rgba(0,0,0,.35)); font-family: var(--sans); font-size: 14px; pointer-events: none; overflow-wrap: anywhere; }
+@media (forced-colors: active) { .ab-pop, .ab-saved { border-color: CanvasText; } }
 `;

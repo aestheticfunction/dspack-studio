@@ -23,6 +23,8 @@ export function Modal({
   children,
   testId,
   wide,
+  focusTitle,
+  returnTo,
 }: {
   title: string;
   description?: ReactNode;
@@ -32,18 +34,27 @@ export function Modal({
   children: ReactNode;
   testId?: string;
   wide?: boolean;
+  /**
+   * A6.3b (A6.3-ARCHITECTURE.md 11.4): focus starts on the title, made focusable, so a dialog taller than a narrow
+   * screen opens at its beginning and the first Tab reaches its first control.
+   */
+  focusTitle?: boolean;
+  /** A6.3b: where focus goes when what opened the dialog is no longer on the page (the chip, when its popover closed). */
+  returnTo?: () => HTMLElement | null;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const id = useId();
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     const d = ref.current;
     if (d && !d.open) d.showModal();
-    (initial?.current ?? d?.querySelector<HTMLElement>("input, button, select, textarea"))?.focus();
+    (initial?.current ?? (focusTitle ? heading.current : null) ?? d?.querySelector<HTMLElement>("input, button, select, textarea"))?.focus();
     return () => {
       if (d?.open) d.close();
-      // Focus goes back to what opened the dialog, if it is still on the page; otherwise the caller moves it.
-      if (opener?.isConnected) opener.focus();
+      // Focus goes back to what opened the dialog, if it is still on the page; otherwise to `returnTo`, or the caller moves it.
+      if (opener?.isConnected && opener !== document.body) opener.focus();
+      else returnTo?.()?.focus();
     };
   }, []);
   return (
@@ -58,7 +69,7 @@ export function Modal({
       }}
       data-testid={testId}
     >
-      <h2 className="sh-dialog__title" id={`${id}-t`}>
+      <h2 className="sh-dialog__title" id={`${id}-t`} ref={heading} tabIndex={focusTitle ? -1 : undefined}>
         {title}
       </h2>
       {description && (
@@ -223,6 +234,8 @@ export const SHELL_CSS = `
 .sh-dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 22px 24px; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-menu, 0 16px 48px rgba(0,0,0,.45)); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
 .sh-dialog--wide { width: min(640px, calc(100vw - 32px)); }
 .sh-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.sh-dialog__title:focus { outline: none; }
+.sh-dialog__title:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
 .sh-dialog__title { margin: 0 0 6px; font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--fg); text-transform: none; letter-spacing: 0; }
 .sh-dialog__text { margin: 0 0 16px; color: var(--fg-body); }
 .sh-dialog__actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 20px; }
