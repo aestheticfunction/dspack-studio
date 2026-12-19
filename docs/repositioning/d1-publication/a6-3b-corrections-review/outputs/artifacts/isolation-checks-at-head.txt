@@ -1,0 +1,11 @@
+== check-default-artifact
+check-default-artifact: 30 files clean of 135 markers
+== check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+== check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== marker list: lines added since 6c9f2fe
+--- a/apps/composer/scripts/check-default-artifact.mjs
++++ b/apps/composer/scripts/check-default-artifact.mjs
++  // A6.3b correction F-3 (A6.3b.md section 22): what an unexpected restore failure says (its ASCII part).
++  "The restore stopped because of a problem Composer didn",

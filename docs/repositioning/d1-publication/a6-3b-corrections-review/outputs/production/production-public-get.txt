@@ -1,0 +1,20 @@
+Public GET requests to production, 2026-12-19T12:54Z
+GET / -> 200 (7891 bytes)
+GET /api/authority -> 404 (52 bytes)
+GET /api/authority/health -> 404 (52 bytes)
+GET /api/models -> 200 (24 bytes)
+   body: {"models":["scripted"]}
+
+index references 9 static files; fetched 10 files in all
+  save-copy-dialog                                           files containing it: 0
+  save-blocked-alert                                         files containing it: 0
+  what-arrived                                               files containing it: 0
+  restore-rows                                               files containing it: 0
+  composer.experimental.restore.                             files containing it: 0
+  composer.experimental.workspace.                           files containing it: 0
+  Save a copy                                                files containing it: 0
+  Restore a copy                                             files containing it: 0
+  Finish restoring                                           files containing it: 0
+  -screens-and-journeys                                      files containing it: 0
+  The restore stopped because of a problem Composer didn     files containing it: 0
+  expected-missing                                           files containing it: 0

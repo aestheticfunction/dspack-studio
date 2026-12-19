@@ -1,0 +1,88 @@
+A2UI 0.9.1 | A | record lost | Save a copy from the card: state=blocked; Save button present=false; alert role=alert; focus on open=H2
+A2UI 0.9.1 | A | record lost | dialog text: Save a copy of “Pilot copy” A file you can keep, or open in another browser. Restoring it makes a new project; it never changes this one. This project cannot be saved yet The record of which compositions came from blocks could not be read on this device. Nothing was downloaded. A copy that left this out would be missing work you made, so Composer does not make one. Everything in this project stays as it is on this device. Save screens and journeys only This file will have no compositions at all, not only the one above. It is what Export gave before. Technical details Cancel Save screens and journeys only
+A2UI 0.9.1 | A | record lost | Tab order inside the dialog: SUMMARY > save-cancel > save-fallback-confirm > BODY > SUMMARY > save-cancel > save-fallback-confirm > BODY
+A2UI 0.9.1 | A | record lost | technical details: Technical details Stopped by promotions-unreadable: expected-missing Records read versions, drafts, promotions, conversions Fallback file pilot-copy-screens-and-journeys.composerproject.json, 535 KB
+A2UI 0.9.1 | A | record lost | at 320 pixels: no horizontal overflow=true; fallback button visible=true
+A2UI 0.9.1 | A | fallback downloaded | file name=pilot-copy-screens-and-journeys.composerproject.json; top-level keys=composerProjectExport,exportedAt,name,description,previewRegistry,contract,profile,flows; mentions "records-table"=false; mentions promotedFrom=false
+A2UI 0.9.1 | A | fallback downloaded | CONFIRMATION WORDING on Projects: status line="Saved a copy of “Pilot copy”." (busy=false); focus=project-menu-4a5a7742-33a3-4077-94ec-d4aa819ff07c
+A2UI 0.9.1 | A | record lost | Save a copy from the chip: blocked=true
+A2UI 0.9.1 | A | fallback downloaded | CONFIRMATION WORDING inside the project: "Saved a copy of “Pilot copy”."
+A2UI 0.9.1 | A | fallback restored | What arrived: What arrived in “Pilot copy” This project was made from a copy. The copy was not changed, and no other project was. Arrived 15 screens 1 journey Technical details Close
+A2UI 0.9.1 | A | fallback restored | list entry source={"kind":"imported"}; workspace keys=composer.project.flows.<id>, composer.project.vocab.<id>, ws:project.<id>.conversions, ws:project.<id>.drafts, ws:project.<id>.promotions, ws:project.<id>.restore, ws:project.<id>.versions
+A2UI 0.9.1 | A | record put back | Save a copy: ready=true; "Before you save" shown=false
+A2UI 0.9.1 | A | record lost | Save a copy from the card: state=blocked; Save button present=false; alert role=alert; focus on open=H2
+A2UI 0.9.1 | A | record lost | dialog text: Save a copy of “Pilot copy” A file you can keep, or open in another browser. Restoring it makes a new project; it never changes this one. This project cannot be saved yet The record of which compositions came from blocks could not be read on this device. Nothing was downloaded. A copy that left this out would be missing work you made, so Composer does not make one. Everything in this project stays as it is on this device. Save screens and journeys only This file will have no compositions at all, not only the one above. It is what Export gave before. Technical details Cancel Save screens and journeys only
+A2UI 0.9.1 | A | record lost | Tab order inside the dialog: SUMMARY > save-cancel > save-fallback-confirm > BODY > SUMMARY > save-cancel > save-fallback-confirm > BODY
+A2UI 0.9.1 | A | record lost | technical details: Technical details Stopped by promotions-unreadable: expected-missing Records read versions, drafts, promotions, conversions Fallback file pilot-copy-screens-and-journeys.composerproject.json, 535 KB
+A2UI 0.9.1 | A | record lost | at 320 pixels: no horizontal overflow=true; fallback button visible=true
+A2UI 0.9.1 | A | fallback downloaded | file name=pilot-copy-screens-and-journeys.composerproject.json; top-level keys=composerProjectExport,exportedAt,name,description,previewRegistry,contract,profile,flows; mentions "records-table"=false; mentions promotedFrom=false
+A2UI 0.9.1 | A | fallback downloaded | CONFIRMATION WORDING on Projects: status line="Saved a copy of “Pilot copy”." (busy=false); focus=project-menu-ff86e457-78a8-4b56-9a38-2a83bd2d9eb4
+A2UI 0.9.1 | A | record lost while the dialog was ready | downloads after pressing Save=0; dialog now: blocked=true; says it changed=This project changed in another tab. This is the copy as it is now.
+A2UI 0.9.1 | A | record put back | the saved copy's "records-table" carries promotedFrom=true
+A2UI 0.9.1 | A | page errors during the test: none
+A2UI 0.9.1 | A | record lost | Save a copy from the chip: blocked=true
+A2UI 0.9.1 | A | fallback downloaded | CONFIRMATION WORDING inside the project: "Saved a copy of “Pilot copy”."
+A2UI 0.9.1 | A | fallback restored | What arrived: What arrived in “Pilot copy” This project was made from a copy. The copy was not changed, and no other project was. Arrived 15 screens 1 journey Technical details Close
+A2UI 0.9.1 | A | fallback restored | list entry source={"kind":"imported"}; workspace keys=composer.project.flows.<id>, composer.project.vocab.<id>, ws:project.<id>.conversions, ws:project.<id>.drafts, ws:project.<id>.promotions, ws:project.<id>.restore, ws:project.<id>.versions
+A2UI 0.9.1 | A | record put back | Save a copy: ready=true; "Before you save" shown=false
+A2UI 0.9.1 | A | record lost while the dialog was ready | downloads after pressing Save=0; dialog now: blocked=true; says it changed=This project changed in another tab. This is the copy as it is now.
+A2UI 0.9.1 | A | record put back | the saved copy's "records-table" carries promotedFrom=true
+A2UI 0.9.1 | A | page errors during the test: none
+A2UI 0.9.1 | B | digest | alert="The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected." | next="Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." | status="" busy=false | rows=[] | Restore a copy usable | focus=import-project | What arrived open=0
+A2UI 0.9.1 | B | digest | storage while the fault is still present: unchanged | listed=false
+A2UI 0.9.1 | B | digest | at 320 pixels: no horizontal overflow=true
+A2UI 0.9.1 | B | digest | after a reload without the fault: rows=[] | alert=null | storage against before the restore: changed composer.projects.v1
+A2UI 0.9.1 | B | digest | the same file chosen again restores: projects listed=2
+A2UI 0.9.1 | B | digest | page errors: none
+A2UI 0.9.1 | B | digest | alert="The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected." | next="Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." | status="" busy=false | rows=[] | Restore a copy usable | focus=import-project | What arrived open=0
+A2UI 0.9.1 | B | digest | storage while the fault is still present: unchanged | listed=false
+A2UI 0.9.1 | B | digest | at 320 pixels: no horizontal overflow=true
+A2UI 0.9.1 | B | digest | after a reload without the fault: rows=[] | alert=null | storage against before the restore: changed composer.projects.v1
+A2UI 0.9.1 | B | digest | the same file chosen again restores: projects listed=2
+A2UI 0.9.1 | B | digest | page errors: none
+A2UI 0.9.1 | B | registry-lock | alert="The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected." | next="Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." | status="" busy=false | rows=["restore-row-did-not-finish"] | Restore a copy usable | focus=import-project | What arrived open=0
+A2UI 0.9.1 | B | registry-lock | storage while the fault is still present: added composer.project.flows.<id>; added composer.project.vocab.<id>; added ws:project.<id>.conversions; added ws:project.<id>.drafts; added ws:project.<id>.promotions; added ws:project.<id>.restore; added ws:project.<id>.restoring; added ws:project.<id>.versions | listed=false
+A2UI 0.9.1 | B | registry-lock | after a reload without the fault: rows=["restore-row-did-not-finish"] | alert=null | storage against before the restore: added composer.project.flows.<id>; added composer.project.vocab.<id>; added ws:project.<id>.conversions; added ws:project.<id>.drafts; added ws:project.<id>.promotions; added ws:project.<id>.restore; added ws:project.<id>.restoring; added ws:project.<id>.versions; changed composer.projects.v1
+A2UI 0.9.1 | B | registry-lock | Finish restoring from the row: listed=true
+A2UI 0.9.1 | B | registry-lock | page errors: none
+A2UI 0.9.1 | B | registry-lock | alert="The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected." | next="Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." | status="" busy=false | rows=["restore-row-did-not-finish"] | Restore a copy usable | focus=import-project | What arrived open=0
+A2UI 0.9.1 | B | registry-lock | storage while the fault is still present: added composer.project.flows.<id>; added composer.project.vocab.<id>; added ws:project.<id>.conversions; added ws:project.<id>.drafts; added ws:project.<id>.promotions; added ws:project.<id>.restore; added ws:project.<id>.restoring; added ws:project.<id>.versions | listed=false
+A2UI 0.9.1 | B | registry-lock | after a reload without the fault: rows=["restore-row-did-not-finish"] | alert=null | storage against before the restore: added composer.project.flows.<id>; added composer.project.vocab.<id>; added ws:project.<id>.conversions; added ws:project.<id>.drafts; added ws:project.<id>.promotions; added ws:project.<id>.restore; added ws:project.<id>.restoring; added ws:project.<id>.versions; changed composer.projects.v1
+A2UI 0.9.1 | B | registry-lock | Finish restoring from the row: listed=true
+A2UI 0.9.1 | B | registry-lock | page errors: none
+A2UI 0.9.1 | B | restore-lock | alert="The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected." | next="Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." | status="" busy=false | rows=[] | Restore a copy usable | focus=import-project | What arrived open=0
+A2UI 0.9.1 | B | restore-lock | storage while the fault is still present: unchanged | listed=false
+A2UI 0.9.1 | B | restore-lock | after a reload without the fault: rows=[] | alert=null | storage against before the restore: changed composer.projects.v1
+A2UI 0.9.1 | B | restore-lock | the same file chosen again restores: projects listed=2
+A2UI 0.9.1 | B | restore-lock | page errors: none
+A2UI 0.9.1 | B | restore-lock | alert="The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected." | next="Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." | status="" busy=false | rows=[] | Restore a copy usable | focus=import-project | What arrived open=0
+A2UI 0.9.1 | B | restore-lock | storage while the fault is still present: unchanged | listed=false
+A2UI 0.9.1 | B | restore-lock | after a reload without the fault: rows=[] | alert=null | storage against before the restore: changed composer.projects.v1
+A2UI 0.9.1 | B | restore-lock | the same file chosen again restores: projects listed=2
+A2UI 0.9.1 | B | restore-lock | page errors: none
+A2UI 0.9.1 | C | Finish restoring | digest | 3 s after the press: status="Restoring “Pilot copy”…" busy=true | alert=null | rows=["restore-row-did-not-finish"] | Restore a copy usable | Finish restoring enabled=true | focus=BODY | What arrived open=0
+A2UI 0.9.1 | C | Finish restoring | digest | storage changed by the press: nothing | listed=false | page errors: TypeError: injected: digest
+A2UI 0.9.1 | C | Finish restoring | digest | 3 s after the press: status="Restoring “Pilot copy”…" busy=true | alert=null | rows=["restore-row-did-not-finish"] | Restore a copy usable | Finish restoring enabled=true | focus=BODY | What arrived open=0
+A2UI 0.9.1 | C | Finish restoring | digest | storage changed by the press: nothing | listed=false | page errors: TypeError: injected: digest
+A2UI 0.9.1 | C | Finish restoring | digest | 15 s after the press: status="Restoring “Pilot copy”…" busy=true
+A2UI 0.9.1 | C | Finish restoring | digest | pressed again without the fault, no reload: listed=true; every copied key as it was=false
+A2UI 0.9.1 | C | Finish restoring | digest | 15 s after the press: status="Restoring “Pilot copy”…" busy=true
+A2UI 0.9.1 | C | Finish restoring | digest | pressed again without the fault, no reload: listed=true; every copied key as it was=false
+A2UI 0.9.1 | C | Finish restoring | registry-lock | 3 s after the press: status="Restoring “Pilot copy”…" busy=true | alert=null | rows=["restore-row-did-not-finish"] | Restore a copy usable | Finish restoring enabled=true | focus=BODY | What arrived open=0
+A2UI 0.9.1 | C | Finish restoring | registry-lock | storage changed by the press: nothing | listed=false | page errors: TypeError: injected: registry-lock
+A2UI 0.9.1 | C | Finish restoring | registry-lock | 3 s after the press: status="Restoring “Pilot copy”…" busy=true | alert=null | rows=["restore-row-did-not-finish"] | Restore a copy usable | Finish restoring enabled=true | focus=BODY | What arrived open=0
+A2UI 0.9.1 | C | Finish restoring | registry-lock | storage changed by the press: nothing | listed=false | page errors: TypeError: injected: registry-lock
+A2UI 0.9.1 | C | Finish restoring | registry-lock | 15 s after the press: status="Restoring “Pilot copy”…" busy=true
+A2UI 0.9.1 | C | Finish restoring | registry-lock | pressed again without the fault, no reload: listed=true; every copied key as it was=false
+A2UI 0.9.1 | C | Finish restoring | registry-lock | 15 s after the press: status="Restoring “Pilot copy”…" busy=true
+A2UI 0.9.1 | C | Finish restoring | registry-lock | pressed again without the fault, no reload: listed=true; every copied key as it was=false
+A2UI 0.9.1 | C | Finish restoring | restore-lock | 3 s after the press: status="Restoring “Pilot copy”…" busy=true | alert=null | rows=["restore-row-did-not-finish"] | Restore a copy usable | Finish restoring enabled=true | focus=restore-finish-fa885f72-da66-47d6-960f-83aa06a74266 | What arrived open=0
+A2UI 0.9.1 | C | Finish restoring | restore-lock | storage changed by the press: nothing | listed=false | page errors: TypeError: injected: restore-lock
+A2UI 0.9.1 | C | Finish restoring | restore-lock | 3 s after the press: status="Restoring “Pilot copy”…" busy=true | alert=null | rows=["restore-row-did-not-finish"] | Restore a copy usable | Finish restoring enabled=true | focus=restore-finish-f7966db7-8392-4676-a847-747d51a379b3 | What arrived open=0
+A2UI 0.9.1 | C | Finish restoring | restore-lock | storage changed by the press: nothing | listed=false | page errors: TypeError: injected: restore-lock
+A2UI 0.9.1 | C | Finish restoring | restore-lock | 15 s after the press: status="Restoring “Pilot copy”…" busy=true
+A2UI 0.9.1 | C | Finish restoring | restore-lock | pressed again without the fault, no reload: listed=true; every copied key as it was=false
+A2UI 0.9.1 | C | Finish restoring | restore-lock | 15 s after the press: status="Restoring “Pilot copy”…" busy=true
+A2UI 0.9.1 | C | Finish restoring | restore-lock | pressed again without the fault, no reload: listed=true; every copied key as it was=false
+A2UI 0.9.1 | C | Remove what was copied | the confirmation: (dialog text not read)
+A2UI 0.9.1 | C | Remove what was copied | the confirmation: (dialog text not read)
