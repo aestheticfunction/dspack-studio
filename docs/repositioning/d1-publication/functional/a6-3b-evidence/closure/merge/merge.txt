@@ -1,0 +1,15 @@
+merged at 2026-12-19T14:29:28Z (merge call pinned with sha=14d14c3293a0840213657921256ab9eaf4e8df95, merge_method=merge)
+origin/main: c899d6f01413b13849b7f3bf026018955d73060c
+commit c899d6f01413b13849b7f3bf026018955d73060c
+parents e2ecfde444dac1baed658836c1b78b8d59c0d600 14d14c3293a0840213657921256ab9eaf4e8df95
+committer GitHub 2026-12-19T09:29:27-05:00
+
+Merge pull request #196: A6.3b persistence, recovery and Save/Restore (F-1 to F-3 corrected)
+
+Accepted by the final independent review 5a90040 (after the targeted revisions of 756311c); merged at the accepted head 14d14c3.
+tree of merge: 1497617c152633d9cdd676576b2c7d9a2acb94a7
+tree of accepted head: 1497617c152633d9cdd676576b2c7d9a2acb94a7
+git diff 14d14c3293a0840213657921256ab9eaf4e8df95..merge: 0 lines
+first parent is the expected base e2ecfde: yes
+second parent is the accepted head: yes
+PR state closed merged true merge_commit c899d6f01413b13849b7f3bf026018955d73060c merged_at 2026-12-19T14:29:28Z draft false

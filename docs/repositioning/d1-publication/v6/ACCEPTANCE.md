@@ -1201,3 +1201,70 @@ its tree (`89ed0aa4`) equals the accepted head's.
 **Next: A6.3b,** which requires a focused reconciliation of the owner's qualifications and then its own implementation
 authorization. Nothing in it has started. No experimental activation, hosted AI, authority provisioning, package
 publication or paid inference.
+
+## 27. A6.3b accepted, integrated and closed
+
+After A6.3a's closure, the owner authorized A6.3b strictly within the accepted architecture and decisions: persistence,
+recovery and the Save and Restore experience, in the experimental workspace
+([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 15; [../functional/A6.3b.md](../functional/A6.3b.md)).
+
+Its independent review (`756311c`) returned TARGETED REVISIONS REQUIRED: F-1 (Save a copy did not apply RD-5's
+fail-closed rule) material, F-2 (no test pinned the saver's notes before the download) and F-3 (a restore that threw left
+a busy status and no alert) not material. The owner authorized F-1 to F-3 only, accepted N7's synchronization correction
+and the one-showing recovery visibility limitation for Pilot, and deferred O-1 to O-7 (A6-DECISIONS.md, section 16). The
+targeted independent review (`5a90040`, ACCEPT) accepted the corrections, and with them A6.3b.
+
+**Before merging**, #196 met every condition:
+- it was still at the accepted head `14d14c3293a0840213657921256ab9eaf4e8df95`, with its base `main` at `e2ecfde`;
+- it was mergeable and clean, with no reviews or review threads;
+- run 50453912394 at the accepted head, the first after `58888a5` (the last commit that changes code or tests), passed
+  on attempt 1 with protocol P0 "baseline unchanged"; of its five runs, the one failure (`a51cdd4`, N7) was investigated
+  and corrected before the review;
+- nothing outside `docs/` changed after `58888a5`;
+- the final review's 66 files and 65 checksums verify, the first review is byte-identical to `756311c` (70 files,
+  69 checksums), and every earlier review and the governing records are unchanged;
+- production served `7907a785`.
+
+**The merge.** aestheticfunction/dspack-studio#196 was marked ready and merged by merge commit
+`c899d6f01413b13849b7f3bf026018955d73060c`, pinned to the accepted head. Its parents are `e2ecfde` and `14d14c3`, and
+its tree (`1497617c`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a6-3b-evidence/closure/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 50499066120, attempt 1) | **Passed on its first attempt, every step.** Units: Composer 2,300, composer-core 1,104, authority 421 (3 skipped), block-bench 305. Typecheck passed; the prepared gates match their lock; the independent agent 190 of 190; S3 interop 4 of 4. Browser suites: web 109 (4 skipped), smoke and product 131, agent mode 90, experimental 1,077 (5 skipped), local-only 69, against the real agent 10; none failed or flaky. Default artifact clean of 135 markers; experimental and local-only isolation hold. Strip 1.00; Overview 1.65, inside the watch range. `protocol-p0` "baseline unchanged", the S3 validators passing; `production-hosted-ai-off` ran on `main` (20 rounds) and passed; Workers Builds passed. Nothing rerun |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `c5ba85c6`, and deployment `48470200` serves it at 100%, with bindings and settings identical to `7907a785`'s |
+| Default artifact | **Unchanged in content.** 26 of production's 29 served files are byte-identical to what `7907a785` served; the three pages equal the merged build's apart from build-dependent values and the edge's analytics beacon. Clean of all 135 markers; no A6.3b marker, experimental workspace, A5 or local-runner string in anything production serves |
+| A6.3b in production | **Not present and not exercised.** It is experimental only; its acceptance rests on the independent reviews, the tests, the negative controls, the regression evidence and artifact isolation |
+| Production smoke | 31 of 32, the one failure environmental: the proxy refuses Cloudflare's analytics beacon, and Chromium's own favicon request answers 404 |
+| Production rendering | 54 of 54 |
+| A6a's default build | A6a's default spec against the live site, 11 of 11 |
+| Hosted AI | Off: `HOSTED_AI` is `off`, `/api/models` offers only `scripted`, and `/api/propose` is refused before any provider call |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+
+**Recorded at the owner's direction:**
+
+1. **A6.3b is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.43) and in
+   A6.3b.md section 23.
+   - Persistence, recovery and the Save and Restore experience are implemented and independently accepted.
+   - They are experimental only, and nothing was activated.
+   - Every increment of A6 is now closed. The next roadmap increment has not begun.
+2. **The final review is preserved unedited** under `../a6-3b-corrections-review/`, with its tree and 65 checksums
+   verified. The earlier reviews remain byte-identical.
+3. **The dispositions:**
+   - F-1 to F-3 are accepted as corrected.
+   - The remaining exception handling in Finish restoring and Remove what was copied (the final review's R-1) is a
+     **required pre-Pilot recovery UX obligation**, separate from the pre-Pilot A reliability checkpoint.
+   - The "Saved a copy" sentence after the screens-and-journeys file (U-1) is a deferred UX refinement.
+   - U-2, T-1 and T-2 are recorded as optional; O-1 to O-7 stay deferred; N7 and the one-showing limitation stay
+     accepted for Pilot.
+4. **Carried, unchanged:**
+   - the pre-Pilot A reliability checkpoint's six items, recorded, not authorized;
+   - L-2, a required, separately authorized pre-Pilot authorization-safety obligation;
+   - every retained A6.1, A6.2, A6.3a and A6.3b finding and limitation; A8's accessibility and real-device obligations,
+     R28 and N29 among them;
+   - the existing performance thresholds and the Overview watch, its excursions recorded.
+
+**Next:** the next roadmap increment requires its own authorization. Nothing in it has started. No experimental
+activation, hosted AI, authority provisioning, package publication or paid inference.

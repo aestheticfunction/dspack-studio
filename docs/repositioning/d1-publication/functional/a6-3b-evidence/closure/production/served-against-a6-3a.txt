@@ -1,0 +1,6 @@
+# Production as served now (c5ba85c6, the merge c899d6f) against A6.3a closure's mirror of 7907a785 (prod-mirror-sha256.txt there)
+files: then 29 ; now 29 ; same paths (build-id directory normalised): True
+byte-identical: 26
+differing: ['404.html', 'index.html', 'index.txt']
+only now: []
+only then: []

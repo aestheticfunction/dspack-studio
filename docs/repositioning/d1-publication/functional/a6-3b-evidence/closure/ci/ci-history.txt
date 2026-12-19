@@ -1,0 +1,18 @@
+# A6.3b: every CI run, candidate to main (each read from its own test log; pr-runs-read.txt holds the raw readings)
+
+CI runs on push to main and on pull requests. #196 was opened at 61bffc9 (2026-12-18T15:24:36Z); commits before it had
+no run, and commits pushed together ran only at the head they were pushed with.
+
+run          attempt head     what the head is                                         result   Composer  experimental              strip   Overview
+50326109859  1       61bffc9  first run after 3b678be (the first round's last code/test)  success  2,277     1,047 passed, 5 skipped   0.9745  1.7630  (above the watch; excursion)
+50326313562  1       087c4b7  the first round's documentation-complete head           success  2,277     1,047 passed, 5 skipped   1.0546  1.6417
+50339373413  1       a51cdd4  documentation only                                       FAILURE  2,277     1,046 passed, 1 failed (N7), 5 skipped; local-only and real-agent steps not run   1.1054  1.5844
+50399262317  1       6c9f2fe  N7's correction 7a14f06 and its record; the first review's candidate  success  2,277  1,047 passed, 5 skipped  1.1255  1.6155
+50453912394  1       14d14c3  the accepted head; first run after 58888a5 (last code/test)  success  2,300     1,077 passed, 5 skipped   1.0790  1.6032
+50499066120  1       c899d6f  main, the merge (push)                                   success  2,300     1,077 passed, 5 skipped   1.0000  1.6498
+
+Every run: protocol-p0 success, "baseline unchanged"; Workers Builds success (previews on the pull request, the
+production upload c5ba85c6 on main). production-hosted-ai-off skipped on the five pull-request runs (it runs only on
+main), success on main (20 rounds). Web 109 (4 skipped), smoke 131, agent mode 90 on every run; local-only 69 and the
+real agent 10 on every run where they ran. No run was repeated. Limits unchanged: strip 1.35; Overview 2.1, watch
+1.40-1.70.

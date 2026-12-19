@@ -545,3 +545,28 @@ accepted decision is rewritten here.
 
 The candidate stops at the **targeted independent acceptance checkpoint**. What was done is in [A6.3b.md](A6.3b.md),
 section 22.
+
+## 17. A6.3b accepted and closed
+
+The product owner accepted the final independent review of the corrections
+([../a6-3b-corrections-review/REVIEW.md](../a6-3b-corrections-review/REVIEW.md), `5a9004038cc8e216b4c0b821eba200ad67ff3a75`,
+ACCEPT) and authorized:
+- the merge of pull request 196 at its exact accepted head `14d14c3293a0840213657921256ab9eaf4e8df95`, following the
+  A6.2 and A6.3a merge and closure procedure;
+- its verification on `main` and in production;
+- A6.3b's documentation-only closure.
+
+A6.3b merged as `c899d6f`; main CI passed on its first attempt; production serves the merge, with the default artifact
+unchanged in content and A6.3b absent. A6.3b is closed ([A6.3b.md](A6.3b.md), section 23). Sections 15 and 16 stand as written: no accepted
+decision is rewritten, and the accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| A6.3b | Implemented and accepted as corrected: persistence, recovery and the Save and Restore experience (A6.3-D1 to D5 and D8 to D14, RD-1 to RD-12), with F-1, F-2 and F-3 (section 16) |
+| **Pre-Pilot recovery UX obligation** | The final review's R-1: an exception inside **Finish restoring** (`act`) or **Remove what was copied** (`confirmRemove`) in `projects-home.tsx` is not presented to the designer (a status line left at "Restoring “…”…" with `aria-busy="true"`, or silence, and focus that can fall to the page body). The data and recovery rules hold in full. Recorded as a **required pre-Pilot recovery UX obligation**, to be corrected under its own authorization before Pilot. It is **separate from the pre-Pilot A reliability checkpoint** and its six items, and separate from L-2. Not implemented |
+| **Deferred UX refinement** | The final review's U-1: after the screens-and-journeys file downloads, the status line and the project's notice say "Saved a copy of “…”.". Recorded as a **deferred UX refinement**; the wording is unchanged. Everything is disclosed before the press (A6.3-D9 and F-2 are met) |
+| Optional findings | The final review's U-2, T-1 and T-2 are recorded as it wrote them; not authorized, not implemented. The first review's **O-1 to O-7** stay deferred (section 16) |
+| Accepted, not revisited | The N7 synchronization correction (`7a14f06`) and the one-showing recovery visibility limitation, accepted for Pilot (section 16) |
+| **L-2** | Unchanged: a **required, separately authorized pre-Pilot authorization-safety obligation** for in-flight reference authorization and resolution. Not implemented; not one of the six reliability items |
+| Carried | The pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; every limitation of sections 12.2 and 14 and of [A6.3b.md](A6.3b.md), section 17; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
+| Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next roadmap increment**, which requires its own authorization |
