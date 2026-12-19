@@ -11,6 +11,8 @@
  * - A6.3-D8: the raw text of every key the copy is made from is snapshotted before and after preparing; if it changed,
  *   the copy is prepared again (at most three times). At download it is compared once more: changed, nothing downloads.
  * - A6.3-D9: a project the saver stops on gets no copy; the separately chosen fallback is exactly today's export.
+ * - RD-5 (correction F-1): the promotions record is read as the gate reads it (`promotionsRead`), so a restored project
+ *   whose record is missing is stopped as for one that cannot be read, never saved as if nothing had been promoted.
  * - What it never reads (A6.2-D5, 9.4): approvals, authorization and withdrawals, check evidence, the authority, sessions,
  *   commitments, preferences, the restore journal, the notice dismissal, any other project's keys and the Sample's.
  */
@@ -20,7 +22,8 @@ import { loadFlows } from "../../app/flows";
 import { buildProjectExport, exportFilename } from "../../app/project-portability";
 import { loadExamplesDelta, loadVocab, mergeExamples, type PreviewRegistry, type ProjectVocab, type StoredProject } from "../../app/projects";
 import { PROJECT_ID, scopedStore } from "../workspace/context";
-import { browserStore, NAMESPACE, readRecord, type KeyValueStore } from "../workspace/storage";
+import { promotionsRead } from "../workspace/runtime";
+import { browserStore, NAMESPACE, readRecord, type KeyValueStore, type ReadResult, type StoredPromotions } from "../workspace/storage";
 import { HASH_FORM, REFERENCE_IDS, type PackagedReferences, type ReferenceId } from "./contract";
 import { packagedReferences } from "./env";
 import { historyForSave, type RestoredHistory } from "./history";
@@ -54,14 +57,22 @@ export interface CopyDetails {
   hashForm: string;
 }
 
+/**
+ * What stopped a save: A6.2's saver's stops, and RD-5's state of a restored project's promotions record, which the saver
+ * is handed as unreadable (correction F-1) and which the technical details name as it is.
+ */
+export type CopyStop = SaveStop | { code: "promotions-unreadable"; status: "expected-missing" };
+
 export type Prepared =
   | { kind: "unavailable"; why: "not-found" | "agent" | "vocabulary" }
   | { kind: "ready"; name: string; text: string; filename: string; bytes: number; counts: CopyCounts; qualifications: SaveQualification[]; notes: SaveNote[]; details: CopyDetails | null; names: Record<string, string>; inputs: string }
-  | { kind: "blocked"; name: string; stops: SaveStop[]; names: Record<string, string>; fallback: { text: string; filename: string; bytes: number }; inputs: string }
+  | { kind: "blocked"; name: string; stops: CopyStop[]; names: Record<string, string>; fallback: { text: string; filename: string; bytes: number }; inputs: string }
   | { kind: "unsettled"; name: string };
 
 const REGISTRY = "composer.projects.v1";
 const ATTEMPTS = 3;
+/** RD-5's missing record, as the saver is handed it: one it cannot read (its status is replaced in the stop it causes). */
+const EXPECTED_MISSING: ReadResult<StoredPromotions> = { status: "unavailable", value: { promoted: [] } };
 
 const read = (base: Base, key: string): string => {
   try {
@@ -150,11 +161,20 @@ async function prepareOnce(id: string, deps: SaveDeps): Promise<Exclude<Prepared
     restoreRecord.status === "missing" ? null : restoreRecord.status === "ok" ? (restoreRecord.value.base ? { file: restoreRecord.value.base.file, previous: restoreRecord.value.base.previous, incomplete: restoreRecord.value.base.incomplete } : null) : "unreadable";
   const packaged = deps.packaged[reference];
   const history = historyForSave(packaged.baseSha256, restored);
-  const records = { versions: readRecord("versions", store), drafts: readRecord("drafts", store), promotions: readRecord("promotions", store), conversions: readRecord("conversions", store) };
+  // A6.3b correction F-1 (RD-5 reaches Save a copy): the promotions record as the gate and its writers read it. For a
+  // project a restore made, a missing record is not a genuine absence; the saver is handed it as a record that cannot be
+  // read, so A6.2's own stop and the dialog's blocked state apply, with the screens-and-journeys file the separate choice
+  // (A6.3-D9). Every other project, and every other record, reads exactly as before.
+  const expectedMissing = promotionsRead(store).status === "expected-missing";
+  const records = { versions: readRecord("versions", store), drafts: readRecord("drafts", store), promotions: expectedMissing ? EXPECTED_MISSING : readRecord("promotions", store), conversions: readRecord("conversions", store) };
   const names: Record<string, string> = {};
   for (const d of [...records.versions.value.approved, ...records.drafts.value.drafts].sort((a, b) => a.version - b.version)) names[d.id] = d.name;
   const result = await buildCompositionsSection({ reference, baseSha256: packaged.baseSha256, history, read: (kind) => records[kind], packaged: deps.packaged, vocabulary: outer.vocab.contract });
-  if (!result.ok) return { kind: "blocked", name: project.name, stops: result.stops, names, fallback: { text: plainText, filename: fallbackName(project.name), bytes: bytesOf(plainText) }, inputs: "" };
+  if (!result.ok) {
+    // The technical details name the record's real state, so a missing record is told apart from one that does not parse.
+    const stops: CopyStop[] = result.stops.map((s) => (expectedMissing && s.code === "promotions-unreadable" ? { code: "promotions-unreadable", status: "expected-missing" } : s));
+    return { kind: "blocked", name: project.name, stops, names, fallback: { text: plainText, filename: fallbackName(project.name), bytes: bytesOf(plainText) }, inputs: "" };
+  }
   for (const item of result.section.items) names[item.composition] = item.versions.at(-1)?.definition.name ?? names[item.composition] ?? item.composition;
   const text = JSON.stringify({ ...file, compositions: result.section }, null, 2);
   return {

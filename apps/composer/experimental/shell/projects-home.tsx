@@ -154,7 +154,18 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     setRestoring(true);
     setStatus({ text: RESTORE.reading, busy: true });
     try {
-      const outcome = await restoreCopy(text, d, (name) => setStatus({ text: RESTORE.progress(name), busy: true }));
+      let outcome: Awaited<ReturnType<typeof restoreCopy>>;
+      try {
+        outcome = await restoreCopy(text, d, (name) => setStatus({ text: RESTORE.progress(name), busy: true }));
+      } catch {
+        // Correction F-3: a restore that stopped on something no outcome names. Nothing is removed here and no recovery
+        // action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3), as on any
+        // showing, so what reached "staged" is kept and offered, and only what never did is removed, inside its lock.
+        setStatus(null);
+        setFailure(RESTORE.unexpected);
+        await sweep(true).catch(() => []);
+        return;
+      }
       if (outcome.kind === "restored") return opened(outcome.id, RESTORE.restored(outcome.name));
       const said = restoreSentence(outcome);
       if (outcome.kind === "refused-file" || outcome.kind === "not-restored") {

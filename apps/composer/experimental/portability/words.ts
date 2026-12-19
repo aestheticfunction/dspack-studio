@@ -15,6 +15,7 @@ import type { RestoreRecord } from "../workspace/storage";
 import type { Refusal } from "./contract";
 import type { FinishOutcome, RecoveryRow, RemoveOutcome, RestoreOutcome } from "./restore";
 import type { SaveNote, SaveQualification, SaveStop } from "./save";
+import type { CopyStop } from "./save-copy";
 
 /** Composition id to the name the designer gave it. */
 export type Names = Readonly<Record<string, string>>;
@@ -94,7 +95,8 @@ const STOPS: { [C in SaveStop["code"]]: (s: Extract<SaveStop, { code: C }>, name
   "promotion-unrepresentable": (s, names) => `The record that ${nameOf(s.composition, names)} came from a block holds a value that a copy cannot write down exactly.`,
   "self-check": () => "This build could not read back the copy it prepared, so it did not offer it.",
 };
-export const stopSentence = (s: SaveStop, names: Names): string => (STOPS[s.code] as (s: SaveStop, n: Names) => string)(s, names);
+/** A saver stop, or RD-5's missing record (correction F-1), which says what an unreadable promotions record says (P-5). */
+export const stopSentence = (s: CopyStop, names: Names): string => (STOPS[s.code] as (s: CopyStop, n: Names) => string)(s, names);
 
 /* ------------------------------------------------------------------ Refusals (what did not arrive) */
 
@@ -177,6 +179,11 @@ export const RESTORE = {
   keep: "Keep it",
   noLocksRow: `${NO_LOCKS}, so Composer cannot finish it or remove it here. Nothing has been removed.`,
   removeUnnamedConfirm: "Remove what this restore copied? The file you chose is not affected.",
+  /**
+   * Correction F-3: a restore that stopped on something no outcome names. What it wrote is not known here, so this says
+   * only what is true in every case; the rows and the list shown after it say what there is.
+   */
+  unexpected: { text: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.", next: "Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." },
 } as const;
 
 function notRestored(name: string, reason: Extract<RestoreOutcome, { kind: "not-restored" }>["reason"], leftover: boolean): { text: string; next: string | null } {
