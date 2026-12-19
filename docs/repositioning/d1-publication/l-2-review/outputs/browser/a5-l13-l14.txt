@@ -1,0 +1,63 @@
+== A5's L13 and L14 as accepted (59ccf00's spec, unchanged), against the head's artifact
+playwright exit 1
+totals: composer-experimental: unexpected 2; composer-experimental-a2ui-1.0: unexpected 2
+stats: {'startTime': '2026-12-19T21:32:25.420Z', 'duration': 59306.346000000005, 'expected': 0, 'skipped': 0, 'unexpected': 4, 'flaky': 0}
+  [composer-experimental] failed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+        Error: expect(received).toBeGreaterThanOrEqual(expected)
+  [composer-experimental] failed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+        Error: expect(received).toBeGreaterThanOrEqual(expected)
+  [composer-experimental-a2ui-1.0] failed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+        Error: expect(received).toBeGreaterThanOrEqual(expected)
+  [composer-experimental-a2ui-1.0] failed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+        Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+== the same, against the base's artifact
+playwright exit 0
+totals: composer-experimental: expected 2; composer-experimental-a2ui-1.0: expected 2
+stats: {'startTime': '2026-12-19T21:33:25.458Z', 'duration': 36924.958, 'expected': 4, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+  [composer-experimental] passed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+  [composer-experimental] passed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+  [composer-experimental-a2ui-1.0] passed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+  [composer-experimental-a2ui-1.0] passed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+
+== the adapted L13 and L14 (the head's spec), against the base's artifact
+playwright exit 0
+totals: composer-experimental: expected 2; composer-experimental-a2ui-1.0: expected 2
+stats: {'startTime': '2026-12-19T21:34:03.093Z', 'duration': 40617.193, 'expected': 4, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+  [composer-experimental] passed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+  [composer-experimental] passed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+  [composer-experimental-a2ui-1.0] passed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+  [composer-experimental-a2ui-1.0] passed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+
+== the head's whole composer-a5-lifecycle.spec.ts, against the head's artifact
+playwright exit 0
+totals: composer-experimental: expected 14; composer-experimental-a2ui-1.0: expected 14
+stats: {'startTime': '2026-12-19T21:34:44.302Z', 'duration': 142798.781, 'expected': 28, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+  [composer-experimental] passed   L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay
+  [composer-experimental] passed   L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved
+  [composer-experimental] passed   L11 (O1): resizing the window while the simulation is open asks the authority nothing
+  [composer-experimental] passed   L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface sti
+  [composer-experimental] passed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+  [composer-experimental] passed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+  [composer-experimental] passed   L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button 
+  [composer-experimental] passed   L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason
+  [composer-experimental] passed   L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can
+  [composer-experimental] passed   L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again r
+  [composer-experimental] passed   L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once
+  [composer-experimental] passed   L7 (case 12, case 13): leaving while a showing is pending, then switching A2UI version: nothing earlier is del
+  [composer-experimental] passed   L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press
+  [composer-experimental] passed   L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, 
+  [composer-experimental-a2ui-1.0] passed   L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay
+  [composer-experimental-a2ui-1.0] passed   L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved
+  [composer-experimental-a2ui-1.0] passed   L11 (O1): resizing the window while the simulation is open asks the authority nothing
+  [composer-experimental-a2ui-1.0] passed   L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface sti
+  [composer-experimental-a2ui-1.0] passed   L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it ch
+  [composer-experimental-a2ui-1.0] passed   L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays 
+  [composer-experimental-a2ui-1.0] passed   L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button 
+  [composer-experimental-a2ui-1.0] passed   L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason
+  [composer-experimental-a2ui-1.0] passed   L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can
+  [composer-experimental-a2ui-1.0] passed   L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again r
+  [composer-experimental-a2ui-1.0] passed   L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once
+  [composer-experimental-a2ui-1.0] passed   L7 (case 12, case 13): leaving while a showing is pending, then switching A2UI version: nothing earlier is del
+  [composer-experimental-a2ui-1.0] passed   L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press
+  [composer-experimental-a2ui-1.0] passed   L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, 

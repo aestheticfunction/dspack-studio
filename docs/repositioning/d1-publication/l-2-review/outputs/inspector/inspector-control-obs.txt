@@ -1,0 +1,3 @@
+[Reviewer's note, added when this file was published] probes/zz-review-inspector.spec.ts, second test (the control).
+
+CONTROL | restored context held: generation 0, withdrawn 0, approvals 4 [hotel-results@4:1.0 hotel-results@3:1.0 hotel-results@1:1.0 hotel-search@2:1.0] | after the record was deleted: EMPTY store (no record) | at the gate: generation 0, withdrawn 0, approvals 0 [] | data-eligible false | the gate's whole text: Simulated agents on this device: Not eligible for agents. A person has not approved it for A2UI 1.0. Passing checks at 1.0 does not approve it. Each A2UI version is approved separately. v1 is approved in the sample for A2UI 0.9.1; that approval does not carry over. Approve v1 for A2UI 1.0… Technical details

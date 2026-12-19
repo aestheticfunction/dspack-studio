@@ -1,0 +1,20 @@
+// L-2 review only (not part of any suite). The repository's own experimental Playwright configuration, unchanged but
+// for: this container's Chromium (the pinned @playwright/test expects a browser build the container does not have),
+// trace off, results outside the repository, and optionally another port, artifact directory, worker count and an
+// extra review spec (REVIEW_PORT, REVIEW_OUT_DIR, REVIEW_WORKERS, REVIEW_EXTRA, REVIEW_RESULTS, REVIEW_JSON).
+import { defineConfig } from "@playwright/test";
+import base from "./playwright.composer-experimental.config";
+
+const PORT = Number(process.env.REVIEW_PORT ?? 3315);
+const OUT = process.env.REVIEW_OUT_DIR ?? "out-experimental";
+const extra = process.env.REVIEW_EXTRA ? process.env.REVIEW_EXTRA.split(",") : [];
+
+export default defineConfig({
+  ...base,
+  workers: process.env.REVIEW_WORKERS ? Number(process.env.REVIEW_WORKERS) : base.workers,
+  outputDir: process.env.REVIEW_RESULTS ?? "/tmp/claude-0/s/893333959377/scratchpad/pw/results",
+  reporter: [["list"], ["json", { outputFile: process.env.REVIEW_JSON ?? "/tmp/claude-0/s/893333959377/scratchpad/pw/last.json" }]],
+  projects: (base.projects ?? []).map((p) => ({ ...p, testMatch: [...(p.testMatch as string[]), ...extra] })),
+  use: { ...base.use, baseURL: `http://localhost:${PORT}`, trace: "off", launchOptions: { executablePath: "/opt/pw-browsers/chromium" } },
+  webServer: [{ command: "node e2e/serve-composer.mjs", port: PORT, reuseExistingServer: false, env: { PORT: String(PORT), COMPOSER_OUT_DIR: OUT } }],
+});

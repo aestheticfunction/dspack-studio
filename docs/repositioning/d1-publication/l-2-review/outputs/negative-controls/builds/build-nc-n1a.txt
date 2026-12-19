@@ -1,0 +1,42 @@
+
+> composer@0.1.0 build:experimental /tmp/claude-0/s/893333959377/scratchpad/build/apps/composer
+> pnpm --filter @dspack-studio/shadcn-renderers --filter @dspack-studio/shadcn-form-renderers build:css && node scripts/demo-assets.mjs && NEXT_PUBLIC_COMPOSER_EXPERIMENTAL=1 COMPOSER_OUT_DIR=out-experimental next build
+
+Scope: 2 of 20 workspace projects
+../../packages/shadcn-renderers build:css$ tailwindcss -i src/styles.css -o dist/shadcn.css --minify
+../../packages/shadcn-renderers build:css: ≈ tailwindcss v4.3.2
+../../packages/shadcn-renderers build:css: Done in 109ms
+../../packages/shadcn-renderers build:css: Done
+../../packages/shadcn-form-renderers build:css$ tailwindcss -i src/styles.css -o dist/shadcn-forms.css --minify
+../../packages/shadcn-form-renderers build:css: ≈ tailwindcss v4.3.2
+../../packages/shadcn-form-renderers build:css: Done in 57ms
+../../packages/shadcn-form-renderers build:css: Done
+[composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+[composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+   ▲ Next.js 15.3.2
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 27.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/3) ...
+ ✓ Exporting (3/3)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.32 kB         104 kB
+└ ○ /_not-found                            984 B         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/306-ea26ab7bed123e72.js       46.7 kB
+  ├ chunks/fa638812-3ce7b9fa6c9c95c6.js  53.2 kB
+  └ other shared chunks (total)          3.02 kB
+
+
+○  (Static)  prerendered as static content
+

@@ -1,0 +1,96 @@
+[Reviewer's note, added when this file was published] The first pass: the candidate's 72 tests and the review probe
+with its first, weaker oracle. The candidate's column stands. The probe's column is superseded by
+unit-mutants-second-pass.txt.
+
+R-M1 resolve does not authorize again after host.show
+    candidate's 72: caught (24 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+R-M2 resolve authorizes again only after looking at the host's answer
+    candidate's 72: caught (4 fail) {'R5': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+R-M3 no confirmation: an eligible evaluation answers ok at once
+    candidate's 72: caught (24 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4}
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+R-M4 the confirmation compares the authority only
+    candidate's 72: caught (12 fail) {'A1a': 8, 'A1b': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+R-M5 the confirmation compares the gate only
+    candidate's 72: caught (12 fail) {'A2': 8, 'A4': 4}
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+R-M6 the authority is compared by generation, not as the whole record
+    candidate's 72: caught (4 fail) {'A4': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+R-M7 the gate's state is taken after the evaluation, not before it
+    candidate's 72: caught (12 fail) {'A1a': 8, 'A1b': 4}
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+R-M8 any difference refuses at once (no second evaluation)
+    candidate's 72: caught (32 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A3a': 4, 'A3b': 4, 'A3c': 4}
+    review probe's 6: caught (1 fail) ['one change elsewhere at every position']
+R-M9 the second evaluation uses the first read, not what holds then
+    candidate's 72: caught (16 fail) {'A2': 8, 'A3a': 4, 'A3b': 4}
+    review probe's 6: caught (1 fail) ['one change elsewhere at every position']
+R-M10 a third evaluation is allowed
+    candidate's 72: caught (4 fail) {'A4': 4}
+    review probe's 6: caught (1 fail) ['two changes in one call of authorizeReference']
+R-M11 a refusal is confirmed: an ineligible answer from a changed read becomes ok on the second evaluation
+    candidate's 72: caught (32 fail) {'A2': 8, 'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+    review probe's 6: caught (4 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference', 'with no change during the call']
+V-01 the confirmation accepts either record being unchanged (&& becomes ||)
+    candidate's 72: caught (24 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4}
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+V-02 the authority is compared by its withdrawals only (approvals and history ignored)
+    candidate's 72: caught (4 fail) {'A4': 4}
+    review probe's 6: caught (2 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve']
+V-03 the gate is compared by whether it is known only (its entries and conflicts ignored)
+    candidate's 72: caught (4 fail) {'A1b': 4}
+    review probe's 6: caught (2 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve']
+V-04 the second evaluation is not confirmed: after one difference, the next eligible evaluation answers ok
+    candidate's 72: caught (4 fail) {'A4': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-05 a second difference answers ok instead of refusing
+    candidate's 72: caught (4 fail) {'A4': 4}
+    review probe's 6: caught (1 fail) ['two changes in one call of authorizeReference']
+V-06 the confirming authority read is made before the evaluation, not after it
+    candidate's 72: NOT CAUGHT (0 fail) {}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-07 the gate is confirmed before the confirming authority read, not after it
+    candidate's 72: NOT CAUGHT (0 fail) {}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-08 resolve authorizes again before host.show, not after it
+    candidate's 72: caught (24 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-09 resolve authorizes again while the host renders (concurrently), not after it
+    candidate's 72: NOT CAUGHT (0 fail) {}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-10 resolve authorizes again only when the host accepted the rendering
+    candidate's 72: caught (4 fail) {'R5': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-11 resolve authorizes again but refuses only when the host refused too
+    candidate's 72: caught (20 fail) {'R1': 8, 'R2': 8, 'S1': 4}
+    review probe's 6: caught (1 fail) ['one blocking change at every position of resolve']
+V-12 resolve's refusal after rendering drops the eligibility reasons
+    candidate's 72: caught (16 fail) {'R1': 8, 'R2': 8}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-13 resolve's refusal after rendering is reported as the host's (code refused)
+    candidate's 72: caught (24 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-14 resolve's refusal after rendering still returns the messages
+    candidate's 72: caught (16 fail) {'R1': 8, 'R2': 8}
+    review probe's 6: caught (1 fail) ['one blocking change at every position of resolve']
+V-15 resolve authorizes another reference again (the definition's hash is not re-checked: unknown and altered pass)
+    candidate's 72: NOT CAUGHT (0 fail) {}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-16 the confirmation is skipped for a version with no block entry (the gate compared only for promoted compositions)
+    candidate's 72: caught (4 fail) {'A1a': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-17 the second evaluation keeps the first evaluation's gate state for its confirmation
+    candidate's 72: caught (4 fail) {'A3c': 4}
+    review probe's 6: caught (1 fail) ['one change elsewhere at every position']
+V-18 an authority read that throws at the confirmation is taken as no change
+    candidate's 72: NOT CAUGHT (0 fail) {}
+    review probe's 6: caught (1 fail) ['an authority read that throws']
+
+not caught by the candidate's unit file: ['V-06', 'V-07', 'V-09', 'V-15', 'V-18']
+not caught by the review probe: ['R-M1', 'R-M2', 'R-M4', 'R-M6', 'V-04', 'V-06', 'V-07', 'V-08', 'V-09', 'V-10', 'V-12', 'V-13', 'V-15', 'V-16']
+discovery.ts restored byte for byte
+exit 0

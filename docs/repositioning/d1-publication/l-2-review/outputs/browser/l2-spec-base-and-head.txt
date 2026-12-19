@@ -1,0 +1,48 @@
+playwright exit 1
+== composer-l2.spec.ts against the experimental artifact built from 59ccf00
+totals: composer-experimental: expected 2; composer-experimental: unexpected 4; composer-experimental-a2ui-1.0: expected 2; composer-experimental-a2ui-1.0: unexpected 4
+stats: {'startTime': '2026-12-19T21:30:55.929Z', 'duration': 77257.75899999999, 'expected': 4, 'skipped': 0, 'unexpected': 8, 'flaky': 0}
+  [composer-experimental] passed   B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] passed   B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] failed   B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+        Error: drawn after the withdrawal; said: []
+  [composer-experimental] failed   B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+        Error: drawn after the withdrawal; said: []
+  [composer-experimental] failed   B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        Error: held at digest 1 of 10: drawn across the change
+        positions 10: drawn across the change at 10 ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); refused with: []
+  [composer-experimental] failed   B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        Error: held at digest 1 of 10: drawn across the change
+        positions 10: drawn across the change at 10 ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); refused with: []
+  [composer-experimental-a2ui-1.0] passed   B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] passed   B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] failed   B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+        Error: drawn after the withdrawal; said: []
+  [composer-experimental-a2ui-1.0] failed   B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+        Error: drawn after the withdrawal; said: []
+  [composer-experimental-a2ui-1.0] failed   B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        Error: held at digest 1 of 10: drawn across the change
+        positions 10: drawn across the change at 10 ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); refused with: []
+  [composer-experimental-a2ui-1.0] failed   B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        Error: held at digest 1 of 10: drawn across the change
+        positions 10: drawn across the change at 10 ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); refused with: []
+
+== composer-l2.spec.ts against the experimental artifact built from e588bf1
+totals: composer-experimental: expected 6; composer-experimental-a2ui-1.0: expected 6
+stats: {'startTime': '2026-12-19T21:29:16.542Z', 'duration': 86328.705, 'expected': 12, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+  [composer-experimental] passed   B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] passed   B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] passed   B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+  [composer-experimental] passed   B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+  [composer-experimental] passed   B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+  [composer-experimental] passed   B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+  [composer-experimental-a2ui-1.0] passed   B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] passed   B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] passed   B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+  [composer-experimental-a2ui-1.0] passed   B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused 
+  [composer-experimental-a2ui-1.0] passed   B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+  [composer-experimental-a2ui-1.0] passed   B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authoriza
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']

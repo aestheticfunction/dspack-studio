@@ -1,0 +1,47 @@
+The repository's experimental Playwright suite, complete, both projects, run once by this review against the head's
+experimental artifact (e588bf1, built by probes/build-both.sh), two workers, no retries, the container's browser.
+stats: {'startTime': '2026-12-19T22:29:20.012Z', 'duration': 2070947.965, 'expected': 1088, 'skipped': 5, 'unexpected': 1, 'flaky': 0}
+  composer-experimental: failed 1
+  composer-experimental: passed 803
+  composer-experimental-a2ui-1.0: passed 285
+  composer-experimental-a2ui-1.0: skipped 5
+
+not passed and not skipped:
+  [composer-experimental] failed composer-d11a.spec.ts:483 AC36: the reference corpus is reachable from the Compositions panel and lists every emitted surface
+      Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/893333959377/scratchpad/head/apps/composer/app/demo/generated/emit.astryx.json'
+
+That one failure is this review's own setup, not the product (LIMITATIONS.md, my own errors, 8): the test reads
+apps/composer/app/demo/generated/emit.astryx.json from the checkout, a file the build generates; I ran the suite from a
+worktree that held the copied artifacts but not the build's generated files. The files were copied in at 22:45:33 UTC,
+while the run was in progress (after this test had failed; no other test of the suite reads them).
+
+The same test alone, afterwards, with the generated file present:
+  [composer-experimental] passed composer-d11a.spec.ts:483 AC36: the reference corpus is reachable from the Compositions panel and lists every emitted surface
+  [composer-experimental-a2ui-1.0] passed composer-d11a.spec.ts:483 AC36: the reference corpus is reachable from the Compositions panel and lists every emitted surface
+
+The tests this review is concerned with, in the complete run:
+  [composer-experimental] passed  composer-a5-lifecycle.spec.ts:338 L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes noth
+  [composer-experimental] passed  composer-a5-lifecycle.spec.ts:379 L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; C
+  [composer-experimental] passed  composer-authority.spec.ts:131 one gate in the inspector: Hotel search v1 asks for a private value, Hotel results v1 is eligible, a withdrawal makes it
+  [composer-experimental] passed  composer-l2.spec.ts:156 B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] passed  composer-l2.spec.ts:156 B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] passed  composer-l2.spec.ts:172 B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdra
+  [composer-experimental] passed  composer-l2.spec.ts:172 B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdra
+  [composer-experimental] passed  composer-l2.spec.ts:198 B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read:
+  [composer-experimental] passed  composer-l2.spec.ts:198 B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read:
+  [composer-experimental-a2ui-1.0] passed  composer-a5-lifecycle.spec.ts:338 L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes noth
+  [composer-experimental-a2ui-1.0] passed  composer-a5-lifecycle.spec.ts:379 L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; C
+  [composer-experimental-a2ui-1.0] passed  composer-authority.spec.ts:131 one gate in the inspector: Hotel search v1 asks for a private value, Hotel results v1 is eligible, a withdrawal makes it
+  [composer-experimental-a2ui-1.0] passed  composer-l2.spec.ts:156 B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] passed  composer-l2.spec.ts:156 B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] passed  composer-l2.spec.ts:172 B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdra
+  [composer-experimental-a2ui-1.0] passed  composer-l2.spec.ts:172 B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdra
+  [composer-experimental-a2ui-1.0] passed  composer-l2.spec.ts:198 B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read:
+  [composer-experimental-a2ui-1.0] passed  composer-l2.spec.ts:198 B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read:
+
+skipped:
+  [composer-experimental-a2ui-1.0] composer-d11a-remediation.spec.ts:96 a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn
+  [composer-experimental-a2ui-1.0] composer-d11a-remediation.spec.ts:366 Agents view: a version approved on this device says so
+  [composer-experimental-a2ui-1.0] composer-d11a.spec.ts:360 AC17: a fresh device sees the sample's approvals as the sample's, and Hotel search v1's private-input refusal
+  [composer-experimental-a2ui-1.0] composer-f2-buttons-experimental.spec.ts:118 Build at 360px: in Edit every word and both actions are in view; in Walk through Tab brings each action into view with its ring
+  [composer-experimental-a2ui-1.0] composer-f2-buttons-experimental.spec.ts:118 Build at 390px: in Edit every word and both actions are in view; in Walk through Tab brings each action into view with its ring
