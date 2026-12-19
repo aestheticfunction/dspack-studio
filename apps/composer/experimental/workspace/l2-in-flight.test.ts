@@ -27,7 +27,7 @@ import { approveProtocolChange, memoryAuthority, restoreChange, sharedMemory, wi
 import { scopedStore, type ReferenceId, type WorkspaceContext } from "./context";
 import { authorizeReference, resolve, simulatedAgent, type DiscoveryContext } from "./discovery";
 import { removeEdit } from "./promotion-panel";
-import { bindingFor, checkVersion, governorFor, hostFor, loadLibrary, promotableBlocks, type Binding, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { bindingFor, checkVersion, governorFor, hostFor, loadLibrary, promotableBlocks, promotionBlockers, type Binding, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { NAMESPACE, writeRecord, type KeyValueStore, type RecordKind } from "./storage";
 import { shaOf } from "./withdrawal";
 import sidecar from "../compositions/astryx.compositions.json";
@@ -265,7 +265,7 @@ function addElsewhereEntry(s: Seeded) {
   e.data.promoted.push({ ...first, composition: `${first.composition}-elsewhere` });
   s.base.data.set(promotionsKey(s), JSON.stringify(e));
 }
-/** The promoted composition's block made unavailable in the record: a valid record that now blocks it. */
+/** The promoted composition's entry made to name a block that does not exist: a valid record that now blocks it. */
 function blockUnavailable(s: Seeded) {
   const e = JSON.parse(s.base.data.get(promotionsKey(s))!);
   e.data.promoted.find((p: Json) => p.composition === s.promoted).block = "no-such-block";
@@ -327,14 +327,17 @@ for (const ref of REFS)
           expect((await authorizeReference(ctx, await refOf(c))).ok, "readable again: the existing rules authorize it").toBe(true);
         });
 
-      it("A1b (AC-1) promoted: the record changes right after the gate read it so that its block is unavailable: that call refuses with the gate's reason", async () => {
+      it("A1b (AC-1) promoted: the record changes right after the gate read it so that it names another block for this composition: that call refuses with the gate's reason", async () => {
         const { s, ctx, promoted } = await setup(ref, line);
         const hook = afterStorageRead(s, promotionsKey(s), () => blockUnavailable(s));
         const auth = await authorizeReference(ctx, await refOf(promoted));
         hook.disarm();
         expect(hook.fired()).toBe(true);
         expect(auth.ok ? "AUTHORIZED across the change" : auth.code).toBe("ineligible");
-        if (!auth.ok) expect(auth.reasons?.filter((r) => r.kind === "promotion").map((r) => r.text)).toEqual([expect.stringContaining("no-such-block")]);
+        // The gate's own answer for the record now stored (here its conflict rule, A6.3a D6: the page holds another block).
+        const gate = await promotionBlockers(ctx.loaded, promoted);
+        expect(gate.length, "the gate blocks it now").toBeGreaterThan(0);
+        if (!auth.ok) expect(auth.reasons?.filter((r) => r.kind === "promotion").map((r) => r.text)).toEqual(gate);
       });
 
       /* -------------------------------------------------------------- AC-2: a withdrawal, during authorization */
