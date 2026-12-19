@@ -1,0 +1,8 @@
+[Reviewer's note, added when this file was published] probes/idb-restore-stress.mjs, two processes at once, 150
+browser contexts each, every context created from the candidate's kept fixture-state-worker-5.json and its
+authorization record read back from a blank page of the origin.
+
+process 2: 150 contexts in 44.1 s
+    150  record present: generation 0, 4 approvals
+process 1: 150 contexts in 44.9 s
+    150  record present: generation 0, 4 approvals

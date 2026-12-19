@@ -1,0 +1,27 @@
+nc-n1b: nc-n1b
+    changed: apps/composer/experimental/workspace/simulation-lifecycle.ts | 1 -
+    build exit 0
+nc-n1a: nc-n1a
+    changed: apps/composer/experimental/workspace/simulation-lifecycle.ts | 1 -
+    build exit 0
+base-nc-n1b: base-nc-n1b
+    changed: apps/composer/experimental/workspace/discovery.ts  | 29 ++++------------------; .../experimental/workspace/simulation-lifecycle.ts |  1 -
+    build exit 0
+base-nc-n1a: base-nc-n1a
+    changed: apps/composer/experimental/workspace/discovery.ts  | 29 ++++------------------; .../experimental/workspace/simulation-lifecycle.ts |  1 -
+    build exit 0
+V-06: V-06 the confirming authority read is made before the evaluation, not after it
+    changed: apps/composer/experimental/workspace/discovery.ts | 2 +-
+    build exit 0
+V-07: V-07 the gate is confirmed before the confirming authority read, not after it
+    changed: apps/composer/experimental/workspace/discovery.ts | 3 ++-
+    build exit 0
+V-09: V-09 resolve authorizes again while the host renders (concurrently), not after it
+    changed: apps/composer/experimental/workspace/discovery.ts | 5 +----
+    build exit 0
+V-18: V-18 an authority read that throws at the confirmation is taken as no change
+    changed: apps/composer/experimental/workspace/discovery.ts | 2 +-
+    build exit 0
+restored: discovery.ts sha256 ef0eac68ac2b7fd8, simulation-lifecycle.ts sha256 d0b023ad362ec05c
+git status of the build worktree (tracked files): clean
+exit 0

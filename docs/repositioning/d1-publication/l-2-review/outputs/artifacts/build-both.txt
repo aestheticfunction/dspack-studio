@@ -1,0 +1,26 @@
+== head at e588bf1c87129b53222bb2e15ef09884f9b5043f ==
+install exit 0
+contracts exit 0
+default exit 0
+experimental exit 0
+local exit 0
+-- check-default-artifact
+check-default-artifact: 30 files clean of 135 markers
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+== base at 59ccf00b26e90e3676872ce2b471c270dbc13741 ==
+install exit 0
+contracts exit 0
+default exit 0
+experimental exit 0
+local exit 0
+-- check-default-artifact
+check-default-artifact: 30 files clean of 135 markers
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+worktree back at e588bf1c87129b53222bb2e15ef09884f9b5043f
+done

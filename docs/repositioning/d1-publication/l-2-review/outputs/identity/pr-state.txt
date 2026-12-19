@@ -1,0 +1,30 @@
+Pull request #197, as read through the GitHub REST API (read only)
+
+## At the start of the checks recorded here (2026-12-19T21:48Z)
+{"additions":19773,"base":"c899d6f01413b13849b7f3bf026018955d73060c","base_ref":"main","changed_files":195,"comments":1,"commits":10,"deletions":20,"draft":true,"head":"e588bf1c87129b53222bb2e15ef09884f9b5043f","merged":false,"review_comments":0,"state":"open","updated_at":"2026-12-19T20:41:53Z"}
+
+## Its commits (c899d6f..e588bf1)
+e588bf1c87129b53222bb2e15ef09884f9b5043f 2026-12-19T19:52:01+00:00 docs(l-2): the third complete experimental run, 1,089 passed
+07cd847d898c84b7a22308fc1dd9ff75e472b548 2026-12-19T19:18:52+00:00 docs(l-2): as built and observed, the evidence, and the stop
+18e73b942ae195bceef479da95980b71e7ecb7ce 2026-12-19T18:24:06+00:00 test(a5, l-2): L13 and L14 hold the evaluation before its authorization's confirming read
+3edf4eaf200a1e03eba6ca2cb3773b5afa81f7d4 2026-12-19T17:10:54+00:00 fix(l-2): confirm reference authorization; authorize again after rendering
+059a5a2da7a98ea5a6538bd33a99467c1bc28bc8 2026-12-19T17:10:54+00:00 test(l-2): A4 pins two evaluations (three authority reads), after mutation M10 survived
+c418605554d3683747c9150dded73061ae3938d5 2026-12-19T17:00:56+00:00 test(l-2): A1b asserts the gate's own reason, not a guessed text
+78f47127da8830ca7b8ba3c135514e251dd205cd 2026-12-19T16:58:27+00:00 test(l-2): in-flight authorization and resolution, failing first at 59ccf00's code
+e9009412ee605ddb9938b5d1bbe3292d13c026de 2026-12-19T16:47:35+00:00 docs(l-2): authorization, baseline, reconciliation and plan, before any code
+59ccf00b26e90e3676872ce2b471c270dbc13741 2026-12-19T15:20:56+00:00 docs(a6.3b): formal closure: merge, main CI, production, R-1 and U-1 recorded
+405c25532dadda48ae8870a49b5a46f4f85456fb 2026-12-19T14:29:46+00:00 docs(a6.3b): preserve the final independent review (ACCEPT), unedited, from 5a90040
+
+## Blobs
+discovery.ts at 59ccf00: 41b1c0f405855cd5edf8409324dbb9a3a04de5fb   simulation-lifecycle.ts: 2f052955bb8d435c4135df336c270c59a677d26f
+discovery.ts at 78f4712: 41b1c0f405855cd5edf8409324dbb9a3a04de5fb   simulation-lifecycle.ts: 2f052955bb8d435c4135df336c270c59a677d26f
+discovery.ts at c418605: 41b1c0f405855cd5edf8409324dbb9a3a04de5fb   simulation-lifecycle.ts: 2f052955bb8d435c4135df336c270c59a677d26f
+discovery.ts at 059a5a2: 41b1c0f405855cd5edf8409324dbb9a3a04de5fb   simulation-lifecycle.ts: 2f052955bb8d435c4135df336c270c59a677d26f
+discovery.ts at 3edf4ea: a7fb3e6b29a7c751144a694836070605787a99e8   simulation-lifecycle.ts: 2f052955bb8d435c4135df336c270c59a677d26f
+discovery.ts at e588bf1: a7fb3e6b29a7c751144a694836070605787a99e8   simulation-lifecycle.ts: 2f052955bb8d435c4135df336c270c59a677d26f
+
+## At the end of this review (2026-12-19T23:04Z)
+{"additions":19773,"base":"c899d6f01413b13849b7f3bf026018955d73060c","base_ref":"main","changed_files":195,"comments":1,"commits":10,"deletions":20,"draft":true,"head":"e588bf1c87129b53222bb2e15ef09884f9b5043f","merged":false,"review_comments":0,"state":"open","updated_at":"2026-12-19T20:41:53Z"}
+branch head: e588bf1c87129b53222bb2e15ef09884f9b5043f
+reviews: 0; issue comments: cloudflare-workers-and-pages[bot]
+workflow runs for the branch: 50532291157 attempt 1 success

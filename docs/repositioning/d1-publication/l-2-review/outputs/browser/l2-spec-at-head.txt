@@ -1,0 +1,21 @@
+
+Running 12 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-l2.spec.ts:156:5 › L-2 (astryx): a showing held after its authorization › B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said (6.1s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-l2.spec.ts:156:5 › L-2 (astryx): a showing held after its authorization › B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said (5.9s)
+  ✓   3 [composer-experimental] › e2e/composer-l2.spec.ts:172:5 › L-2 (astryx): a showing held after its authorization › B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said (9.5s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-l2.spec.ts:172:5 › L-2 (astryx): a showing held after its authorization › B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said (9.6s)
+  ✓   5 [composer-experimental] › e2e/composer-l2.spec.ts:198:5 › L-2 (astryx): a showing held after its authorization › B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads (25.8s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-l2.spec.ts:198:5 › L-2 (astryx): a showing held after its authorization › B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads (25.8s)
+  ✓   7 [composer-experimental] › e2e/composer-l2.spec.ts:156:5 › L-2 (shadcn): a showing held after its authorization › B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said (5.0s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-l2.spec.ts:156:5 › L-2 (shadcn): a showing held after its authorization › B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said (5.7s)
+  ✓   9 [composer-experimental] › e2e/composer-l2.spec.ts:172:5 › L-2 (shadcn): a showing held after its authorization › B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said (8.9s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-l2.spec.ts:172:5 › L-2 (shadcn): a showing held after its authorization › B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said (8.8s)
+  ✓  11 [composer-experimental] › e2e/composer-l2.spec.ts:198:5 › L-2 (shadcn): a showing held after its authorization › B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads (25.0s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-l2.spec.ts:198:5 › L-2 (shadcn): a showing held after its authorization › B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads (25.4s)
+
+  12 passed (1.4m)
+
+real	1m27.247s
+user	0m19.350s
+sys	0m4.518s

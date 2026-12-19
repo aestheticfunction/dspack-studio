@@ -1,0 +1,11 @@
+=== test file of 78f4712 (blob 3d1047e857e0869083d067bb082f9cfb447e86ab) against the head's discovery.ts (blob a7fb3e6b29a7c751144a694836070605787a99e8)
+vitest exit 1
+  A1b   failed 4
+failure messages, by case (count x first line):
+  A1b   4 x AssertionError: expected [ Array(1) ] to deeply equal [ StringContaining "no-such-block" ]
+=== test file of c418605 (blob 2576fa03b0fa7ac6d013b96fd26f58d7779b229b) against the head's discovery.ts (blob a7fb3e6b29a7c751144a694836070605787a99e8)
+vitest exit 0
+failure messages, by case (count x first line):
+## E-2: was the tightening needed? Mutation M10 (a third evaluation is allowed: 'evaluation === 2' becomes 'evaluation === 3') on the head's discovery.ts
+test file of c418605: 72 tests, 0 failed {} (the mutation is NOT caught)
+test file of 059a5a2: 72 tests, 4 failed {'A4': 4}: AssertionError: at most two evaluations: expected 4 to be less than or equal to 3

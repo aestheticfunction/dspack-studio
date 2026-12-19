@@ -1,0 +1,7 @@
+head, unchanged: 21 tests in 1 file(s), 0 failed
+NC-N1a (the failure branch's guard removed): 21 tests in 1 file(s), 2 failed
+    FAILED: A5 N1: a showing's own refusal or failure is never undone by an older evaluation 2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown
+    FAILED: A5 N1: a showing's own refusal or failure is never undone by an older evaluation 4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path
+NC-N1b (the refusal branch's guard removed): 21 tests in 1 file(s), 1 failed
+    FAILED: A5 N1: a showing's own refusal or failure is never undone by an older evaluation 1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing
+simulation-lifecycle.ts restored byte for byte

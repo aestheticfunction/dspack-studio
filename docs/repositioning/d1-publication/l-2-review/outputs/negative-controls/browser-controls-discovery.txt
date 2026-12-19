@@ -1,0 +1,37 @@
+== v06: exit 1
+   totals: composer-experimental: expected 18; composer-experimental: unexpected 2; composer-experimental-a2ui-1.0: expected 18; composer-experimental-a2ui-1.0: unexpected 2
+   stats: {'startTime': '2026-12-19T22:07:52.197Z', 'duration': 214763.577, 'expected': 36, 'skipped': 0, 'unexpected': 4, 'flaky': 0}
+     [composer-experimental] failed   composer-l2: B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+           Error: drawn after the withdrawal; said: []
+     [composer-experimental] failed   composer-l2: B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+           Error: drawn after the withdrawal; said: []
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+     [composer-experimental-a2ui-1.0] failed   composer-l2: B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+           Error: drawn after the withdrawal; said: []
+     [composer-experimental-a2ui-1.0] failed   composer-l2: B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+           Error: drawn after the withdrawal; said: []
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+== v07: exit 0
+   totals: composer-experimental: expected 20; composer-experimental-a2ui-1.0: expected 20
+   stats: {'startTime': '2026-12-19T22:11:27.550Z', 'duration': 213555.82700000002, 'expected': 40, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+== v09: exit 0
+   totals: composer-experimental: expected 20; composer-experimental-a2ui-1.0: expected 20
+   stats: {'startTime': '2026-12-19T22:15:01.757Z', 'duration': 213391.09600000002, 'expected': 40, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+== v18: exit 0
+   totals: composer-experimental: expected 20; composer-experimental-a2ui-1.0: expected 20
+   stats: {'startTime': '2026-12-19T22:18:35.925Z', 'duration': 214373.71899999998, 'expected': 40, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+           positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+done

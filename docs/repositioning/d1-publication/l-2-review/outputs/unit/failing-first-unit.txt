@@ -1,0 +1,87 @@
+=== tests of 78f4712; discovery.ts blob 41b1c0f405855cd5edf8409324dbb9a3a04de5fb; test blob 3d1047e857e0869083d067bb082f9cfb447e86ab
+vitest exit 1
+tests 72: failed 48, passed 24
+  A1a   failed 8
+  A1b   failed 4
+  A2    failed 8
+  A3a   passed 4
+  A3b   passed 4
+  A3c   passed 4
+  A4    failed 4
+  C0    passed 4
+  R1    failed 8
+  R2    failed 8
+  R3    passed 4
+  R4    passed 4
+  R5    failed 4
+  S1    failed 4
+failure messages, by case (count x first line):
+  A1a   8 x AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+  A1b   4 x AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+  A2    8 x AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+  A4    4 x AssertionError: expected 'AUTHORIZED from inputs it could not c…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (15 co…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (8 com…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (2 com…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (9 com…' to be 'ineligible' // Object.is equality
+  R2    8 x AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+  R5    4 x AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+  S1    4 x AssertionError: expected 'RESOLVED across the withdrawal' to be 'ineligible' // Object.is equality
+=== tests of c418605; discovery.ts blob 41b1c0f405855cd5edf8409324dbb9a3a04de5fb; test blob 2576fa03b0fa7ac6d013b96fd26f58d7779b229b
+vitest exit 1
+tests 72: failed 48, passed 24
+  A1a   failed 8
+  A1b   failed 4
+  A2    failed 8
+  A3a   passed 4
+  A3b   passed 4
+  A3c   passed 4
+  A4    failed 4
+  C0    passed 4
+  R1    failed 8
+  R2    failed 8
+  R3    passed 4
+  R4    passed 4
+  R5    failed 4
+  S1    failed 4
+failure messages, by case (count x first line):
+  A1a   8 x AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+  A1b   4 x AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+  A2    8 x AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+  A4    4 x AssertionError: expected 'AUTHORIZED from inputs it could not c…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (15 co…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (8 com…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (2 com…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (9 com…' to be 'ineligible' // Object.is equality
+  R2    8 x AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+  R5    4 x AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+  S1    4 x AssertionError: expected 'RESOLVED across the withdrawal' to be 'ineligible' // Object.is equality
+=== tests of 059a5a2; discovery.ts blob 41b1c0f405855cd5edf8409324dbb9a3a04de5fb; test blob c3f0c7a47ec576773b77489f400b3b0e61231da5
+vitest exit 1
+tests 72: failed 48, passed 24
+  A1a   failed 8
+  A1b   failed 4
+  A2    failed 8
+  A3a   passed 4
+  A3b   passed 4
+  A3c   passed 4
+  A4    failed 4
+  C0    passed 4
+  R1    failed 8
+  R2    failed 8
+  R3    passed 4
+  R4    passed 4
+  R5    failed 4
+  S1    failed 4
+failure messages, by case (count x first line):
+  A1a   8 x AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+  A1b   4 x AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+  A2    8 x AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+  A4    4 x AssertionError: expected 'AUTHORIZED from inputs it could not c…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (15 co…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (8 com…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (2 com…' to be 'ineligible' // Object.is equality
+  R1    2 x AssertionError: expected 'RESOLVED across the withdrawal (9 com…' to be 'ineligible' // Object.is equality
+  R2    8 x AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+  R5    4 x AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+  S1    4 x AssertionError: expected 'RESOLVED across the withdrawal' to be 'ineligible' // Object.is equality
