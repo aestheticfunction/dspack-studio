@@ -1,0 +1,8 @@
+P1 held: restore-rows=0 "did not finish" texts=0 this restore's keys unchanged=true listed=false
+P1 held: other keys that changed while navigating (none is the restore's)=["composer.experimental.workspace.context"]
+P3 held: "Check again" buttons on the page with no row=0
+P1 held, after reload: restore-rows=0 content keys kept=true
+P1 freed, same showing after 3 s (no navigation): restore-rows=0
+P1 freed, next showing: row text="A restore of “Pilot copy” did not finish. Everything in the file was copied to this browser, but the project was not added to your list. Finish restoring Remove what was copied"
+P1 Finish restoring: listed=true keys=7
+P2 40 simultaneous reloads + immediate Projects: row missing on that showing=0; of those, offered on the next showing=0; content kept and unlisted every time

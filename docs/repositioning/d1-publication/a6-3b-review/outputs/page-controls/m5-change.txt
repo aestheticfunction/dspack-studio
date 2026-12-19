@@ -1,0 +1,14 @@
+ apps/composer/experimental/portability/restore.ts | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/apps/composer/experimental/portability/restore.ts b/apps/composer/experimental/portability/restore.ts
+index f957bd8..6e3e36b 100644
+--- a/apps/composer/experimental/portability/restore.ts
++++ b/apps/composer/experimental/portability/restore.ts
+@@ -426,6 +426,7 @@ export async function sweepRestores(deps: RestoreDeps): Promise<RecoveryRow[]> {
+         else setJournal(base, { ...j, stage: "rollback-incomplete", keys: [] });
+         return null;
+       }
++      dropKey(base, journalKey(id));
+       return { kind: "did-not-finish", id, name: j.name, actions: !!locks };
+     };
+     if (locks) {

@@ -1,0 +1,9 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/zz-review-ui.spec.ts:22:3 › REVIEW UI at 1440 (11.6s)
+  ✓  2 [composer-experimental] › e2e/zz-review-ui.spec.ts:22:3 › REVIEW UI at 390 (4.6s)
+  ✓  3 [composer-experimental] › e2e/zz-review-ui.spec.ts:22:3 › REVIEW UI at 320 (4.7s)
+
+  3 passed (21.7s)
+exit 0

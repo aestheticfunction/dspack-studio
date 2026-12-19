@@ -1,0 +1,36 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:210:3 › A6.3b: two tabs › N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free (11.1s)
+  ✘  2 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (13.8s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('restore-row-did-not-finish')
+    Expected: "529ffe8a-9467-47f9-8a2a-a591aa17517d"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('restore-row-did-not-finish')
+
+
+      274 |     await reshowOnceIdle(page, staged);
+      275 |     const row = page.getByTestId("restore-row-did-not-finish");
+    > 276 |     await expect(row).toHaveAttribute("data-id", staged);
+          |                       ^
+      277 |     await expect(row).toContainText("A restore of “Pilot copy” did not finish.");
+      278 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();
+      279 |     expect(await listedIds(page)).not.toContain(staged);
+        at /tmp/claude-0/s/135630539516/scratchpad/head/e2e/composer-a6-3b-tabs.spec.ts:276:23
+
+    Error Context: test-results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+  1 passed (25.7s)
+exit 1

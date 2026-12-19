@@ -1,0 +1,17 @@
+ apps/composer/experimental/portability/restore.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+diff --git a/apps/composer/experimental/portability/restore.ts b/apps/composer/experimental/portability/restore.ts
+index f957bd8..b65bba2 100644
+--- a/apps/composer/experimental/portability/restore.ts
++++ b/apps/composer/experimental/portability/restore.ts
+@@ -428,8 +428,8 @@ export async function sweepRestores(deps: RestoreDeps): Promise<RecoveryRow[]> {
+       }
+       return { kind: "did-not-finish", id, name: j.name, actions: !!locks };
+     };
+-    if (locks) {
+-      const held = await locks.ifAvailable(restoreLock(id), look);
++    if (false as boolean) {
++      const held = await locks!.ifAvailable(restoreLock(id), look);
+       if (held.granted && held.value) rows.push(held.value);
+     } else {
+       const row = await look();
