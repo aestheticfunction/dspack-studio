@@ -570,3 +570,24 @@ decision is rewritten, and the accepted architecture is not widened.
 | **L-2** | Unchanged: a **required, separately authorized pre-Pilot authorization-safety obligation** for in-flight reference authorization and resolution. Not implemented; not one of the six reliability items |
 | Carried | The pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; every limitation of sections 12.2 and 14 and of [A6.3b.md](A6.3b.md), section 17; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
 | Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next roadmap increment**, which requires its own authorization |
+
+## 18. L-2 authorized
+
+The product owner accepted the post-A6.3b Pilot A readiness assessment and **authorized L-2 alone as the next bounded
+implementation increment**: the required pre-Pilot authorization-safety obligation for in-flight reference
+authorization and resolution (sections 12.2, 14 and 17). Sections 1 to 17 stand as written; no accepted decision is
+rewritten here.
+
+| | |
+|---|---|
+| Code baseline | Merged `main` at `c899d6f01413b13849b7f3bf026018955d73060c` |
+| Closure-record reference | `59ccf00` (A6.3b's closure), with its outstanding closure records preserved and incorporated |
+| Authorized | **L-2**: `authorizeReference` and `resolve` (discovery.ts) see a change that lands during the call, and `resolve` authorizes again after `host.show`, using the established authorization safeguards (the before-and-after host-rendering precedent in `session.ts`; A6.3a's late gate) where applicable |
+| Before implementation | Reconcile the existing authorization and resolution boundaries with the accepted architecture; define the precise acceptance criteria and the retained limitations |
+| Correction | The narrowest necessary to satisfy the obligation |
+| Procedure | Failing-first tests; positive and negative controls; both supported design systems and both A2UI versions; regression; artifact isolation; evidence preservation; exact-head CI |
+| Not authorized | A discovery redesign; a change of authority policy; a transaction across stores. The pre-Pilot recovery UX obligation, I4, the reliability checkpoint, the typed-input assessment, A8 and activation work, each separately authorized. Any merge, deployment or activation. Self-acceptance |
+| Conflicts | A material architectural decision, or an invariant that cannot be satisfied within the authorized scope, returns to the product owner |
+| Stop | A draft pull request, at the **independent acceptance checkpoint** |
+
+What the reconciliation found and what was done are in [L-2.md](L-2.md).

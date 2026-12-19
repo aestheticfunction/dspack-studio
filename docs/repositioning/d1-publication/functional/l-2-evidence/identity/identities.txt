@@ -1,0 +1,23 @@
+# L-2 baseline identities, 2026-12-19T16:43Z
+origin/main: c899d6f01413b13849b7f3bf026018955d73060c
+c899d6f parents: e2ecfde444dac1baed658836c1b78b8d59c0d600 14d14c3293a0840213657921256ab9eaf4e8df95
+c899d6f tree: 1497617c152633d9cdd676576b2c7d9a2acb94a7   14d14c3 tree: 1497617c152633d9cdd676576b2c7d9a2acb94a7
+59ccf00 full: 59ccf00b26e90e3676872ce2b471c270dbc13741
+59ccf00 branches: origin/claude/eloquent-einstein-lctngn 
+59ccf00 parent: 405c25532dadda48ae8870a49b5a46f4f85456fb   405c255 parent: c899d6f01413b13849b7f3bf026018955d73060c
+paths changed c899d6f..59ccf00: 126; outside docs/: 0
+this branch: claude/dazzling-sagan-jlnn5t at 59ccf00b26e90e3676872ce2b471c270dbc13741 (fast-forwarded from c899d6f)
+merge-base with origin/main: c899d6f01413b13849b7f3bf026018955d73060c
+code under apps/ packages/ e2e/ at HEAD identical to c899d6f: yes
+a6-3b-corrections-review tree at HEAD: 494254614f9a2a411519ade2f5d20319bf62c7c6   at 5a90040: 494254614f9a2a411519ade2f5d20319bf62c7c6
+functional/A6-ARCHITECTURE.md blob: 028c15be2a45375c5e37c591ce94935d063d7c2e
+functional/A6.2-ARCHITECTURE.md blob: 1d566b74258846feff19c597322845fcee6fb2d6
+functional/A6.3-ARCHITECTURE.md blob: 5f7d0eae804d4970c2a124c7e45e39b21611edba
+functional/A6.3a.md blob: df0463b7bfd8334bdb00106f5f774d58b0955ffb
+functional/A6.3b.md blob: 53da6f5daca4908ff54a54e34f5f1244712e8fc2
+functional/A6-DECISIONS.md blob: 5dff942ccfa8d766e590410fbb40b24e9e9e232b
+functional/ROADMAP.md blob: 41b2253581bd9cbaebd8733a18149e9d9b4d397c
+a6-3a-review tree: b8d710f9e9ae8dd1f00933698f942da75d491f0d
+discovery.ts blob: 41b1c0f405855cd5edf8409324dbb9a3a04de5fb; last changed by: e3f035b0 A6.1: truthful finalized states, own-project origin safety, draft preservation, registry write
+session.ts blob: 79093d8f874d914c22fd330e2783f9849e8a0fbe
+toolchain: emitter ^0.10.0, generator ^0.7.1, node v22.23.5, pnpm 10.25.0; pnpm install --frozen-lockfile clean

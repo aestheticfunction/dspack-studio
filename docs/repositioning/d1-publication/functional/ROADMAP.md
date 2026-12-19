@@ -1046,6 +1046,15 @@ Record: [A6.3b.md](A6.3b.md), section 22; [A6-DECISIONS.md](A6-DECISIONS.md), se
 
 Record: [A6.3b.md](A6.3b.md), section 23; [A6-DECISIONS.md](A6-DECISIONS.md), section 17; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 27.
 
+### 7.44 L-2: authorized
+
+| | Decision or result |
+|---|---|
+| The authorization | The owner accepted the post-A6.3b Pilot A readiness assessment and authorized **L-2 alone**: in-flight reference authorization and resolution (`authorizeReference`, `resolve`), with the established safeguards, failing-first tests, both design systems and both A2UI versions, regression, isolation, evidence and exact-head CI, stopping at a draft pull request for independent acceptance ([A6-DECISIONS.md](A6-DECISIONS.md), section 18) |
+| Baseline | `main` at `c899d6f`; this branch fast-forwarded to A6.3b's closure `59ccf00`, keeping `405c255` and `59ccf00` as they are |
+| Reconciliation | The two boundaries, the shared records they read, the accepted rules they must keep, L2-RD-1 to RD-7, AC-1 to AC-10 and RL-1 to RL-5, before any code ([L-2.md](L-2.md), sections 1 to 8). No material decision found |
+| Not authorized | A discovery redesign; a change of authority policy; a transaction across stores; the pre-Pilot recovery UX obligation, I4, the reliability checkpoint's six items, the typed-input assessment, A8 and activation, each separately authorized; a merge, deployment or activation |
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked
