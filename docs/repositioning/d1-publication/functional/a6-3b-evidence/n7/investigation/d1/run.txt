@@ -1,0 +1,44 @@
+
+Running 40 tests using 1 worker
+
+[1/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[2/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[3/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[4/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[5/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[6/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[7/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[8/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[9/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[10/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[11/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[12/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[13/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[14/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[15/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[16/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[17/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[18/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[19/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[20/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[21/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[22/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[23/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[24/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[25/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[26/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[27/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[28/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[29/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[30/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[31/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[32/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[33/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[34/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[35/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[36/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[37/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[38/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[39/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+[40/40] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-diag.spec.ts:138:1 › N7 diagnostic: parts 1 and 2 of N7, observed
+  40 passed (8.4m)

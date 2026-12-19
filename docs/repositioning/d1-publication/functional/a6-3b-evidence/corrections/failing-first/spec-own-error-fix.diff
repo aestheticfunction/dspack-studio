@@ -1,0 +1,10 @@
+23c23
+< import { confirmApproval } from "./workspace";
+---
+> import { chooseVersion, confirmApproval } from "./workspace";
+221c221
+<     const { ordinary } = FIXTURE.shadcn.ids;
+---
+>     const { ordinary, ordinaryDraft } = FIXTURE.shadcn.ids;
+225a226
+>     await chooseVersion(page, ordinaryDraft);

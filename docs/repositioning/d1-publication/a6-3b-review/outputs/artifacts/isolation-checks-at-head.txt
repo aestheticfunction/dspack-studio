@@ -1,0 +1,17 @@
+check-default-artifact: 30 files clean of 134 markers
+exit 0
+check-experimental-deploy: configs and artifact pass
+exit 0
+
+The 11 markers A6.3b added to check-default-artifact.mjs, as files containing each (default / experimental / local-only):
+  save-copy-dialog                         0 / 1 / 1
+  save-blocked-alert                       0 / 1 / 1
+  This project cannot be saved yet         0 / 1 / 1
+  -screens-and-journeys                    0 / 1 / 1
+  what-arrived                             0 / 2 / 2
+  Before an agent can use them             0 / 1 / 1
+  Kept, but this build cannot open it      0 / 1 / 1
+  composer.experimental.restore.           0 / 1 / 1
+  restore-rows                             0 / 1 / 1
+  restore-line                             0 / 1 / 1
+  Restored copy                            0 / 1 / 1

@@ -1,0 +1,137 @@
+A | add=ok | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=ok | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=ok | after=absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=ok | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=ok | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=ok | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=ok | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=commit-unconfirmed | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=commit-unconfirmed | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=commit-unconfirmed | after=absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=commit-unconfirmed | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=commit-unconfirmed | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=commit-unconfirmed | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=commit-unconfirmed | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=not-written | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=not-written | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=not-written | after=absent | outcome=not-restored:quota | content keys=0 | journal=none | adds=1
+A | add=not-written | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=not-written | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=not-written | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=not-written | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unavailable | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=unavailable | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unavailable | after=absent | outcome=not-restored:write | content keys=0 | journal=none | adds=1
+A | add=unavailable | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unavailable | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=unavailable | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unavailable | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=invalid | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=invalid | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=invalid | after=absent | outcome=not-restored:write | content keys=0 | journal=none | adds=1
+A | add=invalid | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=invalid | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=invalid | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=invalid | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unreadable | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=unreadable | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unreadable | after=absent | outcome=not-restored:write | content keys=0 | journal=none | adds=1
+A | add=unreadable | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unreadable | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=unreadable | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=unreadable | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=duplicate | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=duplicate | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=duplicate | after=absent | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=duplicate | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=duplicate | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=duplicate | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=duplicate | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=throws | after=listed-same | outcome=restored | content keys=7 | journal=none | adds=1
+A | add=throws | after=listed-other-content | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=throws | after=absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=throws | after=unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=throws | after=listed-then-absent | outcome=did-not-finish | content keys=7 | journal=staged | adds=1
+A | add=throws | after=listed-then-unreadable | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+A | add=throws | after=listed-then-other | outcome=unconfirmed | content keys=7 | journal=unconfirmed | adds=1
+B | stage=staging | listed=false | lock=free | registry=readable | rows=none | content 7->0 | journal=removed
+B | stage=staging | listed=false | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staging
+B | stage=staging | listed=false | lock=held | registry=readable | rows=none | content 7->7 | journal=staging
+B | stage=staging | listed=false | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staging
+B | stage=staging | listed=false | lock=none | registry=readable | rows=none | content 7->7 | journal=staging
+B | stage=staging | listed=false | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staging
+B | stage=staging | listed=true | lock=free | registry=readable | rows=none | content 7->7 | journal=removed
+B | stage=staging | listed=true | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staging
+B | stage=staging | listed=true | lock=held | registry=readable | rows=none | content 7->7 | journal=staging
+B | stage=staging | listed=true | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staging
+B | stage=staging | listed=true | lock=none | registry=readable | rows=none | content 7->7 | journal=staging
+B | stage=staging | listed=true | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staging
+B | stage=staged | listed=false | lock=free | registry=readable | rows=did-not-finish | content 7->7 | journal=staged
+B | stage=staged | listed=false | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staged
+B | stage=staged | listed=false | lock=held | registry=readable | rows=none | content 7->7 | journal=staged
+B | stage=staged | listed=false | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staged
+B | stage=staged | listed=false | lock=none | registry=readable | rows=did-not-finish | content 7->7 | journal=staged
+B | stage=staged | listed=false | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staged
+B | stage=staged | listed=true | lock=free | registry=readable | rows=none | content 7->7 | journal=removed
+B | stage=staged | listed=true | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staged
+B | stage=staged | listed=true | lock=held | registry=readable | rows=none | content 7->7 | journal=staged
+B | stage=staged | listed=true | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staged
+B | stage=staged | listed=true | lock=none | registry=readable | rows=none | content 7->7 | journal=staged
+B | stage=staged | listed=true | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=staged
+B | stage=unconfirmed | listed=false | lock=free | registry=readable | rows=did-not-finish | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=false | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=false | lock=held | registry=readable | rows=none | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=false | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=false | lock=none | registry=readable | rows=did-not-finish | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=false | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=true | lock=free | registry=readable | rows=none | content 7->7 | journal=removed
+B | stage=unconfirmed | listed=true | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=true | lock=held | registry=readable | rows=none | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=true | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=true | lock=none | registry=readable | rows=none | content 7->7 | journal=unconfirmed
+B | stage=unconfirmed | listed=true | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=unconfirmed
+B | stage=rollback-incomplete | listed=false | lock=free | registry=readable | rows=none | content 7->0 | journal=removed
+B | stage=rollback-incomplete | listed=false | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=false | lock=held | registry=readable | rows=none | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=false | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=false | lock=none | registry=readable | rows=none | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=false | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=true | lock=free | registry=readable | rows=none | content 7->7 | journal=removed
+B | stage=rollback-incomplete | listed=true | lock=free | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=true | lock=held | registry=readable | rows=none | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=true | lock=held | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=true | lock=none | registry=readable | rows=none | content 7->7 | journal=rollback-incomplete
+B | stage=rollback-incomplete | listed=true | lock=none | registry=unreadable | rows=registry-unreadable | content 7->7 | journal=rollback-incomplete
+B | unreadable journal | rows=unreadable-journal | finish={"kind":"refused","id":"rev-1","why":"journal-unreadable"}
+B2 | orphan | rows=[{"kind":"orphan","id":"rev-1","name":"shadcn pilot copy"}] | finish=restored
+B2 | unreadable restore record + vocabulary, unlisted | rows=[{"kind":"orphan","id":"xrev-1","name":""}] | finish={"kind":"refused","id":"xrev-1","why":"content-unreadable"}
+C | altered composer.project.vocab.<id> | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | removed composer.project.vocab.<id> | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | altered composer.project.flows.<id> | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | removed composer.project.flows.<id> | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | altered composer.experimental.workspace.project.<id>.promotions | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | removed composer.experimental.workspace.project.<id>.promotions | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | altered composer.experimental.workspace.project.<id>.versions | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | removed composer.experimental.workspace.project.<id>.versions | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | altered composer.experimental.workspace.project.<id>.drafts | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | removed composer.experimental.workspace.project.<id>.drafts | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | altered composer.experimental.workspace.project.<id>.conversions | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | removed composer.experimental.workspace.project.<id>.conversions | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | altered composer.experimental.workspace.project.<id>.restore | {"kind":"refused","id":"rev-1","why":"content-changed"}
+C | removed composer.experimental.workspace.project.<id>.restore | {"kind":"refused","id":"rev-1","why":"content-unreadable"}
+C | finish, add commit-unconfirmed | {"kind":"did-not-finish","id":"rev-1","name":"shadcn pilot copy"} | content kept=true | journal=staged
+C | finish, add not-written | {"kind":"not-added","id":"rev-1","name":"shadcn pilot copy","reason":"quota"} | content kept=true | journal=staged
+C | finish, add throws | {"kind":"did-not-finish","id":"rev-1","name":"shadcn pilot copy"} | content kept=true | journal=staged
+D | failure at write n: 1:not-restored/quota 2:not-restored/write 3:not-restored/quota 4:not-restored/write 5:not-restored/quota 6:not-restored/write 7:not-restored/quota 8:not-restored/write 9:not-restored/quota 10:restored 11:restored 12:restored
+E | sentinels planted=50; found in the file=false; bytes=573548
+F | control | made here: {"ownCheckPasses":true,"blockers":["The block's actions “guide_start”, “guide_save” come from buttons whose ids are computed for each item in “actions”: they cannot be bound. Remove them, or replace them with buttons of their own."],"approved":false,"reason":"the block's actions “guide_start”, “guide_save” come from buttons whose ids are computed for each item in “actions”: they cannot be bound. Remove them, or replace them with buttons of their own"}
+F | control | restored (rev-1): {"ownCheckPasses":true,"blockers":["The block's actions “guide_start”, “guide_save” come from buttons whose ids are computed for each item in “actions”: they cannot be bound. Remove them, or replace them with buttons of their own."],"approved":false,"reason":"the block's actions “guide_start”, “guide_save” come from buttons whose ids are computed for each item in “actions”: they cannot be bound. Remove them, or replace them with buttons of their own"}
+F | promotions missing | restored project rev-1: {"ownCheckPasses":true,"blockers":["This project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve."],"approved":false,"reason":"this project’s block information can’t be read, so Composer can’t tell whether this composition was made from a block with items to resolve"}
+F | promotions missing | Save a copy: ready
+F | promotions missing | the copy: promotedFrom=null | qualifications=[] | notes=[] | counts.promoted=0
+F | promotions missing | restored again as rev-2: promotions record=ok {"promoted":[]} | What arrived promoted=0
+F | promotions missing | the real approval there: {"ownCheckPasses":true,"blockers":[],"approved":true,"reason":null}
+F | promotions malformed | Save a copy: blocked [{"code":"promotions-unreadable","status":"malformed"}] (composition guide-steps)
+F | made here, promotions deleted | {"ownCheckPasses":true,"blockers":[],"approved":true,"reason":null}
+G | restoreCopy threw: TypeError: crypto.subtle is undefined | journal=staging | content keys=7 | listed=false
+G | after the sweep: rows=none | keys=0

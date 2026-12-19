@@ -1,0 +1,45 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  1) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      340 |       await unfault(page);
+      341 |       const [id] = newIds(keysBefore, await storedKeys(page));
+    > 342 |       expect(id).toBeTruthy();
+          |                  ^
+      343 |       const row = page.getByTestId("restore-row-did-not-finish");
+      344 |       await expect(row).toBeVisible();
+      345 |       await expect(row).toContainText(NOT_FINISHED);
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:342:18
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+
+[2/2] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  2) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      340 |       await unfault(page);
+      341 |       const [id] = newIds(keysBefore, await storedKeys(page));
+    > 342 |       expect(id).toBeTruthy();
+          |                  ^
+      343 |       const row = page.getByTestId("restore-row-did-not-finish");
+      344 |       await expect(row).toBeVisible();
+      345 |       await expect(row).toContainText(NOT_FINISHED);
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:342:18
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+
+  2 failed
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+exit 1

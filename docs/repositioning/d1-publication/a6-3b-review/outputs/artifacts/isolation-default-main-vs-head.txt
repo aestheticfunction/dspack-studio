@@ -1,0 +1,32 @@
+default artifact, main e2ecfde vs head 6c9f2fe, both built at the same path
+default-e2ecfde: 30 files, 3817618 bytes
+default-6c9f2fe: 30 files, 3817618 bytes
+--- file lists (names with per-build ids shown as they are)
+2,3d1
+< ./_next/static/MMHHJjkyzcRKc5z30OyWs/_buildManifest.js
+< ./_next/static/MMHHJjkyzcRKc5z30OyWs/_ssgManifest.js
+22a21,22
+> ./_next/static/iFn0L-iYB37urPpi0ZNzI/_buildManifest.js
+> ./_next/static/iFn0L-iYB37urPpi0ZNzI/_ssgManifest.js
+DIFFERS: ./404.html
+DIFFERS: ./_next/static/MMHHJjkyzcRKc5z30OyWs/_buildManifest.js
+DIFFERS: ./_next/static/MMHHJjkyzcRKc5z30OyWs/_ssgManifest.js
+DIFFERS: ./index.html
+DIFFERS: ./index.txt
+byte-identical: 25; differing or absent: 5
+--- the five that differ, after writing the head's per-build id (iFn0L-iYB37urPpi0ZNzI) as main's (MMHHJjkyzcRKc5z30OyWs)
+STILL DIFFERS: 404.html
+STILL DIFFERS: index.html
+STILL DIFFERS: index.txt
+identical content under the per-build directory: _buildManifest.js
+identical content under the per-build directory: _ssgManifest.js
+--- sha256 of every chunk (identical names => same content hashes in names)
+14b318ef233a0bd38b25dce55af7be6729c90922b35c311af277bf3031bf0905  main chunks
+14b318ef233a0bd38b25dce55af7be6729c90922b35c311af277bf3031bf0905  head chunks
+--- the three documents that still differ after the build id is written the same: one further per-build 21-character
+    key in the page's server payload (a React key Next generates per build); lengths equal, 21 characters differ each:
+index.html  7885 = 7885 characters, 21 differ (main "W-fxl3JwQQpPv-l6G42uD", head "rHW7cckF4Zh6GDFdsK5Gh")
+404.html   10059 = 10059 characters, 21 differ (main "tWu-Uh7lUrj4a58JIlldi", head "cdJdsic4VKCQIBxtEH2-_")
+index.txt   4504 = 4504 characters, 21 differ (the same key as index.html)
+RESULT: every chunk, stylesheet and asset of the default artifact is byte-identical between main and the head; the
+five files that differ differ only in Next's per-build identifiers.

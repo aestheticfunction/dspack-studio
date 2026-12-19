@@ -1,0 +1,918 @@
+
+Running 215 tests using 2 workers
+
+[1/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:79:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a fresh profile previewing A2UI 1.0 creates a real, editable draft from the version menu, and approves nothing
+[2/215] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:76:3 › A6a: the experimental build's reader › no section, or an empty one: the toast as before, and no warning
+[3/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:96:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn
+[4/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:114:3 › C1: Create draft is reachable whenever a composition has no draft › an ordinary approved version: the primary action and the menu both create the one draft; then neither offers another
+[5/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:125:3 › C1: Create draft is reachable whenever a composition has no draft › a composition that already has a draft: no Create draft anywhere, on any of its approved versions
+[6/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:144:5 › C1: Create draft is reachable whenever a composition has no draft › at 820 px the version menu, in the inspector's head, creates the draft, by keyboard
+[7/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:144:5 › C1: Create draft is reachable whenever a composition has no draft › at 390 px the version menu, in the inspector's head, creates the draft, by keyboard
+[8/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:274:3 › C2: the canvas starts within 200 px at 1280 × 800 › every sample composition, approved and draft, checked or not, with either panel, at this browser's text widths and wider
+[9/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:282:3 › C2: the canvas starts within 200 px at 1280 × 800 › the same, with full font hinting, as text is drawn on CI
+[10/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:296:3 › C2: the canvas starts within 200 px at 1280 × 800 › the review's 214 px cases: Estimate review with Compositions open, and a checked Hotel results draft
+[11/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:312:3 › C2: the canvas starts within 200 px at 1280 × 800 › scrolling examples stay usable by keyboard: a focused example scrolls fully into view, and the selected one is shown
+[12/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:350:3 › copy refinements › Publish: eligibility without a contradiction or a promise, and the authority glossed
+[13/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:366:3 › copy refinements › Agents view: a version approved on this device says so
+[14/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:383:5 › copy refinements › private input › at A2UI 1.0 the Publish panel names the approval in one clause, not spliced with the private note
+[15/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:395:5 › copy refinements › private input › the masking blocker says how far masking goes: device approval and simulation, not publication
+[16/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:427:5 › accepted deviations at 390 × 844, with the longest status sentence › AD3, a returning profile: the frame starts at 350 px or above
+[17/215] [composer-experimental] › e2e/composer-d11a-remediation.spec.ts:427:5 › accepted deviations at 390 × 844, with the longest status sentence › AD4, a first visit: the frame starts at 373 px or above
+[18/215] [composer-experimental] › e2e/composer-d11a.spec.ts:112:3 › D1.1a acceptance › AC1, AC29: one scope label; the Publish panel says publication needs a connected authority, and nothing sends or publishes
+[19/215] [composer-experimental] › e2e/composer-d11a.spec.ts:137:3 › D1.1a acceptance › AC9: nothing offers to review or certify a confirmation step, and approval is never said to cover one
+  1) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:76:3 › A6a: the experimental build's reader › no section, or an empty one: the toast as before, and no warning 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('nav-projects')
+        - locator resolved to <button class="ab__crumb" data-testid="nav-projects">Projects</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        112 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      41 |
+      42 | async function toProjects(page: Page) {
+    > 43 |   await page.getByTestId("nav-projects").click();
+         |                                          ^
+      44 |   await expect(page.getByTestId("import-project")).toBeVisible();
+      45 | }
+      46 |
+        at toProjects (/home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:43:42)
+        at importFile (/home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:48:9)
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:86:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6a-experimental--65456-st-as-before-and-no-warning-composer-experimental/error-context.md
+
+
+[20/215] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:92:3 › A6a: the experimental build's reader › a file with compositions: a standing warning says so; the rest arrives under a new identity; the Sample and other projects are untouched
+[21/215] [composer-experimental] › e2e/composer-d11a.spec.ts:163:3 › D1.1a acceptance › AC10: every approval on screen says where it was given, through a draft approved on this device
+[22/215] [composer-experimental] › e2e/composer-d11a.spec.ts:210:3 › D1.1a acceptance › AC14: picker, status sentence and primary action are consecutive Tab stops within 10 of the skip link
+  2) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:92:3 › A6a: the experimental build's reader › a file with compositions: a standing warning says so; the rest arrives under a new identity; the Sample and other projects are untouched 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('notice-import-warning')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('notice-import-warning')
+
+
+      108 |     await expect(page.getByTestId("project-context")).toContainText("Checkout copy");
+      109 |     await expect(page.getByTestId("toast")).toContainText("Opened “Checkout copy”");
+    > 110 |     await expect(warning(page)).toBeVisible();
+          |                                 ^
+      111 |     await expect(page.getByTestId("notice-import-warning-text")).toHaveText(WARNING("Checkout copy"));
+      112 |     await expect(warning(page)).toHaveAttribute("role", "status");
+      113 |     await expect(warning(page)).toHaveAttribute("aria-live", "polite");
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:110:33
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6a-experimental--58f54-ther-projects-are-untouched-composer-experimental/error-context.md
+
+
+[23/215] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:142:3 › A6a: the experimental build's reader › the export writer writes no compositions, from a project that has one
+[24/215] [composer-experimental] › e2e/composer-d11a.spec.ts:236:3 › D1.1a acceptance › AC14, first visit: the primary action is within 10 Tab stops, plus the guide's entry on a phone or tablet
+[25/215] [composer-experimental] › e2e/composer-d11a.spec.ts:261:3 › D1.1a acceptance › AC15, AC28: on a phone the status sentence wraps in its pill before the action leaves its row, whatever the text metrics
+[26/215] [composer-experimental] › e2e/composer-d11a.spec.ts:302:3 › D1.1a acceptance › AC14, AC26: the approval dialog names the A2UI version, keeps focus inside, and returns it
+[27/215] [composer-experimental] › e2e/composer-d11a.spec.ts:339:5 › D1.1a acceptance › AC14: no axe finding at 1440 px, in the Library, a draft's Publish panel and the approval dialog
+[28/215] [composer-experimental] › e2e/composer-d11a.spec.ts:339:5 › D1.1a acceptance › AC14: no axe finding at 820 px, in the Library, a draft's Publish panel and the approval dialog
+[29/215] [composer-experimental] › e2e/composer-d11a.spec.ts:339:5 › D1.1a acceptance › AC14: no axe finding at 390 px, in the Library, a draft's Publish panel and the approval dialog
+[30/215] [composer-experimental] › e2e/composer-d11a.spec.ts:360:3 › D1.1a acceptance › AC17: a fresh device sees the sample's approvals as the sample's, and Hotel search v1's private-input refusal
+[31/215] [composer-experimental] › e2e/composer-d11a.spec.ts:387:3 › D1.1a acceptance › AC27: exactly one sentence and one panel state the version's standing, approved and draft
+[32/215] [composer-experimental] › e2e/composer-d11a.spec.ts:424:5 › D1.1a acceptance › AC24 at 1440 px: with a project open, the Library has one scope label and one navigation
+[33/215] [composer-experimental] › e2e/composer-d11a.spec.ts:424:5 › D1.1a acceptance › AC24 at 820 px: with a project open, the Library has one scope label and one navigation
+[34/215] [composer-experimental] › e2e/composer-d11a.spec.ts:424:5 › D1.1a acceptance › AC24 at 390 px: with a project open, the Library has one scope label and one navigation
+[35/215] [composer-experimental] › e2e/composer-d11a.spec.ts:448:3 › D1.1a acceptance › AC33: a device draft that collides with the sample is kept unchanged, and the Library says which sample versions it kept out
+[36/215] [composer-experimental] › e2e/composer-d11a.spec.ts:483:3 › D1.1a acceptance › AC36: the reference corpus is reachable from the Compositions panel and lists every emitted surface
+[37/215] [composer-experimental] › e2e/composer-d13a.spec.ts:154:3 › D1.3a: a project's own compositions › AC47, AC51 to AC53, AC56: a shadcn/ui preference form from scratch, on the project's own catalog
+  3) [composer-experimental] › e2e/composer-d13a.spec.ts:154:3 › D1.3a: a project's own compositions › AC47, AC51 to AC53, AC56: a shadcn/ui preference form from scratch, on the project's own catalog 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('project-scope-note')
+    Expected substring: "The project’s Export does not include compositions or their approvals."
+    Received string:    "Kept in this browser, for this project only. Save a copy… in the project menu includes compositions, without their approvals. They are checked and drawn with shadcn/ui as packaged: vocabulary changes made in Catalog or Governance do not apply to them."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('project-scope-note')
+        14 × locator resolved to <p class="cg-scope" data-testid="project-scope-note">Kept in this browser, for this project only. Save…</p>
+           - unexpected value "Kept in this browser, for this project only. Save a copy… in the project menu includes compositions, without their approvals. They are checked and drawn with shadcn/ui as packaged: vocabulary changes made in Catalog or Governance do not apply to them."
+
+
+      179 |     await expect(page.getByTestId("project-empty")).toContainText("No compositions yet");
+      180 |     // AC56: the project's Export does not carry its compositions, and the workspace says so.
+    > 181 |     await expect(page.getByTestId("project-scope-note")).toContainText("The project’s Export does not include compositions or their approvals.");
+          |                                                          ^
+      182 |
+      183 |     // AC60: the form opens with focus on the name, refuses an empty one in words, and Escape returns focus.
+      184 |     await page.getByTestId("new-composition-open").click();
+        at /home/user/dspack-studio/e2e/composer-d13a.spec.ts:181:58
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-d13a-D1-3a-a-proj-bbb44-n-the-project-s-own-catalog-composer-experimental/error-context.md
+
+
+[38/215] [composer-experimental] › e2e/composer-d13a.spec.ts:259:3 › D1.3a: a project's own compositions › AC51, AC53: an Astryx form starts honestly incomplete, says what it lacks, and works once it has it
+[39/215] [composer-experimental] › e2e/composer-d13a.spec.ts:304:3 › D1.3a: a project's own compositions › AC48, AC49, AC55: two projects share nothing; approval binds the project's own version; a rename keeps everything
+[40/215] [composer-experimental] › e2e/composer-d13a.spec.ts:381:3 › D1.3a: a project's own compositions › AC50, AC58: the sample's records stay byte-identical; Delete states and removes; Duplicate copies none; an Example says why
+[41/215] [composer-experimental] › e2e/composer-d13a.spec.ts:426:3 › D1.3a: a project's own compositions › AC54: From a block offers the project's own accepted Build surface, and never another project's
+[42/215] [composer-experimental] › e2e/composer-d13a.spec.ts:468:3 › D1.3a: a project's own compositions › AC57: a project's compositions ask nothing of the network beyond the page and the model list
+[43/215] [composer-experimental] › e2e/composer-d13a.spec.ts:511:3 › D1.3a remediation, condition 1: the first draft is never a dead end › shadcn/ui: no purpose is preselected, the two it cannot complete say why, and a destructive draft can be re-purposed
+[44/215] [composer-experimental] › e2e/composer-d13a.spec.ts:579:3 › D1.3a remediation, condition 1: the first draft is never a dead end › Astryx: a chosen purpose says what it needs, the rule still refuses until it has it, and the purpose can change and change back
+[45/215] [composer-experimental] › e2e/composer-d13a.spec.ts:624:3 › D1.3a remediation, conditions 2 and 3: a shadcn/ui promotion › the report fits with its heading, counts and Promote in view; “Remove them” removes the provider buttons inside their branch
+[46/215] [composer-experimental] › e2e/composer-d13a.spec.ts:680:3 › D1.3a remediation, condition 4: two statements made true › an edit's “checks need to run again” goes when a check starts; a project's approval never mentions a Playground
+[47/215] [composer-experimental] › e2e/composer-d13a.spec.ts:718:3 › D1.3a remediation, condition 5: shadcn/ui text, edited in place › a label, an option, an alert's text and a button's label change on the canvas, keep their ids, and survive a reload
+[48/215] [composer-experimental] › e2e/composer-d13a.spec.ts:812:3 › D1.3a remediation, condition 6: the shadcn/ui canvas legible under either workspace appearance › a form with a text area, checkbox, switch and separator, drawn natively since C5a, has no contrast finding, under a dark and a light workspace alike
+[49/215] [composer-experimental] › e2e/composer-d13a.spec.ts:858:5 › D1.3a: responsive and accessible (AC60) › 1440 px: the header, New composition and the list, without overflow, and axe-clean
+[50/215] [composer-experimental] › e2e/composer-d13a.spec.ts:858:5 › D1.3a: responsive and accessible (AC60) › 1280 px: the header, New composition and the list, without overflow, and axe-clean
+[51/215] [composer-experimental] › e2e/composer-d13a.spec.ts:858:5 › D1.3a: responsive and accessible (AC60) › 1024 px: the header, New composition and the list, without overflow, and axe-clean
+[52/215] [composer-experimental] › e2e/composer-d13a.spec.ts:858:5 › D1.3a: responsive and accessible (AC60) › 390 px: the header, New composition and the list, without overflow, and axe-clean
+[53/215] [composer-experimental] › e2e/composer-d13a.spec.ts:890:3 › D1.3a: responsive and accessible (AC60) › 390 px: From a block, without overflow, with 44 px targets, and axe-clean
+  4) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:142:3 › A6a: the experimental build's reader › the export writer writes no compositions, from a project that has one 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: page.waitForEvent: Test timeout of 120000ms exceeded.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+      146 |       [JSON.stringify(projectFile("Bad", { ...populated, flows: "three of them" })), `The file's flows field is malformed (not a list) — re-export the project and try again. ${NOTHING_ADDED}`],
+      147 |     ] as const) {
+    > 148 |       await page.getByTestId("import-project-input").setInputFiles(asUpload("Bad", body));
+          |                                                ^
+      149 |       await expect(page.getByTestId("import-error")).toHaveText(error);
+      150 |       await expect(page.getByTestId("import-error")).toHaveAttribute("role", "alert");
+      151 |       await expect(warning(page)).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:148:48
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6a-experimental--d58a2-from-a-project-that-has-one-composer-experimental/error-context.md
+
+
+[54/215] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:156:3 › A6a: the experimental build's reader › refused and cancelled imports write nothing, and raise no warning
+[55/215] [composer-experimental] › e2e/composer-d13a.spec.ts:943:3 › D1.3a: exact version identity in a project (AC55) › AC55: withdraw and restore bind the project's own version; the same id in another project keeps its approval
+  5) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:156:3 › A6a: the experimental build's reader › refused and cancelled imports write nothing, and raise no warning 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('import-error')
+    Expected: "That file isn’t valid JSON."
+    Received: "That file isn’t a Composer project copy. Nothing was added to your projects."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('import-error')
+        14 × locator resolved to <p role="alert" class="ph__error" data-testid="import-error">That file isn’t a Composer project copy. Nothing …</p>
+           - unexpected value "That file isn’t a Composer project copy. Nothing was added to your projects."
+
+
+      164 |     await start(page);
+      165 |     for (const [width, height] of [
+    > 166 |       [390, 844],
+          |                  ^
+      167 |       [320, 640],
+      168 |     ]) {
+      169 |       await page.setViewportSize({ width, height });
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:166:54
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6a-experimental--c055b-othing-and-raise-no-warning-composer-experimental/error-context.md
+
+
+[56/215] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:178:3 › A6a: the experimental build's reader › by keyboard, at desktop and phone widths: the warning fits, its Dismiss is a real target, and axe finds nothing
+[57/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:147:5 › V1: one application bar › V1.1 to V1.5 and V1.8 with the long name: fitted by measurement, no overlap or overflow, one row of destinations, 44 px targets and 12 px text
+[58/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:147:5 › V1: one application bar › V1.1 to V1.5 and V1.8 with a short name: fitted by measurement, no overlap or overflow, one row of destinations, 44 px targets and 12 px text
+[59/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:193:5 › V1: one application bar › V1.4 at 390 px: the current destination is in view, a focused one scrolls wholly into view, and the edges say where more lies
+  6) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:178:3 › A6a: the experimental build's reader › by keyboard, at desktop and phone widths: the warning fits, its Dismiss is a real target, and axe finds nothing 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('notice-import-warning-text')
+    Expected: "This file has compositions; this build does not keep them. This version of Composer imported “Keyboard copy” without them. The file you imported still has them; an export from this project will not include them."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('notice-import-warning-text')
+
+
+      185 |
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:187:66
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6a-experimental--3d1fc-arget-and-axe-finds-nothing-composer-experimental/error-context.md
+
+
+[60/215] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens
+[61/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:193:5 › V1: one application bar › V1.4 at 320 px: the current destination is in view, a focused one scrolls wholly into view, and the edges say where more lies
+[62/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:232:3 › V1: one application bar › V1.6: every control on the bar is reached by Tab in visual order, with a visible focus and aria-current
+[63/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:269:5 › V1: one application bar › V1.7 at 1440 px: the bar keeps its height on every destination of a project and of the Sample
+  7) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('notice-import-warning-text')
+    Expected: "This file has compositions; this build does not keep them. This version of Composer imported “Phone copy 390” without them. The file you imported still has them; an export from this project will not include them."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('notice-import-warning-text')
+
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:212:68
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6a-experimental--69adb--on-screen-once-Build-opens-composer-experimental/error-context.md
+
+
+[64/215] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:221:3 › A6a: the experimental build's reader › S1, unchanged here: a second file with compositions under the same name raises the warning anew, on screen at a phone's width
+[65/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:269:5 › V1: one application bar › V1.7 at 1366 px: the bar keeps its height on every destination of a project and of the Sample
+  8) [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:221:3 › A6a: the experimental build's reader › S1, unchanged here: a second file with compositions under the same name raises the warning anew, on screen at a phone's width 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('notice-import-warning-text')
+    Expected: "This file has compositions; this build does not keep them. This version of Composer imported “Checkout copy” without them. The file you imported still has them; an export from this project will not include them."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('notice-import-warning-text')
+
+        at /home/user/dspack-studio/e2e/composer-a6a-experimental.spec.ts:235:68
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6a-experimental--9d951-n-screen-at-a-phone-s-width-composer-experimental/error-context.md
+
+
+[66/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:196:3 › V2.1: the stage and the artboard › the stage is the workspace's own ink over its ground, distinct from it; the artboard sits on it with a shadow; no literal colour in its rules
+[67/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:269:5 › V1: one application bar › V1.7 at 820 px: the bar keeps its height on every destination of a project and of the Sample
+[68/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:269:5 › V1: one application bar › V1.7 at 390 px: the bar keeps its height on every destination of a project and of the Sample
+[69/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:265:5 › V2.1: the stage and the artboard › 820 px: below a short composition, the stage reaches the bottom of the window and the page is no longer for it
+[70/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:265:5 › V2.1: the stage and the artboard › 390 px: below a short composition, the stage reaches the bottom of the window and the page is no longer for it
+[71/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 1440 px: Projects, a project and the Sample, each in the same bar, axe-clean
+[72/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:307:3 › V2.2: text on the stage at 4.5:1 in every appearance › Select's note, a selection's label and an expected refusal, measured on the rendered page in each of the six appearances
+  9) [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 1440 px: Projects, a project and the Sample, each in the same bar, axe-clean 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByTestId('project-context')
+    Expected pattern: /Export/
+    Received string:  "Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleName" with timeout 5000ms
+      - waiting for getByTestId('project-context')
+        14 × locator resolved to <button type="button" data-bar-item="" aria-expanded="false" aria-haspopup="dialog" data-testid="project-context" class="ab-chip ab-chip--button" title="Northwind Benefits Enrollment — Employee Self-Service" aria-label="Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy">…</button>
+           - unexpected value "Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy"
+
+
+      340 |       // V6a (criterion 18): Export is in the chip's details, and the chip's name says so.
+      341 |       await expect(bar(page).getByTestId("project-export")).toHaveCount(0);
+    > 342 |       await expect(page.getByTestId("project-context")).toHaveAccessibleName(/Export/);
+          |                                                         ^
+      343 |       const style = (id: string) =>
+      344 |         page.getByTestId(id).evaluate((e) => {
+      345 |           const s = getComputedStyle(e);
+        at /home/user/dspack-studio/e2e/composer-v1-bar.spec.ts:342:57
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v1-bar-V1-one-app-efc9d-h-in-the-same-bar-axe-clean-composer-experimental/error-context.md
+
+
+[73/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 390 px: Projects, a project and the Sample, each in the same bar, axe-clean
+[74/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:344:3 › V2.3: the selection label › for an element at the artboard's top, middle and bottom edge, the label names it and covers nothing of the artboard; picking moves nothing
+[75/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:419:3 › V2.3: the selection label › 390 px: chosen in Structure, the label is on the stage above the artboard once the sheet is closed
+  10) [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 390 px: Projects, a project and the Sample, each in the same bar, axe-clean 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByTestId('project-context')
+    Expected pattern: /Export/
+    Received string:  "Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleName" with timeout 5000ms
+      - waiting for getByTestId('project-context')
+        14 × locator resolved to <button type="button" data-bar-item="" aria-expanded="false" aria-haspopup="dialog" data-testid="project-context" class="ab-chip ab-chip--button" title="Northwind Benefits Enrollment — Employee Self-Service" aria-label="Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy">…</button>
+           - unexpected value "Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy"
+
+
+      340 |       // V6a (criterion 18): Export is in the chip's details, and the chip's name says so.
+      341 |       await expect(bar(page).getByTestId("project-export")).toHaveCount(0);
+    > 342 |       await expect(page.getByTestId("project-context")).toHaveAccessibleName(/Export/);
+          |                                                         ^
+      343 |       const style = (id: string) =>
+      344 |         page.getByTestId(id).evaluate((e) => {
+      345 |           const s = getComputedStyle(e);
+        at /home/user/dspack-studio/e2e/composer-v1-bar.spec.ts:342:57
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v1-bar-V1-one-app-0b4c8-h-in-the-same-bar-axe-clean-composer-experimental/error-context.md
+
+
+[76/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 320 px: Projects, a project and the Sample, each in the same bar, axe-clean
+[77/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 1440 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery
+  11) [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 320 px: Projects, a project and the Sample, each in the same bar, axe-clean 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByTestId('project-context')
+    Expected pattern: /Export/
+    Received string:  "Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleName" with timeout 5000ms
+      - waiting for getByTestId('project-context')
+        14 × locator resolved to <button type="button" data-bar-item="" aria-expanded="false" aria-haspopup="dialog" data-testid="project-context" class="ab-chip ab-chip--button" title="Northwind Benefits Enrollment — Employee Self-Service" aria-label="Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy">…</button>
+           - unexpected value "Northwind Benefits Enrollment — Employee Self-Service, This device only · shadcn/ui: project details and Save a copy"
+
+
+      340 |       // V6a (criterion 18): Export is in the chip's details, and the chip's name says so.
+      341 |       await expect(bar(page).getByTestId("project-export")).toHaveCount(0);
+    > 342 |       await expect(page.getByTestId("project-context")).toHaveAccessibleName(/Export/);
+          |                                                         ^
+      343 |       const style = (id: string) =>
+      344 |         page.getByTestId(id).evaluate((e) => {
+      345 |           const s = getComputedStyle(e);
+        at /home/user/dspack-studio/e2e/composer-v1-bar.spec.ts:342:57
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v1-bar-V1-one-app-31c12-h-in-the-same-bar-axe-clean-composer-experimental/error-context.md
+
+
+  12) [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 1440 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('project-scope-note')
+    Expected substring: "The project’s Export does not include compositions or their approvals."
+    Received string:    "Kept in this browser, for this project only. Save a copy… in the project menu includes compositions, without their approvals. They are checked and drawn with shadcn/ui as packaged: vocabulary changes made in Catalog or Governance do not apply to them."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('project-scope-note')
+        14 × locator resolved to <p class="cg-scope" data-testid="project-scope-note">Kept in this browser, for this project only. Save…</p>
+           - unexpected value "Kept in this browser, for this project only. Save a copy… in the project menu includes compositions, without their approvals. They are checked and drawn with shadcn/ui as packaged: vocabulary changes made in Catalog or Governance do not apply to them."
+
+
+      467 |       expect(count(text, /kept in this browser/gi)).toBe(1);
+      468 |       await expect(note).toBeVisible();
+    > 469 |       await expect(note).toContainText(EXPORT);
+          |                          ^
+      470 |       await expect(note).toContainText(VOCABULARY);
+      471 |       await expect(page.getByTestId("project-empty")).not.toContainText("Kept in this browser");
+      472 |
+        at /home/user/dspack-studio/e2e/composer-v2-stage.spec.ts:469:26
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v2-stage-V2-4-to--c8922-re-said-once-in-the-gallery-composer-experimental/error-context.md
+
+
+[78/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:365:3 › V1: one application bar › V1.10: the Sample has its own entry on Projects, between the designer's projects and the examples, and it opens the Sample and the Playground
+[79/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 390 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery
+[80/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:416:5 › V1: one application bar › V1.11 at 1440 × 900: the bar is sticky, and a focused control is never under it
+[81/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:416:5 › V1: one application bar › V1.11 at 390 × 844: the bar is sticky, and a focused control is never under it
+  13) [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 390 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('project-scope-note')
+    Expected substring: "The project’s Export does not include compositions or their approvals."
+    Received string:    "Kept in this browser, for this project only. Save a copy… in the project menu includes compositions, without their approvals. They are checked and drawn with shadcn/ui as packaged: vocabulary changes made in Catalog or Governance do not apply to them."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('project-scope-note')
+        14 × locator resolved to <p class="cg-scope" data-testid="project-scope-note">Kept in this browser, for this project only. Save…</p>
+           - unexpected value "Kept in this browser, for this project only. Save a copy… in the project menu includes compositions, without their approvals. They are checked and drawn with shadcn/ui as packaged: vocabulary changes made in Catalog or Governance do not apply to them."
+
+
+      467 |       expect(count(text, /kept in this browser/gi)).toBe(1);
+      468 |       await expect(note).toBeVisible();
+    > 469 |       await expect(note).toContainText(EXPORT);
+          |                          ^
+      470 |       await expect(note).toContainText(VOCABULARY);
+      471 |       await expect(page.getByTestId("project-empty")).not.toContainText("Kept in this browser");
+      472 |
+        at /home/user/dspack-studio/e2e/composer-v2-stage.spec.ts:469:26
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v2-stage-V2-4-to--a3ea6-re-said-once-in-the-gallery-composer-experimental/error-context.md
+
+
+[82/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:416:5 › V1: one application bar › V1.11 at 1280 × 400: the bar is sticky, and a focused control is never under it
+[83/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:502:3 › V2.4, row 52: content only › a content element's kind is said in its own heading, once; an element a person presses has no such line
+[84/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:416:5 › V1: one application bar › V1.11 at 900 × 400: the bar is sticky, and a focused control is never under it
+[85/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:528:5 › V2.4 and V2.5, row 61: From a block you accepted in Build › 1440 px: the list's paragraph goes once the confirmation says what the draft opens with and that the surface and the block do not change
+[86/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:416:5 › V1: one application bar › V1.11 at 390 × 400: the bar is static, taking more than a fifth of the window
+[87/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:416:5 › V1: one application bar › V1.11 at 320 × 256: the bar is static, taking more than a fifth of the window
+[88/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:528:5 › V2.4 and V2.5, row 61: From a block you accepted in Build › 390 px: the list's paragraph goes once the confirmation says what the draft opens with and that the surface and the block do not change
+[89/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:445:5 › V1: one application bar › V1.11 at 1440 × 900: a destination pressed on the sticky bar, or the Sample opened from Projects, starts at its top
+[90/215] [composer-experimental] › e2e/composer-v2-stage.spec.ts:558:3 › V2.8: the Checkbox and Switch insert hints › say that nothing sends their values, and no longer that they are saved or take effect
+[91/215] [composer-experimental] › e2e/composer-v1-bar.spec.ts:445:5 › V1: one application bar › V1.11 at 390 × 844: a destination pressed on the sticky bar, or the Sample opened from Projects, starts at its top
+[92/215] [composer-experimental] › e2e/composer-v4.spec.ts:63:3 › A: three places in a project › the bar has Build, Compositions and Design system; Design system's views are reached from its toolbar, Build's older pages from its Technical details, and every route resolves
+[93/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:67:3 › V5-1: what is in the list, and what each thing is › 14: a new project's list says what a screen, a journey and a composition are, once; nothing offers to make a composition
+[94/215] [composer-experimental] › e2e/composer-v4.spec.ts:116:3 › A: three places in a project › on a phone the three places fit without a scrolling row, and Build's older pages stay reachable
+[95/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:85:3 › V5-1: what is in the list, and what each thing is › D1: the design system's examples are behind their disclosure, each marked Example; the ones it refuses are not offered
+[96/215] [composer-experimental] › e2e/composer-v4.spec.ts:131:3 › B: Projects, the front door › the first visit starts a project from a design system, in a dialog that keeps focus and gives it back
+[97/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:108:3 › V5-1: what is in the list, and what each thing is › 14: a screen's Inspector says it is a screen, names every step that uses it, and its Reuse section makes a composition from it (A3)
+[98/215] [composer-experimental] › e2e/composer-v4.spec.ts:169:3 › B: Projects, the front door › a project's card opens it, and its menu renames, duplicates, exports and removes it after a confirmation
+[99/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:139:3 › V5-1: what is in the list, and what each thing is › D5: removing a screen asks once, in place, naming what uses it; its steps keep their words and are left waiting for another
+[100/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:161:3 › V5-1: what is in the list, and what each thing is › D1: a step's Inspector says which step of which journey it is; its title shows only where it differs from its screen's name
+  14) [composer-experimental] › e2e/composer-v4.spec.ts:169:3 › B: Projects, the front door › a project's card opens it, and its menu renames, duplicates, exports and removes it after a confirmation 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('menu').getByRole('menuitem')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "Rename…",
+        "Duplicate",
+    -   "Export",
+    +   "Save a copy…",
+        "Remove…",
+      ]
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByRole('menu').getByRole('menuitem')
+        14 × locator resolved to 4 elements
+
+
+      180 |     await menu.click();
+      181 |     await expect(page.getByRole("menu")).toBeVisible();
+    > 182 |     await expect(page.getByRole("menu").getByRole("menuitem")).toHaveText(["Rename…", "Duplicate", "Export", "Remove…"]);
+          |                                                                ^
+      183 |     // Each item is on top where it is drawn, as a pointer finds it. A click() would pass even when the card clipped its
+      184 |     // menu, since Playwright first scrolls the clipped card's content to bring the item out (V4.md, section 10).
+      185 |     const hidden = await page
+        at /home/user/dspack-studio/e2e/composer-v4.spec.ts:182:64
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v4-B-Projects-the-e8085-ves-it-after-a-confirmation-composer-experimental/error-context.md
+
+
+[101/215] [composer-experimental] › e2e/composer-v4.spec.ts:229:3 › B: Projects, the front door › the Sample and the read-only examples are one step away, under Explore
+[102/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:176:3 › V5-1: the stage draws what is chosen › choosing one screen after another draws each in turn
+[103/215] [composer-experimental] › e2e/composer-v4.spec.ts:250:3 › C: Build's first run › offers truthful starting points on Home, and keeps the technical settings one step away in New…
+[104/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:189:3 › V5-1: journey names and results not kept › 16: duplicates are told apart by where they start and never renamed; a rename to a used name is refused in place
+[105/215] [composer-experimental] › e2e/composer-v4.spec.ts:296:3 › C: Build's first run › a screen starter opens its example, never a draft, and its picture is the very screen the artboard draws
+[106/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:211:3 › V5-1: journey names and results not kept › 16: a second journey from the same starting point is given the next free name
+[107/215] [composer-experimental] › e2e/composer-v4.spec.ts:319:3 › C: Build's first run › a journey starter proposes an outline to edit before anything is made
+[108/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:228:3 › V5-1: journey names and results not kept › 16: a draft is listed under Drafts, selected and focused; Keep keeps it, Discard takes one off the list, and leaving with one asks once
+[109/215] [composer-experimental] › e2e/composer-v4.spec.ts:334:3 › C: Build's first run › accepting a journey's outline keeps each step's goal as its sentence (D4)
+[110/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:268:3 › V5-1: journey names and results not kept › 16: with a draft not kept, the browser's own leave warning is asked for; once nothing is at risk, it is not
+[111/215] [composer-experimental] › e2e/composer-v4.spec.ts:377:3 › C: Build's first run › an optional guided first build walks through asking, looking and where kept screens go
+[112/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:293:3 › V5-2: the strip › 1: each step is a card in order; a waiting, a removed and a refused step are drawn differently, with their words
+[113/215] [composer-experimental] › e2e/composer-v4.spec.ts:394:3 › C: Build's first run › on a phone, with a model to build from, New…'s request and its Build button are in view, with no sideways scroll
+[114/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:321:3 › V5-2: the strip › 2: the strip is one tab stop; arrows, Home and End move the selection and the line, artboard and Inspector follow; Enter goes to the step
+[115/215] [composer-experimental] › e2e/composer-v4.spec.ts:408:3 › D: the Compositions gallery › a project's Compositions open on a gallery of inert, truthful thumbnails; a card opens the composition and the toolbar returns
+[116/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:359:3 › V5-2: the strip › a step is added at the end, moved earlier and later, and removed after one question; the store follows
+[117/215] [composer-experimental] › e2e/composer-v4.spec.ts:447:3 › D: the Compositions gallery › a thumbnail is never better than the canvas: a wireframe part is said, and a withdrawn approval is not drawn
+[118/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:440:3 › V5-3: what moves a step on › 3: one row per action, in the quoted words of its controls; ticking adds the name once and says where it goes; the cards follow
+[119/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:477:3 › V5-3: what moves a step on › 3: a dialog's confirmation is a row, its trigger and cancel can't move on; nothing to press says only Next; a stale name stays until Remove
+[120/215] [composer-experimental] › e2e/composer-v4.spec.ts:510:3 › E: New composition is a dialog › with a blank start and From a block inside it, keeping focus and giving it back
+[121/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:518:3 › V5-3: what moves a step on › 3: no control writes terminal; a step that has it keeps it, and its branching note, through edits, saves and a move
+[122/215] [composer-experimental] › e2e/composer-v4.spec.ts:540:3 › E: New composition is a dialog › on a phone, opened from the list's sheet, its fields are 44 px and Escape closes it alone, giving focus back
+[123/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:585:3 › V5-4: Walk through › 4: one way in; a ticked control moves on, another says Preview only once; the end; Start over; focus on each heading and back on the switch
+[124/215] [composer-experimental] › e2e/composer-v4.spec.ts:572:3 › E: New composition is a dialog › with nothing selected (the Sample's only draft of a block discarded), All compositions leads back to the gallery
+[125/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:658:3 › V5-4: Walk through › 4: Escape: a control in the artboard keeps it, an open sheet takes it next, then Edit on the same step; never out of the journey
+[126/215] [composer-experimental] › e2e/composer-v6a.spec.ts:125:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's starting points draw through the shared Thumbnail, with nothing focusable, live or dialog-like inside, and no side effect
+[127/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:692:3 › V5-4: Walk through › 5: one label in Walk through, the full sentence on first entry only, and no honesty note in Edit
+[128/215] [composer-experimental] › e2e/composer-v6a.spec.ts:145:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: Build's list, strip, Overview, picker and Inspector draw through it, quiet everywhere
+[129/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:726:3 › V5: progressive disclosure (section 11) › 6: a draft's ids, timing and passed checks are under Technical details; the list says nothing of checks that pass
+[130/215] [composer-experimental] › e2e/composer-v6a.spec.ts:164:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: the Compositions gallery and the Projects page's pictures draw through it, quiet, with no dialog roles left
+[131/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:770:3 › V5: progressive disclosure (section 11) › 6: a replay of a screen the project has says so without its id
+[132/215] [composer-experimental] › e2e/composer-v6a.spec.ts:196:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 15: a dialog's actions lie inside its thumbnail, on the starting points, the list and the strip, at desktop and phone sizes
+[133/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:785:3 › V5: progressive disclosure (section 11) › 6: a journey's step count is shown once, in the list, at every focus stop
+[134/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:802:3 › V5: progressive disclosure (section 11) › 6: Export catalog is in Design system and not in Build; it downloads the catalog
+[135/215] [composer-experimental] › e2e/composer-v6a.spec.ts:234:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: honest states in words: a partly wireframe picture is tagged, a refused one says so, an unavailable one says why
+[136/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:825:3 › V5: carried findings (section 11) › 16: the model list answering late leaves the request box where it is, with focus and selection
+[137/215] [composer-experimental] › e2e/composer-v6a.spec.ts:294:3 › V6a, criteria 14 and 15: one Thumbnail, quiet, honest and framed whole › 14: pictures are mounted near view and at most four draw at once, in view order
+[138/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:869:3 › V5: carried findings (section 11) › 16: From a block, in a project with none, says when blocks are offered, without naming a model
+[139/215] [composer-experimental] › e2e/composer-v6a.spec.ts:325:3 › V6a, criterion 16: the Compositions gallery mounts what is near view › 16: on a phone the Sample's gallery mounts the pictures in and near view, not every card, and the rest as they come near
+[140/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:891:5 › The V5 review, condition V2: New… puts focus in its request box, in view › V2: with no model, from a journey on the stage, New…'s journey and screen each focus their box, in view
+[141/215] [composer-experimental] › e2e/composer-v6a.spec.ts:355:5 › V6a, criterion 17: a fact is a toast, a failure stays › 17: at 390 px the toast is as wide as its words need, inside the window, and breaks no word
+[142/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:891:5 › The V5 review, condition V2: New… puts focus in its request box, in view › V2: with no model, on a phone, from a journey on the stage, New…'s journey and screen each focus their box, in view
+[143/215] [composer-experimental] › e2e/composer-v6a.spec.ts:355:5 › V6a, criterion 17: a fact is a toast, a failure stays › 17: at 820 px the toast is as wide as its words need, inside the window, and breaks no word
+[144/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:891:5 › The V5 review, condition V2: New… puts focus in its request box, in view › V2: with a model, from a journey on the stage, New…'s journey and screen each focus their box, in view
+[145/215] [composer-experimental] › e2e/composer-v6a.spec.ts:370:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: opening a project says so once, as a status toast that takes no focus, leaves, and is not repeated in the session
+[146/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:931:3 › The V5 review, condition V3: honest artboards › V3: shadcn/ui's Tabs is drawn partly as a wireframe and says so, with its titles and no ids; the invitation is drawn natively
+[147/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:958:3 › The V5 review, condition V3: honest artboards › V3: with no native drawing, a sketched control never moves a step on; a name ticked earlier is kept with Remove; the sketch names no action; Next moves on
+[148/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:1109:3 › The V5 review's integration checks: the invitation dialog (#178) in Walk through › the Inspector and the walk agree: Send invitations moves the step on; the opener and Cancel can't
+[149/215] [composer-experimental] › e2e/composer-v6a.spec.ts:394:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: Escape dismisses the toast and puts focus back where it was before the toast
+[150/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:1118:3 › The V5 review's integration checks: the invitation dialog (#178) in Walk through › Escape inside the dialog closes it and stays in Walk through, focus on its opener; the next Escape returns to Edit
+[151/215] [composer-experimental] › e2e/composer-v6a.spec.ts:408:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed
+[152/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:1142:3 › The V5 review's integration checks: the invitation dialog (#178) in Walk through › Escape on the opener of the open dialog returns to Edit: the dialog takes the key only from inside its panel
+[153/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:1158:3 › The V5 review's integration checks: the invitation dialog (#178) in Walk through › by keyboard: Cancel closes the dialog and doesn't move on; the opener reopens it; Send invitations moves on, focus on the next step's heading, announced
+[154/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:1195:3 › The V5 review's integration checks: the invitation dialog (#178) in Walk through › 320 px: the walked dialog stays inside its frame, which is F1's; the page never scrolls sideways
+[155/215] [composer-experimental] › e2e/composer-v5-journeys.spec.ts:1224:3 › The V5 review's integration checks: the invitation dialog (#178) in Walk through › 300 px: the dialog is clearly wider than its frame, which scrolls as a named region; Cancel ends the overflow, the opener brings it back
+[156/215] [composer-experimental] › e2e/composer-beta.spec.ts:92:1 › the owner's switch: an Astryx project is offered every approved block, and records-table expands from one named block call
+[157/215] [composer-experimental] › e2e/composer-beta.spec.ts:112:1 › the owner's switch: a shadcn/ui v3 project gets no blocks, the note says why, and the page posts today's bytes
+[158/215] [composer-experimental] › e2e/composer-beta.spec.ts:140:3 › a missing switch (production's reply, with no switch) offers no blocks on Astryx: today's bytes, and the note says why
+[159/215] [composer-experimental] › e2e/composer-beta.spec.ts:140:3 › a malformed switch (the Worker could not read its variable) offers no blocks on Astryx: today's bytes, and the note says why
+[160/215] [composer-experimental] › e2e/composer-beta.spec.ts:140:3 › a malformed switch (a reply that names an unknown reference) offers no blocks on Astryx: today's bytes, and the note says why
+[161/215] [composer-experimental] › e2e/composer-beta.spec.ts:140:3 › a disabled switch (switched off) offers no blocks on Astryx: today's bytes, and the note says why
+[162/215] [composer-experimental] › e2e/composer-beta.spec.ts:140:3 › a unreadable switch (the read fails) offers no blocks on Astryx: today's bytes, and the note says why
+[163/215] [composer-experimental] › e2e/composer-beta.spec.ts:140:3 › a unreadable switch (the static host's HTML page) offers no blocks on Astryx: today's bytes, and the note says why
+[164/215] [composer-experimental] › e2e/composer-beta.spec.ts:158:1 › with blocks off, an Astryx generation request is today's, byte for byte
+[165/215] [composer-experimental] › e2e/composer-beta.spec.ts:170:1 › an imported Astryx project under the owner's switch gets no blocks, the note says why, and the page posts today's bytes
+  15) [composer-experimental] › e2e/composer-v6a.spec.ts:408:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('nav-projects')
+        - locator resolved to <button class="ab__crumb" data-testid="nav-projects">Projects</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        113 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+      410 |     await start(page);
+      411 |     const id = await importWireframeProject(page, "Lost data");
+    > 412 |     await page.getByTestId("nav-projects").click();
+          |                                            ^
+      413 |     await page.evaluate((pid) => localStorage.removeItem(`composer.project.vocab.${pid}`), id);
+      414 |     await page.getByTestId(`project-open-${id}`).click();
+      415 |     const notice = page.getByTestId("notice");
+        at /home/user/dspack-studio/e2e/composer-v6a.spec.ts:412:44
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v6a-V6a-criterion-733ca-as-an-alert-until-dismissed-composer-experimental/error-context.md
+
+
+[166/215] [composer-experimental] › e2e/composer-v6a.spec.ts:426:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a later confirmation never hides an unresolved failure: the toast shows beside it, and the failure stays until dismissed
+  16) [composer-experimental] › e2e/composer-beta.spec.ts:170:1 › an imported Astryx project under the owner's switch gets no blocks, the note says why, and the page posts today's bytes 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-toggle-list')
+        - locator resolved to <button type="button" aria-label="List" aria-expanded="false" title="Show the list" aria-controls="«r11»-list" data-testid="bw-toggle-list" class="bw-tool bw-tool--icon">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> from <header data-rows="1" data-sticky="on" class="af-top ab" data-settled="true" data-testid="app-bar" data-fit-width="1280" data-context="project">…</header> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> from <header data-rows="1" data-sticky="on" class="af-top ab" data-settled="true" data-testid="app-bar" data-fit-width="1280" data-context="project">…</header> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        114 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> from <header data-rows="1" data-sticky="on" class="af-top ab" data-settled="true" data-testid="app-bar" data-fit-width="1280" data-context="project">…</header> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+       at workspace.ts:160
+
+      158 | /** V6b: open New… for a screen (opening the list first where it is a panel or a sheet). The request box takes focus. */
+      159 | export async function openNewScreen(page: Page) {
+    > 160 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+          |                                                                                                 ^
+      161 |   await page.getByTestId("bw-new").click();
+      162 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+      163 |   await page.getByTestId("build-kind-screen").click();
+        at openNewScreen (/home/user/dspack-studio/e2e/workspace.ts:160:97)
+        at build (/home/user/dspack-studio/e2e/composer-beta.spec.ts:82:3)
+        at /home/user/dspack-studio/e2e/composer-beta.spec.ts:180:3
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-beta-an-imported--da269-he-page-posts-today-s-bytes-composer-experimental/error-context.md
+
+
+[167/215] [composer-experimental] › e2e/composer-beta.spec.ts:190:1 › opted in and eligible, a null selection still posts today's generation bytes
+[168/215] [composer-experimental] › e2e/composer-beta.spec.ts:205:1 › a switch turned off applies to the next build, with no reload
+[169/215] [composer-experimental] › e2e/composer-beta.spec.ts:225:1 › a block surface accepted after the switch goes off still records its provenance
+[170/215] [composer-experimental] › e2e/composer-beta.spec.ts:253:1 › a switch that lists two blocks offers only those, in sidecar order
+[171/215] [composer-experimental] › e2e/composer-beta.spec.ts:265:1 › the preference is off on a fresh origin: the owner's switch alone offers nothing, and the page posts today's bytes
+[172/215] [composer-experimental] › e2e/composer-beta.spec.ts:278:1 › positive control: the experimental artifact carries the beta switch
+[173/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx records-table, example call: WCAG 2.2 AA in the rendered surface
+[174/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx records-table, min call: WCAG 2.2 AA in the rendered surface
+[175/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx records-table, max call: WCAG 2.2 AA in the rendered surface
+  17) [composer-experimental] › e2e/composer-v6a.spec.ts:426:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a later confirmation never hides an unresolved failure: the toast shows beside it, and the failure stays until dismissed 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('nav-projects')
+        - locator resolved to <button class="ab__crumb" data-testid="nav-projects">Projects</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r25»-t" aria-describedby="«r25»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r25»-t" aria-describedby="«r25»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        112 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <dialog open="" aria-labelledby="«r25»-t" aria-describedby="«r25»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+      429 |     const kept = await newProject(page, "Kept");
+      430 |     const id = await importWireframeProject(page, "Lost data");
+    > 431 |     await page.getByTestId("nav-projects").click();
+          |                                            ^
+      432 |     await page.evaluate((pid) => localStorage.removeItem(`composer.project.vocab.${pid}`), id);
+      433 |     await page.getByTestId(`project-open-${id}`).click();
+      434 |     const failure = page.getByTestId("notice").filter({ hasText: "could not be read" });
+        at /home/user/dspack-studio/e2e/composer-v6a.spec.ts:431:44
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v6a-V6a-criterion-9172d-ilure-stays-until-dismissed-composer-experimental/error-context.md
+
+
+[176/215] [composer-experimental] › e2e/composer-v6a.spec.ts:456:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: the chip opens its details, with Export, by pointer and keyboard; Escape returns to the chip; Export is not at the bar's end
+[177/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx records-table, long-token call: WCAG 2.2 AA in the rendered surface
+  18) [composer-experimental] › e2e/composer-v6a.spec.ts:456:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: the chip opens its details, with Export, by pointer and keyboard; Escape returns to the chip; Export is not at the bar's end 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByTestId('project-context')
+    Expected pattern: /Chip.*Export/
+    Received string:  "Chip, This device only · shadcn/ui: project details and Save a copy"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleName" with timeout 5000ms
+      - waiting for getByTestId('project-context')
+        14 × locator resolved to <button title="Chip" type="button" data-bar-item="" aria-expanded="false" aria-haspopup="dialog" data-testid="project-context" class="ab-chip ab-chip--button" aria-label="Chip, This device only · shadcn/ui: project details and Save a copy">…</button>
+           - unexpected value "Chip, This device only · shadcn/ui: project details and Save a copy"
+
+
+      462 |     await expect(chip).toHaveAttribute("aria-haspopup", "dialog");
+      463 |     await expect(chip).toHaveAttribute("aria-expanded", "false");
+    > 464 |     await expect(chip).toHaveAccessibleName(/Chip.*Export/);
+          |                        ^
+      465 |     // Export is no longer one of the bar's own controls.
+      466 |     await expect(page.getByTestId("project-export")).toHaveCount(0);
+      467 |
+        at /home/user/dspack-studio/e2e/composer-v6a.spec.ts:464:24
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-v6a-V6a-criterion-1ed13-ort-is-not-at-the-bar-s-end-composer-experimental/error-context.md
+
+
+[178/215] [composer-experimental] › e2e/composer-v6a.spec.ts:510:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: on a phone the chip and Export are at least 44 px tall and reached by touch
+[179/215] [composer-experimental] › e2e/composer-v6a.spec.ts:542:3 › V6a, criterion 19: one h1 per page, and the place's name in the bar only › 19: Build, empty and with a journey, the gallery and Design system each have one h1 outside rendered content, and no heading repeats the place
+[180/215] [composer-experimental] › e2e/composer-v6a.spec.ts:571:3 › V6a, refinements R1 to R3 › R1: Back to Build from an older page returns focus to the link that opened it
+[181/215] [composer-experimental] › e2e/composer-v6a.spec.ts:586:3 › V6a, refinements R1 to R3 › R2: a wireframe prints no raw property values, only its visible text
+[182/215] [composer-experimental] › e2e/composer-v6a.spec.ts:606:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen
+[183/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx auth-form, example call: WCAG 2.2 AA in the rendered surface
+[184/215] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:98:1 › the Catalog lists every bundled block, read-only: reference, version, status, intents, declared actions and streaming policy
+[185/215] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:133:1 › trusted: an accepted block surface is made with its block and refinable; its actions are host-owned and Composer sends nothing
+[186/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx auth-form, min call: WCAG 2.2 AA in the rendered surface
+[187/215] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:166:1 › edited: saving a hand edit drops the provenance, and the surface previews as an ordinary one
+[188/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx auth-form, max call: WCAG 2.2 AA in the rendered surface
+[189/215] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:181:1 › duplicated and deleted: a duplicate carries provenance that still verifies; deleting a project deletes its provenance
+[190/215] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:211:1 › imported: provenance survives export and import, still labels the surface, and is unavailable for refinement
+[191/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx auth-form, long-token call: WCAG 2.2 AA in the rendered surface
+[192/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx guide-steps, example call: WCAG 2.2 AA in the rendered surface
+[193/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx guide-steps, min call: WCAG 2.2 AA in the rendered surface
+[194/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx guide-steps, max call: WCAG 2.2 AA in the rendered surface
+[195/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx guide-steps, long-token call: WCAG 2.2 AA in the rendered surface
+[196/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:597:1 › Astryx: an accepted block surface keeps its heading, its names and its focus indicators in Preview
+[197/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:639:1 › Astryx: every reference surface in Preview, at every size: axe, and nothing cut off, scrolled in a box or drawn over
+[198/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:706:1 › Astryx: surfaces beyond the blocks in Preview, at every size: axe, and nothing cut off, scrolled in a box or drawn over
+  19) [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:211:1 › imported: provenance survives export and import, still labels the surface, and is unavailable for refinement 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForEvent: Test timeout of 60000ms exceeded.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+      83 |   // V4: Export is in the card's menu; the open project is the first card (the most recently opened).
+      84 |   await page.locator('[data-testid^="project-menu-"]').first().click();
+    > 85 |   const [download] = await Promise.all([page.waitForEvent("download"), page.locator('[data-testid^="project-export-"]').first().click()]);
+         |                                              ^
+      86 |   const path = await download.path();
+      87 |   const { readFileSync } = await import("node:fs");
+      88 |   return JSON.parse(readFileSync(path!, "utf8")) as Json;
+        at exportProjectFile (/home/user/dspack-studio/e2e/composer-blocks-provenance.spec.ts:85:46)
+        at /home/user/dspack-studio/e2e/composer-blocks-provenance.spec.ts:217:16
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-blocks-provenance-46370--unavailable-for-refinement-composer-experimental/error-context.md
+
+
+[199/215] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:229:1 › forged and stale: an imported record that does not verify is inert, names the reason, and earns no label
+  20) [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:229:1 › forged and stale: an imported record that does not verify is inert, names the reason, and earns no label 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForEvent: Test timeout of 60000ms exceeded.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+      83 |   // V4: Export is in the card's menu; the open project is the first card (the most recently opened).
+      84 |   await page.locator('[data-testid^="project-menu-"]').first().click();
+    > 85 |   const [download] = await Promise.all([page.waitForEvent("download"), page.locator('[data-testid^="project-export-"]').first().click()]);
+         |                                              ^
+      86 |   const path = await download.path();
+      87 |   const { readFileSync } = await import("node:fs");
+      88 |   return JSON.parse(readFileSync(path!, "utf8")) as Json;
+        at exportProjectFile (/home/user/dspack-studio/e2e/composer-blocks-provenance.spec.ts:85:46)
+        at /home/user/dspack-studio/e2e/composer-blocks-provenance.spec.ts:234:16
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-blocks-provenance-782a9-e-reason-and-earns-no-label-composer-experimental/error-context.md
+
+
+[200/215] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:281:1 › an Example session's save prunes its provenance too, and duplicating it carries exactly what still verifies
+[201/215] [composer-experimental] › e2e/composer-blocks.spec.ts:69:1 › the Settings preference persists across a reload, and each reference reports its blocks and their status
+[202/215] [composer-experimental] › e2e/composer-blocks.spec.ts:86:1 › scripted: a sign-in goal on shadcn expands auth-form at attempt 0, passes, costs no model call, and accepts with provenance
+[203/215] [composer-experimental] › e2e/composer-blocks.spec.ts:125:1 › the beta's Catalog export carries the action manifest: the accepted auth-form surface binds its actions by surface and name, and nothing else binds
+[204/215] [composer-experimental] › e2e/composer-blocks.spec.ts:186:1 › scripted: a refinement whose prior turn has no trace stays a refinement; it never restarts as a fresh block build
+[205/215] [composer-experimental] › e2e/composer-blocks.spec.ts:224:1 › hosted: the planner is asked which block; one block call with maxCalls 1 expands records-table, and nothing else is posted
+[206/215] [composer-experimental] › e2e/composer-blocks.spec.ts:244:1 › hosted: a provider failure on the block repair ends as failed-adapter, the Block row and a budget-aware failure stay visible, and no further call is made
+[207/215] [composer-experimental] › e2e/composer-blocks.spec.ts:261:1 › with the preference off, a hosted build posts today's plan request and shows no Block row
+[208/215] [composer-experimental] › e2e/composer-blocks.spec.ts:275:1 › an imported project is never offered blocks: no block question in the plan request, no Block row, and the note says why
+  21) [composer-experimental] › e2e/composer-blocks.spec.ts:275:1 › an imported project is never offered blocks: no block question in the plan request, no Block row, and the note says why 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('bw-toggle-list')
+        - locator resolved to <button type="button" aria-label="List" aria-expanded="false" title="Show the list" aria-controls="«r11»-list" data-testid="bw-toggle-list" class="bw-tool bw-tool--icon">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> from <header data-rows="1" data-sticky="on" class="af-top ab" data-settled="true" data-testid="app-bar" data-fit-width="1280" data-context="project">…</header> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> from <header data-rows="1" data-sticky="on" class="af-top ab" data-settled="true" data-testid="app-bar" data-fit-width="1280" data-context="project">…</header> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        113 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <dialog open="" aria-labelledby="«r13»-t" aria-describedby="«r13»-d" data-testid="what-arrived" class="sh-dialog sh-dialog--wide">…</dialog> from <header data-rows="1" data-sticky="on" class="af-top ab" data-settled="true" data-testid="app-bar" data-fit-width="1280" data-context="project">…</header> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+
+
+       at workspace.ts:160
+
+      158 | /** V6b: open New… for a screen (opening the list first where it is a panel or a sheet). The request box takes focus. */
+      159 | export async function openNewScreen(page: Page) {
+    > 160 |   if (!(await page.getByTestId("bw-new").isVisible())) await page.getByTestId("bw-toggle-list").click();
+          |                                                                                                 ^
+      161 |   await page.getByTestId("bw-new").click();
+      162 |   await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+      163 |   await page.getByTestId("build-kind-screen").click();
+        at openNewScreen (/home/user/dspack-studio/e2e/workspace.ts:160:97)
+        at askForScreen (/home/user/dspack-studio/e2e/workspace.ts:173:3)
+        at /home/user/dspack-studio/e2e/composer-blocks.spec.ts:285:3
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-blocks-an-importe-eec07-k-row-and-the-note-says-why-composer-experimental/error-context.md
+
+
+[209/215] [composer-experimental] › e2e/composer-blocks.spec.ts:294:1 › positive control: the experimental artifact really carries the block code the default build must not
+  22) [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:706:1 › Astryx: surfaces beyond the blocks in Preview, at every size: axe, and nothing cut off, scrolled in a box or drawn over 
+
+    Test timeout of 240000ms exceeded.
+
+    Error: page.waitForEvent: Test timeout of 240000ms exceeded.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+      710 |   // V6a (criterion 18): Export is in the project chip's details.
+      711 |   await page.getByTestId("project-context").click();
+    > 712 |   const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("project-details").getByTestId("project-export").click()]);
+          |                                              ^
+      713 |   const exported = JSON.parse(readFileSync((await download.path())!, "utf8")) as Json;
+      714 |   exported.name = "astryx beyond the blocks";
+      715 |   exported.contract.examples = [...(exported.contract.examples as Json[]), ...BEYOND];
+        at /home/user/dspack-studio/e2e/composer-blocks-a11y.spec.ts:712:46
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-blocks-a11y-Astry-aa3a0-lled-in-a-box-or-drawn-over-composer-experimental/error-context.md
+
+
+[210/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 records-table, example call: scanned and recorded
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 records-table, example call: scanned and recorded
+[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":61}}
+
+[211/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 records-table, max call: scanned and recorded
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 records-table, max call: scanned and recorded
+[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":546}}
+
+[212/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 auth-form, example call: scanned and recorded
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 auth-form, example call: scanned and recorded
+[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+
+[213/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 auth-form, max call: scanned and recorded
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 auth-form, max call: scanned and recorded
+[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+
+[214/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 guide-steps, example call: scanned and recorded
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 guide-steps, example call: scanned and recorded
+[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+
+[215/215] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 guide-steps, max call: scanned and recorded
+[composer-experimental] › e2e/composer-blocks-a11y.spec.ts:743:7 › shadcn/ui v3, information only: never gates the Astryx-only beta › shadcn/ui v3 guide-steps, max call: scanned and recorded
+[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+
+  22 failed
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:76:3 › A6a: the experimental build's reader › no section, or an empty one: the toast as before, and no warning 
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:92:3 › A6a: the experimental build's reader › a file with compositions: a standing warning says so; the rest arrives under a new identity; the Sample and other projects are untouched 
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:142:3 › A6a: the experimental build's reader › the export writer writes no compositions, from a project that has one 
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:156:3 › A6a: the experimental build's reader › refused and cancelled imports write nothing, and raise no warning 
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:178:3 › A6a: the experimental build's reader › by keyboard, at desktop and phone widths: the warning fits, its Dismiss is a real target, and axe finds nothing 
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:199:3 › A6a: the experimental build's reader › imported at a phone's width from the start, the warning is on screen once Build opens 
+    [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:221:3 › A6a: the experimental build's reader › S1, unchanged here: a second file with compositions under the same name raises the warning anew, on screen at a phone's width 
+    [composer-experimental] › e2e/composer-beta.spec.ts:170:1 › an imported Astryx project under the owner's switch gets no blocks, the note says why, and the page posts today's bytes 
+    [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:706:1 › Astryx: surfaces beyond the blocks in Preview, at every size: axe, and nothing cut off, scrolled in a box or drawn over 
+    [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:211:1 › imported: provenance survives export and import, still labels the surface, and is unavailable for refinement 
+    [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:229:1 › forged and stale: an imported record that does not verify is inert, names the reason, and earns no label 
+    [composer-experimental] › e2e/composer-blocks.spec.ts:275:1 › an imported project is never offered blocks: no block question in the plan request, no Block row, and the note says why 
+    [composer-experimental] › e2e/composer-d13a.spec.ts:154:3 › D1.3a: a project's own compositions › AC47, AC51 to AC53, AC56: a shadcn/ui preference form from scratch, on the project's own catalog 
+    [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 1440 px: Projects, a project and the Sample, each in the same bar, axe-clean 
+    [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 390 px: Projects, a project and the Sample, each in the same bar, axe-clean 
+    [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 320 px: Projects, a project and the Sample, each in the same bar, axe-clean 
+    [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 1440 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery 
+    [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 390 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery 
+    [composer-experimental] › e2e/composer-v4.spec.ts:169:3 › B: Projects, the front door › a project's card opens it, and its menu renames, duplicates, exports and removes it after a confirmation 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:408:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:426:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a later confirmation never hides an unresolved failure: the toast shows beside it, and the failure stays until dismissed 
+    [composer-experimental] › e2e/composer-v6a.spec.ts:456:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: the chip opens its details, with Export, by pointer and keyboard; Escape returns to the chip; Export is not at the bar's end 
+  193 passed (14.0m)

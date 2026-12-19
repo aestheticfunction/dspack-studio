@@ -1,0 +1,843 @@
+[
+ {
+  "id": "R01",
+  "file": "experimental/portability/restore.ts",
+  "what": "commit: a duplicate answer treated as a definite refusal (content would be rolled back)",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R02",
+  "file": "experimental/portability/restore.ts",
+  "what": "commit: an absent id after an unconfirmed add treated as a definite refusal",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 26,
+   "passed": 192,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R03",
+  "file": "experimental/portability/restore.ts",
+  "what": "commit: an unreadable registry after the add treated as a definite refusal",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 5,
+   "passed": 213,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R04",
+  "file": "experimental/portability/restore.ts",
+  "what": "commit: a foreign entry under the id accepted as the restore's own",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "R05",
+  "file": "experimental/portability/restore.ts",
+  "what": "commit: no settled second read (an entry that vanishes is reported restored)",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R06",
+  "file": "experimental/portability/restore.ts",
+  "what": "commit: content not checked after the entry is settled",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R07",
+  "file": "experimental/portability/restore.ts",
+  "what": "commit: a second add when the first could not be confirmed",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 3,
+   "passed": 215,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R08",
+  "file": "experimental/portability/restore.ts",
+  "what": "restore: proceeds without Web Locks",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R09",
+  "file": "experimental/portability/restore.ts",
+  "what": "restore: an unreadable project list does not stop it",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R10",
+  "file": "experimental/portability/restore.ts",
+  "what": "restore: an id already listed or holding keys is reused",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R11",
+  "file": "experimental/portability/restore.ts",
+  "what": "staged: the verify step skipped (keys changed while staging are committed)",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R12",
+  "file": "experimental/portability/restore.ts",
+  "what": "staged: an unconfirmed commit rolls the content back",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 7,
+   "passed": 211,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R13",
+  "file": "experimental/portability/restore.ts",
+  "what": "staged: did-not-finish rolls the content back",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 27,
+   "passed": 191,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R14",
+  "file": "experimental/portability/restore.ts",
+  "what": "staged: the journal is left behind after a confirmed restore",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R15",
+  "file": "experimental/portability/restore.ts",
+  "what": "staged: the journal records no digests",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R16",
+  "file": "experimental/portability/restore.ts",
+  "what": "staged: conversions keep the saving project's id",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 55,
+   "passed": 163,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts",
+    "experimental/workspace/a6-3b-rd5.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R17",
+  "file": "experimental/portability/restore.ts",
+  "what": "staged: the promotions record is not written when there are none",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R18",
+  "file": "experimental/portability/restore.ts",
+  "what": "rollback: the journal is not marked before removal",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R19",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: staged content is removed",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 3,
+   "passed": 215,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R20",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: unconfirmed content is removed",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R21",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: removes without Web Locks",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R22",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: looks without taking the restore's lock",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R23",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: cleans although the project list cannot be read",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R24",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: a listed project's staging journal has its content removed",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R25",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: an unreadable journal is treated as removable when listed",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "R26",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: orphans offered without a vocabulary",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R27",
+  "file": "experimental/portability/restore.ts",
+  "what": "sweep: content-missing said for unbound imported projects too",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "R28",
+  "file": "experimental/portability/restore.ts",
+  "what": "finish: digests not compared",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R29",
+  "file": "experimental/portability/restore.ts",
+  "what": "finish: a listed id is not refused",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R30",
+  "file": "experimental/portability/restore.ts",
+  "what": "finish: an unreadable journal is ignored",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R31",
+  "file": "experimental/portability/restore.ts",
+  "what": "finish: the four records are not required to read",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "R32",
+  "file": "experimental/portability/restore.ts",
+  "what": "finish: binding not taken from the restore record",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R33",
+  "file": "experimental/portability/restore.ts",
+  "what": "remove: a listed id is not refused",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R34",
+  "file": "experimental/portability/restore.ts",
+  "what": "remove: an unreadable project list is not refused",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R35",
+  "file": "experimental/portability/restore.ts",
+  "what": "remove: the journal goes first",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "R36",
+  "file": "experimental/portability/restore.ts",
+  "what": "restore record: binding written when the plan has none",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "R37",
+  "file": "experimental/portability/restore.ts",
+  "what": "source: every restored project bound",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S01",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: the drafts record is not an input of the D8 comparison",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S02",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: the registry entry is not an input of the D8 comparison",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S03",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: inputs that moved during preparation are accepted",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S04",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: qualifications dropped from the prepared copy",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S05",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: notes dropped from the prepared copy",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "S06",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: an agent project is saved",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S07",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: a restored project's binding is not read (compositions left out silently)",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S08",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: the restore record's history is not carried",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S09",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "save: a blocked save carries the full text as its fallback",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/portability/a6-3b-save.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "P01",
+  "file": "experimental/workspace/runtime.ts",
+  "what": "RD-5: a restored project's missing promotions record reads as never promoted",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 4,
+   "passed": 214,
+   "failing_files": [
+    "experimental/workspace/a6-3b-rd5.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "P02",
+  "file": "experimental/workspace/runtime.ts",
+  "what": "RD-5: every missing promotions record reads as expected-missing (existing projects held)",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/workspace/a6-3b-rd5.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "P03",
+  "file": "experimental/workspace/authoring.ts",
+  "what": "RD-5: the protected writers read the record plainly",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/workspace/a6-3b-rd5.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "C01",
+  "file": "experimental/workspace/context.ts",
+  "what": "context: an inherited (not own) reference binds",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing_files": [
+    "experimental/workspace/a6-3b-context.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "C02",
+  "file": "experimental/workspace/context.ts",
+  "what": "context: an array member binds",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "C03",
+  "file": "experimental/workspace/context.ts",
+  "what": "context: imported projects never bound",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/workspace/a6-3b-context.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "L01",
+  "file": "experimental/portability/locks.ts",
+  "what": "locks: ifAvailable runs the work when the lock is not granted",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "L02",
+  "file": "experimental/portability/locks.ts",
+  "what": "locks: exclusive does not wait (asks ifAvailable)",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "T01",
+  "file": "experimental/workspace/storage.ts",
+  "what": "storage: the journal validator accepts any stage",
+  "a6_3b_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing_files": []
+  },
+  "wider_tests": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 1537,
+   "failing_files": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "T02",
+  "file": "experimental/workspace/storage.ts",
+  "what": "storage: restoreKeys omits the block provenance key",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 216,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "T03",
+  "file": "experimental/workspace/storage.ts",
+  "what": "storage: restoreKeys omits the restore record",
+  "a6_3b_tests": {
+   "exit": 1,
+   "failed": 57,
+   "passed": 161,
+   "failing_files": [
+    "experimental/portability/a6-3b-restore.test.ts",
+    "experimental/portability/a6-3b-save.test.ts",
+    "experimental/workspace/a6-3b-rd5.test.ts"
+   ]
+  },
+  "result": "CAUGHT"
+ }
+]

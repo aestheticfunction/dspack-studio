@@ -709,12 +709,17 @@ test("Astryx: surfaces beyond the blocks in Preview, at every size: axe, and not
   await openProject(page, "astryx", "export source");
   // V6a (criterion 18): Export is in the project chip's details.
   await page.getByTestId("project-context").click();
-  const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("project-details").getByTestId("project-export").click()]);
+  // A6.3b: Save a copy… opens a dialog that says what the copy holds; its own button downloads.
+  await page.getByTestId("project-details").getByTestId("project-export").click();
+  await expect(page.getByTestId("save-ready")).toBeVisible({ timeout: 30_000 });
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("save-confirm").click()]);
   const exported = JSON.parse(readFileSync((await download.path())!, "utf8")) as Json;
   exported.name = "astryx beyond the blocks";
   exported.contract.examples = [...(exported.contract.examples as Json[]), ...BEYOND];
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "beyond.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(exported)) });
+  // A6.3b: a restore opens What arrived once; its own button closes it.
+  await page.getByTestId("what-arrived-close").click();
   await buildIsOpen(page); // V6b: an imported project opens on Build
   await goToView(page, "nav-preview"); // V4: a view of its place
   for (const { id } of BEYOND as Array<{ id: string }>) {

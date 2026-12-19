@@ -1,0 +1,6 @@
+head-default: 30 files, build id ['ZrE2JhCFVLvCEHKJu7101', 'ZrE2JhCFVLvCEHKJu7101']
+main-default: 30 files, build id ['392clt5xpgEPFMxIhHNZL', '392clt5xpgEPFMxIhHNZL']
+  DIFFERS: 404.html (10065 vs 10065 bytes)
+  DIFFERS: index.html (7891 vs 7891 bytes)
+  DIFFERS: index.txt (4507 vs 4507 bytes)
+identical: 27; differing only in per-build values: 0; differing otherwise: 3; only in first: []; only in second: []

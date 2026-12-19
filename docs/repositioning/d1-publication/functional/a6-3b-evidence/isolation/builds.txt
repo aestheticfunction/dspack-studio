@@ -1,0 +1,28 @@
+== head default (2ac4a5a04f96e168bddd932a49ab43dc35b33e67) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 134 markers
+== head experimental ==
+ ✓ Compiled successfully in 22.0s
+== head local-only ==
+ ✓ Compiled successfully in 19.0s
+== head check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== head check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== base default (e2ecfde444dac1baed658836c1b78b8d59c0d600) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 123 markers
+== base experimental ==
+ ✓ Compiled successfully in 21.0s
+== base local-only ==
+ ✓ Compiled successfully in 18.0s
+== base check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== base check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+back at 2ac4a5a04f96e168bddd932a49ab43dc35b33e67 on claude/eloquent-einstein-lctngn
+done
+
+real	5m10.628s
+user	7m45.734s
+sys	0m36.827s

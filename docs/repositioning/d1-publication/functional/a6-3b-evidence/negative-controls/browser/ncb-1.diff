@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/save-copy-dialog.tsx b/apps/composer/experimental/shell/save-copy-dialog.tsx
+index 76dff46..7b3d383 100644
+--- a/apps/composer/experimental/shell/save-copy-dialog.tsx
++++ b/apps/composer/experimental/shell/save-copy-dialog.tsx
+@@ -55,7 +55,7 @@ export function SaveCopyDialog({ projectId, name, onClose, onSaved, returnTo, de
+     if (!d || busy) return;
+     setBusy(true);
+     try {
+-      if (inputsOf(projectId, d.base) !== inputs) {
++      if (inputsOf(projectId, d.base) !== inputs && projectId === "") { // NEGATIVE CONTROL: a project id is never empty, so never differs
+         setChanged(true);
+         await prepare();
+         return;

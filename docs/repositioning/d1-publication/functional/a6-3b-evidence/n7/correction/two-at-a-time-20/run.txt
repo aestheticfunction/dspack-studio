@@ -1,0 +1,24 @@
+
+Running 20 tests using 2 workers
+
+[1/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[2/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[3/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[4/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[5/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[6/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[7/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[8/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[9/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[10/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[11/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[12/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[13/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[14/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[15/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[16/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[17/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[18/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[19/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[20/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  20 passed (2.7m)

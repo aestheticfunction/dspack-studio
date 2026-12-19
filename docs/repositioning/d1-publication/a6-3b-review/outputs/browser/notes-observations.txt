@@ -1,0 +1,2 @@
+saver note shown before the download: "Before you save This device records that a composition “ghost-composition” came from a block, but that composition is no longer here. This copy leaves the record out."; precedes the Save button=true
+the file names "ghost-composition": false

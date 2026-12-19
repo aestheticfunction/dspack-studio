@@ -1,0 +1,38 @@
+reviewed head 6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852; base (main) e2ecfde444dac1baed658836c1b78b8d59c0d600; merge base e2ecfde444dac1baed658836c1b78b8d59c0d600
+--- ancestry (each is in the head's history)
+ancestor   e2ecfde  Merge pull request #195: A6.3a promotion-record safety (F-1 to F-6, L-4, L-5 and R-1 corre
+ancestor   09ea49e  docs(a6.3a): preserve the final independent review (ACCEPT), unedited, from 3637a97
+ancestor   b534210  docs(a6.3a): formal closure: merge, main CI, production, O-1 to O-3
+ancestor   217464f  A6.3a supplemental (R-1): three corrections to section 19's wording
+ancestor   64587c7  A6.3 architecture checkpoint: persistence, recovery, governance safety and the designer's 
+ancestor   7f8ff99  docs(a6.2): formal closure: merge, main CI (both attempts), production, O-6
+ancestor   61ce94e  docs(a6.3b): authorization, baseline, reconciliation and plan, before any code
+--- records closed before A6.3b, unchanged at the head
+SAME       A6.3 architecture  (docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md at 64587c7 = at head, object 5f7d0eae804d)
+SAME       A6.3 architecture evidence  (docs/repositioning/d1-publication/functional/a6-3-architecture-evidence at 64587c7 = at head, object 2ea5bd2bd5f4)
+SAME       A6.2 closure record  (docs/repositioning/d1-publication/functional/A6.2.md at 64587c7 = at head, object d20f3158af43)
+SAME       A6.2 evidence  (docs/repositioning/d1-publication/functional/a6-2-evidence at 64587c7 = at head, object 094d71c4146f)
+SAME       A6.2 architecture  (docs/repositioning/d1-publication/functional/A6.2-ARCHITECTURE.md at 64587c7 = at head, object 1d566b742588)
+SAME       A6 architecture  (docs/repositioning/d1-publication/functional/A6-ARCHITECTURE.md at 64587c7 = at head, object 028c15be2a45)
+SAME       A6.3a closure record  (docs/repositioning/d1-publication/functional/A6.3a.md at b534210 = at head, object df0463b7bfd8)
+SAME       A6.3a evidence  (docs/repositioning/d1-publication/functional/a6-3a-evidence at b534210 = at head, object caac681cde0a)
+SAME       A6.3a independent review  (docs/repositioning/d1-publication/a6-3a-review at 7b080a2 = at head, object b8d710f9e9ae)
+SAME       A6.3a corrections review  (docs/repositioning/d1-publication/a6-3a-corrections-review at 3637a97 = at head, object 52fec488c8a9)
+--- records A6.3b was allowed to extend: lines added and removed since the named commit
+docs/repositioning/d1-publication/functional/A6-DECISIONS.md   since b534210: +22 / -0
+docs/repositioning/d1-publication/functional/A6-DECISIONS.md   since e2ecfde: +47 / -0
+docs/repositioning/d1-publication/functional/A6.3a.md          since e2ecfde: +212 / -3
+docs/repositioning/d1-publication/functional/ROADMAP.md        since e2ecfde: +45 / -8
+docs/repositioning/d1-publication/functional/ROADMAP.md        since b534210: +22 / -4
+docs/repositioning/d1-publication/v6/ACCEPTANCE.md             since e2ecfde: +69 / -0
+docs/repositioning/d1-publication/v6/ACCEPTANCE.md             since b534210: no change
+docs/repositioning/d1-publication/functional/A6.3b.md          since 61ce94e: +487 / -0
+--- A6.3b.md: the checkpoint's text is the head's first lines
+SAME       the 153 lines of A6.3b.md at 61ce94e are lines 1 to 153 at the head
+--- everything the pull request changes outside docs/, by status
+     20 A
+     22 M
+paths under apps/composer/app, packages, apps/authority, .github, lockfile, package.json, wrangler*: 0
+--- performance thresholds
+SAME       e2e/composer-v5-drawing.spec.ts (unchanged from main)
+153:const LIMIT = { strip: 1.35, overview: 2.1 } as const;

@@ -113,9 +113,11 @@ const projectList = (s: Snapshot) => JSON.parse(s.local[PROJECTS_KEY] ?? "[]") a
  * What an import may change: the project list gains one new project (every earlier entry byte for byte the same), the
  * last-opened pointer names it, and records under its new id appear. `navigation` names the workspace's own records of
  * where the person is, which opening any project rewrites. Everything else, the Sample's records and every other
- * project's included, is byte-identical. Returns the new project's id.
+ * project's included, is byte-identical. Returns the new project's id. `source` is the new entry's recorded source: an
+ * import's `{ kind: "imported" }` unless the case says otherwise (A6.3b: a restore that kept compositions bound records
+ * their packaged reference).
  */
-export function expectOnlyANewProject(before: Snapshot, after: Snapshot, navigation: string[] = []): string {
+export function expectOnlyANewProject(before: Snapshot, after: Snapshot, navigation: string[] = [], source: unknown = { kind: "imported" }): string {
   const was = projectList(before);
   const now = projectList(after);
   expect(now).toHaveLength(was.length + 1);
@@ -123,7 +125,7 @@ export function expectOnlyANewProject(before: Snapshot, after: Snapshot, navigat
   expect(added).toHaveLength(1);
   const id = added[0]!.id;
   expect(id).toMatch(/^[0-9a-f-]{36}$/);
-  expect(added[0]!.source).toEqual({ kind: "imported" });
+  expect(added[0]!.source).toEqual(source);
   for (const p of was) expect(JSON.stringify(now.find((q) => q.id === p.id))).toBe(JSON.stringify(p));
   const allowed = (k: string) => k === PROJECTS_KEY || k === LAST_KEY || k.includes(id) || navigation.includes(k);
   const changed = (a: Record<string, string>, b: Record<string, string>) =>

@@ -339,7 +339,8 @@ test.describe("V1: one application bar", () => {
       for (const v of Object.values(VIEWS).flat()) await expect(bar(page).getByTestId(`nav-${v}`), `nav-${v} is not the bar's`).toHaveCount(0);
       // V6a (criterion 18): Export is in the chip's details, and the chip's name says so.
       await expect(bar(page).getByTestId("project-export")).toHaveCount(0);
-      await expect(page.getByTestId("project-context")).toHaveAccessibleName(/Export/);
+      // A6.3b: Save a copy… replaces Export in this build (an agent's project keeps Export).
+      await expect(page.getByTestId("project-context")).toHaveAccessibleName(/Save a copy/);
       const style = (id: string) =>
         page.getByTestId(id).evaluate((e) => {
           const s = getComputedStyle(e);

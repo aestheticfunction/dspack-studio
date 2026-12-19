@@ -36,7 +36,7 @@ import {
 import { approveProtocolChange, type Authority } from "./authority";
 import { interactionIssues } from "./interaction";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
-import { approvedToStore, definitionIssues, draftsToStore, ownProject, promotionBlockers, reconcilePromotions, samePromotion, takenIds, unopenedOf, unreadablePromotions, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { approvedToStore, definitionIssues, draftsToStore, ownProject, promotionBlockers, promotionsRead, reconcilePromotions, samePromotion, takenIds, unopenedOf, unreadablePromotions, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { readRecord, withApproval, writeRecord, type KeyValueStore, type Promotion } from "./storage";
 
 type Json = Record<string, any>;
@@ -73,9 +73,10 @@ type Provenance = { ok: true; promotions: Promotion[]; stored: Promotion[] | nul
 function provenanceNow(loaded: LoadedLibrary, store: KeyValueStore | null): Provenance {
   const held = loaded.stored.promotions ?? [];
   if (!store) return { ok: true, promotions: held, stored: null };
-  const now = readRecord("promotions", store);
+  // A6.3b (RD-5): read as the gate reads it, so a restored project's missing record is not taken as empty.
+  const now = promotionsRead(store);
   if (now.status !== "ok" && now.status !== "missing") return { ok: false, kind: "unknown" };
-  const stored = now.status === "ok" ? now.value.promoted : [];
+  const stored = now.promoted;
   const r = reconcilePromotions(held, stored);
   return r.conflicts.length > 0 ? { ok: false, kind: "stale" } : { ok: true, promotions: r.promotions, stored };
 }

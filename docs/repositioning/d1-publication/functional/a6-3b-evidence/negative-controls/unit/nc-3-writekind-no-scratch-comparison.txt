@@ -1,0 +1,128 @@
+# nc-3-writekind-no-scratch-comparison
+# file: experimental/portability/restore.ts
+# removed:
+  if (text === null || text !== scratch.get(KEYS[kind])) return { reason: "write" };
+  const back = readRecord(kind, store);
+  return back.status === "ok" && intended.status === "ok" && JSON.stringify(back.value) === JSON.stringify(intended.value) ? null : { reason: "write" };
+# replaced with:
+  if (text === null) return { reason: "write" }; // NEGATIVE CONTROL: no comparison with what the writer meant.
+  void intended;
+  return null;
+# test: experimental/portability/a6-3b-restore.test.ts
+# exit: 1
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > astryx: listed once, bound, every record written and read back, nothing outside the new id 159ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > shadcn: listed once, bound, every record written and read back, nothing outside the new id 107ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N16: the write order: vocabulary, journeys, promotions, versions, drafts, conversions, the restore record; the registry last 36ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a copy with no compositions restores as an ordinary imported project, unbound, with its promotions record 13ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a bound, empty section restores composable 5ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > a refused section restores the screens and journeys, unbound, and records what was refused 14ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > RD-7: the plain keys are byte-identical to what saveVocab, saveFlows and saveBlockProvenance write, and read back through them 62ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > R8, X19: the same copy restored twice makes two projects with separate ids and scopes 83ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > D2: the restore holds its own lock throughout, and the registry lock only around the commit 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N9, X16: a journal that cannot be removed after success does not change the outcome 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X1: a file that is not a project copy 1ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > RD-2: without Web Locks no restore starts 29ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X2: storage that does not answer 24ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X3: a project list that cannot be read 52ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > a minted id that is already listed, or holds a key, is never used 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal: not restored (quota), clean 25ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the vocabulary: not restored (quota), clean 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journeys: not restored (quota), clean 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the block provenance: not restored (quota), clean 41ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the promotions record: not restored (quota), clean 29ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the versions record: not restored (quota), clean 47ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the drafts record: not restored (quota), clean 46ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the conversions record: not restored (quota), clean 39ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the restore record: not restored (quota), clean 45ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal marked staged: not restored (quota), clean 42ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal: not restored (write), clean 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the vocabulary: not restored (write), clean 25ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journeys: not restored (write), clean 26ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the block provenance: not restored (write), clean 24ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the promotions record: not restored (write), clean 28ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the versions record: not restored (write), clean 28ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the drafts record: not restored (write), clean 33ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the conversions record: not restored (write), clean 33ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the restore record: not restored (write), clean 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal marked staged: not restored (write), clean 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: the registry write is refused for lack of space, and the registry then reads without the id: clean 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: refused for another reason 36ms
+ × experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > R18: a write that does not read back as written fails the restore, clean 43ms
+   → expected { kind: 'restored', …(3) } to match object { kind: 'not-restored', …(2) }
+(12 matching properties omitted from actual)
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > N15: the block provenance is awaited, and its failure fails the restore 29ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X8: content that vanished before the commit (storage cleared elsewhere) is not restored 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X7, N8: a rollback that cannot remove a key marks the journal, and the next sweep finishes 43ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X10, N3: the registry cannot be read after the commit attempt: nothing is deleted, journal 'unconfirmed' 44ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered not-written, registry unreadable afterwards: everything kept 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unavailable, registry unreadable afterwards: everything kept 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered invalid, registry unreadable afterwards: everything kept 36ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unreadable, registry unreadable afterwards: everything kept 42ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > duplicate, which a new id should never meet, is unconfirmed: nothing is deleted 37ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered ok, and another tab's write removed the entry: did not finish, no second add, everything kept 49ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered commit-unconfirmed, and another tab's write removed the entry: did not finish, no second add, everything kept 37ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > RD-1: listed at first, removed before the settle read: did not finish, no second add 33ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > D1: an entry listed with other content is not taken as this restore's: unconfirmed 38ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X15, N13: listed, then storage cleared before the content check: listed, content missing 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal before 'staged', id not listed, lock free: its content and journal are removed, under the held lock 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N6: a live restore in another tab (its lock held) is never touched, however old its journal 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > 'staged' and not listed: preserved, and offered as a restore that did not finish 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N3: 'unconfirmed', and the registry now reads without the id: offered as did not finish; nothing removed 36ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal whose id is listed: only the journal is removed 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable journal is preserved and shown, removable only when the registry is readable and does not list it 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable registry: nothing is classified and nothing removed 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N12: without Web Locks nothing is removed, and no recovery action is offered 68ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: ids abc and abc-2: cleaning abc never touches abc-2 67ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: content with no journal is never removed; a vocabulary and a restore record, not listed, are offered back 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > X15 after a reload: a listed entry with the binding member and no vocabulary is shown 0ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > lists the project with all its content, bound, and removes the journal 38ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses when a recorded key's text changed since staging, and changes nothing 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (listed) and changes nothing 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (registry-unreadable) and changes nothing 35ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (journal-unreadable) and changes nothing 31ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (busy) and changes nothing 33ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > RD-2: refuses without Web Locks 34ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > D1: an add that does not hold is not repeated: did not finish again, everything kept 38ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > an orphan is added back after its content is found in its readers' form 42ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > removes only that id's keys, the journal last, and writes no project list 65ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (listed) and changes nothing 39ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (registry-unreadable) and changes nothing 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (busy) and changes nothing 32ms
+ ✓ experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > RD-2: refuses without Web Locks 36ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 76 passed (77)
+   Start at  15:15:55
+   Duration  4.16s (transform 692ms, setup 0ms, collect 1.02s, tests 2.93s, environment 0ms, prepare 52ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > R18: a write that does not read back as written fails the restore, clean
+AssertionError: expected { kind: 'restored', …(3) } to match object { kind: 'not-restored', …(2) }
+(12 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "kind": "not-restored",[39m
+[32m-   "leftover": false,[39m
+[32m-   "reason": "write",[39m
+[31m+   "kind": "restored",[39m
+[2m  }[22m
+
+ ❯ experimental/portability/a6-3b-restore.test.ts:372:49
+    370|     const before = base.snapshot();
+    371|     base.keep = (k, v) => (k.endsWith(".versions") ? v.replace('"retir…
+    372|     expect(await restoreCopy(copyOf(), deps())).toMatchObject({ kind: …
+       |                                                 ^
+    373|     expect(base.snapshot()).toEqual(before);
+    374|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

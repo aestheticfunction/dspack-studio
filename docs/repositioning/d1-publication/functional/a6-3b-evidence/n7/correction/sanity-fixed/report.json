@@ -1,0 +1,189 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+      "--grep",
+      "N7:",
+      "--repeat-each",
+      "2",
+      "--trace",
+      "retain-on-failure",
+      "--output",
+      "/tmp/claude-0/s/011906504873/scratchpad/n7c/sanity-fixed/results",
+      "--reporter=line,json"
+    ],
+    "configFile": "/tmp/claude-0/s/011906504873/scratchpad/pw/pw.config.ts",
+    "rootDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/n7c/sanity-fixed/results",
+        "repeatEach": 2,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "x",
+        "name": "x",
+        "testDir": "/tmp/claude-0/s/011906504873/scratchpad/pw",
+        "testIgnore": [],
+        "testMatch": [
+          "n7-fixed.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "n7-fixed.spec.ts",
+      "file": "n7-fixed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A6.3b: two tabs",
+          "file": "n7-fixed.spec.ts",
+          "line": 228,
+          "column": 6,
+          "specs": [
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T21:32:16.877Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-91f486cac2062c006599",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            },
+            {
+              "title": "N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "N7, after the commit",
+                      "description": "the tab closed after it removed the journal"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "x",
+                  "projectName": "x",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12806,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T21:32:31.380Z",
+                      "annotations": [
+                        {
+                          "type": "N7, after the commit",
+                          "description": "the tab closed after it removed the journal"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bd76bdf687bf0a91dbbb-fad6b94294eda0808650",
+              "file": "n7-fixed.spec.ts",
+              "line": 355,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T21:32:16.085Z",
+    "duration": 28424.323,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

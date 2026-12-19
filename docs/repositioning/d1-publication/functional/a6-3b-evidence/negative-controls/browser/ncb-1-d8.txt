@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+[1/1] [x] › e2e/composer-a6-3b-tabs.spec.ts:314:3 › A6.3b: two tabs › D8: another tab changes the project while Save a copy is open: nothing downloads, the dialog says so, and the next press saves it as it is now
+  1) [x] › e2e/composer-a6-3b-tabs.spec.ts:314:3 › A6.3b: two tabs › D8: another tab changes the project while Save a copy is open: nothing downloads, the dialog says so, and the next press saves it as it is now 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-changed')
+    Expected: "This project changed in another tab. This is the copy as it is now."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-changed')
+
+
+      326 |     page.on("download", () => downloads++);
+      327 |     await page.getByTestId("save-confirm").click();
+    > 328 |     await expect(dialog.getByTestId("save-changed")).toHaveText("This project changed in another tab. This is the copy as it is now.");
+          |                                                      ^
+      329 |     await expect(dialog.getByTestId("save-ready")).toBeVisible();
+      330 |     await page.waitForTimeout(1_500);
+      331 |     expect(downloads).toBe(0);
+        at /home/user/dspack-studio/e2e/composer-a6-3b-tabs.spec.ts:328:54
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-tabs-A6-3b--5b04f-press-saves-it-as-it-is-now-x/error-context.md
+
+
+  1 failed
+    [x] › e2e/composer-a6-3b-tabs.spec.ts:314:3 › A6.3b: two tabs › D8: another tab changes the project while Save a copy is open: nothing downloads, the dialog says so, and the next press saves it as it is now 
+exit 1

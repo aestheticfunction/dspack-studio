@@ -1,0 +1,119 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/portability/a6-3b-words.test.ts (108 tests | 1 failed | 107 skipped) 12ms
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the samples cover every declared code
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification conversions-not-included
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification history-incomplete
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note identical-duplicate (versions)
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note leftover-draft-copy ()
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (promotions)
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (conversions)
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotions-unreadable
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop conflicting-definitions
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unrepresentable
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotion-unrepresentable
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop self-check
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the architecture's own sentences
+   ↓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > a composition without a known name is named by its id
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-not-object
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-missing-field
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-unknown-key
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section reference-unknown
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section hash-form-unknown
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section base-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section history-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section items-not-array
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-unnamed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-other-system
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-not-object
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-unknown-key
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-missing-field
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-id-invalid
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-empty
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-entry-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-number-invalid
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-mismatch
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-mismatch
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-status-present
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-id-mismatch
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-not-ascending
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-unknown-version
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition more-than-one-draft
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition draft-not-highest
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition duplicate-composition
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-unrepresentable
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-other-system
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition number-not-representable
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal conversion conversion-malformed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > A6.3-D10: an integrity mismatch is not described as proof that the file was changed after saving
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > a composition refusal with no valid id is named by its place in the file
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file 
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file 
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks leftover
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage leftover
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable leftover
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota leftover
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write leftover
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed leftover
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome unconfirmed 
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome did-not-finish 
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome content-missing 
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > the matrix's sentences (X1, X3, X5, X7, X10, X11, X15)
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:true
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:false
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unconfirmed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unreadable-journal
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row registry-unreadable
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row content-missing
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish restored
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish did-not-finish
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish unconfirmed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused no-locks
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused busy
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused listed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused registry-unreadable
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused journal-unreadable
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-changed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-unreadable
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed leftover
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused no-locks
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused busy
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused listed
+   ↓ A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused registry-unreadable
+   ↓ A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole restore: arrived and before-agents; nothing kept aside, nothing refused, no release note; details closed
+   ↓ A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a composition made from a block is named among what is needed before an agent can use it
+   ↓ A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a version this build cannot open is kept aside, with no promise about a later save (A6.3-D10)
+   ↓ A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > refusals: did not arrive, by name, with the file still holding it; the lead says part did not arrive; details open
+   ↓ A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole section refused: the project is unbound; the report says the compositions did not arrive and the file has them
+   ↓ A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a different packaged release is said, and the comparison values not stated are kept as such (A6.3-D14)
+   ↓ A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > no compositions at all: no before-agents section
+   ↓ A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > What arrived and the Compositions line
+   ↓ A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > the Compositions line: its count of approved versions is the one it is given, from this device's authority
+   × A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > the Compositions line: when this device's approvals cannot be read, it claims no count either way 11ms
+     → expected 'Restored from a copy on 18 December 2…' to be 'Restored from a copy on 18 December 2…' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 107 skipped (108)
+   Start at  12:52:43
+   Duration  356ms (transform 101ms, setup 0ms, collect 112ms, tests 12ms, environment 0ms, prepare 48ms)
+

@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/zz-review-rd5-save.spec.ts:53:1 › REVIEW RD-5 through Save a copy: a restored project that lost its block information is saved and restored without its gate (7.8s)
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/zz-review-rd5-save.spec.ts:53:1 › REVIEW RD-5 through Save a copy: a restored project that lost its block information is saved and restored without its gate (7.9s)
+
+  2 passed (19.8s)
+exit 0

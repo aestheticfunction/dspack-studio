@@ -1,0 +1,12 @@
+control: "The restore stopped because of a problem Composer didn" in words.ts at HEAD: true; at 6c9f2fe: false
+head-default: none (expected absent) ok
+head-experimental: _next/static/chunks/271.5a5c50506de48bda.js (expected present) ok
+head-local: _next/static/chunks/271.5a5c50506de48bda.js (expected present) ok
+6c9f2fe-default: none (expected absent) ok
+6c9f2fe-experimental: none (expected absent) ok
+6c9f2fe-local: none (expected absent) ok
+main-default: none (expected absent) ok
+main-experimental: none (expected absent) ok
+main-local: none (expected absent) ok
+ok
+exit 0

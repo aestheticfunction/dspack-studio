@@ -1,0 +1,45 @@
+16/16 OK  docs/blocks/stage3
+41/41 OK  docs/repositioning/d1-publication/a1-c-a1-1-review/evidence (paths relative to its parent)
+51/51 OK  docs/repositioning/d1-publication/a1-c-a1-2-review/evidence (paths relative to its parent)
+41/41 OK  docs/repositioning/d1-publication/a1-review/evidence (paths relative to its parent)
+16/16 OK  docs/repositioning/d1-publication/a3-corrections-review/evidence
+32/32 OK  docs/repositioning/d1-publication/a3-review/evidence
+66/66 OK  docs/repositioning/d1-publication/a4-corrections-review/evidence
+44/44 OK  docs/repositioning/d1-publication/a4-review/evidence
+47/47 OK  docs/repositioning/d1-publication/a4-sf1-review/evidence
+104/104 OK  docs/repositioning/d1-publication/a5-corrections-review
+52/52 OK  docs/repositioning/d1-publication/a5-n1-review
+125/125 OK  docs/repositioning/d1-publication/a5-review
+55/55 OK  docs/repositioning/d1-publication/a6-1-corrections-review
+94/94 OK  docs/repositioning/d1-publication/a6-1-review
+31/31 OK  docs/repositioning/d1-publication/a6-2-corrections-review
+69/69 OK  docs/repositioning/d1-publication/a6-2-review
+56/56 OK  docs/repositioning/d1-publication/a6-3a-corrections-review
+68/68 OK  docs/repositioning/d1-publication/a6-3a-review
+86/86 OK  docs/repositioning/d1-publication/a6a-corrections-review
+102/102 OK  docs/repositioning/d1-publication/a6a-review
+129/129 OK  docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence
+36/36 OK  docs/repositioning/d1-publication/f2-emitter-rc-review/evidence (paths relative to its parent)
+50/50 OK  docs/repositioning/d1-publication/f2-g1-generator-review/evidence
+38/38 OK  docs/repositioning/d1-publication/f2-s1-review/evidence
+47/47 OK  docs/repositioning/d1-publication/functional/a6-1-evidence
+22/22 OK  docs/repositioning/d1-publication/functional/a6-2-architecture-evidence
+53/53 OK  docs/repositioning/d1-publication/functional/a6-2-evidence
+10/10 OK  docs/repositioning/d1-publication/functional/a6-2-evidence/closure
+27/28 NOT docs/repositioning/d1-publication/functional/a6-2-evidence/main-ci-failure
+    MISSING production/prod-specs.log
+65/65 OK  docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+68/68 OK  docs/repositioning/d1-publication/functional/a6-3a-evidence
+48/48 OK  docs/repositioning/d1-publication/functional/a6-3a-evidence/closure
+93/93 OK  docs/repositioning/d1-publication/functional/a6-3a-evidence/corrections
+98/98 OK  docs/repositioning/d1-publication/functional/a6-3a-evidence/r1
+251/251 OK  docs/repositioning/d1-publication/functional/a6-3b-evidence
+9/9 OK  docs/repositioning/d1-publication/functional/a6-3b-evidence/ci/a51cdd4-failure
+73/73 OK  docs/repositioning/d1-publication/functional/a6-3b-evidence/n7/investigation
+21/21 OK  docs/repositioning/d1-publication/functional/a6-architecture-evidence
+49/49 OK  docs/repositioning/d1-publication/v5-final-review/evidence (paths relative to its parent)
+20/20 OK  docs/repositioning/d1-publication/v6-c1-review/evidence (paths relative to its parent)
+91/91 OK  docs/repositioning/d1-publication/v6-final-review/evidence (paths relative to its parent)
+28/28 OK  docs/repositioning/d1-publication/v6b-m1-review/evidence (paths relative to its parent)
+96/96 OK  docs/repositioning/d1-publication/v6b-review/evidence (paths relative to its parent)
+manifests: 43; verifying in full: 42

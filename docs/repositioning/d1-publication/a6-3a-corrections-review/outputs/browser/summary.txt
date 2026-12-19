@@ -1,0 +1,28 @@
+== a6-3a-experimental-head.json: expected 56, unexpected 0, flaky 0, skipped 0; 56 tests
+   composer-a6-3a-corrections.spec.ts [composer-experimental] expected: 7
+   composer-a6-3a-corrections.spec.ts [composer-experimental-a2ui-1.0] expected: 7
+   composer-a6-3a-r1.spec.ts [composer-experimental] expected: 12
+   composer-a6-3a-r1.spec.ts [composer-experimental-a2ui-1.0] expected: 12
+   composer-a6-3a.spec.ts [composer-experimental] expected: 9
+   composer-a6-3a.spec.ts [composer-experimental-a2ui-1.0] expected: 9
+   tests with more than one attempt: 0
+== a6-3a-local-head.json: expected 10, unexpected 0, flaky 0, skipped 0; 10 tests
+   composer-local-a6-3a.spec.ts [composer-local] expected: 10
+   tests with more than one attempt: 0
+== legit-workflows-head.json: expected 86, unexpected 0, flaky 0, skipped 0; 86 tests
+   composer-a3-conversion.spec.ts [composer-experimental] expected: 12
+   composer-a3-conversion.spec.ts [composer-experimental-a2ui-1.0] expected: 12
+   composer-a3-corrections.spec.ts [composer-experimental] expected: 6
+   composer-a3-corrections.spec.ts [composer-experimental-a2ui-1.0] expected: 6
+   composer-a5-agents.spec.ts [composer-experimental] expected: 7
+   composer-a5-agents.spec.ts [composer-experimental-a2ui-1.0] expected: 7
+   composer-d13a.spec.ts [composer-experimental] expected: 18
+   composer-d13a.spec.ts [composer-experimental-a2ui-1.0] expected: 18
+   tests with more than one attempt: 0
+== orig-probe-k-head.json: expected 8, unexpected 0, flaky 0, skipped 0; 8 tests
+   zz-review-k-connected.spec.ts [composer-local] expected: 8
+   tests with more than one attempt: 0
+== orig-probe-u-head.json: expected 20, unexpected 0, flaky 0, skipped 0; 20 tests
+   zz-review-u-page.spec.ts [composer-experimental] expected: 10
+   zz-review-u-page.spec.ts [composer-experimental-a2ui-1.0] expected: 10
+   tests with more than one attempt: 0

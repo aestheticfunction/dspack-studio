@@ -474,3 +474,74 @@ The candidate stops at the **targeted independent acceptance checkpoint**, not s
 of 12.2, L-2 as a separately authorized pre-Pilot authorization-safety obligation, the seven A6.3b reconciliation
 checkpoints, the six pre-Pilot reliability observations and the mandatory registry and save-qualification rules stand
 unchanged. What was done is in [A6.3a.md](A6.3a.md), section 19.
+
+## 14. A6.3a accepted and closed
+
+The product owner accepted the final independent review of the corrections and R-1
+([../a6-3a-corrections-review/REVIEW.md](../a6-3a-corrections-review/REVIEW.md), `3637a973d220a2ff79a124b110dadf13c613b97c`,
+ACCEPT) and authorized:
+- the merge of pull request 195 at its exact accepted head `217464fbe490de75ed7ab6cfd1558a935cb74cf7`, following the
+  A6.2 merge and closure procedure;
+- its verification on `main` and in production;
+- A6.3a's documentation-only closure.
+
+A6.3a merged as `e2ecfde`; main CI passed on its first attempt; production serves the merge, with the default artifact
+unchanged in content and A6.3a absent. A6.3a is closed ([A6.3a.md](A6.3a.md), section 20). Sections 11 to 13 stand as
+written: no accepted decision is rewritten, and the accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| A6.3-D6 and A6.3-D7 | Implemented and accepted as corrected: the fail-closed promotion gate and the protected promotion writers, with F-1 to F-6, the narrow L-4 extension, L-5 under F-2 (12.1) and R-1 (13) |
+| **O-1** | No test fails if `approveVersion`'s stale check stops covering the draft being approved (the review's mutant M08). Recorded as an **optional test-hardening opportunity**; not authorized, not implemented. The code is correct (the review's probe R2) |
+| **O-2** | No test fails if `samePromotion` stops comparing the Build source (the review's mutant M33). Recorded as an **optional test-hardening opportunity**; not authorized, not implemented. The code is correct (the review's probe W) |
+| **O-3** | The stale refusal names "another tab or window" as the cause, also for a record changed by other means. Recorded as a **deferred UX refinement**; the wording is unchanged. The guidance, reload, is correct either way |
+| Retained | The review's inherited limitations I-1 to I-6: a stale discard or promotion writes back a draft another tab discarded, with its entry (I-1); no automatic repair of a stored definition whose entry was removed by something other than the product (I-2); L-1, L-3 and L-6 (I-3); the unreachable canvas empty-project notice (I-4); the in-flight cases after the late Send gate or inside the authority's write (I-5); the inherited manifest at 27 of 28 (I-6). Every limitation of 12.2, and every earlier optional and inherited finding |
+| **L-2** | Unchanged: a **required, separately authorized pre-Pilot authorization-safety obligation** for in-flight reference authorization and resolution. Not implemented; not one of the six reliability items |
+| Carried | The seven A6.3b reconciliation checkpoints, including multi-tab coordination; the pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; the mandatory registry commit-uncertainty rule and the disclosure of every saver qualification before download; the existing performance thresholds and the Overview watch, with its excursions recorded and nothing recalibrated |
+| Not authorized | O-1, O-2 and O-3 themselves; any further functionality; experimental activation, hosted AI, authority provisioning, package publication; **A6.3b**, which requires its focused reconciliation of the owner's qualifications and a separate implementation authorization |
+
+## 15. A6.3b authorized
+
+The product owner accepted A6.3a's formal closure (section 14) and **authorized the implementation of A6.3b strictly
+within the accepted architecture ([A6.3-ARCHITECTURE.md](A6.3-ARCHITECTURE.md)) and the owner's decisions** (11.1,
+12, 13 and 14). Sections 1 to 14 stand as written; no accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Code baseline | Merged `main` at `e2ecfde444dac1baed658836c1b78b8d59c0d600` |
+| Closure-record reference | `b534210` (A6.3a's closure) |
+| Authorized | **A6.3b: persistence, recovery and the Save and Restore experience**, including the accepted designer-facing specifications (the architecture's sections 5, 6, 10 and 11, as qualified by A6.3-D1 to D5 and D8 to D14) |
+| Before implementation | Verify the baseline identities, the production configuration and the preservation of the governing records; read the architecture, this record through section 14, the A6.2 and A6.3a closure records and the applicable evidence; reconcile all seven A6.3b checkpoints against the accepted decisions and the current source; establish the implementation sequence, the affected-file inventory and the acceptance matrix |
+| Invariants | The established provenance and approval invariants. Existing projects preserved. **Every saver qualification disclosed before download.** **An unconfirmed registry commit is never treated as authorization to delete staged content** |
+| Attention | Accessibility, responsive layouts, understandable recovery guidance and the normal designer workflow |
+| Procedure | Failing-first tests, independent negative controls, real-browser verification, regression, artifact isolation and evidence preservation, as established |
+| Retained | Every previously accepted limitation, deferred obligation and performance threshold |
+| Not authorized | Broadened storage coordination; hosted AI; authority infrastructure; unrelated improvements. Any merge, deployment or activation of the functionality. Self-acceptance |
+| Conflicts | A material architectural conflict returns to the product owner for a decision; the contract is not silently redefined |
+| Stop | A draft pull request, at the **independent acceptance checkpoint** |
+
+What the reconciliation found and what was done are in [A6.3b.md](A6.3b.md).
+
+## 16. The A6.3b review and the owner's supplemental authorization: F-1, F-2 and F-3
+
+The independent review of the A6.3b candidate ([REVIEW.md](../a6-3b-review/REVIEW.md),
+`756311c0bd20b5d152843671688c9416de5ba794` on `claude/nice-darwin-jrawqr`, of candidate
+`6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852`, pull request 196) returned **TARGETED REVISIONS REQUIRED**. The product
+owner accepted that review and authorized targeted corrections for **F-1, F-2 and F-3 only**. The review is preserved
+**unedited** (70 tracked files, 69 valid checksums, tree equal to `756311c`'s). Sections 1 to 15 stand as written; no
+accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Correction baseline | Draft pull request 196 at its exact head `6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852` |
+| **F-1** (Save integrity) | **Authorized.** The existing RD-5 fail-closed invariant extended to Save a copy. No separate provenance policy; the existing approval boundary not weakened. Legitimately absent optional records distinguished from missing approval-critical information. The expressly authorized screens-and-journeys-only fallback preserved where applicable under A6.3-D9, with clear disclosure |
+| **F-2** (Qualification disclosure) | **Authorized.** Focused regression coverage that every applicable saver qualification is visible before the download, including the corrected F-1 state |
+| **F-3** (Restore error presentation) | **Authorized.** A clear, actionable outcome when an unexpected restore failure occurs; the interface does not remain indefinitely in a reading state. Every journal, registry confirmation and data-preservation rule preserved: **an unexpected exception never authorizes uncertain cleanup** |
+| Required | Failing-first evidence, positive controls and bounded negative controls for the corrections. The relevant unit, browser, regression and artifact isolation checks repeated at both supported A2UI versions and both packaged design systems. The supplemental authorization, the changed-file inventory, the implementation, the evidence and the exact-head CI results recorded |
+| Accepted, not revisited | The N7 synchronization correction (`7a14f06`). The disclosed **one-showing recovery visibility limitation**, accepted **for Pilot** |
+| Deferred | The review's **O-1 to O-7** |
+| Retained | Every existing limitation, accessibility obligation (A8, R28 and N29 among them), reliability checkpoint (the six pre-Pilot items; L-2) and performance threshold, with the Overview watch |
+| Not authorized | Anything beyond F-1, F-2 and F-3. Any merge, deployment or activation of functionality; self-acceptance; the next roadmap increment. The pull request stays in draft |
+
+The candidate stops at the **targeted independent acceptance checkpoint**. What was done is in [A6.3b.md](A6.3b.md),
+section 22.

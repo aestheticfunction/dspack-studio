@@ -1,0 +1,24 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/592674766503/scratchpad/mut/apps/composer
+
+stderr | experimental/workspace/zz-review-e-sample-nostorage.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > E · the packaged Sample and origin > E1 · the Sample's record unreadable: packaged versions are not blocked, every device-origin version is 546ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > E · the packaged Sample and origin > E2 · agents in the Sample over an unreadable record: exactly the packaged versions a readable record offers 762ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > E · the packaged Sample and origin > E3 · a promotion never takes a packaged composition's id, even for a block that carries one 18ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > E · the packaged Sample and origin > E4 · origin metadata in the Sample: a device version whose origin entry is missing, wrong or stale 509ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > E · the packaged Sample and origin > E5 · an own project is this device's whatever its origin map says 16ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > E · the packaged Sample and origin > E6 · isolation: one project's unreadable record leaves another project and the Sample as they were 2469ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > E · the packaged Sample and origin > E7 · the local runner's adoptStored (local-only build): a version adopted from the authority has no origin entry 469ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > F · sessions without storage > F1 · a genuinely ephemeral workspace (no store at all): provenance held for the session gates the session's own draft 177ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > F · sessions without storage > F2 · the browser gives no storage adapter (window.localStorage throws, or is absent): browserStore() is null 0ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > F · sessions without storage > F3 · a persistent workspace whose record reads start to throw (scoped store): unknown, blocked 162ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > F · sessions without storage > F4 · a persistent workspace loaded while its record was UNREADABLE, then the storage adapter goes away (the page passes null) 168ms
+ ✓ experimental/workspace/zz-review-e-sample-nostorage.test.ts > F · sessions without storage > F5 · the storage adapter is missing for one promote and back for the next edit (a persistent workspace) 18ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  03:03:17
+   Duration  9.26s (transform 1.37s, setup 0ms, collect 2.33s, tests 6.53s, environment 0ms, prepare 91ms)
+

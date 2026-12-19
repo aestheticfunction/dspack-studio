@@ -1,0 +1,5 @@
+
+[WebServer] serve-composer: /home/user/dspack-studio/apps/composer/out-experimental/index.html is missing; run pnpm --filter composer build:experimental first
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+exit 1

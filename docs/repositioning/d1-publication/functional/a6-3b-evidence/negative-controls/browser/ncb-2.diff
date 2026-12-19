@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/save-copy-dialog.tsx b/apps/composer/experimental/shell/save-copy-dialog.tsx
+index 76dff46..f88cacd 100644
+--- a/apps/composer/experimental/shell/save-copy-dialog.tsx
++++ b/apps/composer/experimental/shell/save-copy-dialog.tsx
+@@ -153,7 +153,7 @@ export function SaveCopyDialog({ projectId, name, onClose, onSaved, returnTo, de
+               </p>
+             </section>
+           )}
+-          {p.qualifications.length + p.notes.length > 0 && (
++          {p.qualifications.length + p.notes.length < 0 && ( // NEGATIVE CONTROL: never shown
+             <section className="sc__box sc__box--note" role="note" aria-labelledby="sc-before" data-testid="save-before">
+               <h3 className="sc__h" id="sc-before">
+                 {SAVE.beforeHeading}

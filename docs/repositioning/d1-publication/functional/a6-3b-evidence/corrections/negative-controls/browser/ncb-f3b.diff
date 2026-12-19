@@ -1,0 +1,20 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index 700fabf7..48ef7429 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -154,6 +154,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     setRestoring(true);
+     setStatus({ text: RESTORE.reading, busy: true });
+     try {
++      const present = new Set(Object.keys(window.localStorage)); // NEGATIVE CONTROL
+       let outcome: Awaited<ReturnType<typeof restoreCopy>>;
+       try {
+         outcome = await restoreCopy(text, d, (name) => setStatus({ text: RESTORE.progress(name), busy: true }));
+@@ -161,6 +162,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         // Correction F-3: a restore that stopped on something no outcome names. Nothing is removed here and no recovery
+         // action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3), as on any
+         // showing, so what reached "staged" is kept and offered, and only what never did is removed, inside its lock.
++        for (const k of Object.keys(window.localStorage)) if (!present.has(k)) window.localStorage.removeItem(k); // NEGATIVE CONTROL: the exception taken as leave to clean up
+         setStatus(null);
+         setFailure(RESTORE.unexpected);
+         await sweep(true).catch(() => []);

@@ -1,0 +1,106 @@
+
+Running 39 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/composer-a6-3b-a11y.spec.ts:110:5 › A6.3b: keyboard, names, roles and narrow screens › R27, N28, N21 at 1440 px: Save a copy by keyboard from a card; the qualification is a note above the button; Escape saves nothing; focus comes back (3.6s)
+  ✓   1 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:153:3 › A6.3b: a restore that cannot finish › N14, X4, X5: this browser's real quota, met before and during copying: storage is full, nothing listed, no key of a new id; with room again, the same file restores (5.6s)
+  ✓   3 [composer-experimental] › e2e/composer-a6-3b-a11y.spec.ts:110:5 › A6.3b: keyboard, names, roles and narrow screens › R27, N28, N21 at 390 px: Save a copy by keyboard from a card; the qualification is a note above the button; Escape saves nothing; focus comes back (3.5s)
+  ✓   4 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:201:3 › A6.3b: a restore that cannot finish › X6: a write that fails for another reason: the other sentence, never “full” (2.8s)
+  ✓   5 [composer-experimental] › e2e/composer-a6-3b-a11y.spec.ts:110:5 › A6.3b: keyboard, names, roles and narrow screens › R27, N28, N21 at 320 px: Save a copy by keyboard from a card; the qualification is a note above the button; Escape saves nothing; focus comes back (3.9s)
+  ✓   6 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:213:3 › A6.3b: a restore that cannot finish › X7, N8: rollback that cannot remove a key says so and marks the journal; the next showing of Projects finishes it (3.6s)
+  ✓   7 [composer-experimental] › e2e/composer-a6-3b-a11y.spec.ts:157:3 › A6.3b: keyboard, names, roles and narrow screens › N22, R25 at 390 px: a save that cannot be faithful downloads nothing; the alert says why first; the screens-and-journeys file only when chosen, and without compositions (3.0s)
+  ✓   8 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:235:3 › A6.3b: a restore that cannot finish › X3: the project list cannot be read before starting: nothing is changed (2.5s)
+  ✓  10 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:247:3 › A6.3b: a restore that cannot finish › X10, N3: the list cannot be read after the commit attempt: nothing is removed; Check again resolves to listed, or to did not finish (3.0s)
+  ✓   9 [composer-experimental] › e2e/composer-a6-3b-a11y.spec.ts:189:3 › A6.3b: keyboard, names, roles and narrow screens › R27, N28 at 320 px: Restore a copy by keyboard; What arrived opens at its top with focus on its title; Escape returns focus to the chip; a refused file is an alert whose Dismiss returns focus (5.3s)
+  ✓  11 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:287:3 › A6.3b: a restore that cannot finish › X11, N2, N10: listed, then removed by another write: did not finish, everything kept; Finish restoring lists it with all its content and opens it (3.7s)
+  ✓  12 [composer-experimental] › e2e/composer-a6-3b-a11y.spec.ts:249:3 › A6.3b: keyboard, names, roles and narrow screens › R27, N28 at 390 px: the rows of restores that did not finish are named groups; Remove asks first with Keep it focused; Escape keeps everything and returns focus (1.9s)
+  ✓  13 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:319:3 › A6.3b: a restore that cannot finish › X11, N10: Remove what was copied asks first, then removes only that restore's keys and writes no project list (3.6s)
+  ✓  14 [composer-experimental] › e2e/composer-a6-3b-standing.spec.ts:82:3 › A6.3b: what a restored project's compositions stand for here › R6, R7: agents see nothing usable before a person approves here; after, the version is eligible for this A2UI version only; the original is not approved by it (5.3s)
+  ✓  15 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:348:3 › A6.3b: a restore that cannot finish › X15: listed, and its content no longer there: said, and Remove from the list (3.6s)
+  ✓  16 [composer-experimental] › e2e/composer-a6-3b-standing.spec.ts:118:3 › A6.3b: what a restored project's compositions stand for here › R9: the Sample's own Hotel results v1 in a copy is ineligible in the restored project, and the Sample's records and authority are byte-identical before and after (5.1s)
+  ✓  17 [composer-experimental] › e2e/composer-a6-3b-recovery.spec.ts:370:3 › A6.3b RD-2: a browser without Web Locks › N12: no restore starts and nothing is written; a journal found is explained, with Check again only, and nothing is removed (3.5s)
+  ✓  18 [composer-experimental] › e2e/composer-a6-3b-standing.spec.ts:154:3 › A6.3b: what a restored project's compositions stand for here › R11, R19: A6.2's pre-F2 section restores with nothing refused and the earlier digest reported; saved and restored again, the definition is unchanged and the first digest is still shown (3.7s)
+  ✓  20 [composer-experimental] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (astryx): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (astryx): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened (4.8s)
+  ✓  21 [composer-experimental] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (astryx): save a copy, restore it in another browser › R17, N23, N24 (astryx): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item (7.5s)
+  ✓  22 [composer-experimental] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (astryx): save a copy, restore it in another browser › R15, N23 (astryx): a composition the file cannot be trusted for does not arrive and is named; the rest arrives (2.4s)
+  ✓  23 [composer-experimental] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (astryx): save a copy, restore it in another browser › N26 (astryx): a copy with no compositions restores unbound; a bound, empty section restores composable (3.6s)
+  ✓  19 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (21.9s)
+  ✓  24 [composer-experimental] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (shadcn): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (shadcn): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened (6.8s)
+  ✓  26 [composer-experimental] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (shadcn): save a copy, restore it in another browser › R17, N23, N24 (shadcn): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item (7.9s)
+  ✓  27 [composer-experimental] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (shadcn): save a copy, restore it in another browser › R15, N23 (shadcn): a composition the file cannot be trusted for does not arrive and is named; the rest arrives (2.6s)
+  ✓  28 [composer-experimental] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (shadcn): save a copy, restore it in another browser › N26 (shadcn): a copy with no compositions restores unbound; a bound, empty section restores composable (3.9s)
+  ✓  29 [composer-experimental] › e2e/composer-a6-3b.spec.ts:319:3 › A6.3b: a copy carries no approval and nothing it must not › R10, N1: a project with a real approval and planted sentinels; the copy saved through the real dialog carries neither, and restored here it imports no approval (5.0s)
+  ✓  30 [composer-experimental] › e2e/composer-a6-3b.spec.ts:395:3 › A6.3b: a copy carries no approval and nothing it must not › N1, negative control: a sentinel planted where the copy does read is found in the file, so the check above can see a leak (2.2s)
+  ✓  31 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:62:3 › A6a, replaced in the experimental build by A6.3b (D10) › no section, or an empty one: restored, What arrived reports, and no warning (3.8s)
+  ✓  32 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:82:3 › A6a, replaced in the experimental build by A6.3b (D10) › a file with A6a's compositions: said not to have arrived, with its reason, in What arrived; the rest arrives under a new identity; the Sample and other projects are untouched (4.6s)
+  ✓  33 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:121:3 › A6a, replaced in the experimental build by A6.3b (D10) › Save a copy writes the project's compositions, where A6a's export wrote none (2.5s)
+  ✘  25 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:156:3 › A6.3b: two tabs › N5: another tab creates, renames, duplicates and removes while a restore is held: the restore ends listed, and no project's content changes (40.1s)
+  ✓  34 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:139:3 › A6a, replaced in the experimental build by A6.3b (D10) › refused and cancelled restores write nothing, and raise no warning (1.2s)
+  ✓  35 [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:162:3 › A6a, replaced in the experimental build by A6.3b (D10) › S1, as R8: the same file twice is two projects, each reported, with no warning, at phone widths (4.8s)
+  ✘  36 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:210:3 › A6.3b: two tabs › N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free (6.3s)
+  ✓  37 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (16.4s)
+  ✓  38 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:305:3 › A6.3b: two tabs › N13: storage cleared by another tab: before the commit, not restored; after it, listed with no content (4.4s)
+  ✓  39 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:341:3 › A6.3b: two tabs › D8: another tab changes the project while Save a copy is open: nothing downloads, the dialog says so, and the next press saves it as it is now (7.6s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:156:3 › A6.3b: two tabs › N5: another tab creates, renames, duplicates and removes while a restore is held: the restore ends listed, and no project's content changes 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('what-arrived')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('what-arrived')
+
+
+       at a6-3b.ts:77
+
+      75 | export async function closeArrived(page: Page) {
+      76 |   const dialog = page.getByTestId("what-arrived");
+    > 77 |   await expect(dialog).toBeVisible();
+         |                        ^
+      78 |   await page.getByTestId("what-arrived-close").click();
+      79 |   await expect(dialog).toHaveCount(0);
+      80 | }
+        at closeArrived (/tmp/claude-0/s/135630539516/scratchpad/head/e2e/a6-3b.ts:77:24)
+        at /tmp/claude-0/s/135630539516/scratchpad/head/e2e/composer-a6-3b-tabs.spec.ts:197:11
+
+    Error Context: test-results/composer-a6-3b-tabs-A6-3b--2a972-o-project-s-content-changes-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:210:3 › A6.3b: two tabs › N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 10
+    + Received  +  1
+
+    - Array [
+    -   "composer.experimental.workspace.project.1be1b1cf-673a-40ea-988b-db871446db93.conversions",
+    -   "composer.experimental.workspace.project.1be1b1cf-673a-40ea-988b-db871446db93.drafts",
+    -   "composer.experimental.workspace.project.1be1b1cf-673a-40ea-988b-db871446db93.promotions",
+    -   "composer.experimental.workspace.project.1be1b1cf-673a-40ea-988b-db871446db93.restore",
+    -   "composer.experimental.workspace.project.1be1b1cf-673a-40ea-988b-db871446db93.restoring",
+    -   "composer.experimental.workspace.project.1be1b1cf-673a-40ea-988b-db871446db93.versions",
+    -   "composer.project.flows.1be1b1cf-673a-40ea-988b-db871446db93",
+    -   "composer.project.vocab.1be1b1cf-673a-40ea-988b-db871446db93",
+    - ]
+    + Array []
+
+      221 |     await reshow(page);
+      222 |     await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+    > 223 |     expect(await keysOf(page, live)).toEqual(staged);
+          |                                      ^
+      224 |     await release(b);
+      225 |     await closeArrived(b);
+      226 |     expect(await listedIds(page)).toContain(live);
+        at /tmp/claude-0/s/135630539516/scratchpad/head/e2e/composer-a6-3b-tabs.spec.ts:223:38
+
+    Error Context: test-results/composer-a6-3b-tabs-A6-3b--032b1-and-cleaned-once-it-is-free-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:156:3 › A6.3b: two tabs › N5: another tab creates, renames, duplicates and removes while a restore is held: the restore ends listed, and no project's content changes 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:210:3 › A6.3b: two tabs › N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free 
+  37 passed (2.2m)

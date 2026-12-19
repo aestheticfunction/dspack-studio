@@ -1,0 +1,28 @@
+Exact-head CI at a51cdd4 (final documentation-complete head): run 50339373413, attempt 1, conclusion FAILURE.
+Read from the job logs on 2026-12-18 (job-test-155287514004.txt, job-protocol-p0-155287513544.txt). Nothing rerun.
+
+a51cdd4 differs from 3b678be (last code/test commit) only under docs/. Same code as 087c4b7 (run 50326313562, success)
+and 61bffc9 (run 50326109859, success).
+
+test job (155287514004): failure
+  Steps 1-19 success: install; contract gates; sync; units (Composer 116 files / 2,277; composer-core 1,104;
+    authority 421 passed, 3 skipped; block-bench 305; all packages passed); typecheck; static export with
+    check-default-artifact "30 files clean of 134 markers"; S3 interop 190/190 checks, 4/4 tests; web 109 passed,
+    4 skipped; smoke and product 131; agent mode 90; experimental export.
+  Step 20 FAILURE: Playwright composer experimental: 1 failed, 5 skipped, 1,046 passed of 1,052 (29.8 min), retries 0.
+    Failed: [composer-experimental] e2e/composer-a6-3b-tabs.spec.ts:221:3 "N7: a tab closed or reloaded before
+    staging finished, after staging and after the commit: removed, offered back, listed".
+    At line 249, part 2 ("after staging ... preserved and offered back"): after the other tab reloaded and this tab
+    released the project list's lock and showed Projects again, getByTestId('restore-row-did-not-finish') was not
+    found within 5,000 ms.
+    V5 budget in this step: strip 1.105, Overview 1.584 (inside the 1.40-1.70 watch range; limits 1.35 / 2.1).
+  Steps 21-24 SKIPPED because step 20 failed, so NOT EXECUTED at this head: local-only export; local-only isolation;
+    local demonstration (69 at earlier heads); real local agent (10 at earlier heads).
+  Step 25 "Upload Playwright report on failure" ran: "No files were found with the provided path:
+    playwright-report/. No artifacts will be uploaded." The failing page's state is not available; only the log.
+protocol-p0 (155287513544): success, "baseline unchanged".
+production-hosted-ai-off: skipped (push to main only).
+Workers Builds: success; version b814233a uploaded under the branch alias claude-eloquent-einstein-lctngn; not deployed.
+Production at 16:35:59Z: deployment cd6501a0 serving 7907a785 at 100%; HOSTED_AI off; no D1; /api/authority 404.
+
+N7 passed earlier: local final A6.3b browser run, local full experimental regression, CI at 61bffc9 and at 087c4b7.

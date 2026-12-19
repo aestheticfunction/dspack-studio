@@ -1,0 +1,55 @@
+checked (UTC): 2026-12-18T10:37:09Z
+== PR ==
+#195 state open draft true head 217464fbe490de75ed7ab6cfd1558a935cb74cf7 (claude/loving-albattani-nqim54) base main fbe5a5ec873183c512ba8c423c8b03e8059b4cda mergeable true mergeable_state clean commits 21
+reviews: 0; review comments: 0; issue comments: 1
+review threads: []
+== main and branches ==
+origin/main: fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+origin/claude/loving-albattani-nqim54: 217464fbe490de75ed7ab6cfd1558a935cb74cf7
+origin/claude/zen-brahmagupta-vy01ax: 3637a973d220a2ff79a124b110dadf13c613b97c
+origin/claude/charming-fermi-mf1g80: 7b080a284d01dc01ef00dfd345e9cb133afa0cd6
+origin/claude/zen-cerf-guson4: 64587c753c14517580e3478bdc2bdd8a2da043a1
+fbe5a5e is an ancestor of the accepted head
+64587c7 is an ancestor of the accepted head
+c12c789 is an ancestor of the accepted head
+a3acba2 is an ancestor of the accepted head
+5575b61 is an ancestor of the accepted head
+merge base of main and the accepted head: fbe5a5ec873183c512ba8c423c8b03e8059b4cda
+== the final review ==
+3637a973d220a2ff79a124b110dadf13c613b97c parents: fbe5a5ec873183c512ba8c423c8b03e8059b4cda 
+subject: A6.3a: final independent acceptance review of the corrections and R-1 (#195 at 217464f)
+verdict line: **ACCEPT — ready for product-owner merge authorization.**
+reviewed commit named in REVIEW.md: 217464fbe490de75ed7ab6cfd1558a935cb74cf7
+paths it changes from fbe5a5e outside a6-3a-corrections-review/: 0
+tracked files: 57; tree 52fec488c8a93a2a87520fa356fdffdd61b5f51b
+checksums: 56/56 OK from a clean extract
+present at the accepted head: 0 entries
+== the original review (7b080a2) ==
+at the accepted head: b8d710f9e9ae8dd1f00933698f942da75d491f0d; at 7b080a2: b8d710f9e9ae8dd1f00933698f942da75d491f0d; files 69
+== code after the last code/test commit ==
+5575b61..accepted head, paths outside docs/: 0
+== preserved records (64587c7 = accepted head) ==
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  architecture evidence: 66 tracked files
+  review directories at 64587c7: 37, changed at the accepted head: 0
+  review directories at the accepted head: 38
+== CI on the branch ==
+49939046646 9eaca51 attempt 1 completed success pull_request 2026-12-17T00:12:21Z
+49947931126 c12c789 attempt 1 completed success pull_request 2026-12-17T01:08:46Z
+50139425576 6f11a4a attempt 1 completed success pull_request 2026-12-17T19:33:10Z
+50153672029 457407c attempt 1 completed success pull_request 2026-12-17T20:45:44Z
+50165211583 920951e attempt 1 completed success pull_request 2026-12-17T21:45:50Z
+50165555045 a3acba2 attempt 1 completed success pull_request 2026-12-17T21:47:39Z
+50184392133 6ed8444 attempt 1 completed success pull_request 2026-12-17T23:34:54Z
+50185842739 e18e8e7 attempt 1 completed success pull_request 2026-12-17T23:44:06Z
+50192325528 5575b61 attempt 1 completed success pull_request 2026-12-18T00:26:32Z
+50201101623 1092ebc attempt 1 completed success pull_request 2026-12-18T01:26:14Z
+50201282011 217464f attempt 1 completed success pull_request 2026-12-18T01:27:35Z
+check-runs on the accepted head:
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  test: completed success
+  protocol-p0: completed success

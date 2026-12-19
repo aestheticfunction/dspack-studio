@@ -1,0 +1,28 @@
+# A6.3a: every CI run, candidate to main, each read from the run's own test log (pr-runs-read.txt, main-ci.txt)
+
+| Run | Attempt | Head | What the head is | test | protocol-p0 | hosted-ai-off | Composer units | experimental | Strip / Overview |
+|---|---|---|---|---|---|---|---|---|---|
+| 49939046646 | 1 | 9eaca51 | the first round's last code-bearing commit | success | success, baseline unchanged | skipped (PR) | 1,981 | 964 | 1.07 / 1.64 |
+| 49947931126 | 1 | c12c789 | the candidate the first review (7b080a2) examined | success | success, baseline unchanged | skipped (PR) | 1,981 | 964 | 1.12 / 1.61 |
+| 50139425576 | 1 | 6f11a4a | the first review preserved (documentation) | success | success, baseline unchanged | skipped (PR) | 1,981 | 964 | 1.05 / 1.57 |
+| 50153672029 | 1 | 457407c | the corrections' last code-bearing commit | success | success, baseline unchanged | skipped (PR) | 2,019 | 978 | 0.99 / 1.68 |
+| 50165211583 | 1 | 920951e | the corrections' record (documentation) | success | success, baseline unchanged | skipped (PR) | 2,019 | 978 | 1.08 / 1.72 |
+| 50165555045 | 1 | a3acba2 | the corrections' head | success | success, baseline unchanged | skipped (PR) | 2,019 | 978 | 0.99 / 1.54 |
+| 50184392133 | 1 | 6ed8444 | R-1's correction (with its failing-first tests) | success | success, baseline unchanged | skipped (PR) | 2,054 | 994 | 1.13 / 1.67 |
+| 50185842739 | 1 | e18e8e7 | R-1's await test | success | success, baseline unchanged | skipped (PR) | 2,058 | 994 | 1.09 / 1.63 |
+| 50192325528 | 1 | 5575b61 | the last commit that changes code or tests | success | success, baseline unchanged | skipped (PR) | 2,058 | 1,002 | 1.08 / 1.7005 |
+| 50201101623 | 1 | 1092ebc | identities at the final head (documentation) | success | success, baseline unchanged | skipped (PR) | 2,058 | 1,002 | 0.99 / 1.58 |
+| 50201282011 | 1 | 217464f | the accepted head (final review 3637a97); documentation after 5575b61 | success | success, baseline unchanged | skipped (PR) | 2,058 | 1,002 | 1.06 / 1.7148 |
+| 50277902691 | 1 | e2ecfde | main, the merge | success, every step | success, baseline unchanged | success (ran on main, 20 rounds) | 2,058 | 1,002 | 1.06 / 1.64 |
+
+Every run: Workers Builds success; no failed or flaky test; one attempt; nothing rerun.
+"skipped (PR)": production-hosted-ai-off runs only on pushes to main. On the eleven PR runs it did not run, and it is
+not counted as a pass there. The push of 09ea49e (the final review preserved, after the merge) started no ci run; it
+uploaded the preview 534b7ff2, not deployed.
+
+Overview: three readings above the 1.40-1.70 watch range, all below the 2.1 limit, at documentation-only or
+test-only heads with code identical to a neighbouring run that read inside it: 920951e (1.72; a3acba2, same code,
+1.54), 5575b61 (1.7005) and 217464f (1.7148; 1092ebc, same code, 1.58). The merge read 1.64. Recorded as
+excursions, as main's 1.714 at A6.2's closure is; the watch and the limits are unchanged; nothing recalibrated and no
+run repeated for it. 920951e's reading was not read at the time of the corrections' record, which named 457407c's and
+a3acba2's runs only; it is recorded here.

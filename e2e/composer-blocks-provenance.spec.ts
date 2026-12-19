@@ -82,7 +82,10 @@ async function exportProjectFile(page: Page): Promise<Json> {
   await page.getByTestId("nav-projects").click();
   // V4: Export is in the card's menu; the open project is the first card (the most recently opened).
   await page.locator('[data-testid^="project-menu-"]').first().click();
-  const [download] = await Promise.all([page.waitForEvent("download"), page.locator('[data-testid^="project-export-"]').first().click()]);
+  // A6.3b: Save a copy… opens a dialog that says what the copy holds; its own button downloads.
+  await page.locator('[data-testid^="project-export-"]').first().click();
+  await expect(page.getByTestId("save-ready")).toBeVisible({ timeout: 30_000 });
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("save-confirm").click()]);
   const path = await download.path();
   const { readFileSync } = await import("node:fs");
   return JSON.parse(readFileSync(path!, "utf8")) as Json;
@@ -92,6 +95,8 @@ async function exportProjectFile(page: Page): Promise<Json> {
 async function importProjectFile(page: Page, file: Json, name: string) {
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: `${name}.composerproject.json`, mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
+  // A6.3b: a restore opens What arrived once; its own button closes it.
+  await page.getByTestId("what-arrived-close").click();
   await buildIsOpen(page); // V6b: an imported project opens on Build
 }
 

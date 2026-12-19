@@ -1,0 +1,26 @@
+
+Running 20 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (18.6s)
+  ✓   2 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (20.2s)
+  ✓   3 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (17.6s)
+  ✓   4 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (18.3s)
+  ✓   5 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (18.8s)
+  ✓   6 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (18.4s)
+  ✓   8 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (14.3s)
+  ✓   7 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (16.2s)
+  ✓  10 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (16.3s)
+  ✓   9 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (17.0s)
+  ✓  11 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (16.3s)
+  ✓  12 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (16.2s)
+  ✓  13 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (16.6s)
+  ✓  14 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (18.0s)
+  ✓  15 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (17.3s)
+  ✓  16 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (17.2s)
+  ✓  17 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (17.1s)
+  ✓  18 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (18.1s)
+  ✓  19 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (18.1s)
+  ✓  20 [composer-experimental] › e2e/zz-review-n7-a51cdd4.spec.ts:221:3 › REVIEW the N7 of a51cdd4, unchanged › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (16.7s)
+
+  20 passed (3.0m)
+exit 0

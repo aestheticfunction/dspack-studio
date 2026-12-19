@@ -1,0 +1,29 @@
+== corr-head default (58888a5ad21d8521d8c501447ae7f99b8639588b) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+== corr-head experimental ==
+ ✓ Compiled successfully in 24.0s
+== corr-head local-only ==
+ ✓ Compiled successfully in 20.0s
+== corr-head check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== corr-head check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== corr-6c9 default (6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 134 markers
+== corr-6c9 experimental ==
+ ✓ Compiled successfully in 24.0s
+== corr-6c9 local-only ==
+ ✓ Compiled successfully in 20.0s
+== corr-6c9 check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== corr-6c9 check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+back at 58888a5ad21d8521d8c501447ae7f99b8639588b on claude/eloquent-einstein-lctngn
+done
+
+real	5m34.829s
+user	8m22.233s
+sys	0m40.955s
+exit 0

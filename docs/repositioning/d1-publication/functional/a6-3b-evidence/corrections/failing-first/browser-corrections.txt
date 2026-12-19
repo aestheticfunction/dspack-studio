@@ -1,0 +1,2316 @@
+
+Running 30 tests using 2 workers
+
+[1/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve
+[2/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve
+  1) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental/error-context.md
+
+
+[3/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md
+
+
+[4/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve
+  3) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental/error-context.md
+
+
+[5/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › astryx: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before
+[6/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › shadcn: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md
+
+
+[7/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › astryx: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before
+[8/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged)
+[9/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › shadcn: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before
+  5) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('version-status')
+    Expected: "draft"
+    Received: "not-here"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('version-status')
+        14 × locator resolved to <button data-standing="not-here" data-testid="version-status" class="cl-status cl-status--not-here" title="Details in Checks, under Approval">…</button>
+           - unexpected value "not-here"
+
+
+      224 |     await openProject(page, id);
+      225 |     await openComposition(page, ordinary);
+    > 226 |     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+          |                                                      ^
+      227 |     expect(await primaryOf(page)).toBe("draft-approve");
+      228 |     await page.getByTestId("draft-approve").click();
+      229 |     await confirmApproval(page);
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:226:54
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental/error-context.md
+
+
+[10/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:251:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say
+[11/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged)
+[12/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:285:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every qualification (conversions not included; history incomplete), above the button; the file is as they say
+[13/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:251:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say
+[14/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:285:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every qualification (conversions not included; history incomplete), above the button; the file is as they say
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('version-status')
+    Expected: "draft"
+    Received: "not-here"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('version-status')
+        14 × locator resolved to <button data-standing="not-here" data-testid="version-status" class="cl-status cl-status--not-here" title="Details in Checks, under Approval">…</button>
+           - unexpected value "not-here"
+
+
+      224 |     await openProject(page, id);
+      225 |     await openComposition(page, ordinary);
+    > 226 |     await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+          |                                                      ^
+      227 |     expect(await primaryOf(page)).toBe("draft-approve");
+      228 |     await page.getByTestId("draft-approve").click();
+      229 |     await confirmApproval(page);
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:226:54
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental-a2ui-1-0/error-context.md
+
+
+[15/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:251:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say
+[16/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores
+[17/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:285:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every qualification (conversions not included; history incomplete), above the button; the file is as they say
+[18/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:251:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say
+[19/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:285:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every qualification (conversions not included; history incomplete), above the button; the file is as they say
+[20/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores
+  7) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental/error-context.md
+
+
+[21/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md
+
+
+[22/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  9) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+
+[23/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md
+
+
+[24/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged
+  11) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental/error-context.md
+
+
+[25/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+
+[26/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores
+  13) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental/error-context.md
+
+
+[27/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md
+
+
+[28/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  15) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+
+[29/30] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged
+  16) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md
+
+
+[30/30] [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged
+  17) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental/error-context.md
+
+
+  18) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/tmp/claude-0/s/011906504873/scratchpad/pw/exp.config.ts",
+      "composer-a6-3b-corrections",
+      "--reporter=line,json"
+    ],
+    "configFile": "/tmp/claude-0/s/011906504873/scratchpad/pw/exp.config.ts",
+    "rootDir": "/home/user/dspack-studio/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "composer-experimental",
+        "name": "composer-experimental",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-blocks.spec.ts",
+          "composer-blocks-provenance.spec.ts",
+          "composer-blocks-receipts.spec.ts",
+          "composer-blocks-a11y.spec.ts",
+          "composer-beta.spec.ts",
+          "composer-library.spec.ts",
+          "composer-authoring.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-template.spec.ts",
+          "composer-refinement.spec.ts",
+          "composer-promotion.spec.ts",
+          "composer-states.spec.ts",
+          "composer-transitions.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-renderer-fidelity.spec.ts",
+          "composer-p2b.spec.ts",
+          "composer-p2b-review.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-d13a.spec.ts",
+          "composer-v1-bar.spec.ts",
+          "composer-v2-stage.spec.ts",
+          "composer-v3-toolbar.spec.ts",
+          "composer-v40.spec.ts",
+          "composer-v4.spec.ts",
+          "composer-v41.spec.ts",
+          "composer-c5.spec.ts",
+          "composer-layer-order-workspace.spec.ts",
+          "composer-v5-journeys.spec.ts",
+          "composer-v5-layout.spec.ts",
+          "composer-v5-drawing.spec.ts",
+          "composer-v6a.spec.ts",
+          "composer-v6b.spec.ts",
+          "composer-v6b-b1.spec.ts",
+          "composer-v6c.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-v6-close.spec.ts",
+          "composer-a1-experimental.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6a-experimental.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts",
+          "composer-a6-3b.spec.ts",
+          "composer-a6-3b-recovery.spec.ts",
+          "composer-a6-3b-tabs.spec.ts",
+          "composer-a6-3b-a11y.spec.ts",
+          "composer-a6-3b-standing.spec.ts",
+          "composer-a6-3b-corrections.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "a2uiVersion": "1.0"
+        },
+        "id": "composer-experimental-a2ui-1.0",
+        "name": "composer-experimental-a2ui-1.0",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-library.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts",
+          "composer-a6-3b.spec.ts",
+          "composer-a6-3b-standing.spec.ts",
+          "composer-a6-3b-corrections.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-a6-3b-corrections.spec.ts",
+      "file": "composer-a6-3b-corrections.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none",
+          "file": "composer-a6-3b-corrections.spec.ts",
+          "line": 135,
+          "column": 6,
+          "specs": [
+            {
+              "title": "astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10735,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 56,
+                          "line": 162
+                        },
+                        "snippet": "  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 56,
+                            "line": 162
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n\n  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:58:34.004Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 56,
+                        "line": 162
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-e5db3a971444083bce45",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 137,
+              "column": 5
+            },
+            {
+              "title": "shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 11469,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 56,
+                          "line": 162
+                        },
+                        "snippet": "  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 56,
+                            "line": 162
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n\n  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:58:45.748Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 56,
+                        "line": 162
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-8328b7b64a2bfdab72ce",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 137,
+              "column": 5
+            },
+            {
+              "title": "astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 10894,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 56,
+                          "line": 162
+                        },
+                        "snippet": "  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 56,
+                            "line": 162
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n\n  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:58:34.009Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 56,
+                        "line": 162
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-d09d428d2d15cbcb26cd",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 137,
+              "column": 5
+            },
+            {
+              "title": "shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 11204,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 56,
+                          "line": 162
+                        },
+                        "snippet": "  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 56,
+                            "line": 162
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('save-copy-dialog').getByTestId('save-blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')\u001b[22m\n\n\n  160 |       const seen = downloads(page);\n  161 |       const dialog = await openSave(page, \"chip\");\n> 162 |       await expect(dialog.getByTestId(\"save-blocked\")).toBeVisible();\n      |                                                        ^\n  163 |       await expect(dialog.getByTestId(\"save-ready\")).toHaveCount(0);\n  164 |       await expect(dialog.getByTestId(\"save-confirm\")).toHaveCount(0);\n  165 |       const alert = dialog.getByTestId(\"save-blocked-alert\");\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:162:56"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:58:49.394Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 56,
+                        "line": 162
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-9ac32753676cd52ee878",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 137,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "C3, C6: the controls in the page, unchanged",
+          "file": "composer-a6-3b-corrections.spec.ts",
+          "line": 190,
+          "column": 6,
+          "specs": [
+            {
+              "title": "astryx: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4919,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:58:57.812Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-f4279446df80e0f995d2",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 192,
+              "column": 5
+            },
+            {
+              "title": "shadcn: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5314,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:02.876Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-37db5085afa9dc98d3e0",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 192,
+              "column": 5
+            },
+            {
+              "title": "a person approves a restored project's ordinary draft as before (the approval boundary is unchanged)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9128,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('version-status')\nExpected: \u001b[32m\"draft\"\u001b[39m\nReceived: \u001b[31m\"not-here\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-standing=\"not-here\" data-testid=\"version-status\" class=\"cl-status cl-status--not-here\" title=\"Details in Checks, under Approval\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"not-here\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('version-status')\nExpected: \u001b[32m\"draft\"\u001b[39m\nReceived: \u001b[31m\"not-here\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-standing=\"not-here\" data-testid=\"version-status\" class=\"cl-status cl-status--not-here\" title=\"Details in Checks, under Approval\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"not-here\"\u001b[22m\n\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:226:54",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 54,
+                          "line": 226
+                        },
+                        "snippet": "  224 |     await openProject(page, id);\n  225 |     await openComposition(page, ordinary);\n> 226 |     await expect(page.getByTestId(\"version-status\")).toHaveAttribute(\"data-standing\", \"draft\");\n      |                                                      ^\n  227 |     expect(await primaryOf(page)).toBe(\"draft-approve\");\n  228 |     await page.getByTestId(\"draft-approve\").click();\n  229 |     await confirmApproval(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 54,
+                            "line": 226
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('version-status')\nExpected: \u001b[32m\"draft\"\u001b[39m\nReceived: \u001b[31m\"not-here\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-standing=\"not-here\" data-testid=\"version-status\" class=\"cl-status cl-status--not-here\" title=\"Details in Checks, under Approval\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"not-here\"\u001b[22m\n\n\n  224 |     await openProject(page, id);\n  225 |     await openComposition(page, ordinary);\n> 226 |     await expect(page.getByTestId(\"version-status\")).toHaveAttribute(\"data-standing\", \"draft\");\n      |                                                      ^\n  227 |     expect(await primaryOf(page)).toBe(\"draft-approve\");\n  228 |     await page.getByTestId(\"draft-approve\").click();\n  229 |     await confirmApproval(page);\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:226:54"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:08.199Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 54,
+                        "line": 226
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-367513534bae1393f6bf",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 219,
+              "column": 3
+            },
+            {
+              "title": "astryx: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5234,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:04.386Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-cd6d0b251884c09cbd77",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 192,
+              "column": 5
+            },
+            {
+              "title": "shadcn: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5314,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:12.826Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-55e49898014a84b83747",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 192,
+              "column": 5
+            },
+            {
+              "title": "a person approves a restored project's ordinary draft as before (the approval boundary is unchanged)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 9398,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('version-status')\nExpected: \u001b[32m\"draft\"\u001b[39m\nReceived: \u001b[31m\"not-here\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-standing=\"not-here\" data-testid=\"version-status\" class=\"cl-status cl-status--not-here\" title=\"Details in Checks, under Approval\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"not-here\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('version-status')\nExpected: \u001b[32m\"draft\"\u001b[39m\nReceived: \u001b[31m\"not-here\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-standing=\"not-here\" data-testid=\"version-status\" class=\"cl-status cl-status--not-here\" title=\"Details in Checks, under Approval\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"not-here\"\u001b[22m\n\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:226:54",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 54,
+                          "line": 226
+                        },
+                        "snippet": "  224 |     await openProject(page, id);\n  225 |     await openComposition(page, ordinary);\n> 226 |     await expect(page.getByTestId(\"version-status\")).toHaveAttribute(\"data-standing\", \"draft\");\n      |                                                      ^\n  227 |     expect(await primaryOf(page)).toBe(\"draft-approve\");\n  228 |     await page.getByTestId(\"draft-approve\").click();\n  229 |     await confirmApproval(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 54,
+                            "line": 226
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('version-status')\nExpected: \u001b[32m\"draft\"\u001b[39m\nReceived: \u001b[31m\"not-here\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-status')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-standing=\"not-here\" data-testid=\"version-status\" class=\"cl-status cl-status--not-here\" title=\"Details in Checks, under Approval\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"not-here\"\u001b[22m\n\n\n  224 |     await openProject(page, id);\n  225 |     await openComposition(page, ordinary);\n> 226 |     await expect(page.getByTestId(\"version-status\")).toHaveAttribute(\"data-standing\", \"draft\");\n      |                                                      ^\n  227 |     expect(await primaryOf(page)).toBe(\"draft-approve\");\n  228 |     await page.getByTestId(\"draft-approve\").click();\n  229 |     await confirmApproval(page);\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:226:54"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:18.151Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 54,
+                        "line": 226
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-7ee4b50657b8bcbaa4c2",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 219,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "C8 (F-2): every qualification and every note is visible before the download",
+          "file": "composer-a6-3b-corrections.spec.ts",
+          "line": 249,
+          "column": 6,
+          "specs": [
+            {
+              "title": "astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2432,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:17.758Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-8b9c1c33965c844e48f8",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 251,
+              "column": 5
+            },
+            {
+              "title": "astryx: every qualification (conversions not included; history incomplete), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3039,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:20.343Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-431ef91bc54a0d3c88c1",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 285,
+              "column": 5
+            },
+            {
+              "title": "shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2298,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:23.395Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-fab9cde17bc79b2e671e",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 251,
+              "column": 5
+            },
+            {
+              "title": "shadcn: every qualification (conversions not included; history incomplete), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3160,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:25.703Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-f05622585c764d9fac48",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 285,
+              "column": 5
+            },
+            {
+              "title": "astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:28.066Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-443834fcc6f2464a0135",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 251,
+              "column": 5
+            },
+            {
+              "title": "astryx: every qualification (conversions not included; history incomplete), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2977,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:33.599Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-6a8da8e3d26466e9cc79",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 285,
+              "column": 5
+            },
+            {
+              "title": "shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2463,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:36.587Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-4a459fa634432556776d",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 251,
+              "column": 5
+            },
+            {
+              "title": "shadcn: every qualification (conversions not included; history incomplete), above the button; the file is as they say",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3510,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:39.068Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-ea7601163959cc51c838",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 285,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of",
+          "file": "composer-a6-3b-corrections.spec.ts",
+          "line": 312,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 32311,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:28.872Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-6f2f75f73263f9d41386",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 314,
+              "column": 5
+            },
+            {
+              "title": "C10 astryx: after \"staged\" (the registry lock cannot be requested): an alert; the \"did not finish\" row; every copied key kept; Finish restoring lists it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 32551,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:00:01.668Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-d2d75a6078b066de2257",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 331,
+              "column": 5
+            },
+            {
+              "title": "C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached \"staged\" is removed; nothing listed; other projects unchanged",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 32963,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:00:34.885Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-c1347b47a4c3838fea96",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 359,
+              "column": 5
+            },
+            {
+              "title": "C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 32670,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:01:08.485Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-13cac361e562ad130368",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 314,
+              "column": 5
+            },
+            {
+              "title": "C10 shadcn: after \"staged\" (the registry lock cannot be requested): an alert; the \"did not finish\" row; every copied key kept; Finish restoring lists it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 32500,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:01:41.727Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-316442cbf1f39b49f2af",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 331,
+              "column": 5
+            },
+            {
+              "title": "C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached \"staged\" is removed; nothing listed; other projects unchanged",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 32498,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:02:14.832Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-637e449fec181426a21f",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 359,
+              "column": 5
+            },
+            {
+              "title": "C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 32444,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:59:42.587Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-6f72ab79996f65160743",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 314,
+              "column": 5
+            },
+            {
+              "title": "C10 astryx: after \"staged\" (the registry lock cannot be requested): an alert; the \"did not finish\" row; every copied key kept; Finish restoring lists it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 32790,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:00:15.515Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-77b47b445ed6c7e8afd9",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 331,
+              "column": 5
+            },
+            {
+              "title": "C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached \"staged\" is removed; nothing listed; other projects unchanged",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 32409,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:00:52.064Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-011ff9edde54403c4127",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 359,
+              "column": 5
+            },
+            {
+              "title": "C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 32931,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:320:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:01:27.840Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-4ff01653ef20d19b2a20",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 314,
+              "column": 5
+            },
+            {
+              "title": "C10 shadcn: after \"staged\" (the registry lock cannot be requested): an alert; the \"did not finish\" row; every copied key kept; Finish restoring lists it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 32432,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:338:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:02:04.380Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-242f68d72c8c56a0cfb6",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 331,
+              "column": 5
+            },
+            {
+              "title": "C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached \"staged\" is removed; nothing listed; other projects unchanged",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 17,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 32518,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                          "column": 23,
+                          "line": 96
+                        },
+                        "snippet": "  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                            "column": 23,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('import-error')\nExpected: \u001b[32m\"The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('import-error')\u001b[22m\n\n\n  94 | async function saidUnexpected(page: Page) {\n  95 |   const alert = page.getByTestId(\"import-error\");\n> 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });\n     |                       ^\n  97 |   await expect(alert).toHaveAttribute(\"role\", \"alert\");\n  98 |   await expect(page.locator(\".ph__next\")).toHaveText(UNEXPECTED_NEXT);\n  99 |   await notBusy(page);\n    at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)\n    at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:365:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T05:02:40.063Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts",
+                        "column": 23,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5ffe2e0094e461a12edc-43a3421be9d8ebba8ac4",
+              "file": "composer-a6-3b-corrections.spec.ts",
+              "line": 359,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T04:58:33.203Z",
+    "duration": 282330.826,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 18,
+    "flaky": 0
+  }
+}
+  18 failed
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged) 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged) 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:314:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:331:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:359:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+  12 passed (4.7m)
+rc=1

@@ -1,0 +1,37 @@
+checked (UTC): 2026-12-19T06:21:14Z
+this branch head: 58888a5ad21d8521d8c501447ae7f99b8639588b (claude/eloquent-einstein-lctngn)
+origin/main: e2ecfde444dac1baed658836c1b78b8d59c0d600  (e2ecfde444dac1baed658836c1b78b8d59c0d600 expected)
+  e2ecfde ancestor of HEAD
+  6c9f2fe ancestor of HEAD
+  6c1428f ancestor of HEAD
+  aa999a7 ancestor of HEAD
+  178430a ancestor of HEAD
+  58888a5 ancestor of HEAD
+review branch claude/nice-darwin-jrawqr: 756311c0bd20b5d152843671688c9416de5ba794 (756311c0bd20b5d152843671688c9416de5ba794 expected)
+  review tree at 756311c: d98d288806e4386b752c02790e823c48f253f30a  at HEAD: d98d288806e4386b752c02790e823c48f253f30a
+  commits touching it since 6c9f2fe: 6c1428f9 
+  A6.3-ARCHITECTURE.md at 6c9f2fe: 5f7d0eae804d4970c2a124c7e45e39b21611edba at HEAD: 5f7d0eae804d4970c2a124c7e45e39b21611edba
+  a6-3-architecture-evidence at 6c9f2fe: 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb at HEAD: 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb
+  A6.2.md at 6c9f2fe: d20f3158af4305c408efd45b827af7fd8fae0e69 at HEAD: d20f3158af4305c408efd45b827af7fd8fae0e69
+  a6-2-evidence at 6c9f2fe: 094d71c4146fb22313f2a5da6ca2663d74ecc23f at HEAD: 094d71c4146fb22313f2a5da6ca2663d74ecc23f
+  A6.2-ARCHITECTURE.md at 6c9f2fe: 1d566b74258846feff19c597322845fcee6fb2d6 at HEAD: 1d566b74258846feff19c597322845fcee6fb2d6
+  A6-ARCHITECTURE.md at 6c9f2fe: 028c15be2a45375c5e37c591ce94935d063d7c2e at HEAD: 028c15be2a45375c5e37c591ce94935d063d7c2e
+  A6.3a.md at 6c9f2fe: df0463b7bfd8334bdb00106f5f774d58b0955ffb at HEAD: df0463b7bfd8334bdb00106f5f774d58b0955ffb
+  a6-3a-evidence at 6c9f2fe: caac681cde0a9ef32b2eaf8630039ce07fcbaa40 at HEAD: caac681cde0a9ef32b2eaf8630039ce07fcbaa40
+A6.3b.md as at 6c9f2fe (640 lines) equal to lines 1 to 640 here: yes
+A6.3b.md as at aa999a7 (692 lines) equal to lines 1 to 692 here: yes
+  sections here: 22 (last: ## 22. Targeted corrections: F-1, F-2 and F-3)
+A6-DECISIONS.md as at 6c9f2fe (523 lines) equal to lines 1 to 523 here: yes
+A6-DECISIONS.md as at aa999a7 (547 lines) equal to lines 1 to 547 here: yes
+  sections here: 16 (last: ## 16. The A6.3b review and the owner's supplemental authorization: F-1, F-2 and F-3)
+a6-3b-evidence entries of 6c9f2fe's manifest unchanged here: yes
+paths changed outside docs/ since 6c9f2fe: 7
+  322	0	apps/composer/experimental/portability/a6-3b-corrections.test.ts
+  24	4	apps/composer/experimental/portability/save-copy.ts
+  8	1	apps/composer/experimental/portability/words.ts
+  12	1	apps/composer/experimental/shell/projects-home.tsx
+  2	0	apps/composer/scripts/check-default-artifact.mjs
+  372	0	e2e/composer-a6-3b-corrections.spec.ts
+  2	2	playwright.composer-experimental.config.ts
+app/, packages/, apps/authority, .github/, pnpm-lock.yaml, any package.json, wrangler or deployment configuration changed since 6c9f2fe: 0
+A6.2's modules and runtime.ts, authoring.ts, restore.ts, locks.ts changed since 6c9f2fe: 0

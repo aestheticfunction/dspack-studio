@@ -1,0 +1,50 @@
+checked (UTC): 2026-12-18T22:09:59Z
+source: a clean extract of 7a14f067ca7733e79f05b459405d263d6c8606e2 (git archive), every SHA256SUMS under docs/
+each manifest is checked from its own folder, else from its parent folder (some are rooted there)
+
+docs/blocks/stage3: 16/16 OK
+docs/repositioning/d1-publication/a1-c-a1-1-review/evidence: 41/41 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/a1-c-a1-2-review/evidence: 51/51 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/a1-review/evidence: 41/41 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/a3-corrections-review/evidence: 16/16 OK
+docs/repositioning/d1-publication/a3-review/evidence: 32/32 OK
+docs/repositioning/d1-publication/a4-corrections-review/evidence: 66/66 OK
+docs/repositioning/d1-publication/a4-review/evidence: 44/44 OK
+docs/repositioning/d1-publication/a4-sf1-review/evidence: 47/47 OK
+docs/repositioning/d1-publication/a5-corrections-review: 104/104 OK
+docs/repositioning/d1-publication/a5-n1-review: 52/52 OK
+docs/repositioning/d1-publication/a5-review: 125/125 OK
+docs/repositioning/d1-publication/a6-1-corrections-review: 55/55 OK
+docs/repositioning/d1-publication/a6-1-review: 94/94 OK
+docs/repositioning/d1-publication/a6-2-corrections-review: 31/31 OK
+docs/repositioning/d1-publication/a6-2-review: 69/69 OK
+docs/repositioning/d1-publication/a6-3a-corrections-review: 56/56 OK
+docs/repositioning/d1-publication/a6-3a-review: 68/68 OK
+docs/repositioning/d1-publication/a6a-corrections-review: 86/86 OK
+docs/repositioning/d1-publication/a6a-review: 102/102 OK
+docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence: 129/129 OK
+docs/repositioning/d1-publication/f2-emitter-rc-review/evidence: 36/36 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/f2-g1-generator-review/evidence: 50/50 OK
+docs/repositioning/d1-publication/f2-s1-review/evidence: 38/38 OK
+docs/repositioning/d1-publication/functional/a6-1-evidence: 47/47 OK
+docs/repositioning/d1-publication/functional/a6-2-architecture-evidence: 22/22 OK
+docs/repositioning/d1-publication/functional/a6-2-evidence: 53/53 OK
+docs/repositioning/d1-publication/functional/a6-2-evidence/closure: 10/10 OK
+docs/repositioning/d1-publication/functional/a6-2-evidence/main-ci-failure: 27/28 OK from its own folder, 0/28 from its parent  <-- not every entry verifies
+     sha256sum: production/prod-specs.log: No such file or directory
+     production/prod-specs.log: FAILED open or read
+     sha256sum: WARNING: 1 listed file could not be read
+docs/repositioning/d1-publication/functional/a6-3-architecture-evidence: 65/65 OK
+docs/repositioning/d1-publication/functional/a6-3a-evidence: 68/68 OK
+docs/repositioning/d1-publication/functional/a6-3a-evidence/closure: 48/48 OK
+docs/repositioning/d1-publication/functional/a6-3a-evidence/corrections: 93/93 OK
+docs/repositioning/d1-publication/functional/a6-3a-evidence/r1: 98/98 OK
+docs/repositioning/d1-publication/functional/a6-3b-evidence: 89/89 OK
+docs/repositioning/d1-publication/functional/a6-architecture-evidence: 21/21 OK
+docs/repositioning/d1-publication/v5-final-review/evidence: 49/49 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/v6-c1-review/evidence: 20/20 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/v6-final-review/evidence: 91/91 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/v6b-m1-review/evidence: 28/28 OK (rooted at the parent folder)
+docs/repositioning/d1-publication/v6b-review/evidence: 96/96 OK (rooted at the parent folder)
+
+manifests: 41; verifying in full: 40

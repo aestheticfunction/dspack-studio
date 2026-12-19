@@ -1,0 +1,179 @@
+
+Running 6 tests using 1 worker
+
+[1/6] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores
+  1) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:321:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental/error-context.md
+
+
+[2/6] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  2) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:339:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+
+[3/6] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged
+  3) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:366:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental/error-context.md
+
+
+[4/6] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores
+  4) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:321:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental/error-context.md
+
+
+[5/6] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it
+  5) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:339:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+
+[6/6] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged
+  6) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:366:13
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental/error-context.md
+
+
+  6 failed
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+exit 1

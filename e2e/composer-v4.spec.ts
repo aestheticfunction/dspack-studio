@@ -179,7 +179,8 @@ test.describe("B: Projects, the front door", () => {
     const menu = page.getByTestId(`project-menu-${id}`);
     await menu.click();
     await expect(page.getByRole("menu")).toBeVisible();
-    await expect(page.getByRole("menu").getByRole("menuitem")).toHaveText(["Rename…", "Duplicate", "Export", "Remove…"]);
+    // A6.3b: Save a copy… replaces Export in this build (an agent's project keeps Export).
+    await expect(page.getByRole("menu").getByRole("menuitem")).toHaveText(["Rename…", "Duplicate", "Save a copy…", "Remove…"]);
     // Each item is on top where it is drawn, as a pointer finds it. A click() would pass even when the card clipped its
     // menu, since Playwright first scrolls the clipped card's content to bring the item out (V4.md, section 10).
     const hidden = await page
@@ -209,9 +210,12 @@ test.describe("B: Projects, the front door", () => {
     await page.getByTestId(`project-duplicate-${id}`).click();
     await expect(page.getByTestId("projects-grid").locator('[data-testid^="project-menu-"]')).toHaveCount(2);
 
-    const download = page.waitForEvent("download");
+    // A6.3b: Save a copy… opens a dialog that says what the copy holds; its own button downloads.
     await menu.click();
     await page.getByTestId(`project-export-${id}`).click();
+    await expect(page.getByTestId("save-ready")).toBeVisible({ timeout: 30_000 });
+    const download = page.waitForEvent("download");
+    await page.getByTestId("save-confirm").click();
     expect((await download).suggestedFilename()).toMatch(/\.json$/);
 
     await menu.click();

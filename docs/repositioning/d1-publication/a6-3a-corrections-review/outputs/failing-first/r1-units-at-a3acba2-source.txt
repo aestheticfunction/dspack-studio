@@ -1,0 +1,235 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/592674766503/scratchpad/mut/apps/composer
+
+stderr | experimental/workspace/a6-3a-r1-await.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/a6-3a-r1.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · New composition (createComposition) 64ms
+   → expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · Convert a screen (storeConversion) 23ms
+   → expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · New composition (createComposition) 23ms
+   → expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · Convert a screen (storeConversion) 33ms
+   → expected 'made' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > astryx · another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X 107ms
+   → expected 'made made-in-a-tab-that-did-not-see-t…' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > astryx · this tab and the stored record name different blocks for X: refused, nothing written 44ms
+   → expected 'made made-over-a-changed-record' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > shadcn · another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X 85ms
+   → expected 'made made-in-a-tab-that-did-not-see-t…' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > shadcn · this tab and the stored record name different blocks for X: refused, nothing written 33ms
+   → expected 'made made-over-a-changed-record' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X 138ms
+   → expected 'made converted-in-a-tab-that-did-not-…' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written 375ms
+   → expected 'made signup-name-and-email' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn · another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X 76ms
+   → expected 'made converted-in-a-tab-that-did-not-…' to match /[Rr]eload/
+ × experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written 364ms
+   → expected 'made customer-order-detail' to match /[Rr]eload/
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · createDraft (a new draft): after another tab discards X with its entry, X is not stored without it, here or after a reload 70ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · editDraft (an edit of another draft): after another tab discards X with its entry, X is not stored without it, here or after a reload 92ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · approveVersion (an approval): after another tab discards X with its entry, X is not stored without it, here or after a reload 279ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · discardDraftVersion (a discard of another block-made draft): after another tab discards X with its entry, X is not stored without it, here or after a reload 116ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · promoteBlockDraft (a promotion): after another tab discards X with its entry, X is not stored without it, here or after a reload 95ms
+ × experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload 96ms
+   → createComposition (New composition): records-table is stored, so its entry is too: expected false to be true // Object.is equality
+ × experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload 85ms
+   → storeConversion (Convert a screen): records-table is stored, so its entry is too: expected false to be true // Object.is equality
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · createDraft (a new draft): after another tab discards X with its entry, X is not stored without it, here or after a reload 89ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · editDraft (an edit of another draft): after another tab discards X with its entry, X is not stored without it, here or after a reload 77ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · approveVersion (an approval): after another tab discards X with its entry, X is not stored without it, here or after a reload 330ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · discardDraftVersion (a discard of another block-made draft): after another tab discards X with its entry, X is not stored without it, here or after a reload 109ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · promoteBlockDraft (a promotion): after another tab discards X with its entry, X is not stored without it, here or after a reload 108ms
+ × experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload 78ms
+   → createComposition (New composition): records-table is stored, so its entry is too: expected false to be true // Object.is equality
+ × experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload 77ms
+   → storeConversion (Convert a screen): records-table is stored, so its entry is too: expected false to be true // Object.is equality
+ ✓ experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > the inventory: every place that writes the drafts record is one of the seven writers above 11ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > astryx · a current workspace: New composition and a conversion are made and stored; X and its entry are kept 54ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > astryx · Build's own flow, current: the draft and its record are stored together, as before 291ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > astryx · Build's own flow after another tab's discard (it reads the project again first): made, and X stays discarded 337ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > astryx · a workspace that only missed another tab's new entry: New composition and a conversion are made as before 70ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > astryx · a project with no promotions record: New composition and a conversion are made as before 3ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > astryx · a session without device storage: New composition is kept for the session, as before 5ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > shadcn · a current workspace: New composition and a conversion are made and stored; X and its entry are kept 44ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > shadcn · Build's own flow, current: the draft and its record are stored together, as before 350ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > shadcn · Build's own flow after another tab's discard (it reads the project again first): made, and X stays discarded 367ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > shadcn · a workspace that only missed another tab's new entry: New composition and a conversion are made as before 100ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > shadcn · a project with no promotions record: New composition and a conversion are made as before 7ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts > controls · New composition and Convert a screen, as before > shadcn · a session without device storage: New composition is kept for the session, as before 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · New composition (createComposition)
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > astryx · Convert a screen (storeConversion)
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · New composition (createComposition)
+ FAIL  experimental/workspace/a6-3a-r1-await.test.ts > R-1 · another tab's discard lands during the writer's own await: still refused, nothing written > shadcn · Convert a screen (storeConversion)
+AssertionError: expected 'made' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made"
+
+ ❯ experimental/workspace/a6-3a-r1-await.test.ts:115:42
+    113|         expect(after, "the other tab's discard landed inside the write…
+    114|         expect(entries(p), "the discard removed X's entry").not.toCont…
+    115|         expect(r.ok ? "made" : r.reason).toMatch(RELOAD);
+       |                                          ^
+    116|         expect(snapshot(p), "nothing written after the discard").toBe(…
+    117|         expect(drafts(p), "X is not stored again").not.toContain(p.x);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > astryx · another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > shadcn · another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X
+AssertionError: expected 'made made-in-a-tab-that-did-not-see-t…' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made made-in-a-tab-that-did-not-see-the-disca"
+
+ ❯ experimental/workspace/a6-3a-r1.test.ts:221:48
+    219|       const before = snapshot(p.base);
+    220|       const r = await createComposition(mine, blank(p, mine, "Made in …
+    221|       expect(r.ok ? `made ${r.id}` : r.reason).toMatch(RELOAD);
+       |                                                ^
+    222|       if (!r.ok) expect(r.reason).toMatch(/No composition was made/);
+    223|       expect(snapshot(p.base), "nothing written").toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > astryx · this tab and the stored record name different blocks for X: refused, nothing written
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > shadcn · this tab and the stored record name different blocks for X: refused, nothing written
+AssertionError: expected 'made made-over-a-changed-record' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made made-over-a-changed-record"
+
+ ❯ experimental/workspace/a6-3a-r1.test.ts:238:48
+    236|       const before = snapshot(p.base);
+    237|       const r = await createComposition(mine, blank(p, mine, "Made ove…
+    238|       expect(r.ok ? `made ${r.id}` : r.reason).toMatch(RELOAD);
+       |                                                ^
+    239|       expect(snapshot(p.base), "nothing written").toBe(before);
+    240|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn · another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X
+AssertionError: expected 'made converted-in-a-tab-that-did-not-…' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made converted-in-a-tab-that-did-not-see-the"
+
+ ❯ experimental/workspace/a6-3a-r1.test.ts:253:48
+    251|       const { definition, record } = await converted(p, mine, "Convert…
+    252|       const r = await storeConversion(mine, definition, record, storeO…
+    253|       expect(r.ok ? `made ${r.id}` : r.reason).toMatch(RELOAD);
+       |                                                ^
+    254|       if (!r.ok) expect(r.reason).toMatch(/^the draft was not made: /);
+    255|       expect(snapshot(p.base), "nothing written: no draft, no conversi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written
+AssertionError: expected 'made signup-name-and-email' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made signup-name-and-email"
+
+ ❯ experimental/workspace/a6-3a-r1.test.ts:280:57
+    278|       });
+    279|       expect(landed, "the other tab's discard landed during make").toB…
+    280|       expect(made.ok ? `made ${made.id}` : made.reason).toMatch(RELOAD…
+       |                                                         ^
+    281|       expect(snapshot(p.base), "make wrote nothing after the other tab…
+    282|       expect(draftsStored(p), "X is not stored again").not.toContain(`…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written
+AssertionError: expected 'made customer-order-detail' to match /[Rr]eload/
+
+[32m- Expected:[39m 
+/[Rr]eload/
+
+[31m+ Received:[39m 
+"made customer-order-detail"
+
+ ❯ experimental/workspace/a6-3a-r1.test.ts:280:57
+    278|       });
+    279|       expect(landed, "the other tab's discard landed during make").toB…
+    280|       expect(made.ok ? `made ${made.id}` : made.reason).toMatch(RELOAD…
+       |                                                         ^
+    281|       expect(snapshot(p.base), "make wrote nothing after the other tab…
+    282|       expect(draftsStored(p), "X is not stored again").not.toContain(`…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · createComposition (New composition): after another tab discards X with its entry, X is not stored without it, here or after a reload
+AssertionError: createComposition (New composition): records-table is stored, so its entry is too: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ invariantHolds experimental/workspace/a6-3a-r1.test.ts:168:121
+    166|   const stored = definitionsStored(p);
+    167|   const recorded = new Set(entries(p));
+    168|   for (const c of promoted) if (stored.has(c)) expect(recorded.has(c),…
+       |                                                                                                                         ^
+    169|   const reloaded = await load(p);
+    170|   const x = reloaded.library.get(p.x, 1);
+ ❯ experimental/workspace/a6-3a-r1.test.ts:326:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload
+ FAIL  experimental/workspace/a6-3a-r1.test.ts > every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · storeConversion (Convert a screen): after another tab discards X with its entry, X is not stored without it, here or after a reload
+AssertionError: storeConversion (Convert a screen): records-table is stored, so its entry is too: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ invariantHolds experimental/workspace/a6-3a-r1.test.ts:168:121
+    166|   const stored = definitionsStored(p);
+    167|   const recorded = new Set(entries(p));
+    168|   for (const c of promoted) if (stored.has(c)) expect(recorded.has(c),…
+       |                                                                                                                         ^
+    169|   const reloaded = await load(p);
+    170|   const x = reloaded.library.get(p.x, 1);
+ ❯ experimental/workspace/a6-3a-r1.test.ts:326:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  16 failed | 23 passed (39)
+   Start at  03:04:12
+   Duration  8.52s (transform 1.72s, setup 0ms, collect 5.09s, tests 5.82s, environment 0ms, prepare 200ms)
+

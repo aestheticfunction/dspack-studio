@@ -1,0 +1,72 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  1) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      102 |       { timeout: 30_000 },
+      103 |     )
+    > 104 |     .toBe(0);
+          |      ^
+      105 | /**
+      106 |  * N7 only (A6.3b.md section 19.4): as `reshow`, with one precondition. A tab reloaded with a project open renders Projects
+      107 |  * for a moment before it reopens the project, and that look at the restores takes each restore's lock briefly; a look
+        at lockIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:104:6)
+        at reshowOnceIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:116:9)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:385:5
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/2] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  2) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      102 |       { timeout: 30_000 },
+      103 |     )
+    > 104 |     .toBe(0);
+          |      ^
+      105 | /**
+      106 |  * N7 only (A6.3b.md section 19.4): as `reshow`, with one precondition. A tab reloaded with a project open renders Projects
+      107 |  * for a moment before it reopens the project, and that look at the restores takes each restore's lock briefly; a look
+        at lockIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:104:6)
+        at reshowOnceIdle (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:116:9)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:385:5
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7c/nc3-live-holder/results/n7-fixed-A6-3b-two-tabs-N7-02199-removed-offered-back-listed-x-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2 failed
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 

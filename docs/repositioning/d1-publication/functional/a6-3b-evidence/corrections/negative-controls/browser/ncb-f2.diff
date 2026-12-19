@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/portability/save-copy.ts b/apps/composer/experimental/portability/save-copy.ts
+index d61f9361..3f186b0b 100644
+--- a/apps/composer/experimental/portability/save-copy.ts
++++ b/apps/composer/experimental/portability/save-copy.ts
+@@ -185,7 +185,7 @@ async function prepareOnce(id: string, deps: SaveDeps): Promise<Exclude<Prepared
+     bytes: bytesOf(text),
+     counts: { ...counts, compositions: result.counts.compositions, finalized: result.counts.finalized, drafts: result.counts.drafts, promoted: result.counts.promoted, converted: result.counts.converted },
+     qualifications: result.qualifications,
+-    notes: result.notes,
++    notes: [], // NEGATIVE CONTROL (S05)
+     details: { reference, label: packaged.label, baseSha256: result.section.baseSha256, previousBases: [...(result.section.previousBases ?? [])], incomplete: result.section.previousBasesIncomplete === true, hashForm: HASH_FORM },
+     names,
+     inputs: "",

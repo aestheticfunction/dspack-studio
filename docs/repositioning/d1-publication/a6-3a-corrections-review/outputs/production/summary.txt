@@ -1,0 +1,26 @@
+Production read-out (Cloudflare API, read-only GET requests, 2026-12-18T03:11Z). Account, author and other
+personal fields are left out; only deployment and version identifiers, times, sources and percentages are kept.
+
+Deployments (newest first):
+  ca948f8a-982a-4a63-acbd-d7f621a86a83  created 2026-12-16T17:48:33.804551Z  source wrangler  strategy percentage  versions 8135182a-e55d-46ad-8595-d2a7e9a7d09c at 100%
+  02187a2f-5587-4c74-b118-1d7619f5391c  created 2026-12-16T01:58:43.209068Z  source wrangler  strategy percentage  versions 095857fd-06f3-411c-b9b1-7842ee16b8c4 at 100%
+  00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50  created 2026-12-15T14:35:12.986175Z  source wrangler  strategy percentage  versions ce724afc-43b9-4232-aea2-70d40c3381de at 100%
+  3b60f0df-8f87-44b7-95b1-d4aecf054729  created 2026-12-15T00:48:05.443363Z  source wrangler  strategy percentage  versions a38036ec-e614-4eee-92a1-bdfeaf368e1f at 100%
+  c55b9003-ab9d-467c-a284-9221e3979938  created 2026-12-14T05:01:56.272541Z  source wrangler  strategy percentage  versions 72489375-ccf6-46e2-9c5f-2ccf7965f017 at 100%
+  85d27703-d8a8-4d5f-ac53-965276d1049b  created 2026-12-13T15:46:06.652482Z  source wrangler  strategy percentage  versions 6a568c80-0235-488b-b5be-63d5000c6d61 at 100%
+
+Deployments listed: 10. The first line is the active deployment.
+
+Versions (newest first):
+  93d3bf66-ac0a-4e80-ba5b-62ace579f457  number 697  created 2026-12-18T01:29:48.427039Z  source wrangler  uploaded, in no listed deployment
+  a97c6c44-b1a6-40d8-973c-ab0f6b5112da  number 696  created 2026-12-18T01:28:04.880417Z  source wrangler  uploaded, in no listed deployment
+  d712f74e-4766-4765-9276-af092b03d3dc  number 695  created 2026-12-18T00:29:13.4036Z  source wrangler  uploaded, in no listed deployment
+  e00c4485-fe10-4e90-a299-322a103705ae  number 694  created 2026-12-17T23:46:09.176828Z  source wrangler  uploaded, in no listed deployment
+  8761d265-b17b-44a4-af6f-7465ccfd9fa8  number 693  created 2026-12-17T23:36:45.317526Z  source wrangler  uploaded, in no listed deployment
+  ce774718-4b4a-4cea-a17a-b6c5597dd952  number 692  created 2026-12-17T21:50:01.627203Z  source wrangler  uploaded, in no listed deployment
+  92cf37f9-1c3b-44b8-90f5-de77ed5c226d  number 691  created 2026-12-17T21:47:46.163187Z  source wrangler  uploaded, in no listed deployment
+  a277042a-b952-479e-b532-745fde914bd2  number 690  created 2026-12-17T20:47:54.82621Z  source wrangler  uploaded, in no listed deployment
+  85ea9457-8509-44a4-a0c4-ff6d1e7985ad  number 689  created 2026-12-17T19:35:17.188381Z  source wrangler  uploaded, in no listed deployment
+  5b3d17f7-efe4-4acf-a70b-9df2aa72cb6d  number 688  created 2026-12-17T18:27:05.595386Z  source wrangler  uploaded, in no listed deployment
+  9bda88ef-496f-42fd-918e-857416bfdcb4  number 687  created 2026-12-17T01:10:12.563812Z  source wrangler  uploaded, in no listed deployment
+  ff3b8ab4-fbb7-45a9-ba63-6bf6e46ca5c3  number 686  created 2026-12-17T00:14:04.528546Z  source wrangler  uploaded, in no listed deployment

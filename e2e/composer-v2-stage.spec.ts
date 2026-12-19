@@ -455,7 +455,8 @@ test.describe("V2.4 to V2.7 and V2.9, row 24: where a project's compositions are
       const note = page.getByTestId("project-scope-note");
       const workspaceText = () => lib(page).evaluate((el) => (el as HTMLElement).innerText);
       const count = (text: string, phrase: RegExp) => (text.match(phrase) ?? []).length;
-      const EXPORT = "The project’s Export does not include compositions or their approvals.";
+      // A6.3b (RD-10): Save a copy… replaces Export in this build, and its copy carries compositions without approvals.
+      const EXPORT = "Save a copy… in the project menu includes compositions, without their approvals.";
       const VOCABULARY = /vocabulary changes made in Catalog or Governance do not apply to them/;
 
       // Empty: the gallery's note says where they are kept, once; the bar's marker says it of the project.
@@ -475,7 +476,7 @@ test.describe("V2.4 to V2.7 and V2.9, row 24: where a project's compositions are
       await expect(note).toHaveCount(0);
       text = await workspaceText();
       expect(count(text, /kept in this browser/gi)).toBe(0);
-      expect(count(text, /Export does not include compositions/g)).toBe(0);
+      expect(count(text, /includes compositions, without their approvals/g)).toBe(0);
       expect(count(text, VOCABULARY)).toBe(0);
       await expect(page.getByTestId("scope-label")).toBeVisible();
 
@@ -490,7 +491,7 @@ test.describe("V2.4 to V2.7 and V2.9, row 24: where a project's compositions are
       await expect(note).toBeVisible();
       text = await workspaceText();
       expect(count(text, /kept in this browser/gi)).toBe(1);
-      expect(count(text, /Export does not include compositions/g)).toBe(1);
+      expect(count(text, /includes compositions, without their approvals/g)).toBe(1);
       expect(count(text, VOCABULARY)).toBe(1);
       expect(await note.evaluate((n) => n.nextElementSibling?.classList.contains("cg-grid") ?? false)).toBe(true);
       await expect(page.getByTestId("scope-label")).toBeVisible();
