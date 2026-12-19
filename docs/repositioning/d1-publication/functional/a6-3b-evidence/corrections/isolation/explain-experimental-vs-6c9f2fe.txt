@@ -1,0 +1,22 @@
+404.html: differs in content; 10065 -> 10065 bytes; A6.3b words main [] head []; A6.2 words main [] head []
+_next/static/chunks/113.<hash>.js: differs in content; 325765 -> 325842 bytes; A6.3b words main ['restore-rows', 'composer.experimental.restore.'] head ['restore-rows', 'composer.experimental.restore.']; A6.2 words main ['previousBasesIncomplete'] head ['previousBasesIncomplete']
+_next/static/chunks/271.<hash>.js: differs in content; 71322 -> 71567 bytes; A6.3b words main ['Restored copy'] head ['Restored copy']; A6.2 words main [] head []
+_next/static/chunks/373.<hash>.js: differs in content; 62479 -> 62479 bytes; A6.3b words main [] head []; A6.2 words main [] head []
+_next/static/chunks/547.<hash>.js: differs in content; 37467 -> 37681 bytes; A6.3b words main ['save-copy-dialog'] head ['save-copy-dialog']; A6.2 words main ['previousBasesIncomplete', 'composerProjectExport'] head ['previousBasesIncomplete', 'composerProjectExport']
+_next/static/chunks/822.<hash>.js: differs in content; 270280 -> 270280 bytes; A6.3b words main [] head []; A6.2 words main [] head []
+_next/static/chunks/webpack.<hash>.js: equal once content hashes and the build id are placeholders
+index.html: differs in content; 7891 -> 7891 bytes; A6.3b words main [] head []; A6.2 words main [] head []
+index.txt: differs in content; 4507 -> 4507 bytes; A6.3b words main [] head []; A6.2 words main [] head []
+only in main: _next/static/hjHwBunJEbzlMlP3kdCnV/_buildManifest.js (505 bytes); A6.2 words []
+only in main: _next/static/hjHwBunJEbzlMlP3kdCnV/_ssgManifest.js (80 bytes); A6.2 words []
+only in head: _next/static/qIxpvDxxKGty_92J8h-6V/_buildManifest.js (505 bytes); A6.3b words []; A6.2 words []
+only in head: _next/static/qIxpvDxxKGty_92J8h-6V/_ssgManifest.js (80 bytes); A6.3b words []; A6.2 words []
+
+equal-length chunks that differ: the tokens that differ
+404.html: tokens 1231 and 1231; pairs that differ: [('DlsySRDCShjPXb7kaQk4f', '0c18CcZIeCDRjCv-G8cO8'), ('hjHwBunJEbzlMlP3kdCnV', 'qIxpvDxxKGty_92J8h-6V'), ('webpack-bdb2ba2af351f288', 'webpack-4d77cdc67a3d7b51')]
+_next/static/chunks/373.<hash>.js: tokens 6884 and 6884; pairs that differ: [('090Z', '926Z'), ('11', '20'), ('24', '21')]
+_next/static/chunks/822.<hash>.js: tokens 30835 and 30835; pairs that differ: [('10', '20'), ('24', '21'), ('943Z', '776Z')]
+_next/static/chunks/webpack.<hash>.js: tokens 1103 and 1103; pairs that differ: [('9316f369634de89a', '96dd37ec5b2df42b'), ('97c1e2a73007b72a', '5a5c50506de48bda'), ('a710071c14ecdb9d', '86e033bc5436a4a6'), ('d1d287d1f9613500', '2ef55e9fe4291121'), ('d618aa1619baafd8', '87f56efad079d21c')]
+index.html: tokens 929 and 929; pairs that differ: [('ZOxG_Z_68-a_6fljRjsGK', 'KFyXu4z8shQMhxk-RXX49'), ('hjHwBunJEbzlMlP3kdCnV', 'qIxpvDxxKGty_92J8h-6V'), ('webpack-bdb2ba2af351f288', 'webpack-4d77cdc67a3d7b51')]
+index.txt: tokens 561 and 561; pairs that differ: [('ZOxG_Z_68-a_6fljRjsGK', 'KFyXu4z8shQMhxk-RXX49'), ('hjHwBunJEbzlMlP3kdCnV', 'qIxpvDxxKGty_92J8h-6V')]
+exit 0

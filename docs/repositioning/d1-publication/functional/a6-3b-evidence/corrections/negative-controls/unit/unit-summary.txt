@@ -1,0 +1,17 @@
+nc-f1-readrecord-again: exit 1; Tests  4 failed | 19 passed (23); expected: C1 and C6 (restored, record missing) fail
+    × experimental/portability/a6-3b-corrections.test.ts > C1 (F-1): a restored project whose promotions record is missing is not saved as ready > astryx: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; 
+    × experimental/portability/a6-3b-corrections.test.ts > C1 (F-1): a restored project whose promotions record is missing is not saved as ready > shadcn: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; 
+    × experimental/portability/a6-3b-corrections.test.ts > C1 (F-1): a restored project whose promotions record is missing is not saved as ready > the only file Save a copy then offers holds nothing to approve: restored, it 
+    × experimental/portability/a6-3b-corrections.test.ts > C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > restored, record missing 53ms
+    restored experimental/portability/save-copy.ts: 88a07f88a7c4a6d01c964242df241187e1ca5fe9968f8e522ef8062732809bc7 = HEAD
+nc-f1b-every-missing-unreadable: exit 1; Tests  3 failed | 20 passed (23); expected: C4 and C6 (made here, record missing) fail
+    × experimental/portability/a6-3b-corrections.test.ts > C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > made here, record missing 15ms
+    × experimental/portability/a6-3b-corrections.test.ts > C3, C4, C5: the controls, unchanged by the correction > C4 astryx: a project made here whose promotions record is absent is saved as ready, as before (A6.3-D6) 16ms
+    × experimental/portability/a6-3b-corrections.test.ts > C3, C4, C5: the controls, unchanged by the correction > C4 shadcn: a project made here whose promotions record is absent is saved as ready, as before (A6.3-D6) 9ms
+    restored experimental/portability/save-copy.ts: 88a07f88a7c4a6d01c964242df241187e1ca5fe9968f8e522ef8062732809bc7 = HEAD
+nc-f2-notes-dropped-s05: exit 1; Tests  1 failed | 22 passed (23); expected: C7 (notes) fails
+    × experimental/portability/a6-3b-corrections.test.ts > C7 (F-2): the prepared copy carries every note and every qualification the saver returns > every note: an identical duplicate, a leftover draft copy, and provenance 
+    restored experimental/portability/save-copy.ts: 88a07f88a7c4a6d01c964242df241187e1ca5fe9968f8e522ef8062732809bc7 = HEAD
+nc-f2-qualifications-dropped-s04: exit 1; Tests  1 failed | 22 passed (23); expected: C7 (qualifications) fails
+    × experimental/portability/a6-3b-corrections.test.ts > C7 (F-2): the prepared copy carries every note and every qualification the saver returns > every qualification: conversions not included, and incomplete release hist
+    restored experimental/portability/save-copy.ts: 88a07f88a7c4a6d01c964242df241187e1ca5fe9968f8e522ef8062732809bc7 = HEAD

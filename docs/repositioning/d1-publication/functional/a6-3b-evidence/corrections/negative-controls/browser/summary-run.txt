@@ -1,0 +1,50 @@
+HEAD 58888a5ad21d8521d8c501447ae7f99b8639588b
+== NCB-F1: Save a copy reads readRecord again (C2 must fail)
+build ncb-f1: exit 0
+ncb-f1-c2:
+  2 failed
+exit 1
+    137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before a
+    137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before a
+restored apps/composer/experimental/portability/save-copy.ts (88a07f88a7c4a6d01c964242df241187e1ca5fe9968f8e522ef8062732809bc7 = HEAD)
+== NCB-F2: notes dropped from the prepared copy, S05 (C8 notes must fail)
+build ncb-f2: exit 0
+ncb-f2-c8:
+  2 failed
+  2 passed (23.0s)
+exit 1
+    252:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenanc
+    252:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenanc
+restored apps/composer/experimental/portability/save-copy.ts (88a07f88a7c4a6d01c964242df241187e1ca5fe9968f8e522ef8062732809bc7 = HEAD)
+== NCB-F2b: the dialog omits the notes (C8 notes must fail)
+build ncb-f2b: exit 0
+ncb-f2b-c8:
+  2 failed
+  2 passed (23.2s)
+exit 1
+    252:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenanc
+    252:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenanc
+restored apps/composer/experimental/shell/save-copy-dialog.tsx (a80fb44f6b21042d1a68e9c9f23929ed9b5dfc2a4cc6109be7579aa12317793a = HEAD)
+== NCB-F3a: no catch, the source of 6c9f2fe (C9 to C11 must fail)
+build ncb-f3a: exit 0
+ncb-f3a-c9-c11:
+  6 failed
+exit 1
+    315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the d
+    332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry loc
+    360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of wha
+    315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the d
+    332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry loc
+    360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of wha
+restored apps/composer/experimental/shell/projects-home.tsx (8739715f6fb12862886e03e87b4f12b7a862c4476d1bd9d4c40c322ffc577545 = HEAD)
+== NCB-F3b: a catch that removes what the restore wrote (C10 must fail)
+build ncb-f3b: exit 0
+ncb-f3b-c10:
+  2 failed
+exit 1
+    332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry loc
+    332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry loc
+restored apps/composer/experimental/shell/projects-home.tsx (8739715f6fb12862886e03e87b4f12b7a862c4476d1bd9d4c40c322ffc577545 = HEAD)
+== rebuild from HEAD
+build restored: exit 0
+done
