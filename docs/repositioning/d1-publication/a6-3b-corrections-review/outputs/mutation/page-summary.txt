@@ -1,0 +1,101 @@
+== rv
+P6: F-3: the catch's sweep does not read the project list again
+   totals: 15 passed | exit 0
+== rx
+P2: F-3: the catch does not clear the busy status line
+D2: F-2: the dialog shows no qualification
+D4: F-1/F-2: the blocked state does not say the fallback file has no compositions
+   totals: 10 failed, 5 passed | exit 1
+   FAILED C2  › astryx: held in the project; Save a copy blocked before any download; on
+          expect(locator).toContainText(expected) failed | locator getByTestId('save-copy-dialog').getByTestId('save-fallback') | expected "This file will have no compositions at all, not only the one above. It is what Export gav
+          at spec line 169: await expect(dialog.getByTestId("save-fallback")).toContainText(FALLBACK);
+   FAILED C2  › shadcn: held in the project; Save a copy blocked before any download; on
+          expect(locator).toContainText(expected) failed | locator getByTestId('save-copy-dialog').getByTestId('save-fallback') | expected "This file will have no compositions at all, not only the one above. It is what Export gav
+          at spec line 169: await expect(dialog.getByTestId("save-fallback")).toContainText(FALLBACK);
+   FAILED C8  › astryx: every qualification (conversions not included; history incomplet
+          expect(locator).toHaveCount(expected) failed | locator  getByTestId('save-copy-dialog').getByTestId('save-before').locator('l | expected 2
+          at spec line 299: await expect(box.locator("li")).toHaveCount(2);
+   FAILED C8  › shadcn: every qualification (conversions not included; history incomplet
+          expect(locator).toHaveCount(expected) failed | locator  getByTestId('save-copy-dialog').getByTestId('save-before').locator('l | expected 2
+          at spec line 299: await expect(box.locator("li")).toHaveCount(2);
+   FAILED C9 to  › C9 astryx: before anything is written (the digest rejects): an alert 
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('restore-status') | expected "false"
+          at spec line 89: await expect(status).toHaveAttribute("aria-busy", "false");
+   FAILED C9 to  › C10 astryx: after "staged" (the registry lock cannot be requested): a
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('restore-status') | expected "false"
+          at spec line 89: await expect(status).toHaveAttribute("aria-busy", "false");
+   FAILED C9 to  › C11 astryx: while staging (the digest of what was stored rejects): an
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('restore-status') | expected "false"
+          at spec line 89: await expect(status).toHaveAttribute("aria-busy", "false");
+   FAILED C9 to  › C9 shadcn: before anything is written (the digest rejects): an alert 
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('restore-status') | expected "false"
+          at spec line 89: await expect(status).toHaveAttribute("aria-busy", "false");
+   FAILED C9 to  › C10 shadcn: after "staged" (the registry lock cannot be requested): a
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('restore-status') | expected "false"
+          at spec line 89: await expect(status).toHaveAttribute("aria-busy", "false");
+   FAILED C9 to  › C11 shadcn: while staging (the digest of what was stored rejects): an
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('restore-status') | expected "false"
+          at spec line 89: await expect(status).toHaveAttribute("aria-busy", "false");
+== ry
+P4: F-3: the catch does not run the sweep (no rows derived, nothing cleaned)
+D7: F-2: Before you save is not a note region
+D5: F-1/F-2: the blocked state does not say nothing was downloaded
+   totals: 10 failed, 5 passed | exit 1
+   FAILED C2  › astryx: held in the project; Save a copy blocked before any download; on
+          expect(locator).toContainText(expected) failed | locator getByTestId('save-copy-dialog').getByTestId('save-blocked-alert') | expected "Nothing was downloaded. A copy that left this out would be missing work you made, so Comp
+          at spec line 168: await expect(alert).toContainText(NOTHING);
+   FAILED C2  › shadcn: held in the project; Save a copy blocked before any download; on
+          expect(locator).toContainText(expected) failed | locator getByTestId('save-copy-dialog').getByTestId('save-blocked-alert') | expected "Nothing was downloaded. A copy that left this out would be missing work you made, so Comp
+          at spec line 168: await expect(alert).toContainText(NOTHING);
+   FAILED C8  › astryx: every note (an identical duplicate, a leftover draft copy, prove
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('save-copy-dialog').getByTestId('save-before') | expected "note"
+          at spec line 242: await expect(box).toHaveAttribute("role", "note");
+   FAILED C8  › astryx: every qualification (conversions not included; history incomplet
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('save-copy-dialog').getByTestId('save-before') | expected "note"
+          at spec line 242: await expect(box).toHaveAttribute("role", "note");
+   FAILED C8  › shadcn: every note (an identical duplicate, a leftover draft copy, prove
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('save-copy-dialog').getByTestId('save-before') | expected "note"
+          at spec line 242: await expect(box).toHaveAttribute("role", "note");
+   FAILED C8  › shadcn: every qualification (conversions not included; history incomplet
+          expect(locator).toHaveAttribute(expected) failed | locator  getByTestId('save-copy-dialog').getByTestId('save-before') | expected "note"
+          at spec line 242: await expect(box).toHaveAttribute("role", "note");
+   FAILED C9 to  › C10 astryx: after "staged" (the registry lock cannot be requested): a
+          expect(locator).toBeVisible() failed | locator getByTestId('restore-row-did-not-finish') | expected visible
+          at spec line 344: await expect(row).toBeVisible();
+   FAILED C9 to  › C11 astryx: while staging (the digest of what was stored rejects): an
+          expect(received).toEqual(expected) // deep equality
+          at spec line 369: expect(await stored(page)).toEqual(was);
+   FAILED C9 to  › C10 shadcn: after "staged" (the registry lock cannot be requested): a
+          expect(locator).toBeVisible() failed | locator getByTestId('restore-row-did-not-finish') | expected visible
+          at spec line 344: await expect(row).toBeVisible();
+   FAILED C9 to  › C11 shadcn: while staging (the digest of what was stored rejects): an
+          expect(received).toEqual(expected) // deep equality
+          at spec line 369: expect(await stored(page)).toEqual(was);
+== rz
+W1: F-3: the sentence no longer says the chosen file is not affected
+K4: F-1: the technical details do not name expected-missing
+   totals: 8 failed, 7 passed | exit 1
+   FAILED C2  › astryx: held in the project; Save a copy blocked before any download; on
+          expect(locator).toContainText(expected) failed | locator getByTestId('save-copy-dialog').getByTestId('save-details') | expected "promotions-unreadable: expected-missing"
+          at spec line 171: await expect(dialog.getByTestId("save-details")).toContainText("promotions-unreadable: expected-missing");
+   FAILED C2  › shadcn: held in the project; Save a copy blocked before any download; on
+          expect(locator).toContainText(expected) failed | locator getByTestId('save-copy-dialog').getByTestId('save-details') | expected "promotions-unreadable: expected-missing"
+          at spec line 171: await expect(dialog.getByTestId("save-details")).toContainText("promotions-unreadable: expected-missing");
+   FAILED C9 to  › C9 astryx: before anything is written (the digest rejects): an alert 
+          expect(locator).toHaveText(expected) failed | locator  getByTestId('import-error') | expected "The restore stopped because of a problem Composer didn’t expect. The file you chose is no
+          at spec line 96: await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+   FAILED C9 to  › C10 astryx: after "staged" (the registry lock cannot be requested): a
+          expect(locator).toHaveText(expected) failed | locator  getByTestId('import-error') | expected "The restore stopped because of a problem Composer didn’t expect. The file you chose is no
+          at spec line 96: await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+   FAILED C9 to  › C11 astryx: while staging (the digest of what was stored rejects): an
+          expect(locator).toHaveText(expected) failed | locator  getByTestId('import-error') | expected "The restore stopped because of a problem Composer didn’t expect. The file you chose is no
+          at spec line 96: await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+   FAILED C9 to  › C9 shadcn: before anything is written (the digest rejects): an alert 
+          expect(locator).toHaveText(expected) failed | locator  getByTestId('import-error') | expected "The restore stopped because of a problem Composer didn’t expect. The file you chose is no
+          at spec line 96: await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+   FAILED C9 to  › C10 shadcn: after "staged" (the registry lock cannot be requested): a
+          expect(locator).toHaveText(expected) failed | locator  getByTestId('import-error') | expected "The restore stopped because of a problem Composer didn’t expect. The file you chose is no
+          at spec line 96: await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+   FAILED C9 to  › C11 shadcn: while staging (the digest of what was stored rejects): an
+          expect(locator).toHaveText(expected) failed | locator  getByTestId('import-error') | expected "The restore stopped because of a problem Composer didn’t expect. The file you chose is no
+          at spec line 96: await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });

@@ -1,0 +1,43 @@
+Production read-out (Cloudflare API, read-only GET requests, 2026-12-19T12:54Z). Account, author and other
+personal fields are left out; only deployment and version identifiers, times, sources, percentages and binding
+names and types are kept.
+
+Worker: dspack-studio-composer
+Deployments (newest first):
+  cd6501a0-8431-4fcd-8963-ee242cc05d53  created 2026-12-18T10:40:50.245144Z  source wrangler  strategy percentage  versions 7907a785-ee86-4d45-9a51-25fceffdb624 at 100%
+  ca948f8a-982a-4a63-acbd-d7f621a86a83  created 2026-12-16T17:48:33.804551Z  source wrangler  strategy percentage  versions 8135182a-e55d-46ad-8595-d2a7e9a7d09c at 100%
+  02187a2f-5587-4c74-b118-1d7619f5391c  created 2026-12-16T01:58:43.209068Z  source wrangler  strategy percentage  versions 095857fd-06f3-411c-b9b1-7842ee16b8c4 at 100%
+  00a28c84-2fa9-4d8a-a4a3-f59f8c1fec50  created 2026-12-15T14:35:12.986175Z  source wrangler  strategy percentage  versions ce724afc-43b9-4232-aea2-70d40c3381de at 100%
+  3b60f0df-8f87-44b7-95b1-d4aecf054729  created 2026-12-15T00:48:05.443363Z  source wrangler  strategy percentage  versions a38036ec-e614-4eee-92a1-bdfeaf368e1f at 100%
+  c55b9003-ab9d-467c-a284-9221e3979938  created 2026-12-14T05:01:56.272541Z  source wrangler  strategy percentage  versions 72489375-ccf6-46e2-9c5f-2ccf7965f017 at 100%
+Deployments listed: 10. The first line is the active deployment.
+
+Versions (newest first):
+  c2c0ea30-538e-470f-b12f-c6042cdec6dd  number 711  created 2026-12-19T06:24:19.910289Z  source wrangler  uploaded, in no listed deployment
+  c93d2d8c-dc99-4ff4-a35a-ad2fcdd12865  number 710  created 2026-12-19T01:12:33.576907Z  source wrangler  uploaded, in no listed deployment
+  488dae81-d4d8-4937-997a-f40de2e39eed  number 709  created 2026-12-18T22:14:20.650384Z  source wrangler  uploaded, in no listed deployment
+  b814233a-ceca-4b1a-a7c4-8b117abfcb14  number 708  created 2026-12-18T16:35:31.069871Z  source wrangler  uploaded, in no listed deployment
+  294e46c8-686b-4d7c-b503-03a32d87c7aa  number 707  created 2026-12-18T15:27:41.401764Z  source wrangler  uploaded, in no listed deployment
+  9e16882a-e1e3-43f8-965f-a0dc86dbdf1d  number 706  created 2026-12-18T15:25:51.984913Z  source wrangler  uploaded, in no listed deployment
+  8e32edfa-deef-4860-9f6c-d8e5bc4635f4  number 705  created 2026-12-18T14:18:32.339091Z  source wrangler  uploaded, in no listed deployment
+  195ff206-ecc4-46d9-adbf-fba05060669e  number 704  created 2026-12-18T14:06:18.689414Z  source wrangler  uploaded, in no listed deployment
+  66852f59-bbe5-4426-84a2-27dfbe2968cb  number 703  created 2026-12-18T13:19:10.010395Z  source wrangler  uploaded, in no listed deployment
+  98ea05c5-de9c-4d2e-a78c-4b901a047a1e  number 702  created 2026-12-18T12:25:25.965093Z  source wrangler  uploaded, in no listed deployment
+  cf90c730-6306-4cb4-a3f6-c6ac03b3adf9  number 701  created 2026-12-18T11:41:20.450029Z  source wrangler  uploaded, in no listed deployment
+  534b7ff2-7172-41f1-8b27-6f26829ef583  number 700  created 2026-12-18T10:42:55.057926Z  source wrangler  uploaded, in no listed deployment
+  7907a785-ee86-4d45-9a51-25fceffdb624  number 699  created 2026-12-18T10:40:49.777543Z  source wrangler  in a listed deployment
+  fe478dda-9f9d-4af6-b4d5-24697418f69a  number 698  created 2026-12-18T03:48:42.08372Z  source wrangler  uploaded, in no listed deployment
+
+Active version 7907a785-ee86-4d45-9a51-25fceffdb624: bindings (name: type; plain-text values shown only for HOSTED_AI):
+  AI: ai
+  ASSETS: assets
+  BETA_OPERATOR_LOG: plain_text
+  HOSTED_AI: plain_text = "off"
+  PROPOSE_RATE_LIMIT: ratelimit
+  binding types present: ['ai', 'assets', 'plain_text', 'ratelimit']; d1 binding present: False; durable object namespace present: False
+  compatibility_date 2026-08-08
+
+D1 databases in the account: 0
+
+Custom domains attached to dspack-studio-composer (other Workers' domains are not listed here):
+  composer.aesthetic-function.com -> dspack-studio-composer

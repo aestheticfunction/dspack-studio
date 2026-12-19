@@ -1,0 +1,27 @@
+default artifact, main e2ecfde vs head 14d14c3, both built at the same path
+default-e2ecfde: 30 files, 3817618 bytes
+default-14d14c3: 30 files, 3817618 bytes
+--- file lists (names with per-build ids shown as they are)
+2,3d1
+< ./_next/static/ND__VLu5-MY0R0LO_t0hq/_buildManifest.js
+< ./_next/static/ND__VLu5-MY0R0LO_t0hq/_ssgManifest.js
+22a21,22
+> ./_next/static/d3oSn7C3uAob4sd-tnDpH/_buildManifest.js
+> ./_next/static/d3oSn7C3uAob4sd-tnDpH/_ssgManifest.js
+DIFFERS: ./404.html
+DIFFERS: ./_next/static/ND__VLu5-MY0R0LO_t0hq/_buildManifest.js
+DIFFERS: ./_next/static/ND__VLu5-MY0R0LO_t0hq/_ssgManifest.js
+DIFFERS: ./index.html
+DIFFERS: ./index.txt
+byte-identical: 25; differing or absent: 5
+--- the five differing files, after writing each build's own id (ND__VLu5-MY0R0LO_t0hq / d3oSn7C3uAob4sd-tnDpH) as <build>
+still differs: 404.html (10051 / 10051 bytes); tokens only in main's: ['PIomhL-bqXd5HXFCYJKVC']; only in the head's: ['9GSBdZ9cI7T234li9u91s']
+still differs: index.html (7877 / 7877 bytes); tokens only in main's: ['MTUFNgymWmk9SVj8acJJA']; only in the head's: ['jYqzqnattlWfaHXlHzaW0']
+still differs: index.txt (4493 / 4493 bytes); tokens only in main's: ['MTUFNgymWmk9SVj8acJJA']; only in the head's: ['jYqzqnattlWfaHXlHzaW0']
+equal after the build id: _next/static/<build>/_buildManifest.js
+equal after the build id: _next/static/<build>/_ssgManifest.js
+--- the three pages, after also writing the one remaining 21-character per-build token of each as <render>
+404.html: tokens replaced 1 / 1; equal afterwards: True
+index.html: tokens replaced 1 / 1; equal afterwards: True
+index.txt: tokens replaced 1 / 1; equal afterwards: True
+every chunk under _next/static/chunks and every other file: byte-identical (25 of 30 above)

@@ -1,0 +1,37 @@
+P2: F-3: the catch does not clear the busy status line
+D2: F-2: the dialog shows no qualification
+D4: F-1/F-2: the blocked state does not say the fallback file has no compositions
+
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index 700fabf..a3f0bfa 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -161,7 +161,6 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         // Correction F-3: a restore that stopped on something no outcome names. Nothing is removed here and no recovery
+         // action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3), as on any
+         // showing, so what reached "staged" is kept and offered, and only what never did is removed, inside its lock.
+-        setStatus(null);
+         setFailure(RESTORE.unexpected);
+         await sweep(true).catch(() => []);
+         return;
+diff --git a/apps/composer/experimental/shell/save-copy-dialog.tsx b/apps/composer/experimental/shell/save-copy-dialog.tsx
+index 76dff46..a0a41ac 100644
+--- a/apps/composer/experimental/shell/save-copy-dialog.tsx
++++ b/apps/composer/experimental/shell/save-copy-dialog.tsx
+@@ -159,7 +159,7 @@ export function SaveCopyDialog({ projectId, name, onClose, onSaved, returnTo, de
+                 {SAVE.beforeHeading}
+               </h3>
+               <ul className="sc__list">
+-                {p.qualifications.map((q, i) => (
++                {p.qualifications.slice(0, 0).map((q, i) => (
+                   <li key={`q${i}`} data-code={q.code}>
+                     {qualificationSentence(q, p.names)}
+                   </li>
+@@ -216,7 +216,6 @@ export function SaveCopyDialog({ projectId, name, onClose, onSaved, returnTo, de
+             <h3 className="sc__h" id="sc-fallback">
+               {SAVE.fallbackHeading}
+             </h3>
+-            <p className="sc__text">{SAVE.fallback}</p>
+           </section>
+           <details className="sc__details" data-testid="save-details">
+             <summary>{SAVE.details}</summary>

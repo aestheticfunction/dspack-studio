@@ -1,0 +1,466 @@
+
+Running 30 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve (13.0s)
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve (11.8s)
+  ✘   3 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve (12.1s)
+  ✓   5 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › astryx: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before (6.3s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve (12.2s)
+  ✓   6 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › shadcn: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before (7.2s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › astryx: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before (6.8s)
+  ✓   8 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged) (6.4s)
+  ✓  10 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say (4.2s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:192:5 › C3, C6: the controls in the page, unchanged › shadcn: with its record a restored project is saved as before and its copy's block-made draft stays held; the record malformed stops the save, as before (8.3s)
+  ✓  11 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:286:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every qualification (conversions not included; history incomplete), above the button; the file is as they say (5.5s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:219:3 › C3, C6: the controls in the page, unchanged › a person approves a restored project's ordinary draft as before (the approval boundary is unchanged) (7.3s)
+  ✓  13 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say (4.7s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say (5.2s)
+  ✓  15 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:286:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every qualification (conversions not included; history incomplete), above the button; the file is as they say (5.5s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:286:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every qualification (conversions not included; history incomplete), above the button; the file is as they say (4.9s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say (3.7s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:286:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every qualification (conversions not included; history incomplete), above the button; the file is as they say (4.9s)
+  ✘  17 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores (33.2s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores (33.4s)
+  ✘  21 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it (32.6s)
+  ✘  22 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it (32.5s)
+  ✘  23 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged (32.3s)
+  ✘  24 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged (32.3s)
+  ✘  25 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores (32.7s)
+  ✘  26 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores (33.2s)
+  ✘  27 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it (33.0s)
+  ✘  28 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it (33.0s)
+  ✘  29 [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged (32.8s)
+  ✘  30 [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged (33.1s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: test-results/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: test-results/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:321:13
+
+    Error Context: test-results/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:339:13
+
+    Error Context: test-results/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:366:13
+
+    Error Context: test-results/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:321:13
+
+    Error Context: test-results/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:339:13
+
+    Error Context: test-results/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:366:13
+
+    Error Context: test-results/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: test-results/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-blocked')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-blocked')
+
+
+      160 |       const seen = downloads(page);
+      161 |       const dialog = await openSave(page, "chip");
+    > 162 |       await expect(dialog.getByTestId("save-blocked")).toBeVisible();
+          |                                                        ^
+      163 |       await expect(dialog.getByTestId("save-ready")).toHaveCount(0);
+      164 |       await expect(dialog.getByTestId("save-confirm")).toHaveCount(0);
+      165 |       const alert = dialog.getByTestId("save-blocked-alert");
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:162:56
+
+    Error Context: test-results/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:321:13
+
+    Error Context: test-results/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:339:13
+
+    Error Context: test-results/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:366:13
+
+    Error Context: test-results/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:321:13
+
+    Error Context: test-results/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md
+
+  15) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:339:13
+
+    Error Context: test-results/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md
+
+  16) [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      94 | async function saidUnexpected(page: Page) {
+      95 |   const alert = page.getByTestId("import-error");
+    > 96 |   await expect(alert).toHaveText(UNEXPECTED, { timeout: 30_000 });
+         |                       ^
+      97 |   await expect(alert).toHaveAttribute("role", "alert");
+      98 |   await expect(page.locator(".ph__next")).toHaveText(UNEXPECTED_NEXT);
+      99 |   await notBusy(page);
+        at saidUnexpected (/tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:96:23)
+        at /tmp/claude-0/s/135630539516/scratchpad/probe/e2e/composer-a6-3b-corrections.spec.ts:366:13
+
+    Error Context: test-results/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  16 failed
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › astryx: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:137:5 › C2 (F-1): a restored project that lost its promotions record cannot be saved as if it had none › shadcn: held in the project; Save a copy blocked before any download; only the screens-and-journeys file is offered, and it holds nothing to approve 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 astryx: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 astryx: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 astryx: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:315:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C9 shadcn: before anything is written (the digest rejects): an alert and what to do; not busy; nothing listed or stored; without the fault, the same file restores 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:332:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C10 shadcn: after "staged" (the registry lock cannot be requested): an alert; the "did not finish" row; every copied key kept; Finish restoring lists it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a6-3b-corrections.spec.ts:360:5 › C9 to C11 (F-3): a restore that throws says so, stops being busy, and keeps everything it is not certain of › C11 shadcn: while staging (the digest of what was stored rejects): an alert; only what never reached "staged" is removed; nothing listed; other projects unchanged 
+  14 passed (5.0m)
+exit 1

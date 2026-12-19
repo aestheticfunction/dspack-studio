@@ -1,0 +1,37 @@
+P4: F-3: the catch does not run the sweep (no rows derived, nothing cleaned)
+D7: F-2: Before you save is not a note region
+D5: F-1/F-2: the blocked state does not say nothing was downloaded
+
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index 700fabf..8950665 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -163,7 +163,6 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         // showing, so what reached "staged" is kept and offered, and only what never did is removed, inside its lock.
+         setStatus(null);
+         setFailure(RESTORE.unexpected);
+-        await sweep(true).catch(() => []);
+         return;
+       }
+       if (outcome.kind === "restored") return opened(outcome.id, RESTORE.restored(outcome.name));
+diff --git a/apps/composer/experimental/shell/save-copy-dialog.tsx b/apps/composer/experimental/shell/save-copy-dialog.tsx
+index 76dff46..6dcd24c 100644
+--- a/apps/composer/experimental/shell/save-copy-dialog.tsx
++++ b/apps/composer/experimental/shell/save-copy-dialog.tsx
+@@ -154,7 +154,7 @@ export function SaveCopyDialog({ projectId, name, onClose, onSaved, returnTo, de
+             </section>
+           )}
+           {p.qualifications.length + p.notes.length > 0 && (
+-            <section className="sc__box sc__box--note" role="note" aria-labelledby="sc-before" data-testid="save-before">
++            <section className="sc__box sc__box--note" aria-labelledby="sc-before" data-testid="save-before">
+               <h3 className="sc__h" id="sc-before">
+                 {SAVE.beforeHeading}
+               </h3>
+@@ -209,7 +209,6 @@ export function SaveCopyDialog({ projectId, name, onClose, onSaved, returnTo, de
+                 {stopSentence(s, p.names)}
+               </p>
+             ))}
+-            <p className="sc__text">{SAVE.blockedNothing}</p>
+             <p className="sc__text">{SAVE.blockedKept}</p>
+           </div>
+           <section className="sc__box" aria-labelledby="sc-fallback" data-testid="save-fallback">

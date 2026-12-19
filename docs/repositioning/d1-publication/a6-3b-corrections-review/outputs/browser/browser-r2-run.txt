@@ -1,0 +1,22 @@
+
+Running 16 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-review-r2.spec.ts:104:1 › REVIEW A: F-1 in the page, with the screens-and-journeys file and what is said after it downloads (10.8s)
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:104:1 › REVIEW A: F-1 in the page, with the screens-and-journeys file and what is said after it downloads (9.8s)
+  ✓   3 [composer-experimental] › e2e/zz-review-r2.spec.ts:201:3 › REVIEW B: F-3 in the page, fault "digest" still present while the catch's sweep runs (7.1s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:201:3 › REVIEW B: F-3 in the page, fault "digest" still present while the catch's sweep runs (7.1s)
+  ✓   5 [composer-experimental] › e2e/zz-review-r2.spec.ts:201:3 › REVIEW B: F-3 in the page, fault "registry-lock" still present while the catch's sweep runs (7.0s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:201:3 › REVIEW B: F-3 in the page, fault "registry-lock" still present while the catch's sweep runs (6.8s)
+  ✓   7 [composer-experimental] › e2e/zz-review-r2.spec.ts:201:3 › REVIEW B: F-3 in the page, fault "restore-lock" still present while the catch's sweep runs (6.5s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:201:3 › REVIEW B: F-3 in the page, fault "restore-lock" still present while the catch's sweep runs (7.5s)
+  ✓   9 [composer-experimental] › e2e/zz-review-r2.spec.ts:266:3 › REVIEW C: an exception inside Finish restoring, fault "digest" (not corrected at 14d14c3) (19.1s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:266:3 › REVIEW C: an exception inside Finish restoring, fault "digest" (not corrected at 14d14c3) (19.1s)
+  ✓  11 [composer-experimental] › e2e/zz-review-r2.spec.ts:266:3 › REVIEW C: an exception inside Finish restoring, fault "registry-lock" (not corrected at 14d14c3) (18.1s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:266:3 › REVIEW C: an exception inside Finish restoring, fault "registry-lock" (not corrected at 14d14c3) (18.4s)
+  ✓  13 [composer-experimental] › e2e/zz-review-r2.spec.ts:266:3 › REVIEW C: an exception inside Finish restoring, fault "restore-lock" (not corrected at 14d14c3) (18.8s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:266:3 › REVIEW C: an exception inside Finish restoring, fault "restore-lock" (not corrected at 14d14c3) (18.8s)
+  ✓  15 [composer-experimental] › e2e/zz-review-r2.spec.ts:291:1 › REVIEW C: an exception inside Remove what was copied, fault "restore-lock" (not corrected at 14d14c3) (6.9s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/zz-review-r2.spec.ts:291:1 › REVIEW C: an exception inside Remove what was copied, fault "restore-lock" (not corrected at 14d14c3) (6.4s)
+
+  16 passed (1.7m)
+exit 0

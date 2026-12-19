@@ -1,0 +1,17 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/135630539516/scratchpad/head/apps/composer
+
+ ✓ experimental/workspace/zz-review-a63b-r2.test.ts (175 tests) 18471ms
+   ✓ D: a restore, its rollback and its recovery change no existing project's key > success; a failure at every write; the sweep afterwards  607ms
+   ✓ F: RD-5 and Save a copy: a restored project whose promotions record is missing > control: the promotion travels; in the restored project the draft passes its own check and its gate still refuses the approval  485ms
+   ✓ F: RD-5 and Save a copy: a restored project whose promotions record is missing > corrected (first review's F-1): held here (RD-5); Save a copy is blocked with A6.2's stop, writes nothing, and offers only a file with no compositions; that file restored holds nothing to approve  322ms
+   ✓ H: for every state of the promotions and restore records, Save a copy stops exactly when the real approval cannot know > restored: promotions ok-empty, restore record malformed  350ms
+   ✓ H: for every state of the promotions and restore records, Save a copy stops exactly when the real approval cannot know > made here: promotions missing, restore record missing  322ms
+   ✓ I: restoreCopy with a rejection injected at each awaited dependency, then the sweep (what the corrected catch runs) > digest  406ms
+
+ Test Files  1 passed (1)
+      Tests  175 passed (175)
+   Start at  13:25:09
+   Duration  20.63s (transform 1.18s, setup 0ms, collect 1.76s, tests 18.47s, environment 0ms, prepare 105ms)
+
+exit 0

@@ -1,0 +1,272 @@
+[
+ {
+  "id": "K1",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1 removed: Save a copy never asks whether the record is expected (the candidate's NC-F1)",
+  "new": {
+   "exit": 1,
+   "failed": 4,
+   "passed": 19,
+   "failing": [
+    "C1 (F-1): a restored project whose promotions record is missing is not",
+    "C6 (F-1): for every state of a restored project's promotions record, S"
+   ]
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K2",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1: the status is computed, but the saver is still handed the plain read (an empty record)",
+  "new": {
+   "exit": 1,
+   "failed": 4,
+   "passed": 19,
+   "failing": [
+    "C1 (F-1): a restored project whose promotions record is missing is not",
+    "C6 (F-1): for every state of a restored project's promotions record, S"
+   ]
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K3",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1: the record handed to the saver for an expected-missing record reads as genuinely missing",
+  "new": {
+   "exit": 1,
+   "failed": 4,
+   "passed": 19,
+   "failing": [
+    "C1 (F-1): a restored project whose promotions record is missing is not",
+    "C6 (F-1): for every state of a restored project's promotions record, S"
+   ]
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K4",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1: the stop does not carry the status expected-missing (details would say unavailable)",
+  "new": {
+   "exit": 1,
+   "failed": 3,
+   "passed": 20,
+   "failing": [
+    "C1 (F-1): a restored project whose promotions record is missing is not",
+    "C6 (F-1): for every state of a restored project's promotions record, S"
+   ]
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K5",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1 widened: every missing promotions record stops the save, made here or restored (the candidate's NC-F1b)",
+  "new": {
+   "exit": 1,
+   "failed": 3,
+   "passed": 20,
+   "failing": [
+    "C3, C4, C5: the controls, unchanged by the correction ",
+    "C6 (F-1): for every state of a restored project's promotions record, S"
+   ]
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K6",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1: the fallback file is named as a full copy",
+  "new": {
+   "exit": 1,
+   "failed": 2,
+   "passed": 21,
+   "failing": [
+    "C1 (F-1): a restored project whose promotions record is missing is not"
+   ]
+  },
+  "old": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing": [
+    "A6.3b: a copy of a project made here (R24 in unit form, R25) "
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K7",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1: the blocked state carries no stop",
+  "new": {
+   "exit": 1,
+   "failed": 9,
+   "passed": 14,
+   "failing": [
+    "C1 (F-1): a restored project whose promotions record is missing is not",
+    "C6 (F-1): for every state of a restored project's promotions record, S"
+   ]
+  },
+  "old": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing": [
+    "A6.3b: a copy of a project made here (R24 in unit form, R25) "
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K8",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "F-1 widened to an optional record: a restored project's missing conversions record also stops the save",
+  "new": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 22,
+   "failing": [
+    "C3, C4, C5: the controls, unchanged by the correction "
+   ]
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K9",
+  "file": "experimental/workspace/runtime.ts",
+  "what": "RD-5 removed at its source: a restored project's missing promotions record reads as genuinely missing",
+  "new": {
+   "exit": 1,
+   "failed": 3,
+   "passed": 20,
+   "failing": [
+    "C1 (F-1): a restored project whose promotions record is missing is not"
+   ]
+  },
+  "old": {
+   "exit": 1,
+   "failed": 4,
+   "passed": 214,
+   "failing": [
+    "A6.3b RD-5: a restored project whose promotions record is later missin"
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "K10",
+  "file": "experimental/workspace/runtime.ts",
+  "what": "RD-5 only for a readable restore record: an unreadable restore record makes the missing record genuine",
+  "new": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 23,
+   "failing": []
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "SURVIVED"
+ },
+ {
+  "id": "S04",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "first review's S04: qualifications dropped from the prepared copy",
+  "new": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 22,
+   "failing": [
+    "C7 (F-2): the prepared copy carries every note and every qualification"
+   ]
+  },
+  "old": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 217,
+   "failing": [
+    "A6.3b: a copy of a project made here (R24 in unit form, R25) "
+   ]
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "S05",
+  "file": "experimental/portability/save-copy.ts",
+  "what": "first review's S05: notes dropped from the prepared copy (survived every test at 6c9f2fe)",
+  "new": {
+   "exit": 1,
+   "failed": 1,
+   "passed": 22,
+   "failing": [
+    "C7 (F-2): the prepared copy carries every note and every qualification"
+   ]
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "CAUGHT"
+ },
+ {
+  "id": "W1",
+  "file": "experimental/portability/words.ts",
+  "what": "F-3: the unexpected-failure sentence no longer says the chosen file is not affected",
+  "new": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 23,
+   "failing": []
+  },
+  "old": {
+   "exit": 0,
+   "failed": 0,
+   "passed": 218,
+   "failing": []
+  },
+  "result": "SURVIVED"
+ }
+]

@@ -1,0 +1,15 @@
+P6: F-3: the catch's sweep does not read the project list again
+
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index 700fabf..9c6be65 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -163,7 +163,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         // showing, so what reached "staged" is kept and offered, and only what never did is removed, inside its lock.
+         setStatus(null);
+         setFailure(RESTORE.unexpected);
+-        await sweep(true).catch(() => []);
++        await sweep(false).catch(() => []);
+         return;
+       }
+       if (outcome.kind === "restored") return opened(outcome.id, RESTORE.restored(outcome.name));
