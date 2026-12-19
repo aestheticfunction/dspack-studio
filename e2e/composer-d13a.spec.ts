@@ -177,8 +177,9 @@ test.describe("D1.3a: a project's own compositions", () => {
     // view of its Compositions, reached from there, so the Sample's segments stay absent here.
     for (const id of ["seg-playground", "seg-agents", "seg-compositions"]) await expect(page.getByTestId(id)).toHaveCount(0);
     await expect(page.getByTestId("project-empty")).toContainText("No compositions yet");
-    // AC56: the project's Export does not carry its compositions, and the workspace says so.
-    await expect(page.getByTestId("project-scope-note")).toContainText("The project’s Export does not include compositions or their approvals.");
+    // AC56: the workspace says what a project's file carries. A6.3b (RD-10): Save a copy… replaces Export in this build,
+    // and its copy carries the compositions, never their approvals.
+    await expect(page.getByTestId("project-scope-note")).toContainText("Save a copy… in the project menu includes compositions, without their approvals.");
 
     // AC60: the form opens with focus on the name, refuses an empty one in words, and Escape returns focus.
     await page.getByTestId("new-composition-open").click();

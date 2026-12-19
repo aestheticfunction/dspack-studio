@@ -1,0 +1,66 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say
+  1) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-before')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-before')
+
+
+      239 |   const dialog = page.getByTestId("save-copy-dialog");
+      240 |   const box = dialog.getByTestId("save-before");
+    > 241 |   await expect(box).toBeVisible();
+          |                     ^
+      242 |   await expect(box).toHaveAttribute("role", "note");
+      243 |   await expect(dialog.getByTestId("save-details")).toHaveAttribute("open", "");
+      244 |   const first = await page.evaluate(() => !!(document.querySelector('[data-testid="save-before"]')!.compareDocumentPosition(document.querySelector('[data-testid="save-confirm"]')!) & Node.DOCUMENT_POSITION_FOLLOWING));
+        at before (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:241:21)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:270:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-e2753-ton-the-file-is-as-they-say-composer-experimental/error-context.md
+
+
+[2/4] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:286:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every qualification (conversions not included; history incomplete), above the button; the file is as they say
+[3/4] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say
+  2) [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog').getByTestId('save-before')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog').getByTestId('save-before')
+
+
+      239 |   const dialog = page.getByTestId("save-copy-dialog");
+      240 |   const box = dialog.getByTestId("save-before");
+    > 241 |   await expect(box).toBeVisible();
+          |                     ^
+      242 |   await expect(box).toHaveAttribute("role", "note");
+      243 |   await expect(dialog.getByTestId("save-details")).toHaveAttribute("open", "");
+      244 |   const first = await page.evaluate(() => !!(document.querySelector('[data-testid="save-before"]')!.compareDocumentPosition(document.querySelector('[data-testid="save-confirm"]')!) & Node.DOCUMENT_POSITION_FOLLOWING));
+        at before (/home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:241:21)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-corrections.spec.ts:270:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results-exp/composer-a6-3b-corrections-b1bcd-ton-the-file-is-as-they-say-composer-experimental/error-context.md
+
+
+[4/4] [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:286:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every qualification (conversions not included; history incomplete), above the button; the file is as they say
+  2 failed
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › astryx: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say 
+    [composer-experimental] › e2e/composer-a6-3b-corrections.spec.ts:252:5 › C8 (F-2): every qualification and every note is visible before the download › shadcn: every note (an identical duplicate, a leftover draft copy, provenance without a composition for promotions and for conversions), above the button; the file is as they say 
+  2 passed (23.0s)
+exit 1

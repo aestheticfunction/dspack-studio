@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/135630539516/scratchpad/probe/apps/composer
+
+ ✓ experimental/workspace/zz-review-a63b.test.ts (123 tests) 5959ms
+   ✓ D: a restore, its rollback and its recovery change no existing project's key > success; a failure at every write; the sweep afterwards  475ms
+   ✓ F: RD-5 and Save a copy: a restored project whose promotions record is missing > control: the promotion travels; in the restored project the draft passes its own check and its gate still refuses the approval  450ms
+   ✓ F: RD-5 and Save a copy: a restored project whose promotions record is missing > observed: held here (RD-5); Save a copy prepares a copy without the promotion and with nothing under Before you save; restored again, the real approval accepts the draft  381ms
+
+ Test Files  1 passed (1)
+      Tests  123 passed (123)
+   Start at  01:04:22
+   Duration  7.06s (transform 604ms, setup 0ms, collect 897ms, tests 5.96s, environment 0ms, prepare 49ms)
+
+exit 0

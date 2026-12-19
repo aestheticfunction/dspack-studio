@@ -1,0 +1,10 @@
+
+Running 783 tests using 1 worker
+···················································[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":61}}
+·[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":546}}
+·[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+·[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+·[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+·[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+························
+···················

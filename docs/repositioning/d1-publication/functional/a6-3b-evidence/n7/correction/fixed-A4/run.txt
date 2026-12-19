@@ -1,0 +1,9 @@
+
+Running 5 tests using 1 worker
+
+[1/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[2/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[3/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[4/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[5/5] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-fixed.spec.ts:355:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  5 passed (1.5m)

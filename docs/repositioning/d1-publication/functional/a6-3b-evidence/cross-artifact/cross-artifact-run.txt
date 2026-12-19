@@ -1,0 +1,10 @@
+# cross-artifact.spec.ts at 2ac4a5a: 3341 this branch's experimental artifact, 3342 its default artifact, 3343 main's (e2ecfde) experimental artifact (A6.3b.md section 14)
+
+Running 3 tests using 1 worker
+
+  ✓  1 docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact/cross-artifact.spec.ts:50:1 › R20: the default build's A6a notice is unchanged for an A6.3b copy (3.2s)
+  ✓  2 docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact/cross-artifact.spec.ts:61:1 › R23: the default build renames and opens a restored project; back in this build its binding and records survive (5.7s)
+  ✓  3 docs/repositioning/d1-publication/functional/a6-3b-evidence/cross-artifact/cross-artifact.spec.ts:93:1 › N25: main's experimental build removes every key of a restored project; what the default build's Remove leaves is never offered back (5.2s)
+
+  3 passed (15.2s)
+exit 0

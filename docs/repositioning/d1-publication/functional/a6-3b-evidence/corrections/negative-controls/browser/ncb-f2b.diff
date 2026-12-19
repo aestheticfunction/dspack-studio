@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/save-copy-dialog.tsx b/apps/composer/experimental/shell/save-copy-dialog.tsx
+index 76dff460..8363acff 100644
+--- a/apps/composer/experimental/shell/save-copy-dialog.tsx
++++ b/apps/composer/experimental/shell/save-copy-dialog.tsx
+@@ -164,7 +164,7 @@ export function SaveCopyDialog({ projectId, name, onClose, onSaved, returnTo, de
+                     {qualificationSentence(q, p.names)}
+                   </li>
+                 ))}
+-                {p.notes.map((n, i) => (
++                {p.notes.slice(0, 0).map((n, i) => ( // NEGATIVE CONTROL: notes not shown
+                   <li key={`n${i}`} data-code={n.code}>
+                     {noteSentence(n, p.names)}
+                   </li>

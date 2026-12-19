@@ -1,0 +1,6 @@
+head-experimental: 59 files, build id ['V4Rq5kqZ2SN0k-kdSgAAk', 'V4Rq5kqZ2SN0k-kdSgAAk']
+main-experimental: 59 files, build id ['MKNSA3MQdAjMr59TeflrE', 'MKNSA3MQdAjMr59TeflrE']
+  DIFFERS: 404.html (10065 vs 10065 bytes)
+  DIFFERS: index.html (7891 vs 7891 bytes)
+  DIFFERS: index.txt (4507 vs 4507 bytes)
+identical: 50; differing only in per-build values: 0; differing otherwise: 3; only in first: ['_next/static/chunks/244.080b934840885a3c.js', '_next/static/chunks/37.73fa74f5ad6eb012.js', '_next/static/chunks/373.b46c7339fb1888a1.js', '_next/static/chunks/728.29fbb5c55e27d3b8.js', '_next/static/chunks/822.a8aaef806e4dd38c.js', '_next/static/chunks/webpack-e581cf69495e397d.js']; only in second: ['_next/static/chunks/244.658b40b39b98b4ed.js', '_next/static/chunks/37.6ec19737b3cde442.js', '_next/static/chunks/373.fd43dad1db3f2533.js', '_next/static/chunks/728.9cde08cd14c61d06.js', '_next/static/chunks/822.8299324f965554e8.js', '_next/static/chunks/webpack-e58972fbb1921911.js']

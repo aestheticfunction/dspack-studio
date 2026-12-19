@@ -176,6 +176,8 @@ test("an imported Astryx project under the owner's switch gets no blocks, the no
   await page.goto("/");
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "imported.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
+  // A6.3b: a restore opens What arrived once; its own button closes it.
+  await page.getByTestId("what-arrived-close").click();
   await buildIsOpen(page); // V6b: an imported project opens on Build
   await build(page, TRIAGE, "hosted-ai");
   await expect(notDrafted(page, 1)).toBeVisible({ timeout: 30_000 });

@@ -1,0 +1,7 @@
+nc-1-rd1-second-add: exit 1; Tests  26 failed | 51 passed (77); experimental/portability/restore.ts restored, SHA-256 equal (a6485eb268416c1f…)
+nc-2-sweep-without-lock: exit 1; Tests  2 failed | 75 passed (77); experimental/portability/restore.ts restored, SHA-256 equal (a6485eb268416c1f…)
+nc-3-writekind-no-scratch-comparison: exit 1; Tests  1 failed | 76 passed (77); experimental/portability/restore.ts restored, SHA-256 equal (a6485eb268416c1f…)
+nc-4-rd5-no-restore-record-check: exit 1; Tests  4 failed | 4 passed (8); experimental/workspace/runtime.ts restored, SHA-256 equal (cef5a63608d6889b…)
+nc-5-no-restored-binding: exit 1; Tests  2 failed | 12 passed (14); experimental/workspace/context.ts restored, SHA-256 equal (0e103c50d86c4b4c…)
+nc-6-a-qualification-without-a-sentence: exit 1; Tests  2 failed | 106 passed (108); experimental/portability/words.ts restored, SHA-256 equal (5f95d4d28d48949e…)
+nc-7-r13-missing-block-not-held: exit 1; Tests  1 failed | 7 passed (8); experimental/workspace/runtime.ts restored, SHA-256 equal (cef5a63608d6889b…)

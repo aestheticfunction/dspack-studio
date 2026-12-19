@@ -1,0 +1,220 @@
+
+Running 12 tests using 1 worker
+
+[1/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[2/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+[3/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+[4/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+[5/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+  1) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('app-bar')
+    Expected: "true"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('app-bar')
+
+
+      135 | async function reshow(page: Page) {
+      136 |   await page.reload();
+    > 137 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+          |                                             ^
+      138 |   await toProjects(page);
+      139 | }
+      140 | const rowsOf = (p: Page) => p.locator('[data-testid^="restore-row-"]').evaluateAll((els) => els.map((e) => ({ kind: e.getAttribute("data-testid"), id: e.getAttribute("data-id") })));
+        at reshow (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:137:45)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:208:3
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-A-the-reloa-782a2-ile-this-tab-shows-Projects-x-repeat2/error-context.md
+
+
+[6/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+  2) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3315/
+    Call log:
+      - navigating to "http://localhost:3315/", waiting until "load"
+
+
+       at ../../../../../../home/user/dspack-studio/e2e/v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/home/user/dspack-studio/e2e/v5.ts:27:14)
+        at seededCopy (/home/user/dspack-studio/e2e/a6-3b.ts:164:17)
+        at upToStaged (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:170:17)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:218:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-B-this-tab--8b7c7-ter-the-Projects-click-asks-x-repeat2/error-context.md
+
+
+[7/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+  3) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3315/
+    Call log:
+      - navigating to "http://localhost:3315/", waiting until "load"
+
+
+       at ../../../../../../home/user/dspack-studio/e2e/v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/home/user/dspack-studio/e2e/v5.ts:27:14)
+        at seededCopy (/home/user/dspack-studio/e2e/a6-3b.ts:164:17)
+        at upToStaged (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:170:17)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:196:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-A-the-reloa-782a2-ile-this-tab-shows-Projects-x-repeat3/error-context.md
+
+
+[8/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+  4) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3315/
+    Call log:
+      - navigating to "http://localhost:3315/", waiting until "load"
+
+
+       at ../../../../../../home/user/dspack-studio/e2e/v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/home/user/dspack-studio/e2e/v5.ts:27:14)
+        at seededCopy (/home/user/dspack-studio/e2e/a6-3b.ts:164:17)
+        at upToStaged (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:170:17)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:218:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-B-this-tab--8b7c7-ter-the-Projects-click-asks-x-repeat3/error-context.md
+
+
+[9/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+  5) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3315/
+    Call log:
+      - navigating to "http://localhost:3315/", waiting until "load"
+
+
+       at ../../../../../../home/user/dspack-studio/e2e/v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/home/user/dspack-studio/e2e/v5.ts:27:14)
+        at seededCopy (/home/user/dspack-studio/e2e/a6-3b.ts:164:17)
+        at upToStaged (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:170:17)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:196:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-A-the-reloa-782a2-ile-this-tab-shows-Projects-x-repeat4/error-context.md
+
+
+[10/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+  6) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3315/
+    Call log:
+      - navigating to "http://localhost:3315/", waiting until "load"
+
+
+       at ../../../../../../home/user/dspack-studio/e2e/v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/home/user/dspack-studio/e2e/v5.ts:27:14)
+        at seededCopy (/home/user/dspack-studio/e2e/a6-3b.ts:164:17)
+        at upToStaged (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:170:17)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:218:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-B-this-tab--8b7c7-ter-the-Projects-click-asks-x-repeat4/error-context.md
+
+
+[11/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects
+  7) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3315/
+    Call log:
+      - navigating to "http://localhost:3315/", waiting until "load"
+
+
+       at ../../../../../../home/user/dspack-studio/e2e/v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/home/user/dspack-studio/e2e/v5.ts:27:14)
+        at seededCopy (/home/user/dspack-studio/e2e/a6-3b.ts:164:17)
+        at upToStaged (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:170:17)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:196:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-A-the-reloa-782a2-ile-this-tab-shows-Projects-x-repeat5/error-context.md
+
+
+[12/12] [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks
+  8) [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3315/
+    Call log:
+      - navigating to "http://localhost:3315/", waiting until "load"
+
+
+       at ../../../../../../home/user/dspack-studio/e2e/v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/home/user/dspack-studio/e2e/v5.ts:27:14)
+        at seededCopy (/home/user/dspack-studio/e2e/a6-3b.ts:164:17)
+        at upToStaged (/tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:170:17)
+        at /tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:218:25
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/n7/probe/results/n7-probe-Probe-B-this-tab--8b7c7-ter-the-Projects-click-asks-x-repeat5/error-context.md
+
+
+  8 failed
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:193:1 › Probe A: the reloaded tab's own look is slow (2 s) while this tab shows Projects 
+    [x] › ../../../tmp/claude-0/s/011906504873/scratchpad/pw/n7-probe.spec.ts:215:1 › Probe B: this tab's first look is slow (1.5 s) when its second look, after the Projects click, asks 
+  4 passed (1.2m)

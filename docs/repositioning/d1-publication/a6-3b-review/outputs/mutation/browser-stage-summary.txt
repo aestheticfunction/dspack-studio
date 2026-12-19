@@ -1,0 +1,13 @@
+Unit-level survivors rebuilt into the experimental artifact, one mutant each, and run against A6.3b's browser specs
+(project composer-experimental: composer-a6-3b*.spec.ts and composer-a6a-experimental.spec.ts, 39 tests).
+
+S05  SURVIVED the browser specs too   save: notes dropped from the prepared copy                        [0 failed, 39 passed]
+L01  CAUGHT in the browser            locks: ifAvailable runs the work when the lock is not granted     [2 failed, 37 passed]
+       failed: composer-a6-3b-tabs.spec.ts N5 and N6
+L02  CAUGHT in the browser            locks: exclusive does not wait (asks ifAvailable)                 [2 failed, 37 passed]
+       failed: composer-a6-3b-tabs.spec.ts N7 and N13
+R27  SURVIVED the browser specs too   sweep: content-missing said for unbound imported projects too     [0 failed, 39 passed]
+
+The run of this stage was stopped by the session's ten-minute limit after R27's artifact was built and before its
+browser run ended; R27's browser run was then made on its own against that artifact (R27-browser.txt). The scratch
+worktree was checked and was unmodified.

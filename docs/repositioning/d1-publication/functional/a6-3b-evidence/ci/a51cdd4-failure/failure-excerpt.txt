@@ -1,0 +1,71 @@
+┌ ○ /                                    1.32 kB         104 kB
+└ ○ /_not-found                            984 B         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/306-ea26ab7bed123e72.js       46.7 kB
+  ├ chunks/fa638812-3ce7b9fa6c9c95c6.js  53.2 kB
+  └ other shared chunks (total)          3.02 kB
+
+
+○  (Static)  prerendered as static content
+
+##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+pnpm exec playwright test --config playwright.composer-experimental.config.ts
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+##[endgroup]
+
+Running 1052 tests using 2 workers
+············································································[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":75}}
+···[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":568}}
+·
+·[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+··[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+··[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+··[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+·········································································
+················································································
+·························F······················································
+················································································
+················································································
+··········································································V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":57.90000000002328,"overview":369},"20":{"strip":64,"overview":584.6500000000233}},"ratio":{"strip":1.1053540587214898,"overview":1.5844173441735048}}
+······
+················································································
+················································································
+················································································
+················································································
+·················°···················°············°·······°°····················
+················································································
+············
+
+  1) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('restore-row-did-not-finish')
+    Expected: "a8894935-aec9-4e4a-a5c5-2cfa0083a371"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('restore-row-did-not-finish')
+
+
+      247 |     await reshow(page);
+      248 |     const row = page.getByTestId("restore-row-did-not-finish");
+    > 249 |     await expect(row).toHaveAttribute("data-id", staged);
+          |                       ^
+      250 |     await expect(row).toContainText("A restore of “Pilot copy” did not finish.");
+      251 |     await expect(page.getByTestId(`restore-finish-${staged}`)).toBeVisible();
+      252 |     expect(await listedIds(page)).not.toContain(staged);
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-a6-3b-tabs.spec.ts:249:23
+
+    Error Context: test-results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+  5 skipped
+  1046 passed (29.8m)
+##[error]Process completed with exit code 1.
+##[group]Run actions/upload-artifact@v4

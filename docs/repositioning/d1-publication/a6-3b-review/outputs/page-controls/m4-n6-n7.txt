@@ -1,0 +1,71 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:210:3 › A6.3b: two tabs › N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free (15.7s)
+  ✘  2 [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed (9.4s)
+
+
+  1) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:210:3 › A6.3b: two tabs › N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "composer.experimental.workspace.project.5e1d3c2a-0000-4000-8000-0000000a6b36.restoring",
+    +   "composer.project.vocab.5e1d3c2a-0000-4000-8000-0000000a6b36",
+    + ]
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      242 |     await free(b);
+      243 |     await reshow(page);
+    > 244 |     await expect.poll(() => keysOf(page, old)).toEqual([]);
+          |                                                ^
+      245 |   });
+      246 |
+      247 |   test("N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed", async ({ page, context }) => {
+        at /tmp/claude-0/s/135630539516/scratchpad/head/e2e/composer-a6-3b-tabs.spec.ts:244:48
+
+    Error Context: test-results/composer-a6-3b-tabs-A6-3b--032b1-and-cleaned-once-it-is-free-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "composer.experimental.workspace.project.4cf43850-acd8-4d89-8c6e-5ced99e07010.conversions",
+    +   "composer.experimental.workspace.project.4cf43850-acd8-4d89-8c6e-5ced99e07010.drafts",
+    +   "composer.experimental.workspace.project.4cf43850-acd8-4d89-8c6e-5ced99e07010.promotions",
+    +   "composer.experimental.workspace.project.4cf43850-acd8-4d89-8c6e-5ced99e07010.restore",
+    +   "composer.experimental.workspace.project.4cf43850-acd8-4d89-8c6e-5ced99e07010.restoring",
+    +   "composer.experimental.workspace.project.4cf43850-acd8-4d89-8c6e-5ced99e07010.versions",
+    +   "composer.project.flows.4cf43850-acd8-4d89-8c6e-5ced99e07010",
+    +   "composer.project.vocab.4cf43850-acd8-4d89-8c6e-5ced99e07010",
+    + ]
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      259 |     await reshowOnceIdle(page, early);
+      260 |     await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+    > 261 |     await expect.poll(() => keysOf(page, early)).toEqual([]);
+          |                                                  ^
+      262 |     expect(await listedIds(page)).not.toContain(early);
+      263 |
+      264 |     // After staging: the restore waits for the project list, and its tab reloads. Preserved and offered back.
+        at /tmp/claude-0/s/135630539516/scratchpad/head/e2e/composer-a6-3b-tabs.spec.ts:261:50
+
+    Error Context: test-results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:210:3 › A6.3b: two tabs › N6: a live restore in another tab is never cleaned; an old journal whose lock is held is left alone, and cleaned once it is free 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:247:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+exit 1

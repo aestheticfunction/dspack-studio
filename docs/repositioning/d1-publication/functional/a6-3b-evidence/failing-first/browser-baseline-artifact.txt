@@ -1,0 +1,322 @@
+# e2e/composer-a6-3b.spec.ts at 2ac4a5a, against main's (e2ecfde) experimental artifact, served from a worktree on port 3319; A2UI 0.9.1
+
+Running 10 tests using 1 worker
+
+[1/10] [x] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (astryx): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (astryx): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened
+  1) [x] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (astryx): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (astryx): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at savedCopy (/home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:79:18)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:92:26
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-astry-c0958-ved-with-no-database-opened-x/error-context.md
+
+
+[2/10] [x] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (astryx): save a copy, restore it in another browser › R17, N23, N24 (astryx): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item
+  2) [x] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (astryx): save a copy, restore it in another browser › R17, N23, N24 (astryx): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at savedCopy (/home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:79:18)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:182:7
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-astry-5523e-ds-and-leaves-the-chip-item-x/error-context.md
+
+
+[3/10] [x] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (astryx): save a copy, restore it in another browser › R15, N23 (astryx): a composition the file cannot be trusted for does not arrive and is named; the rest arrives
+  3) [x] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (astryx): save a copy, restore it in another browser › R15, N23 (astryx): a composition the file cannot be trusted for does not arrive and is named; the rest arrives 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at savedCopy (/home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:79:18)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:253:7
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-astry-bf86a-d-is-named-the-rest-arrives-x/error-context.md
+
+
+[4/10] [x] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (astryx): save a copy, restore it in another browser › N26 (astryx): a copy with no compositions restores unbound; a bound, empty section restores composable
+  4) [x] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (astryx): save a copy, restore it in another browser › N26 (astryx): a copy with no compositions restores unbound; a bound, empty section restores composable 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:280:7
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-astry-47e6e-section-restores-composable-x/error-context.md
+
+
+[5/10] [x] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (shadcn): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (shadcn): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened
+  5) [x] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (shadcn): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (shadcn): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at savedCopy (/home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:79:18)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:92:26
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-shadc-54d97-ved-with-no-database-opened-x/error-context.md
+
+
+[6/10] [x] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (shadcn): save a copy, restore it in another browser › R17, N23, N24 (shadcn): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item
+  6) [x] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (shadcn): save a copy, restore it in another browser › R17, N23, N24 (shadcn): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at savedCopy (/home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:79:18)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:182:7
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-shadc-3be64-ds-and-leaves-the-chip-item-x/error-context.md
+
+
+[7/10] [x] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (shadcn): save a copy, restore it in another browser › R15, N23 (shadcn): a composition the file cannot be trusted for does not arrive and is named; the rest arrives
+  7) [x] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (shadcn): save a copy, restore it in another browser › R15, N23 (shadcn): a composition the file cannot be trusted for does not arrive and is named; the rest arrives 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at savedCopy (/home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:79:18)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:253:7
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-shadc-e0fc0-d-is-named-the-rest-arrives-x/error-context.md
+
+
+[8/10] [x] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (shadcn): save a copy, restore it in another browser › N26 (shadcn): a copy with no compositions restores unbound; a bound, empty section restores composable
+  8) [x] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (shadcn): save a copy, restore it in another browser › N26 (shadcn): a copy with no compositions restores unbound; a bound, empty section restores composable 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:280:7
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-shadc-bc718-section-restores-composable-x/error-context.md
+
+
+[9/10] [x] › e2e/composer-a6-3b.spec.ts:319:3 › A6.3b: a copy carries no approval and nothing it must not › R10, N1: a project with a real approval and planted sentinels; the copy saved through the real dialog carries neither, and restored here it imports no approval
+  9) [x] › e2e/composer-a6-3b.spec.ts:319:3 › A6.3b: a copy carries no approval and nothing it must not › R10, N1: a project with a real approval and planted sentinels; the copy saved through the real dialog carries neither, and restored here it imports no approval 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:375:5
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-a-cop-4b49f-here-it-imports-no-approval-x/error-context.md
+
+
+[10/10] [x] › e2e/composer-a6-3b.spec.ts:395:3 › A6.3b: a copy carries no approval and nothing it must not › N1, negative control: a sentinel planted where the copy does read is found in the file, so the check above can see a leak
+  10) [x] › e2e/composer-a6-3b.spec.ts:395:3 › A6.3b: a copy carries no approval and nothing it must not › N1, negative control: a sentinel planted where the copy does read is found in the file, so the check above can see a leak 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('save-copy-dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('save-copy-dialog')
+
+
+       at a6-3b.ts:51
+
+      49 |   }
+      50 |   const dialog = page.getByTestId("save-copy-dialog");
+    > 51 |   await expect(dialog).toBeVisible();
+         |                        ^
+      52 |   await expect(dialog.getByTestId("save-ready").or(dialog.getByTestId("save-blocked")).or(dialog.getByTestId("save-unavailable")).or(dialog.getByTestId("save-unsettled"))).toBeVisible({ timeout: 30_000 });
+      53 |   return dialog;
+      54 | }
+        at openSave (/home/user/dspack-studio/e2e/a6-3b.ts:51:24)
+        at /home/user/dspack-studio/e2e/composer-a6-3b.spec.ts:404:5
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-A6-3b-a-cop-d60c8--check-above-can-see-a-leak-x/error-context.md
+
+
+  10 failed
+    [x] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (astryx): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (astryx): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened 
+    [x] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (astryx): save a copy, restore it in another browser › R17, N23, N24 (astryx): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item 
+    [x] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (astryx): save a copy, restore it in another browser › R15, N23 (astryx): a composition the file cannot be trusted for does not arrive and is named; the rest arrives 
+    [x] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (astryx): save a copy, restore it in another browser › N26 (astryx): a copy with no compositions restores unbound; a bound, empty section restores composable 
+    [x] › e2e/composer-a6-3b.spec.ts:88:5 › A6.3b (shadcn): save a copy, restore it in another browser › R1, R2, R24, R3, R4, R5, N20, R12, R21 (shadcn): the dialog's counts are the file's; everything arrives in a fresh profile, unapproved, with no database opened 
+    [x] › e2e/composer-a6-3b.spec.ts:179:5 › A6.3b (shadcn): save a copy, restore it in another browser › R17, N23, N24 (shadcn): What arrived opens once; after a reload the chip item and the Compositions line reach it; Dismiss holds and leaves the chip item 
+    [x] › e2e/composer-a6-3b.spec.ts:250:5 › A6.3b (shadcn): save a copy, restore it in another browser › R15, N23 (shadcn): a composition the file cannot be trusted for does not arrive and is named; the rest arrives 
+    [x] › e2e/composer-a6-3b.spec.ts:274:5 › A6.3b (shadcn): save a copy, restore it in another browser › N26 (shadcn): a copy with no compositions restores unbound; a bound, empty section restores composable 
+    [x] › e2e/composer-a6-3b.spec.ts:319:3 › A6.3b: a copy carries no approval and nothing it must not › R10, N1: a project with a real approval and planted sentinels; the copy saved through the real dialog carries neither, and restored here it imports no approval 
+    [x] › e2e/composer-a6-3b.spec.ts:395:3 › A6.3b: a copy carries no approval and nothing it must not › N1, negative control: a sentinel planted where the copy does read is found in the file, so the check above can see a leak 
+exit 1

@@ -1,0 +1,3933 @@
+{
+ "BASE": {
+  "what": "unmutated head",
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M01": {
+  "risk": "L-4/R-1",
+  "what": "the shared stale check never refuses",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 34,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · another tab disca",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · the same for ever",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · another tab disca",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · the same for ever"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · New composition (createComposition)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · Convert a screen (storeConversion)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · New composition (createComposition)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · Convert a screen (storeConversion)"
+    ]
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 18,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance astryx · another tab discards X; this tab makes ",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance astryx · this tab and the stored record name dif",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance shadcn · another tab discards X; this tab makes ",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance shadcn · this tab and the stored record name dif",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · Build's own flow (convert-run.ts): ano",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · Build's own flow (convert-run.ts): ano",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · createDraft (a new draft): after another tab discards X wit",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · editDraft (an edit of another draft): after another tab dis",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · approveVersion (an approval): after another tab discards X ",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · createComposition (New composition): after another tab disc",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · storeConversion (Convert a screen): after another tab disca",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · createDraft (a new draft): after another tab discards X wit",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · editDraft (an edit of another draft): after another tab dis",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · approveVersion (an approval): after another tab discards X ",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · createComposition (New composition): after another tab disc",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · storeConversion (Convert a screen): after another tab disca"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 34,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of ",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of ",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M02": {
+  "risk": "L-4/R-1",
+  "what": "the shared check misses an entry that left the record",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 43,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · another tab disca",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · the same for ever",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · another tab disca",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · the same for ever"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · New composition (createComposition)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · Convert a screen (storeConversion)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · New composition (createComposition)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · Convert a screen (storeConversion)"
+    ]
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 16,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance astryx · another tab discards X; this tab makes ",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance shadcn · another tab discards X; this tab makes ",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · Build's own flow (convert-run.ts): ano",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · Build's own flow (convert-run.ts): ano",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · createDraft (a new draft): after another tab discards X wit",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · editDraft (an edit of another draft): after another tab dis",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · approveVersion (an approval): after another tab discards X ",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · createComposition (New composition): after another tab disc",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · storeConversion (Convert a screen): after another tab disca",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · createDraft (a new draft): after another tab discards X wit",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · editDraft (an edit of another draft): after another tab dis",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · approveVersion (an approval): after another tab discards X ",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · createComposition (New composition): after another tab disc",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · storeConversion (Convert a screen): after another tab disca"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 24,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of ",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of ",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M03": {
+  "risk": "L-4/R-1",
+  "what": "the shared check misses an entry recorded differently",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 61,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance astryx · this tab and the stored record name dif",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance shadcn · this tab and the stored record name dif"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 10,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M04": {
+  "risk": "L-4",
+  "what": "editDraft: check not acted on",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 61,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · another tab disca",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · the same for ever",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · another tab disca",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · the same for ever"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · editDraft (an edit of another draft): after another tab dis",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · editDraft (an edit of another draft): after another tab dis"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → editDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → editDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → editDraft"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M05": {
+  "risk": "L-4",
+  "what": "createDraft: check not acted on",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 47,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · the same for ever",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · the same for ever"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · createDraft (a new draft): after another tab discards X wit",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · createDraft (a new draft): after another tab discards X wit"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createDraft"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M06": {
+  "risk": "L-4",
+  "what": "approveVersion: check not acted on",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 47,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · the same for ever",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · the same for ever"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · approveVersion (an approval): after another tab discards X ",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · approveVersion (an approval): after another tab discards X "
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 10,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of ",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of ",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M07": {
+  "risk": "L-4",
+  "what": "approveVersion: only the approved draft checked, not the others it stores",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 51,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · the same for ever",
+     "L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · the same for ever"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · approveVersion (an approval): after another tab discards X ",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · approveVersion (an approval): after another tab discards X "
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 8,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → approveVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → approveVersion",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R6 a workspace out of date about X acts at each A2UI vers"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M08": {
+  "risk": "L-4",
+  "what": "approveVersion: the approved draft itself not checked",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 41,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of ",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R2 the discard lands inside this workspace's approval of "
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M09": {
+  "risk": "R-1",
+  "what": "New composition: check not acted on",
+  "file": "new-composition.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 34,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · New composition (createComposition)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · New composition (createComposition)"
+    ]
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance astryx · another tab discards X; this tab makes ",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance astryx · this tab and the stored record name dif",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance shadcn · another tab discards X; this tab makes ",
+     "R-1 · New composition from a stale workspace does not store a block-made draft without its provenance shadcn · this tab and the stored record name dif",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · createComposition (New composition): after another tab disc",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · createComposition (New composition): after another tab disc"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createComposition",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → createComposition",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → createComposition"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M10": {
+  "risk": "R-1",
+  "what": "Convert a screen: check not acted on",
+  "file": "conversion.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 36,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · Convert a screen (storeConversion)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · Convert a screen (storeConversion)"
+    ]
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · Build's own flow (convert-run.ts): ano",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · Build's own flow (convert-run.ts): ano",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · storeConversion (Convert a screen): after another tab disca",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · storeConversion (Convert a screen): after another tab disca"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M11": {
+  "risk": "R-1",
+  "what": "New composition: check moved before its await",
+  "file": "new-composition.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 37,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · New composition (createComposition)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · New composition (createComposition)"
+    ]
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M12": {
+  "risk": "R-1",
+  "what": "Convert a screen: check moved before its await",
+  "file": "conversion.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 35,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · Convert a screen (storeConversion)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · Convert a screen (storeConversion)"
+    ]
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M13": {
+  "risk": "R-1",
+  "what": "Convert a screen: check moved after the conversions write",
+  "file": "conversion.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 52,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written astryx · Convert a screen (storeConversion)",
+     "R-1 · another tab's discard lands during the writer's own await: still refused, nothing written shadcn · Convert a screen (storeConversion)"
+    ]
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance astryx · Build's own flow (convert-run.ts): ano",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · another tab discards X; this tab store",
+     "R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance shadcn · Build's own flow (convert-run.ts): ano"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · astryx · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace the stored record names a different block for X → storeConversion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → storeConversion"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M14": {
+  "risk": "F-1",
+  "what": "writers start from the stored list only (held entries dropped)",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 52,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 10,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) astryx · S1: another tab discards X; this tab then promotes an",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) astryx · S2: another tab discards X; this tab then discards a ",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) astryx · S2, an ordinary draft: another tab discards X; this t",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) astryx · both directions at once: entries another tab added ar",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) shadcn · S1: another tab discards X; this tab then promotes an",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) shadcn · S2: another tab discards X; this tab then discards a ",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) shadcn · S2, an ordinary draft: another tab discards X; this t",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) shadcn · both directions at once: entries another tab added ar",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · fault injection: the",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · fault injection: the"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · discardDraftVersion (a discard of another block-made draft)",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) astryx · promoteBlockDraft (a promotion): after another tab discards",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · discardDraftVersion (a discard of another block-made draft)",
+     "every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) shadcn · promoteBlockDraft (a promotion): after another tab discards"
+    ]
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 12,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → discardDraftVersion",
+     "P · astryx · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → promoteBlockDraft",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → discardDraftVersi",
+     "P · astryx · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → promoteBlockDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → discardDraftVersion",
+     "P · shadcn · every drafts writer, from an out-of-date workspace another workspace discarded X with its entry → promoteBlockDraft",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → discardDraftVersi",
+     "P · shadcn · every drafts writer, from an out-of-date workspace X's entry alone left the stored record (its draft is still stored) → promoteBlockDraft",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R3 the write-back of a held entry fails: nothing is disca",
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R4 a chain: stale promote, then edit, then approve X in t",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R3 the write-back of a held entry fails: nothing is disca",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R4 a chain: stale promote, then edit, then approve X in t"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 10,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S1 this tab then promotes another block",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S2 this tab then discards a different block-made draft",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M15": {
+  "risk": "F-1",
+  "what": "reconciliation drops entries the record added",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 60,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) astryx · both directions at once: entries another tab added ar",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) shadcn · both directions at once: entries another tab added ar",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · the promotion's own ",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · the promotion's own "
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 3,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely control: a library loaded while the record was u",
+     "N18 · promote does not replace a record it could not read keeps what another tab promoted since this library loaded",
+     "N18 · discard does not replace a record it could not read keeps what another tab promoted since this library loaded"
+    ]
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "Q · astryx · the legitimate workflows are kept a workspace that only missed another workspace's added entry → discardDraftVersion: done, and that entr",
+     "Q · astryx · the legitimate workflows are kept a workspace that only missed another workspace's added entry → promoteBlockDraft: done, and that entry ",
+     "Q · shadcn · the legitimate workflows are kept a workspace that only missed another workspace's added entry → discardDraftVersion: done, and that entr",
+     "Q · shadcn · the legitimate workflows are kept a workspace that only missed another workspace's added entry → promoteBlockDraft: done, and that entry "
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 8,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B6 · astryx · entries another tab added since this view loaded are kept by this tab's promote and by this tab's discard",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B6 · shadcn · entries another tab added since this view loaded are kept by this tab's promote and by this tab's discard",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M16": {
+  "risk": "F-1",
+  "what": "conflicts never detected",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 50,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · this tab and the sto",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · this tab and the sto"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "approval waits until every block action is resolved if the block it came from cannot be found, approval stays blocked"
+    ]
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "T · astryx · F-5 and the conflict state conflict: the gate holds exactly that composition, with reload guidance, here and nowhere else; a reload decid",
+     "T · shadcn · F-5 and the conflict state conflict: the gate holds exactly that composition, with reload guidance, here and nowhere else; a reload decid"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M17": {
+  "risk": "F-1",
+  "what": "the gate ignores a conflict",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 47,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "approval waits until every block action is resolved if the block it came from cannot be found, approval stays blocked"
+    ]
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "T · astryx · F-5 and the conflict state conflict: the gate holds exactly that composition, with reload guidance, here and nowhere else; a reload decid",
+     "T · shadcn · F-5 and the conflict state conflict: the gate holds exactly that composition, with reload guidance, here and nowhere else; a reload decid"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M18": {
+  "risk": "F-1",
+  "what": "writers do not refuse on a conflict",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 37,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · this tab and the sto",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · this tab and the sto"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M19": {
+  "risk": "F-1",
+  "what": "discard: no write-back of held entries",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 34,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) astryx · S2, an ordinary draft: another tab discards X; this t",
+     "F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) shadcn · S2, an ordinary draft: another tab discards X; this t",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · fault injection: the",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · fault injection: the"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R3 the write-back of a held entry fails: nothing is disca",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R3 the write-back of a held entry fails: nothing is disca"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M20": {
+  "risk": "F-1",
+  "what": "discard: a failed write-back is ignored",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 38,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · fault injection: the",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · fault injection: the"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R3 the write-back of a held entry fails: nothing is disca",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R3 the write-back of a held entry fails: nothing is disca"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M21": {
+  "risk": "F-1 (C8)",
+  "what": "discard: provenance removed while a definition is stored",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 39,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · discard keeps the en",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · discard keeps the en"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R5 another workspace finalized X (resolved) while this on",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R5 another workspace finalized X (resolved) while this on"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M22": {
+  "risk": "D7 (NC11)",
+  "what": "discard: provenance removed although the draft removal was not stored",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 37,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M23": {
+  "risk": "NC11+C8",
+  "what": "both discard guards removed",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 35,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · discard keeps the en",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · discard keeps the en"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "N18+ · no partial mutation, and what a session without device storage keeps a discard whose draft removal cannot be stored keeps the provenance: after"
+    ]
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "R · astryx · sequences that try to store a block-made draft without its entry and approve it R5 another workspace finalized X (resolved) while this on",
+     "R · shadcn · sequences that try to store a block-made draft without its entry and approve it R5 another workspace finalized X (resolved) while this on"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 8,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B4 · astryx · a draft-removal failure does not remove provenance the entry stays while the draft is still stored",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B4 · shadcn · a draft-removal failure does not remove provenance the entry stays while the draft is still stored",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M24": {
+  "risk": "F-1",
+  "what": "promote: a stored composition's differing entry is overwritten",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 34,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored astryx · the promotion's own ",
+     "F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored shadcn · the promotion's own "
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M25": {
+  "risk": "F-5",
+  "what": "only a present store refuses a failed provenance write",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 33,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-5 · persistent storage that becomes inaccessible is not session-only storage astryx · a persistent workspace whose adapter is gone at the promotion:",
+     "F-5 · persistent storage that becomes inaccessible is not session-only storage shadcn · a persistent workspace whose adapter is gone at the promotion:"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "T · astryx · F-5 and the conflict state F-5: a library read from device storage whose storage is gone makes no promotion; nothing later exposes one",
+     "T · shadcn · F-5 and the conflict state F-5: a library read from device storage whose storage is gone makes no promotion; nothing later exposes one"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M26": {
+  "risk": "L-5",
+  "what": "the send gate takes any packaged origin for packaged",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 37,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version the Sample, record unreadable: a version adop"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "S · the gate before connected Send (L-5), with the real adoption function unknown state: a packaged version passes; an adopted version, a device versi"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M27": {
+  "risk": "L-5",
+  "what": "the send gate does not compare content",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 40,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version the Sample, record unreadable: a version adop"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "S · the gate before connected Send (L-5), with the real adoption function unknown state: a packaged version passes; an adopted version, a device versi"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M28": {
+  "risk": "M8",
+  "what": "originOf: the own-project rule removed",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 38,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 2,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "M8 · an own project's versions are this device's whatever its origin map says (focused regression) astryx · record unreadable: with the origin map for",
+     "M8 · an own project's versions are this device's whatever its origin map says (focused regression) shadcn · record unreadable: with the origin map for"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M29": {
+  "risk": "D6",
+  "what": "unknown state fails open in the gate",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 36,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 4,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-6 · the refusals say what happened once, plainly an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'",
+     "F-2 (L-5) · what may leave this device: missing origin information is not evidence of a packaged version the Sample, record unreadable: a version adop",
+     "M8 · an own project's versions are this device's whatever its origin map says (focused regression) astryx · record unreadable: with the origin map for",
+     "M8 · an own project's versions are this device's whatever its origin map says (focused regression) shadcn · record unreadable: with the origin map for"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 53,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval invalid JSON: every composition is blocked, nothing is written",
+     "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval unknown record fields (as a newer build would write): every composi",
+     "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval truncated record: every composition is blocked, nothing is written",
+     "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval incompatible envelope (version 2): every composition is blocked, no",
+     "N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is ",
+     "N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval invalid JSON: every composition is blocked, nothing is written",
+     "N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval unknown record fields (as a newer build would write): every compositi",
+     "N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval truncated record: every composition is blocked, nothing is written",
+     "N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval incompatible envelope (version 2): every composition is blocked, noth",
+     "N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is bl",
+     "N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval invalid JSON: every composition is blocked, nothing is written",
+     "N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval unknown record fields (as a newer build would write): every composi",
+     "N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval truncated record: every composition is blocked, nothing is written",
+     "N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval incompatible envelope (version 2): every composition is blocked, no",
+     "N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is ",
+     "N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval invalid JSON: every composition is blocked, nothing is written",
+     "N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval unknown record fields (as a newer build would write): every compositi",
+     "N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval truncated record: every composition is blocked, nothing is written",
+     "N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval incompatible envelope (version 2): every composition is blocked, noth",
+     "N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval storage access unavailable (its read throws): every composition is bl",
+     "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery invalid JSON: nothing in the project is offered to agents, approved versio",
+     "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery unknown record fields (as a newer build would write): nothing in the proje",
+     "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery truncated record: nothing in the project is offered to agents, approved ve",
+     "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in the project is offered to ag",
+     "N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery storage access unavailable (its read throws): nothing in the project is of",
+     "N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery invalid JSON: nothing in the project is offered to agents, approved versions",
+     "N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery unknown record fields (as a newer build would write): nothing in the project",
+     "N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery truncated record: nothing in the project is offered to agents, approved vers",
+     "N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in the project is offered to agen",
+     "N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery storage access unavailable (its read throws): nothing in the project is offe",
+     "N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery invalid JSON: nothing in the project is offered to agents, approved versio",
+     "N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery unknown record fields (as a newer build would write): nothing in the proje",
+     "N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery truncated record: nothing in the project is offered to agents, approved ve",
+     "N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in the project is offered to ag",
+     "N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery storage access unavailable (its read throws): nothing in the project is of",
+     "N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery invalid JSON: nothing in the project is offered to agents, approved versions",
+     "N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery unknown record fields (as a newer build would write): nothing in the project",
+     "N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery truncated record: nothing in the project is offered to agents, approved vers",
+     "N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery incompatible envelope (version 2): nothing in the project is offered to agen",
+     "N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery storage access unavailable (its read throws): nothing in the project is offe",
+     "the Sample's own promotions record unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaff",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, invalid JSON after the library loaded: a",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, unknown record fields (as a newer build ",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, truncated record after the library loade",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, incompatible envelope (version 2) after ",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely astryx, storage access unavailable (its read thr",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, invalid JSON after the library loaded: a",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, unknown record fields (as a newer build ",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, truncated record after the library loade",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, incompatible envelope (version 2) after ",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely shadcn, storage access unavailable (its read thr",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely the record changes during an approval, after its",
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely control: a library loaded while the record was u"
+    ]
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 11,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "Q · astryx · the legitimate workflows are kept record unreadable (invalid JSON): an edit, a new composition and a conversion are stored as before; app",
+     "Q · astryx · the legitimate workflows are kept record unreadable (unknown record fields): an edit, a new composition and a conversion are stored as be",
+     "Q · astryx · the legitimate workflows are kept record unreadable (truncated record): an edit, a new composition and a conversion are stored as before;",
+     "Q · astryx · the legitimate workflows are kept record unreadable (incompatible envelope): an edit, a new composition and a conversion are stored as be",
+     "Q · astryx · the legitimate workflows are kept record unreadable (storage read unavailable): an edit, a new composition and a conversion are stored as",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (invalid JSON): an edit, a new composition and a conversion are stored as before; app",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (unknown record fields): an edit, a new composition and a conversion are stored as be",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (truncated record): an edit, a new composition and a conversion are stored as before;",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (incompatible envelope): an edit, a new composition and a conversion are stored as be",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (storage read unavailable): an edit, a new composition and a conversion are stored as",
+     "S · the gate before connected Send (L-5), with the real adoption function unknown state: a packaged version passes; an adopted version, a device versi"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M30": {
+  "risk": "D6",
+  "what": "approveVersion: the late gate removed",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 36,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-6 · the refusals say what happened once, plainly an approval refused at its late gate does not say 'nothing was approved' after 'Not approved'"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely the record changes during an approval, after its"
+    ]
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M31": {
+  "risk": "D7",
+  "what": "writers treat an unreadable record as readable",
+  "file": "authoring.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 37,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-6 · the refusals say what happened once, plainly a promotion refused over an unreadable record: one reason, one consequence"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 9,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "N18 · promote does not replace a record it could not read invalid JSON: the promotion is refused, the record and the drafts are byte for byte as they ",
+     "N18 · promote does not replace a record it could not read unknown record fields (as a newer build would write): the promotion is refused, the record a",
+     "N18 · promote does not replace a record it could not read truncated record: the promotion is refused, the record and the drafts are byte for byte as t",
+     "N18 · promote does not replace a record it could not read storage access unavailable (its read throws): the promotion is refused, the record and the d",
+     "N18 · discard does not replace a record it could not read invalid JSON after the library loaded: the draft is discarded, the record is byte for byte a",
+     "N18 · discard does not replace a record it could not read unknown record fields (as a newer build would write) after the library loaded: the draft is ",
+     "N18 · discard does not replace a record it could not read truncated record after the library loaded: the draft is discarded, the record is byte for by",
+     "N18 · discard does not replace a record it could not read incompatible envelope (version 2) after the library loaded: the draft is discarded, the reco",
+     "N18 · discard does not replace a record it could not read storage access unavailable (its read throws) after the library loaded: the draft is discarde"
+    ]
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 8,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "Q · astryx · the legitimate workflows are kept record unreadable (invalid JSON): an edit, a new composition and a conversion are stored as before; app",
+     "Q · astryx · the legitimate workflows are kept record unreadable (unknown record fields): an edit, a new composition and a conversion are stored as be",
+     "Q · astryx · the legitimate workflows are kept record unreadable (truncated record): an edit, a new composition and a conversion are stored as before;",
+     "Q · astryx · the legitimate workflows are kept record unreadable (storage read unavailable): an edit, a new composition and a conversion are stored as",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (invalid JSON): an edit, a new composition and a conversion are stored as before; app",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (unknown record fields): an edit, a new composition and a conversion are stored as be",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (truncated record): an edit, a new composition and a conversion are stored as before;",
+     "Q · shadcn · the legitimate workflows are kept record unreadable (storage read unavailable): an edit, a new composition and a conversion are stored as"
+    ]
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 42,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B1 · astryx · promote over an unreadable record invalid JSON, damaged before load",
+     "B1 · astryx · promote over an unreadable record invalid JSON, damaged after load (stale view)",
+     "B1 · astryx · promote over an unreadable record unknown record fields, damaged before load",
+     "B1 · astryx · promote over an unreadable record unknown record fields, damaged after load (stale view)",
+     "B1 · astryx · promote over an unreadable record truncated record, damaged before load",
+     "B1 · astryx · promote over an unreadable record truncated record, damaged after load (stale view)",
+     "B1 · astryx · promote over an unreadable record storage read unavailable, damaged before load",
+     "B1 · astryx · promote over an unreadable record storage read unavailable, damaged after load (stale view)",
+     "B2 · astryx · discard over an unreadable record invalid JSON, damaged before load",
+     "B2 · astryx · discard over an unreadable record invalid JSON, damaged after load (stale view)",
+     "B2 · astryx · discard over an unreadable record unknown record fields, damaged before load",
+     "B2 · astryx · discard over an unreadable record unknown record fields, damaged after load (stale view)",
+     "B2 · astryx · discard over an unreadable record truncated record, damaged before load",
+     "B2 · astryx · discard over an unreadable record truncated record, damaged after load (stale view)",
+     "B2 · astryx · discard over an unreadable record incompatible envelope, damaged before load",
+     "B2 · astryx · discard over an unreadable record incompatible envelope, damaged after load (stale view)",
+     "B2 · astryx · discard over an unreadable record storage read unavailable, damaged before load",
+     "B2 · astryx · discard over an unreadable record storage read unavailable, damaged after load (stale view)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B1 · shadcn · promote over an unreadable record invalid JSON, damaged before load",
+     "B1 · shadcn · promote over an unreadable record invalid JSON, damaged after load (stale view)",
+     "B1 · shadcn · promote over an unreadable record unknown record fields, damaged before load",
+     "B1 · shadcn · promote over an unreadable record unknown record fields, damaged after load (stale view)",
+     "B1 · shadcn · promote over an unreadable record truncated record, damaged before load",
+     "B1 · shadcn · promote over an unreadable record truncated record, damaged after load (stale view)",
+     "B1 · shadcn · promote over an unreadable record storage read unavailable, damaged before load",
+     "B1 · shadcn · promote over an unreadable record storage read unavailable, damaged after load (stale view)",
+     "B2 · shadcn · discard over an unreadable record invalid JSON, damaged before load",
+     "B2 · shadcn · discard over an unreadable record invalid JSON, damaged after load (stale view)",
+     "B2 · shadcn · discard over an unreadable record unknown record fields, damaged before load",
+     "B2 · shadcn · discard over an unreadable record unknown record fields, damaged after load (stale view)",
+     "B2 · shadcn · discard over an unreadable record truncated record, damaged before load",
+     "B2 · shadcn · discard over an unreadable record truncated record, damaged after load (stale view)",
+     "B2 · shadcn · discard over an unreadable record incompatible envelope, damaged before load",
+     "B2 · shadcn · discard over an unreadable record incompatible envelope, damaged after load (stale view)",
+     "B2 · shadcn · discard over an unreadable record storage read unavailable, damaged before load",
+     "B2 · shadcn · discard over an unreadable record storage read unavailable, damaged after load (stale view)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M32": {
+  "risk": "F-6",
+  "what": "Agents: the block hint follows the unknown-state reason again",
+  "file": "project-agents.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 37,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 1,
+    "suiteError": "",
+    "kinds": [
+     "assertion"
+    ],
+    "names": [
+     "F-6 · the refusals say what happened once, plainly Agents: the unknown-state reason is not followed by the block hint; a block's own items still are"
+    ]
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ },
+ "M33": {
+  "risk": "F-1",
+  "what": "samePromotion ignores the Build source",
+  "file": "runtime.ts",
+  "applied": true,
+  "restored": true,
+  "seconds": 36,
+  "result": {
+   "a6-3a-corrections": {
+    "total": 38,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-promotion-safety": {
+    "total": 98,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1-await": {
+    "total": 4,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "a6-3a-r1": {
+    "total": 35,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion-corrections": {
+    "total": 25,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "conversion": {
+    "total": 37,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "new-composition": {
+    "total": 19,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "project-agents": {
+    "total": 23,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "promotion": {
+    "total": 7,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-accept-writers": {
+    "total": 116,
+    "failed": 0,
+    "suiteError": "",
+    "kinds": [],
+    "names": []
+   },
+   "zz-review-b-writers": {
+    "total": 68,
+    "failed": 6,
+    "suiteError": "",
+    "kinds": [
+     "assertion",
+     "thrown"
+    ],
+    "names": [
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · astryx · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · astryx · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read promote: becomes unavailable (reads throw from now on)",
+     "B7 · shadcn · the record changes between the writer's read and writeRecord()'s read discard: becomes unavailable (reads throw from now on)",
+     "B8 · shadcn · a valid entry disappears (another tab's discard) while this tab still holds it S3 this tab then edits the draft it still holds"
+    ]
+   }
+  }
+ }
+}

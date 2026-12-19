@@ -1,0 +1,88 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/592674766503/scratchpad/mut/apps/composer
+
+stderr | experimental/workspace/zz-review-c-enforcement.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > control: with a readable record the existing rules decide 703ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > invalid JSON (same context, no reload) 641ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > invalid JSON (reloaded) 789ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > unknown record fields (same context, no reload) 672ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > unknown record fields (reloaded) 784ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > truncated record (same context, no reload) 696ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > truncated record (reloaded) 793ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > incompatible envelope (same context, no reload) 666ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > incompatible envelope (reloaded) 758ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > storage read unavailable (same context, no reload) 607ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 0.9.1 · agents and approved versions > storage read unavailable (reloaded) 706ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > control: with a readable record the existing rules decide 623ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > invalid JSON (same context, no reload) 727ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > invalid JSON (reloaded) 829ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > unknown record fields (same context, no reload) 612ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > unknown record fields (reloaded) 749ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > truncated record (same context, no reload) 652ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > truncated record (reloaded) 747ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > incompatible envelope (same context, no reload) 637ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > incompatible envelope (reloaded) 821ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > storage read unavailable (same context, no reload) 620ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · astryx · A2UI 1.0 · agents and approved versions > storage read unavailable (reloaded) 804ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > control: with a readable record the existing rules decide 703ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > invalid JSON (same context, no reload) 759ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > invalid JSON (reloaded) 986ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > unknown record fields (same context, no reload) 778ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > unknown record fields (reloaded) 893ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > truncated record (same context, no reload) 731ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > truncated record (reloaded) 934ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > incompatible envelope (same context, no reload) 715ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > incompatible envelope (reloaded) 1015ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > storage read unavailable (same context, no reload) 791ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 0.9.1 · agents and approved versions > storage read unavailable (reloaded) 912ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > control: with a readable record the existing rules decide 782ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > invalid JSON (same context, no reload) 763ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > invalid JSON (reloaded) 914ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > unknown record fields (same context, no reload) 922ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > unknown record fields (reloaded) 982ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > truncated record (same context, no reload) 760ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > truncated record (reloaded) 880ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > incompatible envelope (same context, no reload) 769ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > incompatible envelope (reloaded) 1062ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > storage read unavailable (same context, no reload) 889ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > C · shadcn · A2UI 1.0 · agents and approved versions > storage read unavailable (reloaded) 984ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D1 astryx 0.9.1 · draft approval: the record becomes unreadable at the versions read (between the gate and the late check) 153ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D2 astryx 0.9.1 · draft approval: the record becomes unreadable at the versions WRITE (after the late check, same task) 158ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 astryx 0.9.1 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded) 953ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 astryx 0.9.1 · discovery: the record becomes unreadable after the first version was judged 581ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 astryx 0.9.1 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation) 648ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 astryx 0.9.1 · resolution: the record becomes unreadable after authorization, before the governed host renders 633ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 astryx 0.9.1 · the simulated agent: the record becomes unreadable between its discovery and its use 658ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D8 astryx 0.9.1 · a library loaded while the record was unreadable follows the existing rules once it reads, without a reload 333ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D1 astryx 1.0 · draft approval: the record becomes unreadable at the versions read (between the gate and the late check) 178ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D2 astryx 1.0 · draft approval: the record becomes unreadable at the versions WRITE (after the late check, same task) 158ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 astryx 1.0 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded) 976ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 astryx 1.0 · discovery: the record becomes unreadable after the first version was judged 606ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 astryx 1.0 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation) 685ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 astryx 1.0 · resolution: the record becomes unreadable after authorization, before the governed host renders 877ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 astryx 1.0 · the simulated agent: the record becomes unreadable between its discovery and its use 721ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D8 astryx 1.0 · a library loaded while the record was unreadable follows the existing rules once it reads, without a reload 336ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D1 shadcn 0.9.1 · draft approval: the record becomes unreadable at the versions read (between the gate and the late check) 193ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D2 shadcn 0.9.1 · draft approval: the record becomes unreadable at the versions WRITE (after the late check, same task) 194ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 shadcn 0.9.1 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded) 1082ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 shadcn 0.9.1 · discovery: the record becomes unreadable after the first version was judged 702ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 shadcn 0.9.1 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation) 817ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 shadcn 0.9.1 · resolution: the record becomes unreadable after authorization, before the governed host renders 809ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 shadcn 0.9.1 · the simulated agent: the record becomes unreadable between its discovery and its use 684ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D8 shadcn 0.9.1 · a library loaded while the record was unreadable follows the existing rules once it reads, without a reload 354ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D1 shadcn 1.0 · draft approval: the record becomes unreadable at the versions read (between the gate and the late check) 174ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D2 shadcn 1.0 · draft approval: the record becomes unreadable at the versions WRITE (after the late check, same task) 187ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D3 shadcn 1.0 · draft approval: the record becomes unreadable at the authority update (after finalization, before the A2UI approval is recorded) 1074ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D4 shadcn 1.0 · discovery: the record becomes unreadable after the first version was judged 699ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D5 shadcn 1.0 · reference authorization: the record becomes unreadable right after the gate read it (during the rest of the eligibility evaluation) 816ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D6 shadcn 1.0 · resolution: the record becomes unreadable after authorization, before the governed host renders 737ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D7 shadcn 1.0 · the simulated agent: the record becomes unreadable between its discovery and its use 764ms
+ ✓ experimental/workspace/zz-review-c-enforcement.test.ts > D · freshness inside one operation (astryx and shadcn, A2UI 0.9.1 and 1.0) > D8 shadcn 1.0 · a library loaded while the record was unreadable follows the existing rules once it reads, without a reload 340ms
+
+ Test Files  1 passed (1)
+      Tests  76 passed (76)
+   Start at  03:02:18
+   Duration  58.48s (transform 1.30s, setup 0ms, collect 2.49s, tests 55.60s, environment 0ms, prepare 116ms)
+

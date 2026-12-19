@@ -1,0 +1,41 @@
+# A6.3b isolation, reconfirmed at the documentation-complete head 087c4b736a066007af4b543e52aa5ebcdcb14cea, 2026-12-18T16:32:08Z
+
+## What changed outside docs/ since the head the artifacts were built at (2ac4a5a)
+M	apps/composer/experimental/portability/a6-2-isolation.test.ts
+(a test file only: nothing that enters an artifact; the artifacts built at 2ac4a5a are this head's)
+
+## The marker scan, its control read at 087c4b7 and main, against the artifacts kept from build-both.sh
+control: the markers in the source of 9 files, at 087c4b736a066007af4b543e52aa5ebcdcb14cea and at e2ecfde444dac1baed658836c1b78b8d59c0d600
+  head / not in main: "This project cannot be saved yet"
+  head / not in main: "This file will have no compositions at all, not only the one above. It is what Export gave before."
+  head / not in main: "This project changed in another tab. This is the copy as it is now."
+  head / not in main: "-screens-and-journeys"
+  head / not in main: "Before an agent can use them"
+  head / not in main: "Nothing is approved on this device yet. A copy never carries approval: run the checks here and approve each version you want agents to use."
+  head / not in main: "This browser cannot keep restores in different tabs apart"
+  head / not in main: "did not finish. Everything in the file was copied to this browser, but the project was not added to your list."
+  head / not in main: "was added to your projects, but this browser’s storage for Composer was cleared while it was being restored, so the project is empty."
+  head / not in main: "composer.experimental.restore."
+  head / not in main: "Restored copy"
+  head / not in main: "save-copy-dialog"
+  head / not in main: "save-blocked-alert"
+  head / not in main: "what-arrived"
+  head / not in main: "restore-rows"
+  head / not in main: "restore-line"
+head-default: 30 files; files carrying a marker: 0; markers seen: 0 of 16
+base-default: 30 files; files carrying a marker: 0; markers seen: 0 of 16
+base-experimental: 59 files; files carrying a marker: 0; markers seen: 0 of 16
+base-local: 59 files; files carrying a marker: 0; markers seen: 0 of 16
+head-experimental: 58 files; files carrying a marker: 5 [_next/static/chunks/113.d1d287d1f9613500.js (2), _next/static/chunks/271.97c1e2a73007b72a.js (9), _next/static/chunks/337.ff2f9d2534bf3724.js (2), _next/static/chunks/547.d618aa1619baafd8.js (3), _next/static/chunks/855.407773679dfc784a.js (1)]; markers seen: 16 of 16
+head-local: 58 files; files carrying a marker: 5 [_next/static/chunks/113.d1d287d1f9613500.js (2), _next/static/chunks/271.97c1e2a73007b72a.js (9), _next/static/chunks/547.d618aa1619baafd8.js (3), _next/static/chunks/855.407773679dfc784a.js (1), _next/static/chunks/972.6c75f720b7e68bd9.js (2)]; markers seen: 16 of 16
+ok
+exit 0
+
+## The default artifact compared again (A6.2's script, unchanged)
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']; candidate ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+differences not explained by these per-build values: 0
+
+## CI at this head (run 50326313562, ci/summary.txt), from its own builds
+check-default-artifact: 30 files clean of 134 markers
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

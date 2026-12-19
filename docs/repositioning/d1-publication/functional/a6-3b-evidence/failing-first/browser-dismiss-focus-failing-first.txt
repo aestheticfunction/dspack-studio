@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] [x] › e2e/composer-a6-3b-a11y.spec.ts:188:3 › A6.3b: keyboard, names, roles and narrow screens › R27, N28 at 320 px: Restore a copy by keyboard; What arrived opens at its top with focus on its title; Escape returns focus to the chip; a refused file is an alert whose Dismiss returns focus
+  1) [x] › e2e/composer-a6-3b-a11y.spec.ts:188:3 › A6.3b: keyboard, names, roles and narrow screens › R27, N28 at 320 px: Restore a copy by keyboard; What arrived opens at its top with focus on its title; Escape returns focus to the chip; a refused file is an alert whose Dismiss returns focus 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('import-project')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('import-project')
+        14 × locator resolved to <button class="sh-btn" data-testid="import-project">Restore a copy…</button>
+           - unexpected value "inactive"
+
+
+      207 |     await page.keyboard.press("Enter");
+      208 |     await expect(error).toHaveCount(0);
+    > 209 |     await expect(page.getByTestId("import-project")).toBeFocused();
+          |                                                      ^
+      210 |     // Then the copy.
+      211 |     const chooser = await chooserByEnter(page);
+      212 |     await chooser.setFiles(asUpload("Pilot copy", text));
+        at /home/user/dspack-studio/e2e/composer-a6-3b-a11y.spec.ts:209:54
+
+    Error Context: ../../../tmp/claude-0/s/011906504873/scratchpad/pw/results/composer-a6-3b-a11y-A6-3b--6cbd9-whose-Dismiss-returns-focus-x/error-context.md
+
+
+  1 failed
+    [x] › e2e/composer-a6-3b-a11y.spec.ts:188:3 › A6.3b: keyboard, names, roles and narrow screens › R27, N28 at 320 px: Restore a copy by keyboard; What arrived opens at its top with focus on its title; Escape returns focus to the chip; a refused file is an alert whose Dismiss returns focus 

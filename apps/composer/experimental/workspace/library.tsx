@@ -87,6 +87,7 @@ import { emptyHistory, plan, record, restoreTracked, settle, type History } from
 import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, optionalNote, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
 import { FromBlockEmpty, NewCompositionDialog } from "./new-composition-form";
+import { RestoreLine, RESTORE_LINE_CSS } from "./restore-line";
 import { CompositionGallery } from "./gallery-view";
 import { promotionIssues, repeatElement, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
@@ -3183,7 +3184,7 @@ export function LibraryWorkspace({
             {!isSample ? (
               <Section title="Where this approval goes">
                 <p className="cl-text" data-testid="project-approval-note">
-                  Nowhere. Approving here records a person&rsquo;s decision in this browser, for this project. Nothing sends it to a server or an agent, and the project&rsquo;s export does not include compositions or approvals.
+                  Nowhere. Approving here records a person&rsquo;s decision in this browser, for this project. Nothing sends it to a server or an agent, and a saved copy of the project includes its compositions without their approvals.
                 </p>
               </Section>
             ) : (
@@ -3930,9 +3931,23 @@ export function LibraryWorkspace({
           }
           scopeNote={
             isSample ? undefined : (
-              <p className="cg-scope" data-testid="project-scope-note">
-                Kept in this browser, for this project only. The project’s Export does not include compositions or their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
-              </p>
+              <>
+                {/* A6.3b (A6.3-D11): a restored project's line; its count of approved versions is this device's authority's, now. */}
+                {context.kind === "project" && (
+                  <>
+                    <style>{RESTORE_LINE_CSS}</style>
+                    <RestoreLine
+                      projectId={context.id}
+                      label={binding.label}
+                      approvedOf={(ids) => (approvalsUnread ? null : ids.filter((id) => ready.loaded.library.entries.find((e) => e.id === id)?.versions.some((v) => v.status === "approved" && !isWithdrawn(v) && protocolsOf(v).length > 0)).length)}
+                      onDismissed={() => setTimeout(() => galleryHeading.current?.focus(), 0)}
+                    />
+                  </>
+                )}
+                <p className="cg-scope" data-testid="project-scope-note">
+                  Kept in this browser, for this project only. Save a copy… in the project menu includes compositions, without their approvals. They are checked and drawn with {binding.label} as packaged: vocabulary changes made in Catalog or Governance do not apply to them.
+                </p>
+              </>
             )
           }
           empty={

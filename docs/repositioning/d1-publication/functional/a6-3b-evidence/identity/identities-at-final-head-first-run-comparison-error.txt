@@ -1,0 +1,74 @@
+checked (UTC): 2026-12-18T16:31:38Z
+this branch head: 087c4b736a066007af4b543e52aa5ebcdcb14cea (claude/eloquent-einstein-lctngn)
+origin/main: e2ecfde444dac1baed658836c1b78b8d59c0d600
+main parents: fbe5a5ec873183c512ba8c423c8b03e8059b4cda 217464fbe490de75ed7ab6cfd1558a935cb74cf7
+main tree: 89ed0aa495375edfc50e6c946a2c6b176c3b9235  accepted head 217464f tree: 89ed0aa495375edfc50e6c946a2c6b176c3b9235
+closure branch claude/loving-albattani-nqim54: b534210db78972f54580ddabf235f5a27c6fc9d2
+  e2ecfde ancestor of HEAD
+  09ea49e ancestor of HEAD
+  b534210 ancestor of HEAD
+  217464f ancestor of HEAD
+  64587c7 ancestor of HEAD
+  7f8ff99 ancestor of HEAD
+final A6.3a review 3637a97: branch head 3637a973d220a2ff79a124b110dadf13c613b97c
+  a6-3a-corrections-review tree at 3637a97: 52fec488c8a93a2a87520fa356fdffdd61b5f51b  at HEAD: 52fec488c8a93a2a87520fa356fdffdd61b5f51b
+first A6.3a review 7b080a2: branch head 7b080a284d01dc01ef00dfd345e9cb133afa0cd6
+  a6-3a-review tree at 7b080a2: b8d710f9e9ae8dd1f00933698f942da75d491f0d  at HEAD: b8d710f9e9ae8dd1f00933698f942da75d491f0d
+A6.3 architecture checkpoint 64587c7 (claude/zen-cerf-guson4 head: 64587c753c14517580e3478bdc2bdd8a2da043a1)
+  A6.3-ARCHITECTURE.md at 64587c7: 5f7d0eae804d4970c2a124c7e45e39b21611edba at HEAD: 5f7d0eae804d4970c2a124c7e45e39b21611edba
+  a6-3-architecture-evidence at 64587c7: 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb at HEAD: 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb
+  A6.2.md at 64587c7: d20f3158af4305c408efd45b827af7fd8fae0e69 at HEAD: d20f3158af4305c408efd45b827af7fd8fae0e69
+  a6-2-evidence at 64587c7: 094d71c4146fb22313f2a5da6ca2663d74ecc23f at HEAD: 094d71c4146fb22313f2a5da6ca2663d74ecc23f
+  A6.2-ARCHITECTURE.md at 64587c7: 1d566b74258846feff19c597322845fcee6fb2d6 at HEAD: 1d566b74258846feff19c597322845fcee6fb2d6
+  A6-ARCHITECTURE.md at 64587c7: 028c15be2a45375c5e37c591ce94935d063d7c2e at HEAD: 028c15be2a45375c5e37c591ce94935d063d7c2e
+A6.3a.md at b534210: df0463b7bfd8334bdb00106f5f774d58b0955ffb at HEAD: df0463b7bfd8334bdb00106f5f774d58b0955ffb
+a6-3a-evidence at b534210: caac681cde0a9ef32b2eaf8630039ce07fcbaa40 at HEAD: caac681cde0a9ef32b2eaf8630039ce07fcbaa40
+A6-DECISIONS.md: 22 added, 0 removed since b534210; sections: 15 (last: ## 15. A6.3b authorized)
+A6.3b.md sections 1 to 7, as written before any code (61ce94e), unchanged: NO
+paths changed outside docs/ from origin/main: 42
+  M	apps/composer/experimental/portability/a6-2-isolation.test.ts
+  A	apps/composer/experimental/portability/a6-3b-restore.test.ts
+  A	apps/composer/experimental/portability/a6-3b-save.test.ts
+  A	apps/composer/experimental/portability/a6-3b-words.test.ts
+  A	apps/composer/experimental/portability/locks.ts
+  A	apps/composer/experimental/portability/report.ts
+  A	apps/composer/experimental/portability/restore.ts
+  A	apps/composer/experimental/portability/save-copy.ts
+  A	apps/composer/experimental/portability/words.ts
+  M	apps/composer/experimental/shell/project-chip.tsx
+  M	apps/composer/experimental/shell/projects-home.tsx
+  A	apps/composer/experimental/shell/restore-rows.tsx
+  A	apps/composer/experimental/shell/save-copy-dialog.tsx
+  M	apps/composer/experimental/shell/shell-ui.tsx
+  A	apps/composer/experimental/shell/what-arrived.tsx
+  A	apps/composer/experimental/workspace/a6-3b-context.test.ts
+  A	apps/composer/experimental/workspace/a6-3b-rd5.test.ts
+  M	apps/composer/experimental/workspace/authoring.ts
+  M	apps/composer/experimental/workspace/context.ts
+  M	apps/composer/experimental/workspace/library.tsx
+  A	apps/composer/experimental/workspace/restore-line.tsx
+  M	apps/composer/experimental/workspace/runtime.ts
+  M	apps/composer/experimental/workspace/storage.ts
+  M	apps/composer/scripts/check-default-artifact.mjs
+  A	e2e/a6-3b.ts
+  M	e2e/a6a.ts
+  A	e2e/composer-a6-3b-a11y.spec.ts
+  A	e2e/composer-a6-3b-recovery.spec.ts
+  A	e2e/composer-a6-3b-standing.spec.ts
+  A	e2e/composer-a6-3b-tabs.spec.ts
+  A	e2e/composer-a6-3b.spec.ts
+  M	e2e/composer-a6a-experimental.spec.ts
+  M	e2e/composer-beta.spec.ts
+  M	e2e/composer-blocks-a11y.spec.ts
+  M	e2e/composer-blocks-provenance.spec.ts
+  M	e2e/composer-blocks.spec.ts
+  M	e2e/composer-d13a.spec.ts
+  M	e2e/composer-v1-bar.spec.ts
+  M	e2e/composer-v2-stage.spec.ts
+  M	e2e/composer-v4.spec.ts
+  M	e2e/composer-v6a.spec.ts
+  M	playwright.composer-experimental.config.ts
+paths under app/ changed: 0
+packages/, apps/authority, .github/, pnpm-lock.yaml, apps/composer/package.json changed: 0
+toolchain: emitter ^0.10.0 generator ^0.7.1
+runtime: r1a-3

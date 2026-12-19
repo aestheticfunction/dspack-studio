@@ -1,0 +1,157 @@
+# nc-6-a-qualification-without-a-sentence
+# file: experimental/portability/words.ts
+# removed:
+  "history-incomplete": () => "The list of earlier design-system releases this project has passed through is incomplete in this copy.",
+# replaced with:
+  "history-incomplete": () => "", // NEGATIVE CONTROL
+# test: experimental/portability/a6-3b-words.test.ts
+# exit: 1
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the samples cover every declared code 3ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification conversions-not-included 1ms
+ × experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification history-incomplete 7ms
+   → expected 0 to be greater than 10
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note identical-duplicate (versions) 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note leftover-draft-copy () 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (promotions) 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (conversions) 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotions-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop conflicting-definitions 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unrepresentable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotion-unrepresentable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop self-check 0ms
+ × experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the architecture's own sentences 3ms
+   → expected '' to be 'The list of earlier design-system rel…' // Object.is equality
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > a composition without a known name is named by its id 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-not-object 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-missing-field 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-unknown-key 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section reference-unknown 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section hash-form-unknown 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section base-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section history-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section items-not-array 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-unnamed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-other-system 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-not-object 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-unknown-key 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-missing-field 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-id-invalid 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-empty 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-entry-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-number-invalid 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-mismatch 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-mismatch 1ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-status-present 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-id-mismatch 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-not-ascending 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-unknown-version 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition more-than-one-draft 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition draft-not-highest 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition duplicate-composition 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-unrepresentable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-other-system 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition number-not-representable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal conversion conversion-malformed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > A6.3-D10: an integrity mismatch is not described as proof that the file was changed after saving 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > a composition refusal with no valid id is named by its place in the file 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file  0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file  0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks leftover 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage leftover 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable leftover 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota leftover 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write leftover 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed leftover 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome unconfirmed  0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome did-not-finish  0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome content-missing  0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > the matrix's sentences (X1, X3, X5, X7, X10, X11, X15) 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:true 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:false 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unconfirmed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unreadable-journal 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row registry-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row content-missing 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish restored 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish did-not-finish 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish unconfirmed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused no-locks 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused busy 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused listed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused registry-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused journal-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-changed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed leftover 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused no-locks 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused busy 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused listed 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused registry-unreadable 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole restore: arrived and before-agents; nothing kept aside, nothing refused, no release note; details closed 1ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a composition made from a block is named among what is needed before an agent can use it 1ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a version this build cannot open is kept aside, with no promise about a later save (A6.3-D10) 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > refusals: did not arrive, by name, with the file still holding it; the lead says part did not arrive; details open 1ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole section refused: the project is unbound; the report says the compositions did not arrive and the file has them 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a different packaged release is said, and the comparison values not stated are kept as such (A6.3-D14) 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > no compositions at all: no before-agents section 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > What arrived and the Compositions line 2ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > the Compositions line: its count of approved versions is the one it is given, from this device's authority 0ms
+ ✓ experimental/portability/a6-3b-words.test.ts > A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > the Compositions line: when this device's approvals cannot be read, it claims no count either way 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 106 passed (108)
+   Start at  15:16:05
+   Duration  399ms (transform 108ms, setup 0ms, collect 120ms, tests 36ms, environment 0ms, prepare 61ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification history-incomplete
+AssertionError: expected 0 to be greater than 10
+ ❯ sentence experimental/portability/a6-3b-words.test.ts:48:20
+     46| 
+     47| const sentence = (s: string) => {
+     48|   expect(s.length).toBeGreaterThan(10);
+       |                    ^
+     49|   expect(s.trim()).toBe(s);
+     50|   expect(/[.?”]$/.test(s), s).toBe(true);
+ ❯ experimental/portability/a6-3b-words.test.ts:59:72
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the architecture's own sentences
+AssertionError: expected '' to be 'The list of earlier design-system rel…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- The list of earlier design-system releases this project has passed through is incomplete in this copy.[39m
+
+ ❯ experimental/portability/a6-3b-words.test.ts:65:62
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

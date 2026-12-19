@@ -1,0 +1,55 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/592674766503/scratchpad/mut/apps/composer
+
+stderr | experimental/workspace/zz-review-a-states.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · fixture sanity > astryx: block-made drafts pass their own checks at both A2UI versions while block items stay unresolved 555ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · fixture sanity > shadcn: block-made drafts pass their own checks at both A2UI versions while block items stay unresolved 682ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > valid, block available 302ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > valid, block unavailable 344ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > invalid JSON 299ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > unknown record fields 307ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > truncated record 293ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > incompatible envelope 305ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > storage read unavailable 304ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > genuinely absent 340ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 0.9.1 > valid, no applicable entry 373ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > valid, block available 379ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > valid, block unavailable 337ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > invalid JSON 312ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > unknown record fields 312ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > truncated record 344ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > incompatible envelope 327ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > storage read unavailable 309ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > genuinely absent 313ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · astryx · A2UI 1.0 > valid, no applicable entry 323ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > valid, block available 379ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > valid, block unavailable 445ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > invalid JSON 387ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > unknown record fields 383ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > truncated record 485ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > incompatible envelope 436ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > storage read unavailable 384ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > genuinely absent 465ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 0.9.1 > valid, no applicable entry 426ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > valid, block available 408ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > valid, block unavailable 435ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > invalid JSON 488ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > unknown record fields 382ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > truncated record 428ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > incompatible envelope 420ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > storage read unavailable 373ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > genuinely absent 443ms
+ ✓ experimental/workspace/zz-review-a-states.test.ts > A · shadcn · A2UI 1.0 > valid, no applicable entry 445ms
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  03:01:47
+   Duration  19.24s (transform 991ms, setup 0ms, collect 1.92s, tests 17.00s, environment 0ms, prepare 98ms)
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

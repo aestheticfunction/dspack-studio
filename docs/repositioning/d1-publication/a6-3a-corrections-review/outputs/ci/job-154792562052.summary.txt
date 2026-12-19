@@ -1,0 +1,90 @@
+## unit totals (per package)
+packages/a2ui-versions test: Test Files 1 passed (1)
+packages/a2ui-versions test: Tests 2 passed (2)
+packages/contracts test: Test Files 1 passed (1)
+packages/contracts test: Tests 2 passed (2)
+packages/agui-bridge test: Test Files 3 passed (3)
+packages/agui-bridge test: Tests 10 passed (10)
+packages/a2ui-ingest test: Test Files 4 passed (4)
+packages/a2ui-ingest test: Tests 24 passed (24)
+packages/composer-core test: Test Files 54 passed (54)
+packages/composer-core test: Tests 1104 passed (1104)
+packages/replay test: Test Files 6 passed (6)
+packages/replay test: Tests 25 passed (25)
+packages/wireframe-renderers test: Test Files 1 passed (1)
+packages/wireframe-renderers test: Tests 11 passed (11)
+packages/shadcn-renderers test: Test Files 8 passed (8)
+packages/shadcn-renderers test: Tests 107 passed (107)
+packages/worker-runtime test: Test Files 1 passed (1)
+packages/worker-runtime test: Tests 19 passed (19)
+packages/block-bench test: Test Files 20 passed (20)
+packages/block-bench test: Tests 305 passed (305)
+apps/authority test: Test Files 41 passed (41)
+apps/authority test: Tests 421 passed | 3 skipped (424)
+packages/scenarios test: Test Files 1 passed (1)
+packages/scenarios test: Tests 5 passed (5)
+packages/shadcn-form-renderers test: Test Files 5 passed (5)
+packages/shadcn-form-renderers test: Tests 37 passed (37)
+apps/composer-runner test: Test Files 4 passed (4)
+apps/composer-runner test: Tests 35 passed (35)
+apps/web test: Test Files 1 passed (1)
+apps/web test: Tests 6 passed (6)
+apps/agent test: Test Files 4 passed (4)
+apps/agent test: Tests 66 passed (66)
+apps/composer test: Test Files 111 passed (111)
+apps/composer test: Tests 2058 passed (2058)
+## playwright totals
+2323:  4 skipped
+2324:  109 passed (1.4m)
+2388:  131 passed (1.7m)
+2399:  90 passed (2.6m)
+2476:  5 skipped
+2477:  1002 passed (26.6m)
+2675:  69 passed (3.9m)
+2685:  10 passed (56.0s)
+## gates and isolation
+      1 [WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/authority test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/authority typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/composer-runner test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 apps/composer-runner typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 check-default-artifact: 30 files clean of 123 markers
+      1 check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+      1 packages/worker-runtime test: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 packages/worker-runtime typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+      1 prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+## interop
+apps/authority test:    ✓ Reviewed confirmation contracts over the real routes > the legitimate journeys still complete in 0.9.1 and 1.0: hotel-results v3 and conversion-review v2, each confirmation showing every server value under its own label  1134ms
+apps/authority test:  ✓ test/s3-interop.test.ts (4 tests | 3 skipped) 214ms
+apps/authority test:  ✓ test/s2b-journeys.test.ts (4 tests) 1908ms
+apps/composer test:  ✓ experimental/shell/journeys/model.test.ts (44 tests) 20ms
+apps/composer test:  ✓ experimental/workspace/task-journeys.test.ts (29 tests) 15760ms
+apps/composer test:  ✓ experimental/shell/journeys/suggest.test.ts (39 tests) 18ms
+apps/composer test:  ✓ experimental/shell/journeys/outliner.test.ts (15 tests) 16ms
+apps/composer test:  ✓ experimental/shell/journeys/place.test.ts (5 tests) 8ms
+## performance
+163:Or undo this operation with:
+375:  ~ metadata-list.items: acknowledged divergence — upstream MetadataList is children-based (MetadataListItem); the contract carries items as data-props because sub-components carry no props under grammar-constrained generation
+446:packages/a2ui-versions test:    Duration  293ms (transform 52ms, setup 0ms, collect 42ms, tests 5ms, environment 0ms, prepare 63ms)
+472:packages/contracts test:    Duration  1.77s (transform 347ms, setup 0ms, collect 369ms, tests 321ms, environment 0ms, prepare 432ms)
+476:packages/agui-bridge test:    Duration  1.77s (transform 464ms, setup 0ms, collect 1.23s, tests 364ms, environment 1ms, prepare 993ms)
+487:packages/a2ui-ingest test:    Duration  2.42s (transform 444ms, setup 0ms, collect 2.82s, tests 390ms, environment 1ms, prepare 1.19s)
+520:packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > under the same effective toolchain, every check, scenario, reason, pin and message is identical, at both A2UI versions  993ms
+521:packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > against a browser's governors, only the toolchain pin differs, by design: the server's toolchain names the artifact  1156ms
+522:packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > malformed instances are refused exactly as the runtime preparation refuses them  733ms
+523:packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > a validator that cannot compile refuses where it is first used, with the same message, built or at runtime  1081ms
+524:packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > loading evaluates the verified code once; nothing is generated afterwards, by either governor  511ms
+525:packages/composer-core test:    ✓ loaded at startup: identical to the runtime preparation > nothing shared can be changed, and gating through one governor never changes another's reports  422ms
+544:packages/composer-core test:    ✓ one gate preparation shared by both governors > both governors use the one preparation: the same frozen catalog objects  1283ms
+545:packages/composer-core test:    ✓ one gate preparation shared by both governors > compiles once: two governors from one preparation generate no code; independently they compile it all twice  1187ms
+546:packages/composer-core test:    ✓ one gate preparation shared by both governors > gives identical checks, scenarios, reasons, pins and messages to independent governors, at both A2UI versions  985ms
+547:packages/composer-core test:    ✓ one gate preparation shared by both governors > an eager shared preparation generates no code while either governor checks  378ms
+548:packages/composer-core test:    ✓ one gate preparation shared by both governors > a lazy shared preparation compiles each validator once, on first use, for both governors  544ms
+549:packages/composer-core test:    ✓ a preparation is used only where it was made for > refuses a preparation made for another contract, profile, toolchain, set of versions or compile mode  1041ms
+550:packages/composer-core test:    ✓ a preparation is used only where it was made for > a governor of another contract never uses the wrong validators: its own preparation decides, as an independent one does  755ms
+579:packages/composer-core test:    Duration  27.26s (transform 3.56s, setup 0ms, collect 14.03s, tests 50.10s, environment 13ms, prepare 5.80s)
+## typecheck
+36
+## error / retry / flaky lines
+2711:##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-node@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+(end)

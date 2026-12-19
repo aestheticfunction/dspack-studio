@@ -1,0 +1,10 @@
+Experimental artifact, main (fbe5a5e) against head (217464f), built in one directory: the six chunk files whose names differ.
+  244  content differs (72,370 -> 75,202 bytes)            the workspace code this pull request changes
+  37   content differs (36,198 -> 37,975 bytes)            the workspace code this pull request changes
+  728  content differs (529,298 -> 531,940 bytes)          the workspace code this pull request changes
+  373  identical once its embedded "generatedAt" build time is normalised (62,447 bytes both)
+  822  identical once its embedded "generatedAt" build time is normalised (269,918 bytes both)
+  webpack runtime  names the chunks above by hash (5,503 bytes both)
+The same two build times are the only difference between two builds of the unchanged head made 32 minutes apart
+(373 and 822: six characters each), as the rebuild after the page-level controls showed. The default artifact embeds no
+such time: 27 of its 30 files are byte-identical between main and head (compare-default-head-vs-main.txt).

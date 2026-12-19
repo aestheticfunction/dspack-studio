@@ -1,0 +1,14 @@
+== merge default (e2ecfde444dac1baed658836c1b78b8d59c0d600) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 123 markers
+== merge experimental ==
+ ✓ Compiled successfully in 18.0s
+== merge local-only ==
+ ✓ Compiled successfully in 15.0s
+== merge check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== main default (fbe5a5ec873183c512ba8c423c8b03e8059b4cda) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 123 markers
+back at 09ea49e940e121c37036f47637004836ecd78889
+done

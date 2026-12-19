@@ -21,13 +21,24 @@
  *
  * Every action is the hub's own (state.tsx): the same project records, the same import, export, duplicate and remove.
  * The default build keeps its hub unchanged (composer.tsx swaps this in behind the literal flag).
+ *
+ * A6.3b (A6.3-ARCHITECTURE.md 11.1, 11.2; A6.3b.md RD-8, RD-9, RD-11): **Restore a copy…** replaces Import… (the same
+ * test ids) and restores through restore.ts, never through the application's import, so A6a's warning is not raised
+ * here. The restored project opens and What arrived opens once. A restore that did not finish is a row under the header,
+ * derived from the journals and the project list whenever Projects is shown. A card's menu has **Save a copy…** where
+ * Export was; a repository project keeps Export. A project made by a restore is labelled "Restored copy".
  */
-import { lazy, Suspense, useRef, useState, type RefObject } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useComposer } from "../../app/state";
 import { relativeTime } from "../../app/ui";
-import type { StoredProject } from "../../app/projects";
+import { listProjects, type StoredProject } from "../../app/projects";
+import { browserDeps, finishRestoring, removeCopied, restoreCopy, sweepRestores, type RecoveryRow, type RestoreDeps } from "../portability/restore";
+import { reportOnOpen, restoreRecordOf } from "../portability/report";
+import { ARRIVED, finishSentence, removeSentence, RESTORE, restoreSentence } from "../portability/words";
 import { ActionMenu, Modal, SHELL_CSS } from "./shell-ui";
 import { focusLater } from "./focus-later";
+import { RestoreRows, ROWS_CSS, type RowAction } from "./restore-rows";
+import { SaveCopyDialog } from "./save-copy-dialog";
 
 // V4.1 (K2): the pictures of what Composer makes are drawn by the compositions pipeline, loaded on its own so the page's
 // words and actions arrive first.
@@ -49,16 +60,41 @@ type Source = { kind: "reference"; id: string } | { kind: "connect" };
 /** A design system's two-letter mark, for its tile and the cards drawn with it. */
 const MARKS: Record<string, string> = { shadcn: "sh", astryx: "Ax" };
 
+/** Whether the project list reads as a list; the application's reader answers an empty list when it does not. */
+function registryReadable(): boolean {
+  try {
+    const raw = window.localStorage.getItem("composer.projects.v1");
+    return raw === null || Array.isArray(JSON.parse(raw));
+  } catch {
+    return false;
+  }
+}
+
 export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { onOpen: () => void; onConnect: () => void; onSample: () => void; onPlayground: () => void }) {
-  const { projects, references, newProject, openProject, openExample, duplicateProject, deleteProject, renameProject, importProject, exportProject } = useComposer();
+  const { projects: held, references, newProject, openProject, openExample, duplicateProject, deleteProject, renameProject, exportProject } = useComposer();
+  // A6.3b: after a restore that did not open a project, the list as stored now (a restore may have listed it); the
+  // application's own list again as soon as it changes.
+  const [listed, setListed] = useState<StoredProject[] | null>(null);
+  useEffect(() => setListed(null), [held]);
+  const projects = listed ?? held;
+  const restored = useMemo(() => new Set(projects.filter((p) => p.source.kind === "imported" && restoreRecordOf(p.id)).map((p) => p.id)), [projects]);
   const referenceLabel = (id: string) => references.find((r) => r.id === id)?.label ?? id;
-  const sourceLabel = (p: StoredProject) => (p.source.kind === "reference" ? referenceLabel(p.source.referenceId) : p.source.kind === "imported" ? "Imported" : "Local repository");
+  const sourceLabel = (p: StoredProject) => (p.source.kind === "reference" ? referenceLabel(p.source.referenceId) : p.source.kind === "imported" ? (restored.has(p.id) ? ARRIVED.cardLabel : "Imported") : "Local repository");
 
   const [creating, setCreating] = useState<Source | null | false>(false);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [removing, setRemoving] = useState<{ project: StoredProject; count: number | null } | null>(null);
-  const [importError, setImportError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<{ text: string; next: string | null } | null>(null);
+  const [status, setStatus] = useState<{ text: string; busy: boolean; quiet?: boolean } | null>(null);
+  const [rows, setRows] = useState<RecoveryRow[]>([]);
+  const [restoring, setRestoring] = useState(false);
+  const [saving, setSaving] = useState<StoredProject | null>(null);
+  const [confirming, setConfirming] = useState<Extract<RowAction, { kind: "remove" | "unlist" }> | null>(null);
+  const deps = useRef<RestoreDeps | null | undefined>(undefined);
+  const depsNow = () => (deps.current === undefined ? (deps.current = browserDeps()) : deps.current);
+  const restoreRef = useRef<HTMLButtonElement>(null);
+  const confirmKeepRef = useRef<HTMLButtonElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const menus = useRef(new Map<string, HTMLButtonElement | null>());
   const keepRef = useRef<HTMLButtonElement>(null);
@@ -70,22 +106,118 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     if (id) focusLater(() => menus.current.get(id), { frames: 1 });
   };
 
-  const onImportFile = async (file: File | null) => {
-    setImportError(null);
-    if (!file) return;
+  /**
+   * The rows, derived again from the journals and the project list (RD-1, RD-2): on every showing and on Check again.
+   * The cards follow the list as stored now, unless it cannot be read: then the cards already shown stay.
+   */
+  const sweep = async (relist = false): Promise<RecoveryRow[]> => {
+    const d = depsNow();
+    const found = d ? await sweepRestores(d) : [];
+    setRows(found);
+    if (relist && !found.some((r) => r.kind === "registry-unreadable") && registryReadable()) setListed(listProjects());
+    return found;
+  };
+  useEffect(() => {
+    void sweep();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const opened = (id: string, sentence: string) => {
+    setStatus({ text: sentence, busy: false });
+    reportOnOpen(id);
+    openProject(id);
+    onOpen();
+  };
+  /**
+   * After an outcome that does not open a project: the rows again, and the list as stored now. When a row says the same
+   * thing for this restore, the status line only announces it; otherwise it is shown.
+   */
+  const settle = async (sentence: string, id?: string) => {
+    const found = await sweep(true);
+    setStatus({ text: sentence, busy: false, quiet: !!id && found.some((r) => "id" in r && r.id === id) });
+  };
+
+  const onRestoreFile = async (file: File | null) => {
+    if (!file || restoring) return;
+    setFailure(null);
     let text: string;
     try {
       text = await file.text();
     } catch {
-      setImportError("That file could not be read.");
+      setFailure({ text: "That file could not be read. Nothing was added to your projects.", next: "Choose the file again." });
       return;
     }
-    const result = importProject(text);
-    if (!result.ok) {
-      setImportError(result.error);
+    const d = depsNow();
+    if (!d) {
+      setFailure(restoreSentence({ kind: "not-restored", name: "", reason: "storage", leftover: false }));
       return;
     }
-    onOpen();
+    setRestoring(true);
+    setStatus({ text: RESTORE.reading, busy: true });
+    try {
+      let outcome: Awaited<ReturnType<typeof restoreCopy>>;
+      try {
+        outcome = await restoreCopy(text, d, (name) => setStatus({ text: RESTORE.progress(name), busy: true }));
+      } catch {
+        // Correction F-3: a restore that stopped on something no outcome names. Nothing is removed here and no recovery
+        // action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3), as on any
+        // showing, so what reached "staged" is kept and offered, and only what never did is removed, inside its lock.
+        setStatus(null);
+        setFailure(RESTORE.unexpected);
+        await sweep(true).catch(() => []);
+        return;
+      }
+      if (outcome.kind === "restored") return opened(outcome.id, RESTORE.restored(outcome.name));
+      const said = restoreSentence(outcome);
+      if (outcome.kind === "refused-file" || outcome.kind === "not-restored") {
+        setStatus(null);
+        setFailure(said);
+        await sweep(true);
+      } else await settle(said.text, outcome.id);
+    } finally {
+      setRestoring(false);
+    }
+  };
+
+  const act = async (a: RowAction) => {
+    const d = depsNow();
+    if (a.kind === "check") {
+      setStatus({ text: "Checking…", busy: true });
+      await sweep(true);
+      setStatus({ text: "Checked again.", busy: false, quiet: true });
+      return;
+    }
+    if (a.kind === "remove" || a.kind === "unlist") return setConfirming(a);
+    if (!d) return;
+    setRestoring(true);
+    setStatus({ text: RESTORE.progress(a.name || "the copy"), busy: true });
+    try {
+      const o = await finishRestoring(a.id, d);
+      if (o.kind === "restored") return opened(a.id, finishSentence(o, a.name));
+      await settle(finishSentence(o, a.name));
+      focusLater(() => document.querySelector<HTMLElement>(`[data-testid="restore-finish-${a.id}"]`) ?? restoreRef.current, { frames: 1 });
+    } finally {
+      setRestoring(false);
+    }
+  };
+  /** The designer's confirmed removal (RD-8): what was copied, or an empty entry from the list (X15). */
+  const confirmRemove = async () => {
+    const a = confirming;
+    setConfirming(null);
+    if (!a) return;
+    if (a.kind === "unlist") {
+      deleteProject(a.id);
+      await settle(`Removed “${a.name}” from your projects.`);
+    } else {
+      const d = depsNow();
+      if (!d) return;
+      setRestoring(true);
+      try {
+        await settle(removeSentence(await removeCopied(a.id, d), a.name || "this restore"));
+      } finally {
+        setRestoring(false);
+      }
+    }
+    focusLater(() => restoreRef.current, { frames: 1 });
   };
 
   const open = (id: string) => {
@@ -112,7 +244,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         hidden
         data-testid="import-project-input"
         onChange={(e) => {
-          void onImportFile(e.target.files?.[0] ?? null);
+          void onRestoreFile(e.target.files?.[0] ?? null);
           e.target.value = "";
         }}
       />
@@ -122,14 +254,14 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         </svg>
         New project
       </button>
-      <button className="sh-btn" onClick={() => fileRef.current?.click()} data-testid="import-project">
-        Import…
+      <button ref={restoreRef} className="sh-btn" aria-disabled={restoring ? "true" : undefined} onClick={() => !restoring && fileRef.current?.click()} data-testid="import-project">
+        {RESTORE.action}
       </button>
     </>
   );
   return (
     <div className={`af-page ph${first ? " ph--first" : ""}`} data-testid="projects-home">
-      <style>{SHELL_CSS + PROJECTS_CSS}</style>
+      <style>{SHELL_CSS + PROJECTS_CSS + ROWS_CSS}</style>
       {first ? (
         // V4.1 (K2): a first visit opens on what Composer is for, and a picture of something made with it.
         <section className="ph-hero" data-testid="projects-intro" aria-labelledby="ph-hero-h">
@@ -160,11 +292,31 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
           <div className="ph__actions">{actions}</div>
         </header>
       )}
-      {importError && (
-        <p className="ph__error" role="alert" data-testid="import-error">
-          {importError}
-        </p>
+      {failure && (
+        <div className="ph__alert">
+          <div className="ph__alert-text">
+            <p className="ph__error" role="alert" data-testid="import-error">
+              {failure.text}
+            </p>
+            {failure.next && <p className="ph__next">{failure.next}</p>}
+          </div>
+          <button
+            className="sh-btn sh-btn--quiet"
+            onClick={() => {
+              setFailure(null);
+              // The button goes with the message: focus returns to Restore a copy…, where it came from.
+              focusLater(() => restoreRef.current, { frames: 1 });
+            }}
+            data-testid="import-error-dismiss"
+          >
+            {RESTORE.dismiss}
+          </button>
+        </div>
       )}
+      <p className={`ph__status${status?.quiet ? " ph__sr" : ""}`} role="status" aria-busy={status?.busy ? "true" : "false"} data-testid="restore-status">
+        {status?.text ?? ""}
+      </p>
+      <RestoreRows rows={rows} lockable={!!depsNow()?.locks} busy={restoring} act={(a) => void act(a)} />
 
       {first && (
         <section className="ph__section ph-how" data-testid="projects-how" aria-labelledby="ph-how-h">
@@ -285,7 +437,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
                         },
                       },
                       { id: `project-duplicate-${p.id}`, label: "Duplicate", run: () => duplicateProject(p.id) },
-                      { id: `project-export-${p.id}`, label: "Export", run: () => exportProject(p.id) },
+                      p.source.kind === "agent" ? { id: `project-export-${p.id}`, label: "Export", run: () => exportProject(p.id) } : { id: `project-export-${p.id}`, label: "Save a copy…", run: () => setSaving(p) },
                       { id: `project-delete-${p.id}`, label: "Remove…", run: () => askRemove(p), danger: true },
                     ]}
                   />
@@ -363,6 +515,42 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
             onConnect();
           }}
         />
+      )}
+      {saving && (
+        <SaveCopyDialog
+          projectId={saving.id}
+          name={saving.name}
+          onClose={() => setSaving(null)}
+          onSaved={(sentence) => setStatus({ text: sentence, busy: false })}
+          returnTo={() => menus.current.get(saving.id) ?? null}
+        />
+      )}
+      {confirming && (
+        <Modal
+          title={confirming.kind === "unlist" ? RESTORE.removeFromListConfirm(confirming.name) : confirming.name ? RESTORE.removeConfirm(confirming.name) : RESTORE.removeUnnamedConfirm}
+          initial={confirmKeepRef}
+          onClose={() => {
+            setConfirming(null);
+            focusLater(() => restoreRef.current, { frames: 1 });
+          }}
+          testId="restore-remove-dialog"
+        >
+          <div className="sh-dialog__actions">
+            <button
+              className="sh-btn"
+              ref={confirmKeepRef}
+              onClick={() => {
+                setConfirming(null);
+                focusLater(() => restoreRef.current, { frames: 1 });
+              }}
+            >
+              {RESTORE.keep}
+            </button>
+            <button className="sh-btn sh-btn--danger" onClick={() => void confirmRemove()} data-testid="restore-remove-confirm">
+              {confirming.kind === "unlist" ? RESTORE.removeFromList : RESTORE.remove}
+            </button>
+          </div>
+        </Modal>
       )}
       {removing && (
         <Modal
@@ -508,6 +696,7 @@ function NewProjectDialog({
 }
 
 const PROJECTS_CSS = `
+.ph__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ph { font-family: var(--sans); padding-top: clamp(24px, 4vw, 48px); }
 .ph--first { padding-top: clamp(20px, 3.4vw, 44px); }
 .ph-hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding-bottom: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--line); }

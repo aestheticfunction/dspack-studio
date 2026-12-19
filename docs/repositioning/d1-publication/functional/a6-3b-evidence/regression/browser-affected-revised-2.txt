@@ -1,0 +1,14 @@
+
+Running 10 tests using 2 workers
+
+[1/10] [composer-experimental] › e2e/composer-v6a.spec.ts:357:5 › V6a, criterion 17: a fact is a toast, a failure stays › 17: at 390 px the toast is as wide as its words need, inside the window, and breaks no word
+[2/10] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:216:1 › imported: provenance survives export and import, still labels the surface, and is unavailable for refinement
+[3/10] [composer-experimental] › e2e/composer-v6a.spec.ts:357:5 › V6a, criterion 17: a fact is a toast, a failure stays › 17: at 820 px the toast is as wide as its words need, inside the window, and breaks no word
+[4/10] [composer-experimental] › e2e/composer-v6a.spec.ts:372:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: opening a project says so once, as a status toast that takes no focus, leaves, and is not repeated in the session
+[5/10] [composer-experimental] › e2e/composer-blocks-provenance.spec.ts:234:1 › forged and stale: an imported record that does not verify is inert, names the reason, and earns no label
+[6/10] [composer-experimental] › e2e/composer-v6a.spec.ts:396:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: Escape dismisses the toast and puts focus back where it was before the toast
+[7/10] [composer-experimental] › e2e/composer-v6a.spec.ts:410:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a failure is not a toast: it stays where it was raised, as an alert, until dismissed
+[8/10] [composer-experimental] › e2e/composer-v6a.spec.ts:428:3 › V6a, criterion 17: a fact is a toast, a failure stays › 17: a later confirmation never hides an unresolved failure: the toast shows beside it, and the failure stays until dismissed
+[9/10] [composer-experimental] › e2e/composer-v6a.spec.ts:458:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: the chip opens its details, with Export, by pointer and keyboard; Escape returns to the chip; Export is not at the bar's end
+[10/10] [composer-experimental] › e2e/composer-v6a.spec.ts:515:3 › V6a, criterion 18: the project chip holds the project's details and Export › 18: on a phone the chip and Export are at least 44 px tall and reached by touch
+  10 passed (37.8s)

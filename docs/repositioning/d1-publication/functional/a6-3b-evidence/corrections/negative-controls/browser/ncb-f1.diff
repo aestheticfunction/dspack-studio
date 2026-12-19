@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/portability/save-copy.ts b/apps/composer/experimental/portability/save-copy.ts
+index d61f9361..3babccf0 100644
+--- a/apps/composer/experimental/portability/save-copy.ts
++++ b/apps/composer/experimental/portability/save-copy.ts
+@@ -166,7 +166,7 @@ async function prepareOnce(id: string, deps: SaveDeps): Promise<Exclude<Prepared
+   // read, so A6.2's own stop and the dialog's blocked state apply, with the screens-and-journeys file the separate choice
+   // (A6.3-D9). Every other project, and every other record, reads exactly as before.
+   const expectedMissing = promotionsRead(store).status === "expected-missing";
+-  const records = { versions: readRecord("versions", store), drafts: readRecord("drafts", store), promotions: expectedMissing ? EXPECTED_MISSING : readRecord("promotions", store), conversions: readRecord("conversions", store) };
++  const records = { versions: readRecord("versions", store), drafts: readRecord("drafts", store), promotions: readRecord("promotions", store), /* NEGATIVE CONTROL: RD-5 not reached */ conversions: readRecord("conversions", store) };
+   const names: Record<string, string> = {};
+   for (const d of [...records.versions.value.approved, ...records.drafts.value.drafts].sort((a, b) => a.version - b.version)) names[d.id] = d.name;
+   const result = await buildCompositionsSection({ reference, baseSha256: packaged.baseSha256, history, read: (kind) => records[kind], packaged: deps.packaged, vocabulary: outer.vocab.contract });

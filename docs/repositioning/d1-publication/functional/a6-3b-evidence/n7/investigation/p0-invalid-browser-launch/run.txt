@@ -1,0 +1,464 @@
+
+Running 20 tests using 2 workers
+
+[1/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+[2/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  1) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  3) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat2/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat2/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  4) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat3/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat3/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  5) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat4/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[6/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  6) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat5/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat5/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[7/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  7) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat6/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat6/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[8/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  8) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat7/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat7/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[9/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  9) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat8/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat8/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  10) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat9/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat9/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[11/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  11) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat10/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat10/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[12/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  12) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat11/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat11/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[13/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  13) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat12/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat12/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[14/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  14) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat13/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat13/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[15/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  15) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat14/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat14/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[16/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  16) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat15/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat15/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[17/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  17) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat16/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat16/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[18/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  18) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat17/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat17/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[19/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  19) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat18/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat18/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/20] [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed
+  20) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat19/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../tmp/claude-0/s/011906504873/scratchpad/n7/p1/results/composer-a6-3b-tabs-A6-3b--d2192-removed-offered-back-listed-composer-experimental-repeat19/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  20 failed
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:221:3 › A6.3b: two tabs › N7: a tab closed or reloaded before staging finished, after staging and after the commit: removed, offered back, listed 

@@ -1,0 +1,9 @@
+The V5 performance budget line of each run's test job, as printed by e2e/composer-v5-drawing.spec.ts (limits in that file,
+unchanged by this pull request: strip 1.35, Overview 2.1). The watch range for Overview recorded in the governing
+documents is 1.40 to 1.70.
+
+== job 154792562052 (run 50192325528 at 5575b61)
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":42.59999999997672,"overview":247.94999999995343},"20":{"strip":45.800000000046566,"overview":421.6500000000233}},"ratio":{"strip":1.0751173708936994,"overview":1.7005444646102137}}
+
+== job 154822978363 (run 50201282011 at 217464f)
+V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":71.30000000004657,"overview":405.9000000001397},"20":{"strip":75.5,"overview":696.0500000000466}},"ratio":{"strip":1.0589060308548484,"overview":1.7148312392210077}}

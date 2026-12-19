@@ -1,0 +1,15 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ experimental/portability/a6-3b-save.test.ts (11 tests) 629ms
+ ✓ experimental/portability/a6-3b-words.test.ts (108 tests) 17ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts (8 tests) 997ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written  416ms
+ ✓ experimental/workspace/a6-3b-context.test.ts (14 tests) 7ms
+ ✓ experimental/portability/a6-3b-restore.test.ts (77 tests) 3877ms
+
+ Test Files  5 passed (5)
+      Tests  218 passed (218)
+   Start at  15:16:22
+   Duration  5.11s (transform 1.11s, setup 0ms, collect 3.05s, tests 5.53s, environment 1ms, prepare 401ms)
+

@@ -112,6 +112,8 @@ async function importWireframeProject(page: Page, name: string) {
   const file = { composerProjectExport: "0.1", exportedAt: "2026-12-09T00:00:00.000Z", name, description: "", previewRegistry: "wireframe", contract: json("shadcn-v3.dspack.json"), profile: json("shadcn-v3.profile.json") };
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "wireframe.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
+  // A6.3b: a restore opens What arrived once; its own button closes it.
+  await page.getByTestId("what-arrived-close").click();
   // V6b: Build opens on its workspace; the request box is in New….
   await expect(page.getByTestId("build-frame")).toBeVisible();
   const id = await page.evaluate((n) => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).filter((p) => p.name === n).at(-1)?.id ?? null, name);
@@ -461,7 +463,8 @@ test.describe("V6a, criterion 18: the project chip holds the project's details a
     await expect(chip).toHaveJSProperty("tagName", "BUTTON");
     await expect(chip).toHaveAttribute("aria-haspopup", "dialog");
     await expect(chip).toHaveAttribute("aria-expanded", "false");
-    await expect(chip).toHaveAccessibleName(/Chip.*Export/);
+    // A6.3b: Save a copy… replaces Export in this build (an agent's project keeps Export); the test id is kept.
+    await expect(chip).toHaveAccessibleName(/Chip.*Save a copy/);
     // Export is no longer one of the bar's own controls.
     await expect(page.getByTestId("project-export")).toHaveCount(0);
 
@@ -475,9 +478,11 @@ test.describe("V6a, criterion 18: the project chip holds the project's details a
     await expect(details).toContainText("shadcn/ui");
     await expect(details).toContainText("Kept on this device only");
     await expect(details).toContainText("This project works in your browser; connect the local agent to work on real files.");
-    for (const name of [/Connect the local agent/, /Rename/, /Export/, /All projects/]) await expect(details.getByRole("button", { name })).toBeVisible();
-    const download = page.waitForEvent("download");
+    for (const name of [/Connect the local agent/, /Rename/, /Save a copy/, /All projects/]) await expect(details.getByRole("button", { name })).toBeVisible();
     await details.getByTestId("project-export").click();
+    await expect(page.getByTestId("save-ready")).toBeVisible({ timeout: 30_000 });
+    const download = page.waitForEvent("download");
+    await page.getByTestId("save-confirm").click();
     expect((await download).suggestedFilename()).toMatch(/\.composerproject\.json$/);
 
     // By keyboard: the chip, Enter, then Tab reaches Export; Escape closes and returns to the chip.

@@ -40,14 +40,25 @@ export const authorityDatabase = (c: WorkspaceContext): string => (c.kind === "s
 type ProjectLike = { id: string; name: string; source: { kind: string; referenceId?: string; [field: string]: unknown } };
 
 /**
- * The context for an open project, or why it has none: an Example session is not kept ("example"); an imported or
- * repository project, or one on another reference, has no packaged binding ("source"); an id that could step outside
- * its scope is refused ("id").
+ * A6.3b (A6.3-ARCHITECTURE.md 9.2 step 12, RD-12): a restore of a copy whose compositions arrived lists the project as
+ * `{ kind: "imported", compositions: { reference } }`, binding it to the packaged design system they were made with.
+ * Only an own `reference` of a plain object is read; anything else leaves the project unbound, as every import was.
+ */
+function restoredReference(member: unknown): string | undefined {
+  if (!member || typeof member !== "object" || Array.isArray(member) || !Object.prototype.hasOwnProperty.call(member, "reference")) return undefined;
+  const ref = (member as { reference: unknown }).reference;
+  return typeof ref === "string" ? ref : undefined;
+}
+
+/**
+ * The context for an open project, or why it has none: an Example session is not kept ("example"); an imported project
+ * without the binding member a restore writes, a repository project, or one on another reference, has no packaged
+ * binding ("source"); an id that could step outside its scope is refused ("id").
  */
 export function projectContext(project: ProjectLike, options: { example?: boolean } = {}): { ok: true; context: WorkspaceContext } | { ok: false; reason: "example" | "source" | "id" } {
   if (!PROJECT_ID.test(project.id)) return { ok: false, reason: "id" };
   if (options.example) return { ok: false, reason: "example" };
-  const ref = project.source.kind === "reference" ? project.source.referenceId : undefined;
+  const ref = project.source.kind === "reference" ? project.source.referenceId : project.source.kind === "imported" ? restoredReference(project.source.compositions) : undefined;
   if (!ref || !(COMPOSABLE_REFERENCES as readonly string[]).includes(ref)) return { ok: false, reason: "source" };
   return { ok: true, context: { kind: "project", id: project.id, name: project.name, referenceId: ref as ReferenceId } };
 }

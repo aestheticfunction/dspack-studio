@@ -1,0 +1,618 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/portability/a6-3b-words.test.ts (107 tests | 106 failed) 36ms
+   ✓ A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the samples cover every declared code 2ms
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification conversions-not-included 6ms
+     → A6.3b words.qualificationSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification history-incomplete 0ms
+     → A6.3b words.qualificationSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note identical-duplicate (versions) 2ms
+     → A6.3b words.noteSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note leftover-draft-copy () 0ms
+     → A6.3b words.noteSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (promotions) 0ms
+     → A6.3b words.noteSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (conversions) 0ms
+     → A6.3b words.noteSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotions-unreadable 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop conflicting-definitions 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unrepresentable 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotion-unrepresentable 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop self-check 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the architecture's own sentences 0ms
+     → A6.3b words.qualificationSentence: not implemented
+   × A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > a composition without a known name is named by its id 0ms
+     → A6.3b words.stopSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-not-object 2ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-missing-field 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-unknown-key 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section reference-unknown 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section hash-form-unknown 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section base-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section history-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section items-not-array 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-unnamed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-other-system 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-not-object 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-unknown-key 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-missing-field 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-id-invalid 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-empty 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-entry-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-number-invalid 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-mismatch 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-mismatch 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-status-present 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-id-mismatch 3ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-not-ascending 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-unknown-version 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition more-than-one-draft 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition draft-not-highest 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition duplicate-composition 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-unrepresentable 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-other-system 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition number-not-representable 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal conversion conversion-malformed 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > A6.3-D10: an integrity mismatch is not described as proof that the file was changed after saving 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > a composition refusal with no valid id is named by its place in the file 0ms
+     → A6.3b words.refusalSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file  0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file  0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks leftover 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage leftover 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable leftover 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota leftover 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write leftover 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed leftover 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome unconfirmed  2ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome did-not-finish  0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome content-missing  0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > the matrix's sentences (X1, X3, X5, X7, X10, X11, X15) 0ms
+     → A6.3b words.restoreSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:true 0ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:false 1ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unconfirmed 0ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unreadable-journal 0ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row registry-unreadable 0ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan 0ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan 0ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row content-missing 0ms
+     → A6.3b words.rowSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish restored 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish did-not-finish 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish unconfirmed 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused no-locks 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused busy 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused listed 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused registry-unreadable 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused journal-unreadable 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-changed 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-unreadable 0ms
+     → A6.3b words.finishSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed 0ms
+     → A6.3b words.removeSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed leftover 0ms
+     → A6.3b words.removeSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused no-locks 0ms
+     → A6.3b words.removeSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused busy 0ms
+     → A6.3b words.removeSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused listed 0ms
+     → A6.3b words.removeSentence: not implemented
+   × A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused registry-unreadable 0ms
+     → A6.3b words.removeSentence: not implemented
+   × A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole restore: arrived and before-agents; nothing kept aside, nothing refused, no release note; details closed 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a composition made from a block is named among what is needed before an agent can use it 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a version this build cannot open is kept aside, with no promise about a later save (A6.3-D10) 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > refusals: did not arrive, by name, with the file still holding it; the lead says part did not arrive; details open 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole section refused: the project is unbound; the report says the compositions did not arrive and the file has them 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a different packaged release is said, and the comparison values not stated are kept as such (A6.3-D14) 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > no compositions at all: no before-agents section 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > What arrived and the Compositions line 0ms
+     → A6.3b words.arrivedOf: not implemented
+   × A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > the Compositions line: its count of approved versions is the one it is given, from this device's authority 0ms
+     → A6.3b words.compositionsLine: not implemented
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 106 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification conversions-not-included
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > qualification history-incomplete
+Error: A6.3b words.qualificationSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ qualificationSentence experimental/portability/words.ts:15:88
+ ❯ experimental/portability/a6-3b-words.test.ts:59:81
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note identical-duplicate (versions)
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note leftover-draft-copy ()
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (promotions)
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > note provenance-without-composition (conversions)
+Error: A6.3b words.noteSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ noteSentence experimental/portability/words.ts:16:70
+ ❯ experimental/portability/a6-3b-words.test.ts:60:98
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unreadable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotions-unreadable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop conflicting-definitions
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop version-rules
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop content-unrepresentable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop promotion-unrepresentable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > stop self-check
+Error: A6.3b words.stopSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ stopSentence experimental/portability/words.ts:17:70
+ ❯ experimental/portability/a6-3b-words.test.ts:61:63
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > the architecture's own sentences
+Error: A6.3b words.qualificationSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ qualificationSentence experimental/portability/words.ts:15:88
+ ❯ experimental/portability/a6-3b-words.test.ts:64:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N21: every qualification, note and stop the saver can return has a sentence in this build's words > a composition without a known name is named by its id
+Error: A6.3b words.stopSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ stopSentence experimental/portability/words.ts:17:70
+ ❯ experimental/portability/a6-3b-words.test.ts:71:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-not-object
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-missing-field
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section section-unknown-key
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section reference-unknown
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section hash-form-unknown
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section base-malformed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section history-malformed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section items-not-array
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-unnamed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal section vocabulary-other-system
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-not-object
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-unknown-key
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-missing-field
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-id-invalid
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-empty
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-entry-malformed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition version-number-invalid
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-malformed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-malformed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-malformed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition content-hash-mismatch
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition item-hash-mismatch
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-status-present
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-id-mismatch
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition versions-not-ascending
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition finalized-unknown-version
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition more-than-one-draft
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition draft-not-highest
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition duplicate-composition
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition definition-unrepresentable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-malformed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition promotion-other-system
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal composition number-not-representable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > refusal conversion conversion-malformed
+Error: A6.3b words.refusalSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ refusalSentence experimental/portability/words.ts:18:57
+ ❯ experimental/portability/a6-3b-words.test.ts:81:80
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > A6.3-D10: an integrity mismatch is not described as proof that the file was changed after saving
+Error: A6.3b words.refusalSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ refusalSentence experimental/portability/words.ts:18:57
+ ❯ experimental/portability/a6-3b-words.test.ts:85:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > a composition refusal with no valid id is named by its place in the file
+Error: A6.3b words.refusalSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ refusalSentence experimental/portability/words.ts:18:57
+ ❯ experimental/portability/a6-3b-words.test.ts:91:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file 
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome refused-file 
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored no-locks leftover
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored storage leftover
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored registry-unreadable leftover
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored quota leftover
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored write leftover
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome not-restored changed leftover
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome unconfirmed 
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome did-not-finish 
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > restore outcome content-missing 
+Error: A6.3b words.restoreSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ restoreSentence experimental/portability/words.ts:19:95
+ ❯ experimental/portability/a6-3b-words.test.ts:102:146
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > the matrix's sentences (X1, X3, X5, X7, X10, X11, X15)
+Error: A6.3b words.restoreSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ restoreSentence experimental/portability/words.ts:19:95
+ ❯ experimental/portability/a6-3b-words.test.ts:105:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:true
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row did-not-finish actions:false
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unconfirmed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row unreadable-journal
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row registry-unreadable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row orphan
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > recovery row content-missing
+Error: A6.3b words.rowSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ rowSentence experimental/portability/words.ts:20:57
+ ❯ experimental/portability/a6-3b-words.test.ts:127:117
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish restored
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish did-not-finish
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish unconfirmed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish not-added
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused no-locks
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused busy
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused listed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused registry-unreadable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused journal-unreadable
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-changed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > finish refused content-unreadable
+Error: A6.3b words.finishSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ finishSentence experimental/portability/words.ts:21:77
+ ❯ experimental/portability/a6-3b-words.test.ts:137:99
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove removed leftover
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused no-locks
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused busy
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused listed
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b: refusals, restore outcomes and recovery, each in plain words > remove refused registry-unreadable
+Error: A6.3b words.removeSentence: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ removeSentence experimental/portability/words.ts:22:77
+ ❯ experimental/portability/a6-3b-words.test.ts:143:125
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole restore: arrived and before-agents; nothing kept aside, nothing refused, no release note; details closed
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:166:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a composition made from a block is named among what is needed before an agent can use it
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:177:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a version this build cannot open is kept aside, with no promise about a later save (A6.3-D10)
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:183:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > refusals: did not arrive, by name, with the file still holding it; the lead says part did not arrive; details open
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:189:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a whole section refused: the project is unbound; the report says the compositions did not arrive and the file has them
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:197:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > a different packaged release is said, and the comparison values not stated are kept as such (A6.3-D14)
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:204:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N23: What arrived's sections appear exactly when their conditions hold, from the record alone > no compositions at all: no before-agents section
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:215:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > What arrived and the Compositions line
+Error: A6.3b words.arrivedOf: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ arrivedOf experimental/portability/words.ts:34:101
+ ❯ experimental/portability/a6-3b-words.test.ts:230:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/106]⎯
+
+ FAIL  experimental/portability/a6-3b-words.test.ts > A6.3b N30: no sentence derived from the record claims verification or completeness, or calls opening a check > the Compositions line: its count of approved versions is the one it is given, from this device's authority
+Error: A6.3b words.compositionsLine: not implemented
+ ❯ todo experimental/portability/words.ts:13:9
+     11| export type Names = Readonly<Record<string, string>>;
+     12| const todo = (what: string): never => {
+     13|   throw new Error(`A6.3b words.${what}: not implemented`);
+       |         ^
+     14| };
+     15| export const qualificationSentence = (_q: SaveQualification, _names: N…
+ ❯ compositionsLine experimental/portability/words.ts:35:103
+ ❯ experimental/portability/a6-3b-words.test.ts:238:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/106]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  106 failed | 1 passed (107)
+   Start at  12:40:30
+   Duration  383ms (transform 98ms, setup 0ms, collect 106ms, tests 36ms, environment 0ms, prepare 58ms)
+

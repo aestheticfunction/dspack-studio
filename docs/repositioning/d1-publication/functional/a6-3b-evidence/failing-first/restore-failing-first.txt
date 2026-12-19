@@ -1,0 +1,839 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/portability/a6-3b-restore.test.ts (77 tests | 77 failed) 765ms
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > astryx: listed once, bound, every record written and read back, nothing outside the new id 140ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > shadcn: listed once, bound, every record written and read back, nothing outside the new id 93ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N16: the write order: vocabulary, journeys, promotions, versions, drafts, conversions, the restore record; the registry last 10ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a copy with no compositions restores as an ordinary imported project, unbound, with its promotions record 8ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a bound, empty section restores composable 2ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > a refused section restores the screens and journeys, unbound, and records what was refused 9ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > RD-7: the plain keys are byte-identical to what saveVocab, saveFlows and saveBlockProvenance write, and read back through them 46ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > R8, X19: the same copy restored twice makes two projects with separate ids and scopes 3ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > D2: the restore holds its own lock throughout, and the registry lock only around the commit 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N9, X16: a journal that cannot be removed after success does not change the outcome 8ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X1: a file that is not a project copy 0ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > RD-2: without Web Locks no restore starts 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X2: storage that does not answer 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X3: a project list that cannot be read 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > a minted id that is already listed, or holds a key, is never used 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal: not restored (quota), clean 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the vocabulary: not restored (quota), clean 10ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journeys: not restored (quota), clean 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the block provenance: not restored (quota), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the promotions record: not restored (quota), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the versions record: not restored (quota), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the drafts record: not restored (quota), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the conversions record: not restored (quota), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the restore record: not restored (quota), clean 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal marked staged: not restored (quota), clean 5ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal: not restored (write), clean 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the vocabulary: not restored (write), clean 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journeys: not restored (write), clean 8ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the block provenance: not restored (write), clean 8ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the promotions record: not restored (write), clean 8ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the versions record: not restored (write), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the drafts record: not restored (write), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the conversions record: not restored (write), clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the restore record: not restored (write), clean 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal marked staged: not restored (write), clean 12ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: the registry write is refused for lack of space, and the registry then reads without the id: clean 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: refused for another reason 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > R18: a write that does not read back as written fails the restore, clean 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > N15: the block provenance is awaited, and its failure fails the restore 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X8: content that vanished before the commit (storage cleared elsewhere) is not restored 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X7, N8: a rollback that cannot remove a key marks the journal, and the next sweep finishes 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X10, N3: the registry cannot be read after the commit attempt: nothing is deleted, journal 'unconfirmed' 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered not-written, registry unreadable afterwards: everything kept 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unavailable, registry unreadable afterwards: everything kept 8ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered invalid, registry unreadable afterwards: everything kept 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unreadable, registry unreadable afterwards: everything kept 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > duplicate, which a new id should never meet, is unconfirmed: nothing is deleted 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered ok, and another tab's write removed the entry: did not finish, no second add, everything kept 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered commit-unconfirmed, and another tab's write removed the entry: did not finish, no second add, everything kept 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > RD-1: listed at first, removed before the settle read: did not finish, no second add 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > D1: an entry listed with other content is not taken as this restore's: unconfirmed 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X15, N13: listed, then storage cleared before the content check: listed, content missing 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal before 'staged', id not listed, lock free: its content and journal are removed, under the held lock 9ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > N6: a live restore in another tab (its lock held) is never touched, however old its journal 5ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > 'staged' and not listed: preserved, and offered as a restore that did not finish 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > N3: 'unconfirmed', and the registry now reads without the id: offered as did not finish; nothing removed 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal whose id is listed: only the journal is removed 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable journal is preserved and shown, removable only when the registry is readable and does not list it 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable registry: nothing is classified and nothing removed 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > N12: without Web Locks nothing is removed, and no recovery action is offered 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: ids abc and abc-2: cleaning abc never touches abc-2 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: content with no journal is never removed; a vocabulary and a restore record, not listed, are offered back 8ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: the sweep (R16, N6, N11, N12; D3) > X15 after a reload: a listed entry with the binding member and no vocabulary is shown 0ms
+     → A6.3b sweepRestores: not implemented
+   × A6.3b: Finish restoring (D4, N10) > lists the project with all its content, bound, and removes the journal 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > refuses when a recorded key's text changed since staging, and changes nothing 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > refuses (listed) and changes nothing 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > refuses (registry-unreadable) and changes nothing 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > refuses (journal-unreadable) and changes nothing 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > refuses (busy) and changes nothing 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > RD-2: refuses without Web Locks 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > D1: an add that does not hold is not repeated: did not finish again, everything kept 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Finish restoring (D4, N10) > an orphan is added back after its content is found in its readers' form 10ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Remove what was copied (D4, N10, RD-8) > removes only that id's keys, the journal last, and writes no project list 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (listed) and changes nothing 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (registry-unreadable) and changes nothing 7ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (busy) and changes nothing 6ms
+     → A6.3b restoreCopy: not implemented
+   × A6.3b: Remove what was copied (D4, N10, RD-8) > RD-2: refuses without Web Locks 6ms
+     → A6.3b restoreCopy: not implemented
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 77 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > astryx: listed once, bound, every record written and read back, nothing outside the new id
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > shadcn: listed once, bound, every record written and read back, nothing outside the new id
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:152:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N16: the write order: vocabulary, journeys, promotions, versions, drafts, conversions, the restore record; the registry last
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:190:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a copy with no compositions restores as an ordinary imported project, unbound, with its promotions record
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:203:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N26: a bound, empty section restores composable
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:212:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > a refused section restores the screens and journeys, unbound, and records what was refused
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:220:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > RD-7: the plain keys are byte-identical to what saveVocab, saveFlows and saveBlockProvenance write, and read back through them
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:231:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > R8, X19: the same copy restored twice makes two projects with separate ids and scopes
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:247:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > D2: the restore holds its own lock throughout, and the registry lock only around the commit
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:257:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that succeeds (R1/R2 in unit form, N16, N26, N27, R5) > N9, X16: a journal that cannot be removed after success does not change the outcome
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:265:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X1: a file that is not a project copy
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:288:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > RD-2: without Web Locks no restore starts
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:295:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X2: storage that does not answer
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:302:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > X3: a project list that cannot be read
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:308:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a restore that does not start writes nothing (X1, X2, X3, RD-2) > a minted id that is already listed, or holds a key, is never used
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:316:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the vocabulary: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journeys: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the block provenance: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the promotions record: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the versions record: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the drafts record: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the conversions record: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the restore record: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > QuotaExceededError at the journal marked staged: not restored (quota), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the vocabulary: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journeys: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the block provenance: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the promotions record: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the versions record: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the drafts record: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the conversions record: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the restore record: not restored (write), clean
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > UnknownError at the journal marked staged: not restored (write), clean
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:345:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: the registry write is refused for lack of space, and the registry then reads without the id: clean
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:356:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X9: refused for another reason
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:364:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > R18: a write that does not read back as written fails the restore, clean
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:372:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > N15: the block provenance is awaited, and its failure fails the restore
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:379:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X8: content that vanished before the commit (storage cleared elsewhere) is not restored
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:389:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: a write that fails at any stage lists nothing and leaves no key of the new id (R14, R15, X4 to X6, N14 in unit form) > X7, N8: a rollback that cannot remove a key marks the journal, and the next sweep finishes
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:399:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X10, N3: the registry cannot be read after the commit attempt: nothing is deleted, journal 'unconfirmed'
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:424:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered not-written, registry unreadable afterwards: everything kept
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unavailable, registry unreadable afterwards: everything kept
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered invalid, registry unreadable afterwards: everything kept
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > an unconfirmed commit never authorizes deletion: add answered unreadable, registry unreadable afterwards: everything kept
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:437:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > duplicate, which a new id should never meet, is unconfirmed: nothing is deleted
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:444:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered ok, and another tab's write removed the entry: did not finish, no second add, everything kept
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X11, N2, RD-1: the add answered commit-unconfirmed, and another tab's write removed the entry: did not finish, no second add, everything kept
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:459:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > RD-1: listed at first, removed before the settle read: did not finish, no second add
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:472:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > D1: an entry listed with other content is not taken as this restore's: unconfirmed
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:485:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the commit, re-established by id (D1, RD-1; N2, N3; X10, X11, X15) > X15, N13: listed, then storage cleared before the content check: listed, content missing
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:494:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal before 'staged', id not listed, lock free: its content and journal are removed, under the held lock
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:514:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N6: a live restore in another tab (its lock held) is never touched, however old its journal
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:526:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > 'staged' and not listed: preserved, and offered as a restore that did not finish
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:537:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N3: 'unconfirmed', and the registry now reads without the id: offered as did not finish; nothing removed
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:544:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > a journal whose id is listed: only the journal is removed
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:551:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable journal is preserved and shown, removable only when the registry is readable and does not list it
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:561:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > an unreadable registry: nothing is classified and nothing removed
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:569:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N12: without Web Locks nothing is removed, and no recovery action is offered
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:577:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: ids abc and abc-2: cleaning abc never touches abc-2
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:587:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > N11: content with no journal is never removed; a vocabulary and a restore record, not listed, are offered back
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:597:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: the sweep (R16, N6, N11, N12; D3) > X15 after a reload: a listed entry with the binding member and no vocabulary is shown
+Error: A6.3b sweepRestores: not implemented
+ ❯ sweepRestores experimental/portability/restore.ts:63:9
+     61| 
+     62| export async function sweepRestores(_deps: RestoreDeps): Promise<Recov…
+     63|   throw new Error("A6.3b sweepRestores: not implemented");
+       |         ^
+     64| }
+     65| 
+ ❯ experimental/portability/a6-3b-restore.test.ts:609:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > lists the project with all its content, bound, and removes the journal
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:617:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses when a recorded key's text changed since staging, and changes nothing
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:629:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (listed) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (registry-unreadable) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (journal-unreadable) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > refuses (busy) and changes nothing
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:643:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > RD-2: refuses without Web Locks
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:652:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > D1: an add that does not hold is not repeated: did not finish again, everything kept
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:659:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Finish restoring (D4, N10) > an orphan is added back after its content is found in its readers' form
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:668:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > removes only that id's keys, the journal last, and writes no project list
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:679:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (listed) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (registry-unreadable) and changes nothing
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > refuses (busy) and changes nothing
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:700:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/77]⎯
+
+ FAIL  experimental/portability/a6-3b-restore.test.ts > A6.3b: Remove what was copied (D4, N10, RD-8) > RD-2: refuses without Web Locks
+Error: A6.3b restoreCopy: not implemented
+ ❯ restoreCopy experimental/portability/restore.ts:59:9
+     57| 
+     58| export async function restoreCopy(_text: string, _deps: RestoreDeps, _…
+     59|   throw new Error("A6.3b restoreCopy: not implemented");
+       |         ^
+     60| }
+     61| 
+ ❯ staged experimental/portability/a6-3b-restore.test.ts:504:19
+ ❯ experimental/portability/a6-3b-restore.test.ts:709:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/77]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  77 failed (77)
+   Start at  12:31:58
+   Duration  2.28s (transform 843ms, setup 0ms, collect 1.24s, tests 765ms, environment 1ms, prepare 79ms)
+

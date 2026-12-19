@@ -1,0 +1,19 @@
+
+Running 15 tests using 2 workers
+
+[1/15] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:62:3 › A6a, replaced in the experimental build by A6.3b (D10) › no section, or an empty one: restored, What arrived reports, and no warning
+[2/15] [composer-experimental] › e2e/composer-d13a.spec.ts:154:3 › D1.3a: a project's own compositions › AC47, AC51 to AC53, AC56: a shadcn/ui preference form from scratch, on the project's own catalog
+[3/15] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:82:3 › A6a, replaced in the experimental build by A6.3b (D10) › a file with A6a's compositions: said not to have arrived, with its reason, in What arrived; the rest arrives under a new identity; the Sample and other projects are untouched
+[4/15] [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 1440 px: Projects, a project and the Sample, each in the same bar, axe-clean
+[5/15] [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 390 px: Projects, a project and the Sample, each in the same bar, axe-clean
+[6/15] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:121:3 › A6a, replaced in the experimental build by A6.3b (D10) › Save a copy writes the project's compositions, where A6a's export wrote none
+[7/15] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:139:3 › A6a, replaced in the experimental build by A6.3b (D10) › refused and cancelled restores write nothing, and raise no warning
+[8/15] [composer-experimental] › e2e/composer-v1-bar.spec.ts:320:5 › V1: one application bar › V1.9 and V1.12 at 320 px: Projects, a project and the Sample, each in the same bar, axe-clean
+[9/15] [composer-experimental] › e2e/composer-a6a-experimental.spec.ts:162:3 › A6a, replaced in the experimental build by A6.3b (D10) › S1, as R8: the same file twice is two projects, each reported, with no warning, at phone widths
+[10/15] [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 1440 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery
+[11/15] [composer-experimental] › e2e/composer-v4.spec.ts:169:3 › B: Projects, the front door › a project's card opens it, and its menu renames, duplicates, exports and removes it after a confirmation
+[12/15] [composer-experimental] › e2e/composer-v2-stage.spec.ts:448:5 › V2.4 to V2.7 and V2.9, row 24: where a project's compositions are kept and what applies to them › 390 px: “kept in this browser” is said once, by the bar's marker and the gallery's note; Export and the vocabulary are said once, in the gallery
+[13/15] [composer-experimental] › e2e/composer-beta.spec.ts:170:1 › an imported Astryx project under the owner's switch gets no blocks, the note says why, and the page posts today's bytes
+[14/15] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:706:1 › Astryx: surfaces beyond the blocks in Preview, at every size: axe, and nothing cut off, scrolled in a box or drawn over
+[15/15] [composer-experimental] › e2e/composer-blocks.spec.ts:275:1 › an imported project is never offered blocks: no block question in the plan request, no Block row, and the note says why
+  15 passed (34.6s)

@@ -1132,3 +1132,72 @@ its tree (`70402178`) equals the accepted head's.
 **Next: A6.3,** which requires a separate architectural reconciliation, product-owner decisions and then its own
 implementation authorization. Nothing in it has started. No experimental activation, hosted AI, authority
 provisioning, package publication or paid inference.
+
+## 26. A6.3a accepted, integrated and closed
+
+After A6.2's closure, A6.3's architectural reconciliation (`64587c7`) was accepted with the owner's qualifications, and
+its fourteen decisions, A6.3-D1 to A6.3-D14, were taken. A6.3 was split in two (A6.3-D13), and A6.3a alone was
+authorized: promotion-record safety, the fail-closed promotion gate (D6) and protected promotion writers (D7), in the
+experimental workspace ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 11;
+[../functional/A6.3a.md](../functional/A6.3a.md)).
+
+Its independent review (`7b080a2`) returned TARGETED REVISIONS REQUIRED: F-1 (a stale tab's promote or discard dropped
+provenance it held) and F-2 (connected Send transmitted a version the local gate refuses) material, F-3 to F-6 small.
+The owner authorized bounded corrections with a narrow L-4 extension (A6-DECISIONS.md, section 12), then a supplemental
+correction for R-1, New composition and Convert a screen through the same check (section 13). The final independent
+review (`3637a97`, ACCEPT) accepted them, and with them A6.3a.
+
+**Before merging**, #195 met every condition:
+- it was still at the accepted head `217464fbe490de75ed7ab6cfd1558a935cb74cf7`, with its base `main` at `fbe5a5e`;
+- it was mergeable and clean, with no reviews or review threads;
+- every one of its eleven CI runs passed on attempt 1, among them 50192325528 at `5575b61` (the last commit that
+  changes code or tests) and 50201282011 at the accepted head, with protocol P0 "baseline unchanged";
+- nothing outside `docs/` changed after `5575b61`;
+- the final review's 57 files and 56 checksums verify, the original review is byte-identical to `7b080a2` (69 files,
+  68 checksums), and every earlier review and the architecture records are unchanged;
+- production served `8135182a`.
+
+**The merge.** aestheticfunction/dspack-studio#195 was marked ready and merged by merge commit
+`e2ecfde444dac1baed658836c1b78b8d59c0d600`, pinned to the accepted head. Its parents are `fbe5a5e` and `217464f`, and
+its tree (`89ed0aa4`) equals the accepted head's.
+
+**The integration checks**, with their evidence in `../functional/a6-3a-evidence/closure/`:
+
+| Check | Result |
+|---|---|
+| Main CI (run 50277902691) | **Passed on its first attempt, every step.** Units: Composer 2,058, composer-core 1,104, authority 421 (3 skipped), block-bench 305. Typecheck passed; the prepared gates match their lock; the independent agent 190 of 190; S3 interop 4 of 4. Browser suites: web 109 (4 skipped), smoke and product 131, agent mode 90, experimental 1,002 (5 skipped), local-only 69, against the real agent 10; none failed or flaky. Default artifact clean of 123 markers; experimental and local-only isolation hold. Strip 1.06; Overview 1.64, inside the watch range. `protocol-p0` "baseline unchanged", the S3 validators passing; `production-hosted-ai-off` ran on `main` (20 rounds) and passed; Workers Builds passed. Nothing rerun |
+| Production deployment | Automatic: the merge's Workers Build uploaded version `7907a785`, and deployment `cd6501a0` serves it at 100%, with bindings and settings identical to `8135182a`'s |
+| Default artifact | **Unchanged in content.** 26 of production's 29 served files are byte-identical to what `8135182a` served; the three pages equal the merged build's apart from build-dependent values and the edge's analytics beacon. Clean of all 123 markers; no A6.3a marker, experimental workspace, A5 or local-runner string in anything production serves |
+| A6.3a in production | **Not present and not exercised.** It is experimental only; its acceptance rests on the independent reviews, the tests, the negative controls, the regression and connected evidence, and artifact isolation |
+| Production smoke | 31 of 32, the one failure environmental: the proxy refuses Cloudflare's analytics beacon, and Chromium's own favicon request answers 404 |
+| Production rendering | 54 of 54 |
+| A6a's default build | A6a's default spec against the live site, 11 of 11 |
+| Hosted AI | Off: `HOSTED_AI` is `off`, `/api/models` offers only `scripted`, and `/api/propose` is refused before any provider call |
+| Authority | Absent: no D1 database, no authority Durable Object namespace, no routes |
+
+**Recorded at the owner's direction:**
+
+1. **A6.3a is closed** here, in the roadmap ([../functional/ROADMAP.md](../functional/ROADMAP.md), section 7.40) and in
+   A6.3a.md section 20.
+   - Promotion-record safety is implemented and independently accepted.
+   - It is experimental only, and nothing was activated.
+   - A6.3b has not begun.
+2. **The final review is preserved unedited** under `../a6-3a-corrections-review/`, with its tree and 56 checksums
+   verified. The earlier reviews remain byte-identical.
+3. **The dispositions:**
+   - F-1 to F-6, the narrow L-4 extension, L-5 under F-2 and R-1 are accepted as corrected.
+   - O-1 and O-2 (two mutants no test detects; the code is correct) are recorded as optional test-hardening
+     opportunities.
+   - O-3 (the stale refusal names another tab or window as the cause) is recorded as a deferred UX refinement.
+   - I-1 to I-6 are retained.
+4. **Carried, unchanged:**
+   - the seven A6.3b reconciliation checkpoints, with the mandatory registry commit-uncertainty rule and the disclosure
+     of every saver qualification before download;
+   - the pre-Pilot A reliability checkpoint's six items, recorded, not authorized;
+   - L-2, a required, separately authorized pre-Pilot authorization-safety obligation;
+   - every retained A6.1, A6.2 and A6.3a finding; O6/A8's accessibility and real-device obligations;
+   - the existing performance thresholds and the Overview watch, its excursions recorded.
+
+**Next: A6.3b,** which requires a focused reconciliation of the owner's qualifications and then its own implementation
+authorization. Nothing in it has started. No experimental activation, hosted AI, authority provisioning, package
+publication or paid inference.

@@ -281,6 +281,8 @@ test("an imported project is never offered blocks: no block question in the plan
   await page.goto("/");
   await page.getByTestId("nav-projects").click();
   await page.getByTestId("import-project-input").setInputFiles({ name: "imported.composerproject.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
+  // A6.3b: a restore opens What arrived once; its own button closes it.
+  await page.getByTestId("what-arrived-close").click();
   await buildIsOpen(page); // V6b: an imported project opens on Build
   await askForScreen(page, "a queue of open support tickets with status and priority", { model: "hosted-ai" }); // V6b: in New…
   await expect(page.getByTestId("build-turn-1").getByTestId("bw-draft-unavailable")).toBeVisible({ timeout: 30_000 }); // V6b: nothing drafted

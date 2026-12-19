@@ -1,0 +1,38 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /tmp/claude-0/s/592674766503/scratchpad/pr/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+
+Running 8 tests using 1 worker
+
+[1/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:132:1 › K1 · a block-made DRAFT with an unresolved block item, record readable: Send is refused before anything leaves
+[WebServer] composer-runner: seeded demonstration 889257ab at 2026-12-18T03:16:35.219Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+
+[2/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:156:1 › K2 · an ordinary DRAFT, the record made unreadable while the confirmation is open: Send is refused, nothing leaves
+[WebServer] composer-runner: seeded demonstration 3bc09d23 at 2026-12-18T03:16:39.415Z
+
+[3/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:178:3 › K3 · an already FINALIZED device version, record unreadable before the page loads: what the runner receives
+[WebServer] composer-runner: seeded demonstration 5c6bf4e8 at 2026-12-18T03:16:43.725Z
+
+[4/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:178:3 › K3 · an already FINALIZED device version, record unreadable after the page loaded (stale view): what the runner receives
+[WebServer] composer-runner: seeded demonstration 2466c885 at 2026-12-18T03:16:47.629Z
+
+[5/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:214:1 › K4 · a FINALIZED block-made version with unresolved block items, record readable: what the runner receives
+[WebServer] composer-runner: seeded demonstration 2225d677 at 2026-12-18T03:16:50.855Z
+
+[6/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:236:1 › K5 · Send as the next number from a finalized version, record unreadable: the new draft is refused, nothing leaves
+[WebServer] composer-runner: seeded demonstration 4ea8a9eb at 2026-12-18T03:16:53.769Z
+
+[7/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:257:1 › K6 · the record becomes unreadable DURING preparation (after the draft is final here, as the first call leaves)
+[WebServer] composer-runner: seeded demonstration 76dbda0f at 2026-12-18T03:16:56.902Z
+
+[8/8] [composer-local] › e2e/zz-review-k-connected.spec.ts:282:1 › K7 · a genuinely packaged Sample version, record unreadable: sent as before (the owner's accepted exemption)
+[WebServer] composer-runner: seeded demonstration 1724ed03 at 2026-12-18T03:17:01.389Z
+
+  8 passed (33.7s)

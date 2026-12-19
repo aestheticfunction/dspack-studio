@@ -1,0 +1,166 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/portability/a6-3b-save.test.ts (11 tests | 11 failed) 203ms
+   × A6.3b: a copy of a project made here (R24 in unit form, R25) > astryx: the copy holds the section; its counts are the file's own; it plans back accepted; the text is the file itself 43ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: a copy of a project made here (R24 in unit form, R25) > shadcn: the copy holds the section; its counts are the file's own; it plans back accepted; the text is the file itself 12ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: a copy of a project made here (R24 in unit form, R25) > N1: sentinels planted everywhere a copy must not read appear nowhere in it; the saver reads only the project's own keys 6ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: a copy of a project made here (R24 in unit form, R25) > a qualification (conversions unreadable) still makes a copy, and says so 5ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: a copy of a project made here (R24 in unit form, R25) > R25, N22: a project that cannot be saved faithfully is blocked; the fallback is today's export exactly, named apart (A6.3-D9) 5ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: a copy of a restored project (R19 in unit form) > is saved with its binding, and carries the release history its restore recorded, unchanged by a second round 119ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: a copy of a restored project (R19 in unit form) > an unbound imported project is saved as today, with no compositions 2ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: a copy of a restored project (R19 in unit form) > RD-9: a repository project is not saved here (its Export is unchanged) 0ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: the preview describes the bytes, as the project is now (A6.3-D8) > a change during preparation is prepared again; the copy is of the project as it is now 3ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: the preview describes the bytes, as the project is now (A6.3-D8) > a project that keeps changing is not offered 3ms
+     → A6.3b prepareCopy: not implemented
+   × A6.3b: the preview describes the bytes, as the project is now (A6.3-D8) > the inputs change with the project's own keys and entry, and not with another project's 2ms
+     → A6.3b inputsOf: not implemented
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a project made here (R24 in unit form, R25) > astryx: the copy holds the section; its counts are the file's own; it plans back accepted; the text is the file itself
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a project made here (R24 in unit form, R25) > shadcn: the copy holds the section; its counts are the file's own; it plans back accepted; the text is the file itself
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:69:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a project made here (R24 in unit form, R25) > N1: sentinels planted everywhere a copy must not read appear nowhere in it; the saver reads only the project's own keys
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:97:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a project made here (R24 in unit form, R25) > a qualification (conversions unreadable) still makes a copy, and says so
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:106:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a project made here (R24 in unit form, R25) > R25, N22: a project that cannot be saved faithfully is blocked; the fallback is today's export exactly, named apart (A6.3-D9)
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:113:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a restored project (R19 in unit form) > is saved with its binding, and carries the release history its restore recorded, unchanged by a second round
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:142:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a restored project (R19 in unit form) > an unbound imported project is saved as today, with no compositions
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:156:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: a copy of a restored project (R19 in unit form) > RD-9: a repository project is not saved here (its Export is unchanged)
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:163:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: the preview describes the bytes, as the project is now (A6.3-D8) > a change during preparation is prepared again; the copy is of the project as it is now
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:179:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: the preview describes the bytes, as the project is now (A6.3-D8) > a project that keeps changing is not offered
+Error: A6.3b prepareCopy: not implemented
+ ❯ prepareCopy experimental/portability/save-copy.ts:44:9
+     42| 
+     43| export async function prepareCopy(_id: string, _deps: SaveDeps): Promi…
+     44|   throw new Error("A6.3b prepareCopy: not implemented");
+       |         ^
+     45| }
+     46| 
+ ❯ experimental/portability/a6-3b-save.test.ts:193:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  experimental/portability/a6-3b-save.test.ts > A6.3b: the preview describes the bytes, as the project is now (A6.3-D8) > the inputs change with the project's own keys and entry, and not with another project's
+Error: A6.3b inputsOf: not implemented
+ ❯ inputsOf experimental/portability/save-copy.ts:48:9
+     46| 
+     47| export function inputsOf(_id: string, _base: Base): string {
+     48|   throw new Error("A6.3b inputsOf: not implemented");
+       |         ^
+     49| }
+     50| 
+ ❯ experimental/portability/a6-3b-save.test.ts:199:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  12:38:10
+   Duration  1.68s (transform 802ms, setup 0ms, collect 1.21s, tests 203ms, environment 0ms, prepare 71ms)
+

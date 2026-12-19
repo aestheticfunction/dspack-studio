@@ -1,0 +1,45 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /tmp/claude-0/s/592674766503/scratchpad/pr/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+
+Running 10 tests using 1 worker
+
+[1/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:161:1 › S1 · an ordinary finalized device version, record readable: sent and stored, as before
+[WebServer] composer-runner: seeded demonstration 0f9715c5 at 2026-12-18T03:14:50.380Z
+
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+
+[2/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:173:3 › S2 · the same version, record unreadable before the page loads: refused, nothing leaves, the record is kept
+[WebServer] composer-runner: seeded demonstration ad03916e at 2026-12-18T03:14:54.639Z
+
+[3/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:173:3 › S2 · the same version, record unreadable after the page loaded: refused, nothing leaves, the record is kept
+[WebServer] composer-runner: seeded demonstration 679f3f22 at 2026-12-18T03:14:58.458Z
+
+[4/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:188:1 › S3 · a finalized block-made version with unresolved block items, record readable: refused, nothing leaves
+[WebServer] composer-runner: seeded demonstration fec81380 at 2026-12-18T03:15:02.219Z
+
+[5/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:202:1 › S4 · a genuinely packaged Sample version, record unreadable: sent, as the owner accepts
+[WebServer] composer-runner: seeded demonstration abbd4382 at 2026-12-18T03:15:06.564Z
+
+[6/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:213:1 › S5 · an ordinary draft, record made unreadable while the confirmation is open: refused before it is finalized
+[WebServer] composer-runner: seeded demonstration edd11599 at 2026-12-18T03:15:10.618Z
+
+[7/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:234:1 › S6 · the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves
+[WebServer] composer-runner: seeded demonstration 8fa1865b at 2026-12-18T03:15:14.120Z
+
+[8/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:256:1 › S7 · Send as the next number from a finalized version, record unreadable: refused before a new draft is made
+[WebServer] composer-runner: seeded demonstration e0e988be at 2026-12-18T03:15:17.723Z
+
+[9/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:273:1 › S8 · a block-made draft with an unresolved block item, record readable: Send is not offered, nothing leaves
+[WebServer] composer-runner: seeded demonstration b4abdfcc at 2026-12-18T03:15:21.308Z
+
+[10/10] [composer-local] › e2e/composer-local-a6-3a.spec.ts:289:1 › recorded · the record made unreadable as the request leaves the page
+[WebServer] composer-runner: seeded demonstration fb32f33d at 2026-12-18T03:15:25.053Z
+
+  10 passed (41.4s)

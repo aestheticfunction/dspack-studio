@@ -1,0 +1,66 @@
+# nc-5-no-restored-binding
+# file: experimental/workspace/context.ts
+# removed:
+project.source.kind === "imported" ? restoredReference(project.source.compositions) : undefined;
+# replaced with:
+project.source.kind === "imported" ? (void restoredReference, undefined) : undefined; // NEGATIVE CONTROL
+# test: experimental/workspace/a6-3b-context.test.ts
+# exit: 1
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ × experimental/workspace/a6-3b-context.test.ts > A6.3b: an imported project carrying the binding member is bound to its reference > imported, compositions made with astryx: bound 9ms
+   → expected { ok: false, reason: 'source' } to deeply equal { ok: true, context: { …(4) } }
+ × experimental/workspace/a6-3b-context.test.ts > A6.3b: an imported project carrying the binding member is bound to its reference > imported, compositions made with shadcn: bound 1ms
+   → expected { ok: false, reason: 'source' } to deeply equal { ok: true, context: { …(4) } }
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b: an imported project carrying the binding member is bound to its reference > an Example session of such a project is still not kept 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b: an imported project carrying the binding member is bound to its reference > an unsafe id is still refused first 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > an ordinary import (no binding member) 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > a reference the build does not package 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > a binding member that is not an object 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > a binding member that is null 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > a binding member that is a list 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > a binding member with no reference 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > an inherited reference 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > a repository project 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > a reference project's own field is not read from the binding member 0ms
+ ✓ experimental/workspace/a6-3b-context.test.ts > A6.3b negative controls: nothing else becomes bound > reference projects are unchanged 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  15:16:03
+   Duration  807ms (transform 410ms, setup 0ms, collect 567ms, tests 12ms, environment 0ms, prepare 67ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/a6-3b-context.test.ts > A6.3b: an imported project carrying the binding member is bound to its reference > imported, compositions made with astryx: bound
+ FAIL  experimental/workspace/a6-3b-context.test.ts > A6.3b: an imported project carrying the binding member is bound to its reference > imported, compositions made with shadcn: bound
+AssertionError: expected { ok: false, reason: 'source' } to deeply equal { ok: true, context: { …(4) } }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "context": {[39m
+[32m-     "id": "p1",[39m
+[32m-     "kind": "project",[39m
+[32m-     "name": "Pilot",[39m
+[32m-     "referenceId": "astryx",[39m
+[32m-   },[39m
+[32m-   "ok": true,[39m
+[31m+   "ok": false,[39m
+[31m+   "reason": "source",[39m
+[2m  }[22m
+
+ ❯ experimental/workspace/a6-3b-context.test.ts:15:90
+     13|   for (const reference of ["astryx", "shadcn"] as const) {
+     14|     it(`imported, compositions made with ${reference}: bound`, () => {
+     15|       expect(projectContext(project({ kind: "imported", compositions: …
+       |                                                                                          ^
+     16|     });
+     17|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
