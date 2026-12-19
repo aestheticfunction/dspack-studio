@@ -39,6 +39,22 @@ async function readsWhileRestoring(page: Page, act: () => Promise<void>, settled
   await page.waitForTimeout(1500);
   return (await gate.state(page)).reads - before;
 }
+/** L-2: how many of the authority reads `act` brings about come before the last digest it brings about. */
+async function readsBeforeLastHashing(page: Page, act: () => Promise<void>): Promise<number> {
+  await page.evaluate(() => ((window as any).__g.events = []));
+  await gate.log(page, true);
+  await act();
+  await page.waitForTimeout(1500);
+  await gate.log(page, false);
+  let reads = 0;
+  let before = 0;
+  for (const e of await gate.events(page)) {
+    if (/ read /.test(e)) reads++;
+    else if (/ digest /.test(e)) before = reads;
+  }
+  expect(before, "it reads the authority, then hashes").toBeGreaterThan(0);
+  return before;
+}
 
 const surface = (page: Page) => page.getByTestId("sim-surface");
 /** The simulation's state as the page shows it. */
@@ -305,8 +321,10 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
    * build under test; transient states read from the mutation records (gate.watchNodes), not only the settled page.
    */
   async function evaluationHeldAfterReads(page: Page, other: Page) {
-    // Measured: the reads this tab makes while a withdrawal of B (not the chosen A) reaches it, a revision only.
-    const reads = await readsWhileRestoring(page, () => withdrawIn(other), async () => {});
+    // Measured: the reads this tab makes while a withdrawal of B (not the chosen A) reaches it, a revision only, up to
+    // the last one after which it still hashes. L-2: the evaluation's authorization now ends with a confirming read of
+    // its own, after which nothing is hashed, so it is held after every other read (where it was held before L-2).
+    const reads = await readsBeforeLastHashing(page, () => withdrawIn(other));
     await restoreIn(other);
     await page.waitForTimeout(1500);
     // The same revision again: its evaluation reads the authority (A still approved) and is then held.
@@ -339,7 +357,8 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
     await expect(surface(page)).toHaveCount(0);
     const mark = await gate.watch(page);
     await gate.watchNodes(page, WATCHED);
-    // The older evaluation's answer (A usable, read before the withdrawal) arrives.
+    // The older evaluation, begun before the withdrawal, arrives. (Since L-2 its authorization's confirming read sees the
+    // withdrawal; whatever it answers, the showing's refusal has set it aside.)
     await gate.drain(page);
     await page.waitForTimeout(1500);
     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
