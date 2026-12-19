@@ -21,7 +21,7 @@ import { createHost, pinsFor, type CompositionDefinition, type Governor, type Ho
 import { describeComposition } from "@dspack-studio/composer-core/discovery";
 import type { Authority } from "./authority";
 import { agentEligibility, type EligibilityReason } from "./eligibility";
-import { originOf, ownProject, promotionBlockers, type LoadedLibrary, type VersionCheck } from "./runtime";
+import { originOf, ownProject, promotionBlockers, promotionState, type LoadedLibrary, type VersionCheck } from "./runtime";
 import { shaOf } from "./withdrawal";
 
 type Json = Record<string, any>;
@@ -95,15 +95,30 @@ export type ReferenceAuthorization =
 /**
  * Read the authority now and evaluate an exact reference: it must name a version here (never another in its
  * place), its definition must still hash as referenced, and it must be eligible at this moment.
+ *
+ * L-2: eligibility reads two records other tabs share, the authority and the promotion gate's, and awaits between
+ * them, so either can change while it is evaluated. An eligible answer is therefore confirmed: the authority is read
+ * again and the gate's state taken again, and `ok` is answered only if both are what the evaluation used (the whole
+ * record, since a protocol approval does not raise its generation; the gate's own reading of its record). On a
+ * difference it is evaluated once more from what holds then, with its own confirmation; a second difference refuses.
+ * A refusal is not confirmed: the next call decides again. Nothing is written. A writer that commits after these
+ * final reads is not seen by this call (L-2.md, RL-1).
  */
 export async function authorizeReference(ctx: DiscoveryContext, ref: CompositionReference): Promise<ReferenceAuthorization> {
   const c = ctx.loaded.library.get(ref.composition, ref.version);
   if (!c) return { ok: false, code: "unknown", reason: `there is no ${ref.composition} v${ref.version} here; no other version is used in its place` };
   if ((await shaOf(c)) !== ref.definitionSha256) return { ok: false, code: "altered", reason: `${ref.composition} v${ref.version} here is not the definition this reference names` };
-  const record = await ctx.authority.read();
-  const e = await eligibilityOf(ctx, c, record);
-  if (!e.eligible) return { ok: false, code: "ineligible", reason: `${c.name} v${c.version} is not eligible for agents now`, reasons: e.reasons, generation: record.generation };
-  return { ok: true, definition: c, generation: record.generation };
+  let record = await ctx.authority.read();
+  for (let evaluation = 1; ; evaluation++) {
+    // Taken in the same synchronous task as the evaluation’s own gate read, which it makes before its first await.
+    const gate = JSON.stringify(promotionState(ctx.loaded));
+    const e = await eligibilityOf(ctx, c, record);
+    if (!e.eligible) return { ok: false, code: "ineligible", reason: `${c.name} v${c.version} is not eligible for agents now`, reasons: e.reasons, generation: record.generation };
+    const late = await ctx.authority.read();
+    if (JSON.stringify(late) === JSON.stringify(record) && JSON.stringify(promotionState(ctx.loaded)) === gate) return { ok: true, definition: c, generation: record.generation };
+    if (evaluation === 2) return { ok: false, code: "ineligible", reason: `${c.name} v${c.version} is not authorized now: this device’s approvals or block information changed while it was being checked`, generation: late.generation };
+    record = late;
+  }
 }
 
 export type Resolution =
@@ -124,6 +139,10 @@ export async function resolve(ctx: DiscoveryContext, ref: CompositionReference, 
   const approval = ctx.checks.get(keyOf(c))?.approval;
   if (!approval || !host.approve(c.id, approval).approved) return { ok: false, code: "ineligible", reason: "its current check could not authorize it" };
   const shown = await host.show(c.id, { data: input.data, ...(input.state ? { state: input.state } : {}) });
+  // L-2: rendering is asynchronous. Authorize again before the host's answer is looked at (session.ts's order), so
+  // nothing rendered across a change is returned. This host is the call's own and is discarded with it.
+  const after = await authorizeReference(ctx, ref);
+  if (!after.ok) return { ok: false, code: after.code, reason: after.reason, ...(after.reasons ? { reasons: after.reasons } : {}) };
   if (!shown.ok) {
     // A5 (R6): the host's own stage and first refusing rule, reported as it gave them, so a designer can be told what
     // refused it. Informational only: nothing decides anything from them.
