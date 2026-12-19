@@ -1,0 +1,12 @@
+[experimental]
+base webpack-7f65f2d37f5e44d2.js (5481 bytes); head webpack-1ffdbd73b9d918bf.js (5481 bytes)
+equal as served: False
+equal once content hashes are placeholders: False
+equal once content hashes are placeholders and f and l are swapped in the base: True
+exit 0
+[local]
+base webpack-9f036e4d802363e5.js (5481 bytes); head webpack-f25838f552d29f57.js (5481 bytes)
+equal as served: False
+equal once content hashes are placeholders: False
+equal once content hashes are placeholders and f and l are swapped in the base: True
+exit 0

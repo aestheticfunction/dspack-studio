@@ -1046,7 +1046,7 @@ Record: [A6.3b.md](A6.3b.md), section 22; [A6-DECISIONS.md](A6-DECISIONS.md), se
 
 Record: [A6.3b.md](A6.3b.md), section 23; [A6-DECISIONS.md](A6-DECISIONS.md), section 17; [../v6/ACCEPTANCE.md](../v6/ACCEPTANCE.md), section 27.
 
-### 7.44 L-2: authorized
+### 7.44 L-2: authorized, built, and stopped at the independent acceptance checkpoint
 
 | | Decision or result |
 |---|---|
@@ -1054,6 +1054,13 @@ Record: [A6.3b.md](A6.3b.md), section 23; [A6-DECISIONS.md](A6-DECISIONS.md), se
 | Baseline | `main` at `c899d6f`; this branch fast-forwarded to A6.3b's closure `59ccf00`, keeping `405c255` and `59ccf00` as they are |
 | Reconciliation | The two boundaries, the shared records they read, the accepted rules they must keep, L2-RD-1 to RD-7, AC-1 to AC-10 and RL-1 to RL-5, before any code ([L-2.md](L-2.md), sections 1 to 8). No material decision found |
 | Not authorized | A discovery redesign; a change of authority policy; a transaction across stores; the pre-Pilot recovery UX obligation, I4, the reliability checkpoint's six items, the typed-input assessment, A8 and activation, each separately authorized; a merge, deployment or activation |
+| Failing first | `78f4712`, at code identical to `59ccf00`: the L-2 units 48 of 72 failing and the browser spec 8 of 12, every failure on its intended assertion, every control passing ([L-2.md](L-2.md), section 10) |
+| As built | `3edf4ea`, one source file (`discovery.ts`): `authorizeReference` confirms an eligible evaluation against the authority record and the promotion gate's state, evaluates once more on a difference and refuses on a second, fail closed; `resolve` authorizes again after `host.show`, before looking at the host's answer. No exported type, signature or caller changed; nothing written (section 9) |
+| Evidence | [l-2-evidence/](l-2-evidence/): units 72 of 72 and browser 12 of 12 at Astryx and shadcn/ui, A2UI 0.9.1 and 1.0 (B2 held at 64 positions, never drawn); eleven mutations, each caught; the default artifact unchanged but for per-build values, and the experimental and local-only artifacts differing in content only in the two corrected functions (the rest renamings and per-build values); `pnpm test` (Composer 2,372), typecheck, local-only 69, smoke and product 131, agent mode 90, the real agent 10; the experimental suite's second complete run 1,088 passed with 1 failure (below), its third running when this was committed (sections 11 to 14) |
+| For the reviewer | **E-7**: A5's L13 and L14 failed at the head because their hold point, after a revision's last authority read, no longer exists (the confirmation is that read and nothing is hashed after it; measured). Their helper was changed, test only, to hold before it (`18e73b9`); the adapted L13 no longer catches the loss of N1's refusal-branch guard in the browser, the unit test does. Departs from AC-8 as written; not decided here. The experimental suite's second complete run failed once: R4's inspector gate at A2UI 1.0, on a path that does not reach `discovery.ts`, from a saved state that held the approval it did not read; 40 of 40 alone, cause not established. E-1 and E-2: two new tests corrected after the correction was written, each re-run at the base (sections 13.1, 13.2 and 15) |
+| Exact-head CI | In the pull request's description (section 17) |
+| Status | **Draft pull request; stopped at the independent acceptance checkpoint.** Not self-accepted, merged, deployed or activated; nothing else begun |
+| Carried, unchanged | RL-1 to RL-5; L-1 and L-3 to L-8; R-1; U-1 deferred; O-1 to O-7; the reliability checkpoint's six items; I4; the typed-input assessment; A8 (R28 and N29 not executed); the strip limit 1.35 and the Overview limit 2.1 with its 1.40 to 1.70 watch |
 
 ## 8. Unchanged boundaries
 

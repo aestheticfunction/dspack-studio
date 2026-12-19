@@ -1,0 +1,24 @@
+M1 resolve does not authorize again after host.show
+    caught: yes (24 of 72 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+M2 resolve authorizes again only after looking at the host's answer
+    caught: yes (4 of 72 fail) {'R5': 4}
+M3 no confirmation: an eligible evaluation answers ok at once
+    caught: yes (24 of 72 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4}
+M4 the confirmation compares the authority only
+    caught: yes (12 of 72 fail) {'A1a': 8, 'A1b': 4}
+M5 the confirmation compares the gate only
+    caught: yes (12 of 72 fail) {'A2': 8, 'A4': 4}
+M6 the authority is compared by generation, not as the whole record
+    caught: yes (4 of 72 fail) {'A4': 4}
+M7 the gate's state is taken after the evaluation, not before it
+    caught: yes (12 of 72 fail) {'A1a': 8, 'A1b': 4}
+M8 any difference refuses at once (no second evaluation)
+    caught: yes (32 of 72 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A3a': 4, 'A3b': 4, 'A3c': 4}
+M9 the second evaluation uses the first read, not what holds then
+    caught: yes (16 of 72 fail) {'A2': 8, 'A3a': 4, 'A3b': 4}
+M10 a third evaluation is allowed
+    caught: yes (4 of 72 fail) {'A4': 4}
+M11 a refusal is confirmed: an ineligible answer from a changed read becomes ok on the second evaluation
+    caught: yes (32 of 72 fail) {'A2': 8, 'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+discovery.ts restored byte-for-byte
+exit 0

@@ -1,0 +1,25 @@
+== head default (3edf4eaf200a1e03eba6ca2cb3773b5afa81f7d4) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+== head experimental ==
+ ✓ Compiled successfully in 20.0s
+== head local-only ==
+ ✓ Compiled successfully in 17.0s
+== head check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== head check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== base default (59ccf00b26e90e3676872ce2b471c270dbc13741) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+== base experimental ==
+ ✓ Compiled successfully in 22.0s
+== base local-only ==
+ ✓ Compiled successfully in 21.0s
+== base check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== base check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+back at 3edf4eaf200a1e03eba6ca2cb3773b5afa81f7d4 on claude/dazzling-sagan-jlnn5t
+done
+exit 0
