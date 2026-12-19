@@ -1,0 +1,61 @@
+totals: {'passed': 4, 'failed': 8}
+PASS | composer-experimental | B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+FAIL | composer-experimental | B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+       Error: drawn after the withdrawal; said: []
+FAIL | composer-experimental | B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads
+       Error: held at digest 1 of 10: drawn across the change
+       position {"k": 1, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 2, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 3, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 4, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 5, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 6, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 7, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 8, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 9, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 10, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+PASS | composer-experimental-a2ui-1.0 | B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+FAIL | composer-experimental-a2ui-1.0 | B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+       Error: drawn after the withdrawal; said: []
+FAIL | composer-experimental-a2ui-1.0 | B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads
+       Error: held at digest 1 of 10: drawn across the change
+       position {"k": 1, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 2, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 3, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 4, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 5, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 6, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 7, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 8, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 9, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 10, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+PASS | composer-experimental | B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+FAIL | composer-experimental | B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+       Error: drawn after the withdrawal; said: []
+FAIL | composer-experimental | B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads
+       Error: held at digest 1 of 10: drawn across the change
+       position {"k": 1, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 2, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 3, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 4, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 5, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 6, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 7, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 8, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 9, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 10, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+PASS | composer-experimental-a2ui-1.0 | B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+FAIL | composer-experimental-a2ui-1.0 | B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+       Error: drawn after the withdrawal; said: []
+FAIL | composer-experimental-a2ui-1.0 | B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; refused; drawn again once it reads
+       Error: held at digest 1 of 10: drawn across the change
+       position {"k": 1, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 2, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 3, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 4, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 5, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 6, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 7, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 8, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 9, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}
+       position {"k": 10, "of": 10, "drawn": true, "surface": 1, "unavailable": null, "said": null}

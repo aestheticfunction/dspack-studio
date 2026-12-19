@@ -1,0 +1,121 @@
+totals: {'passed': 24, 'failed': 48}
+PASS | L-2 · astryx at A2UI 0.9.1 C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them
+PASS | L-2 · astryx at A2UI 0.9.1 R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before
+FAIL | L-2 · astryx at A2UI 0.9.1 A1a (AC-1) ordinary: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 A1b (AC-1) promoted: the record changes right after the gate read it so that its block is unavailable: that call refuses with the gate's reason
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+PASS | L-2 · astryx at A2UI 0.9.1 A3a (AC-3) control: another version's approval is recorded right after the call read the authority: it is still authorized
+PASS | L-2 · astryx at A2UI 0.9.1 A3b (AC-3) control: the other finalized version is withdrawn right after the call read the authority: this one is still authorized
+PASS | L-2 · astryx at A2UI 0.9.1 A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized
+FAIL | L-2 · astryx at A2UI 0.9.1 A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing
+       AssertionError: expected 'AUTHORIZED from inputs it could not c…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 R1 (AC-5) ordinary: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (15 co…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 R1 (AC-5) promoted: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (8 com…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 R2 (AC-5) ordinary: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 R2 (AC-5) promoted: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+PASS | L-2 · astryx at A2UI 0.9.1 R3 (AC-6) control: another version's approval and another composition's entry change while the host renders: the rendering is returned, unchanged
+FAIL | L-2 · astryx at A2UI 0.9.1 R5 (AC-6): a rendering the host refuses, during which the version is withdrawn as rendering begins, is reported as ineligible (session.ts's order)
+       AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 0.9.1 S1 (AC-5, a caller): the simulated agent's resolution is refused when its version is withdrawn while the host renders
+       AssertionError: expected 'RESOLVED across the withdrawal' to be 'ineligible' // Object.is equality
+PASS | L-2 · astryx at A2UI 1.0 C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them
+PASS | L-2 · astryx at A2UI 1.0 R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before
+FAIL | L-2 · astryx at A2UI 1.0 A1a (AC-1) ordinary: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 A1b (AC-1) promoted: the record changes right after the gate read it so that its block is unavailable: that call refuses with the gate's reason
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+PASS | L-2 · astryx at A2UI 1.0 A3a (AC-3) control: another version's approval is recorded right after the call read the authority: it is still authorized
+PASS | L-2 · astryx at A2UI 1.0 A3b (AC-3) control: the other finalized version is withdrawn right after the call read the authority: this one is still authorized
+PASS | L-2 · astryx at A2UI 1.0 A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized
+FAIL | L-2 · astryx at A2UI 1.0 A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing
+       AssertionError: expected 'AUTHORIZED from inputs it could not c…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 R1 (AC-5) ordinary: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (15 co…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 R1 (AC-5) promoted: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (8 com…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 R2 (AC-5) ordinary: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 R2 (AC-5) promoted: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+PASS | L-2 · astryx at A2UI 1.0 R3 (AC-6) control: another version's approval and another composition's entry change while the host renders: the rendering is returned, unchanged
+FAIL | L-2 · astryx at A2UI 1.0 R5 (AC-6): a rendering the host refuses, during which the version is withdrawn as rendering begins, is reported as ineligible (session.ts's order)
+       AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+FAIL | L-2 · astryx at A2UI 1.0 S1 (AC-5, a caller): the simulated agent's resolution is refused when its version is withdrawn while the host renders
+       AssertionError: expected 'RESOLVED across the withdrawal' to be 'ineligible' // Object.is equality
+PASS | L-2 · shadcn at A2UI 0.9.1 C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them
+PASS | L-2 · shadcn at A2UI 0.9.1 R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before
+FAIL | L-2 · shadcn at A2UI 0.9.1 A1a (AC-1) ordinary: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 A1b (AC-1) promoted: the record changes right after the gate read it so that its block is unavailable: that call refuses with the gate's reason
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+PASS | L-2 · shadcn at A2UI 0.9.1 A3a (AC-3) control: another version's approval is recorded right after the call read the authority: it is still authorized
+PASS | L-2 · shadcn at A2UI 0.9.1 A3b (AC-3) control: the other finalized version is withdrawn right after the call read the authority: this one is still authorized
+PASS | L-2 · shadcn at A2UI 0.9.1 A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized
+FAIL | L-2 · shadcn at A2UI 0.9.1 A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing
+       AssertionError: expected 'AUTHORIZED from inputs it could not c…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 R1 (AC-5) ordinary: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (2 com…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 R1 (AC-5) promoted: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (9 com…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 R2 (AC-5) ordinary: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 R2 (AC-5) promoted: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+PASS | L-2 · shadcn at A2UI 0.9.1 R3 (AC-6) control: another version's approval and another composition's entry change while the host renders: the rendering is returned, unchanged
+FAIL | L-2 · shadcn at A2UI 0.9.1 R5 (AC-6): a rendering the host refuses, during which the version is withdrawn as rendering begins, is reported as ineligible (session.ts's order)
+       AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 0.9.1 S1 (AC-5, a caller): the simulated agent's resolution is refused when its version is withdrawn while the host renders
+       AssertionError: expected 'RESOLVED across the withdrawal' to be 'ineligible' // Object.is equality
+PASS | L-2 · shadcn at A2UI 1.0 C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them
+PASS | L-2 · shadcn at A2UI 1.0 R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before
+FAIL | L-2 · shadcn at A2UI 1.0 A1a (AC-1) ordinary: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 A1b (AC-1) promoted: the record changes right after the gate read it so that its block is unavailable: that call refuses with the gate's reason
+       AssertionError: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration
+       AssertionError: expected 'AUTHORIZED across the withdrawal' to be 'ineligible' // Object.is equality
+PASS | L-2 · shadcn at A2UI 1.0 A3a (AC-3) control: another version's approval is recorded right after the call read the authority: it is still authorized
+PASS | L-2 · shadcn at A2UI 1.0 A3b (AC-3) control: the other finalized version is withdrawn right after the call read the authority: this one is still authorized
+PASS | L-2 · shadcn at A2UI 1.0 A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized
+FAIL | L-2 · shadcn at A2UI 1.0 A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing
+       AssertionError: expected 'AUTHORIZED from inputs it could not c…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 R1 (AC-5) ordinary: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (2 com…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 R1 (AC-5) promoted: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering
+       AssertionError: expected 'RESOLVED across the withdrawal (9 com…' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 R2 (AC-5) ordinary: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 R2 (AC-5) promoted: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason
+       AssertionError: expected 'RESOLVED across the change' to be 'ineligible' // Object.is equality
+PASS | L-2 · shadcn at A2UI 1.0 R3 (AC-6) control: another version's approval and another composition's entry change while the host renders: the rendering is returned, unchanged
+FAIL | L-2 · shadcn at A2UI 1.0 R5 (AC-6): a rendering the host refuses, during which the version is withdrawn as rendering begins, is reported as ineligible (session.ts's order)
+       AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+FAIL | L-2 · shadcn at A2UI 1.0 S1 (AC-5, a caller): the simulated agent's resolution is refused when its version is withdrawn while the host renders
+       AssertionError: expected 'RESOLVED across the withdrawal' to be 'ineligible' // Object.is equality
