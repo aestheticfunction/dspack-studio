@@ -406,7 +406,8 @@ for (const ref of REFS)
         const auth = await authorizeReference({ ...ctx, authority }, await refOf(ordinary));
         expect(auth.ok ? "AUTHORIZED from inputs it could not confirm" : auth.code).toBe("ineligible");
         if (!auth.ok) expect(auth.reason).toMatch(CHANGING);
-        expect(authority.reads(), "a bounded number of reads").toBeLessThanOrEqual(4);
+        // L2-RD-2: at most two evaluations, the second from the confirmation's own read: three reads in all.
+        expect(authority.reads(), "at most two evaluations").toBeLessThanOrEqual(3);
         expect(snapshot(s.base), "nothing stored changed").toBe(stored);
         // Once things settle, the next call authorizes it by the existing rules.
         expect((await authorizeReference(ctx, await refOf(ordinary))).ok).toBe(true);
