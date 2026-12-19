@@ -1,0 +1,30 @@
+GET / -> 200 (7891 bytes)
+GET /api/authority -> 404 (52 bytes)
+GET /api/authority/health -> 404 (52 bytes)
+GET /api/models -> 200 (24 bytes)
+production index references 9 static files; main's default build (this review) references 9
+names in production not in main's build: 2
+names in main's build not in production: 2
+_next/static/chunks/app/page-267d1ce63e7dcce8.js
+	_next/static/chunks/app/page-6f514506be6b7bde.js
+_next/static/chunks/main-app-392e6a9158150230.js
+	_next/static/chunks/main-app-b32f3dc47e67e543.js
+production index contains "save-copy-dialog": 0
+production index contains "composer.experimental.restore.": 0
+production index contains "composer.experimental.workspace.": 0
+production index contains "what-arrived": 0
+
+Production's index and the 9 static files it references, fetched by public GET and searched for this review's A6.3b words (files containing each):
+  save-copy-dialog                     0
+  save-blocked-alert                   0
+  what-arrived                         0
+  restore-rows                         0
+  restore-line                         0
+  composer.experimental.restore.       0
+  composer.experimental.workspace.     0
+  Save a copy                          0
+  Restore a copy                       0
+  Finish restoring                     0
+  -screens-and-journeys                0
+Two of the nine names (app/page-*, main-app-*) differ from this review's build of main; they are per-environment
+bundles of the deployed build and were not compared further (production serves main, not the pull request).

@@ -1,0 +1,26 @@
+first restore: What arrived mentions block items=true
+C  restored project, record present: primary control="draft-resolve"
+1  restored project, record lost: primary control="draft-show-left" (RD-5 holds it when this is not draft-approve)
+1  the page says the block information can’t be read: true
+2  Save a copy dialog state="ready"; "Before you save" shown=false
+2  dialog text: Save a copy of “Pilot copy” A file you can keep, or open in another browser. Restoring it makes a new project; it never changes this one. In this copy 15 screens kept in Build 1 journey 3 compositions: 2 finalized versions and 2 drafts Not in this copy Approvals and check results. They stay on this device; a restored copy is checked and approved again where it is opened. Anything kept for this session only, such as Build results you have not kept. Older builds Builds of Composer without Compositions open this file without its compositions, and say so. Technical details CancelSave a copy
+2  the original copy's "records-table" item carries promotedFrom=true; the copy saved after the loss carries promotedFrom=false
+3  second restore: What arrived mentions block items=false
+3  second restore: stored promotions record={"schema":"composer.experimental.workspace/promotions","version":1,"data":{"promoted":[]}}
+3  re-restored project: primary control="draft-approve"
+3  a person's approval of the block-made draft went through: standing="device", status text="Approved on this device for A2UI 0.9.1"
+M  the same record malformed instead of lost: Save a copy dialog state="blocked"
+M  it says: This project cannot be saved yet The record of which compositions came from blocks could not be read on this device. Nothing was downloaded. A copy that left this out would be missing work you made, so Composer does not make one. Everything in this project stays as it is on this device.
+first restore: What arrived mentions block items=true
+C  restored project, record present: primary control="draft-resolve"
+1  restored project, record lost: primary control="draft-show-left" (RD-5 holds it when this is not draft-approve)
+1  the page says the block information can’t be read: true
+2  Save a copy dialog state="ready"; "Before you save" shown=false
+2  dialog text: Save a copy of “Pilot copy” A file you can keep, or open in another browser. Restoring it makes a new project; it never changes this one. In this copy 15 screens kept in Build 1 journey 3 compositions: 2 finalized versions and 2 drafts Not in this copy Approvals and check results. They stay on this device; a restored copy is checked and approved again where it is opened. Anything kept for this session only, such as Build results you have not kept. Older builds Builds of Composer without Compositions open this file without its compositions, and say so. Technical details CancelSave a copy
+2  the original copy's "records-table" item carries promotedFrom=true; the copy saved after the loss carries promotedFrom=false
+3  second restore: What arrived mentions block items=false
+3  second restore: stored promotions record={"schema":"composer.experimental.workspace/promotions","version":1,"data":{"promoted":[]}}
+3  re-restored project: primary control="draft-approve"
+3  a person's approval of the block-made draft went through: standing="device", status text="Approved on this device for A2UI 1.0"
+M  the same record malformed instead of lost: Save a copy dialog state="blocked"
+M  it says: This project cannot be saved yet The record of which compositions came from blocks could not be read on this device. Nothing was downloaded. A copy that left this out would be missing work you made, so Composer does not make one. Everything in this project stays as it is on this device.

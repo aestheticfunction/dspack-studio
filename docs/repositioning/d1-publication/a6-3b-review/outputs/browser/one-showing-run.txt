@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/zz-review-one-showing.spec.ts:67:3 › REVIEW: one-showing recovery visibility › P1, P3: lock held elsewhere: no row and nothing changed; free: the row on the next showing; Finish restoring lists it (22.0s)
+  ✓  2 [composer-experimental] › e2e/zz-review-one-showing.spec.ts:123:3 › REVIEW: one-showing recovery visibility › P2: natural collisions when both pages reload together and Projects is shown at once (1.5m)
+
+  2 passed (1.9m)
+exit 0

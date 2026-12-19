@@ -1,0 +1,18 @@
+--- a51cdd4 (the failed run's commit) to the head, outside docs/:
+ e2e/composer-a6-3b-tabs.spec.ts | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+--- 7a14f06 itself:
+7a14f06 test(a6.3b): N7 shows Projects only once no look at the restore's lock is in progress
+
+ e2e/composer-a6-3b-tabs.spec.ts | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+--- product code (apps/composer, test files excluded) changed after efc1b60: 0 files
+--- playwright configuration changed by the pull request:
+--- a/playwright.composer-experimental.config.ts
++++ b/playwright.composer-experimental.config.ts
+-  projects: [{ name: "composer-experimental", testMatch: [...] },
++  projects: [{ name: "composer-experimental", testMatch: [...] },
+-      testMatch: [...],
++      testMatch: [...],
+--- test.skip / test.fixme / test.only / retries in A6.3b's specs:
+(none)
