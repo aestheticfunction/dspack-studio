@@ -521,3 +521,27 @@ within the accepted architecture ([A6.3-ARCHITECTURE.md](A6.3-ARCHITECTURE.md)) 
 | Stop | A draft pull request, at the **independent acceptance checkpoint** |
 
 What the reconciliation found and what was done are in [A6.3b.md](A6.3b.md).
+
+## 16. The A6.3b review and the owner's supplemental authorization: F-1, F-2 and F-3
+
+The independent review of the A6.3b candidate ([REVIEW.md](../a6-3b-review/REVIEW.md),
+`756311c0bd20b5d152843671688c9416de5ba794` on `claude/nice-darwin-jrawqr`, of candidate
+`6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852`, pull request 196) returned **TARGETED REVISIONS REQUIRED**. The product
+owner accepted that review and authorized targeted corrections for **F-1, F-2 and F-3 only**. The review is preserved
+**unedited** (70 tracked files, 69 valid checksums, tree equal to `756311c`'s). Sections 1 to 15 stand as written; no
+accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Correction baseline | Draft pull request 196 at its exact head `6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852` |
+| **F-1** (Save integrity) | **Authorized.** The existing RD-5 fail-closed invariant extended to Save a copy. No separate provenance policy; the existing approval boundary not weakened. Legitimately absent optional records distinguished from missing approval-critical information. The expressly authorized screens-and-journeys-only fallback preserved where applicable under A6.3-D9, with clear disclosure |
+| **F-2** (Qualification disclosure) | **Authorized.** Focused regression coverage that every applicable saver qualification is visible before the download, including the corrected F-1 state |
+| **F-3** (Restore error presentation) | **Authorized.** A clear, actionable outcome when an unexpected restore failure occurs; the interface does not remain indefinitely in a reading state. Every journal, registry confirmation and data-preservation rule preserved: **an unexpected exception never authorizes uncertain cleanup** |
+| Required | Failing-first evidence, positive controls and bounded negative controls for the corrections. The relevant unit, browser, regression and artifact isolation checks repeated at both supported A2UI versions and both packaged design systems. The supplemental authorization, the changed-file inventory, the implementation, the evidence and the exact-head CI results recorded |
+| Accepted, not revisited | The N7 synchronization correction (`7a14f06`). The disclosed **one-showing recovery visibility limitation**, accepted **for Pilot** |
+| Deferred | The review's **O-1 to O-7** |
+| Retained | Every existing limitation, accessibility obligation (A8, R28 and N29 among them), reliability checkpoint (the six pre-Pilot items; L-2) and performance threshold, with the Overview watch |
+| Not authorized | Anything beyond F-1, F-2 and F-3. Any merge, deployment or activation of functionality; self-acceptance; the next roadmap increment. The pull request stays in draft |
+
+The candidate stops at the **targeted independent acceptance checkpoint**. What was done is in [A6.3b.md](A6.3b.md),
+section 22.
