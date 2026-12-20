@@ -1,6 +1,6 @@
 # Recovery UX · Finish restoring and Remove what was copied, when they throw
 
-**Draft, at the independent acceptance checkpoint: authorized, reconciled and planned before any code (sections 1 to 8), then built, tested and recorded (sections 9 to 19).** The authorization is
+**Accepted, merged (`697aa66`) and closed: the required pre-Pilot recovery UX obligation is satisfied; RU-RL-1 and RU-RL-1a are required pre-Pilot corrections (section 20).** Sections 1 to 8 were written before any code, sections 9 to 19 record the candidate, and section 20 its acceptance, integration and closure. The authorization is
 [A6-DECISIONS.md](A6-DECISIONS.md), section 21. The obligation is the final A6.3b review's **R-1**
 ([../a6-3b-corrections-review/REVIEW.md](../a6-3b-corrections-review/REVIEW.md), sections 6 and 10), recorded by the
 owner as a **required pre-Pilot recovery UX obligation** (A6-DECISIONS section 17), separate from the pre-Pilot A
@@ -359,3 +359,254 @@ start and at the end, read-only, and is unchanged (deployment `20694888` serving
 3. **E-3 and E-4**: two of the new tests corrected after they were committed, in their own commit before the
    correction's, each re-run against the base.
 4. **RU-RL-1** to **RL-4** as written before the code, RU-RL-1 confirmed in source.
+
+## 20. Recovery UX accepted, integrated and closed
+
+Sections 1 to 19 stand as written; nothing in them is rewritten here. Where they understated something, the correction
+is added here (20.7). Evidence: [recovery-ux-evidence/closure/](recovery-ux-evidence/closure/).
+
+### 20.1 Acceptance
+
+The owner accepted the independent review of the candidate and authorized, following the established merge and closure
+procedure (L-2.md, section 21):
+- the merge of #198 at its exact accepted head `95494f33f6deb5092ef6f37291c183e8db8c815f`;
+- its verification on `main` and in production, and of artifact isolation;
+- the increment's formal closure, with the instruction that, if main CI failed, the evidence was to be preserved and
+  the work stopped before closure, with no rerun unless authorized.
+
+The owner also directed:
+- that **RU-RL-1 and RU-RL-1a** be recorded at closure as **required pre-Pilot corrections**, retaining the
+  independent review's measured findings;
+- that the **V6a R3 intermittent failure** be recorded as **RO-4**, alongside RO-1 to RO-3, separately from the
+  original six-item reliability checkpoint;
+- that the **surviving mutation-coverage observations** be retained as **optional test hardening**;
+- that every existing obligation and performance threshold be preserved.
+
+The authorization does not extend to any further correction, to I4, to deploying experimental functionality or to
+activating anything.
+
+| Review | Commit | Verdict |
+|---|---|---|
+| The independent acceptance review of #198 at `95494f3` | `66092bda1dab50b1fd30621001c51bf04cdd50cb` (`claude/beautiful-franklin-94w8ou`, parent `0f6dd7b`) | **ACCEPT. No material finding.** R-1 resolved for both actions at both design systems and both A2UI versions; the sentences true in 260 fault cases per design system; nothing removed, changed or listed by an exception; ten of its twelve mutants caught, the other two accounted for; failing first, controls, regression and exact-head CI as recorded; the default artifact unchanged in content. RU-RL-1 and RU-RL-1a exercised: inherited, outside the authorized scope, not conditions of the verdict, and recommended to the owner before Pilot |
+
+### 20.2 Before merging
+
+Every check was read directly ([closure/merge/](recovery-ux-evidence/closure/merge/), from
+[closure/tools/premerge.sh](recovery-ux-evidence/closure/tools/premerge.sh); its first version's check of the two
+governing records was wrong, 20.10).
+
+| Check | Result |
+|---|---|
+| The pull request | #198 at `95494f33f6deb5092ef6f37291c183e8db8c815f`, the accepted head. Base `main` at `0f6dd7b542152a3f66abd2ddc5f03e9cacd93967`, unmoved, and the merge base. Open, draft, mergeable and `clean`; 12 commits. No reviews or review comments; one issue comment, from the Cloudflare bot |
+| Exact-head CI | Run 50634464804 at the accepted head, attempt 1, the only run for the branch: `test`, `protocol-p0` ("baseline unchanged") and Workers Builds succeeded. `production-hosted-ai-off` was skipped, as on every pull request, and is not counted as a pass. The last commit that changes code or tests is `1663f13`; nothing outside `docs/` changed after it |
+| The review | `66092bd`, parent `0f6dd7b`, adds only `recovery-ux-review/`: **105 tracked files, 104 of 104 checksums** from a clean extract, none unlisted; tree `b08de4ef`. It names `95494f3` as the exact head and its verdict reads "**ACCEPT.**". It was absent from the accepted head |
+| Governing and earlier records | Every record preserved at L-2's closure `4e6d683` is unchanged at the accepted head (`L-2.md`, `l-2-evidence/`, A6.3b's, A6.3a's, A6.2's and the architecture's records and evidence, V6's acceptance); all **43** review directories there are unchanged. `A6-DECISIONS.md` (+19, −0) and `ROADMAP.md` (+10, −0) changed by addition only. From a clean extract of the accepted head, **53 manifests, 52 in full**, this evidence's 58 of 58 among them; `a6-2-evidence/main-ci-failure/` stays at 27 of 28, the acknowledged inheritance. From a clean extract of the review, its own 104 of 104 |
+| Scope | From `0f6dd7b`, outside `docs/`: `projects-home.tsx` and `words.ts` (modified), `check-default-artifact.mjs` (two markers), `recovery-ux.test.ts` and `composer-recovery-ux.spec.ts` (new), `playwright.composer-experimental.config.ts` (the new spec in both projects). Nothing under `apps/composer/app/`, `packages/`, the authority, the runner, `.github/`, the lockfile or a `package.json` |
+| Production | At 20:38:51Z, immediately before the merge, deployment `20694888` served `40cab3b9` at 100%, with `HOSTED_AI` "off", no D1 database, no Worker routes on the zone and `/api/authority` 404. Preview uploads were not deployed: this branch's (`bb1453ec`, `f8ea83d7`, `0f7bbf6e`) and the review branch's (`d7634f04`) |
+| Performance at the accepted head | Strip **1.0233**; Overview **1.7270**, above the 1.40 to 1.70 watch range and below the 2.1 limit, not reported before (20.6) |
+
+No change was made to the candidate after its acceptance.
+
+### 20.3 The merge
+
+#198 was marked ready and merged by merge commit **`697aa664cd1762df12b2ef3d895adcc45e20c90e`**
+(2026-12-20T20:39:19Z). The merge call was pinned to the accepted head with `sha`.
+
+| | |
+|---|---|
+| Parents | `0f6dd7b542152a3f66abd2ddc5f03e9cacd93967` (`main`) and `95494f33f6deb5092ef6f37291c183e8db8c815f` (the accepted head) |
+| Tree | `2fed69f33921d2b96d9039a8b5da5d997dfa7812`, the accepted head's. `git diff 95494f3 697aa66` is empty: no unreviewed change entered `main` |
+
+The review was then preserved, unedited, on the implementation branch: `e843901` (parent `697aa66`) adds only
+`recovery-ux-review/`, 105 files, tree `b08de4ef`, equal to `66092bd`'s and byte-identical to its extract, 104 of 104
+checksums from a clean extract. It is not on `main`, so the merge's tree stays the accepted head's.
+
+Evidence: [closure/merge/merge.txt](recovery-ux-evidence/closure/merge/merge.txt) and
+[closure/preserved/](recovery-ux-evidence/closure/preserved/).
+
+### 20.4 Main CI
+
+Run **50677108627** on the merge (`push`, attempt 1) **succeeded**, 20:39:21Z to 21:24:53Z, every job on its first
+attempt. Nothing was rerun. Every result below was read from the job logs
+([closure/ci/main/](recovery-ux-evidence/closure/ci/main/)).
+
+| Check | Result |
+|---|---|
+| Unit tests | Composer **2,399** (119 files, `recovery-ux.test.ts` among them); composer-core **1,104**; authority **421** (3 skipped); block-bench 305; shadcn-renderers 107; agent 66; shadcn-form-renderers 37; composer-runner 35; replay 25; a2ui-ingest 24; worker-runtime 19; wireframe 11; agui-bridge 10; web 6; scenarios 5; contracts 2; a2ui-versions 2 |
+| Types and gates | `pnpm -r typecheck`: 18 packages `Done`. `prepare-gates: artifact 038449ff… matches its lock` |
+| Interop | Independent agent: "2 A2UI versions, 8 journeys, **190/190** checks passed". S3 interop **4 of 4** |
+| Browser suites | web **109 passed, 4 skipped**; smoke and product **131**; agent mode **90**; experimental **1,117 passed, 5 skipped**, at both A2UI versions; local-only **69**; real local agent **10**. No failed, flaky, retried or did-not-run line; "Upload Playwright report on failure" skipped, as when nothing fails |
+| Default artifact | `check-default-artifact: 30 files clean of 137 markers` |
+| Isolation | `check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none` |
+| Performance | Strip **1.0254** (limit 1.35). Overview **1.6909** (limit 2.1), inside the 1.40 to 1.70 watch range |
+| Protocol P0 | **"baseline unchanged"**. S3 validators: MCP 146 (1 n/a), A2UI 166, AG-UI 128, every control ok |
+| Hosted AI off | **Ran on `main` and passed**: 20 rounds from 20:39:45Z to 20:49:18Z, spanning the deployment at 20:41:42Z |
+| Workers Builds | Passed: build `4c8f3dac`, version `fc49c96c` |
+
+**Every required check has a passing result on `697aa66`, from one attempt.**
+
+### 20.5 Production
+
+Every check was read-only: GET requests to Cloudflare's API and the live site, and the repository's own verifier and
+specs, unmodified ([closure/production/](recovery-ux-evidence/closure/production/)). The correction adds nothing to
+the default artifact, so production is compared with a default build of the merged tree
+([closure/isolation/](recovery-ux-evidence/closure/isolation/)).
+
+| Check | Result |
+|---|---|
+| Deployment | The existing integration deployed the merge: Workers Builds uploaded **`fc49c96c-882b-4292-995d-39f5db2fb482`**, and deployment **`a24faa66-eb40-4561-86cc-65a1232af676`** has served it at 100% since 20:41:42Z, 2 min 23 s after the merge. Nothing was deployed by hand and no setting changed. Bindings (`HOSTED_AI` and `BETA_OPERATOR_LOG` "off", `AI`, `ASSETS`, `PROPOSE_RATE_LIMIT`), compatibility date 2026-08-08 with `nodejs_compat`, and handler `fetch` are identical to `40cab3b9`'s. Unchanged at 21:27:00Z, after main CI |
+| The served artifact | The merged default build against `main`'s (`0f6dd7b`), built in the same directory: 30 paths, 27 byte-identical, the three pages equal once the build id and render key are normalised, **0 differences unexplained**. Production serves 24 of the 30 local files byte for byte; its three pages equal the local ones once the build id, render key, entry-chunk names and the edge's analytics beacon are masked; the three local names it does not serve are the entry chunks. **Against L-2's closure mirror of `40cab3b9`, 26 of production's 29 served files are byte-identical**; the other three are the pages. Mirrored again after main CI: byte-identical to the first reading. **The deployed default artifact is the merged default build, unchanged in content** |
+| Isolation, as served | The repository's `check-default-artifact`, unmodified, over production's 29 served files: **clean of all 137 markers**, the two new ones among them. None of R-1's phrases is served ("stopped because of a problem Composer didn", "use Finish restoring again", "use Remove what was copied again", `unexpectedFinish`, `unexpectedRemove`), nor "Finish restoring", "Remove what was copied", "Restore a copy", "Save a copy", "didn’t expect", the restore's lock namespace, the experimental workspace's storage namespace, A5's "Try it as an agent would", `composer-runner`, `local-runner`, `approvedToStore`, `/api/authority` or "block information" |
+| Isolation, as built | At the merge: `check-default-artifact` clean of 137 markers (135 at `0f6dd7b`); `check-experimental-deploy`, with and without `--local-artifact`, passes. The merge's experimental and local-only builds against the head's (the same code): the correction's two chunks, `113` and `271`, **byte-identical**; the webpack runtime the same program under one renaming; everything else per-build values. R-1's sentences in chunk `271` of the experimental and local-only builds only, and in no file of the default build |
+| Hosted AI | Off: `production-hosted-ai-off` ran on `main` and passed (20.4). The repository's verifier, unmodified: `HOSTED_AI` "off" on `fc49c96c`, the active version, and on the latest upload (`c6f20409`, then `21d5cdd3` after main CI, previews from this branch, not deployed); `/api/models` offers only `scripted`; `/api/propose` is refused (503 "unavailable") before any provider call |
+| Authority | Absent: no D1 database; no Worker routes on the zone; `/api/authority` and `/api/authority/health` return 404 |
+| Production smoke | **31 of 32** against the live site. The failure is the clean-load test, the known environmental exception: this session's proxy refuses `static.cloudflareinsights.com` (20 refusals), and Chromium also logged its own `/favicon.ico` 404, which the site has never served. The probe shows the same lines as L-2's ([prod-404-probe.txt](recovery-ux-evidence/closure/production/prod-404-probe.txt)) |
+| Production rendering | **54 of 54** |
+| A6a's default build | A6a's default spec against the live site: **11 of 11** |
+| Previews | `c6f20409` and `21d5cdd3`, from pushing `e843901` and `19bd31c` to the implementation branch, were not deployed |
+
+**The correction was not exercised through production**, and it is not present there: it is experimental only. Its
+acceptance rests on the independent review, the failing-first and passing tests, the negative controls, the regression
+evidence and artifact isolation.
+
+### 20.6 Every CI run, candidate to `main`
+
+Each row was read from the run's own `test` log ([closure/ci/ci-history.txt](recovery-ux-evidence/closure/ci/ci-history.txt)).
+CI runs on `main` and on pull requests. The pull request was opened at `95494f3`, and the commits before it were pushed
+without one, so they had no run.
+
+| Run | Attempt | Head | What the head is | Result: Composer units; experimental browser tests; strip / Overview |
+|---|---|---|---|---|
+| 50634464804 | 1 | `95494f3` | **the accepted head**; the only pull-request run | passed; 2,399; 1,117 (5 skipped); 1.0233 / **1.7270** |
+| 50677108627 | 1 | `697aa66` | **`main`, the merge** | passed; 2,399; 1,117 (5 skipped); 1.0254 / 1.6909 |
+
+On both rows `protocol-p0` passed with "baseline unchanged" and Workers Builds passed. `production-hosted-ai-off` was
+skipped on the pull-request run (it runs only on `main`) and is not a pass there; it ran on `main` and passed. No run
+was repeated.
+
+**The Overview watch.** One reading was above the 1.40 to 1.70 watch range and below the 2.1 limit: **1.7270 at
+`95494f3`, the accepted head.** It was not reported before: the pull request's description and this record did not
+give the performance strip at the time (20.10). It is recorded here as an excursion. `main` measured 1.6909. The watch
+and the limits are unchanged; nothing was recalibrated and no run was repeated for it.
+
+### 20.7 Final dispositions
+
+| Finding | Disposition |
+|---|---|
+| The correction (`4e5eeb3`), with F4 (`1663f13`) | **Accepted** by the independent review. **The required pre-Pilot recovery UX obligation**, the final A6.3b review's R-1 (A6-DECISIONS section 17), **is satisfied**: an unexpected exception during Finish restoring or Remove what was copied is presented by the F-3 pattern, with the busy state cleared, the recovery controls available and focus on the control to press, at both design systems and both A2UI versions |
+| **RU-RL-1**: Check again, and the sweep after a returned outcome, are not guarded (review section 9.2) | **A required pre-Pilot correction**, at the owner's direction. Not corrected here. The review's measured findings, at the head, identically at Astryx and shadcn/ui and at A2UI 0.9.1 and 1.0 (its P4, 16 tests): **Check again** under every Web Locks request rejecting shows "Checking…" with `aria-busy="true"` still after 5 seconds, no alert, a page error and an unhandled rejection; focus stays on Check again; it needs no timing, the same single condition as R-1's own cases. **Finish restoring after a returned refusal**, with its sweep's lock request then rejecting: "Restoring “Pilot copy”…" with `aria-busy="true"` still after 5 seconds, the refusal never said, focus on the page body, a page error. **Remove what was copied after a successful removal**, with its sweep's lock request then rejecting (two unfinished restores): nothing said, the removed restore's row still shown, focus on the page body, a page error. **Projects' first showing** under every Web Locks request rejecting: no rows, nothing said, two page errors. In all four the data and recovery rules hold, nothing is removed that was not confirmed, and the way out stays on screen. The two after a returned outcome need the fault to begin in the short interval between the action's return and its sweep; Check again does not |
+| **RU-RL-1a**: the one-frame focus move after a returned refusal of Finish restoring (review section 9.3) | **A required pre-Pilot correction**, at the owner's direction, as an accessibility item (A6.3b's R27 and N28; P-7, WCAG 2.4.3). Not corrected here. The review's measurement, with a real refusal and no injected fault, focus read 300 ms after the busy line clears: **at the head, focus left on the page body after 22 of 1,300 presses of Enter (1.7%)**; **at `main` `0f6dd7b`, 5 of 400 (1.2%)**; with E-6's first order on this path (its M10), 9 of 400; **by click, none of 3,800**. On the corrected exception path as committed, **0 of 2,600** presses (1,300 by Enter, 1,300 by click); with E-6's first order there (M10), 14 of 400 by Enter. It is inherited (A6.3b's lines, unchanged since `a335bb9`); it needs no fault, only a returned refusal, the keyboard and the losing side of a race of a few percent; the designer loses their place, not their work |
+| **RO-4**, the V6a R3 intermittent failure (review section 7.4, its G-1) | **Recorded as a distinct, unresolved pre-Pilot reliability observation**, alongside RO-1 to RO-3, **separate from the original six-item reliability checkpoint** and not one of its items. `e2e/composer-v6a.spec.ts:611`, "R3: Edit's scroll region is named for its screen", in the A2UI 0.9.1 project, failed once in the review's complete experimental run at the head: after the viewport was narrowed to 320 px, `getByTestId('bw-stage').getByRole('region', { name: /Invite a teammate/ })` was not found within 5 seconds. It uses no recovery control; its spec, the journeys' sources and helpers are the same blobs at `0f6dd7b` and `95494f3`. Repeated under the suite's two workers: **117 of 117 at the head's artifact and 117 of 117 at `main`'s**, the test itself 63 of 63 at each. It passed in exact-head CI, in main CI, and in this increment's own complete run; the review found no earlier record of it failing. One failure in 64 runs at the head, none in 63 at `main`'s artifact. Cause not established; not attributed to the browser, the environment or the application. Any investigation is separately authorized |
+| **Optional test hardening**: the surviving mutation-coverage observations (review sections 6.4, 6.6, 7.3) | **Retained as optional test hardening**, at the owner's direction. Not implemented. The two mutants of the review's twelve that the candidate's spec does not catch: **M12 (T-1)**, a `catch` that runs Finish restoring again by itself, 28 of 28 passing (every fault in the spec persists, so a second call fails as the first did); **M10 (T-2)**, E-6's first focus order, 28 of 28 and 168 of 168 repeated (only repeated presses show the race). Retained beside them as the review wrote them: **T-3** (the focus assertion runs before the two-frame move has settled; with a wrong target, F3 passed once in four), **T-4** ("by keyboard alone" puts focus on the button by script; the Tab order is not exercised), **T-5** (the candidate's negative controls ran in one A2UI project) |
+| I-1 (the next step beside the alert, outside `role="alert"`, F-3's markup), I-2 (What arrived not opening by itself when the exception follows the listing), I-3 (`removeCopied` answering "removed" with keys left when listing the stored keys throws, in the unit probe only) | Recorded as the review's inherited observations, as it wrote them. Not authorized, not implemented. I-3 is for whoever next opens `restore.ts` |
+| P-1 (the test corrections and the correction committed three seconds apart), P-2 (E-6's first-run evidence from the session's transcript) | Recorded as the review wrote them: disclosed in the record (E-3, E-4, E-6) and established by the review's own runs |
+| **The automatic post-merge review** (20.10) | **Recorded for the owner, beside RU-RL-1a.** Not one of the accepted reviews; not authorized, not implemented; no reply posted |
+| **The performance excursion** (20.6) | **Recorded**: Overview 1.7270 at `95494f3`, above the 1.40 to 1.70 watch range and below the 2.1 limit, not reported before. Nothing recalibrated or rerun |
+| Retained | RU-RL-2 to RU-RL-4 as written (section 5); every limitation, obligation and deferral of 20.9 |
+
+**Corrections to sections 16 and 18, by addition.** Section 16 says of RU-RL-1 "confirmed in source, not exercised"
+and of RU-RL-1a "not observed failing". Both were true of what this increment ran, and both are superseded by the
+review's measurements above: **RU-RL-1 is exercised, and RU-RL-1a is observed failing, at the head and at `main`**.
+Section 16 also stated RU-RL-1 as one item; it has two parts that differ in reach: Check again needs no timing, the
+sweep after a returned outcome does. Section 18's RU-AC-11 row is completed by 20.4 and 20.6.
+
+The accepted architecture is not widened, no storage, lock or recovery rule is changed, and no accepted decision is
+reopened.
+
+### 20.8 Recovery UX is closed
+
+- **The correction is merged and formally closed:** merged at `697aa66`, its tree the accepted head's, and verified on
+  `main` (run 50677108627, attempt 1, every job passing) and in production.
+- **The required pre-Pilot recovery UX obligation (the final A6.3b review's R-1) is satisfied.**
+- **RU-RL-1 and RU-RL-1a are required pre-Pilot corrections**, not begun; each needs its own authorization.
+- **It is experimental only.** It is in no artifact production serves, and nothing was activated.
+- The next roadmap increment has not begun.
+
+### 20.9 Carried, and every deferral, unchanged
+
+Nothing below was decided, implemented, dropped or rescheduled by the closure, except where 20.7 records the owner's
+dispositions.
+
+- **RU-RL-1 and RU-RL-1a, required pre-Pilot corrections** (20.7). RU-RL-2 to RU-RL-4 as written.
+- **RO-1, RO-2, RO-3 and RO-4**, unresolved pre-Pilot reliability observations, separate from the checkpoint. RO-2
+  is recurring and requires targeted investigation. Any investigation, and whether any joins the checkpoint, is
+  separately authorized.
+- **The mutation-script concern** (L-2.md 21.7), for the pre-Pilot reliability assessment.
+- **The pre-Pilot A reliability checkpoint**, recorded, not authorized, with its **six** items, unchanged:
+  1. CI failure-artifact collection, with screenshots and traces retained;
+  2. the intermittent Sample Agents presentation at A2UI 1.0;
+  3. the inherited disclosure test race;
+  4. the unexplained stage-height failure;
+  5. the two optional F-1 mutation-coverage gaps (A6.2's);
+  6. the block-bench dry-run timeout on `main`.
+- **Optional test hardening**: T-1 to T-5 of the review (20.7). L-2's final review's O-1 deferred.
+- **I4**, **the typed-input assessment**, **the catalog assessment**, **A7**, and **A8's obligations**: real-device
+  and assistive-technology evidence, R28 and N29 among them, not executed; no screen reader has been run (RU-RL-4).
+- **L-2's RL-1 to RL-5**, RL-1's residual window among them; **L-1 and L-3 to L-8**; A6.3-D2's, D5's and D12's
+  limitations; the unsigned-file limitation; **the one-showing recovery visibility limitation**, accepted for Pilot and
+  not revisited; U-1 and U-2 and every optional wording refinement not made; A6.3b's O-1 to O-7 and T-1, T-2 deferred;
+  the review's I-1 to I-3.
+- **The existing performance thresholds and watches:** strip limit 1.35; Overview limit 2.1 with its 1.40 to 1.70
+  watch range; L-2's excursions and this one recorded; nothing recalibrated.
+- Activation, hosted AI, authority provisioning, package publication and paid inference: not authorized.
+
+### 20.10 Discrepancies, errors and decisions
+
+- **Production served the merge while main CI was running.** The existing integration deploys on push to `main`,
+  independently of CI, as at every earlier closure. What it deployed is the merged default build, unchanged in content,
+  with the correction absent (20.5). Main CI then passed. Nothing was deployed by hand.
+- **The production version changed** from `40cab3b9` to `fc49c96c`, through the existing integration, as the merge's
+  build. Its content equals the merged default build apart from per-build values, 26 of its 29 served files are
+  byte-identical to `40cab3b9`'s, and its configuration is identical.
+- **An Overview reading above the watch range, not reported before** (my omission). At `95494f3` (run 50634464804, the
+  accepted head) 1.7270, below the 2.1 limit. Neither the pull request's description nor this record gave the
+  performance strip at the time, the same omission L-2's closure recorded; it is recorded here as an excursion.
+  Nothing was recalibrated or rerun.
+- **The automatic post-merge review.** Eight minutes after the merge, GitHub's Copilot reviewer, started automatically
+  (run 50677104987, "Running Copilot Code Review", on `95494f3`), posted a review on #198 (20:47:56Z, "COMMENTED").
+  It was not requested and is not one of the accepted reviews. Its one comment, on `projects-home.tsx` line 194 (the
+  new focus move): if the designer moves to another enabled control while the recovery call or the sweep is still
+  pending, the move can take focus back to the retry button, because `focusLater` notices only interactions after it
+  is asked (`focus-later.ts`), and it suggests capturing the interaction state before the action starts. **Read
+  against the source, the mechanism holds:** `focusLater` records the focused element when the move is asked for and
+  goes ahead if focus is still there, so a control reached during the pending call reads as the starting point; the
+  module's own `mark()` and `actedSince()` serve that case and the new path does not use them. A6.3b's existing path
+  after a returned outcome has the same property. **It was not exercised** here, and the independent review's record reports no case that moves focus while the
+  action is pending. It is recorded for the owner beside RU-RL-1a, which concerns the
+  same focus moves; it is not corrected, as no further correction is authorized, and no reply was posted
+  ([closure/post-merge/automatic-review.txt](recovery-ux-evidence/closure/post-merge/automatic-review.txt)).
+- **The Cloudflare account id, in a summary I truncated.** The first reading of the Workers Build's check-run summary
+  cut it at 300 characters, leaving part of the account id in a dashboard link that the redaction (whole id only) did
+  not match. It was found before anything was committed; the file was read again with the dashboard links removed,
+  and no file of this evidence holds the id or that part of it. Separately, the same search found the id in three
+  committed files of A6.3a's evidence (`a6-3a-evidence/ci/check-runs.json`, `corrections/ci/check-runs-457407c.json`,
+  `r1/ci/check-runs-5575b61.json`, from 17 and 18 December), already on `main`. They are preserved records and are
+  not changed here; **whether to redact them is the owner's decision.**
+- **Two tooling errors of mine, before their output was committed.** `premerge.sh` first checked the governing records
+  for addition by comparing their first lines, which a section inserted mid-file (roadmap 7.47) fails; it now checks
+  that no line was removed, and the committed output is the corrected one. `compare-artifacts.py` was first called
+  without its label argument, and failed; it was called again with it.
+- **The hosted-AI verifier's network.** Run unmodified with `NODE_USE_ENV_PROXY=1` and a placeholder token the proxy
+  replaces, as at L-2's closure.
+- **The favicon 404.** As at earlier closures, the clean-load smoke test logged Chromium's own `/favicon.ico` 404
+  beside the beacon refusal. Not new.
+- **Names.** "R-1" is A6.3a's supplemental correction, A6.3b's final review's recovery finding (this increment's
+  obligation), and L-2's first required revision. The review's mutants are M0 to M12; this increment's negative controls
+  are NC-1 to NC-6 and MU-1, MU-2. The review's T-1 to T-5 are not A6.3b's T-1 and T-2.
+- **The status line above section 1 is edited in place** to say that the increment is closed, as L-2's and A6.3b's
+  were at their closures. The header table and sections 1 to 19 are otherwise unchanged.
+- **Redaction.** The Cloudflare account id is replaced with `<account>` wherever it would appear in the committed copy;
+  the Workers Build summary is kept without its dashboard links.
+- **Not verified:** the correction in production (it is not there); Firefox, Safari, real iOS and VoiceOver; any
+  screen reader. Chromium only.
+- **Decision:** the closure records follow L-2's pattern: documentation-only commits on the implementation branch after
+  the merge, with no new pull request:
+  - `e843901` preserves the review, unedited;
+  - `19bd31c` commits the closure readings gathered while main CI ran;
+  - the closure commit records the rest.
+
+**Next:** the next roadmap increment requires its own authorization; nothing in it has started. Before Pilot,
+RU-RL-1 and RU-RL-1a (required corrections), the reliability checkpoint's six items, RO-2's targeted investigation,
+RO-1, RO-3 and RO-4, the mutation-script concern, I4, the typed-input assessment and the catalog assessment each need
+their own authorization, and A8's real-device verification remains. No experimental activation, hosted AI, authority
+provisioning, package publication or paid inference.

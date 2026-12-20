@@ -1,0 +1,28 @@
+# Every CI run, candidate to main, read from each run's own test log (tools/ci_row.py). CI runs on main and on pull requests; the
+# pull request was opened at 95494f3, so the earlier commits had no run.
+
+## run 50634464804, 95494f3: the accepted head (the only pull-request run)
+run 50634464804 ci event pull_request head 95494f33f6deb5092ef6f37291c183e8db8c815f attempt 1 completed success created 2026-12-20T13:59:49Z updated 2026-12-20T14:51:59Z
+Composer units: 2399 passed (2399)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1117 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 137 markers
+V5 budget ratio: strip 1.0233, overview 1.7270
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 50677108627, 697aa66: main, the merge
+run 50677108627 ci event push head 697aa664cd1762df12b2ef3d895adcc45e20c90e attempt 1 completed success created 2026-12-20T20:39:21Z updated 2026-12-20T21:24:53Z
+Composer units: 2399 passed (2399)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1117 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 137 markers
+V5 budget ratio: strip 1.0254, overview 1.6909
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

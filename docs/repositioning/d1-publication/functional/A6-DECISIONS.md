@@ -663,3 +663,31 @@ Sections 1 to 20 stand as written; no accepted decision is rewritten here.
 | Stop | A draft pull request, at the **independent acceptance checkpoint** |
 
 What the reconciliation found and what was done are in [RECOVERY-UX.md](RECOVERY-UX.md).
+
+## 22. Recovery UX accepted and closed
+
+The product owner accepted the independent acceptance review of the pre-Pilot recovery UX correction
+([../recovery-ux-review/REVIEW.md](../recovery-ux-review/REVIEW.md), `66092bd`, ACCEPT, no material finding) and
+authorized:
+- the merge of pull request 198 at its exact accepted head `95494f33f6deb5092ef6f37291c183e8db8c815f`, following the
+  established merge and closure procedure;
+- its verification on `main`, in production and in artifact isolation;
+- the increment's formal closure, stopping before closure, with no rerun, if main CI failed.
+
+The correction merged as `697aa66`, its tree the accepted head's. Main CI passed every job on its first attempt (run
+50677108627). Production serves the merge, with the default artifact unchanged in content and the correction absent.
+The increment is closed ([RECOVERY-UX.md](RECOVERY-UX.md), section 20). Section 21 stands as written: no accepted
+decision is rewritten, and the accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| The correction | Implemented and accepted: an unexpected exception during Finish restoring or Remove what was copied is presented by the F-3 pattern (RU-RD-1 to RD-7, with E-6's refinement and F4). **The required pre-Pilot recovery UX obligation (section 17; the final A6.3b review's R-1) is satisfied** |
+| **RU-RL-1** | Check again, and the sweep after a returned outcome (and at Projects' first showing), are not guarded against a Web Locks rejection: **a required pre-Pilot correction**. The review's measurements are retained: Check again leaves "Checking…" busy with no alert under the same single condition as R-1's cases, needing no timing; after a returned outcome the busy line stays or nothing is said and a row is stale, with focus on the page body, when the fault begins in the short interval before the sweep. Data and recovery rules hold. Not begun; separately authorized |
+| **RU-RL-1a** | After a returned refusal of Finish restoring, the one-frame focus move: **a required pre-Pilot correction**, an accessibility item (A6.3b's R27, N28, P-7). The review's measurements are retained: focus left on the page body after 22 of 1,300 presses of Enter at the head and 5 of 400 at `main`, none of 3,800 clicks; the corrected exception path 0 of 2,600. Not begun; separately authorized |
+| **RO-4** | The V6a R3 intermittent failure (`composer-v6a.spec.ts:611`, A2UI 0.9.1; the review's G-1): recorded as a **distinct, unresolved pre-Pilot reliability observation**, alongside RO-1 to RO-3. Once in 64 runs at the head, none in 63 at `main`'s artifact; passed in both CI runs. Cause not established; not attributed |
+| The reliability checkpoint | **RO-1 to RO-4 are recorded separately from it** and are not among its items. The pre-Pilot A reliability checkpoint stays recorded, not authorized, with its **six** items unchanged |
+| **Optional test hardening** | The surviving mutation-coverage observations, M12 (T-1: a `catch` that runs Finish restoring again) and M10 (T-2: E-6's first focus order), with T-3 to T-5: **retained as optional test hardening**. Not implemented |
+| **Performance excursion** | Overview **1.7270** at `95494f3`, above the 1.40 to 1.70 watch range and below the 2.1 limit, not reported before: **recorded**. `main` 1.6909. Nothing recalibrated |
+| The automatic post-merge review | One unrequested comment on #198: the new focus move can take focus back if the designer moved elsewhere while the action was pending. The mechanism holds in the source; not exercised. **Recorded for the owner beside RU-RL-1a.** Not implemented |
+| Carried | RU-RL-2 to RU-RL-4; L-2's RL-1 to RL-5; L-1 and L-3 to L-8; the mutation-script concern; the one-showing recovery visibility limitation, accepted and not revisited; I4; the typed-input assessment; the catalog assessment; A7; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; U-1, U-2 and the optional wording refinements; A6.3b's O-1 to O-7 and L-2's final review's O-1 deferred; the review's I-1 to I-3; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
+| Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next increment**, which requires its own authorization |
