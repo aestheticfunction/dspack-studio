@@ -56,6 +56,48 @@ async function readsBeforeLastHashing(page: Page, act: () => Promise<void>): Pro
   return before;
 }
 
+/**
+ * The independent L-2 review's F-1 (R-1): which digests and authority reads are the simulation's evaluation's own, read
+ * from each call's stack in the build under test. Its authorization's carry `authorizeReference` (the operation's name,
+ * which minification keeps); its discovery's carry the evaluation (`.evaluate`) and not the authorization; anything else
+ * is another part of the page. Added after the gate, so it sees each call first. While `hold` is on, the evaluation's
+ * discovery digests wait until released: like the gate's holds, that only delays the app's own promise.
+ */
+const EVALUATION = () => {
+  const w = window as any;
+  if (w.__ev) return;
+  Error.stackTraceLimit = Math.max(Error.stackTraceLimit, 50);
+  const ev = { hold: false, held: [] as Array<() => void>, log: [] as string[] };
+  w.__ev = ev;
+  const kind = (stack: string) => (/authorizeReference/.test(stack) ? "authorization" : /\.evaluate \(/.test(stack) ? "discovery" : "other");
+  const subtle = crypto.subtle;
+  const inner = subtle.digest;
+  (subtle as any).digest = function (this: unknown, ...args: unknown[]) {
+    const k = kind(new Error().stack ?? "");
+    ev.log.push(`digest ${k}`);
+    if (ev.hold && k === "discovery") return new Promise((res, rej) => ev.held.push(() => (inner as any).apply(subtle, args).then(res, rej)));
+    return (inner as any).apply(subtle, args);
+  };
+  const get = IDBObjectStore.prototype.get;
+  IDBObjectStore.prototype.get = function (this: IDBObjectStore, ...args: unknown[]) {
+    const req = (get as any).apply(this, args) as IDBRequest;
+    if (this.name === "authority") {
+      const k = kind(new Error().stack ?? "");
+      req.addEventListener("success", () => ev.log.push(`read ${k}`));
+    }
+    return req;
+  };
+};
+const evaluation = {
+  install: (page: Page) => page.addInitScript(EVALUATION),
+  log: (page: Page) => page.evaluate(() => [...(window as any).__ev.log] as string[]),
+  hold: (page: Page, on: boolean) => page.evaluate((v) => ((window as any).__ev.hold = v), on),
+  held: (page: Page) => page.evaluate(() => (window as any).__ev.held.length as number),
+  /** Stop holding and hand over what was held. */
+  release: (page: Page) => page.evaluate(() => { const ev = (window as any).__ev; ev.hold = false; const q = ev.held.splice(0); q.forEach((f: () => void) => f()); return q.length as number; }),
+};
+const count = (log: string[], e: string) => log.filter((x) => x === e).length;
+
 const surface = (page: Page) => page.getByTestId("sim-surface");
 /** The simulation's state as the page shows it. */
 const shows = (page: Page) =>
@@ -333,16 +375,44 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
     await gate.waitQueued(page);
     await gate.mode(page, "pass");
   }
+  /**
+   * L13, restored after L-2 (the independent review's F-1, R-1): an evaluation whose authorization has confirmed the chosen
+   * version usable, still pending because its discovery has not finished. Measured in this build first, one revision
+   * unheld: how many authority reads the evaluation's authorization makes, and that its discovery hashes. Then the same
+   * revision with the discovery held: the authorization runs to its last read, confirms, and answers; the evaluation waits.
+   */
+  async function evaluationHeldAfterItsAuthorization(page: Page, other: Page) {
+    const from = (await evaluation.log(page)).length;
+    await withdrawIn(other);
+    await page.waitForTimeout(1500);
+    const unheld = (await evaluation.log(page)).slice(from);
+    const authorizationReads = count(unheld, "read authorization");
+    expect(authorizationReads, "the evaluation's authorization reads the authority").toBeGreaterThan(0);
+    expect(count(unheld, "digest discovery"), "the evaluation's discovery hashes").toBeGreaterThan(0);
+    await restoreIn(other);
+    await page.waitForTimeout(1500);
+    const at = (await evaluation.log(page)).length;
+    await evaluation.hold(page, true);
+    await withdrawIn(other);
+    await expect.poll(() => evaluation.held(page), { timeout: 15_000 }).toBeGreaterThan(0);
+    await expect.poll(async () => count((await evaluation.log(page)).slice(at), "read authorization"), { timeout: 15_000 }).toBe(authorizationReads);
+    // Its last read has answered; nothing of the authorization is left to run, and the discovery is still held.
+    await page.waitForTimeout(500);
+    const held = (await evaluation.log(page)).slice(at);
+    expect(count(held, "read authorization"), "the authorization made its confirming read and no other").toBe(authorizationReads);
+    expect(await evaluation.held(page), "the evaluation's discovery is still held").toBeGreaterThan(0);
+  }
   const WATCHED = ["sim-unavailable", "sim-unreadable", "sim-show", "sim-surface", "sim-action-note", "sim-technical", "sim-set-aside"];
 
   test("L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing", async ({ page, context }) => {
     test.setTimeout(300_000);
+    await evaluation.install(page);
     const { a, b } = await twoApproved(page, "A5N L13");
     const other = await otherTab(context, b);
     await openAgents(page);
     await tryIt(page, a);
     await expect(surface(page)).toContainText("Create account");
-    await evaluationHeldAfterReads(page, other);
+    await evaluationHeldAfterItsAuthorization(page, other);
     // A is withdrawn in the other tab, and this tab is not told yet.
     await gate.holdBroadcast(page, true);
     if (await other.getByTestId("gallery-open").isVisible()) await other.getByTestId("gallery-open").click();
@@ -357,8 +427,8 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
     await expect(surface(page)).toHaveCount(0);
     const mark = await gate.watch(page);
     await gate.watchNodes(page, WATCHED);
-    // The older evaluation, begun before the withdrawal, arrives. (Since L-2 its authorization's confirming read sees the
-    // withdrawal; whatever it answers, the showing's refusal has set it aside.)
+    // The older evaluation, its authorization confirmed usable before the withdrawal, arrives once its discovery finishes.
+    expect(await evaluation.release(page), "the evaluation's discovery was still held").toBeGreaterThan(0);
     await gate.drain(page);
     await page.waitForTimeout(1500);
     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
