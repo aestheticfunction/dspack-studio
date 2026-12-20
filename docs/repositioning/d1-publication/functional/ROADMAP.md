@@ -1094,6 +1094,15 @@ Record: [A6.3b.md](A6.3b.md), section 23; [A6-DECISIONS.md](A6-DECISIONS.md), se
 
 Record: [L-2.md](L-2.md), section 21; [A6-DECISIONS.md](A6-DECISIONS.md), section 20; evidence [l-2-evidence/main-ci-failure/](l-2-evidence/main-ci-failure/) and [l-2-evidence/closure/](l-2-evidence/closure/).
 
+### 7.47 The pre-Pilot recovery UX correction (R-1): authorized
+
+| | Decision or result |
+|---|---|
+| The authorization | The owner accepted L-2's formal closure and authorized the **bounded pre-Pilot recovery UX correction**: R-1 only, an unexpected exception during Finish restoring or Remove what was copied, presented by the established F-3 pattern, with staged content, existing projects, journal integrity and the registry confirmation requirements preserved; failing-first tests, positive and bounded negative controls, keyboard focus, announcements and retry at both design systems and both A2UI versions, regression, isolation, evidence and exact-head CI, stopping at a draft pull request for independent acceptance ([A6-DECISIONS.md](A6-DECISIONS.md), section 21) |
+| Baseline | `main` at `0f6dd7b`; this branch fast-forwarded to L-2's closure `4e6d683`, keeping `9ba5de8`, `04d9d3c` and `4e6d683` as they are |
+| Reconciliation | The two paths, F-3's pattern, the recovery rules they must keep, RU-RD-1 to RD-7, RU-AC-1 to AC-11 and RU-RL-1 to RL-4, before any code ([RECOVERY-UX.md](RECOVERY-UX.md), sections 1 to 8). No material decision found |
+| Not authorized | A recovery redesign; a change of storage or lock semantics; the one-showing limitation (accepted, not revisited); optional wording refinements; I4, the reliability checkpoint, the catalog assessment, A7, A8 and activation, each separately authorized; a merge, deployment or activation |
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

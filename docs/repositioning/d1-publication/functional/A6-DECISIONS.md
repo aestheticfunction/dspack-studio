@@ -644,3 +644,22 @@ accepted architecture is not widened.
 | Optional findings | The final review's **O-1** (the narrower mutants V-19 and V-22, the optional mutation-coverage improvements): **deferred**. O-2 to O-5 recorded as it wrote them; not authorized, not implemented |
 | Carried | RL-1 to RL-5; L-1 and L-3 to L-8; the pre-Pilot recovery UX obligation; I4; the typed-input assessment; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; U-1 and A6.3b's O-1 to O-7 deferred; every limitation of sections 12.2 and 14; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
 | Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next increment**, which requires its own authorization |
+
+## 21. The pre-Pilot recovery UX correction authorized
+
+The product owner accepted L-2's formal closure (section 20) and **authorized the bounded pre-Pilot recovery UX
+correction**: the final A6.3b review's R-1, recorded as a required pre-Pilot recovery UX obligation (section 17).
+Sections 1 to 20 stand as written; no accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Code baseline | Merged `main` at `0f6dd7b542152a3f66abd2ddc5f03e9cacd93967` |
+| Closure-record reference | `4e6d683` (L-2's closure), with its outstanding closure records preserved and incorporated |
+| Authorized | **R-1 only**: an unexpected exception during **Finish restoring** or **Remove what was copied** (`projects-home.tsx`), following the established **F-3 error-presentation pattern** (section 16) |
+| Required outcome | The designer receives a clear, actionable outcome; any busy state is cleared; the appropriate recovery controls remain available |
+| Invariants | Staged content, existing projects and journal integrity preserved; the registry confirmation requirements unchanged: **an unexpected exception never authorizes uncertain cleanup**, and an unconfirmed registry commit is never treated as authorization to delete staged content |
+| Procedure | Failing-first tests, positive controls and bounded negative controls; keyboard focus, announcements and retry behaviour verified at both packaged design systems and both supported A2UI versions; the relevant regression, artifact isolation and exact-head CI checks repeated; the implementation and evidence recorded |
+| Not authorized | A recovery redesign; any change of storage or lock semantics; revisiting the accepted one-showing recovery visibility limitation; the optional wording refinements (U-1, U-2 among them). I4, the reliability checkpoint, the catalog assessment, A7, A8 and activation, each separately authorized. Any merge, deployment or activation. Self-acceptance |
+| Stop | A draft pull request, at the **independent acceptance checkpoint** |
+
+What the reconciliation found and what was done are in [RECOVERY-UX.md](RECOVERY-UX.md).
