@@ -1,0 +1,13 @@
+# Scope at the code head 1663f133 against 4e6d683
+ .../experimental/portability/recovery-ux.test.ts   | 189 +++++++++++++
+ apps/composer/experimental/portability/words.ts    |  13 +
+ apps/composer/experimental/shell/projects-home.tsx |  38 ++-
+ apps/composer/scripts/check-default-artifact.mjs   |   4 +
+ e2e/composer-recovery-ux.spec.ts                   | 296 +++++++++++++++++++++
+ playwright.composer-experimental.config.ts         |   4 +-
+ 6 files changed, 540 insertions(+), 4 deletions(-)
+
+# Not changed by design (restore.ts, locks.ts, restore-rows.tsx, app/, packages/, .github/, the lockfile):
+unchanged
+projects-home.tsx: 700fabf7baef2a9ebc79629cc9cb817f65618aef -> e24d296c9da36f416940a1ae5cd57e83489643c7
+words.ts: 86b65953924c3b47343e376a38a219b608712d95 -> e99bf9c4a68764968b41c14045f0ebee54ebee41

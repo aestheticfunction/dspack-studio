@@ -1,0 +1,25 @@
+== head default (1663f1334c2d7bf8853311fafa0e37818d0103ec) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 137 markers
+== head experimental ==
+ ✓ Compiled successfully in 26.0s
+== head local-only ==
+ ✓ Compiled successfully in 23.0s
+== head check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== head check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== base default (4e6d683b23c3dc1c19e2e0449249349cf35d4c04) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+== base experimental ==
+ ✓ Compiled successfully in 26.0s
+== base local-only ==
+ ✓ Compiled successfully in 20.0s
+== base check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== base check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+back at 1663f1334c2d7bf8853311fafa0e37818d0103ec on claude/determined-hypatia-sehtfo
+done
+EXIT 0

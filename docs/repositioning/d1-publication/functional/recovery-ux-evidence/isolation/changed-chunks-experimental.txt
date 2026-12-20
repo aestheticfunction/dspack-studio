@@ -1,0 +1,23 @@
+== chunk 113: base 113.2ef55e9fe4291121.js (325298 chars), head 113.1f036f57cbd19155.js (325691 chars); modules base 4, head 4, same ids True; differing modules: ['57113']
+-- module 57113: 320350 -> 320743 chars; 28 differing regions: 20 renamings, 8 content
+   insert: base ''
+        head '(e,t)=>{q(null),W(e),await er(!0).catch(()=>[]),U(!1),(0,et.$)(()=>{var e;return null!=(e=document.querySelector(\'[data-testid="\'.concat(t,\'"]\')))?e:Q.current},{frames:2})},ed=async'
+   insert: base ''
+        head 'W(null),'
+   insert: base ''
+        head ';try{n'
+   insert: base ''
+        head '}catch(t){await el(n8.zN.unexpectedFinish(e.name),"restore-finish-".concat(e.id))'
+   insert: base ''
+        head 'return}'
+   insert: base ''
+        head 'W(null),'
+   insert: base ''
+        head 'let t;try{t=await n0(J.id,e)}catch(e){await el(n8.zN.unexpectedRemove(J.name),"restore-remove-".concat(J.id));return}'
+   replace: base 'await n0(J.id,e)'
+        head 't'
+== chunk 271: base 271.5a5c50506de48bda.js (71417 chars), head 271.313e1f122830098e.js (72041 chars); modules base 9, head 9, same ids True; differing modules: ['22454', '62037']
+-- module 22454: 18554 -> 19178 chars; 9 differing regions: 8 renamings, 1 content
+   insert: base ''
+        head ',unexpectedFinish:e=>({text:"Finishing ".concat(e?"the restore of ".concat(n(e)):"a restore"," stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."),next:"Check your projects below. If ".concat(e?n(e):"the project"," isn’t there and its restore is still shown, use Finish restoring again.")}),unexpectedRemove:e=>({text:"".concat(e?"Removing what was copied from ".concat(n(e)):"Removing what this restore copied"," stopped because of a problem Composer didn’t expect. The file you chose is not affected."),next:"If the restore is still shown below, use Remove what was copied again."})'
+-- module 62037: 34201 -> 34201 chars; 13 differing regions: 13 renamings, 0 content

@@ -1,0 +1,22 @@
+[experimental]
+main: 58 files, build id IydPjrKoDOsinTeeDz3fU
+candidate: 58 files, build id ShbnABHx8WK6OTRRbTGCs
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: True
+  renamed: _next/static/chunks/113.2ef55e9fe4291121.js -> _next/static/chunks/113.1f036f57cbd19155.js
+  renamed: _next/static/chunks/271.5a5c50506de48bda.js -> _next/static/chunks/271.313e1f122830098e.js
+  renamed: _next/static/chunks/373.c3f37979e0952b9d.js -> _next/static/chunks/373.334edb0c4b3c6211.js
+  renamed: _next/static/chunks/822.ed36a95ccc3e21cb.js -> _next/static/chunks/822.a99697921bf5ad47.js
+  renamed: _next/static/chunks/webpack-a66467fbec18c2bc.js -> _next/static/chunks/webpack-fecbe533736a5a2c.js
+byte-identical: 50; differing: 8
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/113.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/271.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-a66467fbec18c2bc.js']; candidate ['_next/static/chunks/webpack-fecbe533736a5a2c.js']
+differences not explained by these per-build values: 3
+experimental exit 1

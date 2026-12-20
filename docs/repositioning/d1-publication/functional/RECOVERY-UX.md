@@ -172,3 +172,84 @@ experimental artifact; **KB** keyboard alone; **FF** failing first; **NC** negat
 | RU-AC-1 to AC-7 | NC, rebuilt artifacts at A2UI 0.9.1, both systems: a `catch` that leaves the status busy; one that shows no alert; one that removes what was copied; one that moves no focus; one that does not clear the earlier alert |
 | RU-AC-10 | The diff; the default, experimental and local-only artifacts built at base and head and compared; `check-default-artifact`; `check-experimental-deploy` |
 | RU-AC-11 | The local suites and CI at the exact head |
+
+## 9. What was built
+
+Saved in [recovery-ux-evidence/identity/scope-at-code-head.txt](recovery-ux-evidence/identity/scope-at-code-head.txt).
+Three product files changed, in commit `4e5eeb3`: 53 lines added and 2 removed. No storage, lock or recovery module
+changed; nothing under `app/`, `packages/` or `.github/`; no dependency.
+
+| Commit | What |
+|---|---|
+| `626a9ea` | Sections 1 to 8 of this record, A6-DECISIONS section 21, roadmap 7.47; no source |
+| `35e6319` | The tests, at code identical to `4e6d683` (failing first, section 10); the spec in both projects' `testMatch` |
+| `49ae668` | Two own test errors corrected before the correction was committed (section 15, E-3 and E-4) |
+| `4e5eeb3` | The correction |
+| `1663f13` | F4, added after the correction for the one control that survived (section 12); the control evidence |
+
+| File | Change |
+|---|---|
+| `experimental/shell/projects-home.tsx` | `unexpected(said, retry)`: `setStatus(null)`; `setFailure(said)`; `await sweep(true).catch(() => [])`; `setRestoring(false)`; `focusLater(row's button ?? Restore a copy, { frames: 2 })`. In `act` (kind `finish`), a `catch` around `finishRestoring` alone calls it; in `confirmRemove` (kind `remove`), a `catch` around `removeCopied` alone. Both actions begin with `setFailure(null)`. The outcome handling after a returned outcome, `unlist`, Check again and `onRestoreFile` are unchanged |
+| `experimental/portability/words.ts` | `RESTORE.unexpectedFinish(name)` and `RESTORE.unexpectedRemove(name)`, the sentences of RU-RD-5, with the unnamed forms |
+| `scripts/check-default-artifact.mjs` | Two markers: "use Finish restoring again", "use Remove what was copied again" (137 in all) |
+
+**What the designer now sees.** Finish restoring that stops unexpectedly: the status line is empty and not busy; the
+alert, "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied
+was removed." and "Check your projects below. If “Pilot copy” isn’t there and its restore is still shown, use Finish
+restoring again."; the row with both actions enabled and focus on its Finish restoring; or, where the project had been
+listed, its card and no row, with focus on Restore a copy…. Remove what was copied: the confirmation closes; the alert,
+"Removing what was copied from “Pilot copy” stopped because of a problem Composer didn’t expect. The file you chose is
+not affected." and "If the restore is still shown below, use Remove what was copied again."; focus on the row's Remove
+what was copied, which asks again. No page error in either.
+
+## 10. Failing first
+
+Saved in [recovery-ux-evidence/failing-first/](recovery-ux-evidence/failing-first/). Against `4e6d683`'s code (the
+tests' commit `35e6319` changes no source; the experimental artifact built from `4e6d683`):
+
+| | Result | What failed |
+|---|---|---|
+| Unit, `recovery-ux.test.ts` | **5 failed**, 10 passed | S1, all five: `RESTORE.unexpectedFinish` / `unexpectedRemove` is not a function. D1 to D5 at both design systems pass: the data rules hold before the correction, as the review found |
+| Browser, A2UI 0.9.1 and 1.0 | **16 failed**, 8 passed | F1, F2, F3 and R1, both design systems, both versions: `import-error` not found after 30 seconds. Each page snapshot at the failure: for F1 to F3 the status line still "Restoring “Pilot copy”…", for R1 nothing said (`page-at-failure-summary.txt`). C1 and C2 pass |
+| F4 (added later, section 12) | **4 failed** of 4 | No alert, both design systems, both versions (`browser-F4-at-4e6d683.txt`) |
+
+The S1 file as corrected (E-3) also fails 5 of 15 at `4e6d683`'s code (`unit-corrected-S1-at-4e6d683-code.txt`).
+
+## 11. Passing, at the head
+
+Saved in [recovery-ux-evidence/passing/](recovery-ux-evidence/passing/).
+
+| | Result |
+|---|---|
+| Unit, `recovery-ux.test.ts` | **15 of 15** |
+| Browser, `composer-recovery-ux.spec.ts`, both design systems, A2UI 0.9.1 and 1.0 | **24 of 24** before F4; **120 of 120** repeated five times; F4 **12 of 12** repeated three times; the whole spec, 28 tests, in the full suite (section 13) |
+| Typecheck | Clean, every package |
+
+What the browser tests establish, per criterion: RU-AC-1 and AC-2 (the alert and its `role`, the next step, not busy,
+the status line not "Restoring …"); AC-3 (focus on the row's own button, or on Restore a copy… when the row is gone;
+both actions and Restore a copy usable); AC-4 (no `pageerror` from the fault onwards); AC-5 (every stored key compared
+before and after each press); AC-6 (a second press under the fault inserts the alert anew, shown by a mark on the old
+element that the new one does not carry; the retry with no reload lists or removes); AC-7 (F1 and R1 by keyboard alone:
+Enter on the focused button, Tab to the confirmation's Remove, Enter); AC-8 (C1, C2); AC-9 (both design systems, both
+A2UI versions).
+
+## 12. Controls
+
+Saved in [recovery-ux-evidence/negative-controls/](recovery-ux-evidence/negative-controls/), with the scripts in
+[recovery-ux-evidence/tools/](recovery-ux-evidence/tools/). Each browser control is one change to `projects-home.tsx`,
+the experimental artifact rebuilt, the spec run at A2UI 0.9.1 for both design systems, the file restored from git and its
+SHA-256 checked against `HEAD`'s; each record holds its diff and every result.
+
+| Control | What it removes | Caught by | Result |
+|---|---|---|---|
+| NC-1 | `setStatus(null)`: the busy line left | F1 to F3, at `aria-busy` | **Caught**, 6 of 12 failed (R1 sets no busy line; C1, C2 pass) |
+| NC-2 | `setFailure(said)`: no alert | F1 to F3, R1, at the alert | **Caught**, 8 of 12 |
+| NC-3 | A `catch` that calls Remove what was copied before telling the designer (uncertain cleanup) | F1, F2, at the row (gone) | **Caught**, 4 of 12. F3 passes: its fault (the restore's lock) also stops the removal, so nothing can be removed |
+| NC-4 | The focus move | F1, F2, R1, at focus | **Caught**, 6 of 12. F3 passes: with that fault the button is never disabled, so focus never leaves it (as the review saw) |
+| NC-5 | `setFailure(null)` at both starts: the earlier alert kept | F1 to F3, R1, at "inserted anew" | **Caught**, 8 of 12 |
+| NC-6 | The sweep in the `catch` | — then F4 | **Survived** the first spec (0 of 12): the rows only change when the exception lands after the registry add. **F4 added** for that case; rerun with F4: **caught**, F4 at both design systems, at the project's card |
+| MU-1 (unit) | `restore.ts`: Finish restoring drops what was copied when its commit throws | D3, D4 | **Caught**, 4 failed |
+| MU-2 (unit) | `restore.ts`: Remove what was copied removes before asking for its lock | D5 | **Caught**, 2 failed |
+
+MU-1 and MU-2 change a module the correction does not touch: they show that D1 to D5 see an exception becoming a
+cleanup, the rule the correction must keep. Not run as a control: the two-frame wait (E-6), whose failure is a race.

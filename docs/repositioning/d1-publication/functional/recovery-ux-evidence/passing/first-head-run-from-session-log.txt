@@ -1,0 +1,85 @@
+# The first run of composer-recovery-ux.spec.ts at the correction, before commit 4e5eeb3 (2026-12-20, 12:12 to 12:13 UTC).
+# Its log file was overwritten by the next run; these are the outputs of the commands that read it, copied verbatim
+# from this session's transcript (RECOVERY-UX.md section 15, E-4 and E-6). 12 failed, 12 passed: 11 at the spec's
+# line 156 (composer.lastProject.v1, E-4) and 1 at line 134 (focus 'inactive', F2 astryx at A2UI 1.0, E-6).
+
+## 2026-12-20T12:13:35.201Z: the run's summary (BUILD, EXIT, the list of results)
+
+BUILD 0
+EXIT 1
+  ✘   1 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says 
+  ✘   3 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops
+  ✘   5 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops
+  ✘   6 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says 
+  ✘   7 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops
+  ✘   9 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says 
+  ✓  10 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:167:5 › R1 (R-1): Remove what was copied that throws says so and re
+  ✓  12 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:167:5 › R1 (R-1): Remove what was copied that throws says so and re
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says 
+  ✓  13 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:217:5 › C1, C2: without a fault, Finish restoring and Remove what w
+  ✓  15 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:233:5 › C1, C2: without a fault, Finish restoring and Remove what w
+  ✓  16 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:217:5 › C1, C2: without a fault, Finish restoring and Remove what w
+  ✘  14 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says 
+  ✓  17 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:233:5 › C1, C2: without a fault, Finish restoring and Remove what w
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says 
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:167:5 › R1 (R-1): Remove what was copied that throws says 
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:167:5 › R1 (R-1): Remove what was copied that throws says 
+  ✓  21 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:217:5 › C1, C2: without a fault, Finish restoring and Remo
+  ✓  22 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:233:5 › C1, C2: without a fault, Finish restoring and Remo
+  ✓  23 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:217:5 › C1, C2: without a fault, Finish restoring and Remo
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:233:5 › C1, C2: without a fault, Finish restoring and Remo
+    Error: expect(locator).toBeFocused() failed
+  12 failed
+  12 passed (1.2m)
+
+## 2026-12-20T12:13:38.930Z: where each failure was raised (counts of spec lines)
+
+      1         at /home/user/dspack-studio/e2e/composer-recovery-ux.spec.ts:134:9
+     11         at /home/user/dspack-studio/e2e/composer-recovery-ux.spec.ts:156:126
+      1         at said (/home/user/dspack-studio/e2e/composer-recovery-ux.spec.ts:106:43)
+      1     > 106 |   await expect(page.getByTestId(focused)).toBeFocused();
+     11     > 156 |         for (const k of Object.keys(was).filter((x) => !x.includes(id) && x !== "composer.projects.v1")) expect(after[k], k).toBe(was[k]);
+      1     Expected: "0de71dc4-04ed-4b21-b4f8-3d9b25a7f0e4"
+      1     Expected: "1b9fdda3-5f74-497e-91aa-e4be0c477432"
+      1     Expected: "29e3734e-9875-44b6-b85e-73ba921b360d"
+      1     Expected: "47442320-1be7-4dbb-8d05-08322d06ac93"
+      1     Expected: "54cf6b11-3ece-4604-8993-6c576b240f8d"
+      1     Expected: "66ff06ed-61a0-4920-b26a-f445c6b7b790"
+      1     Expected: "6a10631f-78a4-4788-97cd-a94ace24d079"
+      1     Expected: "77ff1979-cf91-439b-8466-5825cbfff2d0"
+      1     Expected: "7cde6e0d-b60f-4a8f-8772-21dda4d7db00"
+      1     Expected: "d6ca846e-8142-4b10-aace-3dcfdaf05e09"
+      1     Expected: "d7c93ee5-7fc7-4f46-adfb-9086369f1ceb"
+      1     Expected: focused
+      1     Locator:  getByTestId('restore-finish-08de7c3e-99ec-43ac-817c-b8fbc2235c67')
+      1     Received: "29505b9b-f492-46b8-b75c-35a5fdbf2a13"
+      1     Received: "2f4329aa-f9df-46fb-9cce-ad37b073e6bc"
+12:        - 'button "Pilot copy, This device only · Imported: project details and Save a copy" [active] [ref=e13] [cursor=pointer]':
+26:      - status:
+53:  - alert [ref=e58]
+54:  - status [ref=e59]
+55:  - status [ref=e60]
+
+## 2026-12-20T12:13:46.525Z: the failures' messages
+
+        const was = await stored(page);
+
+        await fault(page, kind);
+        await press();
+        await said(page, id, FINISH, FINISH_NEXT, `restore-finish-${id}`);
+        expect(await stored(page), "an exception removes or changes nothing").toEqual(was);
+        expect(await listedIds(page)).not.toContain(id);
+  2) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    Error: composer.lastProject.v1
+    expect(received).toBe(expected) // Object.is equality
+  3) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    Error: composer.lastProject.v1
+    expect(received).toBe(expected) // Object.is equality
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:119:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    Expected: focused
+    Received: inactive
+    Call log:
+           - unexpected value "inactive"

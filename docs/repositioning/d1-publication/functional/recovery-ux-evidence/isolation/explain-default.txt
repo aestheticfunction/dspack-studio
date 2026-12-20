@@ -1,0 +1,9 @@
+404.html: differs in content; 10065 -> 10065 bytes; R-1 sentences base 0 head 0
+index.html: differs in content; 7891 -> 7891 bytes; R-1 sentences base 0 head 0
+index.txt: differs in content; 4507 -> 4507 bytes; R-1 sentences base 0 head 0
+only in base: _next/static/91EkNcABiuGtLoLRdEt4a/_buildManifest.js (505 bytes); R-1 sentences 0
+only in base: _next/static/91EkNcABiuGtLoLRdEt4a/_ssgManifest.js (80 bytes); R-1 sentences 0
+only in head: _next/static/hb192AN441sNlsV_FsXHo/_buildManifest.js (505 bytes); R-1 sentences 0
+only in head: _next/static/hb192AN441sNlsV_FsXHo/_ssgManifest.js (80 bytes); R-1 sentences 0
+base: 30 files; files carrying R-1's sentences: 0 {}
+head: 30 files; files carrying R-1's sentences: 0 {}
