@@ -1,0 +1,19 @@
+# The owner's authorized rerun of the failed job in main CI run 50604274911 (read-only GETs, apart from the one POST)
+requested at 2026-12-20T10:07:28Z: POST repos/aestheticfunction/dspack-studio/actions/runs/50604274911/rerun-failed-jobs
+HTTP/1.1 201 Created
+
+## Run after the request (2026-12-20T10:08:05Z)
+run 50604274911 attempt 2 in_progress head 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+
+## Attempt 1 jobs (as before the request)
+156145958922	protocol-p0	completed	success	attempt 1	2026-12-20T08:53:29Z	2026-12-20T08:57:08Z
+156145959143	production-hosted-ai-off	completed	success	attempt 1	2026-12-20T08:53:44Z	2026-12-20T09:03:32Z
+156145959213	test	completed	failure	attempt 1	2026-12-20T08:53:30Z	2026-12-20T09:38:57Z
+
+## Attempt 2 jobs
+156168322982	test	in_progress	-	attempt 2	2026-12-20T10:07:37Z	-
+156168324331	protocol-p0	completed	success	attempt 2	2026-12-20T08:53:29Z	2026-12-20T08:57:08Z
+156168325438	production-hosted-ai-off	completed	success	attempt 2	2026-12-20T08:53:44Z	2026-12-20T09:03:32Z
+
+Reading: only test is re-executed (a new job id and a new start time, 10:07:37Z). protocol-p0 and production-hosted-ai-off
+appear in attempt 2 under new ids with attempt 1's conclusions and attempt 1's start and completion times: carried over, not run again.

@@ -1,0 +1,32 @@
+# L-2 closure: identities (each verified directly, 2026-12-20)
+
+Repository            aestheticfunction/dspack-studio
+Pull request          #197, merged 2026-12-20T08:53:20Z (marked ready, then merged by merge commit, pinned with sha=d702f80…)
+Merge commit (main)   0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+  parent 1            c899d6f01413b13849b7f3bf026018955d73060c  (the expected base, main before the merge, unmoved)
+  parent 2            d702f800fd24c0fb5f10a6f4bd5680b2a0931e27  (the accepted head)
+  tree                de91f59c8defc6728b05ab2915a9ec3206e127bd  = the accepted head's tree; git diff d702f80 0f6dd7b is empty
+Main at closure       0f6dd7b (unmoved, checked before these records)
+Last code/test commit 5b41ca667cceac0e9a8b1977b8cf01aad67e3fb7 (L13 restored); nothing outside docs/ changed after it
+Correction commit     3edf4ea (discovery.ts, blob a7fb3e6b29a7c751144a694836070605787a99e8, unchanged since)
+Implementation branch claude/dazzling-sagan-jlnn5t
+Baseline              main c899d6f; A6.3b's closure 59ccf00 (405c255 and 59ccf00 kept as they are)
+First review          04505a9876739615a2e985f9ea1217f848da4460 (claude/keen-albattani-yjsl5i): TARGETED REVISIONS REQUIRED
+                      l-2-review/: 67 files, 66/66 checksums (preserved in 30c054be)
+Final review          90d25b0d309d3f97abae289fb4386138da214bb2 (claude/keen-albattani-yjsl5i, parent 04505a9): ACCEPT
+                      l-2-corrections-review/: 40 files, 39/39 checksums, tree 3d8e21dd8e391e9cd1b8e358e8ea247e513999ba = 90d25b0's
+Branch commits after the merge (documentation only, not on main):
+  9ba5de8934080321b93252aa8eafafdaaf2768a0  the final review preserved, unedited
+  04d9d3cca054a13f4e56286255363fb2e2b2c5ab  main CI's first-attempt failure evidence (main-ci-failure/), unchanged since
+  then this closure commit
+Exact-head CI         run 50561990795 at d702f80, attempt 1: success
+Main CI               run 50604274911 at 0f6dd7b
+                      attempt 1: FAILURE (test: RO-2, 1 of 1,094 experimental tests); protocol-p0, production-hosted-ai-off,
+                      Workers Builds success
+                      attempt 2 (the failed test job alone, rerun once with the owner's authorization, requested 10:07:28Z):
+                      SUCCESS, every step
+Production before     version c5ba85c6-efde-45e1-9c30-484a6c3b0267, deployment 48470200-05c4-4b56-9e39-7d06c2c5e2d9 (08:52:52Z)
+Production after      version 40cab3b9-30a6-477e-b5d0-76fe38784d9e, deployment 20694888-1545-48d5-9085-86cafa7b9d25
+                      (08:55:53Z, by the existing Workers Builds integration, build 74578d0c-4f8f-4d3f-9f25-abbec7f9e7d7);
+                      unchanged at 11:02:13Z, after attempt 2
+Toolchain             node v22.23.5, pnpm 10.25.0, @playwright/test 1.61.1

@@ -1,0 +1,144 @@
+CI run 50561990795, read through the GitHub REST API on 2026-12-20T02:10Z (read only)
+run: ci #635, event pull_request, attempt 1, status completed, conclusion success
+head_sha: d702f800fd24c0fb5f10a6f4bd5680b2a0931e27
+head_branch: claude/dazzling-sagan-jlnn5t
+created 2026-12-20T00:55:18Z, updated 2026-12-20T01:57:07Z
+
+job test: success, attempt 1, 2026-12-20T00:55:26Z to 2026-12-20T01:57:07Z
+   1 Set up job: success
+   2 Run actions/checkout@v4: success
+   3 Run pnpm/action-setup@v4: success
+   4 Run actions/setup-node@v4: success
+   5 Frozen-lockfile install: success
+   6 Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces: success
+   7 Contract copies match the authoritative dspack main (sync check): success
+   8 Astryx vocabulary drift check (report-only, local CLI): success
+   9 Unit tests: success
+   10 Type checks: success
+   11 Static export (the deploy artifact): success
+   12 Cache Playwright browsers: success
+   13 Install Playwright chromium: success
+   14 S3 interop (the independent agent against the local authority): success
+   15 Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export): success
+   16 Composer static export (the agent-mode suite's artifact): success
+   17 Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene): success
+   18 Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility): success
+   19 Composer experimental export (interface blocks; the beta's artifact, never production's): success
+   20 Playwright (composer experimental — interface blocks behind the build flag): success
+   21 Composer local-only export (the local demonstration's artifact, never deployed): success
+   22 Isolation (the local-only artifact carries the connected workspace; the deployable one does not): success
+   23 Playwright (the local demonstration — the connected workspace against the local runner): success
+   24 Playwright (composer experimental and local-only builds against the real local agent): success
+   25 Upload Playwright report on failure: skipped
+   47 Post Cache Playwright browsers: success
+   48 Post Run actions/setup-node@v4: success
+   49 Post Run pnpm/action-setup@v4: success
+   50 Post Run actions/checkout@v4: success
+   51 Complete job: success
+
+job protocol-p0: success, attempt 1, 2026-12-20T00:55:25Z to 2026-12-20T00:59:55Z
+   1 Set up job: success
+   2 Run actions/checkout@v4: success
+   3 Run pnpm/action-setup@v4: success
+   4 Run actions/setup-node@v4: success
+   5 Run actions/setup-python@v5: success
+   6 Frozen-lockfile install: success
+   7 Pinned upstream A2UI and validators (outside the workspace): success
+   8 Conformance against the recorded baseline (reports, never fails the build): success
+   9 S3 transcripts through the official validators (fails on a failed result or control): success
+   15 Post Run actions/setup-python@v5: success
+   16 Post Run actions/setup-node@v4: success
+   17 Post Run pnpm/action-setup@v4: success
+   18 Post Run actions/checkout@v4: success
+   19 Complete job: success
+
+job production-hosted-ai-off: skipped, attempt 1, 2026-12-20T00:55:18Z to 2026-12-20T00:55:18Z
+
+
+checked out: HEAD is now at dbfb1cd Merge d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 into c899d6f01413b13849b7f3bf026018955d73060c
+merge commit: dbfb1cd2188841e8977b5bd02ff475bf030f34a6
+merge commit tree: de91f59c8defc6728b05ab2915a9ec3206e127bd; parents: c899d6f01413b13849b7f3bf026018955d73060c, d702f800fd24c0fb5f10a6f4bd5680b2a0931e27
+d702f80 tree:      de91f59c8defc6728b05ab2915a9ec3206e127bd
+
+every workflow run for the branch:
+  50561990795 ci pull_request attempt 1 completed/success d702f80 2026-12-20T00:55:18Z to 2026-12-20T01:57:07Z
+  50561837254 ci pull_request attempt 1 completed/success aa39c97 2026-12-20T00:53:35Z to 2026-12-20T01:53:43Z
+  50532291157 ci pull_request attempt 1 completed/success e588bf1 2026-12-19T19:52:29Z to 2026-12-19T20:39:51Z
+
+from the test job's log (line: text):
+173: HEAD is now at dbfb1cd Merge d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 into c899d6f01413b13849b7f3bf026018955d73060c
+448: packages/a2ui-versions test:  Test Files  1 passed (1)
+449: packages/a2ui-versions test:       Tests  2 passed (2)
+473: packages/agui-bridge test:  Test Files  3 passed (3)
+474: packages/agui-bridge test:       Tests  10 passed (10)
+479: packages/contracts test:  Test Files  1 passed (1)
+480: packages/contracts test:       Tests  2 passed (2)
+490: packages/a2ui-ingest test:  Test Files  4 passed (4)
+491: packages/a2ui-ingest test:       Tests  24 passed (24)
+596: packages/composer-core test:  Test Files  54 passed (54)
+597: packages/composer-core test:       Tests  1104 passed (1104)
+622: packages/replay test:  Test Files  6 passed (6)
+623: packages/replay test:       Tests  25 passed (25)
+646: packages/wireframe-renderers test:  Test Files  1 passed (1)
+647: packages/wireframe-renderers test:       Tests  11 passed (11)
+673: packages/shadcn-renderers test:  Test Files  8 passed (8)
+674: packages/shadcn-renderers test:       Tests  107 passed (107)
+1217: packages/worker-runtime test:  Test Files  1 passed (1)
+1218: packages/worker-runtime test:       Tests  19 passed (19)
+1301: packages/block-bench test:  Test Files  20 passed (20)
+1302: packages/block-bench test:       Tests  305 passed (305)
+1407: apps/authority test:  Test Files  41 passed (41)
+1408: apps/authority test:       Tests  421 passed | 3 skipped (424)
+1419: packages/scenarios test:  Test Files  1 passed (1)
+1420: packages/scenarios test:       Tests  5 passed (5)
+1436: packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+1437: packages/shadcn-form-renderers test:       Tests  37 passed (37)
+1449: apps/composer-runner test:  Test Files  4 passed (4)
+1450: apps/composer-runner test:       Tests  35 passed (35)
+1462: apps/web test:  Test Files  1 passed (1)
+1463: apps/web test:       Tests  6 passed (6)
+1509: apps/agent test:  Test Files  4 passed (4)
+1510: apps/agent test:       Tests  66 passed (66)
+1633: apps/composer test:  ✓ experimental/workspace/l2-in-flight.test.ts (84 tests) 28811ms
+1842: apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails-then-retries  828ms
+1854: apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails-then-retries  1211ms
+2000: apps/composer test:  Test Files  118 passed (118)
+2001: apps/composer test:       Tests  2384 passed (2384)
+2385:  Test Files  1 passed (1)
+2386:       Tests  4 passed (4)
+2400:   4 skipped
+2401:   109 passed (1.6m)
+2454: check-default-artifact: 30 files clean of 135 markers
+2465:   131 passed (2.1m)
+2476:   90 passed (3.1m)
+2554:   5 skipped
+2555:   1089 passed (37.8m)
+2610: check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2754:   69 passed (4.7m)
+2764:   10 passed (1.0m)
+
+experimental Playwright step: log lines 2525 to 2555; marks {'·': 981, '°': 5}
+
+protocol-p0:
+   catalog-schema: controls ok; n/a 2, pass 2
+   spec-runner: controls ok; fail 65, pass 80
+   python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+   web-core: controls ok; pass 59
+   dart-a2ui-lint: controls ok; pass 6
+   mcp-transport: controls ok; pass 48
+     catalog-schema: controls ok; conformance: pass 2, n/a 2
+     spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+     python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+     web-core: controls ok; conformance: pass 59
+     dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+     mcp-transport: controls ok; conformance: pass 48
+   since the historical baseline baseline.json: 99 rows changed
+   since the historical baseline baseline.p1a.json: 64 rows changed
+   since the historical baseline baseline.p1b.json: 34 rows changed
+   baseline unchanged
+   s3-mcp: controls ok; n/a 1, pass 146
+   s3-a2ui: controls ok; pass 166
+   s3-agui: controls ok; pass 128
+   s3-mcp: controls ok (5); n/a 1, pass 146
+   s3-a2ui: controls ok (10); pass 166
+   s3-agui: controls ok (5); pass 128

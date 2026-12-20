@@ -1,0 +1,17 @@
+# Baseline identities, read 2026-12-20T11:58:09Z
+origin/main: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+origin/main parents: c899d6f01413b13849b7f3bf026018955d73060c d702f800fd24c0fb5f10a6f4bd5680b2a0931e27
+origin/main tree: de91f59c8defc6728b05ab2915a9ec3206e127bd
+accepted head d702f80 tree: de91f59c8defc6728b05ab2915a9ec3206e127bd
+closure 4e6d683: 4e6d683b23c3dc1c19e2e0449249349cf35d4c04  on: origin/claude/dazzling-sagan-jlnn5t
+closure chain over main: 9ba5de89 docs(l-2): preserve the final independent review (ACCEPT), unedited, from 90d25b0|04d9d3cc docs(l-2): preserve main CI failure evidence after the merge; closure not performed|4e6d683b docs(l-2): formal closure after main CI's authorized rerun; RO-1 to RO-3 recorded
+paths changed by 0f6dd7b..4e6d683 outside docs/: 0
+paths changed by 0f6dd7b..4e6d683: 116
+this branch: claude/determined-hypatia-sehtfo at 4e6d683b23c3dc1c19e2e0449249349cf35d4c04 (fast-forwarded from 0f6dd7b)
+code equal to main (apps packages e2e playwright configs): yes
+projects-home.tsx blob at HEAD: 700fabf7baef2a9ebc79629cc9cb817f65618aef  last changed by: 58888a5a
+projects-home.tsx equal to A6.3b's accepted head 14d14c3: yes
+A6-DECISIONS sections: 20
+a6-3b-corrections-review tree: 494254614f9a2a411519ade2f5d20319bf62c7c6  equal to 5a90040's: yes
+l-2-corrections-review tree: 3d8e21dd8e391e9cd1b8e358e8ea247e513999ba  equal to 90d25b0's: yes
+node v22.23.5, pnpm 10.25.0

@@ -1,0 +1,38 @@
+## numstat e588bf1..d702f80 outside docs/
+153	1	apps/composer/experimental/workspace/l2-in-flight.test.ts
+73	3	e2e/composer-a5-lifecycle.spec.ts
+
+## every line removed or replaced in the two test files (old side only)
+diff --git a/apps/composer/experimental/workspace/l2-in-flight.test.ts b/apps/composer/experimental/workspace/l2-in-flight.test.ts
+--- a/apps/composer/experimental/workspace/l2-in-flight.test.ts
+@@ -24 +24 @@ import { createHost } from "@dspack-studio/composer-core/compositions";
+-import { beforeAll, describe, expect, it } from "vitest";
+@@ -225,0 +226,78 @@ function whileRendering(governor: Governor, at: "contract" | "emit", change: ()
+@@ -473,0 +552,74 @@ for (const ref of REFS)
+diff --git a/e2e/composer-a5-lifecycle.spec.ts b/e2e/composer-a5-lifecycle.spec.ts
+--- a/e2e/composer-a5-lifecycle.spec.ts
+@@ -58,0 +59,42 @@ async function readsBeforeLastHashing(page: Page, act: () => Promise<void>): Pro
+@@ -335,0 +378,27 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
+@@ -339,0 +409 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
+@@ -345 +415 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
+-    await evaluationHeldAfterReads(page, other);
+@@ -360,2 +430,2 @@ test.describe("A5 corrections: the simulation's lifecycle", () => {
+-    // The older evaluation, begun before the withdrawal, arrives. (Since L-2 its authorization's confirming read sees the
+-    // withdrawal; whatever it answers, the showing's refusal has set it aside.)
+
+## expect( calls and timeouts in the lifecycle spec: lines removed / added
+0
+10
+
+## the unit file's test titles: e588bf1's 10 it(...) titles all present at d702f80 (13), plus
+6a7
+>       it("G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsew
+9a11,12
+>       it("R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is ret
+>       it("R7 (L2-RD-7): an authority read that throws at a confirmation rejects the call, at authorizeReference and at resolve's second authorization, as a throw at the first read always has; readable again, it authori
+
+## L14 and the two older helpers, text at e588bf1 and d702f80
+68d3c76d53365784 68d3c76d53365784  test("L14
+9f256c43bdce1f75 9f256c43bdce1f75  async function evaluationHeldAfterReads
+e23324195c63cf36 e23324195c63cf36  async function readsBeforeLastHashing
+the 72 earlier tests' bodies: the diff has two hunks of pure additions and one import line (above), so no earlier line of the file is altered

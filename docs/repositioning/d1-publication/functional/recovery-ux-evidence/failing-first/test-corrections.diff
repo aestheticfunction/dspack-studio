@@ -1,0 +1,35 @@
+diff --git a/apps/composer/experimental/portability/recovery-ux.test.ts b/apps/composer/experimental/portability/recovery-ux.test.ts
+index dcae837c..778725a5 100644
+--- a/apps/composer/experimental/portability/recovery-ux.test.ts
++++ b/apps/composer/experimental/portability/recovery-ux.test.ts
+@@ -60,11 +60,13 @@ describe("S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove
+       next: "If the restore is still shown below, use Remove what was copied again.",
+     });
+   });
+-  it("neither claims a removal it cannot know of, nor says the copy was restored", () => {
++  it("neither says the copy was restored or added; Remove claims nothing about what was removed, which it cannot know", () => {
+     for (const s of [RESTORE.unexpectedFinish("X"), RESTORE.unexpectedRemove("X")]) {
+-      expect(s.text).not.toMatch(/was removed\.$|Restored|was added/);
++      expect(s.text).not.toMatch(/Restored|was added/);
+       expect(s.text).toContain("didn’t expect");
+     }
++    expect(RESTORE.unexpectedRemove("X").text).not.toMatch(/removed/);
++    expect(RESTORE.unexpectedRemove("").text).not.toMatch(/removed/);
+   });
+ });
+ 
+diff --git a/e2e/composer-recovery-ux.spec.ts b/e2e/composer-recovery-ux.spec.ts
+index 01f6e53c..24685907 100644
+--- a/e2e/composer-recovery-ux.spec.ts
++++ b/e2e/composer-recovery-ux.spec.ts
+@@ -153,7 +153,9 @@ test.describe("F1 to F3 (R-1): Finish restoring that throws says so, stops being
+         expect(await listedIds(page)).toContain(id);
+         const after = await stored(page);
+         for (const k of Object.keys(was).filter((x) => x.includes(id) && !x.endsWith(".restoring"))) expect(after[k], k).toBe(was[k]);
+-        for (const k of Object.keys(was).filter((x) => !x.includes(id) && x !== "composer.projects.v1")) expect(after[k], k).toBe(was[k]);
++        // The list gains the entry; opening the project records it as the last one opened (the application's own key).
++        for (const k of Object.keys(was).filter((x) => !x.includes(id) && x !== "composer.projects.v1" && x !== "composer.lastProject.v1")) expect(after[k], k).toBe(was[k]);
++        expect(after["composer.lastProject.v1"]).toBe(id);
+         expect(errors).toEqual([]);
+       });
+     }

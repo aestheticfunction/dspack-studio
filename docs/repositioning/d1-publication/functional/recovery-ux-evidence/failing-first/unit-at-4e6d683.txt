@@ -1,0 +1,93 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/portability/recovery-ux.test.ts (15 tests | 5 failed) 459ms
+   × S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Finish restoring, named: what happened, that nothing copied was removed, and what to do in each state 3ms
+     → RESTORE.unexpectedFinish is not a function
+   × S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Finish restoring, unnamed (a restore whose name cannot be read): no empty quotation marks 0ms
+     → RESTORE.unexpectedFinish is not a function
+   × S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Remove what was copied, named: what happened, that the file is not affected, and what to do 0ms
+     → RESTORE.unexpectedRemove is not a function
+   × S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Remove what was copied, unnamed 0ms
+     → RESTORE.unexpectedRemove is not a function
+   × S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > neither claims a removal it cannot know of, nor says the copy was restored 0ms
+     → RESTORE.unexpectedFinish is not a function
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D1 the restore's own lock cannot be requested (before anything): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it 113ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D2 the digest rejects while the copied content is checked: Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it 44ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D3 the registry lock cannot be requested (inside the commit, before the add): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it 47ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D4 the settling wait rejects after the add (the commit could not be confirmed): listed with all its content; the sweep drops only the journal; nothing is added twice 38ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D5 Remove what was copied: the restore's own lock cannot be requested; it rejects before any removal; the sweep offers the same row; removed only by the designer's action again 33ms
+   ✓ D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D1 the restore's own lock cannot be requested (before anything): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it 66ms
+   ✓ D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D2 the digest rejects while the copied content is checked: Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it 30ms
+   ✓ D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D3 the registry lock cannot be requested (inside the commit, before the add): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it 30ms
+   ✓ D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D4 the settling wait rejects after the add (the commit could not be confirmed): listed with all its content; the sweep drops only the journal; nothing is added twice 28ms
+   ✓ D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D5 Remove what was copied: the restore's own lock cannot be requested; it rejects before any removal; the sweep offers the same row; removed only by the designer's action again 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/recovery-ux.test.ts > S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Finish restoring, named: what happened, that nothing copied was removed, and what to do in each state
+TypeError: RESTORE.unexpectedFinish is not a function
+ ❯ experimental/portability/recovery-ux.test.ts:40:20
+     38| describe("S1 (RU-RD-5): what an unexpected failure of Finish restoring…
+     39|   it("Finish restoring, named: what happened, that nothing copied was …
+     40|     expect(RESTORE.unexpectedFinish("Pilot copy")).toEqual({
+       |                    ^
+     41|       text: "Finishing the restore of “Pilot copy” stopped because of …
+     42|       next: "Check your projects below. If “Pilot copy” isn’t there an…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  experimental/portability/recovery-ux.test.ts > S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Finish restoring, unnamed (a restore whose name cannot be read): no empty quotation marks
+TypeError: RESTORE.unexpectedFinish is not a function
+ ❯ experimental/portability/recovery-ux.test.ts:46:20
+     44|   });
+     45|   it("Finish restoring, unnamed (a restore whose name cannot be read):…
+     46|     expect(RESTORE.unexpectedFinish("")).toEqual({
+       |                    ^
+     47|       text: "Finishing a restore stopped because of a problem Composer…
+     48|       next: "Check your projects below. If the project isn’t there and…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  experimental/portability/recovery-ux.test.ts > S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Remove what was copied, named: what happened, that the file is not affected, and what to do
+TypeError: RESTORE.unexpectedRemove is not a function
+ ❯ experimental/portability/recovery-ux.test.ts:52:20
+     50|   });
+     51|   it("Remove what was copied, named: what happened, that the file is n…
+     52|     expect(RESTORE.unexpectedRemove("Pilot copy")).toEqual({
+       |                    ^
+     53|       text: "Removing what was copied from “Pilot copy” stopped becaus…
+     54|       next: "If the restore is still shown below, use Remove what was …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  experimental/portability/recovery-ux.test.ts > S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > Remove what was copied, unnamed
+TypeError: RESTORE.unexpectedRemove is not a function
+ ❯ experimental/portability/recovery-ux.test.ts:58:20
+     56|   });
+     57|   it("Remove what was copied, unnamed", () => {
+     58|     expect(RESTORE.unexpectedRemove("")).toEqual({
+       |                    ^
+     59|       text: "Removing what this restore copied stopped because of a pr…
+     60|       next: "If the restore is still shown below, use Remove what was …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  experimental/portability/recovery-ux.test.ts > S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove what was copied says > neither claims a removal it cannot know of, nor says the copy was restored
+TypeError: RESTORE.unexpectedFinish is not a function
+ ❯ experimental/portability/recovery-ux.test.ts:64:30
+     62|   });
+     63|   it("neither claims a removal it cannot know of, nor says the copy wa…
+     64|     for (const s of [RESTORE.unexpectedFinish("X"), RESTORE.unexpected…
+       |                              ^
+     65|       expect(s.text).not.toMatch(/was removed\.$|Restored|was added/);
+     66|       expect(s.text).toContain("didn’t expect");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 10 passed (15)
+   Start at  12:09:28
+   Duration  1.36s (transform 474ms, setup 0ms, collect 709ms, tests 459ms, environment 0ms, prepare 49ms)
+

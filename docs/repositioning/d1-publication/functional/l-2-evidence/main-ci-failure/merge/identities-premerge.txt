@@ -1,0 +1,28 @@
+checked (UTC): 2026-12-20T08:53:04Z
+accepted head d702f800fd24c0fb5f10a6f4bd5680b2a0931e27, tree de91f59c8defc6728b05ab2915a9ec3206e127bd
+main c899d6f01413b13849b7f3bf026018955d73060c, tree 1497617c152633d9cdd676576b2c7d9a2acb94a7
+final review 90d25b0d309d3f97abae289fb4386138da214bb2 (claude/keen-albattani-yjsl5i); first review 04505a9876739615a2e985f9ea1217f848da4460
+discovery.ts at the head: a7fb3e6b29a7c751144a694836070605787a99e8
+toolchain: node v22.23.5, pnpm 10.25.0, @playwright/test 1.61.1
+== paths changed from main (c899d6f) outside docs/ ==
+M	apps/composer/experimental/workspace/discovery.ts
+A	apps/composer/experimental/workspace/l2-in-flight.test.ts
+M	e2e/composer-a5-lifecycle.spec.ts
+A	e2e/composer-l2.spec.ts
+M	playwright.composer-experimental.config.ts
+== commits on the head not on main ==
+d702f800 docs(l-2): section 20 corrected before review: a count in 20.7, RO-1's runs (E-12)
+aa39c97c docs(l-2): targeted corrections F-1 and F-2 recorded; RO-1; evidence; roadmap 7.45
+5b41ca66 test(a5, l-2 revision): restore L13's browser coverage of N1's refusal branch (review F-1, R-1)
+2f8db43b test(l-2 revision): pin L2-RD-1's order, RD-4's after-rendering and RD-7's throw (review F-2, R-3)
+30c054be docs(l-2): preserve the independent review (04505a9), unedited
+e588bf1c docs(l-2): the third complete experimental run, 1,089 passed
+07cd847d docs(l-2): as built and observed, the evidence, and the stop
+18e73b94 test(a5, l-2): L13 and L14 hold the evaluation before its authorization's confirming read
+3edf4eaf fix(l-2): confirm reference authorization; authorize again after rendering
+059a5a2d test(l-2): A4 pins two evaluations (three authority reads), after mutation M10 survived
+c4186055 test(l-2): A1b asserts the gate's own reason, not a guessed text
+78f47127 test(l-2): in-flight authorization and resolution, failing first at 59ccf00's code
+e9009412 docs(l-2): authorization, baseline, reconciliation and plan, before any code
+59ccf00b docs(a6.3b): formal closure: merge, main CI, production, R-1 and U-1 recorded
+405c2553 docs(a6.3b): preserve the final independent review (ACCEPT), unedited, from 5a90040

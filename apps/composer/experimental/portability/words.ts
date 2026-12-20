@@ -184,6 +184,19 @@ export const RESTORE = {
    * only what is true in every case; the rows and the list shown after it say what there is.
    */
   unexpected: { text: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.", next: "Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." },
+  /**
+   * The recovery UX correction (R-1, RECOVERY-UX.md RU-RD-5): Finish restoring or Remove what was copied stopped on
+   * something no outcome names. Each says only what is true in every case. Finish restoring removes no copied content on
+   * any path; for Remove, what was removed before the stop is not claimed. The rows shown after it say what there is.
+   */
+  unexpectedFinish: (name: string) => ({
+    text: `Finishing ${name ? `the restore of ${quoted(name)}` : "a restore"} stopped because of a problem Composer didn’t expect. Nothing that was copied was removed.`,
+    next: `Check your projects below. If ${name ? quoted(name) : "the project"} isn’t there and its restore is still shown, use Finish restoring again.`,
+  }),
+  unexpectedRemove: (name: string) => ({
+    text: `${name ? `Removing what was copied from ${quoted(name)}` : "Removing what this restore copied"} stopped because of a problem Composer didn’t expect. The file you chose is not affected.`,
+    next: "If the restore is still shown below, use Remove what was copied again.",
+  }),
 } as const;
 
 function notRestored(name: string, reason: Extract<RestoreOutcome, { kind: "not-restored" }>["reason"], leftover: boolean): { text: string; next: string | null } {

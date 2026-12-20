@@ -1,0 +1,83 @@
+## pnpm test at d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 (clean worktree, after pnpm install --frozen-lockfile and the three builds)
+pnpm test exit 1
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:  Test Files  20 passed (20)
+packages/block-bench test:       Tests  305 passed (305)
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:  ✓ experimental/workspace/l2-in-flight.test.ts (84 tests) 18184ms
+apps/composer test:  Test Files  1 failed | 117 passed (118)
+apps/composer test:       Tests  1 failed | 2383 passed (2384)
+
+## pnpm -r typecheck
+typecheck exit 0
+packages reporting 'typecheck: Done': 18
+lines with 'error TS': 0
+
+## the one failure in the first run above
+apps/composer test:  FAIL  experimental/workspace/withdrawal.test.ts > the race, failing-first > through the authority, the same interleaving keeps both, and concurrent withdrawals never overwrite eac
+apps/composer test: AssertionError: expected [ 'hotel-results@1', 'hotel-search@2' ] to deeply equal [ 'hotel-results@2', 'hotel-search@1' ]
+apps/composer test: - Expected
+apps/composer test: + Received
+apps/composer test:   [
+apps/composer test: -   "hotel-results@2",
+apps/composer test: -   "hotel-search@1",
+apps/composer test: +   "hotel-results@1",
+apps/composer test: +   "hotel-search@2",
+apps/composer test:   ]
+apps/composer test:  ❯ experimental/workspace/withdrawal.test.ts:56:91
+apps/composer test:      54|     ]);
+apps/composer test:      55|     expect(a.ok && b.ok).toBe(true);
+apps/composer test:      56|     expect(shared.record.withdrawn.map((w) => `${w.composition}@${w.ge…
+apps/composer test:        |                                                                                           ^
+apps/composer test:      57|     expect(shared.record.generation).toBe(2);
+
+## what it is
+experimental/workspace/withdrawal.test.ts, 'the race, failing-first > through the authority, the same interleaving keeps both, and
+concurrent withdrawals never overwrite each other'. Two withdrawals are started together; the test expects the one started
+first (hotel-search) to take generation 1. In this run the other took it. Both were kept (a.ok && b.ok passed on the line above).
+Blobs of the test and of what it runs, at main c899d6f / e588bf1 / d702f80 (identical: L-2 and its revision touch none):
+   withdrawal.ts ee27dfd9d680 ee27dfd9d680 ee27dfd9d680
+   withdrawal.test.ts 9b7e015caf6d 9b7e015caf6d 9b7e015caf6d
+   authority.ts 5b85d172095f 5b85d172095f 5b85d172095f
+   runtime.ts 588ece2060c9 588ece2060c9 588ece2060c9
+   storage.ts dd3fae8925cf dd3fae8925cf dd3fae8925cf
+
+## repeated (probes/zz-review-race.test.ts: the same interleaving, 300 times in one process, three processes, idle machine)
+REVIEW-RACE n=300 bothKept=300 orders={"hotel-results@2,hotel-search@1":295,"hotel-results@1,hotel-search@2":5}
+REVIEW-RACE n=300 bothKept=300 orders={"hotel-results@2,hotel-search@1":294,"hotel-results@1,hotel-search@2":6}
+REVIEW-RACE n=300 bothKept=300 orders={"hotel-results@2,hotel-search@1":299,"hotel-results@1,hotel-search@2":1}
+the repository's own test alone, 40 separate processes: passed 40, failed 0
+
+## Composer's unit suite, run a second time (pnpm --filter composer test), same worktree
+exit 0
+ ✓ experimental/workspace/l2-in-flight.test.ts (84 tests) 17312ms
+ Test Files  118 passed (118)
+      Tests  2384 passed (2384)

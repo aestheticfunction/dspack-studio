@@ -1,0 +1,52 @@
+== merge default (0f6dd7b542152a3f66abd2ddc5f03e9cacd93967) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+== merge experimental ==
+ ✓ Compiled successfully in 19.0s
+== merge local-only ==
+ ✓ Compiled successfully in 15.0s
+== merge check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== main default (c899d6f01413b13849b7f3bf026018955d73060c) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+back at 9ba5de8934080321b93252aa8eafafdaaf2768a0
+?? docs/repositioning/d1-publication/functional/l-2-evidence/closure/
+done
+
+== compare default: main (c899d6f) vs merge (0f6dd7b) ==
+[default]
+main: 30 files, build id oXSaFr727hY33RPI91639
+candidate: 30 files, build id LavXGb9Ss8Ap8RZeSxkS5
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']; candidate ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+differences not explained by these per-build values: 0
+
+== the merge's experimental and local-only artifacts against the accepted head's code as reviewed (revision/isolation's builds at the revision, same source tree) ==
+byte-identical: 52; differing: 6
+differences not explained by these per-build values: 1
+experimental discovery chunk 337 byte-identical to the revision's build
+byte-identical: 52; differing: 6
+differences not explained by these per-build values: 1
+local discovery chunk 972 byte-identical to the revision's build
+
+== L-2's sentence (explain-chunks.py): main default vs merge default ==
+only in head: _next/static/LavXGb9Ss8Ap8RZeSxkS5/_ssgManifest.js (80 bytes); L-2 sentence 0
+base: 30 files; files carrying L-2's sentence: 0 {}
+head: 30 files; files carrying L-2's sentence: 0 {}
+== L-2's sentence: merge experimental and local-only ==
+base: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/337.e52c8174b0b9a10d.js': 1}
+head: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/337.e52c8174b0b9a10d.js': 1}
+base: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/972.6a0f8854680e06c2.js': 1}
+head: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/972.6a0f8854680e06c2.js': 1}
+== webpack runtimes (revision/isolation/runtime-alpha.mjs) ==
+a: webpack-e7fb9671258b364b.js (5481 bytes); b: webpack-d1742ae0e26084c4.js (5481 bytes)
+equal as served: false
+equal once content hashes are placeholders and locals are renamed by one mangler: true
+a: webpack-85d4e6739f4baa1e.js (5481 bytes); b: webpack-69a53f167e3629fe.js (5481 bytes)
+equal as served: false
+equal once content hashes are placeholders and locals are renamed by one mangler: true

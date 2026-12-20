@@ -1,0 +1,18 @@
+# Each failing test, as Playwright captured the page at the failure (30 s after the fault; the YAML page snapshot only):
+# its status line, whether import-error's element was found (the error), and whether any 'didn't expect' sentence is on the page
+A2UI 0.9.1 | F1 astryx: Finish restoring, fault "digest", by  | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 0.9.1 | F1 shadcn: Finish restoring, fault "digest", by  | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 0.9.1 | F2 astryx: Finish restoring, fault "registry-loc | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 0.9.1 | F2 shadcn: Finish restoring, fault "registry-loc | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 0.9.1 | F3 astryx: Finish restoring, fault "restore-lock | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 0.9.1 | F3 shadcn: Finish restoring, fault "restore-lock | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 0.9.1 | R1 astryx: the restore's own lock cannot be requ | status line empty | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 0.9.1 | R1 shadcn: the restore's own lock cannot be requ | status line empty | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | F1 astryx: Finish restoring, fault "digest", by  | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | F1 shadcn: Finish restoring, fault "digest", by  | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | F2 astryx: Finish restoring, fault "registry-loc | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | F2 shadcn: Finish restoring, fault "registry-loc | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | F3 astryx: Finish restoring, fault "restore-lock | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | F3 shadcn: Finish restoring, fault "restore-lock | status: Restoring “Pilot copy”… | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | R1 astryx: the restore's own lock cannot be requ | status line empty | import-error not found: 1 | 'didn’t expect' on the page: 0
+A2UI 1.0 | R1 shadcn: the restore's own lock cannot be requ | status line empty | import-error not found: 1 | 'didn’t expect' on the page: 0

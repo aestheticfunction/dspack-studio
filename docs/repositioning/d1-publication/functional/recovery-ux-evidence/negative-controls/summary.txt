@@ -1,0 +1,7 @@
+NC-1 busy left: 6 of 12 failed; restored True; failed: F1 astryx, F1 shadcn, F2 astryx, F2 shadcn, F3 astryx, F3 shadcn
+NC-2 no alert: 8 of 12 failed; restored True; failed: F1 astryx, F1 shadcn, F2 astryx, F2 shadcn, F3 astryx, F3 shadcn, R1 astryx, R1 shadcn
+NC-3 uncertain cleanup: 4 of 12 failed; restored True; failed: F1 astryx, F1 shadcn, F2 astryx, F2 shadcn
+NC-4 no focus move: 6 of 12 failed; restored True; failed: F1 astryx, F1 shadcn, F2 astryx, F2 shadcn, R1 astryx, R1 shadcn
+NC-5 earlier alert kept: 8 of 12 failed; restored True; failed: F1 astryx, F1 shadcn, F2 astryx, F2 shadcn, F3 astryx, F3 shadcn, R1 astryx, R1 shadcn
+NC-6 no sweep: 0 of 12 failed; restored True; failed: none
+NC-6 no sweep, re-run with F4 in the spec: 2 of 14 failed; restored True; failed: F4 astryx, F4 shadcn (NC-6-with-F4.txt)

@@ -1,0 +1,11 @@
+checked (UTC): 2026-12-20T08:53:26Z
+merge commit 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+date 2026-12-20T03:53:19-05:00
+subject Merge pull request #197: L-2 in-flight reference authorization and resolution (F-1 and F-2 corrected)
+parents c899d6f01413b13849b7f3bf026018955d73060c d702f800fd24c0fb5f10a6f4bd5680b2a0931e27
+tree de91f59c8defc6728b05ab2915a9ec3206e127bd
+origin/main: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+accepted head tree: de91f59c8defc6728b05ab2915a9ec3206e127bd
+tree equal to the accepted head's
+git diff d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967: 0 lines
+PR #197 state closed merged true merged_at 2026-12-20T08:53:20Z merge_commit_sha 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967

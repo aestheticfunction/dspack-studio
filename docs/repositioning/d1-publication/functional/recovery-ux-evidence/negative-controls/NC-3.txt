@@ -1,0 +1,30 @@
+# NC-3 uncertain cleanup
+build exit 0; run exit 1; file restored to HEAD (cda09ff3ffe7): True
+
+## The change
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296c..cf2049e7 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -214,6 +214,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         // R-1 (RECOVERY-UX.md), as F-3: Finish restoring stopped on something no outcome names. Nothing is removed here and
+         // no recovery action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3). The
+         // designer is told, and focus goes to the row's Finish restoring, to press again, or to Restore a copy.
++        await removeCopied(a.id, d).catch(() => undefined);
+         await unexpected(RESTORE.unexpectedFinish(a.name), `restore-finish-${a.id}`);
+         return;
+       }
+
+## Results (A2UI 0.9.1)
+failed  F1 astryx    line 103  Error: expect(locator).toBeVisible() failed
+failed  F2 astryx    line 103  Error: expect(locator).toBeVisible() failed
+passed  F3 astryx    line None  
+failed  F1 shadcn    line 103  Error: expect(locator).toBeVisible() failed
+failed  F2 shadcn    line 103  Error: expect(locator).toBeVisible() failed
+passed  F3 shadcn    line None  
+passed  R1 astryx    line None  
+passed  R1 shadcn    line None  
+passed  C1 astryx    line None  
+passed  C2 astryx    line None  
+passed  C1 shadcn    line None  
+passed  C2 shadcn    line None  

@@ -1,0 +1,28 @@
+Production, read only, through the Cloudflare REST API (GET requests only) on 2026-12-20T02:15Z
+No account identifier, token or other account value is recorded here. Only the Composer Worker is listed.
+
+Worker dspack-studio-composer: deployments, newest first (id prefix, created, versions with percentage):
+   48470200 2026-12-19T14:31:40.042049Z [('c5ba85c6', 100)]
+   cd6501a0 2026-12-18T10:40:50.245144Z [('7907a785', 100)]
+   ca948f8a 2026-12-16T17:48:33.804551Z [('8135182a', 100)]
+   02187a2f 2026-12-16T01:58:43.209068Z [('095857fd', 100)]
+
+Worker dspack-studio-composer: versions, newest first (id prefix, number, created, annotations):
+   237dd0f6 720 2026-12-20T00:57:38.634895Z {'workers/alias': 'claude-dazzling-sagan-jlnn5t', 'workers/triggered_by': 'version_upload'}
+   5129f3f8 719 2026-12-20T00:55:32.78982Z {'workers/alias': 'claude-dazzling-sagan-jlnn5t', 'workers/triggered_by': 'version_upload'}
+   9065e30d 718 2026-12-19T23:07:25.107933Z {'workers/alias': 'claude-keen-albattani-yjsl5i', 'workers/triggered_by': 'version_upload'}
+   06b9c221 717 2026-12-19T19:54:00.183389Z {'workers/alias': 'claude-dazzling-sagan-jlnn5t', 'workers/triggered_by': 'version_upload'}
+   f04a655b 716 2026-12-19T19:20:52.392219Z {'workers/alias': 'claude-dazzling-sagan-jlnn5t', 'workers/triggered_by': 'version_upload'}
+   759ca146 715 2026-12-19T15:22:57.958597Z {'workers/alias': 'claude-eloquent-einstein-lctngn', 'workers/triggered_by': 'version_upload'}
+   cc338009 714 2026-12-19T14:33:37.129411Z {'workers/alias': 'claude-eloquent-einstein-lctngn', 'workers/triggered_by': 'version_upload'}
+   c5ba85c6 713 2026-12-19T14:31:39.26378Z {'workers/triggered_by': 'version_upload'}
+
+D1 databases in the account: 0
+custom domains bound to dspack-studio-composer: [('composer.aesthetic-function.com', 'production')]
+
+Public GET requests to the production hostname (no credentials):
+  GET / -> 200 text/html
+  GET /api/authority -> 404 {"error":"not-found","message":"No such endpoint."}
+  GET /api/authority/health -> 404 {"error":"not-found","message":"No such endpoint."}
+  scripts referenced by the served page: 6 fetched; carrying the L-2 refusal sentence ('is not authorized now'): 0
+  (only the scripts the page references directly were fetched; lazily loaded chunks were not)

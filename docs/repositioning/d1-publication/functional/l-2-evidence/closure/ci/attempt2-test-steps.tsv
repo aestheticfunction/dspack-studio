@@ -1,0 +1,30 @@
+1	Set up job	success	2026-12-20T10:07:38Z	2026-12-20T10:07:39Z
+2	Run actions/checkout@v4	success	2026-12-20T10:07:39Z	2026-12-20T10:07:52Z
+3	Run pnpm/action-setup@v4	success	2026-12-20T10:07:52Z	2026-12-20T10:07:54Z
+4	Run actions/setup-node@v4	success	2026-12-20T10:07:54Z	2026-12-20T10:08:01Z
+5	Frozen-lockfile install	success	2026-12-20T10:08:01Z	2026-12-20T10:08:05Z
+6	Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces	success	2026-12-20T10:08:05Z	2026-12-20T10:08:06Z
+7	Contract copies match the authoritative dspack main (sync check)	success	2026-12-20T10:08:06Z	2026-12-20T10:08:07Z
+8	Astryx vocabulary drift check (report-only, local CLI)	success	2026-12-20T10:08:07Z	2026-12-20T10:08:13Z
+9	Unit tests	success	2026-12-20T10:08:13Z	2026-12-20T10:12:59Z
+10	Type checks	success	2026-12-20T10:12:59Z	2026-12-20T10:13:46Z
+11	Static export (the deploy artifact)	success	2026-12-20T10:13:46Z	2026-12-20T10:14:23Z
+12	Cache Playwright browsers	success	2026-12-20T10:14:23Z	2026-12-20T10:14:26Z
+13	Install Playwright chromium	success	2026-12-20T10:14:26Z	2026-12-20T10:14:40Z
+14	S3 interop (the independent agent against the local authority)	success	2026-12-20T10:14:40Z	2026-12-20T10:14:49Z
+15	Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)	success	2026-12-20T10:14:49Z	2026-12-20T10:16:15Z
+16	Composer static export (the agent-mode suite's artifact)	success	2026-12-20T10:16:15Z	2026-12-20T10:17:00Z
+17	Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene)	success	2026-12-20T10:17:00Z	2026-12-20T10:18:47Z
+18	Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)	success	2026-12-20T10:18:47Z	2026-12-20T10:21:31Z
+19	Composer experimental export (interface blocks; the beta's artifact, never production's)	success	2026-12-20T10:21:31Z	2026-12-20T10:22:20Z
+20	Playwright (composer experimental — interface blocks behind the build flag)	success	2026-12-20T10:22:20Z	2026-12-20T10:55:29Z
+21	Composer local-only export (the local demonstration's artifact, never deployed)	success	2026-12-20T10:55:29Z	2026-12-20T10:56:13Z
+22	Isolation (the local-only artifact carries the connected workspace; the deployable one does not)	success	2026-12-20T10:56:13Z	2026-12-20T10:56:13Z
+23	Playwright (the local demonstration — the connected workspace against the local runner)	success	2026-12-20T10:56:13Z	2026-12-20T11:00:18Z
+24	Playwright (composer experimental and local-only builds against the real local agent)	success	2026-12-20T11:00:18Z	2026-12-20T11:01:16Z
+25	Upload Playwright report on failure	skipped	2026-12-20T11:01:16Z	2026-12-20T11:01:16Z
+47	Post Cache Playwright browsers	success	2026-12-20T11:01:16Z	2026-12-20T11:01:16Z
+48	Post Run actions/setup-node@v4	success	2026-12-20T11:01:16Z	2026-12-20T11:01:16Z
+49	Post Run pnpm/action-setup@v4	success	2026-12-20T11:01:16Z	2026-12-20T11:01:16Z
+50	Post Run actions/checkout@v4	success	2026-12-20T11:01:16Z	2026-12-20T11:01:16Z
+51	Complete job	success	2026-12-20T11:01:16Z	2026-12-20T11:01:16Z

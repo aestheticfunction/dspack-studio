@@ -1,0 +1,22 @@
+# L-2: every CI run, candidate to main (each read from its own test log; the pull-request readings and logs are in
+# ../../main-ci-failure/ci/pr-runs-read.txt and ../../main-ci-failure/ci/pr/)
+
+CI runs on push to main and on pull requests. #197 was opened at e588bf1; commits before it had no run, and commits
+pushed together ran only at the head they were pushed with.
+
+run          attempt head     what the head is                                              result   Composer  experimental                          strip   Overview
+50532291157  1       e588bf1  the first review's candidate; first run after 18e73b9 (code/test)  success  2,372     1,089 passed, 5 skipped               0.9776  1.7142  (above the watch; excursion, not reported before)
+50561837254  1       aa39c97  first run after 5b41ca6, the last code/test commit              success  2,384     1,089 passed, 5 skipped               1.0459  1.6000
+50561990795  1       d702f80  the accepted head                                              success  2,384     1,089 passed, 5 skipped               1.0621  1.7330  (above the watch; excursion, not reported before)
+50604274911  1       0f6dd7b  main, the merge (push)                                         FAILURE  2,384     1,088 passed, 1 failed (RO-2), 5 skipped; local-only and real-agent steps not run   1.0895  1.6554
+50604274911  2       0f6dd7b  main: the test job alone, rerun once with the owner's authorization  success  2,384  1,089 passed, 5 skipped               1.0042  1.6908
+
+Every run: protocol-p0 success, "baseline unchanged"; Workers Builds success (previews on the pull request, the
+production upload 40cab3b9 on main). production-hosted-ai-off skipped on the three pull-request runs (it runs only on
+main), success on main (20 rounds, attempt 1; copied into attempt 2, not run again). Web 109 (4 skipped), smoke 131,
+agent mode 90 on every attempt; local-only 69 and the real agent 10 on every attempt where they ran (not in main's
+attempt 1). One rerun, of the failed job, authorized by the owner; no other run was repeated. Limits unchanged:
+strip 1.35; Overview 2.1, watch 1.40-1.70.
+
+Also on d702f80, not CI: run 50604274008 "Running Copilot Code Review" (event dynamic), started automatically at the
+merge; success; it posted one review on #197 (../../main-ci-failure/post-merge/automatic-review.txt).

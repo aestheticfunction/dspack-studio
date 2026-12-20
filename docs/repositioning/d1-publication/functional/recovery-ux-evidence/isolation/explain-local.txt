@@ -1,0 +1,14 @@
+404.html: differs in content; 10065 -> 10065 bytes; R-1 sentences base 0 head 0
+_next/static/chunks/113.<hash>.js: differs in content; 325842 -> 326235 bytes; R-1 sentences base 0 head 0
+_next/static/chunks/271.<hash>.js: differs in content; 71567 -> 72197 bytes; R-1 sentences base 0 head 2
+_next/static/chunks/373.<hash>.js: differs in content; 62479 -> 62479 bytes; R-1 sentences base 0 head 0
+_next/static/chunks/822.<hash>.js: differs in content; 270280 -> 270280 bytes; R-1 sentences base 0 head 0
+_next/static/chunks/webpack.<hash>.js: differs in content; 5481 -> 5481 bytes; R-1 sentences base 0 head 0
+index.html: differs in content; 7891 -> 7891 bytes; R-1 sentences base 0 head 0
+index.txt: differs in content; 4507 -> 4507 bytes; R-1 sentences base 0 head 0
+only in base: _next/static/rhU3vk1-D5ge2kQyo3jC4/_buildManifest.js (505 bytes); R-1 sentences 0
+only in base: _next/static/rhU3vk1-D5ge2kQyo3jC4/_ssgManifest.js (80 bytes); R-1 sentences 0
+only in head: _next/static/CZ2juq5yDDXLa8UNMZBgC/_buildManifest.js (505 bytes); R-1 sentences 0
+only in head: _next/static/CZ2juq5yDDXLa8UNMZBgC/_ssgManifest.js (80 bytes); R-1 sentences 0
+base: 58 files; files carrying R-1's sentences: 0 {}
+head: 58 files; files carrying R-1's sentences: 1 {'_next/static/chunks/271.313e1f122830098e.js': 2}

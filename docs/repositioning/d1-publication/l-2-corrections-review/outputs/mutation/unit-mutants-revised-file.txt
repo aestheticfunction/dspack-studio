@@ -1,0 +1,132 @@
+# probes/mutation-unit-r2.py: 32 one-change mutants of d702f80's discovery.ts (the first review's 29, and V-19, V-21, V-22 added in this round),
+# each run against the revision's l2-in-flight.test.ts ("candidate's 84") and against the first review's own unit probe ("review probe's 6").
+# Under a mutant, the failure message of G1, R6 or R7 is printed where one of them fails (the Astryx, A2UI 0.9.1 instance).
+# The review probe is a sweep for answers given across a change; that it misses some mutants is recorded in the first review's LIMITATIONS, my own errors, 2.
+# A first attempt of this run stopped after its first mutant on an error in this script's printing (LIMITATIONS.md, my own errors, 2); this is the rerun, whole.
+
+R-M1 resolve does not authorize again after host.show
+    candidate's 84: caught (32 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'R7': 4, 'S1': 4}
+        R6: AssertionError: expected 'RESOLVED across a withdrawal committe…' to be 'ineligible' // Object.is equality
+        R7: Error: promise resolved "{ ok: true, reference: { …(3) }, …(4) }" instead of rejecting
+    review probe's 6: caught (1 fail) ['one blocking change at every position of resolve']
+R-M2 resolve authorizes again only after looking at the host's answer
+    candidate's 84: caught (4 fail) {'R5': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+R-M3 no confirmation: an eligible evaluation answers ok at once
+    candidate's 84: caught (28 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4, 'G1': 4}
+        G1: AssertionError: ordinary: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+R-M4 the confirmation compares the authority only
+    candidate's 84: caught (16 fail) {'A1a': 8, 'A1b': 4, 'G1': 4}
+        G1: AssertionError: ordinary: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+R-M5 the confirmation compares the gate only
+    candidate's 84: caught (12 fail) {'A2': 8, 'A4': 4}
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+R-M6 the authority is compared by generation, not as the whole record
+    candidate's 84: caught (4 fail) {'A4': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+R-M7 the gate's state is taken after the evaluation, not before it
+    candidate's 84: caught (12 fail) {'A1a': 8, 'A1b': 4}
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+R-M8 any difference refuses at once (no second evaluation)
+    candidate's 84: caught (36 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A3a': 4, 'A3b': 4, 'A3c': 4, 'G1': 4}
+        G1: AssertionError: ordinary: expected undefined to deeply equal [ StringMatching{…} ]
+    review probe's 6: caught (1 fail) ['one change elsewhere at every position']
+R-M9 the second evaluation uses the first read, not what holds then
+    candidate's 84: caught (16 fail) {'A2': 8, 'A3a': 4, 'A3b': 4}
+    review probe's 6: caught (1 fail) ['one change elsewhere at every position']
+R-M10 a third evaluation is allowed
+    candidate's 84: caught (4 fail) {'A4': 4}
+    review probe's 6: caught (1 fail) ['two changes in one call of authorizeReference']
+R-M11 a refusal is confirmed: an ineligible answer from a changed read becomes ok on the second evaluation
+    candidate's 84: caught (36 fail) {'A2': 8, 'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+        R6: AssertionError: expected 'RESOLVED across a withdrawal committe…' to be 'ineligible' // Object.is equality
+    review probe's 6: caught (4 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference', 'with no change during the call']
+V-01 the confirmation accepts either record being unchanged (&& becomes ||)
+    candidate's 84: caught (28 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4, 'G1': 4}
+        G1: AssertionError: ordinary: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+V-02 the authority is compared by its withdrawals only (approvals and history ignored)
+    candidate's 84: caught (4 fail) {'A4': 4}
+    review probe's 6: caught (2 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve']
+V-03 the gate is compared by whether it is known only (its entries and conflicts ignored)
+    candidate's 84: caught (4 fail) {'A1b': 4}
+    review probe's 6: caught (2 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve']
+V-04 the second evaluation is not confirmed: after one difference, the next eligible evaluation answers ok
+    candidate's 84: caught (4 fail) {'A4': 4}
+    review probe's 6: caught (1 fail) ['two changes in one call of authorizeReference']
+V-05 a second difference answers ok instead of refusing
+    candidate's 84: caught (4 fail) {'A4': 4}
+    review probe's 6: caught (1 fail) ['two changes in one call of authorizeReference']
+V-06 the confirming authority read is made before the evaluation, not after it
+    candidate's 84: NOT CAUGHT (0 fail) {}
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+V-07 the gate is confirmed before the confirming authority read, not after it
+    candidate's 84: caught (4 fail) {'G1': 4}
+        G1: AssertionError: ordinary: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+V-08 resolve authorizes again before host.show, not after it
+    candidate's 84: caught (28 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+        R6: AssertionError: while the host renders, only the first authorization has read the authority: expected 4 to be 2 // Object.is equality
+    review probe's 6: caught (1 fail) ['one blocking change at every position of resolve']
+V-09 resolve authorizes again while the host renders (concurrently), not after it
+    candidate's 84: caught (4 fail) {'R6': 4}
+        R6: AssertionError: while the host renders, only the first authorization has read the authority: expected 4 to be 2 // Object.is equality
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-10 resolve authorizes again only when the host accepted the rendering
+    candidate's 84: caught (4 fail) {'R5': 4}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-11 resolve authorizes again but refuses only when the host refused too
+    candidate's 84: caught (24 fail) {'R1': 8, 'R2': 8, 'R6': 4, 'S1': 4}
+        R6: AssertionError: expected 'RESOLVED across a withdrawal committe…' to be 'ineligible' // Object.is equality
+    review probe's 6: caught (1 fail) ['one blocking change at every position of resolve']
+V-12 resolve's refusal after rendering drops the eligibility reasons
+    candidate's 84: caught (20 fail) {'R1': 8, 'R2': 8, 'R6': 4}
+        R6: AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a wea
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-13 resolve's refusal after rendering is reported as the host's (code refused)
+    candidate's 84: caught (28 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+        R6: AssertionError: expected 'refused' to be 'ineligible' // Object.is equality
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-14 resolve's refusal after rendering still returns the messages
+    candidate's 84: caught (20 fail) {'R1': 8, 'R2': 8, 'R6': 4}
+        R6: AssertionError: no rendering is returned: expected true to be false // Object.is equality
+    review probe's 6: caught (1 fail) ['one blocking change at every position of resolve']
+V-15 resolve authorizes another reference again (the definition's hash is not re-checked: unknown and altered pass)
+    candidate's 84: NOT CAUGHT (0 fail) {}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-16 the confirmation is skipped for a version with no block entry (the gate compared only for promoted compositions)
+    candidate's 84: caught (8 fail) {'A1a': 4, 'G1': 4}
+        G1: AssertionError: ordinary: expected 'AUTHORIZED across the change' to be 'ineligible' // Object.is equality
+    review probe's 6: caught (3 fail) ['one blocking change at every position of authorizeReference', 'one blocking change at every position of resolve', 'two changes in one call of authorizeReference']
+V-17 the second evaluation keeps the first evaluation's gate state for its confirmation
+    candidate's 84: caught (8 fail) {'A3c': 4, 'G1': 4}
+        G1: AssertionError: ordinary: expected 'ineligible: Hotel results v1 is not a…' to be 'authorized' // Object.is equality
+    review probe's 6: caught (1 fail) ['one change elsewhere at every position']
+V-18 an authority read that throws at the confirmation is taken as no change
+    candidate's 84: caught (4 fail) {'R7': 4}
+        R7: Error: promise resolved "{ ok: true, …(2) }" instead of rejecting
+    review probe's 6: caught (1 fail) ['an authority read that throws']
+V-19 at the second evaluation only, the gate is confirmed before the confirming authority read
+    candidate's 84: NOT CAUGHT (0 fail) {}
+    review probe's 6: NOT CAUGHT (0 fail) []
+V-21 a throw inside resolve's second authorization is taken as the first authorization's answer
+    candidate's 84: caught (4 fail) {'R7': 4}
+        R7: Error: promise resolved "{ ok: true, reference: { …(3) }, …(4) }" instead of rejecting
+    review probe's 6: caught (1 fail) ['an authority read that throws']
+V-22 at the second evaluation only, a confirming authority read that throws is taken as no change
+    candidate's 84: NOT CAUGHT (0 fail) {}
+    review probe's 6: NOT CAUGHT (0 fail) []
+
+not caught by the candidate's unit file: ['V-06', 'V-15', 'V-19', 'V-22']
+not caught by the review probe: ['R-M2', 'R-M6', 'V-09', 'V-10', 'V-12', 'V-13', 'V-15', 'V-19', 'V-22']
+discovery.ts restored byte for byte
+exit 0
+
+## against the first review's run of the same mutants (l-2-review/outputs/mutation/unit-mutants-first-pass.txt, 72 tests)
+mutants in both: 29
+mutants for which a case that failed then fails less often or not at all now: none
+caught then: 24; of those caught now: 24
+not caught then: ['V-06', 'V-07', 'V-09', 'V-15', 'V-18']; of those caught now: ['V-07', 'V-09', 'V-18']
+new in this round: ['V-19', 'V-21', 'V-22']

@@ -1,0 +1,47 @@
+# L-2 closure: production, read-only (GET requests to Cloudflare's API and the live site; nothing deployed or changed by hand)
+
+## Before the merge (../../main-ci-failure/merge/cf-premerge.txt, authority-premerge.txt), 08:52:52Z
+Deployment 48470200 serves c5ba85c6 at 100%; HOSTED_AI "off". Latest uploads are previews (this branch's and the
+reviews' branch's), not deployed. No D1 database; no zone routes; /api/authority 404.
+
+## After the merge, 08:55Z to about 09:15Z (../../main-ci-failure/production/)
+Deployment (cf-postmerge.txt, workers-build.txt): 20694888-1545-48d5-9085-86cafa7b9d25 at 08:55:53Z serves
+40cab3b9-30a6-477e-b5d0-76fe38784d9e at 100%, made by the existing Workers Builds integration (build 74578d0c, 08:53:30Z
+to 08:55:59Z), 2 min 33 s after the merge (08:53:20Z). Bindings (AI, ASSETS, BETA_OPERATOR_LOG "off", HOSTED_AI "off",
+PROPOSE_RATE_LIMIT), compatibility date 2026-08-08 with nodejs_compat and handler fetch identical to c5ba85c6's.
+Default artifact (prod-served-raw.txt, masked-comparison.txt, mirror-vs-c5ba85c6.txt, prod-mirror-log.txt,
+prod-mirror-sha256.txt; ../isolation/builds.txt): the merged tree's default build against main's (c899d6f) built in the
+same directory: same 30 paths, 27 byte-identical, the three pages equal with the build id and render key normalized,
+the same webpack runtime, 0 unexplained differences. Production serves 24 of the local build's 30 files byte for byte;
+the three local names it does not serve are the entry chunks; its three pages equal the local ones with the build id,
+render key, entry-chunk names and the edge's beacon masked. Against A6.3b's closure mirror of c5ba85c6, 26 of the 29
+served files are byte-identical; the other three are the pages.
+Isolation (prod-check-default.txt, prod-spot-checks.txt): check-default-artifact (unmodified) over production's 29
+served files: "29 files clean of 135 markers". L-2's refusal sentence in 0 served files, 0 files of the merged default
+build; 1 file of each of the merged experimental and local-only builds. Spot checks: 0 files for each of "changed while
+it was being checked", composer.experimental.workspace., "Try it as an agent would", composer-runner, local-runner,
+approvedToStore, /api/authority, "block information", authorizeReference, "Save a copy", "Restore a copy".
+Hosted AI (prod-hosted-ai.txt): active 40cab3b9 "off"; latest upload db0831ca (not deployed) "off"; /api/models
+["scripted"]; /api/propose 503 before any provider call. Also production-hosted-ai-off on main (attempt 1): 20 rounds,
+spanning the deployment.
+Specs against the live site (prod-specs.txt, prod-specs-block-rerun.txt, prod-404-probe.txt): 97 tests; smoke 31 of 32
+(the clean-load test: the proxy's beacon refusal and Chromium's favicon 404, the known exception); rendering 54 of 54;
+A6a's default spec 11 of 11. The block-code smoke test, which reads apps/composer/out from disk, failed once on ENOENT
+(the directory removed by me) and passed alone with the merge's default build in place.
+After main CI's first attempt, 09:48:52Z (cf-final.txt, authority.txt, prod-hosted-ai-final.txt): unchanged.
+
+## After main CI's second attempt, 11:02Z (this folder)
+cf-final.txt: deployment 20694888 still serves 40cab3b9 at 100%; bindings, compatibility and handler unchanged. The
+later uploads are previews, not deployed: db0831ca (pushing 9ba5de8) and fb0cf9f7 (09:53:41Z, pushing 04d9d3c).
+Attempt 2 made no upload or deployment.
+prod-hosted-ai-final.txt (the repository's verifier, unmodified, with NODE_USE_ENV_PROXY=1 and a placeholder token the
+proxy replaces): active 40cab3b9 HOSTED_AI "off"; latest upload fb0cf9f7 (not deployed) "off"; /api/models
+["scripted"]; /api/propose 503 "unavailable" before any provider call.
+authority-final.txt: no D1 database; one Durable Object namespace, af-site's; no Worker routes on the zone;
+composer.aesthetic-function.com belongs to dspack-studio-composer; /api/authority and /api/authority/health 404.
+served-final.txt, prod-mirror-final-log.txt: the 29 served files mirrored again are byte-identical to the first reading.
+
+## Not claimed
+L-2 was not exercised through production: it is experimental only and in no served file. Its acceptance rests on the
+independent reviews, the failing-first and passing tests, negative controls and mutations, regression and artifact
+isolation.

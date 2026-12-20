@@ -1,0 +1,21 @@
+## the revision's l2-in-flight.test.ts against d702f80's discovery.ts (blob a7fb3e6b, the head's)
+84 tests: {'passed': 84}
+by case (passed/failed): A1a 8/0; A1b 4/0; A2 8/0; A3a 4/0; A3b 4/0; A3c 4/0; A4 4/0; C0 4/0; G1 4/0; R1 8/0; R2 8/0; R3 4/0; R4 4/0; R5 4/0; R6 4/0; R7 4/0; S1 4/0
+
+## the same file against 59ccf00's discovery.ts (the base's: no confirmation, no second authorization)
+84 tests: {'passed': 24, 'failed': 60}
+by case (passed/failed): A1a 0/8; A1b 0/4; A2 0/8; A3a 4/0; A3b 4/0; A3c 4/0; A4 0/4; C0 4/0; G1 0/4; R1 0/8; R2 0/8; R3 4/0; R4 4/0; R5 0/4; R6 0/4; R7 0/4; S1 0/4
+   L-2 · astryx at A2UI 0.9.1 | G1 | AssertionError: ordinary: the confirming read was made, the change landing while it was in flight: expected 1 to be greater than or equal to 2
+   L-2 · astryx at A2UI 0.9.1 | R6 | AssertionError: expected 'RESOLVED across a withdrawal committe…' to be 'ineligible' // Object.is equality
+   L-2 · astryx at A2UI 0.9.1 | R7 | Error: promise resolved "{ ok: true, …(2) }" instead of rejecting
+   L-2 · astryx at A2UI 1.0 | G1 | AssertionError: ordinary: the confirming read was made, the change landing while it was in flight: expected 1 to be greater than or equal to 2
+   L-2 · astryx at A2UI 1.0 | R6 | AssertionError: expected 'RESOLVED across a withdrawal committe…' to be 'ineligible' // Object.is equality
+   L-2 · astryx at A2UI 1.0 | R7 | Error: promise resolved "{ ok: true, …(2) }" instead of rejecting
+   L-2 · shadcn at A2UI 0.9.1 | G1 | AssertionError: ordinary: the confirming read was made, the change landing while it was in flight: expected 1 to be greater than or equal to 2
+   L-2 · shadcn at A2UI 0.9.1 | R6 | AssertionError: expected 'RESOLVED across a withdrawal committe…' to be 'ineligible' // Object.is equality
+   L-2 · shadcn at A2UI 0.9.1 | R7 | Error: promise resolved "{ ok: true, …(2) }" instead of rejecting
+   L-2 · shadcn at A2UI 1.0 | G1 | AssertionError: ordinary: the confirming read was made, the change landing while it was in flight: expected 1 to be greater than or equal to 2
+   L-2 · shadcn at A2UI 1.0 | R6 | AssertionError: expected 'RESOLVED across a withdrawal committe…' to be 'ineligible' // Object.is equality
+   L-2 · shadcn at A2UI 1.0 | R7 | Error: promise resolved "{ ok: true, …(2) }" instead of rejecting
+
+l2-in-flight.test.ts at d702f80, 10 separate runs: passed 10, failed 0; last: Tests 84 passed (84)

@@ -1,0 +1,68 @@
+## obs-composer-experimental.json
+one unheld revision: 36 events: {'digest authorization': 6, 'digest discovery': 12, 'digest other': 12, 'read authorization': 2, 'read discovery': 1, 'read other': 3}
+order (a/v/o digest of authorization/discovery/other; capitals are authority reads): OooooaaVvvvvvvvvvvvvOooooOooooAaaaaA
+distinct stacks (label the spec's rule gives; count; named frames, innermost first):
+   digest authorization  x1  a < d < async p < async q < async tE < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < async q < async tE < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < async tO < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < p < q < async tE < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < q < tE < an < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < tO < Object.ao [as authorizeReference] < aL.evaluate < aL.revised < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh
+   digest discovery      x1  a < d < async p < async as < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < async p < async q < async tE < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < async q < async tE < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x1  a < d < async tO < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x1  a < d < p < as < ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < p < q < async tE < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < q < tE < an < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x1  a < d < tO < ai < async Promise.all < async aL.evaluate
+   digest other          x1  a < d < async p < async q < async tE < <anonymous>
+   digest other          x1  a < d < async q < async tE < <anonymous>
+   digest other          x2  a < d < async tO < async tP < <anonymous>
+   digest other          x2  a < d < async tO < async tP < <anonymous> < <anonymous>
+   digest other          x1  a < d < p < q < async tE < <anonymous>
+   digest other          x1  a < d < q < tE < <anonymous>
+   digest other          x2  a < d < tO < tP < <anonymous>
+   digest other          x2  a < d < tO < tP < <anonymous> < <anonymous>
+   read authorization    x2  <anonymous> < new Promise < l < Object.read < Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   read discovery        x1  <anonymous> < new Promise < l < Object.read < ai < Object.discover < aL.evaluate < aL.revised < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh
+   read other            x1  <anonymous> < new Promise < l < Object.read < <anonymous> < <anonymous> < <anonymous> < Set.forEach < r.onmessage [as __a5Fn] < BroadcastChannel.<anonymous>
+   read other            x1  <anonymous> < new Promise < l < Object.read < <anonymous> < <anonymous> < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh
+   read other            x1  <anonymous> < new Promise < l < Object.read < <anonymous> < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um
+the held revision, up to the helper's last check: {'digest authorization': 6, 'digest discovery': 1, 'digest other': 12, 'read authorization': 2, 'read discovery': 1, 'read other': 3}; discovery digests waiting: 1; authorization reads expected: 2
+order: OooooaaVvOooooOooooAaaaaA
+
+## obs-composer-experimental-a2ui-1.0.json
+one unheld revision: 36 events: {'digest authorization': 6, 'digest discovery': 12, 'digest other': 12, 'read authorization': 2, 'read discovery': 1, 'read other': 3}
+order (a/v/o digest of authorization/discovery/other; capitals are authority reads): OooooaaVvvvvvvvvvvvvOooooOooooAaaaaA
+distinct stacks (label the spec's rule gives; count; named frames, innermost first):
+   digest authorization  x1  a < d < async p < async q < async tE < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < async q < async tE < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < async tO < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < p < q < async tE < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < q < tE < an < async Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   digest authorization  x1  a < d < tO < Object.ao [as authorizeReference] < aL.evaluate < aL.revised < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh
+   digest discovery      x1  a < d < async p < async as < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < async p < async q < async tE < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < async q < async tE < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x1  a < d < async tO < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x1  a < d < p < as < ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < p < q < async tE < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x2  a < d < q < tE < an < async ai < async Promise.all < async aL.evaluate
+   digest discovery      x1  a < d < tO < ai < async Promise.all < async aL.evaluate
+   digest other          x1  a < d < async p < async q < async tE < <anonymous>
+   digest other          x1  a < d < async q < async tE < <anonymous>
+   digest other          x2  a < d < async tO < async tP < <anonymous>
+   digest other          x2  a < d < async tO < async tP < <anonymous> < <anonymous>
+   digest other          x1  a < d < p < q < async tE < <anonymous>
+   digest other          x1  a < d < q < tE < <anonymous>
+   digest other          x2  a < d < tO < tP < <anonymous>
+   digest other          x2  a < d < tO < tP < <anonymous> < <anonymous>
+   read authorization    x2  <anonymous> < new Promise < l < Object.read < Object.ao [as authorizeReference] < async Promise.all < async aL.evaluate
+   read discovery        x1  <anonymous> < new Promise < l < Object.read < ai < Object.discover < aL.evaluate < aL.revised < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh
+   read other            x1  <anonymous> < new Promise < l < Object.read < <anonymous> < <anonymous> < <anonymous> < Set.forEach < r.onmessage [as __a5Fn] < BroadcastChannel.<anonymous>
+   read other            x1  <anonymous> < new Promise < l < Object.read < <anonymous> < <anonymous> < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh
+   read other            x1  <anonymous> < new Promise < l < Object.read < <anonymous> < <anonymous> < oq < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um < uh < um
+the held revision, up to the helper's last check: {'digest authorization': 6, 'digest discovery': 1, 'digest other': 12, 'read authorization': 2, 'read discovery': 1, 'read other': 3}; discovery digests waiting: 1; authorization reads expected: 2
+order: OooooaaVvOooooOooooAaaaaA
+

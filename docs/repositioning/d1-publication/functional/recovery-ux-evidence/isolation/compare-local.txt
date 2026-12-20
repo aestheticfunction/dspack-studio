@@ -1,0 +1,22 @@
+[local]
+main: 58 files, build id rhU3vk1-D5ge2kQyo3jC4
+candidate: 58 files, build id CZ2juq5yDDXLa8UNMZBgC
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: True
+  renamed: _next/static/chunks/113.2ef55e9fe4291121.js -> _next/static/chunks/113.1f036f57cbd19155.js
+  renamed: _next/static/chunks/271.5a5c50506de48bda.js -> _next/static/chunks/271.313e1f122830098e.js
+  renamed: _next/static/chunks/373.1c4c5b65892a92eb.js -> _next/static/chunks/373.1e751c8b5c47063e.js
+  renamed: _next/static/chunks/822.3fb5a6072e0ab752.js -> _next/static/chunks/822.c70a542423139f1a.js
+  renamed: _next/static/chunks/webpack-00a70858e699b854.js -> _next/static/chunks/webpack-1b88341c2bfd0f07.js
+byte-identical: 50; differing: 8
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/113.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/271.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-00a70858e699b854.js']; candidate ['_next/static/chunks/webpack-1b88341c2bfd0f07.js']
+differences not explained by these per-build values: 3
+local exit 1

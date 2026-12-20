@@ -1,0 +1,16 @@
+checked (UTC): 2026-12-20T08:52:52Z
+## Deployments (newest first)
+48470200-05c4-4b56-9e39-7d06c2c5e2d9 2026-12-19T14:31:40.042049Z wrangler {"workers/triggered_by": "deployment"} [('c5ba85c6-efde-45e1-9c30-484a6c3b0267', 100)]
+cd6501a0-8431-4fcd-8963-ee242cc05d53 2026-12-18T10:40:50.245144Z wrangler {"workers/triggered_by": "deployment"} [('7907a785-ee86-4d45-9a51-25fceffdb624', 100)]
+ca948f8a-982a-4a63-acbd-d7f621a86a83 2026-12-16T17:48:33.804551Z wrangler {"workers/triggered_by": "deployment"} [('8135182a-e55d-46ad-8595-d2a7e9a7d09c', 100)]
+02187a2f-5587-4c74-b118-1d7619f5391c 2026-12-16T01:58:43.209068Z wrangler {"workers/triggered_by": "deployment"} [('095857fd-06f3-411c-b9b1-7842ee16b8c4', 100)]
+## Recent versions (uploads)
+199c4143 2026-12-20T03:24:43.871264Z {"workers/alias": "claude-keen-albattani-yjsl5i", "workers/triggered_by": "version_upload"}
+237dd0f6 2026-12-20T00:57:38.634895Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+5129f3f8 2026-12-20T00:55:32.78982Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+9065e30d 2026-12-19T23:07:25.107933Z {"workers/alias": "claude-keen-albattani-yjsl5i", "workers/triggered_by": "version_upload"}
+06b9c221 2026-12-19T19:54:00.183389Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+f04a655b 2026-12-19T19:20:52.392219Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+759ca146 2026-12-19T15:22:57.958597Z {"workers/alias": "claude-eloquent-einstein-lctngn", "workers/triggered_by": "version_upload"}
+cc338009 2026-12-19T14:33:37.129411Z {"workers/alias": "claude-eloquent-einstein-lctngn", "workers/triggered_by": "version_upload"}
+c5ba85c6-efde-45e1-9c30-484a6c3b0267 2026-12-19T14:31:39.26378Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']

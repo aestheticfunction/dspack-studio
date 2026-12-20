@@ -1,0 +1,62 @@
+checked (UTC): 2026-12-20T08:52:28Z
+== PR ==
+#197 state open draft true head d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 (claude/dazzling-sagan-jlnn5t) base main c899d6f01413b13849b7f3bf026018955d73060c mergeable true mergeable_state clean commits 15
+reviews: 0; review comments: 0; issue comments: 1
+issue comment authors: cloudflare-workers-and-pages[bot]
+review threads: []
+== main and branches ==
+origin/main: c899d6f01413b13849b7f3bf026018955d73060c
+origin/claude/dazzling-sagan-jlnn5t: d702f800fd24c0fb5f10a6f4bd5680b2a0931e27
+origin/claude/keen-albattani-yjsl5i (final review): 90d25b0d309d3f97abae289fb4386138da214bb2
+c899d6f is an ancestor of the accepted head
+59ccf00 is an ancestor of the accepted head
+e588bf1 is an ancestor of the accepted head
+30c054b is an ancestor of the accepted head
+2f8db43 is an ancestor of the accepted head
+5b41ca6 is an ancestor of the accepted head
+merge base of main and the accepted head: c899d6f01413b13849b7f3bf026018955d73060c
+commits on the accepted head not on main: 15
+== the final review ==
+90d25b0d309d3f97abae289fb4386138da214bb2 parents: 04505a9876739615a2e985f9ea1217f848da4460 
+04505a9876739615a2e985f9ea1217f848da4460 (first review) parents: c899d6f01413b13849b7f3bf026018955d73060c 
+subject: docs(l-2 corrections review): targeted independent acceptance review of L-2, PR #197 at d702f80: ACCEPT
+verdict line: **ACCEPT.**
+exact head named in REVIEW.md: d702f800fd24c0fb5f10a6f4bd5680b2a0931e27
+base named in REVIEW.md: base `main` at `c899d6f`
+paths it changes from 04505a9876739615a2e985f9ea1217f848da4460 outside l-2-corrections-review/: 0
+tracked files: 40; tree 3d8e21dd8e391e9cd1b8e358e8ea247e513999ba
+checksums: 39/39 OK from a clean extract; failures: 0
+files not listed in SHA256SUMS: 
+present at the accepted head: 0 entries
+== the first review (04505a9) ==
+at the accepted head: e72570564c29ce839e5f1d53272160dbdd4a0ff4; at 04505a9: e72570564c29ce839e5f1d53272160dbdd4a0ff4; files 67
+== code after the last code/test commit ==
+5b41ca66..accepted head, paths outside docs/: 0
+e588bf1..accepted head, paths outside docs/:
+  apps/composer/experimental/workspace/l2-in-flight.test.ts
+  e2e/composer-a5-lifecycle.spec.ts
+== preserved records (A6.3b closure 59ccf00b = accepted head) ==
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  same df0463b7bfd8334bdb00106f5f774d58b0955ffb docs/repositioning/d1-publication/functional/A6.3a.md
+  same caac681cde0a9ef32b2eaf8630039ce07fcbaa40 docs/repositioning/d1-publication/functional/a6-3a-evidence
+  same 53da6f5daca4908ff54a54e34f5f1244712e8fc2 docs/repositioning/d1-publication/functional/A6.3b.md
+  same 157af0965a2384b114ff744eb30c85c44e3a3aa2 docs/repositioning/d1-publication/functional/a6-3b-evidence
+  same b03cac2b09a525b5d2445b642da7737c46c6cacf docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+  paths under docs/ changed since 59ccf00b outside l-2-evidence/ and l-2-review/:
+    docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+    docs/repositioning/d1-publication/functional/L-2.md
+    docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories at 59ccf00b: 41, changed at the accepted head: 0
+  review directories at the accepted head: 42 (adds l-2-review)
+== CI on the branch ==
+50532291157 e588bf1 attempt 1 completed success pull_request 2026-12-19T19:52:29Z
+50561837254 aa39c97 attempt 1 completed success pull_request 2026-12-20T00:53:35Z
+50561990795 d702f80 attempt 1 completed success pull_request 2026-12-20T00:55:18Z
+check-runs on the accepted head:
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success

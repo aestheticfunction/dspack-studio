@@ -1,0 +1,3 @@
+base webpack-00a70858e699b854.js (5481 bytes, 3047 tokens); head webpack-1b88341c2bfd0f07.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 80; mapping (base -> head) where it differs: {'c': 'd', 'd': 'c', 'l': 'f', 'f': 'l'}
+exit 0

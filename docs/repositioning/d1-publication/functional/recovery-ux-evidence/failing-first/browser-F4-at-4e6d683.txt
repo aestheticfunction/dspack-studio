@@ -1,0 +1,114 @@
+
+Running 4 tests using 2 workers
+
+  ✘  2 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.9s)
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.8s)
+  ✘  3 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.6s)
+  ✘  4 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.8s)
+
+
+  1) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /home/user/dspack-studio/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../../../tmp/claude-0/s/100099755910/scratchpad/pw/results-playwright-composer-experimental-config-ts-f4base/composer-recovery-ux-F4-R--b80a5-ts-content-kept-listed-once-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /home/user/dspack-studio/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../../../tmp/claude-0/s/100099755910/scratchpad/pw/results-playwright-composer-experimental-config-ts-f4base/composer-recovery-ux-F4-R--ee486-ts-content-kept-listed-once-composer-experimental/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /home/user/dspack-studio/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../../../tmp/claude-0/s/100099755910/scratchpad/pw/results-playwright-composer-experimental-config-ts-f4base/composer-recovery-ux-F4-R--b80a5-ts-content-kept-listed-once-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /home/user/dspack-studio/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../../../tmp/claude-0/s/100099755910/scratchpad/pw/results-playwright-composer-experimental-config-ts-f4base/composer-recovery-ux-F4-R--ee486-ts-content-kept-listed-once-composer-experimental-a2ui-1-0/error-context.md
+
+  4 failed
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 

@@ -1,0 +1,9 @@
+# Rerun of composer-prod-smoke.spec.ts:1073 alone, with the merge's own default build (0f6dd7b) copied into apps/composer/out,
+# which that test reads from disk (it does not fetch the live site). The first run found no apps/composer/out (ENOENT).
+
+Running 1 test using 1 worker
+
+  ✓  1 [smoke] › e2e/composer-prod-smoke.spec.ts:1073:1 › the default build ships no interface-block code (docs/BLOCKS.md: blocks stay out of default builds) (131ms)
+
+  1 passed (611ms)
+exit=0

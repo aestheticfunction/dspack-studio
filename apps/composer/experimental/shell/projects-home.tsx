@@ -178,6 +178,21 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     }
   };
 
+  /**
+   * R-1 (RECOVERY-UX.md RU-RD-2, RU-RD-3), F-3's steps for Finish restoring and Remove what was copied: the status line
+   * stops being busy, the alert says what happened and what to do, the sweep derives the rows and the list again under its
+   * own rules (it is the only thing here that may change storage), and focus goes to the row's own button for the action,
+   * where the designer can press it again, or to Restore a copy if the row is gone. The controls are enabled again before
+   * the move is asked for, and it waits two frames (the target's enabled state is drawn by that change): focus on a button
+   * still disabled would be lost. The caller's `finally` clears `restoring` as before.
+   */
+  const unexpected = async (said: { text: string; next: string }, retry: string) => {
+    setStatus(null);
+    setFailure(said);
+    await sweep(true).catch(() => []);
+    setRestoring(false);
+    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${retry}"]`) ?? restoreRef.current, { frames: 2 });
+  };
   const act = async (a: RowAction) => {
     const d = depsNow();
     if (a.kind === "check") {
@@ -188,10 +203,20 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     }
     if (a.kind === "remove" || a.kind === "unlist") return setConfirming(a);
     if (!d) return;
+    setFailure(null);
     setRestoring(true);
     setStatus({ text: RESTORE.progress(a.name || "the copy"), busy: true });
     try {
-      const o = await finishRestoring(a.id, d);
+      let o: Awaited<ReturnType<typeof finishRestoring>>;
+      try {
+        o = await finishRestoring(a.id, d);
+      } catch {
+        // R-1 (RECOVERY-UX.md), as F-3: Finish restoring stopped on something no outcome names. Nothing is removed here and
+        // no recovery action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3). The
+        // designer is told, and focus goes to the row's Finish restoring, to press again, or to Restore a copy.
+        await unexpected(RESTORE.unexpectedFinish(a.name), `restore-finish-${a.id}`);
+        return;
+      }
       if (o.kind === "restored") return opened(a.id, finishSentence(o, a.name));
       await settle(finishSentence(o, a.name));
       focusLater(() => document.querySelector<HTMLElement>(`[data-testid="restore-finish-${a.id}"]`) ?? restoreRef.current, { frames: 1 });
@@ -210,9 +235,18 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     } else {
       const d = depsNow();
       if (!d) return;
+      setFailure(null);
       setRestoring(true);
       try {
-        await settle(removeSentence(await removeCopied(a.id, d), a.name || "this restore"));
+        let o: Awaited<ReturnType<typeof removeCopied>>;
+        try {
+          o = await removeCopied(a.id, d);
+        } catch {
+          // R-1, as F-3: an exception is never a confirmation. Nothing is removed here; chosen again, Remove asks again.
+          await unexpected(RESTORE.unexpectedRemove(a.name), `restore-remove-${a.id}`);
+          return;
+        }
+        await settle(removeSentence(o, a.name || "this restore"));
       } finally {
         setRestoring(false);
       }

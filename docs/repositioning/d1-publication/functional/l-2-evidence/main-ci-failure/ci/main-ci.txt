@@ -1,0 +1,66 @@
+# L-2: main CI run 50604274911 on the merge 0f6dd7b, read from the job logs (main/)
+
+Run 50604274911 ("ci", push, branch main), head 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967, attempt 1,
+2026-12-20T08:53:23Z to 09:38:57Z. Conclusion: FAILURE. One attempt; nothing was rerun; no timeout, workflow,
+threshold, test or dependency version was changed.
+
+test (08:53:30Z to 09:38:57Z): FAILURE, at step 20, "Playwright (composer experimental - interface blocks behind the
+  build flag)". Steps 1-19 success; steps 21-24 skipped because step 20 failed: the local-only export, the local-only
+  isolation check, the local demonstration (local-only browser suite) and the real local agent did not run.
+  main/steps.txt.
+  Unit tests (pnpm -r test): Composer 2,384 passed; composer-core 1,104; authority 421 passed, 3 skipped;
+    block-bench 305; shadcn-renderers 107; agent 66; shadcn-form-renderers 37; composer-runner 35; replay 25;
+    a2ui-ingest 24; worker-runtime 19; wireframe-renderers 11; agui-bridge 10; web 6; scenarios 5; a2ui-versions 2;
+    contracts 2
+  Prepared gates: "prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock"
+  Typecheck: pnpm -r typecheck, 18 packages Done, no "error TS"
+  S3 interop: "independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed"; s3-interop.test.ts 4 of 4
+  Browser suites: web 109 passed, 4 skipped; composer smoke and product 131; agent mode 90;
+    experimental: 1,094 tests, **1 failed**, 5 skipped, 1,088 passed (31.6 min, 2 workers). Local-only and the real
+    agent: not run.
+  Default artifact: "check-default-artifact: 30 files clean of 135 markers"
+  Isolation (check-experimental-deploy): not run (step 22 skipped)
+  Performance (the V5 budget line, inside the experimental step, before the failure): "ratio":{"strip":1.0894538...,
+    "overview":1.6554352...}; counts exactly as recorded (mounted 6/12/6/20; stage elements 531/831/598/1,368);
+    medians 12 steps 53.1 / 327.95 ms, 20 steps 57.85 / 542.9 ms. Strip 1.09, below its 1.35 limit; Overview 1.66,
+    below its 2.1 limit and inside the 1.40-1.70 watch range.
+  Failure report: step 25 "Upload Playwright report on failure" ran and uploaded nothing:
+    "##[warning]No files were found with the provided path: playwright-report/. No artifacts will be uploaded."
+    The run has 0 artifacts. No page snapshot, screenshot or trace of the failure exists (the reliability
+    checkpoint's item 1, uncorrected).
+
+The one failure (verbatim from the log):
+  1) [composer-experimental] > e2e/composer-v6d.spec.ts:102:3 > V6d, criterion 13: Agents in the shell >
+     13 and 26: Ask again keeps keyboard focus while it asks, and says so
+     Error: expect(received).toContain(expected) // indexOf
+     Expected value: "Checking… (unavailable)"
+     Received array: ["Ask again"]
+       129 |     expect(seen.focus).toEqual(["discovery-refresh"]);
+       130 |     // While it asks it says so, and it cannot be pressed twice.
+     > 131 |     expect(seen.words).toContain("Checking… (unavailable)");
+  The project composer-experimental is the A2UI 0.9.1 project. The focus assertion on line 129 passed: focus stayed
+  on Ask again. The words assertion on line 131 failed: the busy words were never sampled. This is RO-2 (the final
+  review, section 6.2; L-2.md section 20.9): the same test, the same assertion, the same project as its earlier
+  instances (A4, A6.3b's corrections round, L-2's revision, each in a complete local run). It is the fourth recorded
+  instance and the first in CI. The test passed in CI's three runs on #197 (e588bf1, aa39c97, d702f80).
+
+protocol-p0 (08:53:29Z to 08:57:08Z): success. "baseline unchanged".
+  catalog-schema controls ok; conformance pass 2, n/a 2
+  spec-runner controls ok; conformance pass 66, fail 33; diagnostic pass 14, fail 32   (the recorded upstream rows)
+  python-a2ui-core controls ok; conformance pass 35, fail 17, n/a 8
+  web-core controls ok; conformance pass 59
+  dart-a2ui-lint controls ok; conformance pass 4; diagnostic pass 2
+  mcp-transport controls ok; conformance pass 48
+  S3 validators: s3-mcp controls ok (5), n/a 1, pass 146; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5), pass 128
+
+production-hosted-ai-off (08:53:44Z to 09:03:32Z): success. Ran on main:
+  node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600; 20 rounds from 08:53:58Z to 09:03:30Z,
+  spanning the deployment at 08:55:53Z; every round /api/models ["scripted"] and /api/propose refused before any
+  provider call; "Hosted generation is off."
+
+Workers Builds: dspack-studio-composer: success; build 74578d0c-4f8f-4d3f-9f25-abbec7f9e7d7, version
+  40cab3b9-30a6-477e-b5d0-76fe38784d9e (../production/workers-build.txt), deployed by the existing integration.
+
+Raw logs: main/run-50604274911-{test,protocol-p0,production-hosted-ai-off}.txt (secrets masked by GitHub as "***";
+the Cloudflare account id, where present, replaced with <account>). Run: main/run.txt; jobs: main/jobs.tsv; steps:
+main/steps.txt; check-runs: main/check-runs.txt.
