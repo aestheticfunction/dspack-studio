@@ -1,0 +1,74 @@
+## Blobs at the reviewed head e588bf1 and at the revision's commits
+e588bf1 a7fb3e6b29a7c751144a694836070605787a99e8 apps/composer/experimental/workspace/discovery.ts
+30c054b a7fb3e6b29a7c751144a694836070605787a99e8 apps/composer/experimental/workspace/discovery.ts
+2f8db43 a7fb3e6b29a7c751144a694836070605787a99e8 apps/composer/experimental/workspace/discovery.ts
+5b41ca6 a7fb3e6b29a7c751144a694836070605787a99e8 apps/composer/experimental/workspace/discovery.ts
+aa39c97 a7fb3e6b29a7c751144a694836070605787a99e8 apps/composer/experimental/workspace/discovery.ts
+d702f80 a7fb3e6b29a7c751144a694836070605787a99e8 apps/composer/experimental/workspace/discovery.ts
+e588bf1 2f052955bb8d435c4135df336c270c59a677d26f apps/composer/experimental/workspace/simulation-lifecycle.ts
+30c054b 2f052955bb8d435c4135df336c270c59a677d26f apps/composer/experimental/workspace/simulation-lifecycle.ts
+2f8db43 2f052955bb8d435c4135df336c270c59a677d26f apps/composer/experimental/workspace/simulation-lifecycle.ts
+5b41ca6 2f052955bb8d435c4135df336c270c59a677d26f apps/composer/experimental/workspace/simulation-lifecycle.ts
+aa39c97 2f052955bb8d435c4135df336c270c59a677d26f apps/composer/experimental/workspace/simulation-lifecycle.ts
+d702f80 2f052955bb8d435c4135df336c270c59a677d26f apps/composer/experimental/workspace/simulation-lifecycle.ts
+e588bf1 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb e2e/a5-gate.ts
+30c054b 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb e2e/a5-gate.ts
+2f8db43 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb e2e/a5-gate.ts
+5b41ca6 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb e2e/a5-gate.ts
+aa39c97 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb e2e/a5-gate.ts
+d702f80 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb e2e/a5-gate.ts
+e588bf1 fb300cfbcf45129a720e4617ea3043d05e488d8b e2e/composer-l2.spec.ts
+30c054b fb300cfbcf45129a720e4617ea3043d05e488d8b e2e/composer-l2.spec.ts
+2f8db43 fb300cfbcf45129a720e4617ea3043d05e488d8b e2e/composer-l2.spec.ts
+5b41ca6 fb300cfbcf45129a720e4617ea3043d05e488d8b e2e/composer-l2.spec.ts
+aa39c97 fb300cfbcf45129a720e4617ea3043d05e488d8b e2e/composer-l2.spec.ts
+d702f80 fb300cfbcf45129a720e4617ea3043d05e488d8b e2e/composer-l2.spec.ts
+e588bf1 335da9da9af6105dc74fe4c42518e4ce4730538a playwright.composer-experimental.config.ts
+30c054b 335da9da9af6105dc74fe4c42518e4ce4730538a playwright.composer-experimental.config.ts
+2f8db43 335da9da9af6105dc74fe4c42518e4ce4730538a playwright.composer-experimental.config.ts
+5b41ca6 335da9da9af6105dc74fe4c42518e4ce4730538a playwright.composer-experimental.config.ts
+aa39c97 335da9da9af6105dc74fe4c42518e4ce4730538a playwright.composer-experimental.config.ts
+d702f80 335da9da9af6105dc74fe4c42518e4ce4730538a playwright.composer-experimental.config.ts
+
+## Changed outside docs/, e588bf1..d702f80
+ .../experimental/workspace/l2-in-flight.test.ts    | 154 ++++++++++++++++++++-
+ e2e/composer-a5-lifecycle.spec.ts                  |  76 +++++++++-
+ 2 files changed, 226 insertions(+), 4 deletions(-)
+
+## Per commit, files outside docs/
+30c054b 2026-12-19T23:40:39+00:00 docs(l-2): preserve the independent review (04505a9), unedited
+     (docs files: 67)
+2f8db43 2026-12-20T00:17:20+00:00 test(l-2 revision): pin L2-RD-1's order, RD-4's after-rendering and RD-7's throw (review F-2, 
+     apps/composer/experimental/workspace/l2-in-flight.test.ts
+     (docs files: 0)
+5b41ca6 2026-12-20T00:17:20+00:00 test(a5, l-2 revision): restore L13's browser coverage of N1's refusal branch (review F-1, R-1
+     e2e/composer-a5-lifecycle.spec.ts
+     (docs files: 0)
+aa39c97 2026-12-20T00:52:59+00:00 docs(l-2): targeted corrections F-1 and F-2 recorded; RO-1; evidence; roadmap 7.45
+     (docs files: 40)
+d702f80 2026-12-20T00:55:10+00:00 docs(l-2): section 20 corrected before review: a count in 20.7, RO-1's runs (E-12)
+     (docs files: 1)
+
+## The preserved review directory
+tree at 04505a9: e72570564c29ce839e5f1d53272160dbdd4a0ff4
+tree at 30c054b: e72570564c29ce839e5f1d53272160dbdd4a0ff4
+tree at d702f80: e72570564c29ce839e5f1d53272160dbdd4a0ff4
+files: 67
+30c054b parent: e588bf1c87129b53222bb2e15ef09884f9b5043f
+
+## L-2.md: lines removed or changed e588bf1..d702f80, with their replacements
+@@ -3,2 +3,3 @@
+-**Implemented; a draft pull request, stopped at the independent acceptance checkpoint. Not accepted, merged, deployed or
+-activated. Experimental only; not activated.** The authorization is
+@@ -428,0 +430,238 @@ assessment, A8 and activation are not begun. For the reviewer, in order of weigh
+
+## L-2.md sections 1 to 19: the text before '## 20.' at d702f80 against e588bf1's whole file (diff, expecting only the status paragraph)
+3,4c3,5
+< **Implemented; a draft pull request, stopped at the independent acceptance checkpoint. Not accepted, merged, deployed or
+< activated. Experimental only; not activated.** The authorization is
+---
+> **Implemented; independently reviewed (TARGETED REVISIONS REQUIRED, `04505a9`); F-1 and F-2 corrected in tests and
+> documentation under the owner's authorization (section 20); a draft pull request, stopped at the targeted independent
+> acceptance checkpoint. Not accepted, merged, deployed or activated. Experimental only; not activated.** The authorization is
+428a430
+> 

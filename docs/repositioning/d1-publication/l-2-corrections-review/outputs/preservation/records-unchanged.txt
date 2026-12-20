@@ -1,0 +1,145 @@
+Preservation, e588bf1 (reviewed head) to d702f80 (revision). Read from git objects.
+
+## files modified or deleted (additions not listed)
+M	apps/composer/experimental/workspace/l2-in-flight.test.ts
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/L-2.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	docs/repositioning/d1-publication/functional/l-2-evidence/README.md
+M	docs/repositioning/d1-publication/functional/l-2-evidence/SHA256SUMS
+M	e2e/composer-a5-lifecycle.spec.ts
+
+## additions by directory
+     34 docs/repositioning/d1-publication/functional/l-2-evidence/revision/
+      1 docs/repositioning/d1-publication/functional/l-2-evidence/tools/
+     67 docs/repositioning/d1-publication/l-2-review/
+
+## the first review, as preserved in the pull request
+tree of docs/repositioning/d1-publication/l-2-review at 04505a9: e72570564c29ce839e5f1d53272160dbdd4a0ff4
+tree of the same directory at d702f80:                        e72570564c29ce839e5f1d53272160dbdd4a0ff4
+files: 67
+
+## l-2-evidence manifest: entries at e588bf1 against d702f80
+entries: 62 at e588bf1, 97 at d702f80
+entries of e588bf1 absent at d702f80: none
+entries of e588bf1 whose checksum changed: ['README.md']
+new entries: 35; not under revision/ or tools/: none
+
+## files under l-2-evidence at d702f80 not named in its manifest
+SHA256SUMS
+(end)
+
+## L-2.md: lines of e588bf1's text changed or removed
+@@ -3,2 +3,3 @@
+-**Implemented; a draft pull request, stopped at the independent acceptance checkpoint. Not accepted, merged, deployed or
+-activated. Experimental only; not activated.** The authorization is
+@@ -428,0 +430,238 @@ assessment, A8 and activation are not begun. For the reviewer, in order of weigh
+
+## A6-DECISIONS.md and ROADMAP.md: deletions
+22	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+241	2	docs/repositioning/d1-publication/functional/L-2.md
+15	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+3	2	docs/repositioning/d1-publication/functional/l-2-evidence/README.md
+36	1	docs/repositioning/d1-publication/functional/l-2-evidence/SHA256SUMS
+41	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/attribution/diagnostic-attribution.spec.ts
+11	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/attribution/diagnostic.config.ts
+38	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/attribution/stacks-one-revision-0.9.1.json
+10	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/browser/l13-l14-at-base.txt
+10	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/browser/l13-l14-at-head.txt
+16	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/browser/l13-repeat-5-at-head.txt
+34	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/browser/lifecycle-spec-whole-at-head.txt
+397	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/controls/base-nc-n1b.json
+67	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/controls/base-nc-n1b.txt
+397	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/controls/head-nc-n1a.json
+67	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/controls/head-nc-n1a.txt
+397	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/controls/head-nc-n1b.json
+67	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/controls/head-nc-n1b.txt
+39	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/controls/run-l13-controls-output.txt
+-	-	docs/repositioning/d1-publication/functional/l-2-evidence/revision/inspector/second-run-report.json.gz
+1097	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/inspector/second-run-workers.tsv
+122	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/isolation/isolation-at-revision.txt
+26	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/isolation/isolation-revised-head.sh
+20	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/isolation/runtime-alpha.mjs
+34	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/mutations/new-tests-under-their-mutants.txt
+9	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/mutations/review-mutants-file-at-e588bf1.txt
+61	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/mutations/review-mutants-revised-file.txt
+-	-	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/browser-experimental-full-at-revision.json.gz
+1144	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/browser-experimental-full-at-revision.txt
+1391	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/root-pnpm-test.txt
+45	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/typecheck.txt
+856	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/v6d/failure-in-full-suite/error-context.md
+25	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/v6d/repeat-20-at-reviewed-head.txt
+25	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/v6d/repeat-20-at-revision.txt
+22	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/v6d/repeat.sh
+10	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/regression/v6d/summary.txt
+60	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/run-l13-controls.sh
+24	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/scope-at-revision.txt
+147	0	docs/repositioning/d1-publication/functional/l-2-evidence/revision/unit/revised-file-at-59ccf00-discovery.txt
+53	0	docs/repositioning/d1-publication/functional/l-2-evidence/tools/mutations-review.py
+84	0	docs/repositioning/d1-publication/l-2-review/LIMITATIONS.md
+65	0	docs/repositioning/d1-publication/l-2-review/README.md
+347	0	docs/repositioning/d1-publication/l-2-review/REVIEW.md
+66	0	docs/repositioning/d1-publication/l-2-review/SHA256SUMS
+8	0	docs/repositioning/d1-publication/l-2-review/outputs/a5-n1/rv-n1-head-obs.txt
+8	0	docs/repositioning/d1-publication/l-2-review/outputs/a5-n1/rv-n1-nc-n1b-obs.txt
+62	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/artifact-comparison.txt
+50	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-base-contracts.txt
+41	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-base-default.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-base-experimental.txt
+59	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-base-install.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-base-local.txt
+26	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-both.txt
+50	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-head-contracts.txt
+46	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-head-default.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-head-experimental.txt
+66	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-head-install.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/build-head-local.txt
+43	0	docs/repositioning/d1-publication/l-2-review/outputs/artifacts/diff-scope.txt
+63	0	docs/repositioning/d1-publication/l-2-review/outputs/browser/a5-l13-l14.txt
+21	0	docs/repositioning/d1-publication/l-2-review/outputs/browser/l2-spec-at-head.txt
+48	0	docs/repositioning/d1-publication/l-2-review/outputs/browser/l2-spec-base-and-head.txt
+117	0	docs/repositioning/d1-publication/l-2-review/outputs/ci/ci-run-50532291157.txt
+30	0	docs/repositioning/d1-publication/l-2-review/outputs/identity/pr-state.txt
+8	0	docs/repositioning/d1-publication/l-2-review/outputs/inspector/idb-restore-stress-first.txt
+3	0	docs/repositioning/d1-publication/l-2-review/outputs/inspector/inspector-control-obs.txt
+83	0	docs/repositioning/d1-publication/l-2-review/outputs/inspector/inspector-repeat-obs.txt
+96	0	docs/repositioning/d1-publication/l-2-review/outputs/mutation/unit-mutants-first-pass.txt
+97	0	docs/repositioning/d1-publication/l-2-review/outputs/mutation/unit-mutants-second-pass.txt
+8	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/base-nc-n1b-rv-n1-obs.txt
+37	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/browser-controls-discovery.txt
+73	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/browser-controls.txt
+27	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/build-mutants.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-V-06.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-V-07.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-V-09.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-V-18.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-base-nc-n1a.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-base-nc-n1b.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-nc-n1a.txt
+42	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/builds/build-nc-n1b.txt
+7	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/n1-unit-controls.txt
+8	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/nc-n1a-rv-n1-obs.txt
+8	0	docs/repositioning/d1-publication/l-2-review/outputs/negative-controls/nc-n1b-rv-n1-obs.txt
+53	0	docs/repositioning/d1-publication/l-2-review/outputs/preservation/manifests.txt
+145	0	docs/repositioning/d1-publication/l-2-review/outputs/preservation/records-unchanged.txt
+26	0	docs/repositioning/d1-publication/l-2-review/outputs/production/production-read-only.txt
+47	0	docs/repositioning/d1-publication/l-2-review/outputs/regression/full-experimental-at-head.txt
+38	0	docs/repositioning/d1-publication/l-2-review/outputs/regression/pnpm-test-and-typecheck.txt
+87	0	docs/repositioning/d1-publication/l-2-review/outputs/unit/failing-first-unit.txt
+11	0	docs/repositioning/d1-publication/l-2-review/outputs/unit/original-tests-at-head.txt
+168	0	docs/repositioning/d1-publication/l-2-review/outputs/unit/unit-probe-notes-first-oracle.txt
+168	0	docs/repositioning/d1-publication/l-2-review/outputs/unit/unit-probe-notes-strengthened.txt
+12	0	docs/repositioning/d1-publication/l-2-review/probes/browser-controls-discovery.sh
+19	0	docs/repositioning/d1-publication/l-2-review/probes/browser-controls.sh
+26	0	docs/repositioning/d1-publication/l-2-review/probes/build-both.sh
+52	0	docs/repositioning/d1-publication/l-2-review/probes/build-mutants.py
+49	0	docs/repositioning/d1-publication/l-2-review/probes/idb-restore-stress.mjs
+134	0	docs/repositioning/d1-publication/l-2-review/probes/mutation-unit.py
+24	0	docs/repositioning/d1-publication/l-2-review/probes/n1-unit-controls.py
+30	0	docs/repositioning/d1-publication/l-2-review/probes/page-summary.py
+22	0	docs/repositioning/d1-publication/l-2-review/probes/unit-summary.py
+24	0	docs/repositioning/d1-publication/l-2-review/probes/verify-manifests.py
+124	0	docs/repositioning/d1-publication/l-2-review/probes/zz-review-inspector.spec.ts
+666	0	docs/repositioning/d1-publication/l-2-review/probes/zz-review-l2.test.ts
+114	0	docs/repositioning/d1-publication/l-2-review/probes/zz-review-n1.spec.ts
+20	0	docs/repositioning/d1-publication/l-2-review/probes/zz-review.playwright.config.ts

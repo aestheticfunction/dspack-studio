@@ -1,0 +1,33 @@
+## 1. revision/inspector: the second complete run's report against the table extracted from it
+report stats: {'startTime': '2026-12-19T18:35:02.055Z', 'duration': 2163662.588, 'expected': 1088, 'skipped': 5, 'unexpected': 1, 'flaky': 0}
+results in the report: 1094; by status {'passed': 1088, 'failed': 1, 'skipped': 5}
+results not passed or skipped: [('composer-experimental-a2ui-1.0', 'composer-authority.spec.ts', 131, 'failed', 5, '2026-12-19T19:06:26.701Z')]
+rows in second-run-workers.tsv: 1095 (with its header row if it has one); rows naming a failure: [['2026-12-19T19:06:26.701Z', '5', '0', 'composer-experimental-a2ui-1.0', 'composer-authority.spec.ts', '131', 'failed', '7283']]
+results of the same worker (index 5) that started before the failing one: 71, of which passed 71, skipped 0
+
+## 2. revision/regression: the complete run at the revision, from its report
+report stats: {'startTime': '2026-12-20T00:14:19.306Z', 'duration': 2124424.621, 'expected': 1088, 'skipped': 5, 'unexpected': 1, 'flaky': 0}
+results not passed or skipped: [('composer-experimental', 'composer-v6d.spec.ts', 102, 'failed')]
+   composer-authority.spec.ts:131: [('composer-experimental', 'passed'), ('composer-experimental-a2ui-1.0', 'passed')]
+   composer-v6d.spec.ts:102: [('composer-experimental', 'failed'), ('composer-experimental-a2ui-1.0', 'passed')]
+   L13 and L14: [('composer-experimental', 407, 'passed'), ('composer-experimental', 449, 'passed'), ('composer-experimental-a2ui-1.0', 407, 'passed'), ('composer-experimental-a2ui-1.0', 449, 'passed')]
+
+## 3. revision/attribution: the candidate's kept stacks of one revision, labelled by the spec's own rule
+36 events: {('DIGEST', 'authorization'): 6, ('DIGEST', 'discovery'): 12, ('DIGEST', 'other'): 12, ('READ', 'authorization'): 2, ('READ', 'discovery'): 1, ('READ', 'other'): 3}
+
+## 4. revision/mutations: the candidate's run of this review's 29 mutants against the revised file, beside this review's own run
+mutants in the candidate's output: 29; with the same number of failing tests and the same failing cases in this review's run: 29
+differing: none
+not caught, the candidate's run: ['V-06', 'V-15']
+
+## 5. revision/unit: the revised file at 59ccf00's discovery.ts
+["totals: {'passed': 24, 'failed': 60}"]
+
+## 6. revision/controls: the SHA-256 values printed after each control's restoration, against the files at d702f80
+printed: simulation-lifecycle.ts d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b, discovery.ts ef0eac68ac2b7fd8fad4d9f347ea9ff148087c01ccfc48f09d719648beb11c42
+at d702f80: simulation-lifecycle.ts d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b, discovery.ts ef0eac68ac2b7fd8fad4d9f347ea9ff148087c01ccfc48f09d719648beb11c42
+
+## 7. the complete run at the revision and the test commits
+the report's startTime is 2026-12-20T00:14:19.306Z; the two test commits (2f8db43, 5b41ca6) are dated 2026-12-20T00:17:20Z.
+So the run began from the working tree, about three minutes before the tests were committed (E-8 says the tests were first run before
+they were committed). The report's line numbers for L13 and L14 (407, 449) are the committed spec's.

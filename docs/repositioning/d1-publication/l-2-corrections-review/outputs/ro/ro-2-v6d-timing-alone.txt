@@ -1,0 +1,23 @@
+V6d's test 'Ask again keeps keyboard focus while it asks, and says so' (e2e/composer-v6d.spec.ts:102), an instrumented copy
+(probes/zz-review-v6d.spec.ts), run alone 20 times at each A2UI version against the artifact built at d702f80. All 40 passed.
+The copy adds a MutationObserver on the button, a keydown listener and a second frame loop; they run in the page and may shift the times a little.
+This measures the test run alone. It does not say what happened in any recorded failure.
+
+## composer-experimental: 20 runs, alone, idle machine, two workers
+   runs in which the words never changed to 'Checking…' at all (by the observer): 0
+   runs in which the test's own sampler did not see 'Checking…': 0
+   what the sampler saw: focus [('discovery-refresh',)]; words [('Ask again', 'Checking… (unavailable)')]
+   how long the busy words stood, ms: min 5.4, median 13.5, 90th percentile 19.5, max 19.8
+   from the key press to the busy words, ms: min 1.5, median 1.9, max 2.6
+   interval between animation frames around it, ms: median 16.7, max 17.6
+   runs whose busy words stood for less than one median frame interval: 16
+   each run's busy time, ms, sorted: 5 6 6 7 8 12 12 12 13 13 14 14 15 15 15 17 18 18 20 20
+## composer-experimental-a2ui-1.0: 20 runs, alone, idle machine, two workers
+   runs in which the words never changed to 'Checking…' at all (by the observer): 0
+   runs in which the test's own sampler did not see 'Checking…': 0
+   what the sampler saw: focus [('discovery-refresh',)]; words [('Ask again', 'Checking… (unavailable)')]
+   how long the busy words stood, ms: min 5.1, median 14.0, 90th percentile 19.5, max 21.2
+   from the key press to the busy words, ms: min 1.4, median 2.0, max 2.9
+   interval between animation frames around it, ms: median 16.7, max 17.1
+   runs whose busy words stood for less than one median frame interval: 14
+   each run's busy time, ms, sorted: 5 7 8 10 11 11 13 13 13 13 15 15 15 16 18 18 19 19 20 21
