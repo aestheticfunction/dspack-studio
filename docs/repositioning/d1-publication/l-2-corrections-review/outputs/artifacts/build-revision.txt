@@ -1,0 +1,13 @@
+== revision at d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 ==
+install exit 0
+contracts exit 0
+default exit 0
+experimental exit 0
+local exit 0
+-- check-default-artifact
+check-default-artifact: 30 files clean of 135 markers
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+done

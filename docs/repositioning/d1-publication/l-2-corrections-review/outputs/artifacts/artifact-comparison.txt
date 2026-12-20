@@ -1,0 +1,48 @@
+Artifacts built by this review: 'head' = e588bf1 (first review, probes/build-both.sh of 04505a9), 'rev' = d702f80 (probes/build-revision.sh).
+The L-2 refusal sentence searched for: 'is not authorized now'
+
+## default: head 30 files, rev 30 files; build ids head ['GjeUIZnt5Pd514W3uN9fb'] rev ['PEMWUdvzRwU6WNf1mDTdw']
+   byte-identical under the same name (build-id directory normalized): 27; only in head: 0; only in rev: 0; same name, different bytes: 3
+     differs: 404.html 10065 -> 10065; differing tokens: [('GjeUIZnt5Pd514W3uN9fb', 'PEMWUdvzRwU6WNf1mDTdw'), ('uSwtAnTWJ6K8d6LchBR7n', 'QfvFA3bcny89W0bX3wb1e')]
+     differs: index.html 7891 -> 7891; differing tokens: [('6vSfqA303-LcE0bXSqaoT', 'NHqRbZvHbK8j1u-xGT4L-'), ('GjeUIZnt5Pd514W3uN9fb', 'PEMWUdvzRwU6WNf1mDTdw')]
+     differs: index.txt 4507 -> 4507; differing tokens: [('6vSfqA303-LcE0bXSqaoT', 'NHqRbZvHbK8j1u-xGT4L-'), ('GjeUIZnt5Pd514W3uN9fb', 'PEMWUdvzRwU6WNf1mDTdw')]
+   files carrying the L-2 sentence: head []; rev []
+   sha256 of the whole rev tree listing: 5c74e618b74dcb0722499ac0c20592b2014e58ed0bd04e30634781e6736c435b
+
+## experimental: head 58 files, rev 58 files; build ids head ['rIhwjpmbNeeFIey4bkMGE'] rev ['huPWbvdsY8Zjc8DOpoZVA']
+   byte-identical under the same name (build-id directory normalized): 52; only in head: 3; only in rev: 3; same name, different bytes: 3
+     only head: _next/static/chunks/373.791f8331d6464b21.js 62479
+     only head: _next/static/chunks/822.37a51d55a6b8e07f.js 270280
+     only head: _next/static/chunks/webpack-d1393621b104ec06.js 5481
+     only rev:  _next/static/chunks/373.55be153459485a28.js 62479
+     only rev:  _next/static/chunks/822.07b96042614bf4a1.js 270280
+     only rev:  _next/static/chunks/webpack-9e261eadb128ecd1.js 5481
+     differs: 404.html 10065 -> 10065; differing tokens: [('JczZzoSqMs7mr55VIVl8p', 'QvcfWPUvFY3LUXoKDfpJ2'), ('rIhwjpmbNeeFIey4bkMGE', 'huPWbvdsY8Zjc8DOpoZVA'), ('webpack-d1393621b104ec06', 'webpack-9e261eadb128ecd1')]
+     differs: index.html 7891 -> 7891; differing tokens: [('8cNLMmaTwHjODNPIGscp0', 'fQl01fZDoVWl3ibWuMZ6H'), ('rIhwjpmbNeeFIey4bkMGE', 'huPWbvdsY8Zjc8DOpoZVA'), ('webpack-d1393621b104ec06', 'webpack-9e261eadb128ecd1')]
+     differs: index.txt 4507 -> 4507; differing tokens: [('8cNLMmaTwHjODNPIGscp0', 'fQl01fZDoVWl3ibWuMZ6H'), ('rIhwjpmbNeeFIey4bkMGE', 'huPWbvdsY8Zjc8DOpoZVA')]
+   files carrying the L-2 sentence: head ['_next/static/chunks/337.e52c8174b0b9a10d.js']; rev ['_next/static/chunks/337.e52c8174b0b9a10d.js']
+     _next/static/chunks/337.e52c8174b0b9a10d.js: sha256 rev 2c03acc5f43a186b702e8e281c45309e29c904ac9951bed11255328dbd73fa4c; head same name, BYTE-IDENTICAL
+   sha256 of the whole rev tree listing: d9c482147dd464baab32eac46e859dec0c6c7e8ad07d1b807e249951e576aab4
+
+## local: head 58 files, rev 58 files; build ids head ['xTx-os9tGtWiYkZRYjZur'] rev ['aFvoCBU1JATCI8bjeXpzm']
+   byte-identical under the same name (build-id directory normalized): 52; only in head: 3; only in rev: 3; same name, different bytes: 3
+     only head: _next/static/chunks/373.0b68fe90b28124d5.js 62479
+     only head: _next/static/chunks/822.40b0322b22ceb984.js 270280
+     only head: _next/static/chunks/webpack-e1b7369f7125cf90.js 5481
+     only rev:  _next/static/chunks/373.aa43c35ffd29a41a.js 62479
+     only rev:  _next/static/chunks/822.5c98f5bc41ae3b78.js 270280
+     only rev:  _next/static/chunks/webpack-f8d573850fe0ab8a.js 5481
+     differs: 404.html 10065 -> 10065; differing tokens: [('KgkTwySrxnGJ8q7Xz_7Yb', '_rBw9_zGpUnDGZZOkYysG'), ('webpack-e1b7369f7125cf90', 'webpack-f8d573850fe0ab8a'), ('xTx-os9tGtWiYkZRYjZur', 'aFvoCBU1JATCI8bjeXpzm')]
+     differs: index.html 7891 -> 7891; differing tokens: [('99d7ezw9ZwJ0g6BICkTR6', 'daaEB7vPJ13JkEEukuMyi'), ('webpack-e1b7369f7125cf90', 'webpack-f8d573850fe0ab8a'), ('xTx-os9tGtWiYkZRYjZur', 'aFvoCBU1JATCI8bjeXpzm')]
+     differs: index.txt 4507 -> 4507; differing tokens: [('99d7ezw9ZwJ0g6BICkTR6', 'daaEB7vPJ13JkEEukuMyi'), ('xTx-os9tGtWiYkZRYjZur', 'aFvoCBU1JATCI8bjeXpzm')]
+   files carrying the L-2 sentence: head ['_next/static/chunks/972.6a0f8854680e06c2.js']; rev ['_next/static/chunks/972.6a0f8854680e06c2.js']
+     _next/static/chunks/972.6a0f8854680e06c2.js: sha256 rev 9ab9a1511197cb19c380018f9add96353c7ad603f92b29ea2780c52fe1df01f4; head same name, BYTE-IDENTICAL
+   sha256 of the whole rev tree listing: 705ae47e78c45af53b04fc635a45a892f82ccfd9d6633992f377db75acd658af
+
+## what differs in the chunks whose content-hashed names changed (paired by chunk number)
+experimental 373.791f8331d6464b21.js -> 373.55be153459485a28.js: 62447 -> 62447 chars; 4 differing region(s): [('t":"2026-12-19T21:20:18.', 't":"2026-12-20T02:'), ('-12-19T21:20:18.19', ':"2026-12-20T02:09:44'), ('12-19T21:20:18.193Z', '26-12-20T02:09:44.784Z","'), ('-19T21:20:18.193Z","va', 'T02:09:44.784Z","va')]
+experimental 822.37a51d55a6b8e07f.js -> 822.07b96042614bf4a1.js: 269918 -> 269918 chars; 1 differing region(s): [('Version":"0.9.1","generatedAt":"2026-12-19T21:20:18.049Z","vali', 'Version":"0.9.1","generatedAt":"2026-12-20T02:09:44.618Z","vali')]
+experimental webpack-d1393621b104ec06.js -> webpack-9e261eadb128ecd1.js: 5481 -> 5481 chars; 7 differing region(s): [('9a10d",373:"791f833', '9a10d",373:"55be153459485a2'), ('10d",373:"791f8331d6', ':"55be153459485a28"'), ('",373:"791f8331d6464b21",44', '55be153459485a28",44'), ('f8331d6464b21",441:', 'e153459485a28",441:'), ('6ab44",822:"37a51d55a6b8e07f",8', '6ab44",822:"07b960'), ('51d55a6b8e07f",850', 'b44",822:"07b96042614bf4a1",')]
+local 373.0b68fe90b28124d5.js -> 373.aa43c35ffd29a41a.js: 62447 -> 62447 chars; 6 differing region(s): [('t":"2026-12-19T21:21', 't":"2026-12-20T02:10'), ('"2026-12-19T21:21:', '"2026-12-20T02:10:3'), ('2026-12-19T21:21:18.67', '026-12-20T02:10:34'), ('2-19T21:21:18.672Z"', '6-12-20T02:10:34.716Z"'), ('19T21:21:18.672Z",', '20T02:10:34.716Z","v'), ('9T21:21:18.672Z","va', '02:10:34.716Z","va')]
+local 822.40b0322b22ceb984.js -> 822.5c98f5bc41ae3b78.js: 269918 -> 269918 chars; 1 differing region(s): [('Version":"0.9.1","generatedAt":"2026-12-19T21:21:18.505Z","vali', 'Version":"0.9.1","generatedAt":"2026-12-20T02:10:34.578Z","vali')]
+local webpack-e1b7369f7125cf90.js -> webpack-f8d573850fe0ab8a.js: 5481 -> 5481 chars; 111 differing region(s): [('exports:{}},i=!0;tr', 'exports:{}},c=!0;tr'), ('.exports,r),i=!1}fi', '.exports,r),c=!1}fi'), ('=!1}finally{i&&dele', '=!1}finally{c&&dele'), ('||0;for(var i=e.len', '||0;for(var c=e.len'), (' i=e.length;i>0&&e[', ' c=e.length;c>0&&e['), ('ngth;i>0&&e[i-1][2]', 'ngth;c>0&&e[c-1][2]')]

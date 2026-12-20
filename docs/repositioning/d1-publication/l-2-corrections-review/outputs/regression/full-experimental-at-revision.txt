@@ -1,0 +1,34 @@
+## the complete experimental suite, both A2UI versions, at d702f80 (worktree d702f800fd24c0fb5f10a6f4bd5680b2a0931e27), against the experimental artifact built at d702f80 (out-rev)
+the repository's configuration through probes/zz-review.playwright.config.ts: two workers, no retries, trace off, the container's browser
+
+
+Running 1094 tests using 2 workers
+
+
+  5 skipped
+  1089 passed (33.4m)
+exit 0
+
+report stats: {'startTime': '2026-12-20T02:41:09.840Z', 'duration': 2004612.162, 'expected': 1089, 'skipped': 5, 'unexpected': 0, 'flaky': 0}
+results: 1094; by project and status: {('composer-experimental', 'passed'): 804, ('composer-experimental-a2ui-1.0', 'passed'): 285, ('composer-experimental-a2ui-1.0', 'skipped'): 5}
+tests with more than one result (retries): 0
+results not passed or skipped: none
+
+the tests this review is about, in this run:
+   [composer-experimental] passed  composer-a5-lifecycle.spec.ts:407 L13 (N1): an evaluation pending when a showing's own authorization refuses the version: de
+   [composer-experimental-a2ui-1.0] passed  composer-a5-lifecycle.spec.ts:407 L13 (N1): an evaluation pending when a showing's own authorization refuses the version: de
+   [composer-experimental] passed  composer-a5-lifecycle.spec.ts:449 L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later,
+   [composer-experimental-a2ui-1.0] passed  composer-a5-lifecycle.spec.ts:449 L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later,
+   [composer-experimental] passed  composer-authority.spec.ts:131 one gate in the inspector: Hotel search v1 asks for a private value, Hotel results v1 is e
+   [composer-experimental-a2ui-1.0] passed  composer-authority.spec.ts:131 one gate in the inspector: Hotel search v1 asks for a private value, Hotel results v1 is e
+   [composer-experimental] passed  composer-v6d.spec.ts:102 13 and 26: Ask again keeps keyboard focus while it asks, and says so
+   [composer-experimental-a2ui-1.0] passed  composer-v6d.spec.ts:102 13 and 26: Ask again keeps keyboard focus while it asks, and says so
+   composer-l2.spec.ts: {('composer-experimental', 'passed'): 6, ('composer-experimental-a2ui-1.0', 'passed'): 6}
+   composer-a5-lifecycle.spec.ts: {('composer-experimental', 'passed'): 14, ('composer-experimental-a2ui-1.0', 'passed'): 14}
+
+skipped:
+   [composer-experimental-a2ui-1.0] composer-d11a-remediation.spec.ts:96 a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn
+   [composer-experimental-a2ui-1.0] composer-d11a-remediation.spec.ts:366 Agents view: a version approved on this device says so
+   [composer-experimental-a2ui-1.0] composer-d11a.spec.ts:360 AC17: a fresh device sees the sample's approvals as the sample's, and Hotel search v1's private-input refusal
+   [composer-experimental-a2ui-1.0] composer-f2-buttons-experimental.spec.ts:118 Build at 360px: in Edit every word and both actions are in view; in Walk through Tab brings each action into v
+   [composer-experimental-a2ui-1.0] composer-f2-buttons-experimental.spec.ts:118 Build at 390px: in Edit every word and both actions are in view; in Walk through Tab brings each action into v

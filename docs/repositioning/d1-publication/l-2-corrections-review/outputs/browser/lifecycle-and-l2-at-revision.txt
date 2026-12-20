@@ -1,0 +1,55 @@
+## the whole lifecycle spec and the L-2 spec at d702f80, against the artifact built at d702f80 (out-rev), both A2UI versions, two workers
+exit 0
+totals: composer-experimental: expected 20; composer-experimental-a2ui-1.0: expected 20
+stats: {'startTime': '2026-12-20T02:24:28.001Z', 'duration': 210328.04100000003, 'expected': 40, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+  [composer-experimental] passed   composer-a5-lifecycle: L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay
+  [composer-experimental] passed   composer-a5-lifecycle: L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved
+  [composer-experimental] passed   composer-a5-lifecycle: L11 (O1): resizing the window while the simulation is open asks the authority nothing
+  [composer-experimental] passed   composer-a5-lifecycle: L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it
+  [composer-experimental] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+  [composer-experimental] passed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+  [composer-experimental] passed   composer-a5-lifecycle: L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the h
+  [composer-experimental] passed   composer-a5-lifecycle: L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason
+  [composer-experimental] passed   composer-a5-lifecycle: L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried
+  [composer-experimental] passed   composer-a5-lifecycle: L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers
+  [composer-experimental] passed   composer-a5-lifecycle: L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once
+  [composer-experimental] passed   composer-a5-lifecycle: L7 (case 12, case 13): leaving while a showing is pending, then switching A2UI version: nothing earlier is delivered, and Try i
+  [composer-experimental] passed   composer-a5-lifecycle: L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so
+  [composer-experimental] passed   composer-a5-lifecycle: L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check he
+  [composer-experimental] passed   composer-l2: B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] passed   composer-l2: B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental] passed   composer-l2: B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+  [composer-experimental] passed   composer-l2: B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+  [composer-experimental] passed   composer-l2: B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; ref
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+  [composer-experimental] passed   composer-l2: B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; ref
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L1 (B1): A's showing completes after B was chosen and drawn: B's surface, words and technical details stay
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L10 (S7): arrival focus goes to the Agents heading, and never takes focus the designer has already moved
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L11 (O1): resizing the window while the simulation is open asks the authority nothing
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L12 (B2): a showing pending when approvals change elsewhere is set aside and said, with an earlier surface still drawn; Show it
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L2 (B2): a showing authorized before a withdrawal elsewhere is never drawn after it; Back finds no Try button and focuses the h
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L3 (S1): an older evaluation delivered after a newer withdrawal never replaces the withdrawal's reason
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L4 (S2): a showing whose authority read fails ends, says so as not a withdrawal, leaves nothing drawn, and can be retried
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L5 (S2): checking fails when another composition is chosen; it is said, nothing is drawn, and checking again recovers
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L6 (B1, case 11): by keyboard to B and back to A while answers are slow: A is chosen and drawn, once
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L7 (case 12, case 13): leaving while a showing is pending, then switching A2UI version: nothing earlier is delivered, and Try i
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L8 (case 10): data changed while its showing is pending: the earlier data's surface is said to be, and a press on it says so
+  [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L9 (case 4): withdrawn and restored elsewhere while a showing is pending: the earlier showing is not revived, and a re-check he
+  [composer-experimental-a2ui-1.0] passed   composer-l2: B0 (astryx) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] passed   composer-l2: B0 (shadcn) control: with nothing changed while it waits, the showing is drawn and said
+  [composer-experimental-a2ui-1.0] passed   composer-l2: B1 (astryx): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+  [composer-experimental-a2ui-1.0] passed   composer-l2: B1 (shadcn): a withdrawal in another tab while the showing waits, this tab not yet told: never drawn; refused as withdrawn and said
+  [composer-experimental-a2ui-1.0] passed   composer-l2: B2 (astryx): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; ref
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Hotel results v2 is no longer usable by agents on t']
+  [composer-experimental-a2ui-1.0] passed   composer-l2: B2 (shadcn): the block information becomes unreadable at each moment of the showing's work after its authorization read: never drawn; ref
+        positions 16: drawn across the change at 0 ([]); refused with: ['Refused: Notification settings v2 is no longer usable by age']
+
+## the restored L13 alone, 15 times per A2UI version, two workers, while this review's unit mutation run used the other processors
+exit 0
+totals: composer-experimental: expected 15; composer-experimental-a2ui-1.0: expected 15
+stats: {'startTime': '2026-12-20T02:27:58.885Z', 'duration': 263818.525, 'expected': 30, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+{('composer-experimental', 'passed'): 15, ('composer-experimental-a2ui-1.0', 'passed'): 15}
+durations ms: min 13848 median 15606 max 17173
