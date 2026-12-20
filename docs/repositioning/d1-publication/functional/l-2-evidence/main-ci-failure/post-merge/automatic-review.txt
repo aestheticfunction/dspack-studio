@@ -1,0 +1,78 @@
+# An automatic review posted on pull request 197 after its merge (read-only GETs to the GitHub REST API, 2026-12-20T09:03:08Z)
+
+## The run
+run 50604274008 "Running Copilot Code Review" event dynamic path dynamic/agents/copilot-pull-request-reviewer actor Copilot head d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 attempt 1 completed success created 2026-12-20T08:53:23Z
+The merge was made at 2026-12-20T08:53:20Z; this run was created three seconds later. It was not requested by this session.
+
+## Reviews on the pull request
+6429311375 copilot-pull-request-reviewer[bot] COMMENTED 2026-12-20T09:00:11Z on d702f800fd24c0fb5f10a6f4bd5680b2a0931e27
+
+## Its one review comment (verbatim)
+Copilot 2026-12-20T09:00:11Z docs/repositioning/d1-publication/functional/l-2-evidence/tools/mutations-review.py:47
+A missing or unreadable Vitest report is added to `failed`, so a runner startup failure can print `caught: yes` even when no assertions ran. Raise an execution error instead; the outer `finally` will still restore `discovery.ts`. Apply the same change in `docs/repositioning/d1-publication/functional/l-2-evidence/tools/mutations.py:57`.
+
+## Check: did any recorded mutation result rest on a missing report?
+Both tools add "(no report: exit N: ...)" to the failures when vitest writes no readable JSON, and print each failing
+test's identifier after the count. A result that rested on a missing report would show that text.
+Files outside tools/ containing "no report":
+  none
+Every 'caught:' line in the recorded mutation outputs, with its failing test identifiers:
+  mutations/final-run.txt:    caught: yes (24 of 72 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+  mutations/final-run.txt:    caught: yes (4 of 72 fail) {'R5': 4}
+  mutations/final-run.txt:    caught: yes (24 of 72 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4}
+  mutations/final-run.txt:    caught: yes (12 of 72 fail) {'A1a': 8, 'A1b': 4}
+  mutations/final-run.txt:    caught: yes (12 of 72 fail) {'A2': 8, 'A4': 4}
+  mutations/final-run.txt:    caught: yes (4 of 72 fail) {'A4': 4}
+  mutations/final-run.txt:    caught: yes (12 of 72 fail) {'A1a': 8, 'A1b': 4}
+  mutations/final-run.txt:    caught: yes (32 of 72 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A3a': 4, 'A3b': 4, 'A3c': 4}
+  mutations/final-run.txt:    caught: yes (16 of 72 fail) {'A2': 8, 'A3a': 4, 'A3b': 4}
+  mutations/final-run.txt:    caught: yes (4 of 72 fail) {'A4': 4}
+  mutations/final-run.txt:    caught: yes (32 of 72 fail) {'A2': 8, 'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (24 of 72 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (4 of 72 fail) {'R5': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (24 of 72 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (12 of 72 fail) {'A1a': 8, 'A1b': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (12 of 72 fail) {'A2': 8, 'A4': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (4 of 72 fail) {'A4': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (12 of 72 fail) {'A1a': 8, 'A1b': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (32 of 72 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A3a': 4, 'A3b': 4, 'A3c': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (16 of 72 fail) {'A2': 8, 'A3a': 4, 'A3b': 4}
+  mutations/first-run-before-a4-tightened.txt:    caught: NO (0 of 72 fail) {}
+  mutations/first-run-before-a4-tightened.txt:    caught: yes (32 of 72 fail) {'A2': 8, 'R1': 8, 'R2': 8, 'R5': 4, 'S1': 4}
+  revision/mutations/review-mutants-file-at-e588bf1.txt:    caught: NO (0 of 72 fail) {}
+  revision/mutations/review-mutants-file-at-e588bf1.txt:    caught: NO (0 of 72 fail) {}
+  revision/mutations/review-mutants-file-at-e588bf1.txt:    caught: NO (0 of 72 fail) {}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (32 of 84 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'R7': 4, 'S1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'R5': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (28 of 84 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4, 'G1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (16 of 84 fail) {'A1a': 8, 'A1b': 4, 'G1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (12 of 84 fail) {'A2': 8, 'A4': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'A4': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (12 of 84 fail) {'A1a': 8, 'A1b': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (36 of 84 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A3a': 4, 'A3b': 4, 'A3c': 4, 'G1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (16 of 84 fail) {'A2': 8, 'A3a': 4, 'A3b': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'A4': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (36 of 84 fail) {'A2': 8, 'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (28 of 84 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4, 'G1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'A4': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'A1b': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'A4': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'A4': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: NO (0 of 84 fail) {}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'G1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (28 of 84 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'R6': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'R5': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (24 of 84 fail) {'R1': 8, 'R2': 8, 'R6': 4, 'S1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (20 of 84 fail) {'R1': 8, 'R2': 8, 'R6': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (28 of 84 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (20 of 84 fail) {'R1': 8, 'R2': 8, 'R6': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: NO (0 of 84 fail) {}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (8 of 84 fail) {'A1a': 4, 'G1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (8 of 84 fail) {'A3c': 4, 'G1': 4}
+  revision/mutations/review-mutants-revised-file.txt:    caught: yes (4 of 84 fail) {'R7': 4}
+
+## Disposition
+No recorded result rests on a missing report: each 'caught: yes' line names the tests that failed on their assertions.
+The point concerns evidence tooling, not product code. The tools are unchanged (no further correction is authorized);
+recorded in this folder's README for the owner. No reply was posted.

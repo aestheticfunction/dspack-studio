@@ -1,0 +1,42 @@
+== run 50532291157 pull_request head e588bf1c87129b53222bb2e15ef09884f9b5043f attempt 1 success 2026-12-19T19:52:29Z
+  job test: success
+  job protocol-p0: success
+  job production-hosted-ai-off: skipped
+  Composer units: 2372 passed (2372)
+  pnpm exec playwright test: 4 skipped, 109 passed
+  pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+  pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+  pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1089 passed
+  pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+  pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+  check-default-artifact: 30 files clean of 135 markers
+  V5 budget ratio: strip 0.9776, overview 1.7142
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== run 50561837254 pull_request head aa39c97cebd1dde83672a2eefd4848e464b7e6ff attempt 1 success 2026-12-20T00:53:35Z
+  job test: success
+  job protocol-p0: success
+  job production-hosted-ai-off: skipped
+  Composer units: 2384 passed (2384)
+  pnpm exec playwright test: 4 skipped, 109 passed
+  pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+  pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+  pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1089 passed
+  pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+  pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+  check-default-artifact: 30 files clean of 135 markers
+  V5 budget ratio: strip 1.0459, overview 1.6000
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== run 50561990795 pull_request head d702f800fd24c0fb5f10a6f4bd5680b2a0931e27 attempt 1 success 2026-12-20T00:55:18Z
+  job test: success
+  job protocol-p0: success
+  job production-hosted-ai-off: skipped
+  Composer units: 2384 passed (2384)
+  pnpm exec playwright test: 4 skipped, 109 passed
+  pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+  pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+  pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1089 passed
+  pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+  pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+  check-default-artifact: 30 files clean of 135 markers
+  V5 budget ratio: strip 1.0621, overview 1.7330
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

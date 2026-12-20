@@ -1,0 +1,9 @@
+checked (UTC): 2026-12-20T08:53:41Z
+preservation commit 9ba5de8934080321b93252aa8eafafdaaf2768a0, parent 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+paths it changes outside docs/repositioning/d1-publication/l-2-corrections-review/: 0
+tree at 9ba5de89: 3d8e21dd8e391e9cd1b8e358e8ea247e513999ba; at 90d25b0: 3d8e21dd8e391e9cd1b8e358e8ea247e513999ba
+tracked files: 40
+byte-identical to 90d25b0's extract
+checksums from a clean extract: 39/39 OK
+files not listed: 0
+on main: 0 entries

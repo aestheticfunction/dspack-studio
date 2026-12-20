@@ -1,0 +1,17 @@
+# Spot checks over production's 29 served files (grep -rlF, file count)
+0 files: is not authorized now: this device's approvals or block information changed while it was being checked
+0 files: changed while it was being checked
+0 files: composer.experimental.workspace.
+0 files: Try it as an agent would
+0 files: composer-runner
+0 files: local-runner
+0 files: approvedToStore
+0 files: /api/authority
+0 files: block information
+0 files: authorizeReference
+0 files: Save a copy
+0 files: Restore a copy
+# the same sentence in the merge's builds
+default: 0 files
+experimental: 1 files
+local: 1 files
