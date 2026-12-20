@@ -1,0 +1,16 @@
+checked (UTC): 2026-12-20T13:47:09Z
+## Deployments (newest first)
+20694888-1545-48d5-9085-86cafa7b9d25 2026-12-20T08:55:53.546002Z wrangler {"workers/triggered_by": "deployment"} [('40cab3b9-30a6-477e-b5d0-76fe38784d9e', 100)]
+48470200-05c4-4b56-9e39-7d06c2c5e2d9 2026-12-19T14:31:40.042049Z wrangler {"workers/triggered_by": "deployment"} [('c5ba85c6-efde-45e1-9c30-484a6c3b0267', 100)]
+cd6501a0-8431-4fcd-8963-ee242cc05d53 2026-12-18T10:40:50.245144Z wrangler {"workers/triggered_by": "deployment"} [('7907a785-ee86-4d45-9a51-25fceffdb624', 100)]
+ca948f8a-982a-4a63-acbd-d7f621a86a83 2026-12-16T17:48:33.804551Z wrangler {"workers/triggered_by": "deployment"} [('8135182a-e55d-46ad-8595-d2a7e9a7d09c', 100)]
+## Recent versions (uploads)
+bb1453ec 2026-12-20T13:14:02.568186Z {"workers/alias": "claude-determined-hypatia-sehtfo", "workers/triggered_by": "version_upload"}
+046f6f7d 2026-12-20T11:07:35.714126Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+fb0cf9f7 2026-12-20T09:53:41.485308Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+db0831ca 2026-12-20T08:57:57.913678Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+40cab3b9 2026-12-20T08:55:52.736566Z {"workers/triggered_by": "version_upload"}
+199c4143 2026-12-20T03:24:43.871264Z {"workers/alias": "claude-keen-albattani-yjsl5i", "workers/triggered_by": "version_upload"}
+237dd0f6 2026-12-20T00:57:38.634895Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+5129f3f8 2026-12-20T00:55:32.78982Z {"workers/alias": "claude-dazzling-sagan-jlnn5t", "workers/triggered_by": "version_upload"}
+40cab3b9-30a6-477e-b5d0-76fe38784d9e 2026-12-20T08:55:52.736566Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
