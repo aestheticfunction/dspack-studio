@@ -1,0 +1,64 @@
+read 2026-12-20T18:09:30Z
+== the run
+ci | event pull_request | attempt 1 | head_sha 95494f33f6deb5092ef6f37291c183e8db8c815f | head_branch claude/determined-hypatia-sehtfo | status completed | conclusion success | created 2026-12-20T13:59:49Z | updated 2026-12-20T14:51:59Z | workflow .github/workflows/ci.yml
+== its jobs and steps
+protocol-p0 (job 156240485309): success; 2026-12-20T14:00:11Z to 2026-12-20T14:04:43Z
+   1. Set up job: success
+   2. Run actions/checkout@v4: success
+   3. Run pnpm/action-setup@v4: success
+   4. Run actions/setup-node@v4: success
+   5. Run actions/setup-python@v5: success
+   6. Frozen-lockfile install: success
+   7. Pinned upstream A2UI and validators (outside the workspace): success
+   8. Conformance against the recorded baseline (reports, never fails the build): success
+   9. S3 transcripts through the official validators (fails on a failed result or control): success
+   15. Post Run actions/setup-python@v5: success
+   16. Post Run actions/setup-node@v4: success
+   17. Post Run pnpm/action-setup@v4: success
+   18. Post Run actions/checkout@v4: success
+   19. Complete job: success
+test (job 156240485494): success; 2026-12-20T13:59:56Z to 2026-12-20T14:51:58Z
+   1. Set up job: success
+   2. Run actions/checkout@v4: success
+   3. Run pnpm/action-setup@v4: success
+   4. Run actions/setup-node@v4: success
+   5. Frozen-lockfile install: success
+   6. Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces: success
+   7. Contract copies match the authoritative dspack main (sync check): success
+   8. Astryx vocabulary drift check (report-only, local CLI): success
+   9. Unit tests: success
+   10. Type checks: success
+   11. Static export (the deploy artifact): success
+   12. Cache Playwright browsers: success
+   13. Install Playwright chromium: success
+   14. S3 interop (the independent agent against the local authority): success
+   15. Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export): success
+   16. Composer static export (the agent-mode suite's artifact): success
+   17. Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene): success
+   18. Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility): success
+   19. Composer experimental export (interface blocks; the beta's artifact, never production's): success
+   20. Playwright (composer experimental — interface blocks behind the build flag): success
+   21. Composer local-only export (the local demonstration's artifact, never deployed): success
+   22. Isolation (the local-only artifact carries the connected workspace; the deployable one does not): success
+   23. Playwright (the local demonstration — the connected workspace against the local runner): success
+   24. Playwright (composer experimental and local-only builds against the real local agent): success
+   25. Upload Playwright report on failure: skipped
+   47. Post Cache Playwright browsers: success
+   48. Post Run actions/setup-node@v4: success
+   49. Post Run pnpm/action-setup@v4: success
+   50. Post Run actions/checkout@v4: success
+   51. Complete job: success
+production-hosted-ai-off (job 156240487018): skipped; 2026-12-20T13:59:50Z to 2026-12-20T13:59:49Z
+== every run for the head commit
+50634464804 ci pull_request attempt 1 completed success 2026-12-20T13:59:49Z
+== every run for the branch
+50634464804 ci pull_request 95494f3 attempt 1 success 2026-12-20T13:59:49Z
+== check runs on the head commit
+production-hosted-ai-off | github-actions | completed | skipped | 2026-12-20T13:59:49Z
+test | github-actions | completed | success | 2026-12-20T14:51:58Z
+protocol-p0 | github-actions | completed | success | 2026-12-20T14:04:43Z
+Workers Builds: dspack-studio-composer | cloudflare-workers-and-pages | completed | success | 2026-12-20T14:01:44Z
+== the merge commit CI checked out, and its tree against the head's
+refs/pull/198/merge now: 6e8df31342027bb23b30a42e4a32336f01962950; parents: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 95494f33f6deb5092ef6f37291c183e8db8c815f
+tree of the merge: 2fed69f33921d2b96d9039a8b5da5d997dfa7812; tree of the head: 2fed69f33921d2b96d9039a8b5da5d997dfa7812
+the base 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 is an ancestor of the head (the merge adds nothing to the head's tree)

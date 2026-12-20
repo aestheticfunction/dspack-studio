@@ -1,0 +1,14 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296..6bc6858 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -190,8 +190,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     setStatus(null);
+     setFailure(said);
+     await sweep(true).catch(() => []);
+-    setRestoring(false);
+-    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${retry}"]`) ?? restoreRef.current, { frames: 2 });
++    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${retry}"]`) ?? restoreRef.current, { frames: 1 });
+   };
+   const act = async (a: RowAction) => {
+     const d = depsNow();

@@ -1,0 +1,60 @@
+overy-ux-F1-to-06752-new-again-without-it-listed-composer-experimental
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F1-to-06752-new-again-without-it-listed-composer-experimental-a2ui-1-0
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-F1-to-207eb-new-again-without-it-listed-composer-experimental
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F1-to-207eb-new-again-without-it-listed-composer-experimental-a2ui-1-0
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-F1-to-55ec6-new-again-without-it-listed-composer-experimental
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F1-to-55ec6-new-again-without-it-listed-composer-experimental-a2ui-1-0
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-F1-to-5d8e1-new-again-without-it-listed-composer-experimental
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F1-to-5d8e1-new-again-without-it-listed-composer-experimental-a2ui-1-0
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-F1-to-a1cb7-new-again-without-it-listed-composer-experimental
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F1-to-a1cb7-new-again-without-it-listed-composer-experimental-a2ui-1-0
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-F1-to-a51a5-new-again-without-it-listed-composer-experimental
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F1-to-a51a5-new-again-without-it-listed-composer-experimental-a2ui-1-0
+    an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-F4-R--b80a5-ts-content-kept-listed-once-composer-experimental
+   ng wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F4-R--b80a5-ts-content-kept-listed-once-composer-experimental-a2ui-1-0
+   ng wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-F4-R--ee486-ts-content-kept-listed-once-composer-experimental
+   ng wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+F4-R--ee486-ts-content-kept-listed-once-composer-experimental-a2ui-1-0
+   ng wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once
+   status: ['Restoring “Pilot copy”…']; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-R1-R--04821-nly-that-restore-is-removed-composer-experimental
+   : an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed
+   status: none in the snapshot; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+R1-R--04821-nly-that-restore-is-removed-composer-experimental-a2ui-1-0
+   : an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed
+   status: none in the snapshot; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+overy-ux-R1-R--9846a-nly-that-restore-is-removed-composer-experimental
+   : an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed
+   status: none in the snapshot; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]
+R1-R--9846a-nly-that-restore-is-removed-composer-experimental-a2ui-1-0
+   : an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed
+   status: none in the snapshot; alerts with text: none (empty route announcers: 1); recovery buttons: [('Finish restoring “Pilot copy”', ''), ('Remove what was copied from “Pilot copy”', '')]

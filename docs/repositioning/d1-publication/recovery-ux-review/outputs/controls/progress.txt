@@ -1,0 +1,35 @@
+== spec-m1-finish-rethrows: 18:12:33 UTC
+   exit 1;  16 failed; 12 passed (5.1m);
+== spec-m10-e6-original-order: 18:17:38 UTC
+   exit 0;  28 passed (42.4s);
+== spec-m11-sweep-without-list: 18:18:21 UTC
+   exit 1;  4 failed; 24 passed (58.5s);
+== spec-m12-finish-catch-retries: 18:19:20 UTC
+   exit 0;  28 passed (42.1s);
+== spec-m2-remove-rethrows: 18:20:02 UTC
+   exit 1;  4 failed; 24 passed (1.8m);
+== spec-m3-sentences-swapped: 18:21:51 UTC
+   exit 1;  20 failed; 8 passed (6.1m);
+== spec-m4-focus-restore-a-copy: 18:27:59 UTC
+   exit 1;  15 failed; 13 passed (1.6m);
+== spec-m5-no-clear-at-finish: 18:29:34 UTC
+   exit 1;  12 failed; 16 passed (3.8m);
+== spec-m6-no-clear-at-remove: 18:33:25 UTC
+   exit 1;  4 failed; 24 passed (1.8m);
+== spec-m7-remove-catch-deletes: 18:35:11 UTC
+   exit 1;  4 failed; 24 passed (59.1s);
+== spec-m8-finish-catch-deletes: 18:36:11 UTC
+   exit 1;  16 failed; 12 passed (1.7m);
+== spec-m9-sweep-uncaught: 18:37:54 UTC
+   exit 1;  8 failed; 20 passed (1.1m);
+done 18:38:59 UTC
+== spec-m0-unchanged: 18:47:44 UTC
+   exit 0;  28 passed (40.2s);
+done 18:48:25 UTC
+== p5-at-m10-e6-original-order (100 presses each way): 18:48:25 UTC
+   exit 0;  4 passed (5.8m);
+== spec-x5-at-m10-e6-original-order: 18:54:11 UTC
+   exit 0;  140 passed (3.3m);
+== probe-m12-finish-catch-retries: 19:09:06 UTC
+   exit 0;  68 passed (2.8m);
+done 19:11:56 UTC

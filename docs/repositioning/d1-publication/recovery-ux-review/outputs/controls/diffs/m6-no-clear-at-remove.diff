@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296..0816495 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -235,7 +235,6 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     } else {
+       const d = depsNow();
+       if (!d) return;
+-      setFailure(null);
+       setRestoring(true);
+       try {
+         let o: Awaited<ReturnType<typeof removeCopied>>;

@@ -1,0 +1,68 @@
+The candidate's spec (composer-recovery-ux.spec.ts as at the head, 28 tests in both A2UI projects) against each mutant artifact.
+What each mutant is: mutant-builds.txt and diffs/. Which tests failed, in which project, at which line of the spec, with the first line of the error.
+
+m1-finish-rethrows: 28 tests; expected 12, unexpected 16, flaky 0, skipped 0; stats 12/16/0/0 in 303s
+   unexpected F1 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F1 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F2 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F2 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F3 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F4 astryx      [0.9.1, 1.0] at spec line 192: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F4 shadcn      [0.9.1, 1.0] at spec line 192: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+m2-remove-rethrows: 28 tests; expected 24, unexpected 4, flaky 0, skipped 0; stats 24/4/0/0 in 108s
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+m3-sentences-swapped: 28 tests; expected 8, unexpected 20, flaky 0, skipped 0; stats 8/20/0/0 in 367s
+   unexpected F1 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected F1 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected F2 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected F2 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected F3 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected F4 astryx      [0.9.1, 1.0] at spec line 192: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected F4 shadcn      [0.9.1, 1.0] at spec line 192: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('import-error')
+m4-focus-restore-a-copy: 28 tests; expected 13, unexpected 15, flaky 0, skipped 0; stats 13/15/0/0 in 94s
+   unexpected F1 astryx      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-finish-<id>')
+   unexpected F1 shadcn      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-finish-<id>')
+   unexpected F2 astryx      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-finish-<id>')
+   unexpected F2 shadcn      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-finish-<id>')
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-finish-<id>')
+   unexpected F3 shadcn      [0.9.1] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-finish-<id>')
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-remove-<id>')
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-remove-<id>')
+m5-no-clear-at-finish: 28 tests; expected 16, unexpected 12, flaky 0, skipped 0; stats 16/12/0/0 in 230s
+   unexpected F1 astryx      [0.9.1, 1.0] at spec line 145: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+   unexpected F1 shadcn      [0.9.1, 1.0] at spec line 145: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+   unexpected F2 astryx      [0.9.1, 1.0] at spec line 145: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+   unexpected F2 shadcn      [0.9.1, 1.0] at spec line 145: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 145: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+   unexpected F3 shadcn      [0.9.1, 1.0] at spec line 145: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+m6-no-clear-at-remove: 28 tests; expected 24, unexpected 4, flaky 0, skipped 0; stats 24/4/0/0 in 106s
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 239: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 239: Error: expect(received).toBe(expected) // Object.is equality | Expected: true
+m7-remove-catch-deletes: 28 tests; expected 24, unexpected 4, flaky 0, skipped 0; stats 24/4/0/0 in 59s
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+m8-finish-catch-deletes: 28 tests; expected 12, unexpected 16, flaky 0, skipped 0; stats 12/16/0/0 in 103s
+   unexpected F1 astryx      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+   unexpected F1 shadcn      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+   unexpected F2 astryx      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+   unexpected F2 shadcn      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+   unexpected F3 shadcn      [0.9.1, 1.0] at spec line 105: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('restore-row-did-not-finish')
+   unexpected F4 astryx      [0.9.1, 1.0] at spec line 197: Error: expect(locator).toHaveCount(expected) failed | Locator:  getByTestId('restore-rows')
+   unexpected F4 shadcn      [0.9.1, 1.0] at spec line 197: Error: expect(locator).toHaveCount(expected) failed | Locator:  getByTestId('restore-rows')
+m9-sweep-uncaught: 28 tests; expected 20, unexpected 8, flaky 0, skipped 0; stats 20/8/0/0 in 64s
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 139: Error: the exception is handled 
+   unexpected F3 shadcn      [0.9.1, 1.0] at spec line 139: Error: the exception is handled 
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-remove-<id>')
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 108: Error: expect(locator).toBeFocused() failed | Locator:  getByTestId('restore-remove-<id>')
+m10-e6-original-order: 28 tests; expected 28, unexpected 0, flaky 0, skipped 0; stats 28/0/0/0 in 42s
+m11-sweep-without-list: 28 tests; expected 24, unexpected 4, flaky 0, skipped 0; stats 24/4/0/0 in 59s
+   unexpected F4 astryx      [0.9.1, 1.0] at spec line 196: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('project-<id>')
+   unexpected F4 shadcn      [0.9.1, 1.0] at spec line 196: Error: expect(locator).toBeVisible() failed | Locator: getByTestId('project-<id>')
+m12-finish-catch-retries: 28 tests; expected 28, unexpected 0, flaky 0, skipped 0; stats 28/0/0/0 in 42s
+m0-unchanged: 28 tests; 28 passed (40.2s), from the list reporter of spec-m0-unchanged.txt (this run wrote no JSON report). No diff: the head as it is, built as the mutants were.

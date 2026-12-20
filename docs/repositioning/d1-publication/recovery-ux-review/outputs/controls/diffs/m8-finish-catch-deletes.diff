@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296..e34607d 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -214,6 +214,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         // R-1 (RECOVERY-UX.md), as F-3: Finish restoring stopped on something no outcome names. Nothing is removed here and
+         // no recovery action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3). The
+         // designer is told, and focus goes to the row's Finish restoring, to press again, or to Restore a copy.
++        for (const k of Object.keys(window.localStorage)) if (k.includes(a.id)) window.localStorage.removeItem(k);
+         await unexpected(RESTORE.unexpectedFinish(a.name), `restore-finish-${a.id}`);
+         return;
+       }

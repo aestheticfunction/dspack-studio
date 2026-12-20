@@ -1,0 +1,470 @@
+
+Running 28 tests using 2 workers
+
+  ✘   2 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.3s)
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.2s)
+  ✘   3 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.2s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.4s)
+  ✘   5 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.2s)
+  ✘   7 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.6s)
+  ✘   6 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.3s)
+  ✘   8 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.4s)
+  ✘   9 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.5s)
+  ✘  10 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.4s)
+  ✓  12 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (2.2s)
+  ✓  13 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (2.5s)
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (7.3s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (2.9s)
+  ✘  14 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (7.3s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (2.1s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (2.5s)
+  ✘  17 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (7.5s)
+  ✘  19 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (7.0s)
+  ✓  20 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 astryx: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (2.2s)
+  ✓  21 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 astryx: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.2s)
+  ✓  23 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 shadcn: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (2.7s)
+  ✓  24 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 shadcn: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.5s)
+  ✘  22 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (7.7s)
+  ✓  25 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 astryx: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (2.6s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 astryx: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.4s)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 shadcn: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (2.6s)
+  ✓  28 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 shadcn: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.4s)
+
+
+  1) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-86d7b3e3-7570-43c9-a2d0-eae8b7b7cc2f')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-86d7b3e3-7570-43c9-a2d0-eae8b7b7cc2f')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-86d7b3e3-7570-43c9-a2d0-eae8b7b7cc2f">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-55ec6-new-again-without-it-listed-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-cec37a33-f4cc-48d6-8c94-06fabd53d983')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-cec37a33-f4cc-48d6-8c94-06fabd53d983')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-cec37a33-f4cc-48d6-8c94-06fabd53d983">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-a1cb7-new-again-without-it-listed-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-5b1e8abc-aa92-44c7-946f-17fffebb2281')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-5b1e8abc-aa92-44c7-946f-17fffebb2281')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-5b1e8abc-aa92-44c7-946f-17fffebb2281">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:146:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-a51a5-new-again-without-it-listed-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-1568c6ae-0e25-447b-aef0-13ff31937e3e')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-1568c6ae-0e25-447b-aef0-13ff31937e3e')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-1568c6ae-0e25-447b-aef0-13ff31937e3e">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-5d8e1-new-again-without-it-listed-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-a578302a-c2a1-475b-b9a1-d9deb84d7a8a')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-a578302a-c2a1-475b-b9a1-d9deb84d7a8a')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-a578302a-c2a1-475b-b9a1-d9deb84d7a8a">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-207eb-new-again-without-it-listed-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-001a0614-382c-425b-9cc7-0a210bfe7819')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-001a0614-382c-425b-9cc7-0a210bfe7819')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-001a0614-382c-425b-9cc7-0a210bfe7819">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-06752-new-again-without-it-listed-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-remove-df89c7fa-d2a6-4ec9-9296-0688a9549434')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-remove-df89c7fa-d2a6-4ec9-9296-0688a9549434')
+        14 × locator resolved to <button class="sh-btn" aria-label="Remove what was copied from “Pilot copy”" data-testid="restore-remove-df89c7fa-d2a6-4ec9-9296-0688a9549434">Remove what was copied</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:7
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-R1-R--9846a-nly-that-restore-is-removed-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-remove-c5ac930d-21a0-4a8e-b5bb-bd1ba394b43f')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-remove-c5ac930d-21a0-4a8e-b5bb-bd1ba394b43f')
+        14 × locator resolved to <button class="sh-btn" aria-label="Remove what was copied from “Pilot copy”" data-testid="restore-remove-c5ac930d-21a0-4a8e-b5bb-bd1ba394b43f">Remove what was copied</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:7
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-R1-R--04821-nly-that-restore-is-removed-composer-experimental/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-a26f50a5-a305-4fdd-bece-704cf648b758')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-a26f50a5-a305-4fdd-bece-704cf648b758')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-a26f50a5-a305-4fdd-bece-704cf648b758">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-55ec6-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-1578424c-6bd1-4934-9438-f6036eee2fc3')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-1578424c-6bd1-4934-9438-f6036eee2fc3')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-1578424c-6bd1-4934-9438-f6036eee2fc3">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-a1cb7-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-4ac9633c-ea8c-4e0a-b8d0-916048b61ed9')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-4ac9633c-ea8c-4e0a-b8d0-916048b61ed9')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-4ac9633c-ea8c-4e0a-b8d0-916048b61ed9">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-a51a5-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-d26ff445-d9d4-4799-8bf5-154864537c99')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-d26ff445-d9d4-4799-8bf5-154864537c99')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-d26ff445-d9d4-4799-8bf5-154864537c99">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-5d8e1-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-finish-a14a2ffb-ea75-44bb-9de3-41f1c27cbf80')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-finish-a14a2ffb-ea75-44bb-9de3-41f1c27cbf80')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" aria-label="Finish restoring “Pilot copy”" data-testid="restore-finish-a14a2ffb-ea75-44bb-9de3-41f1c27cbf80">Finish restoring</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:9
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-F1-to-207eb-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-remove-df798923-e8cf-4d30-ac69-3ea9fdb41030')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-remove-df798923-e8cf-4d30-ac69-3ea9fdb41030')
+        14 × locator resolved to <button class="sh-btn" aria-label="Remove what was copied from “Pilot copy”" data-testid="restore-remove-df798923-e8cf-4d30-ac69-3ea9fdb41030">Remove what was copied</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:7
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-R1-R--9846a-nly-that-restore-is-removed-composer-experimental-a2ui-1-0/error-context.md
+
+  15) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('restore-remove-742a9b19-6802-46c8-a19a-198a78794ec5')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('restore-remove-742a9b19-6802-46c8-a19a-198a78794ec5')
+        14 × locator resolved to <button class="sh-btn" aria-label="Remove what was copied from “Pilot copy”" data-testid="restore-remove-742a9b19-6802-46c8-a19a-198a78794ec5">Remove what was copied</button>
+           - unexpected value "inactive"
+
+
+      106 |   await expect(page.getByTestId(`restore-finish-${id}`)).toBeEnabled();
+      107 |   await expect(page.getByTestId(`restore-remove-${id}`)).toBeEnabled();
+    > 108 |   await expect(page.getByTestId(focused)).toBeFocused();
+          |                                           ^
+      109 |   await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      110 |   await expect(page.getByTestId("restore-remove-dialog")).toHaveCount(0);
+      111 | }
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:108:43)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:7
+
+    Error Context: ../pw/mut/results-spec-m4-focus-restore-a-copy/composer-recovery-ux-R1-R--04821-nly-that-restore-is-removed-composer-experimental-a2ui-1-0/error-context.md
+
+  15 failed
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+  13 passed (1.6m)

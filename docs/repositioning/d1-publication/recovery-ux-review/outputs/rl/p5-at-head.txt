@@ -1,0 +1,12 @@
+
+Running 4 tests using 2 workers
+
+  ✓  2 [composer-experimental] › e2e/zz-review-recovery-ux.spec.ts:651:5 › P5: where focus is after Finish restoring (recorded, not asserted) › P5 astryx the existing one-frame move after a returned refusal, against the corrected two-frame move (2.8m)
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/zz-review-recovery-ux.spec.ts:651:5 › P5: where focus is after Finish restoring (recorded, not asserted) › P5 astryx the existing one-frame move after a returned refusal, against the corrected two-frame move (2.8m)
+  ✓  3 [composer-experimental] › e2e/zz-review-recovery-ux.spec.ts:651:5 › P5: where focus is after Finish restoring (recorded, not asserted) › P5 shadcn the existing one-frame move after a returned refusal, against the corrected two-frame move (2.9m)
+  ✓  4 [composer-experimental-a2ui-1.0] › e2e/zz-review-recovery-ux.spec.ts:651:5 › P5: where focus is after Finish restoring (recorded, not asserted) › P5 shadcn the existing one-frame move after a returned refusal, against the corrected two-frame move (2.9m)
+
+  Slow test file: [composer-experimental-a2ui-1.0] › e2e/zz-review-recovery-ux.spec.ts (5.7m)
+  Slow test file: [composer-experimental] › e2e/zz-review-recovery-ux.spec.ts (5.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 passed (5.8m)
