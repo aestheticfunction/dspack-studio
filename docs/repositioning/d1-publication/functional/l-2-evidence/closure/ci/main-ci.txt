@@ -1,0 +1,51 @@
+# L-2 closure: main CI run 50604274911 on the merge 0f6dd7b, both attempts, read from the job logs
+
+## Attempt 1 (2026-12-20T08:53:23Z to 09:38:57Z): FAILURE
+test                      failure at step 20, the experimental browser suite: 1 failed, 5 skipped, 1,088 passed of 1,094.
+                          The failure is RO-2: e2e/composer-v6d.spec.ts:102, "13 and 26: Ask again keeps keyboard focus
+                          while it asks, and says so", in the A2UI 0.9.1 project; line 131, Expected "Checking… (unavailable)",
+                          Received ["Ask again"]; line 129 (focus) passed. Steps 21-24 skipped by the failure: the local-only
+                          export, the local-only isolation check, the local demonstration's suite, the real local agent.
+                          Every step before 20 passed (units Composer 2,384; typecheck; S3 interop 190/190 and 4/4; web 109
+                          + 4 skipped; smoke 131; agent mode 90; check-default-artifact 30 clean of 135; strip 1.09,
+                          Overview 1.66). No failure artifact was uploaded ("No files were found with the provided path:
+                          playwright-report/"; 0 artifacts).
+protocol-p0               success: "baseline unchanged"; spec-runner conformance pass 66 / fail 33, diagnostic 14 / 32;
+                          python-a2ui-core pass 35 / fail 17 / n/a 8 (the recorded upstream rows); S3 validators:
+                          s3-mcp controls ok (5), n/a 1, pass 146; s3-a2ui controls ok (10), pass 166; s3-agui controls ok (5), pass 128
+production-hosted-ai-off  success: ran on main, 20 rounds from 08:53:58Z to 09:03:30Z, spanning the deployment at 08:55:53Z;
+                          every round /api/models ["scripted"] and /api/propose refused before any provider call
+Workers Builds            success: build 74578d0c, version 40cab3b9
+Raw logs and readings: ../../main-ci-failure/ci/ (committed in 04d9d3c, unchanged)
+
+## Attempt 2 (test job alone, rerun once with the owner's authorization; requested 10:07:28Z; 10:07:37Z to 11:01:19Z): SUCCESS
+Scope (rerun-request.txt, jobs-both-attempts.tsv): POST .../rerun-failed-jobs; only test ran again, under a new job id
+(156168322982) and a new start time. protocol-p0 and production-hosted-ai-off appear under attempt 2 with attempt 1's
+conclusions and attempt 1's start and completion times: copied, not run again. Workers Builds was not run again (its
+check run still starts 08:53:30Z) and no deployment was made.
+Every step 1-24 success; step 25 "Upload Playwright report on failure" skipped (nothing failed).
+  attempt2-test-steps.tsv; raw log run-50604274911-attempt2-test.txt
+Unit tests (pnpm -r test):
+  Composer 2,384 passed; composer-core 1,104; authority 421 passed, 3 skipped; block-bench 305; shadcn-renderers 107;
+  agent 66; shadcn-form-renderers 37; composer-runner 35; replay 25; a2ui-ingest 24; worker-runtime 19;
+  wireframe-renderers 11; agui-bridge 10; web 6; scenarios 5; a2ui-versions 2; contracts 2
+Typecheck                 pnpm -r typecheck: 18 packages Done, no "error TS"
+Prepared gates            "prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock"
+S3 interop                "independent agent: 2 A2UI versions, 8 journeys, 190/190 checks passed"; s3-interop.test.ts 4 of 4
+Browser suites            web 109 passed, 4 skipped; composer smoke and product 131; agent mode 90; experimental 1,089
+                          passed, 5 skipped (both A2UI versions; RO-2's test among the passes; L-2's specs and A5's restored
+                          L13 among them); local-only 69; against the real local agent 10.
+                          No failed, flaky, retried or did-not-run line.
+Default artifact          "check-default-artifact: 30 files clean of 135 markers"
+Isolation                 "check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none"
+Performance               "ratio":{"strip":1.0042,"overview":1.6908}; counts exactly as recorded (mounted 6/12/6/20; stage
+                          elements 531/831/598/1,368); medians 12 steps 47.8 / 284.15 ms, 20 steps 48.0 / 480.45 ms.
+                          Strip 1.00, below its 1.35 limit; Overview 1.69, below its 2.1 limit and inside the 1.40-1.70
+                          watch range.
+
+## Combined
+Every required check has a passing result on the merge commit 0f6dd7b: the unit suites, typecheck, prepared gates,
+interop, every browser suite, the artifact and isolation checks and performance from attempt 2; protocol-p0,
+production-hosted-ai-off and Workers Builds from their single execution in attempt 1. Attempt 1 did not pass: its test
+job failed on RO-2 and its last four steps never ran. Nothing was changed between the attempts: same commit, same
+workflow, no code, test, timeout or threshold changed.

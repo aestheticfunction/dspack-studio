@@ -613,3 +613,34 @@ checksums, tree equal to `04505a9`'s). Sections 1 to 18 stand as written; no acc
 
 The candidate stops at the **targeted independent acceptance checkpoint**. What was done is in [L-2.md](L-2.md),
 section 20.
+
+## 20. L-2 accepted and closed
+
+The product owner accepted the targeted independent review of the corrections
+([../l-2-corrections-review/REVIEW.md](../l-2-corrections-review/REVIEW.md), `90d25b0`, ACCEPT), **including the AC-8
+qualification**, and authorized:
+- the merge of pull request 197 at its exact accepted head `d702f800fd24c0fb5f10a6f4bd5680b2a0931e27`, following the
+  established merge and closure procedure;
+- its verification on `main` and in production;
+- L-2's documentation-only closure.
+
+L-2 merged as `0f6dd7b`. Main CI's first attempt failed: one experimental browser test, RO-2. The evidence was
+preserved and closure stopped (`04d9d3c`). The owner then authorized **one rerun of the failed `test` job** against
+the unchanged merge commit, with formal closure if it passed. Attempt 2, the failed job alone, passed every step.
+Production serves the merge, with the default artifact unchanged in content and L-2 absent. L-2 is closed
+([L-2.md](L-2.md), section 21). Sections 18 and 19 stand as written: no accepted decision is rewritten, and the
+accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| L-2 | Implemented and accepted as corrected: in-flight reference authorization and resolution (`authorizeReference`, `resolve`), L2-RD-1 to RD-7, with F-1 and F-2 (section 19). **The required pre-Pilot authorization-safety obligation L-2 is satisfied**, within RL-1 to RL-5 |
+| **The AC-8 qualification** | **Accepted.** A5's lifecycle spec is changed (L13's hold and the helper L13 and L14 share), with every assertion kept; each test still fails for the defect it was accepted to catch, at both A2UI versions. AC-8 is met in substance, not as written |
+| **RO-1** | The inspector failure (`composer-authority.spec.ts:131`): recorded as a **distinct, unresolved pre-Pilot reliability observation**. Cause not established; not attributed |
+| **RO-2** | V6d's keyboard-focus test (`composer-v6d.spec.ts:102`): retained as an **unresolved, recurring pre-Pilot reliability and accessibility issue requiring targeted investigation**. Four recorded instances, the fourth in main CI's first attempt on the merge, the first in CI. Cause not established; the investigation is separately authorized |
+| **RO-3** | The withdrawal-test ordering observation (`withdrawal.test.ts`, the final review's 6.4): recorded as a **distinct, unresolved pre-Pilot reliability observation**. The test expects an order the code does not promise; the property it names held every time; no product defect shown; not L-2's |
+| The reliability checkpoint | **RO-1, RO-2 and RO-3 are recorded separately from it** and are not among its items. The pre-Pilot A reliability checkpoint stays recorded, not authorized, with its **six** items unchanged |
+| **Performance excursions** | Overview **1.714** at `e588bf1` and **1.733** at `d702f80`, above the 1.40 to 1.70 watch range and below the 2.1 limit, not reported before: **recorded**. Nothing recalibrated |
+| **The mutation-script concern** | From the automatic post-merge review: L-2's two mutation scripts would count a mutant whose test runner never started as caught. **Recorded for the pre-Pilot reliability assessment.** No recorded mutation result was affected; the scripts are unchanged |
+| Optional findings | The final review's **O-1** (the narrower mutants V-19 and V-22, the optional mutation-coverage improvements): **deferred**. O-2 to O-5 recorded as it wrote them; not authorized, not implemented |
+| Carried | RL-1 to RL-5; L-1 and L-3 to L-8; the pre-Pilot recovery UX obligation; I4; the typed-input assessment; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; U-1 and A6.3b's O-1 to O-7 deferred; every limitation of sections 12.2 and 14; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
+| Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next increment**, which requires its own authorization |
