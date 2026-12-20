@@ -1,0 +1,10 @@
+# revision/regression/v6d/repeat.sh, run after the complete experimental suite at the revision (characterization only; the suite's result stands)
+out-experimental = revised-experimental-new
+repeat-20-at-revision:
+  20 passed (41.5s)
+exit 0
+out-experimental = head-experimental
+repeat-20-at-reviewed-head:
+  20 passed (42.3s)
+exit 0
+out-experimental = kept-out-experimental

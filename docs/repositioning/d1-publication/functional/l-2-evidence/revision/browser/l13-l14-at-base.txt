@@ -1,0 +1,10 @@
+# Restored L13 and unchanged L14, both A2UI versions, against the base's experimental artifact (59ccf00, isolation/build-both.sh's base-experimental); the head's artifact put back unchanged afterwards
+
+
+Running 4 tests using 2 workers
+
+[1/4] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[2/4] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[3/4] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:449:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+[4/4] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:449:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+  4 passed (37.9s)

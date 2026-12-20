@@ -1,0 +1,16 @@
+# The restored L13, 5 times in each A2UI project (--repeat-each 5), against the head's experimental artifact
+
+
+Running 10 tests using 2 workers
+
+[1/10] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[2/10] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[3/10] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[4/10] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[5/10] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[6/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[7/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[8/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[9/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[10/10] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+  10 passed (1.6m)

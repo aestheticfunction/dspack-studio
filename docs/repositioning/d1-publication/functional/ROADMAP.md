@@ -1062,6 +1062,21 @@ Record: [A6.3b.md](A6.3b.md), section 23; [A6-DECISIONS.md](A6-DECISIONS.md), se
 | Status | **Draft pull request; stopped at the independent acceptance checkpoint.** Not self-accepted, merged, deployed or activated; nothing else begun |
 | Carried, unchanged | RL-1 to RL-5; L-1 and L-3 to L-8; R-1; U-1 deferred; O-1 to O-7; the reliability checkpoint's six items; I4; the typed-input assessment; A8 (R28 and N29 not executed); the strip limit 1.35 and the Overview limit 2.1 with its 1.40 to 1.70 watch |
 
+### 7.45 L-2's independent review, the owner's authorization, and the targeted corrections F-1 and F-2
+
+| | Decision or result |
+|---|---|
+| The review | **TARGETED REVISIONS REQUIRED** (`04505a9`, preserved unedited: 67 files, 66 of 66 checksums). The correction satisfies the L-2 obligation, and no change to `discovery.ts` was asked for. F-1: A5's adapted L13 no longer caught the loss of N1's refusal-branch guard, and the record's reason for that was contradicted by measurement. F-2: three of the plan's decisions (V-07, V-09, V-18) were pinned by no test. F-3: the inspector failure is not L-2's |
+| The owner's decision | The review accepted; **targeted test and documentation corrections for F-1 and F-2 only**, on pull request 197 at `e588bf1`. The inspector failure recorded as a distinct, unresolved pre-Pilot reliability observation, not attributed. No production change, no change of authority semantics, scope or performance thresholds ([A6-DECISIONS.md](A6-DECISIONS.md), section 19) |
+| F-1 | L13 restored, test only. It holds the simulation's evaluation's discovery, identified by stack in the build under test, while its authorization runs to its confirming read. Its assertions are A5's. It fails at both A2UI versions with the refusal-branch guard removed, at the head and at the base; it passes at both. L14 unchanged; it still fails with the failure-branch guard removed. The record corrected by addition ([L-2.md](L-2.md), sections 20.5 to 20.7) |
+| F-2 | Unit tests G1, R6 and R7 at Astryx and shadcn/ui, A2UI 0.9.1 and 1.0: each fails under its mutant (V-07, V-09, V-18) and passes at the head, each with a positive control. Of the review's 29 mutants, every one caught before is still caught. The revised file fails 60 of 84 at `59ccf00`'s code and passes 84 of 84 at the head (section 20.7) |
+| RO-1 | The inspector failure: seen twice (10 and 19 December), never reproduced, cause not established, not attributed. Recorded separately from L-2 and from the reliability checkpoint's six items; its investigation, and whether it joins that checkpoint, are separately authorized (section 20.8) |
+| Regression and isolation | `pnpm test` (Composer 2,384), typecheck, A5's lifecycle spec 28 of 28. The complete experimental suite at the revision: 1,088 passed, 5 skipped, 1 failed. The failure is V6d's transient "Checking…" sample at A2UI 0.9.1, its third recorded instance after A4's and A6.3b's; this round changes no application code, and the test passed 20 of 20 alone at the revision and at the reviewed head. The default artifact unchanged but for per-build values; the discovery chunk byte-identical in the experimental and local-only artifacts; the deploy guards pass (sections 20.9 and 20.10) |
+| Departures | The round's plan was not committed before its tests (E-8); L13 holds discovery rather than the review's suggested point (E-9); two tooling corrections (E-10, E-11) (section 20.11) |
+| Exact-head CI | In the pull request's description (section 20.13) |
+| Status | **Draft pull request; stopped at the targeted independent acceptance checkpoint.** Not self-accepted, merged, deployed or activated; nothing else begun |
+| Carried, unchanged | RL-1 to RL-5; AC-8 not met as written in one respect (A5's spec changed, its assertions kept and its coverage equivalent); **RO-1**; L-1 and L-3 to L-8; R-1; U-1 deferred; O-1 to O-7; the reliability checkpoint's six items; I4; the typed-input assessment; A8 (R28 and N29 not executed); the strip limit 1.35 and the Overview limit 2.1 with its 1.40 to 1.70 watch |
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

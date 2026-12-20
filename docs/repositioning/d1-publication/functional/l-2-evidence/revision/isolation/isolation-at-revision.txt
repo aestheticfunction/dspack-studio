@@ -1,0 +1,122 @@
+# revision/isolation/isolation-revised-head.sh at the revision (working tree on 30c054be49cfc4b677e3f93a1a3e1a7c33803f06, the two changed test files uncommitted): default, experimental and local-only artifacts rebuilt and compared with the reviewed head's (isolation/build-both.sh's head-*, built from 3edf4ea's code, which e588bf1 shares)
+
+revised head 30c054be49cfc4b677e3f93a1a3e1a7c33803f06; working tree changes outside docs/: 2
+== default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+== experimental
+ ✓ Compiled successfully in 22.0s
+== local-only
+ ✓ Compiled successfully in 18.0s
+== check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+== compare default: reviewed head (3edf4ea's code) vs revised head
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']; candidate ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+differences not explained by these per-build values: 0
+only in base: _next/static/kLSLejTzB8NJs_vH49zMx/_buildManifest.js (505 bytes); L-2 sentence 0
+only in base: _next/static/kLSLejTzB8NJs_vH49zMx/_ssgManifest.js (80 bytes); L-2 sentence 0
+only in head: _next/static/1dZNZlzZ4cYmx2caqzb9O/_buildManifest.js (505 bytes); L-2 sentence 0
+only in head: _next/static/1dZNZlzZ4cYmx2caqzb9O/_ssgManifest.js (80 bytes); L-2 sentence 0
+base: 30 files; files carrying L-2's sentence: 0 {}
+head: 30 files; files carrying L-2's sentence: 0 {}
+== compare experimental: reviewed head (3edf4ea's code) vs revised head
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-1ffdbd73b9d918bf.js']; candidate ['_next/static/chunks/webpack-e7fb9671258b364b.js']
+differences not explained by these per-build values: 1
+only in base: _next/static/Y2Cbejo9XSVg_gvzlyWLI/_buildManifest.js (505 bytes); L-2 sentence 0
+only in base: _next/static/Y2Cbejo9XSVg_gvzlyWLI/_ssgManifest.js (80 bytes); L-2 sentence 0
+only in head: _next/static/ec4Q3mT-YFJllOv8tpI8n/_buildManifest.js (505 bytes); L-2 sentence 0
+only in head: _next/static/ec4Q3mT-YFJllOv8tpI8n/_ssgManifest.js (80 bytes); L-2 sentence 0
+base: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/337.e52c8174b0b9a10d.js': 1}
+head: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/337.e52c8174b0b9a10d.js': 1}
+== compare local: reviewed head (3edf4ea's code) vs revised head
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-f25838f552d29f57.js']; candidate ['_next/static/chunks/webpack-85d4e6739f4baa1e.js']
+differences not explained by these per-build values: 1
+only in base: _next/static/lsn7ChBVtv4uqETrYLhhn/_buildManifest.js (505 bytes); L-2 sentence 0
+only in base: _next/static/lsn7ChBVtv4uqETrYLhhn/_ssgManifest.js (80 bytes); L-2 sentence 0
+only in head: _next/static/jq23-M7YXmyHbEC8dwRiR/_buildManifest.js (505 bytes); L-2 sentence 0
+only in head: _next/static/jq23-M7YXmyHbEC8dwRiR/_ssgManifest.js (80 bytes); L-2 sentence 0
+base: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/972.6a0f8854680e06c2.js': 1}
+head: 58 files; files carrying L-2's sentence: 1 {'_next/static/chunks/972.6a0f8854680e06c2.js': 1}
+head's experimental artifact put back: 9ef4562d2fbc3f93 (was 9ef4562d2fbc3f93)
+
+# compare-artifacts.py, the experimental and local-only pairs, whole
+[experimental]
+main: 58 files, build id Y2Cbejo9XSVg_gvzlyWLI
+candidate: 58 files, build id ec4Q3mT-YFJllOv8tpI8n
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: True
+  renamed: _next/static/chunks/373.3c823893f60ddd13.js -> _next/static/chunks/373.2548759d864c2559.js
+  renamed: _next/static/chunks/822.d9781b939bff79da.js -> _next/static/chunks/822.c9e359f9af9e6d35.js
+  renamed: _next/static/chunks/webpack-1ffdbd73b9d918bf.js -> _next/static/chunks/webpack-e7fb9671258b364b.js
+byte-identical: 52; differing: 6
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-1ffdbd73b9d918bf.js']; candidate ['_next/static/chunks/webpack-e7fb9671258b364b.js']
+differences not explained by these per-build values: 1
+[local]
+main: 58 files, build id lsn7ChBVtv4uqETrYLhhn
+candidate: 58 files, build id jq23-M7YXmyHbEC8dwRiR
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: True
+  renamed: _next/static/chunks/373.f1dc6467067df57f.js -> _next/static/chunks/373.0d46d4b2b5b4bb7f.js
+  renamed: _next/static/chunks/822.e667153994789219.js -> _next/static/chunks/822.e22b00c75910f363.js
+  renamed: _next/static/chunks/webpack-f25838f552d29f57.js -> _next/static/chunks/webpack-85d4e6739f4baa1e.js
+byte-identical: 52; differing: 6
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-f25838f552d29f57.js']; candidate ['_next/static/chunks/webpack-85d4e6739f4baa1e.js']
+differences not explained by these per-build values: 1
+
+# revision/isolation/runtime-alpha.mjs (Next's compiled terser at node_modules/.pnpm/next@15.3.2_@playwright+test@1.61.1_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/next/dist/compiled/terser): the webpack runtimes
+== head-experimental vs revised-experimental-new
+a: webpack-1ffdbd73b9d918bf.js (5481 bytes); b: webpack-e7fb9671258b364b.js (5481 bytes)
+equal as served: false
+equal once content hashes are placeholders and locals are renamed by one mangler: true
+== head-local vs revised-local-new
+a: webpack-f25838f552d29f57.js (5481 bytes); b: webpack-85d4e6739f4baa1e.js (5481 bytes)
+equal as served: false
+equal once content hashes are placeholders and locals are renamed by one mangler: true
+== base-experimental vs head-experimental
+a: webpack-7f65f2d37f5e44d2.js (5481 bytes); b: webpack-1ffdbd73b9d918bf.js (5481 bytes)
+equal as served: false
+equal once content hashes are placeholders and locals are renamed by one mangler: true
+== base-local vs head-local
+a: webpack-9f036e4d802363e5.js (5481 bytes); b: webpack-f25838f552d29f57.js (5481 bytes)
+equal as served: false
+equal once content hashes are placeholders and locals are renamed by one mangler: true
+== head-experimental vs head-local
+a: webpack-1ffdbd73b9d918bf.js (5481 bytes); b: webpack-f25838f552d29f57.js (5481 bytes)
+equal as served: false
+equal once content hashes are placeholders and locals are renamed by one mangler: false
+  first difference at 1489: …271:"<hash>",272:"<hash>",305:"<hash>",337:"<hash>",373:"<hash>",441:"<hash>",46… / …271:"<hash>",272:"<hash>",305:"<hash>",373:"<hash>",441:"<hash>",468:"<hash>",54…
+== negative control: the revised experimental runtime with one constant changed (.timeout=120 -> .timeout=121, in a scratch copy): equal once renamed: false (run separately; first difference at the constant)
+
+# The discovery chunk
+337.e52c8174b0b9a10d.js
+337.e52c8174b0b9a10d.js
+972.6a0f8854680e06c2.js
+972.6a0f8854680e06c2.js
+experimental chunk 337 byte-identical
+local chunk 972 byte-identical

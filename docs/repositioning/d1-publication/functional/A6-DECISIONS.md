@@ -591,3 +591,25 @@ rewritten here.
 | Stop | A draft pull request, at the **independent acceptance checkpoint** |
 
 What the reconciliation found and what was done are in [L-2.md](L-2.md).
+
+## 19. The L-2 review and the owner's authorization: F-1 and F-2
+
+The independent review of L-2 ([REVIEW.md](../l-2-review/REVIEW.md), `04505a9876739615a2e985f9ea1217f848da4460` on
+`claude/keen-albattani-yjsl5i`, of candidate `e588bf1c87129b53222bb2e15ef09884f9b5043f`, pull request 197) returned
+**TARGETED REVISIONS REQUIRED**. It found the correction in `discovery.ts` satisfies the L-2 authorization-safety
+obligation and asked for no change to it. The product owner accepted that review and authorized **targeted test and
+documentation corrections for F-1 and F-2 only**. The review is preserved **unedited** (67 tracked files, 66 valid
+checksums, tree equal to `04505a9`'s). Sections 1 to 18 stand as written; no accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Correction baseline | Draft pull request 197 at its exact head `e588bf1c87129b53222bb2e15ef09884f9b5043f` |
+| **F-1** (A5's L13) | **Authorized.** L13's intended regression coverage restored in accordance with the review, at both A2UI versions: a browser test of N1's refusal branch that fails when that guard is removed from the head's build. L14 and every existing assertion that remains applicable preserved. The record corrected (the review's R-2) |
+| **F-2** (three plan decisions untested) | **Authorized.** Focused tests for the three decisions the review identified (L2-RD-1's order of the confirming reads, L2-RD-4's authorization after the rendering, L2-RD-7's throwing confirmation), shown to detect the corresponding regressions while preserving legitimate behaviour |
+| **F-3** (the inspector failure) | **Recorded** as a distinct, **unresolved pre-Pilot reliability observation**, outside L-2. It is not attributed to Playwright or to the application without sufficient evidence |
+| Required | Preservation verified; the L-2 record updated; the relevant regression and isolation checks repeated; exact-head CI |
+| Not authorized | Any change to production implementation, `discovery.ts` included; any change of authority semantics; any expansion of scope; any change of a performance threshold. Any merge, deployment or activation of functionality; self-acceptance. The pull request stays in draft |
+| Separately authorized, as before | The recovery UX obligation, I4, the reliability checkpoint, the typed-input assessment, A8 and activation |
+
+The candidate stops at the **targeted independent acceptance checkpoint**. What was done is in [L-2.md](L-2.md),
+section 20.

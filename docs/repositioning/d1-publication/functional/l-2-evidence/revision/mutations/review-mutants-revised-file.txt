@@ -1,0 +1,61 @@
+# tools/mutations-review.py at the revision (working tree on 30c054be49cfc4b677e3f93a1a3e1a7c33803f06, discovery.ts blob a7fb3e6b): the review's 29 mutants against the revised l2-in-flight.test.ts (84 tests)
+
+R-M1 resolve does not authorize again after host.show
+    caught: yes (32 of 84 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'R7': 4, 'S1': 4}
+R-M2 resolve authorizes again only after looking at the host's answer
+    caught: yes (4 of 84 fail) {'R5': 4}
+R-M3 no confirmation: an eligible evaluation answers ok at once
+    caught: yes (28 of 84 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4, 'G1': 4}
+R-M4 the confirmation compares the authority only
+    caught: yes (16 of 84 fail) {'A1a': 8, 'A1b': 4, 'G1': 4}
+R-M5 the confirmation compares the gate only
+    caught: yes (12 of 84 fail) {'A2': 8, 'A4': 4}
+R-M6 the authority is compared by generation, not as the whole record
+    caught: yes (4 of 84 fail) {'A4': 4}
+R-M7 the gate's state is taken after the evaluation, not before it
+    caught: yes (12 of 84 fail) {'A1a': 8, 'A1b': 4}
+R-M8 any difference refuses at once (no second evaluation)
+    caught: yes (36 of 84 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A3a': 4, 'A3b': 4, 'A3c': 4, 'G1': 4}
+R-M9 the second evaluation uses the first read, not what holds then
+    caught: yes (16 of 84 fail) {'A2': 8, 'A3a': 4, 'A3b': 4}
+R-M10 a third evaluation is allowed
+    caught: yes (4 of 84 fail) {'A4': 4}
+R-M11 a refusal is confirmed: an ineligible answer from a changed read becomes ok on the second evaluation
+    caught: yes (36 of 84 fail) {'A2': 8, 'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+V-01 the confirmation accepts either record being unchanged (&& becomes ||)
+    caught: yes (28 of 84 fail) {'A1a': 8, 'A1b': 4, 'A2': 8, 'A4': 4, 'G1': 4}
+V-02 the authority is compared by its withdrawals only (approvals and history ignored)
+    caught: yes (4 of 84 fail) {'A4': 4}
+V-03 the gate is compared by whether it is known only (its entries and conflicts ignored)
+    caught: yes (4 of 84 fail) {'A1b': 4}
+V-04 the second evaluation is not confirmed: after one difference, the next eligible evaluation answers ok
+    caught: yes (4 of 84 fail) {'A4': 4}
+V-05 a second difference answers ok instead of refusing
+    caught: yes (4 of 84 fail) {'A4': 4}
+V-06 the confirming authority read is made before the evaluation, not after it
+    caught: NO (0 of 84 fail) {}
+V-07 the gate is confirmed before the confirming authority read, not after it
+    caught: yes (4 of 84 fail) {'G1': 4}
+V-08 resolve authorizes again before host.show, not after it
+    caught: yes (28 of 84 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+V-09 resolve authorizes again while the host renders (concurrently), not after it
+    caught: yes (4 of 84 fail) {'R6': 4}
+V-10 resolve authorizes again only when the host accepted the rendering
+    caught: yes (4 of 84 fail) {'R5': 4}
+V-11 resolve authorizes again but refuses only when the host refused too
+    caught: yes (24 of 84 fail) {'R1': 8, 'R2': 8, 'R6': 4, 'S1': 4}
+V-12 resolve's refusal after rendering drops the eligibility reasons
+    caught: yes (20 of 84 fail) {'R1': 8, 'R2': 8, 'R6': 4}
+V-13 resolve's refusal after rendering is reported as the host's (code refused)
+    caught: yes (28 of 84 fail) {'R1': 8, 'R2': 8, 'R5': 4, 'R6': 4, 'S1': 4}
+V-14 resolve's refusal after rendering still returns the messages
+    caught: yes (20 of 84 fail) {'R1': 8, 'R2': 8, 'R6': 4}
+V-15 resolve authorizes another reference again (the definition's hash is not re-checked: unknown and altered pass)
+    caught: NO (0 of 84 fail) {}
+V-16 the confirmation is skipped for a version with no block entry (the gate compared only for promoted compositions)
+    caught: yes (8 of 84 fail) {'A1a': 4, 'G1': 4}
+V-17 the second evaluation keeps the first evaluation's gate state for its confirmation
+    caught: yes (8 of 84 fail) {'A3c': 4, 'G1': 4}
+V-18 an authority read that throws at the confirmation is taken as no change
+    caught: yes (4 of 84 fail) {'R7': 4}
+test file: l2-in-flight.test.ts; discovery.ts restored byte-for-byte

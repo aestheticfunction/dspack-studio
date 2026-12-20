@@ -1,0 +1,67 @@
+# Playwright output of control base-nc-n1b (revision/run-l13-controls.sh)
+
+
+Running 4 tests using 2 workers
+
+[1/4] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+[2/4] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+  1) [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+
+    Error: nothing added or removed, even for a moment
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "-sim-unavailable",
+    +   "+sim-show",
+    + ]
+
+      432 |     await gate.drain(page);
+      433 |     await page.waitForTimeout(1500);
+    > 434 |     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+          |                                                                                   ^
+      435 |     await expect(page.getByTestId("sim-unavailable")).toContainText("Its approval is withdrawn on this device.");
+      436 |     await expect(page.getByTestId("sim-step-fill")).toContainText("Nothing to fill: it is not usable now.");
+      437 |     expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:434:83
+
+    Error Context: ../../../tmp/claude-0/s/688853027030/scratchpad/pw/results-playwright-composer-experimental-config-ts/composer-a5-lifecycle-A5-c-9a748-ed-later-it-changes-nothing-composer-experimental/error-context.md
+
+
+[3/4] [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:449:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+
+    Error: nothing added or removed, even for a moment
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "-sim-unavailable",
+    +   "+sim-show",
+    + ]
+
+      432 |     await gate.drain(page);
+      433 |     await page.waitForTimeout(1500);
+    > 434 |     expect(await gate.nodes(page), "nothing added or removed, even for a moment").toEqual([]);
+          |                                                                                   ^
+      435 |     await expect(page.getByTestId("sim-unavailable")).toContainText("Its approval is withdrawn on this device.");
+      436 |     await expect(page.getByTestId("sim-step-fill")).toContainText("Nothing to fill: it is not usable now.");
+      437 |     expect((await gate.said(page)).slice(mark), "no announcement").toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:434:83
+
+    Error Context: ../../../tmp/claude-0/s/688853027030/scratchpad/pw/results-playwright-composer-experimental-config-ts/composer-a5-lifecycle-A5-c-9a748-ed-later-it-changes-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+
+[4/4] [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:449:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+  2 failed
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:407:3 › A5 corrections: the simulation's lifecycle › L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing 
+  2 passed (37.6s)
