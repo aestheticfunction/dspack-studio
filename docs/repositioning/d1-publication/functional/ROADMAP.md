@@ -1094,7 +1094,7 @@ Record: [A6.3b.md](A6.3b.md), section 23; [A6-DECISIONS.md](A6-DECISIONS.md), se
 
 Record: [L-2.md](L-2.md), section 21; [A6-DECISIONS.md](A6-DECISIONS.md), section 20; evidence [l-2-evidence/main-ci-failure/](l-2-evidence/main-ci-failure/) and [l-2-evidence/closure/](l-2-evidence/closure/).
 
-### 7.47 The pre-Pilot recovery UX correction (R-1): authorized
+### 7.47 The pre-Pilot recovery UX correction (R-1): authorized, built, at the independent acceptance checkpoint
 
 | | Decision or result |
 |---|---|
@@ -1102,6 +1102,7 @@ Record: [L-2.md](L-2.md), section 21; [A6-DECISIONS.md](A6-DECISIONS.md), sectio
 | Baseline | `main` at `0f6dd7b`; this branch fast-forwarded to L-2's closure `4e6d683`, keeping `9ba5de8`, `04d9d3c` and `4e6d683` as they are |
 | Reconciliation | The two paths, F-3's pattern, the recovery rules they must keep, RU-RD-1 to RD-7, RU-AC-1 to AC-11 and RU-RL-1 to RL-4, before any code ([RECOVERY-UX.md](RECOVERY-UX.md), sections 1 to 8). No material decision found |
 | Not authorized | A recovery redesign; a change of storage or lock semantics; the one-showing limitation (accepted, not revisited); optional wording refinements; I4, the reliability checkpoint, the catalog assessment, A7, A8 and activation, each separately authorized; a merge, deployment or activation |
+| Result | Built on `claude/determined-hypatia-sehtfo` as a draft pull request, experimental only: Finish restoring and Remove what was copied, when they throw, say so in the existing alert, stop being busy, keep everything the sweep would keep, and return focus to the row's own button for a retry. Three product files changed (`projects-home.tsx`, `words.ts`, the marker script). Failing first at `4e6d683`; 15 unit and 28 browser tests pass at both design systems and both A2UI versions; six browser and two unit negative controls, one caught only after F4 was added; the complete experimental suite 1,117 passed, 5 skipped, none failed; the default artifact unchanged in content. Departures E-1 to E-9, RU-RL-1 confirmed and RU-RL-1a newly observed ([RECOVERY-UX.md](RECOVERY-UX.md), sections 9 to 19). **Not accepted: the independent review decides** |
 
 ## 8. Unchanged boundaries
 

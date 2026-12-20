@@ -1,6 +1,6 @@
 # Recovery UX · Finish restoring and Remove what was copied, when they throw
 
-**In progress: authorized, reconciled and planned (sections 1 to 8, written before any code).** The authorization is
+**Draft, at the independent acceptance checkpoint: authorized, reconciled and planned before any code (sections 1 to 8), then built, tested and recorded (sections 9 to 19).** The authorization is
 [A6-DECISIONS.md](A6-DECISIONS.md), section 21. The obligation is the final A6.3b review's **R-1**
 ([../a6-3b-corrections-review/REVIEW.md](../a6-3b-corrections-review/REVIEW.md), sections 6 and 10), recorded by the
 owner as a **required pre-Pilot recovery UX obligation** (A6-DECISIONS section 17), separate from the pre-Pilot A
@@ -253,3 +253,108 @@ SHA-256 checked against `HEAD`'s; each record holds its diff and every result.
 
 MU-1 and MU-2 change a module the correction does not touch: they show that D1 to D5 see an exception becoming a
 cleanup, the rule the correction must keep. Not run as a control: the two-frame wait (E-6), whose failure is a race.
+
+## 13. Regression
+
+Saved in [recovery-ux-evidence/regression/](recovery-ux-evidence/regression/). Every browser run used the head's
+artifacts from `isolation/build-both.sh` (the served experimental artifact checked equal, file for file, to the one built
+at `1663f13`) and the wrapper of section 15, E-1. The code and tests at every run are those of `1663f13`; nothing outside
+`docs/` changed after it.
+
+| Run | At | Result |
+|---|---|---|
+| The Composer units, at the baseline | `4e6d683` | **2,384 of 2,384** (118 files) |
+| The repository's `pnpm test` (CI's unit step) | `1663f13` | Every package passes. Composer **2,399** (119 files: the baseline's 2,384 and the 15 new), composer-core 1,104, authority 421 and 3 skipped, block-bench 305, shadcn-renderers 107, agent 66, shadcn-form-renderers 37, composer-runner 35, replay 25, a2ui-ingest 24, worker-runtime 19, wireframe 11, agui-bridge 10, web 6, scenarios 5, contracts 2, a2ui-versions 2 |
+| `pnpm -r typecheck` | `1663f13` | passes |
+| Experimental, A2UI 0.9.1 (the first of two parts, E-1) | `1663f13` | **818 of 818**, 27.8 min |
+| Experimental, A2UI 1.0 (the second part) | `1663f13` | **299 passed, 5 skipped**, 0 failed, 12.1 min (the 5 skips are the suite's own, as at L-2) |
+| The complete experimental suite, both parts | `1663f13` | **1,117 passed, 5 skipped, 0 failed** (1,122: L-2's 1,094 and the 28 new). The 28 recovery UX tests and every A6.3b, F-3 and L-2 spec among them |
+| Local-only | `1663f13` | **69 of 69** |
+| Smoke and product | `1663f13` | **131 of 131** |
+| Agent mode | `1663f13` | **90 of 90** |
+| Against the real local agent | `1663f13` | **10 of 10** |
+
+Exact-head CI runs the unit step, the experimental suite at both A2UI versions and the other browser jobs once more
+(section 17).
+
+## 14. Isolation
+
+Saved in [recovery-ux-evidence/isolation/](recovery-ux-evidence/isolation/). `build-both.sh` built the default,
+experimental and local-only artifacts at the code head `1663f13` and at the base `4e6d683` (code identical to `main`
+`0f6dd7b`), in the repository's directory.
+
+| Artifact | Found |
+|---|---|
+| Default | **Unchanged.** 30 files at both; 27 byte-identical; the other three (`404.html`, `index.html`, `index.txt`) equal once the build id and Next's render key are normalised; **0 differences unexplained** (`compare-artifacts.py`, A6.2's, copied; `explain-default.txt`). `check-default-artifact`: 30 files clean of **137** markers at the head (the two new ones of RU-RD-6 among them), clean of 135 at the base. R-1's sentences in no file |
+| Experimental | 58 files at both (the build manifests under each build id's directory); 50 byte-identical. Of the 8 that differ, 5 (`404.html`, `index.html`, `index.txt`, chunks `373` and `822`) are equal once the build id, the render key, `generatedAt` and chunk hashes are normalised; `compare-artifacts.py` leaves 3, each accounted for here. The webpack runtime is the same program: equal once content hashes are placeholders, under one consistent renaming of one-letter locals (`i→d, c→i, d→c`; `webpack-runtime.py`). Two chunks differ in content (`changed-chunks.py`): **`113`**, one module (`57113`, `projects-home.tsx`): 28 differing regions, **8 in content, and they are the correction** (`unexpected`, the two `setFailure(null)`, the two `try`/`catch`), 20 renamings; **`271`**, module `22454` (`words.ts`): 9 regions, **1 in content, the two sentences**, 8 renamings, and module `62037`: 13 renamings, no content. R-1's sentences in chunk `271` only |
+| Local-only | The same: the same two chunks, the same content regions, identical to the experimental artifact's; the runtime under one renaming (`c↔d, l↔f`) |
+| Deploy guards | `check-experimental-deploy --local-artifact`: the local-only artifact carries all 4 runner markers, the experimental none; `check-experimental-deploy`: configs and artifact pass; at both |
+
+## 15. Departures from the plan, and own errors
+
+Each is kept in the evidence; nothing was rerun to pass.
+
+| | What | Disposition |
+|---|---|---|
+| **E-6** | **RU-RD-3's focus move, as first written, raced the busy state.** It asked `focusLater` for one frame while `restoring` was still true (the caller's `finally` clears it), so the row's Finish restoring could still be disabled when the move ran, and `focus()` on a disabled button does nothing. The first run of the spec at the correction (before commit `4e5eeb3`) had 1 of 12 Finish cases fail at focus (F2, Astryx, A2UI 1.0: `inactive`) | Refined before the correction was committed: `unexpected` clears `restoring` itself before asking for the move, and the move waits two frames. A refinement of RU-RD-3's means, not of its target. Since then: 24 of 24, 120 of 120 repeated five times, F4 12 of 12 three times, and the full suite (section 13). The run's log file was overwritten by the next run; the outputs that read it are kept verbatim from the session's transcript (`passing/first-head-run-from-session-log.txt`). Not run as a negative control: its failure is a race, not a deterministic loss |
+| **E-7** | **F4 added after the correction.** NC-6 (the sweep in the `catch` removed) survived the spec as first written: F1 to F3 and R1 fault before anything is listed, so the rows do not change whether the sweep runs or not | F4 added in `1663f13`: a one-shot fault on the settle wait after the registry add, so the project is listed when the exception lands; then the card is shown and the row gone only if the sweep ran. F4 fails at `4e6d683` (4 of 4) and catches NC-6 (both design systems). The plan's matrix (section 8) did not include it |
+| E-1 | **This container's browser.** `@playwright/test` 1.61.1 expects `chromium_headless_shell-1228`; the container has `/opt/pw-browsers/chromium` | As L-2's E-4: every local browser run went through a wrapper outside the repository that changes only the browser, the trace (off) and the output directory (`tools/wrapper.config.ts`, with the `package.json` it needs). A first attempt at the full experimental suite in one background job was stopped before it finished, because the job's time limit was shorter than the suite; the suite was run again per project (section 13). The repository's configurations are unchanged but for the new spec's name in `testMatch` |
+| E-2 | The unit tests D1 to D5, as first written, compared the registry's entries in stored order; the registry puts a new entry first | Fixed before the tests' commit `35e6319`, by comparing sorted ids; the committed tests' first run at the base is the one recorded |
+| E-3 | **S1's last test contradicted its own equality tests.** It forbade any sentence ending "was removed.", while RU-RD-5's Finish sentence ends "Nothing that was copied was removed." | Corrected in `49ae668`, before the correction was committed: neither sentence says "Restored" or "was added", and the Remove sentence does not say "removed". Re-run at `4e6d683`'s code: still 5 of 15 failing, all S1 (`failing-first/unit-corrected-S1-at-4e6d683-code.txt`; the diff in `failing-first/test-corrections.diff`) |
+| E-4 | **The retry assertion compared every stored key**, `composer.lastProject.v1` included, which the application rightly sets when the restored project opens | Corrected in `49ae668`: that key is left out of the comparison and asserted to equal the restored project's id. In the first run at the correction it failed 11 of 12 Finish cases (`passing/first-head-run-from-session-log.txt`) |
+| E-5 | The summary of the failing-first pages (`failing-first/page-at-failure-summary.txt`), as first written, counted alert text in the test's source and expected values that Playwright prints beside the page | Fixed before its output was committed: it reads the YAML page snapshot only |
+| E-8 | `isolation/webpack-runtime.py`, as first written, treated a property or object key (`r.d`, `{a:`) as a local to be renamed, and failed; the outputs first saved (`webpack-runtime-*.txt`) were from that version. Its message also printed the base's text on both sides | Fixed: properties and object keys are compared literally, and the message prints each side's own text. The outputs were written again from the fixed script against the same artifacts; both now find one consistent renaming |
+| E-9 | `isolation/changed-chunks.py`, as first written, compared a 325 KB chunk with `difflib` whole and did not finish in time | Stopped; it splits each chunk by webpack module id, trims the common ends of each differing module, and classes each region as a renaming or a change of content |
+
+None changes what was authorized, any accepted product rule, or the plan's design: RU-RD-1, RD-2 and RD-4 to RD-7 are as
+written before the code; RU-RD-3's target is as written and its means refined (E-6). The matrix gained F4 (E-7).
+
+## 16. Retained limitations, at the head
+
+| | As observed |
+|---|---|
+| **RU-RL-1** | **Confirmed in source, not exercised, not changed.** After a returned outcome, `settle` awaits `sweep(true)` unguarded in `onRestoreFile`, `act` and `confirmRemove`; Check again sets "Checking…" (busy) and awaits `sweep(true)` with no `catch` or `finally`. A Web Locks or storage rejection there, after the recovery call itself returned, would leave the line set before it and reject the handler. Outside R-1 (RU-RD-7) |
+| **RU-RL-1a** (newly observed) | `act`'s existing path after a returned outcome that is not `restored` asks `focusLater` for one frame before its `finally` clears `restoring`: the order E-6 found racing in the new path. Not observed failing (A6.3b's specs pass in the full suite), not changed: outside R-1. For the owner |
+| **RU-RL-2** | As written: "Remove from the list" calls the application's `deleteProject`, not reached by R-1 |
+| **RU-RL-3** | As written: every fault is injected into the page's own `SubtleCrypto.prototype.digest`, `LockManager.prototype.request` or, for F4, one `setTimeout` of 50 ms after the registry add; none into Composer's code |
+| **RU-RL-4** | As written: announcement is evidenced by `role="alert"` and by the alert's re-insertion (an element mark the new one does not carry), in Chromium; no screen reader was run |
+| Carried | Unchanged, as listed in section 5 |
+
+## 17. Exact-head CI
+
+In the pull request's description, read from the job logs at GitHub, as L-2's and A6.3b's were: a commit recording it
+would move the head away from the run.
+
+## 18. Acceptance matrix, as observed
+
+| Criterion | Evidence | Observed |
+|---|---|---|
+| **RU-AC-1** | F1, F2, F3; B, FI, FF; NC-1, NC-2 | The status line not busy and not "Restoring …"; the alert with RU-RD-5's Finish sentences; failing at `4e6d683`, where the line stays "Restoring “Pilot copy”…" and nothing is said |
+| **RU-AC-2** | R1; B, FI, FF; NC-2 | The alert with the Remove sentences, not busy; failing at `4e6d683`, where nothing is said |
+| **RU-AC-3** | F1 to F4, R1; NC-4 | Focus on the row's own button, or on Restore a copy… when the row is gone (F4); actions usable |
+| **RU-AC-4** | F1 to F4, R1 | No `pageerror` from the fault onwards |
+| **RU-AC-5** | D1 to D5 (U, both design systems); F1 to F4, R1 (stores compared); NC-3, NC-6; MU-1, MU-2 | Nothing removed or changed by an exception beyond what the sweep would change on any showing; every copied key keeps its text; listed only where the commit had added it (D4, F4) |
+| **RU-AC-6** | F1 to F3, R1; NC-5 | A second press under the fault inserts the alert anew; with the fault gone, no reload, Finish lists the project and opens it, Remove asks again and removes only that restore |
+| **RU-AC-7** | F1 and R1 by keyboard alone | Reached, used, failed and retried by keyboard |
+| **RU-AC-8** | C1, C2 | Unchanged behaviour without a fault, passing at `4e6d683` and at the head |
+| **RU-AC-9** | Every browser test above | Astryx and shadcn/ui, A2UI 0.9.1 and 1.0. The negative controls ran at A2UI 0.9.1 only, as planned |
+| **RU-AC-10** | `identity/scope-at-code-head.txt`; section 14 | Only `projects-home.tsx`, `words.ts` and the marker script in source; `restore.ts`, `locks.ts`, `restore-rows.tsx`, `app/`, `packages/`, `.github/` and the lockfile unchanged; the default artifact unchanged but for per-build values and clean of the new markers; isolation holds |
+| **RU-AC-11** | Section 13; section 17 | Locally: every suite passes at `1663f13`'s code, the complete experimental suite with no failure, nothing rerun to pass. Exact-head CI in the pull request's description (section 17) |
+
+Evidence types as in section 8. Whether any criterion is accepted is the independent reviewer's decision.
+
+## 19. Stop: the independent acceptance checkpoint
+
+The work stops at a **draft pull request**, at the independent acceptance checkpoint. Nothing is self-accepted, merged,
+deployed or activated. I4, the reliability checkpoint and its six items, the catalog assessment, A7, A8 and activation
+are not begun; the one-showing limitation is not revisited; no wording refinement is made. Production was read at the
+start and at the end, read-only, and is unchanged (deployment `20694888` serving version `40cab3b9` at 100%, `HOSTED_AI` off, at 11:58 and at 13:47 UTC; the only new version is the preview Cloudflare's Git integration uploads for every pushed branch, `bb1453ec` under this branch's alias; `production/`). For the reviewer, in order of weight:
+
+1. **E-6, the focus move's refinement**: RU-RD-3's means changed after the first run at the correction (re-enable,
+   then two frames), before the correction was committed; and RU-RL-1a, the same one-frame order in A6.3b's existing
+   path, recorded and not changed.
+2. **E-7, F4**: a test added after the correction, for the one control the spec as planned did not catch (the sweep in
+   the `catch`); it fails at the base.
+3. **E-3 and E-4**: two of the new tests corrected after they were committed, in their own commit before the
+   correction's, each re-run against the base.
+4. **RU-RL-1** to **RL-4** as written before the code, RU-RL-1 confirmed in source.
