@@ -153,7 +153,9 @@ test.describe("F1 to F3 (R-1): Finish restoring that throws says so, stops being
         expect(await listedIds(page)).toContain(id);
         const after = await stored(page);
         for (const k of Object.keys(was).filter((x) => x.includes(id) && !x.endsWith(".restoring"))) expect(after[k], k).toBe(was[k]);
-        for (const k of Object.keys(was).filter((x) => !x.includes(id) && x !== "composer.projects.v1")) expect(after[k], k).toBe(was[k]);
+        // The list gains the entry; opening the project records it as the last one opened (the application's own key).
+        for (const k of Object.keys(was).filter((x) => !x.includes(id) && x !== "composer.projects.v1" && x !== "composer.lastProject.v1")) expect(after[k], k).toBe(was[k]);
+        expect(after["composer.lastProject.v1"]).toBe(id);
         expect(errors).toEqual([]);
       });
     }

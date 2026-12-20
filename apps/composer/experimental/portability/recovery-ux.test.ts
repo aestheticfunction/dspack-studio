@@ -60,11 +60,13 @@ describe("S1 (RU-RD-5): what an unexpected failure of Finish restoring or Remove
       next: "If the restore is still shown below, use Remove what was copied again.",
     });
   });
-  it("neither claims a removal it cannot know of, nor says the copy was restored", () => {
+  it("neither says the copy was restored or added; Remove claims nothing about what was removed, which it cannot know", () => {
     for (const s of [RESTORE.unexpectedFinish("X"), RESTORE.unexpectedRemove("X")]) {
-      expect(s.text).not.toMatch(/was removed\.$|Restored|was added/);
+      expect(s.text).not.toMatch(/Restored|was added/);
       expect(s.text).toContain("didn’t expect");
     }
+    expect(RESTORE.unexpectedRemove("X").text).not.toMatch(/removed/);
+    expect(RESTORE.unexpectedRemove("").text).not.toMatch(/removed/);
   });
 });
 
