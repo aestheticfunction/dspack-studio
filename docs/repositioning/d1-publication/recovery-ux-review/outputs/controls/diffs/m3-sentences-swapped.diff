@@ -1,0 +1,22 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296..53b8765 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -214,7 +214,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         // R-1 (RECOVERY-UX.md), as F-3: Finish restoring stopped on something no outcome names. Nothing is removed here and
+         // no recovery action runs: the rows and the list are derived again by the sweep, under its own rules (A6.3-D3). The
+         // designer is told, and focus goes to the row's Finish restoring, to press again, or to Restore a copy.
+-        await unexpected(RESTORE.unexpectedFinish(a.name), `restore-finish-${a.id}`);
++        await unexpected(RESTORE.unexpectedRemove(a.name), `restore-finish-${a.id}`);
+         return;
+       }
+       if (o.kind === "restored") return opened(a.id, finishSentence(o, a.name));
+@@ -243,7 +243,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+           o = await removeCopied(a.id, d);
+         } catch {
+           // R-1, as F-3: an exception is never a confirmation. Nothing is removed here; chosen again, Remove asks again.
+-          await unexpected(RESTORE.unexpectedRemove(a.name), `restore-remove-${a.id}`);
++          await unexpected(RESTORE.unexpectedFinish(a.name), `restore-remove-${a.id}`);
+           return;
+         }
+         await settle(removeSentence(o, a.name || "this restore"));

@@ -1,0 +1,19 @@
+== guard script: sha256 27f4704d2b9c8a5ea1459651e10e08620d73370ea059018358aef3be02d101e3; blob at the head 58513e092e41912cf067116391667dd824fabd52, in the worktree 58513e092e41912cf067116391667dd824fabd52
+== 1. the head's default artifact, as built (expect clean)
+check-default-artifact: 30 files clean of 137 markers
+   exit 0
+== 2. the same, with the first new marker planted (expect a failure naming it)
+   planted in 306-9f4e5b9dbc23e6f8.js: use Finish restoring again
+check-default-artifact: the default build carries interface-block code:
+  out/_next/static/chunks/306-9f4e5b9dbc23e6f8.js contains use Finish restoring again
+   exit 1
+== 3. the same, with the second new marker planted (expect a failure naming it)
+   planted in 306-9f4e5b9dbc23e6f8.js: use Remove what was copied again
+check-default-artifact: the default build carries interface-block code:
+  out/_next/static/chunks/306-9f4e5b9dbc23e6f8.js contains use Remove what was copied again
+   exit 1
+== 4. the head's experimental artifact given to the guard as if it were the default (expect a failure naming both)
+check-default-artifact: the default build carries interface-block code:
+  out/_next/static/chunks/271.313e1f122830098e.js contains use Finish restoring again
+  out/_next/static/chunks/271.313e1f122830098e.js contains use Remove what was copied again
+   exit 1

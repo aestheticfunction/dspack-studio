@@ -1,0 +1,73 @@
+== default: base 30 files, 3817616 bytes; head 30 files, 3817616 bytes
+   paths only at base: []; only at head: []
+   byte-identical: 27 (of which under a different file name: 0); equal once per-build values are written the same: 3 ['404.html', 'index.html', 'index.txt']
+   differing beyond per-build values: 0 []
+   phrases (files carrying each, base / head):
+      'use Finish restoring again': 0 / 0 []
+      'use Remove what was copied again': 0 / 0 []
+      'stopped because of a problem Composer didn': 0 / 0 []
+      'Nothing that was copied was removed': 0 / 0 []
+      'Finishing the restore of': 0 / 0 []
+      'Removing what was copied from': 0 / 0 []
+      'Removing what this restore copied': 0 / 0 []
+      'The restore stopped because of a problem Composer didn': 0 / 0 []
+      'Finish restoring': 0 / 0 []
+      'Restore a copy': 0 / 0 []
+
+== experimental: base 58 files, 5710184 bytes; head 58 files, 5711207 bytes
+   paths only at base: []; only at head: []
+   byte-identical: 50 (of which under a different file name: 0); equal once per-build values are written the same: 6 ['404.html', '_next/static/chunks/373.HASH.js', '_next/static/chunks/822.HASH.js', '_next/static/chunks/webpack-HASH.js', 'index.html', 'index.txt']
+   differing beyond per-build values: 2 ['_next/static/chunks/113.HASH.js', '_next/static/chunks/271.HASH.js']
+   -- _next/static/chunks/113.HASH.js (113.2ef55e9fe4291121.js -> 113.1f036f57cbd19155.js; 325298 -> 325691 characters): 9 regions differ once short identifiers are written the same
+      insert: base [] head [(§,§)=>{§(null),§(§),await §(!0).catch(()=>[]),§(!1),(0,§.§)(()=>{var §;return null!=(§=document.querySelector('[data-testid="'.concat(§,'"]')))?§:§.current},{frames:2})},§=async]
+      insert: base [] head [null),§(]
+      insert: base [] head [;try{§]
+      insert: base [] head [}catch(§){await §(§.§.unexpectedFinish(§.name),"restore-finish-".concat(§.§))]
+      insert: base [] head [return}]
+      insert: base [] head [null),§(]
+      insert: base [] head [let §;try{§=await §(§.§,§)}catch(§){await §(§.§.unexpectedRemove(§.name),"restore-remove-".concat(§.§));return}]
+      delete: base [await ] head []
+      delete: base [(§.§,§)] head []
+   -- _next/static/chunks/271.HASH.js (271.5a5c50506de48bda.js -> 271.313e1f122830098e.js; 71469 -> 72093 characters): 1 regions differ once short identifiers are written the same
+      insert: base [] head [,unexpectedFinish:§=>({text:"Finishing ".concat(§?"the restore of ".concat(§(§)):"a restore"," stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."),next:"Check your projects below. If ".concat(§?§(§):"the project"," isn’t there and its restore is still shown, use Finish restoring again.")}),unexpectedRemove:§=>({text:"".concat(§?"Removing what was copied from ".concat(§(§)):"Removing what this restore copied"," stopped because of a problem Composer didn’t expect. The file you chose is not affected."),next:"If the restore is still shown below, use Remove what was copied again."})]
+   phrases (files carrying each, base / head):
+      'use Finish restoring again': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'use Remove what was copied again': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'stopped because of a problem Composer didn': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Nothing that was copied was removed': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'Finishing the restore of': 0 / 0 []
+      'Removing what was copied from': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'Removing what this restore copied': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'The restore stopped because of a problem Composer didn': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Finish restoring': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Restore a copy': 1 / 1 ['_next/static/chunks/271.HASH.js']
+
+== local: base 58 files, 5808534 bytes; head 58 files, 5809557 bytes
+   paths only at base: []; only at head: []
+   byte-identical: 50 (of which under a different file name: 0); equal once per-build values are written the same: 5 ['404.html', '_next/static/chunks/373.HASH.js', '_next/static/chunks/822.HASH.js', 'index.html', 'index.txt']
+   differing beyond per-build values: 3 ['_next/static/chunks/113.HASH.js', '_next/static/chunks/271.HASH.js', '_next/static/chunks/webpack-HASH.js']
+   -- _next/static/chunks/113.HASH.js (113.2ef55e9fe4291121.js -> 113.1f036f57cbd19155.js; 325298 -> 325691 characters): 9 regions differ once short identifiers are written the same
+      insert: base [] head [(§,§)=>{§(null),§(§),await §(!0).catch(()=>[]),§(!1),(0,§.§)(()=>{var §;return null!=(§=document.querySelector('[data-testid="'.concat(§,'"]')))?§:§.current},{frames:2})},§=async]
+      insert: base [] head [null),§(]
+      insert: base [] head [;try{§]
+      insert: base [] head [}catch(§){await §(§.§.unexpectedFinish(§.name),"restore-finish-".concat(§.§))]
+      insert: base [] head [return}]
+      insert: base [] head [null),§(]
+      insert: base [] head [let §;try{§=await §(§.§,§)}catch(§){await §(§.§.unexpectedRemove(§.name),"restore-remove-".concat(§.§));return}]
+      delete: base [await ] head []
+      delete: base [(§.§,§)] head []
+   -- _next/static/chunks/271.HASH.js (271.5a5c50506de48bda.js -> 271.313e1f122830098e.js; 71469 -> 72093 characters): 1 regions differ once short identifiers are written the same
+      insert: base [] head [,unexpectedFinish:§=>({text:"Finishing ".concat(§?"the restore of ".concat(§(§)):"a restore"," stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."),next:"Check your projects below. If ".concat(§?§(§):"the project"," isn’t there and its restore is still shown, use Finish restoring again.")}),unexpectedRemove:§=>({text:"".concat(§?"Removing what was copied from ".concat(§(§)):"Removing what this restore copied"," stopped because of a problem Composer didn’t expect. The file you chose is not affected."),next:"If the restore is still shown below, use Remove what was copied again."})]
+   -- _next/static/chunks/webpack-HASH.js (webpack-304a97dce1a0c715.js -> webpack-496370ac27eb3733.js; 5109 -> 5109 characters): 0 regions differ once short identifiers are written the same: the same program under a renaming of one- and two-letter identifiers
+   phrases (files carrying each, base / head):
+      'use Finish restoring again': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'use Remove what was copied again': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'stopped because of a problem Composer didn': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Nothing that was copied was removed': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'Finishing the restore of': 0 / 0 []
+      'Removing what was copied from': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'Removing what this restore copied': 0 / 1 ['_next/static/chunks/271.HASH.js']
+      'The restore stopped because of a problem Composer didn': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Finish restoring': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Restore a copy': 1 / 1 ['_next/static/chunks/271.HASH.js']
+

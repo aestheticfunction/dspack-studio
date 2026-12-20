@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296..96e4279 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -203,7 +203,6 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     }
+     if (a.kind === "remove" || a.kind === "unlist") return setConfirming(a);
+     if (!d) return;
+-    setFailure(null);
+     setRestoring(true);
+     setStatus({ text: RESTORE.progress(a.name || "the copy"), busy: true });
+     try {

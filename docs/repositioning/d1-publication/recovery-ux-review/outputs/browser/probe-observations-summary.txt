@@ -1,0 +1,99 @@
+80 observations
+
+P1 Finish restoring (per fault: A2UI version, design system; focus; rows; ms from the first change to the alert; focus events as ms:event:element)
+  digest                           0.9.1  astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@80ms ['73:blur:finish', '104:focus:finish']
+  registry-lock                    0.9.1  astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@76ms ['69:blur:finish', '101:focus:finish']
+  digest                           1.0    astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@58ms ['56:blur:finish', '88:focus:finish']
+  restore-lock                     0.9.1  astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@17ms []
+  registry-lock                    1.0    astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@30ms ['25:blur:finish', '56:focus:finish']
+  all-locks                        0.9.1  astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@62ms []
+  restore-lock                     1.0    astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@61ms []
+  timer-after-the-add              0.9.1  astryx  focus=import-project  rows=[] card=True alert@37ms ['24:blur:finish', '56:focus:restore-a-copy']
+  all-locks                        1.0    astryx  focus=finish          rows=['did-not-finish:this'] card=False alert@49ms []
+  timer-after-the-add              1.0    astryx  focus=import-project  rows=[] card=True alert@81ms ['74:blur:finish', '105:focus:restore-a-copy']
+  request-rejects-after-its-work   0.9.1  astryx  focus=import-project  rows=[] card=True alert@118ms ['59:blur:finish', '139:focus:restore-a-copy']
+  request-rejects-after-its-work   1.0    astryx  focus=import-project  rows=[] card=True alert@128ms ['67:blur:finish', '148:focus:restore-a-copy']
+  digest                           0.9.1  shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@78ms ['74:blur:finish', '116:focus:finish']
+  registry-lock                    0.9.1  shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@93ms ['81:blur:finish', '113:focus:finish']
+  digest                           1.0    shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@81ms ['77:blur:finish', '108:focus:finish']
+  restore-lock                     0.9.1  shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@67ms []
+  registry-lock                    1.0    shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@71ms ['62:blur:finish', '92:focus:finish']
+  all-locks                        0.9.1  shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@61ms []
+  restore-lock                     1.0    shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@89ms []
+  timer-after-the-add              0.9.1  shadcn  focus=import-project  rows=[] card=True alert@95ms ['87:blur:finish', '119:focus:restore-a-copy']
+  all-locks                        1.0    shadcn  focus=finish          rows=['did-not-finish:this'] card=False alert@57ms []
+  timer-after-the-add              1.0    shadcn  focus=import-project  rows=[] card=True alert@87ms ['77:blur:finish', '121:focus:restore-a-copy']
+  request-rejects-after-its-work   0.9.1  shadcn  focus=import-project  rows=[] card=True alert@134ms ['73:blur:finish', '155:focus:restore-a-copy']
+  request-rejects-after-its-work   1.0    shadcn  focus=import-project  rows=[] card=True alert@128ms ['70:blur:finish', '152:focus:restore-a-copy']
+
+P1, the project listed by the exception, opened from its card: did What arrived open by itself (count)?
+   Counter({0: 8})
+
+P2 Remove what was copied (per fault: focus; rows; keys of the restore left of those before)
+  restore-lock                     0.9.1  astryx  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  all-locks                        0.9.1  astryx  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  restore-lock                     1.0    astryx  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  request-rejects-after-its-work   0.9.1  astryx  focus=import-project  rows=[] keys 0 of 8
+  all-locks                        1.0    astryx  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  restore-lock                     0.9.1  shadcn  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  request-rejects-after-its-work   1.0    astryx  focus=import-project  rows=[] keys 0 of 8
+  all-locks                        0.9.1  shadcn  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  restore-lock                     1.0    shadcn  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  request-rejects-after-its-work   0.9.1  shadcn  focus=import-project  rows=[] keys 0 of 8
+  all-locks                        1.0    shadcn  focus=remove          rows=['did-not-finish:this'] keys 8 of 8
+  request-rejects-after-its-work   1.0    shadcn  focus=import-project  rows=[] keys 0 of 8
+
+P1b, P2b, P3: Counter({'P1b': 4, 'P2b': 4, 'P3': 4})
+   0.9.1 astryx: 13 Tab presses from the top of the document; the last five: ['new-project-open', 'import-project', 'import-error-dismiss', 'restore-finish-<id>', 'restore-remove-<id>']
+   0.9.1 shadcn: 13 Tab presses from the top of the document; the last five: ['new-project-open', 'import-project', 'import-error-dismiss', 'restore-finish-<id>', 'restore-remove-<id>']
+   1.0 astryx: 13 Tab presses from the top of the document; the last five: ['new-project-open', 'import-project', 'import-error-dismiss', 'restore-finish-<id>', 'restore-remove-<id>']
+   1.0 shadcn: 13 Tab presses from the top of the document; the last five: ['new-project-open', 'import-project', 'import-error-dismiss', 'restore-finish-<id>', 'restore-remove-<id>']
+
+The accessibility tree around the alert (Chromium, A2UI 0.9.1, Astryx):
+   - paragraph: Your screens and journeys, each made from one design system’s own components and checked against its rules.
+   - button "New project"
+   - button "Restore a copy…"
+   - alert: Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed.
+   - paragraph: Check your projects below. If “Pilot copy” isn’t there and its restore is still shown, use Finish restoring again.
+   - button "Dismiss"
+   - group "A restore that did not finish":
+     - paragraph: A restore of “Pilot copy” did not finish. Everything in the file was copied to this browser, but the project was not added to your list.
+     - button "Finish restoring “Pilot copy”": Finish restoring
+     - button "Remove what was copied from “Pilot copy”": Remove what was copied
+   - region "Your projects 1":
+     - heading "Your projects 1" [level=2]
+     - list:
+       - listitem:
+         - heading "Pilot copy" [level=3]:
+
+P4a Check again while every Web Locks request rejects
+  0.9.1 astryx: {"after5s": {"status": "Checking…", "busy": "true", "alert": null, "focus": "restore-check-again", "rows": ["unreadable-journal:this"]}, "pageErrors": ["TypeError: review: all-locks"], "unhandled": ["TypeError: review: all-locks"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "Checked again.", "busy": "false", "rows": ["unreadable-journal:this"]}}
+  1.0 astryx: {"after5s": {"status": "Checking…", "busy": "true", "alert": null, "focus": "restore-check-again", "rows": ["unreadable-journal:this"]}, "pageErrors": ["TypeError: review: all-locks"], "unhandled": ["TypeError: review: all-locks"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "Checked again.", "busy": "false", "rows": ["unreadable-journal:this"]}}
+  0.9.1 shadcn: {"after5s": {"status": "Checking…", "busy": "true", "alert": null, "focus": "restore-check-again", "rows": ["unreadable-journal:this"]}, "pageErrors": ["TypeError: review: all-locks"], "unhandled": ["TypeError: review: all-locks"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "Checked again.", "busy": "false", "rows": ["unreadable-journal:this"]}}
+  1.0 shadcn: {"after5s": {"status": "Checking…", "busy": "true", "alert": null, "focus": "restore-check-again", "rows": ["unreadable-journal:this"]}, "pageErrors": ["TypeError: review: all-locks"], "unhandled": ["TypeError: review: all-locks"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "Checked again.", "busy": "false", "rows": ["unreadable-journal:this"]}}
+
+P4b Finish restoring returns a refusal, then its sweep meets a rejecting lock
+  0.9.1 astryx: {"after5s": {"status": "Restoring “Pilot copy”…", "busy": "true", "alert": null, "focus": "BODY", "rows": ["did-not-finish:this"], "finishDisabled": false}, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.", "busy": "false", "focus": "restore-finish-9657f309-fb06-4420-8b07-9b034e029294", "rows": ["did-not-finish:this"]}}
+  1.0 astryx: {"after5s": {"status": "Restoring “Pilot copy”…", "busy": "true", "alert": null, "focus": "BODY", "rows": ["did-not-finish:this"], "finishDisabled": false}, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.", "busy": "false", "focus": "restore-finish-36c73361-c622-4560-9854-7e7a75107a83", "rows": ["did-not-finish:this"]}}
+  0.9.1 shadcn: {"after5s": {"status": "Restoring “Pilot copy”…", "busy": "true", "alert": null, "focus": "BODY", "rows": ["did-not-finish:this"], "finishDisabled": false}, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.", "busy": "false", "focus": "restore-finish-a73cc2ba-7971-4edb-bb83-bc698ca0e798", "rows": ["did-not-finish:this"]}}
+  1.0 shadcn: {"after5s": {"status": "Restoring “Pilot copy”…", "busy": "true", "alert": null, "focus": "BODY", "rows": ["did-not-finish:this"], "finishDisabled": false}, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "storageUnchanged": true, "pressedAgainWithoutTheFault": {"status": "What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.", "busy": "false", "focus": "restore-finish-31c485cd-d78a-40e9-bb77-4f50ab4ebaea", "rows": ["did-not-finish:this"]}}
+
+P4c Remove what was copied removes, then its sweep meets a rejecting lock
+  0.9.1 astryx: {"after5s": {"status": "", "busy": "false", "alert": null, "focus": "BODY", "rows": ["did-not-finish:28855796-5924-443f-8e91-2cbedc4c6f2a", "did-not-finish:this"]}, "keysOfTheRemovedRestoreLeft": 0, "theOtherRestoreUntouched": true, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "chosenAgainWithoutTheFault": {"rowStillShown": true, "status": "Removed what was copied from “Pilot copy”.", "busy": "false", "rows": ["did-not-finish:28855796-5924-443f-8e91-2cbedc4c6f2a"], "focus": "import-project"}}
+  1.0 astryx: {"after5s": {"status": "", "busy": "false", "alert": null, "focus": "BODY", "rows": ["did-not-finish:this", "did-not-finish:2820b161-9d90-4ce3-b085-6dabb0469405"]}, "keysOfTheRemovedRestoreLeft": 0, "theOtherRestoreUntouched": true, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "chosenAgainWithoutTheFault": {"rowStillShown": true, "status": "Removed what was copied from “Pilot copy”.", "busy": "false", "rows": ["did-not-finish:2820b161-9d90-4ce3-b085-6dabb0469405"], "focus": "import-project"}}
+  0.9.1 shadcn: {"after5s": {"status": "", "busy": "false", "alert": null, "focus": "BODY", "rows": ["did-not-finish:bd547198-6ac6-4ff7-8506-05441bd007d4", "did-not-finish:this"]}, "keysOfTheRemovedRestoreLeft": 0, "theOtherRestoreUntouched": true, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "chosenAgainWithoutTheFault": {"rowStillShown": true, "status": "Removed what was copied from “Pilot copy”.", "busy": "false", "rows": ["did-not-finish:bd547198-6ac6-4ff7-8506-05441bd007d4"], "focus": "import-project"}}
+  1.0 shadcn: {"after5s": {"status": "", "busy": "false", "alert": null, "focus": "BODY", "rows": ["did-not-finish:this", "did-not-finish:4421bae6-b251-46f7-8482-8822070a4eac"]}, "keysOfTheRemovedRestoreLeft": 0, "theOtherRestoreUntouched": true, "pageErrors": ["TypeError: review: restore-lock"], "unhandled": ["TypeError: review: restore-lock"], "chosenAgainWithoutTheFault": {"rowStillShown": true, "status": "Removed what was copied from “Pilot copy”.", "busy": "false", "rows": ["did-not-finish:4421bae6-b251-46f7-8482-8822070a4eac"], "focus": "import-project"}}
+
+P4d Projects loads while every Web Locks request rejects
+  0.9.1 astryx: {"whileRejecting": {"rows": [], "status": "", "busy": "false", "alert": null}, "pageErrors": ["TypeError: review: all-locks from the start", "TypeError: review: all-locks from the start"], "theRestoreUnchangedJournalIncluded": true, "theListsIdsUnchanged": true, "keysThatDiffer": ["composer.projects.v1"], "rowShownAgainOnTheNextShowing": true}
+  1.0 astryx: {"whileRejecting": {"rows": [], "status": "", "busy": "false", "alert": null}, "pageErrors": ["TypeError: review: all-locks from the start", "TypeError: review: all-locks from the start"], "theRestoreUnchangedJournalIncluded": true, "theListsIdsUnchanged": true, "keysThatDiffer": ["composer.projects.v1"], "rowShownAgainOnTheNextShowing": true}
+  0.9.1 shadcn: {"whileRejecting": {"rows": [], "status": "", "busy": "false", "alert": null}, "pageErrors": ["TypeError: review: all-locks from the start", "TypeError: review: all-locks from the start"], "theRestoreUnchangedJournalIncluded": true, "theListsIdsUnchanged": true, "keysThatDiffer": ["composer.projects.v1"], "rowShownAgainOnTheNextShowing": true}
+  1.0 shadcn: {"whileRejecting": {"rows": [], "status": "", "busy": "false", "alert": null}, "pageErrors": ["TypeError: review: all-locks from the start", "TypeError: review: all-locks from the start"], "theRestoreUnchangedJournalIncluded": true, "theListsIdsUnchanged": true, "keysThatDiffer": ["composer.projects.v1"], "rowShownAgainOnTheNextShowing": true}
+
+P5 where focus was 300 ms after the busy line cleared, press after press
+  0.9.1 astryx (25 presses each): existing path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 24, "BODY": 1}, "pressesInWhichFocusLeftTheButton": 25}}; corrected path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}}; page errors []
+  1.0 astryx (25 presses each): existing path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}}; corrected path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}}; page errors []
+  0.9.1 shadcn (25 presses each): existing path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 24, "BODY": 1}, "pressesInWhichFocusLeftTheButton": 25}}; corrected path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}}; page errors []
+  1.0 shadcn (25 presses each): existing path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}}; corrected path {"click": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}, "enter": {"where": {"restore-finish-<id>": 25}, "pressesInWhichFocusLeftTheButton": 25}}; page errors []
+  total, existing path: {'restore-finish-<id>': 198, '(presses in which focus left the button)': 200, 'BODY': 2}
+  total, corrected path: {'restore-finish-<id>': 200, '(presses in which focus left the button)': 200}
