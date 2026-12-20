@@ -1,0 +1,18 @@
+## experimental: the head's build vs the merge's (webpack-runtime.py from ../../isolation/, unchanged)
+base webpack-fecbe533736a5a2c.js (5481 bytes, 3047 tokens); head webpack-5b3973db8d59c63c.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 82; mapping (base -> head) where it differs: {'d': 'i', 'i': 'd'}
+exit 0
+## local: the head's build vs the merge's (webpack-runtime.py from ../../isolation/, unchanged)
+base webpack-1b88341c2bfd0f07.js (5481 bytes, 3047 tokens); head webpack-56dee33db7aad1bf.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 59; mapping (base -> head) where it differs: {'d': 'c', 'c': 'd'}
+exit 0
+## the correction's chunks, head build vs merge build
+experimental chunk 113: byte-identical (113.1f036f57cbd19155.js)
+experimental chunk 271: byte-identical (271.313e1f122830098e.js)
+local chunk 113: byte-identical (113.1f036f57cbd19155.js)
+local chunk 271: byte-identical (271.313e1f122830098e.js)
+## R-1's sentences in the merge's builds
+default: 
+experimental: merge-experimental/_next/static/chunks/271.313e1f122830098e.js 
+local: merge-local/_next/static/chunks/271.313e1f122830098e.js 
+main default: 0 files carry F-3/R-1 phrasing

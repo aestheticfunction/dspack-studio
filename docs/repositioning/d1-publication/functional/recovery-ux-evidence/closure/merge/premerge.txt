@@ -1,0 +1,65 @@
+checked (UTC): 2026-12-20T20:38:17Z
+== PR ==
+#198 state open draft true merged false head 95494f33f6deb5092ef6f37291c183e8db8c815f (claude/determined-hypatia-sehtfo) base main 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 mergeable true mergeable_state clean commits 12
+reviews: 0; review comments: 0; issue comments: 1
+issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches ==
+origin/main: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+origin/claude/determined-hypatia-sehtfo: 95494f33f6deb5092ef6f37291c183e8db8c815f
+origin/claude/beautiful-franklin-94w8ou (the review): 66092bda1dab50b1fd30621001c51bf04cdd50cb
+0f6dd7b is an ancestor of the accepted head
+4e6d683 is an ancestor of the accepted head
+626a9ea is an ancestor of the accepted head
+35e6319 is an ancestor of the accepted head
+49ae668 is an ancestor of the accepted head
+4e5eeb3 is an ancestor of the accepted head
+1663f13 is an ancestor of the accepted head
+merge base of main and the accepted head: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+commits on the accepted head not on main: 12
+== the independent review ==
+66092bda1dab50b1fd30621001c51bf04cdd50cb parents: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 
+subject: docs(recovery-ux): independent acceptance review of PR #198 at 95494f3 (ACCEPT); author date 2026-12-20T19:58:15+00:00
+verdict line: **ACCEPT.**
+exact head named in REVIEW.md: 95494f33f6deb5092ef6f37291c183e8db8c815f
+base named in REVIEW.md: 
+paths it changes from its parent outside recovery-ux-review/: 0
+tracked files: 105; tree b08de4ef646326b210c7aabebc0d087037529768
+checksums: 104/104 OK from a clean extract; failures: 0
+files not listed in SHA256SUMS: 
+present at the accepted head: 0 entries
+== code after the last code/test commit ==
+1663f13..accepted head, paths outside docs/: 0
+0f6dd7b542152a3f66abd2ddc5f03e9cacd93967..accepted head, paths outside docs/:
+   .../experimental/portability/recovery-ux.test.ts   | 189 +++++++++++++
+   apps/composer/experimental/portability/words.ts    |  13 +
+   apps/composer/experimental/shell/projects-home.tsx |  38 ++-
+   apps/composer/scripts/check-default-artifact.mjs   |   4 +
+   e2e/composer-recovery-ux.spec.ts                   | 296 +++++++++++++++++++++
+   playwright.composer-experimental.config.ts         |   4 +-
+   6 files changed, 540 insertions(+), 4 deletions(-)
+== preserved records (L-2 closure 4e6d683 against the accepted head) ==
+  same 3c824533956c8bb551adb2bdcce92c14f3bed638 docs/repositioning/d1-publication/functional/L-2.md
+  same 1ef74c53c9f36e42038422260f154e94fde8a175 docs/repositioning/d1-publication/functional/l-2-evidence
+  same 53da6f5daca4908ff54a54e34f5f1244712e8fc2 docs/repositioning/d1-publication/functional/A6.3b.md
+  same 157af0965a2384b114ff744eb30c85c44e3a3aa2 docs/repositioning/d1-publication/functional/a6-3b-evidence
+  same df0463b7bfd8334bdb00106f5f774d58b0955ffb docs/repositioning/d1-publication/functional/A6.3a.md
+  same caac681cde0a9ef32b2eaf8630039ce07fcbaa40 docs/repositioning/d1-publication/functional/a6-3a-evidence
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same b03cac2b09a525b5d2445b642da7737c46c6cacf docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+  docs/repositioning/d1-publication/functional/A6-DECISIONS.md: changed by addition only (+19 -0)
+  docs/repositioning/d1-publication/functional/ROADMAP.md: changed by addition only (+10 -0)
+  paths under docs/ changed since 4e6d683 outside recovery-ux-evidence/:
+    docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+    docs/repositioning/d1-publication/functional/RECOVERY-UX.md
+    docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories at 4e6d683: 43, changed at the accepted head: 0
+== CI on the branch ==
+50634464804 ci 95494f3 attempt 1 completed success pull_request 2026-12-20T13:59:49Z
+check-runs on the accepted head:
+  production-hosted-ai-off: completed skipped
+  test: completed success
+  protocol-p0: completed success
+  Workers Builds: dspack-studio-composer: completed success
