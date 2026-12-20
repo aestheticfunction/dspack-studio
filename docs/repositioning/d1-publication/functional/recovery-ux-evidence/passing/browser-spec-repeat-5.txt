@@ -1,0 +1,2 @@
+Running 120 tests using 2 workers
+  120 passed (3.6m)

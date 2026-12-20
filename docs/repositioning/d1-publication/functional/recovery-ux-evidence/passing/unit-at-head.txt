@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ experimental/portability/recovery-ux.test.ts (15 tests) 684ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  12:19:44
+   Duration  1.84s (transform 642ms, setup 0ms, collect 978ms, tests 684ms, environment 0ms, prepare 40ms)
+

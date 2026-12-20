@@ -200,6 +200,10 @@ const markers = new Set([
   "Restored copy",
   // A6.3b correction F-3 (A6.3b.md section 22): what an unexpected restore failure says (its ASCII part).
   "The restore stopped because of a problem Composer didn",
+  // The recovery UX correction R-1 (RECOVERY-UX.md RU-RD-6): what an unexpected failure of Finish restoring or Remove
+  // what was copied says (their ASCII parts).
+  "use Finish restoring again",
+  "use Remove what was copied again",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));
