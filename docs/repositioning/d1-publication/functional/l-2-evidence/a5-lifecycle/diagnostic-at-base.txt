@@ -1,0 +1,10 @@
+# The diagnostic against the base's experimental artifact (59ccf00), served in place of the head's and then replaced
+
+Running 1 test using 1 worker
+
+MEASURED reads=5
+EVENTS ["5768 read 23 (pass)","5768 digest 203 (pass)","5768 digest 204 (pass)","5769 digest 205 (pass)","5769 digest 206 (pass)","5771 digest 207 (pass)","5773 digest 208 (pass)","5773 read 24 (pass)","5774 digest 209 (pass)","5774 digest 210 (pass)","5774 digest 211 (pass)","5774 digest 212 (pass)","5774 digest 213 (pass)","5774 digest 214 (pass)","5774 digest 215 (pass)","5774 digest 216 (pass)","5774 digest 217 (pass)","5774 digest 218 (pass)","5774 digest 219 (pass)","5774 digest 220 (pass)","5776 read 25 (pass)","5777 digest 221 (pass)","5777 digest 222 (pass)","5777 digest 223 (pass)","5777 digest 224 (pass)","5778 read 26 (pass)","5781 digest 225 (pass)","5781 digest 226 (pass)","5781 digest 227 (pass)","5781 digest 228 (pass)","5782 read 27 (pass)","5783 digest 229 (pass)","5783 digest 230 (pass)","5783 digest 231 (pass)","5783 digest 232 (pass)"]
+DIGESTS after the last read: 4
+  ✓  1 [composer-experimental] › ../../../tmp/claude-0/s/688853027030/scratchpad/diag/l13-order.spec.ts:6:1 › order of one revision's evaluation (8.7s)
+
+  1 passed (9.4s)

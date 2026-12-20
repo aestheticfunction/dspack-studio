@@ -1,0 +1,145 @@
+## Files changed between 59ccf00 (A6.3b closure, the commit before L-2's own work) and e588bf1, by status
+     66 A
+      5 M
+
+## Modified (not added) files, 59ccf00..e588bf1
+M	apps/composer/experimental/workspace/discovery.ts
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	e2e/composer-a5-lifecycle.spec.ts
+M	playwright.composer-experimental.config.ts
+
+## Deleted or renamed: 0
+
+## Added files by directory
+      1 apps/composer/experimental/workspace/l2-in-flight.test.ts
+      1 docs/repositioning/d1-publication/functional/L-2.md
+     63 docs/repositioning/d1-publication/functional/l-2-evidence/...
+      1 e2e/composer-l2.spec.ts
+
+## The modified records: lines removed or changed (a pure addition shows 0 deletions)
+21	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+428	0	docs/repositioning/d1-publication/functional/L-2.md
+
+## ROADMAP.md deletions and their replacements
+
+## A6-DECISIONS.md hunks
+--- a/docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+@@ -572,0 +573,21 @@ decision is rewritten, and the accepted architecture is not widened.
+
+## main (c899d6f) to 59ccf00: status counts
+    120 A
+      6 M
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/A6.3b.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
+M	docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+M	docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+
+## c899d6f..59ccf00 (the two A6.3b closure commits this branch starts from): numstat of the modified files
+25	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+205	2	docs/repositioning/d1-publication/functional/A6.3b.md
+26	7	docs/repositioning/d1-publication/functional/ROADMAP.md
+1	0	docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
+55	1	docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+67	0	docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+
+## removed lines in those files (and what replaced them)
+--- a/docs/repositioning/d1-publication/functional/A6.3b.md
++++ b/docs/repositioning/d1-publication/functional/A6.3b.md
+@@ -3,2 +3,5 @@
+-**Authorized implementation, stopping at the independent acceptance checkpoint.** The authorization is
+-[A6-DECISIONS.md](A6-DECISIONS.md), section 15. The architecture is [A6.3-ARCHITECTURE.md](A6.3-ARCHITECTURE.md)
+@@ -855,0 +859,200 @@ self-accepted, merged, deployed or activated, and the next roadmap increment is
+--- a/docs/repositioning/d1-publication/functional/ROADMAP.md
++++ b/docs/repositioning/d1-publication/functional/ROADMAP.md
+@@ -65,2 +65,5 @@ is unchanged in content and A6.3a is absent. A6.3a is closed** (sections 7.37 to
+-20). **A6.3b was then authorized (A6-DECISIONS.md, section 15) and built as the draft aestheticfunction/dspack-studio#196,
+-experimental only; it is stopped at its independent acceptance checkpoint** (section 7.41; [A6.3b.md](A6.3b.md)).
+@@ -107 +110 @@ The owner's direction for this page:
+-| **Pilot A's save and restore** | A bounded plan, **adopted** with its four decisions PA-1 to PA-4 (section 7.27). **A6a**, the reader's notice, is **closed**: accepted (`e73be0a`), merged at `1f44d45` (aestheticfunction/dspack-studio#192), verified on `main
+@@ -147 +150 @@ Three things the earlier roadmap did not account for. Each was read in the code
+-| **A6** | **Save and restore** a project with its compositions · **in three increments (A6-D18): A6.1 closed, A6.2 closed; A6.3 in two (A6.3-D13): A6.3a closed; A6.3b at its independent acceptance checkpoint** | One additive `compositions` section on format
+@@ -151 +154 @@ Three things the earlier roadmap did not account for. Each was read in the code
+-| **A6.3b** | **Persistence, recovery and the designer's experience** · **authorized; draft #196 at the independent acceptance checkpoint (section 7.41)** | Staged restore, the restore record and report, recovery, "Save a copy…" and "Restore a copy…" | *
+@@ -292 +295 @@ flowchart LR
+-  A1 --> A6["A6 · Save and restore (A6.1 closed → A6.2 closed → A6.3a closed → A6.3b)"]
+@@ -1024 +1027 @@ Record: [A6.3b.md](A6.3b.md); [A6-DECISIONS.md](A6-DECISIONS.md), section 15.
+-| Status | **Draft pull request aestheticfunction/dspack-studio#196; stopped at the targeted independent acceptance checkpoint.** Not self-accepted, merged, deployed or activated; the next roadmap increment not begun |
+@@ -1029,0 +1033,16 @@ Record: [A6.3b.md](A6.3b.md), section 22; [A6-DECISIONS.md](A6-DECISIONS.md), se
+--- a/docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
++++ b/docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
+@@ -21,0 +22 @@ to read the results. Every value in every test is synthetic. The Cloudflare acco
+--- a/docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
++++ b/docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+@@ -1 +1 @@
+-9b1b1c15718320732a4878ce97be70f4fcce8182848490e3e74c8bf6d763c936  README.md
+@@ -24,0 +25,54 @@ d8c8e37988916059acf9ddbbe2762afba2515991609dac080712da518ec401a9  ci/summary.txt
+
+## 59ccf00..e588bf1 ROADMAP (functional/ROADMAP.md) numstat and removed lines
+16	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+--- a/docs/repositioning/d1-publication/functional/ROADMAP.md
+@@ -1048,0 +1049,16 @@ Record: [A6.3b.md](A6.3b.md), section 23; [A6-DECISIONS.md](A6-DECISIONS.md), se
+
+## The preserved A6.3b final review (405c255) against the reviewer's own commit 5a90040
+tree of docs/repositioning/d1-publication/a6-3b-corrections-review at 5a90040: 494254614f9a2a411519ade2f5d20319bf62c7c6
+tree of docs/repositioning/d1-publication/a6-3b-corrections-review at 405c255: 494254614f9a2a411519ade2f5d20319bf62c7c6
+tree of docs/repositioning/d1-publication/a6-3b-corrections-review at e588bf1: 494254614f9a2a411519ade2f5d20319bf62c7c6
+
+## Every review directory and earlier evidence directory: tree at 59ccf00 and at e588bf1
+same docs/repositioning/d1-publication/173-l1-l4-review c62a01901235
+same docs/repositioning/d1-publication/177-178-review 58878872994e
+same docs/repositioning/d1-publication/a1-c-a1-1-review 650bdc96acb1
+same docs/repositioning/d1-publication/a1-c-a1-2-review 2db2a9c30a13
+same docs/repositioning/d1-publication/a1-review 2d3904ed8bb4
+same docs/repositioning/d1-publication/a3-corrections-review 1f7c494302ca
+same docs/repositioning/d1-publication/a3-review 1e2fd7e7342f
+same docs/repositioning/d1-publication/a4-corrections-review 765e98ac04c7
+same docs/repositioning/d1-publication/a4-review c1a85074fe73
+same docs/repositioning/d1-publication/a4-sf1-review 74f35c590384
+same docs/repositioning/d1-publication/a5-corrections-review 198273687d79
+same docs/repositioning/d1-publication/a5-n1-review 4aebe45cac38
+same docs/repositioning/d1-publication/a5-review a37cd109a99a
+same docs/repositioning/d1-publication/a6-1-corrections-review 10bc1e0aa1c1
+same docs/repositioning/d1-publication/a6-1-review e7560f6641a6
+same docs/repositioning/d1-publication/a6-2-corrections-review 1ac037373588
+same docs/repositioning/d1-publication/a6-2-review 972498720783
+same docs/repositioning/d1-publication/a6-3a-corrections-review 52fec488c8a9
+same docs/repositioning/d1-publication/a6-3a-review b8d710f9e9ae
+same docs/repositioning/d1-publication/a6-3b-corrections-review 494254614f9a
+same docs/repositioning/d1-publication/a6-3b-review d98d288806e4
+same docs/repositioning/d1-publication/a6a-corrections-review 5b9ec55d328a
+same docs/repositioning/d1-publication/a6a-review 81affcbca745
+same docs/repositioning/d1-publication/d11a-review c839a3f9a05c
+same docs/repositioning/d1-publication/d11b-review 33ea5cc003c1
+same docs/repositioning/d1-publication/d12-review 22eb7680aaf5
+same docs/repositioning/d1-publication/d13a-remediation-review 185f1c21e6e0
+same docs/repositioning/d1-publication/d13a-review d14d4a5043a1
+same docs/repositioning/d1-publication/f2-composer-acceptance-review b4f2295a1ade
+same docs/repositioning/d1-publication/f2-emitter-rc-review f54f0d0e7e2a
+same docs/repositioning/d1-publication/f2-g1-generator-review e08bace92388
+same docs/repositioning/d1-publication/f2-s1-review d7a981138058
+same docs/repositioning/d1-publication/v1-v3-review 0b780dca9d73
+same docs/repositioning/d1-publication/v4-review 5cc628f120e1
+same docs/repositioning/d1-publication/v41-c5-review bf8a9d76d2c4
+same docs/repositioning/d1-publication/v5-final-review 01129ffebc74
+same docs/repositioning/d1-publication/v5-review 87282da1ad86
+same docs/repositioning/d1-publication/v6-c1-review e3abac7c9bcd
+same docs/repositioning/d1-publication/v6-final-review 90af9653b735
+same docs/repositioning/d1-publication/v6b-m1-review 9c8538fb528d
+same docs/repositioning/d1-publication/v6b-review 6728ac05ccc9
+same docs/repositioning/d1-publication/functional/a1-evidence 10831ca64989
+same docs/repositioning/d1-publication/functional/a3-evidence 84c753d4625a
+same docs/repositioning/d1-publication/functional/a4-evidence bdff42b446a1
+same docs/repositioning/d1-publication/functional/a5-evidence 5be8ef374217
+same docs/repositioning/d1-publication/functional/a6-1-evidence 3794f7107d5f
+same docs/repositioning/d1-publication/functional/a6-2-architecture-evidence bcc6043bcad1
+same docs/repositioning/d1-publication/functional/a6-2-evidence 094d71c4146f
+same docs/repositioning/d1-publication/functional/a6-3-architecture-evidence 2ea5bd2bd5f4
+same docs/repositioning/d1-publication/functional/a6-3a-evidence caac681cde0a
+same docs/repositioning/d1-publication/functional/a6-3b-evidence 157af0965a23
+same docs/repositioning/d1-publication/functional/a6-architecture-evidence f1c32a111ddc
+same docs/repositioning/d1-publication/functional/a6a-evidence b7fac1ea1726
+same docs/repositioning/d1-publication/v6 0bd4e2524573
+same docs/blocks 8316fb39f6e2

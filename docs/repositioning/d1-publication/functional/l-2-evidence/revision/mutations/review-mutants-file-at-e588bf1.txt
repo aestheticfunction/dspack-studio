@@ -1,0 +1,9 @@
+# tools/mutations-review.py with TEST=zz-l2-at-e588bf1.test.ts (e588bf1's l2-in-flight.test.ts, 72 tests, copied in for the run and removed): V-07, V-09, V-18
+
+V-07 the gate is confirmed before the confirming authority read, not after it
+    caught: NO (0 of 72 fail) {}
+V-09 resolve authorizes again while the host renders (concurrently), not after it
+    caught: NO (0 of 72 fail) {}
+V-18 an authority read that throws at the confirmation is taken as no change
+    caught: NO (0 of 72 fail) {}
+test file: zz-l2-at-e588bf1.test.ts; discovery.ts restored byte-for-byte

@@ -1,0 +1,8 @@
+checked (UTC): 2026-12-19T14:40:21Z
+commit 405c25532dadda48ae8870a49b5a46f4f85456fb (branch claude/eloquent-einstein-lctngn), parent c899d6f01413b13849b7f3bf026018955d73060c (the merge)
+paths it changes from the merge: 66, outside docs/repositioning/d1-publication/a6-3b-corrections-review/: 0
+tree of docs/repositioning/d1-publication/a6-3b-corrections-review: 494254614f9a2a411519ade2f5d20319bf62c7c6; at 5a90040: 494254614f9a2a411519ade2f5d20319bf62c7c6
+tracked files: 66
+checksums from a clean extract of 405c25532dadda48ae8870a49b5a46f4f85456fb: 65/65
+byte-identical to the extract of 5a90040: yes
+on main: no

@@ -1,0 +1,24 @@
+# Scope of the revision: e588bf1 (the correction baseline) to 5b41ca667cceac0e9a8b1977b8cf01aad67e3fb7 (the test commits), outside docs/
+
+## git diff --stat e588bf1 HEAD -- . ':!docs'
+ .../experimental/workspace/l2-in-flight.test.ts    | 154 ++++++++++++++++++++-
+ e2e/composer-a5-lifecycle.spec.ts                  |  76 +++++++++-
+ 2 files changed, 226 insertions(+), 4 deletions(-)
+
+## Files changed outside docs/ (name-status)
+M	apps/composer/experimental/workspace/l2-in-flight.test.ts
+M	e2e/composer-a5-lifecycle.spec.ts
+
+## Blobs that must not change: e588bf1 / HEAD
+apps/composer/experimental/workspace/discovery.ts a7fb3e6b29a7c751144a694836070605787a99e8 a7fb3e6b29a7c751144a694836070605787a99e8 equal
+apps/composer/experimental/workspace/simulation-lifecycle.ts 2f052955bb8d435c4135df336c270c59a677d26f 2f052955bb8d435c4135df336c270c59a677d26f equal
+e2e/a5-gate.ts 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb 9e59dbd8e9710218f06957ab7c30a5eeb5056bdb equal
+playwright.composer-experimental.config.ts 335da9da9af6105dc74fe4c42518e4ce4730538a 335da9da9af6105dc74fe4c42518e4ce4730538a equal
+playwright.config.ts 912600e013629607b33af2aa1049d599b0e7c8f2 912600e013629607b33af2aa1049d599b0e7c8f2 equal
+.github/workflows/ci.yml c9b6fef917fbcce4c68044bc6365ae47396341ae c9b6fef917fbcce4c68044bc6365ae47396341ae equal
+pnpm-lock.yaml d9a22c165b7544e129d170fa4f8becaff8c28961 d9a22c165b7544e129d170fa4f8becaff8c28961 equal
+package.json 3f79967daa31a20713753d0da4d28c5134a9d3c2 3f79967daa31a20713753d0da4d28c5134a9d3c2 equal
+apps/composer/package.json 2be758a22a8ad52eea8f28493062ba9da64fc95d 2be758a22a8ad52eea8f28493062ba9da64fc95d equal
+
+## Anything under app/, packages/, .github/ or any package.json/lockfile changed?
+  (end of list)

@@ -1,0 +1,6 @@
+NC-N1a a showing's failure no longer sets a pending evaluation aside: 2 of 21 fail
+    A5 N1: a showing's own refusal or failure is never undone by an older evaluation 2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown
+    A5 N1: a showing's own refusal or failure is never undone by an older evaluation 4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path
+NC-N1b a showing's refusal no longer sets a pending evaluation aside: 1 of 21 fail
+    A5 N1: a showing's own refusal or failure is never undone by an older evaluation 1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing
+restored: d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b

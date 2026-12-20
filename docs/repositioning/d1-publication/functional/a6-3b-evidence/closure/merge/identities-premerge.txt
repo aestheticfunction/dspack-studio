@@ -1,0 +1,63 @@
+checked (UTC): 2026-12-19T14:29:05Z
+== identities resolved ==
+e2ecfde444dac1baed658836c1b78b8d59c0d600   -> e2ecfde444dac1baed658836c1b78b8d59c0d600  Merge pull request #195: A6.3a promotion-record safety (F-1 to F-6, L-4, L-5 and R-1 corre
+14d14c3293a0840213657921256ab9eaf4e8df95   -> 14d14c3293a0840213657921256ab9eaf4e8df95  docs(a6.3b): F-1 to F-3 recorded; evidence; roadmap 7.42
+5a90040                                    -> 5a9004038cc8e216b4c0b821eba200ad67ff3a75  docs(a6.3b): targeted independent review of #196 at 14d14c3: ACCEPT
+756311c                                    -> 756311c0bd20b5d152843671688c9416de5ba794  docs(a6.3b): independent acceptance review of #196 at 6c9f2fe: TARGETED REVISIONS REQUIRED
+6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852   -> 6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852  docs(a6.3b): the final-head failure, its investigation and N7's correction
+58888a5                                    -> 58888a5ad21d8521d8c501447ae7f99b8639588b  fix(a6.3b): F-1 Save a copy reads RD-5; F-3 an unexpected restore failure is said
+178430a                                    -> 178430a364896d3bac176d0deec2999be4c2ac38  test(a6.3b): F-1 to F-3 failing first, at code identical to 6c9f2fe
+6c1428f                                    -> 6c1428f9ac791479a8c721bfb86b4fc277833fd6  docs(a6.3b): preserve the independent review (756311c), unedited
+7a14f06                                    -> 7a14f067ca7733e79f05b459405d263d6c8606e2  test(a6.3b): N7 shows Projects only once no look at the restore's lock is in progress
+b534210                                    -> b534210db78972f54580ddabf235f5a27c6fc9d2  docs(a6.3a): formal closure: merge, main CI, production, O-1 to O-3
+09ea49e                                    -> 09ea49e940e121c37036f47637004836ecd78889  docs(a6.3a): preserve the final independent review (ACCEPT), unedited, from 3637a97
+== toolchain at the accepted head ==
+"@aestheticfunction/dspack-emit": "^0.10.0"
+dspack-gen": "0.7.1"
+dspack-gen": "^0.7.1"
+runtime identity (COMPOSITIONS_RUNTIME_VERSION) at the accepted head: r1a-3; at e2ecfde: r1a-3
+paths changed e2ecfde..accepted head outside docs/:
+  M	apps/composer/experimental/portability/a6-2-isolation.test.ts
+  A	apps/composer/experimental/portability/a6-3b-corrections.test.ts
+  A	apps/composer/experimental/portability/a6-3b-restore.test.ts
+  A	apps/composer/experimental/portability/a6-3b-save.test.ts
+  A	apps/composer/experimental/portability/a6-3b-words.test.ts
+  A	apps/composer/experimental/portability/locks.ts
+  A	apps/composer/experimental/portability/report.ts
+  A	apps/composer/experimental/portability/restore.ts
+  A	apps/composer/experimental/portability/save-copy.ts
+  A	apps/composer/experimental/portability/words.ts
+  M	apps/composer/experimental/shell/project-chip.tsx
+  M	apps/composer/experimental/shell/projects-home.tsx
+  A	apps/composer/experimental/shell/restore-rows.tsx
+  A	apps/composer/experimental/shell/save-copy-dialog.tsx
+  M	apps/composer/experimental/shell/shell-ui.tsx
+  A	apps/composer/experimental/shell/what-arrived.tsx
+  A	apps/composer/experimental/workspace/a6-3b-context.test.ts
+  A	apps/composer/experimental/workspace/a6-3b-rd5.test.ts
+  M	apps/composer/experimental/workspace/authoring.ts
+  M	apps/composer/experimental/workspace/context.ts
+  M	apps/composer/experimental/workspace/library.tsx
+  A	apps/composer/experimental/workspace/restore-line.tsx
+  M	apps/composer/experimental/workspace/runtime.ts
+  M	apps/composer/experimental/workspace/storage.ts
+  M	apps/composer/scripts/check-default-artifact.mjs
+  A	e2e/a6-3b.ts
+  M	e2e/a6a.ts
+  A	e2e/composer-a6-3b-a11y.spec.ts
+  A	e2e/composer-a6-3b-corrections.spec.ts
+  A	e2e/composer-a6-3b-recovery.spec.ts
+  A	e2e/composer-a6-3b-standing.spec.ts
+  A	e2e/composer-a6-3b-tabs.spec.ts
+  A	e2e/composer-a6-3b.spec.ts
+  M	e2e/composer-a6a-experimental.spec.ts
+  M	e2e/composer-beta.spec.ts
+  M	e2e/composer-blocks-a11y.spec.ts
+  M	e2e/composer-blocks-provenance.spec.ts
+  M	e2e/composer-blocks.spec.ts
+  M	e2e/composer-d13a.spec.ts
+  M	e2e/composer-v1-bar.spec.ts
+  M	e2e/composer-v2-stage.spec.ts
+  M	e2e/composer-v4.spec.ts
+  M	e2e/composer-v6a.spec.ts
+  M	playwright.composer-experimental.config.ts

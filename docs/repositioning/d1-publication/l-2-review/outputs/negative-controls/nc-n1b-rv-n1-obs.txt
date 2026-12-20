@@ -1,0 +1,8 @@
+[A2UI 0.9.1] one revision, unheld: 6 authority reads, 30 digests, in order RddddddRddddddddddddRddddRddddRddddR
+[A2UI 0.9.1] held, released one at a time (reads so far / digests queued, per step): 1r/1q 1r/1q 1r/1q 1r/1q 4r/4q 4r/4q 4r/4q 4r/4q 4r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/3q 5r/2q 5r/2q 5r/2q 6r/1q
+[A2UI 0.9.1] state reached (every read of the revision made, digests still queued): true
+[A2UI 0.9.1] digests still held when the showing was refused: 1; after they were released: nodes added or removed ["-sim-unavailable","+sim-show"]; announcements []; "Show it" present 1; surfaces drawn 0
+[A2UI 1.0] one revision, unheld: 6 authority reads, 30 digests, in order RddddddRddddddddddddRddddRddddRddddR
+[A2UI 1.0] held, released one at a time (reads so far / digests queued, per step): 1r/1q 1r/1q 1r/1q 1r/1q 4r/4q 4r/4q 4r/4q 4r/4q 4r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/4q 5r/3q 5r/2q 5r/2q 5r/2q 6r/1q
+[A2UI 1.0] state reached (every read of the revision made, digests still queued): true
+[A2UI 1.0] digests still held when the showing was refused: 1; after they were released: nodes added or removed ["-sim-unavailable","+sim-show"]; announcements []; "Show it" present 1; surfaces drawn 0

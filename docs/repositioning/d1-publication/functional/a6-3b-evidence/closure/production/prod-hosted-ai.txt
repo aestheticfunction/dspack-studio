@@ -1,0 +1,7 @@
+(node:3458) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   active (100%) c5ba85c6-efde-45e1-9c30-484a6c3b0267: HOSTED_AI "off"
+ok   latest upload (not deployed) cc338009-ffcf-466e-893f-4525979c2434: HOSTED_AI "off"
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.

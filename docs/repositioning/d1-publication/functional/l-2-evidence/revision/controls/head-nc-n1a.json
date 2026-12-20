@@ -1,0 +1,397 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/tmp/claude-0/s/688853027030/scratchpad/pw/wrap.config.ts",
+      "composer-a5-lifecycle.spec.ts",
+      "-g",
+      "L13|L14"
+    ],
+    "configFile": "/tmp/claude-0/s/688853027030/scratchpad/pw/wrap.config.ts",
+    "rootDir": "/home/user/dspack-studio/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/688853027030/scratchpad/pw/results-playwright-composer-experimental-config-ts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "composer-experimental",
+        "name": "composer-experimental",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-blocks.spec.ts",
+          "composer-blocks-provenance.spec.ts",
+          "composer-blocks-receipts.spec.ts",
+          "composer-blocks-a11y.spec.ts",
+          "composer-beta.spec.ts",
+          "composer-library.spec.ts",
+          "composer-authoring.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-template.spec.ts",
+          "composer-refinement.spec.ts",
+          "composer-promotion.spec.ts",
+          "composer-states.spec.ts",
+          "composer-transitions.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-renderer-fidelity.spec.ts",
+          "composer-p2b.spec.ts",
+          "composer-p2b-review.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-d13a.spec.ts",
+          "composer-v1-bar.spec.ts",
+          "composer-v2-stage.spec.ts",
+          "composer-v3-toolbar.spec.ts",
+          "composer-v40.spec.ts",
+          "composer-v4.spec.ts",
+          "composer-v41.spec.ts",
+          "composer-c5.spec.ts",
+          "composer-layer-order-workspace.spec.ts",
+          "composer-v5-journeys.spec.ts",
+          "composer-v5-layout.spec.ts",
+          "composer-v5-drawing.spec.ts",
+          "composer-v6a.spec.ts",
+          "composer-v6b.spec.ts",
+          "composer-v6b-b1.spec.ts",
+          "composer-v6c.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-v6-close.spec.ts",
+          "composer-a1-experimental.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6a-experimental.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts",
+          "composer-a6-3b.spec.ts",
+          "composer-a6-3b-recovery.spec.ts",
+          "composer-a6-3b-tabs.spec.ts",
+          "composer-a6-3b-a11y.spec.ts",
+          "composer-a6-3b-standing.spec.ts",
+          "composer-a6-3b-corrections.spec.ts",
+          "composer-l2.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/claude-0/s/688853027030/scratchpad/pw/results-playwright-composer-experimental-config-ts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "a2uiVersion": "1.0"
+        },
+        "id": "composer-experimental-a2ui-1.0",
+        "name": "composer-experimental-a2ui-1.0",
+        "testDir": "/home/user/dspack-studio/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-playground.spec.ts",
+          "composer-tasks.spec.ts",
+          "composer-withdrawal.spec.ts",
+          "composer-appearance.spec.ts",
+          "composer-interaction.spec.ts",
+          "composer-discovery.spec.ts",
+          "composer-authority.spec.ts",
+          "composer-library.spec.ts",
+          "composer-d11a.spec.ts",
+          "composer-d11a-remediation.spec.ts",
+          "composer-v6d.spec.ts",
+          "composer-v6e.spec.ts",
+          "composer-f2-buttons-experimental.spec.ts",
+          "composer-a3-conversion.spec.ts",
+          "composer-a3-corrections.spec.ts",
+          "composer-a4-data-fields.spec.ts",
+          "composer-a5-agents.spec.ts",
+          "composer-a5-lifecycle.spec.ts",
+          "composer-a6-1.spec.ts",
+          "composer-a6-3a.spec.ts",
+          "composer-a6-3a-corrections.spec.ts",
+          "composer-a6-3a-r1.spec.ts",
+          "composer-a6-3b.spec.ts",
+          "composer-a6-3b-standing.spec.ts",
+          "composer-a6-3b-corrections.spec.ts",
+          "composer-l2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/claude-0/s/688853027030/scratchpad/pw/playwright-composer-experimental-config-ts.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-a5-lifecycle.spec.ts",
+      "file": "composer-a5-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "A5 corrections: the simulation's lifecycle",
+          "file": "composer-a5-lifecycle.spec.ts",
+          "line": 115,
+          "column": 6,
+          "specs": [
+            {
+              "title": "L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17210,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T00:03:06.360Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8a4dd7ebb0916085f839-3ced5a40514b4bcf3cec",
+              "file": "composer-a5-lifecycle.spec.ts",
+              "line": 407,
+              "column": 3
+            },
+            {
+              "title": "L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental",
+                  "projectName": "composer-experimental",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 13235,
+                      "error": {
+                        "message": "Error: nothing added or removed, even for a moment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"-sim-unreadable\",\u001b[39m\n\u001b[31m+   \"+sim-show\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: nothing added or removed, even for a moment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"-sim-unreadable\",\u001b[39m\n\u001b[31m+   \"+sim-show\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:466:83",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts",
+                          "column": 83,
+                          "line": 466
+                        },
+                        "snippet": "  464 |     await gate.drain(page);\n  465 |     await page.waitForTimeout(1500);\n> 466 |     expect(await gate.nodes(page), \"nothing added or removed, even for a moment\").toEqual([]);\n      |                                                                                   ^\n  467 |     await expect(page.getByTestId(\"sim-unreadable\")).toContainText(\"not a withdrawal or a refusal\");\n  468 |     expect((await gate.said(page)).slice(mark), \"no announcement\").toEqual([]);\n  469 |     // Checking again is a fresh evaluation: it decides the standing, and Show it draws."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts",
+                            "column": 83,
+                            "line": 466
+                          },
+                          "message": "Error: nothing added or removed, even for a moment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"-sim-unreadable\",\u001b[39m\n\u001b[31m+   \"+sim-show\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  464 |     await gate.drain(page);\n  465 |     await page.waitForTimeout(1500);\n> 466 |     expect(await gate.nodes(page), \"nothing added or removed, even for a moment\").toEqual([]);\n      |                                                                                   ^\n  467 |     await expect(page.getByTestId(\"sim-unreadable\")).toContainText(\"not a withdrawal or a refusal\");\n  468 |     expect((await gate.said(page)).slice(mark), \"no announcement\").toEqual([]);\n  469 |     // Checking again is a fresh evaluation: it decides the standing, and Show it draws.\n    at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:466:83"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T00:03:23.733Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/688853027030/scratchpad/pw/results-playwright-composer-experimental-config-ts/composer-a5-lifecycle-A5-c-f04b3-nknown-Check-again-recovers-composer-experimental/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts",
+                        "column": 83,
+                        "line": 466
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8a4dd7ebb0916085f839-a7929b55a5193e5b57aa",
+              "file": "composer-a5-lifecycle.spec.ts",
+              "line": 449,
+              "column": 3
+            },
+            {
+              "title": "L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14702,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T00:03:06.353Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8a4dd7ebb0916085f839-2e2ed7f541f6ee1b8f9e",
+              "file": "composer-a5-lifecycle.spec.ts",
+              "line": 407,
+              "column": 3
+            },
+            {
+              "title": "L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-experimental-a2ui-1.0",
+                  "projectName": "composer-experimental-a2ui-1.0",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 12359,
+                      "error": {
+                        "message": "Error: nothing added or removed, even for a moment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"-sim-unreadable\",\u001b[39m\n\u001b[31m+   \"+sim-show\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: nothing added or removed, even for a moment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"-sim-unreadable\",\u001b[39m\n\u001b[31m+   \"+sim-show\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:466:83",
+                        "location": {
+                          "file": "/home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts",
+                          "column": 83,
+                          "line": 466
+                        },
+                        "snippet": "  464 |     await gate.drain(page);\n  465 |     await page.waitForTimeout(1500);\n> 466 |     expect(await gate.nodes(page), \"nothing added or removed, even for a moment\").toEqual([]);\n      |                                                                                   ^\n  467 |     await expect(page.getByTestId(\"sim-unreadable\")).toContainText(\"not a withdrawal or a refusal\");\n  468 |     expect((await gate.said(page)).slice(mark), \"no announcement\").toEqual([]);\n  469 |     // Checking again is a fresh evaluation: it decides the standing, and Show it draws."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts",
+                            "column": 83,
+                            "line": 466
+                          },
+                          "message": "Error: nothing added or removed, even for a moment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"-sim-unreadable\",\u001b[39m\n\u001b[31m+   \"+sim-show\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  464 |     await gate.drain(page);\n  465 |     await page.waitForTimeout(1500);\n> 466 |     expect(await gate.nodes(page), \"nothing added or removed, even for a moment\").toEqual([]);\n      |                                                                                   ^\n  467 |     await expect(page.getByTestId(\"sim-unreadable\")).toContainText(\"not a withdrawal or a refusal\");\n  468 |     expect((await gate.said(page)).slice(mark), \"no announcement\").toEqual([]);\n  469 |     // Checking again is a fresh evaluation: it decides the standing, and Show it draws.\n    at /home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts:466:83"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T00:03:24.181Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/688853027030/scratchpad/pw/results-playwright-composer-experimental-config-ts/composer-a5-lifecycle-A5-c-f04b3-nknown-Check-again-recovers-composer-experimental-a2ui-1-0/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/e2e/composer-a5-lifecycle.spec.ts",
+                        "column": 83,
+                        "line": 466
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8a4dd7ebb0916085f839-d5296a0137a691581879",
+              "file": "composer-a5-lifecycle.spec.ts",
+              "line": 449,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T00:03:05.744Z",
+    "duration": 31320.89,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

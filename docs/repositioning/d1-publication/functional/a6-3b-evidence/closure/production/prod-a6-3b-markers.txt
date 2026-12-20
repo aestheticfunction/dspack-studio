@@ -1,0 +1,19 @@
+control: the markers in the source of 9 files, at c899d6f01413b13849b7f3bf026018955d73060c and at e2ecfde444dac1baed658836c1b78b8d59c0d600
+  head / not in main: "This project cannot be saved yet"
+  head / not in main: "This file will have no compositions at all, not only the one above. It is what Export gave before."
+  head / not in main: "This project changed in another tab. This is the copy as it is now."
+  head / not in main: "-screens-and-journeys"
+  head / not in main: "Before an agent can use them"
+  head / not in main: "Nothing is approved on this device yet. A copy never carries approval: run the checks here and approve each version you want agents to use."
+  head / not in main: "This browser cannot keep restores in different tabs apart"
+  head / not in main: "did not finish. Everything in the file was copied to this browser, but the project was not added to your list."
+  head / not in main: "was added to your projects, but this browser’s storage for Composer was cleared while it was being restored, so the project is empty."
+  head / not in main: "composer.experimental.restore."
+  head / not in main: "Restored copy"
+  head / not in main: "save-copy-dialog"
+  head / not in main: "save-blocked-alert"
+  head / not in main: "what-arrived"
+  head / not in main: "restore-rows"
+  head / not in main: "restore-line"
+prod-default: 29 files; files carrying a marker: 0; markers seen: 0 of 16
+ok

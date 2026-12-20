@@ -1,0 +1,307 @@
+== identities
+head      14d14c3293a0840213657921256ab9eaf4e8df95
+baseline  6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852
+main      e2ecfde444dac1baed658836c1b78b8d59c0d600
+merge-base(main, head) e2ecfde444dac1baed658836c1b78b8d59c0d600
+baseline is ancestor of head: yes
+== commits baseline..head
+6c1428f docs(a6.3b): preserve the independent review (756311c), unedited
+aa999a7 docs(a6.3b): F-1 to F-3 authorized; the plan before any code
+178430a test(a6.3b): F-1 to F-3 failing first, at code identical to 6c9f2fe
+58888a5 fix(a6.3b): F-1 Save a copy reads RD-5; F-3 an unexpected restore failure is said
+14d14c3 docs(a6.3b): F-1 to F-3 recorded; evidence; roadmap 7.42
+== per-commit files outside docs/
+-- 6c1428f docs(a6.3b): preserve the independent review (756311c), unedited
+-- aa999a7 docs(a6.3b): F-1 to F-3 authorized; the plan before any code
+-- 178430a test(a6.3b): F-1 to F-3 failing first, at code identical to 6c9f2fe
+   A	apps/composer/experimental/portability/a6-3b-corrections.test.ts
+   A	e2e/composer-a6-3b-corrections.spec.ts
+   M	playwright.composer-experimental.config.ts
+-- 58888a5 fix(a6.3b): F-1 Save a copy reads RD-5; F-3 an unexpected restore failure is said
+   M	apps/composer/experimental/portability/save-copy.ts
+   M	apps/composer/experimental/portability/words.ts
+   M	apps/composer/experimental/shell/projects-home.tsx
+   M	apps/composer/scripts/check-default-artifact.mjs
+-- 14d14c3 docs(a6.3b): F-1 to F-3 recorded; evidence; roadmap 7.42
+== baseline..head outside docs/ (numstat)
+322	0	apps/composer/experimental/portability/a6-3b-corrections.test.ts
+24	4	apps/composer/experimental/portability/save-copy.ts
+8	1	apps/composer/experimental/portability/words.ts
+12	1	apps/composer/experimental/shell/projects-home.tsx
+2	0	apps/composer/scripts/check-default-artifact.mjs
+372	0	e2e/composer-a6-3b-corrections.spec.ts
+2	2	playwright.composer-experimental.config.ts
+== baseline..head under docs/: status counts
+    165 A
+      5 M
+== baseline..head under docs/: modified or deleted files
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/A6.3b.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
+M	docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+== added docs by directory
+      4 docs/repositioning/d1-publication/a6-3b-review
+      3 docs/repositioning/d1-publication/a6-3b-review/outputs/artifacts
+     12 docs/repositioning/d1-publication/a6-3b-review/outputs/browser
+      1 docs/repositioning/d1-publication/a6-3b-review/outputs/ci
+      3 docs/repositioning/d1-publication/a6-3b-review/outputs/identity
+      7 docs/repositioning/d1-publication/a6-3b-review/outputs/mutation
+     10 docs/repositioning/d1-publication/a6-3b-review/outputs/page-controls
+      2 docs/repositioning/d1-publication/a6-3b-review/outputs/production
+      8 docs/repositioning/d1-publication/a6-3b-review/outputs/screens
+      3 docs/repositioning/d1-publication/a6-3b-review/outputs/unit
+     17 docs/repositioning/d1-publication/a6-3b-review/probes
+      3 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections
+     11 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental-a2ui-1-0
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/failing-first/browser-results/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0
+      4 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/identity
+     11 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/isolation
+     18 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/negative-controls/browser
+      6 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/negative-controls/unit
+      7 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/passing
+     11 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/regression
+      4 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/regression/v6d
+      1 docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections/regression/v6d/failure-in-full-suite
+== the preserved review equals the review commit's directory
+tree at head   d98d288806e4386b752c02790e823c48f253f30a
+tree at review d98d288806e4386b752c02790e823c48f253f30a
+files          70
+== A6.3b.md: sections 1 to 21 unchanged
+baseline lines 640; head lines 855
+first 640 lines identical: yes
+numstat: 215	0	docs/repositioning/d1-publication/functional/A6.3b.md
+== A6-DECISIONS.md: sections 1 to 15 unchanged
+first 523 lines identical: yes
+numstat: 24	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+== ROADMAP.md diff
+diff --git a/docs/repositioning/d1-publication/functional/ROADMAP.md b/docs/repositioning/d1-publication/functional/ROADMAP.md
+index 266de36..12ae709 100644
+--- a/docs/repositioning/d1-publication/functional/ROADMAP.md
++++ b/docs/repositioning/d1-publication/functional/ROADMAP.md
+@@ -1004,12 +1004,29 @@ Record: [A6.3a.md](A6.3a.md), section 20; [A6-DECISIONS.md](A6-DECISIONS.md), se
+ | Points for the reviewer | Departures P-1 to P-8, with **P-5** (RD-5's blocker reuses the unreadable-record sentence); residual wording outside the authorized files; the dormant A6a warning code; an unreproduced 344 px width reading; the one-showing recovery visibility limitation; the final-head failure, its unconfirmed cause and N7's correction ([A6.3b.md](A6.3b.md), sections 10, 17 and 19) |
+ | Exact-head CI | Run 50326313562 at `087c4b7`, the documentation-complete head, and run 50326109859 at `61bffc9`, the first after the last code/test commit `3b678be`; attempt 1 each, read from the logs. `test` and `protocol-p0` success ("baseline unchanged", the S3 validators passing); Workers Builds success (preview uploads, not deployed); `production-hosted-ai-off` **skipped**, as on every pul
+ | The final head's failure and N7's correction | Run 50339373413 at `a51cdd4` (documentation only) **failed one test**: N7's second part showed no "did not finish" row on the first showing after the other tab reloaded; the local-only and real-agent steps after it did not run. Nothing rerun. A bounded local investigation found a **probable cause, not confirmed**: a tab reloaded with a project open
+-| Status | **Draft pull request aestheticfunction/dspack-studio#196; stopped at the independent acceptance checkpoint.** Not self-accepted, merged, deployed or activated; production unchanged on `7907a785` |
++| Status | **Draft pull request aestheticfunction/dspack-studio#196; stopped at the independent acceptance checkpoint.** Not self-accepted, merged, deployed or activated; production unchanged on `7907a785`. Superseded by section 7.42 |
+ | Carried, unchanged | A6.3-D2's limitation for writers that take no lock; D5's (no persistence, universal quota or atomic restoration guaranteed); D12's (historical builds unverified, concurrent mutation by older builds unsupported); real-device evidence (R28, N29) under A8, not executed; the pre-Pilot A reliability checkpoint's **six** items; **L-2**, a required, separately authorized pre-Pilot
+ | Next | Independent acceptance of A6.3b |
+ 
+ Record: [A6.3b.md](A6.3b.md); [A6-DECISIONS.md](A6-DECISIONS.md), section 15.
+ 
++### 7.42 A6.3b's independent review, the owner's supplemental authorization, and the targeted corrections
++
++| | Decision or result |
++|---|---|
++| The review | [REVIEW.md](../a6-3b-review/REVIEW.md), `756311c0bd20b5d152843671688c9416de5ba794` on `claude/nice-darwin-jrawqr`, of candidate `6c9f2fe`: **TARGETED REVISIONS REQUIRED**. Preserved unedited (`6c1428f`; tree equal to `756311c`'s, 70 files, 69 of 69 checksums from a clean extract) |
++| The owner's decision | The review accepted; **F-1, F-2 and F-3 authorized only**, on pull request 196 at `6c9f2fe`. The N7 correction and the one-showing recovery visibility limitation accepted for Pilot, not revisited. **O-1 to O-7 deferred.** Every limitation, accessibility obligation, reliability checkpoint and performance threshold retained ([A6-DECISIONS.md](A6-DECISIONS.md), section 16) |
++| Before any code | The reconciliation of F-1 to F-3 against the source, the planned files and the acceptance matrix C1 to C12 with six negative controls ([A6.3b.md](A6.3b.md), sections 22.1 to 22.4, `aa999a7`) |
++| As corrected | **F-1**: Save a copy reads a restored project's promotions record through `promotionsRead`, the function the gate and the writers use, so RD-5's fail-closed state reaches it: a restored project whose record is missing gets A6.2's own `promotions-unreadable` stop, no Save button, and the screens-and-journeys file only as the separate, disclosed choice (A6.3-D9); a project made her
++| Evidence | [a6-3b-evidence/corrections/](a6-3b-evidence/corrections/): **failing first** against `6c9f2fe`'s code (unit 4 of 23; browser 16 of 30 for F-1 and F-3, both design systems, both A2UI versions, plus 2 from my own test error, corrected and recorded); **passing** (unit 23 of 23 and 1,560 of 1,560 across portability, workspace and shell; browser 30 of 30); **negative controls** (four uni
++| Points for the reviewer | F-1 reuses P-5's sentence; C7's classification corrected; one more negative control than planned (S04); **newly observed, not corrected**: Finish restoring and Remove what was copied have the same `try … finally` without a `catch` that F-3 corrected for Restore a copy; after the screens-and-journeys file downloads, the status line says "Saved a copy of …" ([A6.3b.m
++| Exact-head CI | In the pull request's description ([A6.3b.md](A6.3b.md), section 22.13) |
++| Status | **Draft pull request aestheticfunction/dspack-studio#196; stopped at the targeted independent acceptance checkpoint.** Not self-accepted, merged, deployed or activated; the next roadmap increment not begun |
++| Carried, unchanged | Everything carried in section 7.41; O-1 to O-7 deferred; the one-showing limitation accepted for Pilot; R28 and N29 under A8, not executed; the strip limit 1.35 and the Overview limit 2.1 with its 1.40 to 1.70 watch |
++| Next | A targeted independent acceptance review of F-1 to F-3 and their immediate regression boundary |
++
++Record: [A6.3b.md](A6.3b.md), section 22; [A6-DECISIONS.md](A6-DECISIONS.md), section 16.
++
+ ## 8. Unchanged boundaries
+ 
+ - The experimental, default and local artifacts stay separate; the default build changes only in a step marked
+== other modified docs
+-- docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
+1	0	docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
+--- a/docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
++++ b/docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
++| [corrections/](corrections/) | The targeted corrections F-1, F-2 and F-3 (A6.3b.md section 22): the review's preservation, failing first, passing, negative controls, isolation, regression and identities, with its own README and `SHA256SUMS` |
+-- docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+96	1	docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+--- a/docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
++++ b/docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+-bbab458f3838df480388ad9581e3628dcda160d4b253980a66e97e62cac3d948  README.md
++9b1b1c15718320732a4878ce97be70f4fcce8182848490e3e74c8bf6d763c936  README.md
++cc4bd1f4baf109af83972ac15d5b457a878f3d5184e4361ba99c18e221661df8  corrections/README.md
++e4b56fa69e6916bc16098708f32c8b48639410583e41c5fdafe0b97f210cf418  corrections/SHA256SUMS
++97cb3c2992adcaa2537aa219e7a35cf64618657d08e0867c3fdd750cee19d344  corrections/failing-first/approval-control-fixed.json
++0d48ee33c2d03696182fd9c1ca62146fe8452248e066369a867e05125d4c3848  corrections/failing-first/approval-control-fixed.txt
++48029429d9ab1c5b605190ca26bbdd752f15bca06e2d979c2503bc7a5ed82238  corrections/failing-first/browser-corrections.txt
++e6378f0a50d67d2f21b5e4cba6a41765d539c09701de79cd8150a09ed2b89a05  corrections/failing-first/browser-results/.last-run.json
++222e7f1f9786cab2ae53f80045dece458d976e29773638016fbccf37ba9a7cdd  corrections/failing-first/browser-results/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md
++222e7f1f9786cab2ae53f80045dece458d976e29773638016fbccf37ba9a7cdd  corrections/failing-first/browser-results/composer-a6-3b-corrections-099f9-t-Finish-restoring-lists-it-composer-experimental/error-context.md
++0335ac8c33f65308d3cb341a61aefafb9de49266adce3e3b835f172f2bca35fd  corrections/failing-first/browser-results/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md
++0335ac8c33f65308d3cb341a61aefafb9de49266adce3e3b835f172f2bca35fd  corrections/failing-first/browser-results/composer-a6-3b-corrections-15c8a-ed-other-projects-unchanged-composer-experimental/error-context.md
++2db0d454622829ac5f14af0320e50a869194c9f6a4a9ff67f39a9675b63e2873  corrections/failing-first/browser-results/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental-a2ui-1-0/error-context.md
++bfc2a0e01ead87ca854b24db8be2456240c15b340b2f31ec102dfe7f6a0799bc  corrections/failing-first/browser-results/composer-a6-3b-corrections-57291-t-Finish-restoring-lists-it-composer-experimental/error-context.md
++c04dd689a8ef508ce44dc464e4b9029baa0d7cf2353a7f86517dd77f36b78a92  corrections/failing-first/browser-results/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental-a2ui-1-0/error-context.md
++c04dd689a8ef508ce44dc464e4b9029baa0d7cf2353a7f86517dd77f36b78a92  corrections/failing-first/browser-results/composer-a6-3b-corrections-63ad3-oval-boundary-is-unchanged--composer-experimental/error-context.md
++576f2af55cb8cb29381b9725b9a1cbf6d237705f777e52e273e2384ba59b3ffe  corrections/failing-first/browser-results/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md
++576f2af55cb8cb29381b9725b9a1cbf6d237705f777e52e273e2384ba59b3ffe  corrections/failing-first/browser-results/composer-a6-3b-corrections-ab3db-ault-the-same-file-restores-composer-experimental/error-context.md
++4e4a01813b5740d46ebad5d47546427c9d83863fcdbf7f788049d3c44cb63e7a  corrections/failing-first/browser-results/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md
++e29cd5a6b31c4e6257d3afc90fddf4385c6c83d8294a23b30111fb5d02ff25c9  corrections/failing-first/browser-results/composer-a6-3b-corrections-af893-it-holds-nothing-to-approve-composer-experimental/error-context.md
++93adfc865226e47a6ca18d0051c3e9ba7407bd993ae590172819523b786be4f6  corrections/failing-first/browser-results/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental-a2ui-1-0/error-context.md
++11ddb95d57e8f083e106d14c112c3ada03bf91b899911050b94f1d1818fb76a8  corrections/failing-first/browser-results/composer-a6-3b-corrections-b9c5c-ed-other-projects-unchanged-composer-experimental/error-context.md
++1528e5c6dcef93c37afbd5eb0bb133cbdfe58a86bd9934937092041f842fc4c6  corrections/failing-first/browser-results/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental-a2ui-1-0/error-context.md
++1528e5c6dcef93c37afbd5eb0bb133cbdfe58a86bd9934937092041f842fc4c6  corrections/failing-first/browser-results/composer-a6-3b-corrections-e44f2-ault-the-same-file-restores-composer-experimental/error-context.md
++f42ee5a6af13ca81cc96fc336df990076118f429109cc8945456955097b1ebb2  corrections/failing-first/browser-results/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental-a2ui-1-0/error-context.md
++aaf0a8a636fea7c6645c3ffe0aac94afb87a3c3f755609384b87024ed00761e8  corrections/failing-first/browser-results/composer-a6-3b-corrections-ee4d8-it-holds-nothing-to-approve-composer-experimental/error-context.md
++aadad27a81f2161701cc1414413b2a8ccde455aaa1cad2a3ec389aa930994c4c  corrections/failing-first/build-experimental-at-head.log.txt
++84efeafe421a87a4610bc026ac954f32f108618259395eeda7a252a886a23e1d  corrections/failing-first/spec-as-run.composer-a6-3b-corrections.spec.ts.txt
++d535d3074d943aa16cd8437d20a355f295397c5679f3353582abbb147654725c  corrections/failing-first/spec-own-error-fix.diff
++a702b626883c8dd95dd34aa32d7beb19e78cbfbe473ce19f15fd0effd03358c7  corrections/failing-first/unit-corrections-at-178430a.json
++f47096e9a504fe5b2a964ef0f8df14a9858b303c1d9e66a36a22d1a61be1dd95  corrections/failing-first/unit-corrections-at-178430a.txt
++74df495aed12e9dcc35bef411afc8ec275e8322913ae40e7c0e544fa23c988de  corrections/failing-first/unit-corrections.json
++c6571990834eb2d01c9cf81932d08723b20e77ffcab26dfa0b6c666f3ec892b7  corrections/failing-first/unit-corrections.txt
++64780476d7c009922fb61b78824660719337b62f195bf5a494de8027a395bff8  corrections/failing-first/unit-head.txt
++8d8332c20d59d3ec3c6bdb1d881006baf60ef1b8c172c3135cdde74ac096e21d  corrections/identity/identities.sh
++86fdd845f52c48df7f9ad39da68de13c101b35f93ad661cf632b734c0a0a1915  corrections/identity/identities.txt
++a35be9191c3092ba720054c6af1c6967cca35fcfc8fe75162b37a33ab0927384  corrections/identity/production.py
++92098b53962c4ad3b4fbd63f965b4f1e9d0a366436a7d82a46f34495a6fbe550  corrections/identity/production.txt
++1725e7bb221428836c678d8c5ad1caecf409be0e3c7851755bea1a1de12379ab  corrections/isolation/build-corrections.sh
++9e7a9259e2553234ce4abf0ef6cfdd869a7d4182e45b81df6c63f4db204dfc41  corrections/isolation/builds.txt
++89c0306070812555bc647b2dc3794ec5dc7059995380b42b3390660fe91bc6e2  corrections/isolation/compare-default-vs-6c9f2fe.txt
++9b0b91b6f80f533f03be7abfe80349e1c7c6bff2d8221e23998efd21578727fa  corrections/isolation/compare-default-vs-main.txt
++dc6196233f40cde89e01917288eb8a1c4e574a2c7f09b78f50f41fdbad052992  corrections/isolation/compare-experimental-vs-6c9f2fe.txt
++ef5a9e63f02916febbcc3c0706d86c7b84199827be0af729820822f92472a3db  corrections/isolation/compare-local-vs-6c9f2fe.txt
++8529831990afd59691cd8bef444dca440c178ff915f43f05b35ba85010a7ca23  corrections/isolation/explain-experimental-vs-6c9f2fe.txt
++d9e00548eb5ae05b4eb41553aa7b46d1679a38c19558792777eeed6a5c77ba40  corrections/isolation/explain-local-vs-6c9f2fe.txt
++e50d8235a7cd8689cdfb8081ba17a74a708abeeb1f77cf190784aaf148eb9ae0  corrections/isolation/markers-a6-3b-at-58888a5.txt
++26038328b529c6fa43bca07ae19be5400125f052b6bf279cf09fa28ee13c8247  corrections/isolation/markers-f3.txt
++597c9b17e50308cba4b02999cc1286be34dcbd5741e3a32e9642b946b8407dd0  corrections/isolation/scan-f3-marker.mjs
++62f430d6c119e307cf0388d4a934d3fdd3781bab29a23a604c34929ebcc7d511  corrections/negative-controls/browser/ncb-f1-build.txt
++84077d2ebff42f03d45c0b6435598c0ee9b05b67a3ae544830cd7a20ad3a1663  corrections/negative-controls/browser/ncb-f1-c2.txt
++e2d4669bcfcaa6144b6d1e43965621220c98a3bbba8547e486dcd75d7f3abcd9  corrections/negative-controls/browser/ncb-f1.diff
++0d2bdc360cdcc6f0f272608ec36b1925fd602a8f956ec9308aa415930cb7936d  corrections/negative-controls/browser/ncb-f2-build.txt
++3393c12e98c13b514d92a2975906515a5d200224f1e4e8360d92adefd880f7d6  corrections/negative-controls/browser/ncb-f2-c8.txt
++58ac44757ba9bbb3f5580358ed707f574776749d25a3f56857551e4df53e24e2  corrections/negative-controls/browser/ncb-f2.diff
++61c7477756be945e654ba3254f7ae3bf407b238ec75fcaac62c98eaf4f972a6a  corrections/negative-controls/browser/ncb-f2b-build.txt
++cbca9d0c81129d7e7c28b1e603fd6afeb7005148327b06df7559abc41e2be377  corrections/negative-controls/browser/ncb-f2b-c8.txt
++4425d2e2cf45024344239aec96c91f77c3d3506854f18d6d9669d184445ffeab  corrections/negative-controls/browser/ncb-f2b.diff
++8a6e913b169ccb87b1f5920a386fed33c94c7f2af49cb04bda538c0398bf1098  corrections/negative-controls/browser/ncb-f3a-build.txt
++8af306f7072dd400bcef94958a275679263eb71d6c98601af234a8af1ba4d91d  corrections/negative-controls/browser/ncb-f3a-c9-c11.txt
++c6a9b81fb2667a8ea736b74067ba6c4e302694eb28c282a1057c37743e646c34  corrections/negative-controls/browser/ncb-f3a.diff
++a7b8282d373639620c2fc90fde562f806815f54881a8edbcdba2aceffe4585c8  corrections/negative-controls/browser/ncb-f3b-build.txt
++c87e9831432e2672d0c16e12f7785b9529552f396e178d490f2f4e0a93537375  corrections/negative-controls/browser/ncb-f3b-c10.txt
++e92ed5a6bf7d3dee55de37a82090ec3d02425d19fa5c78c90302968846e96164  corrections/negative-controls/browser/ncb-f3b.diff
++24d7a7a25d87a7c4991b0daebc0456b7a2af1cea0316dca4a498eaad29f93dfd  corrections/negative-controls/browser/restored-build.txt
++8d7f49f758655b8e7de0b740a6926babeb76d2e960b39fe1422ad21ef551de51  corrections/negative-controls/browser/run-browser-nc.sh
++6987e75940096a8af2a7b412dfdc0344f38f477284f5baad1625decf6e717ec7  corrections/negative-controls/browser/summary-run.txt
++8637bff17fd64785db2495c615b1381e07128e353d476d90e845ee2abe7e71a5  corrections/negative-controls/unit/nc-f1-readrecord-again.txt
++43e7c7ad71087bdd3513b4910eab2fb319adeedee5273d481fd46e20b1d53db2  corrections/negative-controls/unit/nc-f1b-every-missing-unreadable.txt
++ffb3d768e0705116d51e0fde9c78d3524b8c6b6bb98f29d4871ff490052e01c0  corrections/negative-controls/unit/nc-f2-notes-dropped-s05.txt
++ff96bfd2422cdd6480a7c581d45a123cc2c75f1868fed74db4295256e0cc54ad  corrections/negative-controls/unit/nc-f2-qualifications-dropped-s04.txt
++2d9b9ea955859e0d8c1fafee5fc92149b35022792c77bcf0486b820845dc076e  corrections/negative-controls/unit/run-unit-nc.py
++d728ee899e5af0dc7677b59e8b883eb7e5bfc2c76052e0816075ea6e18ef53e7  corrections/negative-controls/unit/unit-summary.txt
++15c168aef7d4b0735e8ce2ad67d6b36c0035e3752609342ad6d6813c6fca2b67  corrections/passing/browser-corrections.json
++1d4180405ee2e502b3d0b821319a1106adc19794b371238339532637b20d2c73  corrections/passing/browser-corrections.txt
++19f4d4bab7ed194ef44804cca9eb71db3a5a8276e3aced1fc619a7f1c8ec5dbf  corrections/passing/build-experimental.log.txt
++70be7f58216388bc854dea1eacb4fc8bf3d62e9b5fb913b13eaf170e11bcf134  corrections/passing/typecheck-composer.txt
++68d0f5af0a08ad36b70922ecff7449e5c3a6c61b20024dbbc3f2ffaeb8a396d5  corrections/passing/unit-corrections.json
++a1e45c7f74858a5ca5accffefe7aab7ce2070d4790a014c486bcbfc4286c4ff6  corrections/passing/unit-corrections.txt
++fa70be111afeee913260f216a45b2238f9a8cb51dd750a8c9ad1445c47909b2d  corrections/passing/unit-portability-workspace-shell.txt
++4ecab311771d55899457c762785951f2fa2602c4c1193ccdc7550e4a793c1e26  corrections/regression/browser-agent-experimental.txt
++52f8057cb771101c9472bdf74613abb5a9f99c7f550d53fbff0ee806bc608edc  corrections/regression/browser-agent.txt
++0b107b1563f4ce444b75e3db90edf9d34d06c9e5f463057b28ff39ceeea62546  corrections/regression/browser-experimental-full.json
++1ffccbf01da4a3409b980ef4ab181c973bac5875ec481d37c7c304bc6183270f  corrections/regression/browser-experimental-full.txt
++3265c40ae8c1897f129bac0aa71ee5b23a19f8e6547dd4ba70d25ba102c0970b  corrections/regression/browser-local.txt
++a741320561f04427780ba35d89600dace5ecd8fcc1c139b0d28492518e6874a9  corrections/regression/browser-smoke.txt
++a2cb89ce8c11fff341370e262e8fd0996e5f283138878798a16385a34da68373  corrections/regression/playwright-wrapper-experimental.config.ts
++94cb5f03210129450e2c46e624a98a306926f895d2d544de40a2618856c893ff  corrections/regression/playwright-wrapper.config.ts
++e2ea096724819e297dbe4aca636d4ed59e43e06f2df32566752c3cfd371ae14b  corrections/regression/root-pnpm-test.txt
++7047554c18757107b7c67127aa0c50aa8d7024ed578f617f473faecd76b335b2  corrections/regression/run-browser.sh
++4711547e826c2d98b5f74993a58d46404a62ecce01067cbfaf065c0456c05a0b  corrections/regression/typecheck.txt
++b7dc64b171b78ce952ae5f6f93699230c9f9eaba17ef889b8d2d6cf55dd32b0d  corrections/regression/v6d/failure-in-full-suite/error-context.md
++329c41c4903c95ac19adaa1c1463cc76d6d4643f54901178e0422dfbbc5195bd  corrections/regression/v6d/repeat-20-at-58888a5.txt
++9de42e284d3a2416a0ec9f8bfbd6c0934a75c9fef7929e55933d327e53e87a4a  corrections/regression/v6d/repeat-20-at-6c9f2fe.txt
++52ab82ebc597f17e2d1d38331e0c79a1d1490d4ec98ff41b30e090a1642b569a  corrections/regression/v6d/repeat.sh
++b119c6442b7dd7e3871f5cf813f0cc291aa2c61197641728ed453d0600bd4dba  corrections/regression/v6d/summary.txt
++7684fcb75e2d0082833a9ad3f5e009fdd692b97b3a990b9c22cf45245e08d6e3  corrections/review-preservation.txt
+== unchanged since the baseline (empty diff expected)
+unchanged  apps/composer/app
+unchanged  packages
+unchanged  apps/authority
+unchanged  .github
+unchanged  pnpm-lock.yaml
+unchanged  package.json
+unchanged  apps/composer/package.json
+absent     apps/composer/wrangler.jsonc
+absent     apps/composer/wrangler.toml
+unchanged  apps/composer/worker
+unchanged  apps/composer/next.config.mjs
+unchanged  apps/composer/experimental/portability/save.ts
+unchanged  apps/composer/experimental/portability/contract.ts
+unchanged  apps/composer/experimental/portability/plan.ts
+unchanged  apps/composer/experimental/portability/validate.ts
+unchanged  apps/composer/experimental/portability/hash.ts
+unchanged  apps/composer/experimental/portability/history.ts
+unchanged  apps/composer/experimental/portability/env.ts
+unchanged  apps/composer/experimental/portability/restore.ts
+unchanged  apps/composer/experimental/portability/locks.ts
+unchanged  apps/composer/experimental/workspace
+unchanged  apps/composer/experimental/shell/save-copy-dialog.tsx
+unchanged  apps/composer/experimental/shell/restore-rows.tsx
+unchanged  apps/composer/experimental/shell/what-arrived.tsx
+unchanged  e2e/composer-v5-drawing.spec.ts
+unchanged  e2e/composer-a6-3b-recovery.spec.ts
+unchanged  e2e/a6-3b.ts
+unchanged  playwright.config.ts
+absent     scripts/check-experimental-deploy.mjs
+== every e2e file other than the new spec, and every experimental source other than the three corrected
+A	apps/composer/experimental/portability/a6-3b-corrections.test.ts
+M	apps/composer/experimental/portability/save-copy.ts
+M	apps/composer/experimental/portability/words.ts
+M	apps/composer/experimental/shell/projects-home.tsx
+A	e2e/composer-a6-3b-corrections.spec.ts
+M	playwright.composer-experimental.config.ts
+== the playwright configuration's change
+--- a/playwright.composer-experimental.config.ts
++++ b/playwright.composer-experimental.config.ts
+-  projects: [{ name: "composer-experimental", testMatch: ["composer-blocks.spec.ts", "composer-blocks-provenance.spec.ts", "composer-blocks-receipts.spec.ts", "composer-blocks-a11y.spec.ts", "composer-beta.spec.ts", "composer-library.spec.ts", "composer-authoring.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-withdrawal.spec.ts", "composer-template.spec.ts", "composer-refinement.spec.ts", "composer-promotion.spec.ts", "composer-states.spec.ts", "composer-transitions.spec.ts", "composer-authority.spec.ts", "composer-discovery.spec.ts", "composer-playground.s
++  projects: [{ name: "composer-experimental", testMatch: ["composer-blocks.spec.ts", "composer-blocks-provenance.spec.ts", "composer-blocks-receipts.spec.ts", "composer-blocks-a11y.spec.ts", "composer-beta.spec.ts", "composer-library.spec.ts", "composer-authoring.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-withdrawal.spec.ts", "composer-template.spec.ts", "composer-refinement.spec.ts", "composer-promotion.spec.ts", "composer-states.spec.ts", "composer-transitions.spec.ts", "composer-authority.spec.ts", "composer-discovery.spec.ts", "composer-playground.s
+-      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts", "composer-v6d.spec.ts", "composer-v6e.spec.ts", "composer-f2-buttons-experimental.spec.ts", "composer-a3-conversion.spec.ts", "composer-a3-corrections.spec.ts", "composer-a4-data-fields.spec.ts", "composer-a5-agents.spec.ts", "composer-a5-lifecycle.spec.ts", "composer-a6-1.spec.t
++      testMatch: ["composer-playground.spec.ts", "composer-tasks.spec.ts", "composer-withdrawal.spec.ts", "composer-appearance.spec.ts", "composer-interaction.spec.ts", "composer-discovery.spec.ts", "composer-authority.spec.ts", "composer-library.spec.ts", "composer-d11a.spec.ts", "composer-d11a-remediation.spec.ts", "composer-v6d.spec.ts", "composer-v6e.spec.ts", "composer-f2-buttons-experimental.spec.ts", "composer-a3-conversion.spec.ts", "composer-a3-corrections.spec.ts", "composer-a4-data-fields.spec.ts", "composer-a5-agents.spec.ts", "composer-a5-lifecycle.spec.ts", "composer-a6-1.spec.t
+== thresholds
+153:const LIMIT = { strip: 1.35, overview: 2.1 } as const;
+== the N7 test's file: last commit touching it
+efc1b60 test(a6.3b): two tabs, accessibility, standing and revised specs; Dismiss returns focus
+== the tests' commit changes no source (178430a against baseline, outside docs)
+A	apps/composer/experimental/portability/a6-3b-corrections.test.ts
+A	e2e/composer-a6-3b-corrections.spec.ts
+M	playwright.composer-experimental.config.ts
+== head's tests against the tests' commit (should be the approval control's three lines only)
+(empty above: the committed tests are those of 178430a)
+== the playwright configuration: removing the new spec's name gives the baseline file
+equal after removal: True | occurrences of the name: 2
+== N7's file (e2e/composer-a6-3b-tabs.spec.ts): last commit, and unchanged since the baseline
+7a14f06 test(a6.3b): N7 shows Projects only once no look at the restore's lock is in progress
+unchanged  e2e/composer-a6-3b-tabs.spec.ts
+== a6-3b-evidence/SHA256SUMS: lines removed from the baseline's manifest
+-bbab458f3838df480388ad9581e3628dcda160d4b253980a66e97e62cac3d948  README.md
+== every file of the baseline's a6-3b-evidence other than README.md and SHA256SUMS is unchanged
+M	docs/repositioning/d1-publication/functional/a6-3b-evidence/README.md
+M	docs/repositioning/d1-publication/functional/a6-3b-evidence/SHA256SUMS
+== governing records (architecture, decisions, closure records): status against the baseline
+      3 changed  docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+     13 unchanged  docs/repositioning/d1-publication/functional/A1.md
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/A6.3b.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md

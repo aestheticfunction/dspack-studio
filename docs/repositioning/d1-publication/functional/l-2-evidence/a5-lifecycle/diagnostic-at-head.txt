@@ -1,0 +1,10 @@
+# The diagnostic (not part of any suite) against the head's experimental artifact (3edf4ea)
+
+Running 1 test using 1 worker
+
+MEASURED reads=6
+EVENTS ["5946 read 27 (pass)","5947 digest 209 (pass)","5947 digest 210 (pass)","5947 digest 211 (pass)","5947 digest 212 (pass)","5949 digest 213 (pass)","5951 digest 214 (pass)","5951 read 28 (pass)","5951 digest 215 (pass)","5951 digest 216 (pass)","5952 digest 217 (pass)","5952 digest 218 (pass)","5952 digest 219 (pass)","5952 digest 220 (pass)","5952 digest 221 (pass)","5952 digest 222 (pass)","5952 digest 223 (pass)","5952 digest 224 (pass)","5952 digest 225 (pass)","5952 digest 226 (pass)","5956 read 29 (pass)","5957 digest 227 (pass)","5957 digest 228 (pass)","5957 digest 229 (pass)","5957 digest 230 (pass)","5957 read 30 (pass)","5958 digest 231 (pass)","5958 digest 232 (pass)","5958 digest 233 (pass)","5958 digest 234 (pass)","5960 read 31 (pass)","5960 digest 235 (pass)","5960 digest 236 (pass)","5960 digest 237 (pass)","5960 digest 238 (pass)","5961 read 32 (pass)"]
+DIGESTS after the last read: 0
+  ✓  1 [composer-experimental] › ../../../tmp/claude-0/s/688853027030/scratchpad/diag/l13-order.spec.ts:6:1 › order of one revision's evaluation (8.9s)
+
+  1 passed (9.7s)

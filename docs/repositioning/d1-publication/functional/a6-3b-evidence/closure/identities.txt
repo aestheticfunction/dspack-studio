@@ -1,0 +1,30 @@
+# A6.3b closure: identities (each verified directly, 2026-12-19)
+
+Repository            aestheticfunction/dspack-studio
+Pull request          #196, merged 2026-12-19T14:29:28Z (marked ready, then merged by merge commit, pinned with sha=14d14c3…)
+Merge commit (main)   c899d6f01413b13849b7f3bf026018955d73060c
+  parent 1            e2ecfde444dac1baed658836c1b78b8d59c0d600  (the expected base, main before the merge, unmoved)
+  parent 2            14d14c3293a0840213657921256ab9eaf4e8df95  (the accepted head)
+  tree                1497617c152633d9cdd676576b2c7d9a2acb94a7  = the accepted head's tree; git diff 14d14c3 c899d6f is empty
+Main at closure       c899d6f (unmoved, checked before these records)
+Last code/test commit 58888a5ad21d8521d8c501447ae7f99b8639588b  (nothing outside docs/ changed after it)
+Implementation branch claude/eloquent-einstein-lctngn
+Closure-record ref.   b534210db78972f54580ddabf235f5a27c6fc9d2 (A6.3a's closure), on which the branch starts
+Architecture          64587c753c14517580e3478bdc2bdd8a2da043a1; A6.3-ARCHITECTURE.md and a6-3-architecture-evidence/ unchanged
+First review          756311c0bd20b5d152843671688c9416de5ba794 (claude/nice-darwin-jrawqr): TARGETED REVISIONS REQUIRED
+                      a6-3b-review/: 70 files, 69/69 checksums, tree d98d288806e4386b752c02790e823c48f253f30a = 756311c's
+                      (preserved in 6c1428f9ac791479a8c721bfb86b4fc277833fd6)
+Final review          5a9004038cc8e216b4c0b821eba200ad67ff3a75 (claude/nice-darwin-jrawqr): ACCEPT, ready for merge authorization
+                      a6-3b-corrections-review/: 66 files, 65/65 checksums, tree 494254614f9a2a411519ade2f5d20319bf62c7c6 = 5a90040's
+Earlier candidates    6c9f2fe7a9ef3bcce8a268b22b5740a54fda3852 (the first review's candidate); 7a14f067ca7733e79f05b459405d263d6c8606e2
+                      (N7's correction); 178430a (F-1 to F-3's tests, failing first); 58888a5 (F-1 to F-3's corrections)
+A6.3a                 accepted head 217464f, merge e2ecfde, closure b534210, final review 3637a97 (unchanged)
+Branch commits after the merge (documentation only, not on main):
+  405c25532dadda48ae8870a49b5a46f4f85456fb  the final review preserved, unedited
+  then this closure commit
+Main CI               run 50499066120, attempt 1: success (test, protocol-p0, production-hosted-ai-off, Workers Builds)
+Production before     version 7907a785-ee86-4d45-9a51-25fceffdb624, deployment cd6501a0-8431-4fcd-8963-ee242cc05d53 (14:28:21Z)
+Production after      version c5ba85c6-efde-45e1-9c30-484a6c3b0267, deployment 48470200-05c4-4b56-9e39-7d06c2c5e2d9
+                      (14:31:40Z, by the existing Workers Builds integration, build fa6d64fa-b628-48f9-a3d0-9ecec61496ce);
+                      unchanged at 15:18:59Z
+Toolchain             emitter 0.10.0, generator 0.7.1, runtime r1a-3 (unchanged)

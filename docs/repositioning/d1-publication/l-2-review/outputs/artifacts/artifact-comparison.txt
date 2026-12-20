@@ -1,0 +1,62 @@
+Built artifacts of the base (59ccf00) and the head (e588bf1), built by this review in one worktree (probes/build-both.sh).
+The L-2 refusal sentence searched for: 'is not authorized now'
+
+## default: base 30 files, head 30 files; build ids base ['38EvXjCU10QghE3b9c_K2'] head ['GjeUIZnt5Pd514W3uN9fb']
+   files only in base: 0; only in head: 0; same name, different bytes (build id normalized): 3
+     differs: 404.html 10054 -> 10054
+     differs: index.html 7880 -> 7880
+     differs: index.txt 4496 -> 4496
+   head files carrying the L-2 sentence: 0 []
+   base files carrying the L-2 sentence: 0
+   sha256 of the whole head tree listing: 0023ba2c2330920a016ca858f42a29aaa4b9d22a8fa7ccf43541b12598b1f69e
+
+## experimental: base 58 files, head 58 files; build ids base ['wjm_tJS7tdo6A-Vcb_Li2'] head ['rIhwjpmbNeeFIey4bkMGE']
+   files only in base: 4; only in head: 4; same name, different bytes (build id normalized): 3
+     only base: _next/static/chunks/337.ff2f9d2534bf3724.js 537865
+     only base: _next/static/chunks/373.8c5aa2bcf6120d85.js 62479
+     only base: _next/static/chunks/822.06737f9e2ba11f6b.js 270280
+     only base: _next/static/chunks/webpack-e19fa377eacf172f.js 5481
+     only head: _next/static/chunks/337.e52c8174b0b9a10d.js 538374
+     only head: _next/static/chunks/373.791f8331d6464b21.js 62479
+     only head: _next/static/chunks/822.37a51d55a6b8e07f.js 270280
+     only head: _next/static/chunks/webpack-d1393621b104ec06.js 5481
+     differs: 404.html 10054 -> 10054
+     differs: index.html 7880 -> 7880
+     differs: index.txt 4496 -> 4496
+   head files carrying the L-2 sentence: 1 ['_next/static/chunks/337.e52c8174b0b9a10d.js']
+   base files carrying the L-2 sentence: 0
+   sha256 of the whole head tree listing: 087762b973a811e8ca4d91aa3d319491492480ebe697e57e07dc965715a0b6f8
+
+## local: base 58 files, head 58 files; build ids base ['AA-ikxRqoV9ODFzz8kEJ2'] head ['xTx-os9tGtWiYkZRYjZur']
+   files only in base: 4; only in head: 4; same name, different bytes (build id normalized): 3
+     only base: _next/static/chunks/373.ddb4a5678540aaca.js 62479
+     only base: _next/static/chunks/822.5534954e363d6068.js 270280
+     only base: _next/static/chunks/972.6c75f720b7e68bd9.js 636215
+     only base: _next/static/chunks/webpack-748a0ffe6ee0ec0e.js 5481
+     only head: _next/static/chunks/373.0b68fe90b28124d5.js 62479
+     only head: _next/static/chunks/822.40b0322b22ceb984.js 270280
+     only head: _next/static/chunks/972.6a0f8854680e06c2.js 636724
+     only head: _next/static/chunks/webpack-e1b7369f7125cf90.js 5481
+     differs: 404.html 10054 -> 10054
+     differs: index.html 7880 -> 7880
+     differs: index.txt 4496 -> 4496
+   head files carrying the L-2 sentence: 1 ['_next/static/chunks/972.6a0f8854680e06c2.js']
+   base files carrying the L-2 sentence: 0
+   sha256 of the whole head tree listing: 8bf8b2e227de822de5881e10841fe4c00ec20f35c040335c59c023f7734a3026
+
+## what the differing bytes are
+default index.html -> index.html: 2 differing tokens: [('38EvXjCU10QghE3b9c_K2', 'GjeUIZnt5Pd514W3uN9fb'), ('b-ZoutGr_SARr7Giwe3Uc', '6vSfqA303-LcE0bXSqaoT')]
+default 404.html -> 404.html: 2 differing tokens: [('38EvXjCU10QghE3b9c_K2', 'GjeUIZnt5Pd514W3uN9fb'), ('4ndfSU_3C5XpV_WzKL3rW', 'uSwtAnTWJ6K8d6LchBR7n')]
+default index.txt -> index.txt: 2 differing tokens: [('38EvXjCU10QghE3b9c_K2', 'GjeUIZnt5Pd514W3uN9fb'), ('b-ZoutGr_SARr7Giwe3Uc', '6vSfqA303-LcE0bXSqaoT')]
+experimental index.html -> index.html: 4 differing tokens: [('q79k8Da_TupxYGHoUR0lv', '8cNLMmaTwHjODNPIGscp0'), ('webpack-e19fa377eacf172f', 'webpack-d1393621b104ec06'), ('wjm_tJS7tdo6A-Vcb_Li2', 'rIhwjpmbNeeFIey4bkMGE')]
+experimental _next/static/chunks/373.8c5aa2bcf6120d85.js -> _next/static/chunks/373.791f8331d6464b21.js: 3 differing tokens: [('09', '18'), ('23', '20'), ('868Z', '193Z')]
+experimental _next/static/chunks/822.06737f9e2ba11f6b.js -> _next/static/chunks/822.37a51d55a6b8e07f.js: one differing region; base 8 chars, head 8 chars
+   base region: 5rem + 4px)"}}}}},"report":{"a2uiVersion":"0.9.1","generatedAt":"2026-12-19T21:23:09.754Z","validation":{"pass":true,"gates":[{"
+   head region: 5rem + 4px)"}}}}},"report":{"a2uiVersion":"0.9.1","generatedAt":"2026-12-19T21:20:18.049Z","validation":{"pass":true,"gates":[{"
+experimental _next/static/chunks/webpack-e19fa377eacf172f.js -> _next/static/chunks/webpack-d1393621b104ec06.js: 85 differing tokens: [('', 'i,'), (',i', ''), ('06737f9e2ba11f6b', '37a51d55a6b8e07f'), ('8c5aa2bcf6120d85', '791f8331d6464b21'), ('c', 'i'), ('c--', 'i--'), ('c-1', 'i-1'), ('ff2f9d2534bf3724', 'e52c8174b0b9a10d')]
+experimental _next/static/chunks/337.ff2f9d2534bf3724.js -> _next/static/chunks/337.e52c8174b0b9a10d.js: one differing region; base 1122 chars, head 1629 chars
+   base region: ere is not the definition this reference names")};let n=await e.authority.read(),s=await an(e,a,n);return s.eligible?{ok:!0,definition:a,generation:n.generation}:{ok:!1,code:"ineligible",reason:"".concat(a.name," v").concat(a.version," is not eligible for agents now"),reasons:s.reasons,generation:n.generation}}async function al(e,t,a){var n,s,i,r;let o=await ao(e,t);if(!o.ok)return{ok:!1,code:o.code,reason:o.reason,...o.reasons?{reasons:o.reasons}:{}};let l=o.definition,c=await (0,f.De)({governor:e.governor,compositions:[l]}),d=null==(n=e.checks.get(aa(l)))?void 0:n.approval;if(!d||!c.approve(l.id,d).approved)return{ok:!1,code:"ineligible",reason:"its current check could not authorize it"};l
+   head region: ere is not the definition this reference names")};let n=await e.authority.read();for(let t=1;;t++){let s=JSON.stringify((0,v.zg)(e.loaded)),i=await an(e,a,n);if(!i.eligible)return{ok:!1,code:"ineligible",reason:"".concat(a.name," v").concat(a.version," is not eligible for agents now"),reasons:i.reasons,generation:n.generation};let r=await e.authority.read();if(JSON.stringify(r)===JSON.stringify(n)&&JSON.stringify((0,v.zg)(e.loaded))===s)return{ok:!0,definition:a,generation:n.generation};if(2===t)return{ok:!1,code:"ineligible",reason:"".concat(a.name," v").concat(a.version," is not authorized now: this device’s approvals or block information changed while it was being checked"),generation:r.generation};n=r}}async function al(e,t,a){var n,s,i,r;let o=await ao(e,t);if(!o.ok)return{ok:!1,code:o.code,reason:o.reason,...o.reasons?{reasons:o.reasons}:{}};let l=o.definition,c=await (0,f.De)({governor:e.governor,compositions:[l]}),d=null==(n=e.checks.get(aa(l)))?void 0:n.approval;if(!d||!c.approve(l.id,d).approved)return{ok:!1,code:"ineligible",reason:"its current check could not authorize it"};let p=await c.show(l.id,{data:a.data,...a.state?{state:a.state}:{}}),u=await ao(e,t);if(!u.ok)return{ok:!1,code:u.code,reason:u.reason,...u.reasons?{reasons:u.reasons}:{}};if(!p.ok){let e=p.refusal,t=null==(i=e.failures)||null==(s=i[0])?void 0:s.rule;return{ok:!1,code:"refused",reason:null!=(r=e.reason)?r:String(e.stage),stage:String(e.stage),..."string"==typeof t?{rule:t}:{}}}let h=p.instance.
+local _next/static/chunks/972.6c75f720b7e68bd9.js -> _next/static/chunks/972.6a0f8854680e06c2.js: one differing region; base 547431 chars, head 547938 chars
+   base region: -color: CanvasText; } }\n"},74972:(e,t,n)=>{n.r(t),n.d(t,{LibraryWorkspace:()=>sO,ProtocolWorkspace:()=>sz,switchedText:()=>sq});var a=n(1593),s=n(85389),i=n(83776);n(78689);var o=n(84e3),r=n(76640),l=n(11126);let c=["name","surfaceId","sourceComponentId","timestamp"];function d(e,t){let n=e&&"object"==typeof e?e:{},a=n.action&&"object"==typeof n.action&&!Array.isArray(n.action)?n.action:{},s={context:t};for(let e of c)"string"==typeof a[e]&&(s[e]=a[e]);let i=Object.keys(a).filter(e=>"context"!==e&&!c.includes(e)).sort();return{version:"string"==typeof n.version?n.version:null,action:s,...i.length?{notKept:i}:{}}}let p=e=>e&&"object"==typeof e&&!Array.isArray(e)?Object.keys(e).sort():[];var 
+   head region: -color: CanvasText; } }\n"},74972:(e,t,n)=>{n.r(t),n.d(t,{LibraryWorkspace:()=>sF,ProtocolWorkspace:()=>sz,switchedText:()=>sq});var a=n(1593),s=n(85389),i=n(83776);n(78689);var o=n(84e3),r=n(76640),l=n(11126);let c=["name","surfaceId","sourceComponentId","timestamp"];function d(e,t){let n=e&&"object"==typeof e?e:{},a=n.action&&"object"==typeof n.action&&!Array.isArray(n.action)?n.action:{},s={context:t};for(let e of c)"string"==typeof a[e]&&(s[e]=a[e]);let i=Object.keys(a).filter(e=>"context"!==e&&!c.includes(e)).sort();return{version:"string"==typeof n.version?n.version:null,action:s,...i.length?{notKept:i}:{}}}let p=e=>e&&"object"==typeof e&&!Array.isArray(e)?Object.keys(e).sort():[];var h=n(15307);let u=[{id:"shadcn",label:"shadcn/ui v3"},{id:"astryx",label:"Astryx"}];async function m(e,t){var a;let s=("1.0"===t?"shadcn"===e?await n.e(65).then(n.t.bind(n,48065,19)):await n.e(717).then(n.t.bind(n,86717,19)):"shadcn"===e?await n.e(822).then(n.t.bind(n,99441,19)):await n.e(373).then(n.t.bind(n,5373,19))).default;if("shadcn"!==e)return s;let i=(await n.e(272).then(n.t.bind(n,44272,19))).default;return{...s,surfaces:[...s.surfaces,...null!=(a=i[t])?a:[]]}}let g=e=>{var t,n,i;let{a2uiVersion:r,announce:c}=e,[d,g]=(0,s.useState)("shadcn"),[f,v]=(0,s.useState)(null),x="".concat(d,":").concat(r),b=(null==f?void 0:f.key)===x?f.emitted:null,[w,y]=(0,s.useState)(null),[k,j]=(0,s.useState)(null),[_,N]=(0,s.useState)(null),[C,S]=(0,s.useState)(null);(0,s.useEffect)(()=>{let e=!1;return

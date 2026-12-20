@@ -1,0 +1,67 @@
+checked (UTC): 2026-12-19T14:28:12Z
+== PR ==
+#196 state open draft true head 14d14c3293a0840213657921256ab9eaf4e8df95 (claude/eloquent-einstein-lctngn) base main e2ecfde444dac1baed658836c1b78b8d59c0d600 mergeable true mergeable_state clean commits 17
+reviews: 0; review comments: 0; issue comments: 1
+issue comment authors: cloudflare-workers-and-pages[bot]
+review threads: []
+== main and branches ==
+origin/main: e2ecfde444dac1baed658836c1b78b8d59c0d600
+origin/claude/eloquent-einstein-lctngn: 14d14c3293a0840213657921256ab9eaf4e8df95
+origin/claude/nice-darwin-jrawqr (final review): 5a9004038cc8e216b4c0b821eba200ad67ff3a75
+e2ecfde is an ancestor of the accepted head
+b534210 is an ancestor of the accepted head
+6c9f2fe is an ancestor of the accepted head
+6c1428f is an ancestor of the accepted head
+178430a is an ancestor of the accepted head
+58888a5 is an ancestor of the accepted head
+merge base of main and the accepted head: e2ecfde444dac1baed658836c1b78b8d59c0d600
+commits on the accepted head not on main: 17
+== the final review ==
+5a9004038cc8e216b4c0b821eba200ad67ff3a75 parents: 756311c0bd20b5d152843671688c9416de5ba794 
+756311c0bd20b5d152843671688c9416de5ba794 (first review) parents: e2ecfde444dac1baed658836c1b78b8d59c0d600 
+subject: docs(a6.3b): targeted independent review of #196 at 14d14c3: ACCEPT
+verdict line: **ACCEPT — ready for product-owner merge authorization.**
+exact commit named in REVIEW.md: 14d14c3293a0840213657921256ab9eaf4e8df95
+base named in REVIEW.md: e2ecfde444dac1baed658836c1b78b8d59c0d600
+paths it changes from 756311c0bd20b5d152843671688c9416de5ba794 outside a6-3b-corrections-review/: 0
+tracked files: 66; tree 494254614f9a2a411519ade2f5d20319bf62c7c6
+checksums: 65/65 OK from a clean extract; failures: 0
+files not listed in SHA256SUMS: 
+present at the accepted head: 0 entries
+== the first review (756311c) ==
+at the accepted head: d98d288806e4386b752c02790e823c48f253f30a; at 756311c: d98d288806e4386b752c02790e823c48f253f30a; files 70
+== code after the last code/test commit ==
+58888a5..accepted head, paths outside docs/: 0
+6c9f2fe..accepted head, paths outside docs/:
+  apps/composer/experimental/portability/a6-3b-corrections.test.ts
+  apps/composer/experimental/portability/save-copy.ts
+  apps/composer/experimental/portability/words.ts
+  apps/composer/experimental/shell/projects-home.tsx
+  apps/composer/scripts/check-default-artifact.mjs
+  e2e/composer-a6-3b-corrections.spec.ts
+  playwright.composer-experimental.config.ts
+== preserved records (A6.3a closure b534210d = accepted head) ==
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  same df0463b7bfd8334bdb00106f5f774d58b0955ffb docs/repositioning/d1-publication/functional/A6.3a.md
+  same caac681cde0a9ef32b2eaf8630039ce07fcbaa40 docs/repositioning/d1-publication/functional/a6-3a-evidence
+  same d6bc58fa9104fb82b3156b6286eb3f4f6350bb6e docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+  paths under docs/ changed since b534210d outside a6-3b-evidence/ and a6-3b-review/:
+    docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+    docs/repositioning/d1-publication/functional/A6.3b.md
+    docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories at b534210d: 39, changed at the accepted head: 0
+  review directories at the accepted head: 40 (adds a6-3b-review)
+== CI on the branch ==
+50326109859 61bffc9 attempt 1 completed success pull_request 2026-12-18T15:24:39Z
+50326313562 087c4b7 attempt 1 completed success pull_request 2026-12-18T15:25:43Z
+50339373413 a51cdd4 attempt 1 completed failure pull_request 2026-12-18T16:33:48Z
+50399262317 6c9f2fe attempt 1 completed success pull_request 2026-12-18T22:12:19Z
+50453912394 14d14c3 attempt 1 completed success pull_request 2026-12-19T06:22:15Z
+check-runs on the accepted head:
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success

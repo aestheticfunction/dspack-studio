@@ -1,0 +1,39 @@
+# revision/run-l13-controls.sh at the revision (working tree on 30c054be49cfc4b677e3f93a1a3e1a7c33803f06): three controls, each a rebuilt experimental artifact, L13 and L14 at both A2UI versions; every changed file restored by SHA-256, the head's artifact put back (this script's digest of it: before and after)
+
+head's experimental artifact 9ef4562d2fbc3f93 moved aside
+== head-nc-n1b: head, the refusal-branch guard removed (expect L13 to fail)
+ 2 files changed, 153 insertions(+), 2 deletions(-)
+ ✓ Compiled successfully in 11.0s
+totals: {'failed': 2, 'passed': 2}
+FAIL | composer-experimental | L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+       Error: nothing added or removed, even for a moment
+PASS | composer-experimental | L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+FAIL | composer-experimental-a2ui-1.0 | L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+       Error: nothing added or removed, even for a moment
+PASS | composer-experimental-a2ui-1.0 | L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+restored: simulation-lifecycle.ts d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b, discovery.ts ef0eac68ac2b7fd8fad4d9f347ea9ff148087c01ccfc48f09d719648beb11c42
+== head-nc-n1a: head, the failure-branch guard removed (expect L14 to fail)
+ 2 files changed, 153 insertions(+), 2 deletions(-)
+ ✓ Compiled successfully in 9.0s
+totals: {'passed': 2, 'failed': 2}
+PASS | composer-experimental | L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+FAIL | composer-experimental | L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+       Error: nothing added or removed, even for a moment
+PASS | composer-experimental-a2ui-1.0 | L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+FAIL | composer-experimental-a2ui-1.0 | L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+       Error: nothing added or removed, even for a moment
+restored: simulation-lifecycle.ts d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b, discovery.ts ef0eac68ac2b7fd8fad4d9f347ea9ff148087c01ccfc48f09d719648beb11c42
+== base-nc-n1b: base 59ccf00's discovery.ts, the refusal-branch guard removed (expect L13 to fail)
+ 3 files changed, 158 insertions(+), 26 deletions(-)
+ ✓ Compiled successfully in 11.0s
+totals: {'failed': 2, 'passed': 2}
+FAIL | composer-experimental | L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+       Error: nothing added or removed, even for a moment
+PASS | composer-experimental | L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+FAIL | composer-experimental-a2ui-1.0 | L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+       Error: nothing added or removed, even for a moment
+PASS | composer-experimental-a2ui-1.0 | L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers
+restored: simulation-lifecycle.ts d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b, discovery.ts ef0eac68ac2b7fd8fad4d9f347ea9ff148087c01ccfc48f09d719648beb11c42
+head's experimental artifact put back: 9ef4562d2fbc3f93 (was 9ef4562d2fbc3f93)
+ M apps/composer/experimental/workspace/l2-in-flight.test.ts
+exit 0

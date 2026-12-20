@@ -1,0 +1,23 @@
+# L-2 scope at the final code-and-test head 18e73b942ae195bceef479da95980b71e7ecb7ce (after the A5 adaptation), 2026-12-19T18:35Z; documentation-only commits follow it
+origin/main: c899d6f01413b13849b7f3bf026018955d73060c
+
+## Paths changed since 59ccf00 outside docs/
+M	apps/composer/experimental/workspace/discovery.ts
+A	apps/composer/experimental/workspace/l2-in-flight.test.ts
+M	e2e/composer-a5-lifecycle.spec.ts
+A	e2e/composer-l2.spec.ts
+M	playwright.composer-experimental.config.ts
+
+## Of those: under app/ (any depth), packages/, apps/authority/, .github/; manifests, lockfiles, wrangler configs
+(none)
+
+## Product source changed (outside tests, e2e and configuration)
+apps/composer/experimental/workspace/discovery.ts
+
+## e2e/composer-a5-lifecycle.spec.ts: the change
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+lines removed:
+-    // Measured: the reads this tab makes while a withdrawal of B (not the chosen A) reaches it, a revision only.
+-    const reads = await readsWhileRestoring(page, () => withdrawIn(other), async () => {});
+-    // The older evaluation's answer (A usable, read before the withdrawal) arrives.
+assertions (expect calls) at 59ccf00: 90 ; at head: 91  (the head adds one, inside the new measuring function)

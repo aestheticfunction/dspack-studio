@@ -1,0 +1,95 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/135630539516/scratchpad/probe/apps/composer
+
+ ❯ experimental/portability/a6-3b-corrections.test.ts (23 tests | 4 failed) 1422ms
+   × C1 (F-1): a restored project whose promotions record is missing is not saved as ready > astryx: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; the fallback is the screens-and-journeys file, with no compositions 293ms
+     → not blocked: ready (promoted 0, notes [])
+   × C1 (F-1): a restored project whose promotions record is missing is not saved as ready > shadcn: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; the fallback is the screens-and-journeys file, with no compositions 150ms
+     → not blocked: ready (promoted 0, notes [])
+   × C1 (F-1): a restored project whose promotions record is missing is not saved as ready > the only file Save a copy then offers holds nothing to approve: restored, it is a project with no compositions 52ms
+     → not blocked: ready (promoted 0, notes [])
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > restored, record present 47ms
+   × C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > restored, record missing 51ms
+     → expected { gate: 'expected-missing', …(2) } to deeply equal { gate: 'expected-missing', …(2) }
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > restored, record malformed 42ms
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > restored, record incompatible 56ms
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > restored, record unavailable 69ms
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > made here, record present 33ms
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > made here, record missing 20ms
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > made here, record malformed 9ms
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > made here, record incompatible 8ms
+   ✓ C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > made here, record unavailable 6ms
+   ✓ C3, C4, C5: the controls, unchanged by the correction > C3 astryx: a restored project with its record is saved as ready; the promotion travels; restored again, the draft is still held 147ms
+   ✓ C3, C4, C5: the controls, unchanged by the correction > C4 astryx: a project made here whose promotions record is absent is saved as ready, as before (A6.3-D6) 24ms
+   ✓ C3, C4, C5: the controls, unchanged by the correction > C3 shadcn: a restored project with its record is saved as ready; the promotion travels; restored again, the draft is still held 117ms
+   ✓ C3, C4, C5: the controls, unchanged by the correction > C4 shadcn: a project made here whose promotions record is absent is saved as ready, as before (A6.3-D6) 12ms
+   ✓ C3, C4, C5: the controls, unchanged by the correction > C5: a restored project whose optional conversions record is missing is saved as ready, with nothing stopped 58ms
+   ✓ C7 (F-2): the prepared copy carries every note and every qualification the saver returns > every note: an identical duplicate, a leftover draft copy, and provenance without a composition for promotions and for conversions 19ms
+   ✓ C7 (F-2): the prepared copy carries every note and every qualification the saver returns > every qualification: conversions not included, and incomplete release history 68ms
+   ✓ C12 (F-3): an exception inside a restore authorizes no uncertain cleanup > after "staged", before the add (the registry lock cannot be had): it rejects; every copied key is kept; the sweep offers the restore and removes nothing 47ms
+   ✓ C12 (F-3): an exception inside a restore authorizes no uncertain cleanup > after the registry add (the settling wait rejects): it rejects; the project stays listed with all its content; the sweep removes only the journal of a listed restore 48ms
+   ✓ C12 (F-3): an exception inside a restore authorizes no uncertain cleanup > while staging (the digest rejects): it rejects; the sweep removes, under the held lock, only what never reached "staged" and was never listed 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/a6-3b-corrections.test.ts > C1 (F-1): a restored project whose promotions record is missing is not saved as ready > astryx: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; the fallback is the screens-and-journeys file, with no compositions
+ FAIL  experimental/portability/a6-3b-corrections.test.ts > C1 (F-1): a restored project whose promotions record is missing is not saved as ready > shadcn: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; the fallback is the screens-and-journeys file, with no compositions
+Error: not blocked: ready (promoted 0, notes [])
+ ❯ blocked experimental/portability/a6-3b-corrections.test.ts:128:35
+    126| };
+    127| const blocked = (p: Prepared) => {
+    128|   if (p.kind !== "blocked") throw new Error(`not blocked: ${p.kind}${p…
+       |                                   ^
+    129|   return p;
+    130| };
+ ❯ experimental/portability/a6-3b-corrections.test.ts:140:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  experimental/portability/a6-3b-corrections.test.ts > C1 (F-1): a restored project whose promotions record is missing is not saved as ready > the only file Save a copy then offers holds nothing to approve: restored, it is a project with no compositions
+Error: not blocked: ready (promoted 0, notes [])
+ ❯ blocked experimental/portability/a6-3b-corrections.test.ts:128:35
+    126| };
+    127| const blocked = (p: Prepared) => {
+    128|   if (p.kind !== "blocked") throw new Error(`not blocked: ${p.kind}${p…
+       |                                   ^
+    129|   return p;
+    130| };
+ ❯ experimental/portability/a6-3b-corrections.test.ts:152:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  experimental/portability/a6-3b-corrections.test.ts > C6 (F-1): for every state of a restored project's promotions record, Save a copy stops exactly when the gate cannot know > restored, record missing
+AssertionError: expected { gate: 'expected-missing', …(2) } to deeply equal { gate: 'expected-missing', …(2) }
+
+- Expected
++ Received
+
+  {
+    "gate": "expected-missing",
+-   "saved": "blocked",
+-   "stop": {
+-     "code": "promotions-unreadable",
+-     "status": "expected-missing",
+-   },
++   "saved": "ready",
++   "stop": undefined,
+  }
+
+ ❯ experimental/portability/a6-3b-corrections.test.ts:181:47
+    179|         const p = await prepareCopy(id, saveDeps());
+    180|         const stop = p.kind === "blocked" ? p.stops.find((s) => s.code…
+    181|         expect({ gate, saved: p.kind, stop }).toEqual(knows ? { gate, …
+       |                                               ^
+    182|       });
+    183|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 19 passed (23)
+   Start at  12:55:05
+   Duration  3.90s (transform 1.47s, setup 0ms, collect 2.02s, tests 1.42s, environment 0ms, prepare 101ms)
+
+exit 1

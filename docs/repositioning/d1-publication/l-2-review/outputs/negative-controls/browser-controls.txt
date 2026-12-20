@@ -1,0 +1,73 @@
+[Reviewer's note, added when this file was published] The four N1 controls stand. The four runs at the end (V-06 to
+V-18) did not start: the server refused my artifact directory names (LIMITATIONS.md, my own errors, 3). They were
+rerun and are in browser-controls-discovery.txt.
+
+== nc-n1a: exit 1
+   totals: composer-experimental: expected 2; composer-experimental: unexpected 1; composer-experimental-a2ui-1.0: expected 2; composer-experimental-a2ui-1.0: unexpected 1
+   stats: {'startTime': '2026-12-19T22:02:51.101Z', 'duration': 51002.384, 'expected': 4, 'skipped': 0, 'unexpected': 2, 'flaky': 0}
+     [composer-experimental] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+     [composer-experimental] failed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+           Error: nothing added or removed, even for a moment
+     [composer-experimental] passed   zz-review-n1: RV-N1: an evaluation pending in discovery, its authorization confirmed usable, when a showing's own authorization refuses the version: d
+     [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+     [composer-experimental-a2ui-1.0] failed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+           Error: nothing added or removed, even for a moment
+     [composer-experimental-a2ui-1.0] passed   zz-review-n1: RV-N1: an evaluation pending in discovery, its authorization confirmed usable, when a showing's own authorization refuses the version: d
+== nc-n1b: exit 1
+   totals: composer-experimental: expected 2; composer-experimental: unexpected 1; composer-experimental-a2ui-1.0: expected 2; composer-experimental-a2ui-1.0: unexpected 1
+   stats: {'startTime': '2026-12-19T22:03:42.725Z', 'duration': 53177.7, 'expected': 4, 'skipped': 0, 'unexpected': 2, 'flaky': 0}
+     [composer-experimental] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+     [composer-experimental] passed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+     [composer-experimental] failed   zz-review-n1: RV-N1: an evaluation pending in discovery, its authorization confirmed usable, when a showing's own authorization refuses the version: d
+           Error: nothing added or removed, even for a moment
+     [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+     [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+     [composer-experimental-a2ui-1.0] failed   zz-review-n1: RV-N1: an evaluation pending in discovery, its authorization confirmed usable, when a showing's own authorization refuses the version: d
+           Error: nothing added or removed, even for a moment
+== base-nc-n1b: exit 1
+   totals: composer-experimental: expected 2; composer-experimental: unexpected 3; composer-experimental-a2ui-1.0: expected 2; composer-experimental-a2ui-1.0: unexpected 3
+   stats: {'startTime': '2026-12-19T22:04:36.557Z', 'duration': 82434.724, 'expected': 4, 'skipped': 0, 'unexpected': 6, 'flaky': 0}
+     [composer-experimental] failed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+           Error: nothing added or removed, even for a moment
+     [composer-experimental] passed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+     [composer-experimental] failed   zz-review-a5-lifecycle-original: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes n
+           Error: nothing added or removed, even for a moment
+     [composer-experimental] passed   zz-review-a5-lifecycle-original: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown
+     [composer-experimental] failed   zz-review-n1: RV-N1: an evaluation pending in discovery, its authorization confirmed usable, when a showing's own authorization refuses the version: d
+           Error: nothing added or removed, even for a moment
+     [composer-experimental-a2ui-1.0] failed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+           Error: nothing added or removed, even for a moment
+     [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+     [composer-experimental-a2ui-1.0] failed   zz-review-a5-lifecycle-original: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes n
+           Error: nothing added or removed, even for a moment
+     [composer-experimental-a2ui-1.0] passed   zz-review-a5-lifecycle-original: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown
+     [composer-experimental-a2ui-1.0] failed   zz-review-n1: RV-N1: an evaluation pending in discovery, its authorization confirmed usable, when a showing's own authorization refuses the version: d
+           Error: nothing added or removed, even for a moment
+== base-nc-n1a: exit 1
+   totals: composer-experimental: expected 2; composer-experimental: unexpected 2; composer-experimental-a2ui-1.0: expected 2; composer-experimental-a2ui-1.0: unexpected 2
+   stats: {'startTime': '2026-12-19T22:05:59.740Z', 'duration': 63255.341, 'expected': 4, 'skipped': 0, 'unexpected': 4, 'flaky': 0}
+     [composer-experimental] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+     [composer-experimental] failed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+           Error: nothing added or removed, even for a moment
+     [composer-experimental] passed   zz-review-a5-lifecycle-original: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes n
+     [composer-experimental] failed   zz-review-a5-lifecycle-original: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown
+           Error: nothing added or removed, even for a moment
+     [composer-experimental-a2ui-1.0] passed   composer-a5-lifecycle: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes nothing
+     [composer-experimental-a2ui-1.0] failed   composer-a5-lifecycle: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check ag
+           Error: nothing added or removed, even for a moment
+     [composer-experimental-a2ui-1.0] passed   zz-review-a5-lifecycle-original: L13 (N1): an evaluation pending when a showing's own authorization refuses the version: delivered later, it changes n
+     [composer-experimental-a2ui-1.0] failed   zz-review-a5-lifecycle-original: L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown
+           Error: nothing added or removed, even for a moment
+== V-06: exit 1
+   totals: 
+   stats: {'startTime': '2026-12-19T22:07:03.610Z', 'duration': 63.337999999999965, 'expected': 0, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+== V-07: exit 1
+   totals: 
+   stats: {'startTime': '2026-12-19T22:07:04.296Z', 'duration': 77.61500000000001, 'expected': 0, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+== V-09: exit 1
+   totals: 
+   stats: {'startTime': '2026-12-19T22:07:05.137Z', 'duration': 88.17599999999993, 'expected': 0, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+== V-18: exit 1
+   totals: 
+   stats: {'startTime': '2026-12-19T22:07:06.035Z', 'duration': 81.80200000000002, 'expected': 0, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+done

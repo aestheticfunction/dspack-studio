@@ -1,0 +1,16 @@
+== NC-N1a: a showing's failure no longer sets a pending evaluation aside (expect L14 to fail)
+ 1 file changed, 1 deletion(-)
+ ✓ Compiled successfully in 19.0s
+  2 failed
+    [composer-experimental] › e2e/composer-a5-lifecycle.spec.ts:379:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers 
+    [composer-experimental-a2ui-1.0] › e2e/composer-a5-lifecycle.spec.ts:379:3 › A5 corrections: the simulation's lifecycle › L14 (N1): an evaluation pending when a showing cannot read the authority: delivered later, the standing stays unknown; Check again recovers 
+  2 passed (33.7s)
+restored: d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b
+== NC-N1b: a showing's refusal no longer sets a pending evaluation aside (L13's branch)
+ 1 file changed, 1 deletion(-)
+ ✓ Compiled successfully in 13.0s
+  4 passed (37.1s)
+restored: d0b023ad362ec05cfa2da0e653695690dae0248455f973e96e3eaf3aa40abe9b
+== rebuilding the head's experimental artifact
+ ✓ Compiled successfully in 10.0s
+exit 0

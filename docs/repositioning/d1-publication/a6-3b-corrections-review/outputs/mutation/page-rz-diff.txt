@@ -1,0 +1,29 @@
+W1: F-3: the sentence no longer says the chosen file is not affected
+K4: F-1: the technical details do not name expected-missing
+
+diff --git a/apps/composer/experimental/portability/save-copy.ts b/apps/composer/experimental/portability/save-copy.ts
+index d61f936..cb98efa 100644
+--- a/apps/composer/experimental/portability/save-copy.ts
++++ b/apps/composer/experimental/portability/save-copy.ts
+@@ -172,7 +172,7 @@ async function prepareOnce(id: string, deps: SaveDeps): Promise<Exclude<Prepared
+   const result = await buildCompositionsSection({ reference, baseSha256: packaged.baseSha256, history, read: (kind) => records[kind], packaged: deps.packaged, vocabulary: outer.vocab.contract });
+   if (!result.ok) {
+     // The technical details name the record's real state, so a missing record is told apart from one that does not parse.
+-    const stops: CopyStop[] = result.stops.map((s) => (expectedMissing && s.code === "promotions-unreadable" ? { code: "promotions-unreadable", status: "expected-missing" } : s));
++    const stops: CopyStop[] = result.stops;
+     return { kind: "blocked", name: project.name, stops, names, fallback: { text: plainText, filename: fallbackName(project.name), bytes: bytesOf(plainText) }, inputs: "" };
+   }
+   for (const item of result.section.items) names[item.composition] = item.versions.at(-1)?.definition.name ?? names[item.composition] ?? item.composition;
+diff --git a/apps/composer/experimental/portability/words.ts b/apps/composer/experimental/portability/words.ts
+index 86b6595..5fe9e2f 100644
+--- a/apps/composer/experimental/portability/words.ts
++++ b/apps/composer/experimental/portability/words.ts
+@@ -183,7 +183,7 @@ export const RESTORE = {
+    * Correction F-3: a restore that stopped on something no outcome names. What it wrote is not known here, so this says
+    * only what is true in every case; the rows and the list shown after it say what there is.
+    */
+-  unexpected: { text: "The restore stopped because of a problem Composer didn’t expect. The file you chose is not affected.", next: "Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." },
++  unexpected: { text: "The restore stopped because of a problem Composer didn’t expect.", next: "Check your projects below. If the project isn’t there and no unfinished restore is shown, choose the file again." },
+ } as const;
+ 
+ function notRestored(name: string, reason: Extract<RestoreOutcome, { kind: "not-restored" }>["reason"], leftover: boolean): { text: string; next: string | null } {

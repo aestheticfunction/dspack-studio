@@ -1,0 +1,23 @@
+Pull request #196 of aestheticfunction/dspack-studio, read through the GitHub REST API (read-only).
+
+At the start of this review:
+  state open, draft True, merged False
+  head claude/eloquent-einstein-lctngn 14d14c3293a0840213657921256ab9eaf4e8df95
+  base main e2ecfde444dac1baed658836c1b78b8d59c0d600
+  commits 17, changed files 572, mergeable state clean
+  comments 1, review comments 0
+  updated_at 2026-12-19T07:25:16Z
+
+At the end of this review, before publication:
+  state open, draft True, merged False
+  head claude/eloquent-einstein-lctngn 14d14c3293a0840213657921256ab9eaf4e8df95
+  base main e2ecfde444dac1baed658836c1b78b8d59c0d600
+  commits 17, changed files 572, mergeable state clean
+  comments 1, review comments 0
+  updated_at 2026-12-19T07:25:16Z
+
+Title and body identical between the two reads: True
+The one comment is the Workers Builds bot's (created 2026-12-18T15:26:10Z, updated 2026-12-19T06:24:26Z). Reviews submitted: 0.
+main at the end of this review: e2ecfde444dac1baed658836c1b78b8d59c0d600
+
+This review pushed nothing to the pull request's branch, posted no comment and submitted no review.

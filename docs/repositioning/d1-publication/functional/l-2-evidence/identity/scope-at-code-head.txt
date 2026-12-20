@@ -1,0 +1,39 @@
+# L-2 scope at the code-complete head 3edf4eaf200a1e03eba6ca2cb3773b5afa81f7d4, 2026-12-19T17:39Z
+origin/main: c899d6f01413b13849b7f3bf026018955d73060c
+merge-base with origin/main: c899d6f01413b13849b7f3bf026018955d73060c
+
+## Paths changed since 59ccf00 outside docs/
+M	apps/composer/experimental/workspace/discovery.ts
+A	apps/composer/experimental/workspace/l2-in-flight.test.ts
+A	e2e/composer-l2.spec.ts
+M	playwright.composer-experimental.config.ts
+
+## Of those: under app/ (any depth), packages/, apps/authority/, .github/; manifests, lockfiles, wrangler configs
+(none)
+
+## discovery.ts
+ apps/composer/experimental/workspace/discovery.ts | 29 +++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
+blob at 59ccf00: 41b1c0f405855cd5edf8409324dbb9a3a04de5fb; at head: a7fb3e6b29a7c751144a694836070605787a99e8
+
+## Exported declarations of discovery.ts, base vs head (names and signatures)
+identical
+
+## Unchanged by design (blob equal at 59ccf00 and head)
+apps/composer/experimental/workspace/session.ts: equal (79093d8f874d914c22fd330e2783f9849e8a0fbe)
+apps/composer/experimental/workspace/simulation-lifecycle.ts: equal (2f052955bb8d435c4135df336c270c59a677d26f)
+apps/composer/experimental/workspace/agent-interface.ts: equal (aaf6dd685f53d9dcfc092dc1fc00814a3ef59ea8)
+apps/composer/experimental/workspace/discovery-panel.tsx: equal (7184dd68050641cc267891357955205ec7892b81)
+apps/composer/experimental/workspace/eligibility.ts: equal (aba98ad415cbef8256e11ca511b2290c4c3c2a6f)
+apps/composer/experimental/workspace/authority.ts: equal (5b85d172095f2f31326330630b0de4ba9e4770f8)
+apps/composer/experimental/workspace/runtime.ts: equal (588ece2060c9afbaaaf82ad1a7211010ff299874)
+apps/composer/experimental/workspace/storage.ts: equal (dd3fae8925cff92ed931fcc1b19190e6b5a36803)
+apps/composer/experimental/workspace/withdrawal.ts: equal (ee27dfd9d6809207868d7ba01ab0a928d8a51c91)
+apps/composer/experimental/workspace/project-agents.ts: equal (98427d8a9adde01c94e957d8a01acd0cae170438)
+apps/composer/experimental/workspace/agent-simulation.tsx: equal (98658965e9194b4dfd086b0bbfb7e7a3b607dd6a)
+
+## The playwright configuration's change
+-  projects: [{ name: "composer-experimental", testMatch: [<the existing list>] },
++  projects: [{ name: "composer-experimental", testMatch: [<the existing list>, "composer-l2.spec.ts"] },
+-      testMatch: [<the existing list>],
++      testMatch: [<the existing list>, "composer-l2.spec.ts"],

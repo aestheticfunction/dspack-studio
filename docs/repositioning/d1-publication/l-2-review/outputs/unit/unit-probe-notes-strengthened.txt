@@ -1,0 +1,168 @@
+## A. One blocking change at every position of authorizeReference
+
+### base
+authority: withdrawn (another tab's withdrawal of this version)                        positions    64  seen    16  residual    8  wide    40  violations 0  (answered ok, next call refused 48/48)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get); 5 from the end (auth)
+authority: withdrawn and restored in the other A2UI version                            positions    64  seen    16  residual    8  wide    40  violations 0  (answered ok, next call refused 48/48)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get); 5 from the end (auth)
+gate: block information not JSON                                                       positions    64  seen    24  residual    8  wide    32  violations 0  (answered ok, next call refused 40/40)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get)
+gate: block information of another version                                             positions    64  seen    24  residual    8  wide    32  violations 0  (answered ok, next call refused 40/40)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get)
+gate: block information missing where a restore record exists (A6.3b RD-5)             positions    64  seen    24  residual    8  wide    32  violations 0  (answered ok, next call refused 40/40)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get)
+gate: storage refuses the read of the block information                                positions    64  seen    24  residual    8  wide    32  violations 0  (answered ok, next call refused 40/40)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get)
+gate: the stored entry names another block for the promoted composition (conflict)     positions    32  seen    12  residual    4  wide    16  violations 0  (answered ok, next call refused 20/20)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get)
+gate: a stored entry now says the ordinary composition was made from a block that is not here positions    32  seen    12  residual    4  wide    16  violations 0  (answered ok, next call refused 20/20)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (get)
+TOTAL                                                                                  positions   448  seen   152  residual   56  wide   240  violations 0  (answered ok, next call refused 296/296)
+violations: 0; wide: 240
+
+### head
+authority: withdrawn (another tab's withdrawal of this version)                        positions    88  seen    72  residual   16  wide     0  violations 0  (answered ok, next call refused 16/16)
+    answered ok at: 0 from the end (get); 1 from the end (auth)
+authority: withdrawn and restored in the other A2UI version                            positions    88  seen    72  residual   16  wide     0  violations 0  (answered ok, next call refused 16/16)
+    answered ok at: 0 from the end (get); 1 from the end (auth)
+gate: block information not JSON                                                       positions    88  seen    80  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: block information of another version                                             positions    88  seen    80  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: block information missing where a restore record exists (A6.3b RD-5)             positions    88  seen    80  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: storage refuses the read of the block information                                positions    88  seen    80  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: the stored entry names another block for the promoted composition (conflict)     positions    44  seen    40  residual    4  wide     0  violations 0  (answered ok, next call refused 4/4)
+    answered ok at: 0 from the end (get)
+gate: a stored entry now says the ordinary composition was made from a block that is not here positions    44  seen    40  residual    4  wide     0  violations 0  (answered ok, next call refused 4/4)
+    answered ok at: 0 from the end (get)
+TOTAL                                                                                  positions   616  seen   544  residual   72  wide     0  violations 0  (answered ok, next call refused 72/72)
+violations: 0; wide: 0
+
+The unchanged call, by build (A authority read, P block-information read, R restore-record read, g another storage read, d digest, E emit):
+  base astryx@0.9.1 ordinary: 8 events, 1 authority reads: ddAPdddd
+  base astryx@0.9.1 promoted: 8 events, 1 authority reads: ddAPdddd
+  base astryx@1.0 ordinary: 8 events, 1 authority reads: ddAPdddd
+  base astryx@1.0 promoted: 8 events, 1 authority reads: ddAPdddd
+  base shadcn@0.9.1 ordinary: 8 events, 1 authority reads: ddAPdddd
+  base shadcn@0.9.1 promoted: 8 events, 1 authority reads: ddAPdddd
+  base shadcn@1.0 ordinary: 8 events, 1 authority reads: ddAPdddd
+  base shadcn@1.0 promoted: 8 events, 1 authority reads: ddAPdddd
+  head astryx@0.9.1 ordinary: 11 events, 2 authority reads: ddAPPddddAP
+  head astryx@0.9.1 promoted: 11 events, 2 authority reads: ddAPPddddAP
+  head astryx@1.0 ordinary: 11 events, 2 authority reads: ddAPPddddAP
+  head astryx@1.0 promoted: 11 events, 2 authority reads: ddAPPddddAP
+  head shadcn@0.9.1 ordinary: 11 events, 2 authority reads: ddAPPddddAP
+  head shadcn@0.9.1 promoted: 11 events, 2 authority reads: ddAPPddddAP
+  head shadcn@1.0 ordinary: 11 events, 2 authority reads: ddAPPddddAP
+  head shadcn@1.0 promoted: 11 events, 2 authority reads: ddAPPddddAP
+
+## B. One blocking change at every position of resolve
+
+### base
+authority: withdrawn (another tab's withdrawal of this version)                        positions   120  seen    16  residual    8  wide    96  violations 0  (answered ok, next call refused 104/104)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get); 12 from the end (auth)
+authority: withdrawn and restored in the other A2UI version                            positions   120  seen    16  residual    8  wide    96  violations 0  (answered ok, next call refused 104/104)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get); 12 from the end (auth)
+gate: block information not JSON                                                       positions   120  seen    24  residual    8  wide    88  violations 0  (answered ok, next call refused 96/96)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get)
+gate: block information of another version                                             positions   120  seen    24  residual    8  wide    88  violations 0  (answered ok, next call refused 96/96)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get)
+gate: block information missing where a restore record exists (A6.3b RD-5)             positions   120  seen    24  residual    8  wide    88  violations 0  (answered ok, next call refused 96/96)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get)
+gate: storage refuses the read of the block information                                positions   120  seen    24  residual    8  wide    88  violations 0  (answered ok, next call refused 96/96)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get)
+gate: the stored entry names another block for the promoted composition (conflict)     positions    60  seen    12  residual    4  wide    44  violations 0  (answered ok, next call refused 48/48)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get)
+gate: a stored entry now says the ordinary composition was made from a block that is not here positions    60  seen    12  residual    4  wide    44  violations 0  (answered ok, next call refused 48/48)
+    answered ok at: 0 from the end (digest); 1 from the end (digest); 2 from the end (digest); 3 from the end (digest); 4 from the end (emit); 5 from the end (digest); 6 from the end (digest); 7 from the end (digest); 8 from the end (digest); 9 from the end (digest); 10 from the end (digest); 11 from the end (get)
+TOTAL                                                                                  positions   840  seen   152  residual   56  wide   632  violations 0  (answered ok, next call refused 688/688)
+violations: 0; wide: 632
+
+### head
+authority: withdrawn (another tab's withdrawal of this version)                        positions   232  seen   216  residual   16  wide     0  violations 0  (answered ok, next call refused 16/16)
+    answered ok at: 0 from the end (get); 1 from the end (auth)
+authority: withdrawn and restored in the other A2UI version                            positions   232  seen   216  residual   16  wide     0  violations 0  (answered ok, next call refused 16/16)
+    answered ok at: 0 from the end (get); 1 from the end (auth)
+gate: block information not JSON                                                       positions   232  seen   224  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: block information of another version                                             positions   232  seen   224  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: block information missing where a restore record exists (A6.3b RD-5)             positions   232  seen   224  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: storage refuses the read of the block information                                positions   232  seen   224  residual    8  wide     0  violations 0  (answered ok, next call refused 8/8)
+    answered ok at: 0 from the end (get)
+gate: the stored entry names another block for the promoted composition (conflict)     positions   116  seen   112  residual    4  wide     0  violations 0  (answered ok, next call refused 4/4)
+    answered ok at: 0 from the end (get)
+gate: a stored entry now says the ordinary composition was made from a block that is not here positions   116  seen   112  residual    4  wide     0  violations 0  (answered ok, next call refused 4/4)
+    answered ok at: 0 from the end (get)
+TOTAL                                                                                  positions  1624  seen  1552  residual   72  wide     0  violations 0  (answered ok, next call refused 72/72)
+violations: 0; wide: 0
+
+The unchanged call, by build (A authority read, P block-information read, R restore-record read, g another storage read, d digest, E emit):
+  base astryx@0.9.1 ordinary: 15 events, 1 authority reads: ddAPddddddEdddd
+  base astryx@0.9.1 promoted: 15 events, 1 authority reads: ddAPddddddEdddd
+  base astryx@1.0 ordinary: 15 events, 1 authority reads: ddAPddddddEdddd
+  base astryx@1.0 promoted: 15 events, 1 authority reads: ddAPddddddEdddd
+  base shadcn@0.9.1 ordinary: 15 events, 1 authority reads: ddAPddddddEdddd
+  base shadcn@0.9.1 promoted: 15 events, 1 authority reads: ddAPddddddEdddd
+  base shadcn@1.0 ordinary: 15 events, 1 authority reads: ddAPddddddEdddd
+  base shadcn@1.0 promoted: 15 events, 1 authority reads: ddAPddddddEdddd
+  head astryx@0.9.1 ordinary: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+  head astryx@0.9.1 promoted: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+  head astryx@1.0 ordinary: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+  head astryx@1.0 promoted: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+  head shadcn@0.9.1 ordinary: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+  head shadcn@0.9.1 promoted: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+  head shadcn@1.0 ordinary: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+  head shadcn@1.0 promoted: 29 events, 4 authority reads: ddAPPddddAPddEddddddAPPddddAP
+
+## C. One change elsewhere at every position: never refused (AC-3)
+
+base authorizeReference another version's protocol approval                                        positions    64  refused 0  authority reads per call 1
+base authorizeReference the other finalized version withdrawn                                      positions    64  refused 0  authority reads per call 1
+base authorizeReference another composition's entry added to the block information                 positions    64  refused 0  authority reads per call 1
+base authorizeReference the block information removed, with no restore record (a genuine absence)  positions    64  refused 0  authority reads per call 1
+base resolve            another version's protocol approval                                        positions   120  refused 0  authority reads per call 1
+base resolve            the other finalized version withdrawn                                      positions   120  refused 0  authority reads per call 1
+base resolve            another composition's entry added to the block information                 positions   120  refused 0  authority reads per call 1
+base resolve            the block information removed, with no restore record (a genuine absence)  positions   120  refused 0  authority reads per call 1
+head authorizeReference another version's protocol approval                                        positions    88  refused 0  authority reads per call 2,3
+head authorizeReference the other finalized version withdrawn                                      positions    88  refused 0  authority reads per call 2,3
+head authorizeReference another composition's entry added to the block information                 positions    88  refused 0  authority reads per call 2,3
+head authorizeReference the block information removed, with no restore record (a genuine absence)  positions    88  refused 0  authority reads per call 2
+head resolve            another version's protocol approval                                        positions   232  refused 0  authority reads per call 4,5
+head resolve            the other finalized version withdrawn                                      positions   232  refused 0  authority reads per call 4,5
+head resolve            another composition's entry added to the block information                 positions   232  refused 0  authority reads per call 4,5
+head resolve            the block information removed, with no restore record (a genuine absence)  positions   232  refused 0  authority reads per call 4
+
+## D. Two changes at every pair of positions of authorizeReference (head)
+
+first: an approval elsewhere; second: elsewhere  pairs   352  ok   212  refused "changed while it was being checked"  140  refused by eligibility    0  ok after a blocking change in the residual window 0  wide 0  violations 0  most authority reads in a call 3
+first: an approval elsewhere; second: withdrawal pairs   352  ok    68  refused "changed while it was being checked"  140  refused by eligibility  144  ok after a blocking change in the residual window 20  wide 0  violations 0  most authority reads in a call 3
+first: an approval elsewhere; second: damage     pairs   352  ok    60  refused "changed while it was being checked"   84  refused by eligibility  208  ok after a blocking change in the residual window 12  wide 0  violations 0  most authority reads in a call 3
+
+## E. No change during the call: head against base over a state matrix
+
+states compared: 4320 (8 authority states x 9 block-information states x 5 references x 3 calls x 2 design systems x 2 A2UI versions)
+answers that differ between base and head: 0
+calls that wrote anything (storage, or the authority): 0
+head's answers: authorizeReference: altered 288; authorizeReference: ineligible 832; authorizeReference: ok 32; authorizeReference: unknown 288; resolve a state it does not have: altered 288; resolve a state it does not have: ineligible 832; resolve a state it does not have: refused 32; resolve a state it does not have: unknown 288; resolve: altered 288; resolve: ineligible 832; resolve: ok 32; resolve: unknown 288
+authority reads in one call, with the traced authority:
+  base authorizeReference ok: 1
+  head authorizeReference ok: 2
+  base resolve ok: 1
+  head resolve ok: 4
+  base authorizeReference refused: 0, 1
+  head authorizeReference refused: 0, 1
+  base resolve refused: 0, 1
+  head resolve refused: 0, 1, 4
+
+## F. An authority read that throws, at each read of one call
+
+base authorizeReference reads in an unchanged call 1: read 1: the call rejects; read 2: ok
+base resolve            reads in an unchanged call 1: read 1: the call rejects; read 2: ok WITH messages
+head authorizeReference reads in an unchanged call 2: read 1: the call rejects; read 2: the call rejects; read 3: ok
+head resolve            reads in an unchanged call 4: read 1: the call rejects; read 2: the call rejects; read 3: the call rejects; read 4: the call rejects; read 5: ok WITH messages
+

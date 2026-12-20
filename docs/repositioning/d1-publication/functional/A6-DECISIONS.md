@@ -545,3 +545,71 @@ accepted decision is rewritten here.
 
 The candidate stops at the **targeted independent acceptance checkpoint**. What was done is in [A6.3b.md](A6.3b.md),
 section 22.
+
+## 17. A6.3b accepted and closed
+
+The product owner accepted the final independent review of the corrections
+([../a6-3b-corrections-review/REVIEW.md](../a6-3b-corrections-review/REVIEW.md), `5a9004038cc8e216b4c0b821eba200ad67ff3a75`,
+ACCEPT) and authorized:
+- the merge of pull request 196 at its exact accepted head `14d14c3293a0840213657921256ab9eaf4e8df95`, following the
+  A6.2 and A6.3a merge and closure procedure;
+- its verification on `main` and in production;
+- A6.3b's documentation-only closure.
+
+A6.3b merged as `c899d6f`; main CI passed on its first attempt; production serves the merge, with the default artifact
+unchanged in content and A6.3b absent. A6.3b is closed ([A6.3b.md](A6.3b.md), section 23). Sections 15 and 16 stand as written: no accepted
+decision is rewritten, and the accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| A6.3b | Implemented and accepted as corrected: persistence, recovery and the Save and Restore experience (A6.3-D1 to D5 and D8 to D14, RD-1 to RD-12), with F-1, F-2 and F-3 (section 16) |
+| **Pre-Pilot recovery UX obligation** | The final review's R-1: an exception inside **Finish restoring** (`act`) or **Remove what was copied** (`confirmRemove`) in `projects-home.tsx` is not presented to the designer (a status line left at "Restoring “…”…" with `aria-busy="true"`, or silence, and focus that can fall to the page body). The data and recovery rules hold in full. Recorded as a **required pre-Pilot recovery UX obligation**, to be corrected under its own authorization before Pilot. It is **separate from the pre-Pilot A reliability checkpoint** and its six items, and separate from L-2. Not implemented |
+| **Deferred UX refinement** | The final review's U-1: after the screens-and-journeys file downloads, the status line and the project's notice say "Saved a copy of “…”.". Recorded as a **deferred UX refinement**; the wording is unchanged. Everything is disclosed before the press (A6.3-D9 and F-2 are met) |
+| Optional findings | The final review's U-2, T-1 and T-2 are recorded as it wrote them; not authorized, not implemented. The first review's **O-1 to O-7** stay deferred (section 16) |
+| Accepted, not revisited | The N7 synchronization correction (`7a14f06`) and the one-showing recovery visibility limitation, accepted for Pilot (section 16) |
+| **L-2** | Unchanged: a **required, separately authorized pre-Pilot authorization-safety obligation** for in-flight reference authorization and resolution. Not implemented; not one of the six reliability items |
+| Carried | The pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; every limitation of sections 12.2 and 14 and of [A6.3b.md](A6.3b.md), section 17; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
+| Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next roadmap increment**, which requires its own authorization |
+
+## 18. L-2 authorized
+
+The product owner accepted the post-A6.3b Pilot A readiness assessment and **authorized L-2 alone as the next bounded
+implementation increment**: the required pre-Pilot authorization-safety obligation for in-flight reference
+authorization and resolution (sections 12.2, 14 and 17). Sections 1 to 17 stand as written; no accepted decision is
+rewritten here.
+
+| | |
+|---|---|
+| Code baseline | Merged `main` at `c899d6f01413b13849b7f3bf026018955d73060c` |
+| Closure-record reference | `59ccf00` (A6.3b's closure), with its outstanding closure records preserved and incorporated |
+| Authorized | **L-2**: `authorizeReference` and `resolve` (discovery.ts) see a change that lands during the call, and `resolve` authorizes again after `host.show`, using the established authorization safeguards (the before-and-after host-rendering precedent in `session.ts`; A6.3a's late gate) where applicable |
+| Before implementation | Reconcile the existing authorization and resolution boundaries with the accepted architecture; define the precise acceptance criteria and the retained limitations |
+| Correction | The narrowest necessary to satisfy the obligation |
+| Procedure | Failing-first tests; positive and negative controls; both supported design systems and both A2UI versions; regression; artifact isolation; evidence preservation; exact-head CI |
+| Not authorized | A discovery redesign; a change of authority policy; a transaction across stores. The pre-Pilot recovery UX obligation, I4, the reliability checkpoint, the typed-input assessment, A8 and activation work, each separately authorized. Any merge, deployment or activation. Self-acceptance |
+| Conflicts | A material architectural decision, or an invariant that cannot be satisfied within the authorized scope, returns to the product owner |
+| Stop | A draft pull request, at the **independent acceptance checkpoint** |
+
+What the reconciliation found and what was done are in [L-2.md](L-2.md).
+
+## 19. The L-2 review and the owner's authorization: F-1 and F-2
+
+The independent review of L-2 ([REVIEW.md](../l-2-review/REVIEW.md), `04505a9876739615a2e985f9ea1217f848da4460` on
+`claude/keen-albattani-yjsl5i`, of candidate `e588bf1c87129b53222bb2e15ef09884f9b5043f`, pull request 197) returned
+**TARGETED REVISIONS REQUIRED**. It found the correction in `discovery.ts` satisfies the L-2 authorization-safety
+obligation and asked for no change to it. The product owner accepted that review and authorized **targeted test and
+documentation corrections for F-1 and F-2 only**. The review is preserved **unedited** (67 tracked files, 66 valid
+checksums, tree equal to `04505a9`'s). Sections 1 to 18 stand as written; no accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Correction baseline | Draft pull request 197 at its exact head `e588bf1c87129b53222bb2e15ef09884f9b5043f` |
+| **F-1** (A5's L13) | **Authorized.** L13's intended regression coverage restored in accordance with the review, at both A2UI versions: a browser test of N1's refusal branch that fails when that guard is removed from the head's build. L14 and every existing assertion that remains applicable preserved. The record corrected (the review's R-2) |
+| **F-2** (three plan decisions untested) | **Authorized.** Focused tests for the three decisions the review identified (L2-RD-1's order of the confirming reads, L2-RD-4's authorization after the rendering, L2-RD-7's throwing confirmation), shown to detect the corresponding regressions while preserving legitimate behaviour |
+| **F-3** (the inspector failure) | **Recorded** as a distinct, **unresolved pre-Pilot reliability observation**, outside L-2. It is not attributed to Playwright or to the application without sufficient evidence |
+| Required | Preservation verified; the L-2 record updated; the relevant regression and isolation checks repeated; exact-head CI |
+| Not authorized | Any change to production implementation, `discovery.ts` included; any change of authority semantics; any expansion of scope; any change of a performance threshold. Any merge, deployment or activation of functionality; self-acceptance. The pull request stays in draft |
+| Separately authorized, as before | The recovery UX obligation, I4, the reliability checkpoint, the typed-input assessment, A8 and activation |
+
+The candidate stops at the **targeted independent acceptance checkpoint**. What was done is in [L-2.md](L-2.md),
+section 20.
