@@ -1,0 +1,4 @@
+# The browser artifact these ran against
+apps/composer/out-experimental built from 4e6d683 (code identical to 0f6dd7b); its file list sha256:
+6247f938c96c9c6b9d24ad07149ad86cb5a9f3d5041afba4110e48d56a5b24b0  -
+projects-home.tsx at build: 700fabf7baef2a9ebc79629cc9cb817f65618aef
