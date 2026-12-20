@@ -1,0 +1,30 @@
+# NC-1 busy left
+build exit 0; run exit 1; file restored to HEAD (cda09ff3ffe7): True
+
+## The change
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296c..fb751573 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -187,7 +187,6 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+    * still disabled would be lost. The caller's `finally` clears `restoring` as before.
+    */
+   const unexpected = async (said: { text: string; next: string }, retry: string) => {
+-    setStatus(null);
+     setFailure(said);
+     await sweep(true).catch(() => []);
+     setRestoring(false);
+
+## Results (A2UI 0.9.1)
+failed  F1 astryx    line 91  Error: expect(locator).toHaveAttribute(expected) faile
+failed  F2 astryx    line 91  Error: expect(locator).toHaveAttribute(expected) faile
+failed  F3 astryx    line 91  Error: expect(locator).toHaveAttribute(expected) faile
+failed  F1 shadcn    line 91  Error: expect(locator).toHaveAttribute(expected) faile
+failed  F2 shadcn    line 91  Error: expect(locator).toHaveAttribute(expected) faile
+failed  F3 shadcn    line 91  Error: expect(locator).toHaveAttribute(expected) faile
+passed  R1 astryx    line None  
+passed  R1 shadcn    line None  
+passed  C1 astryx    line None  
+passed  C2 astryx    line None  
+passed  C1 shadcn    line None  
+passed  C2 shadcn    line None  

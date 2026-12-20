@@ -9,6 +9,8 @@
  *             listed; no page error. Pressed again with the fault still present, the alert is inserted anew (so it is
  *             announced again). Pressed again without it, with no reload, the project is listed with every copied key
  *             as it was.
+ * - F4        (added after the correction) Finish restoring throws after the project was listed (the settling wait):
+ *             the sweep shows its card and drops the stale row; focus goes to Restore a copy.
  * - R1        Remove what was copied throws (the restore's own lock), by keyboard alone: the alert; not busy; focus on
  *             the row's Remove what was copied; nothing removed; no page error. Chosen and confirmed again without the
  *             fault, only what was copied is removed.
@@ -159,6 +161,47 @@ test.describe("F1 to F3 (R-1): Finish restoring that throws says so, stops being
         expect(errors).toEqual([]);
       });
     }
+  }
+});
+
+/*
+ * F4, added after the correction (RECOVERY-UX.md section 12): the one case in which the handler's sweep changes what is
+ * shown. The settling wait after the registry add fails (the page's own setTimeout, once, at the commit's 50 ms), so the
+ * project is listed when the exception arrives: the sweep shows its card and drops the stale row, and focus goes to
+ * Restore a copy. Without the sweep (negative control NC-6) the row stays and the card does not appear.
+ */
+test.describe("F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row", () => {
+  for (const ref of REFS) {
+    test(`F4 ${ref}: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once`, async ({ page }) => {
+      test.setTimeout(240_000);
+      const id = await stagedRow(page, ref);
+      const errors = pageErrors(page);
+      const was = await stored(page);
+      await page.evaluate(() => {
+        const orig = window.setTimeout;
+        (window as unknown as { setTimeout: unknown }).setTimeout = function (handler: TimerHandler, ms?: number, ...rest: unknown[]) {
+          if (ms === 50) {
+            window.setTimeout = orig;
+            throw new TypeError("injected: settling wait");
+          }
+          return orig(handler, ms, ...rest);
+        } as typeof window.setTimeout;
+      });
+      await page.getByTestId(`restore-finish-${id}`).click();
+      const alert = page.getByTestId("import-error");
+      await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+      await expect(alert).toHaveAttribute("role", "alert");
+      await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      await notBusy(page);
+      await expect(page.getByTestId(`project-${id}`)).toBeVisible();
+      await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+      await expect(page.getByTestId("import-project")).toBeFocused();
+      expect((await listedIds(page)).filter((x) => x === id)).toHaveLength(1);
+      const after = await stored(page);
+      for (const k of Object.keys(was).filter((x) => x.includes(id) && !x.endsWith(".restoring"))) expect(after[k], k).toBe(was[k]);
+      for (const k of Object.keys(was).filter((x) => !x.includes(id) && x !== "composer.projects.v1")) expect(after[k], k).toBe(was[k]);
+      expect(errors).toEqual([]);
+    });
   }
 });
 

@@ -1,0 +1,32 @@
+# NC-6 no sweep
+build exit 0; run exit 1; file restored to HEAD (cda09ff3ffe7): True
+
+## The change
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296c..94a16a41 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -189,7 +189,6 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+   const unexpected = async (said: { text: string; next: string }, retry: string) => {
+     setStatus(null);
+     setFailure(said);
+-    await sweep(true).catch(() => []);
+     setRestoring(false);
+     focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${retry}"]`) ?? restoreRef.current, { frames: 2 });
+   };
+
+## Results (A2UI 0.9.1)
+passed  F1 astryx    line None  
+passed  F2 astryx    line None  
+passed  F3 astryx    line None  
+passed  F1 shadcn    line None  
+passed  F2 shadcn    line None  
+passed  F3 shadcn    line None  
+failed  F4 astryx    line 196  Error: expect(locator).toBeVisible() failed
+failed  F4 shadcn    line 196  Error: expect(locator).toBeVisible() failed
+passed  R1 astryx    line None  
+passed  R1 shadcn    line None  
+passed  C1 astryx    line None  
+passed  C2 astryx    line None  
+passed  C1 shadcn    line None  
+passed  C2 shadcn    line None  

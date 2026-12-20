@@ -1,0 +1,13 @@
+# MU-1 Finish restoring drops what was copied when its commit throws
+restored to HEAD: True
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+× D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D3 the registry lock cannot be requested (inside the commit, 
+× D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D4 the settling wait rejects after the add (the commit could 
+× D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D3 the registry lock cannot be requested (inside the commit, 
+× D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D4 the settling wait rejects after the add (the commit could 
+
+# MU-2 Remove what was copied removes before it asks for its lock
+restored to HEAD: True
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+× D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D5 Remove what was copied: the restore's own lock cannot be r
+× D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D5 Remove what was copied: the restore's own lock cannot be r
