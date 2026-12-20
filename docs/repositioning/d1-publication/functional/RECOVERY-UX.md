@@ -273,6 +273,7 @@ at `1663f13`) and the wrapper of section 15, E-1. The code and tests at every ru
 | Smoke and product | `1663f13` | **131 of 131** |
 | Agent mode | `1663f13` | **90 of 90** |
 | Against the real local agent | `1663f13` | **10 of 10** |
+| Every checksum manifest, from a clean extract | `85616ec` | **53 manifests, 52 in full**; the 53rd is the inherited `a6-2-evidence/main-ci-failure` (27 of 28, as at the baseline). This evidence's own 57 of 57 (`identity/manifests-at-85616ec.txt`) |
 
 Exact-head CI runs the unit step, the experimental suite at both A2UI versions and the other browser jobs once more
 (section 17).
