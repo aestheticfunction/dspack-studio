@@ -21,7 +21,7 @@
  */
 import type { CompositionDefinition, Governor, Host } from "@dspack-studio/composer-core/compositions";
 import { createHost } from "@dspack-studio/composer-core/compositions";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { approveVersion, createDraft, editDraft, promoteBlockDraft } from "./authoring";
 import { approveProtocolChange, memoryAuthority, restoreChange, sharedMemory, withdrawChange, type Authority } from "./authority";
 import { scopedStore, type ReferenceId, type WorkspaceContext } from "./context";
@@ -222,6 +222,84 @@ function whileRendering(governor: Governor, at: "contract" | "emit", change: () 
   });
   return { governor: proxy, fired: () => fired };
 }
+
+/**
+ * The independent review's F-2 (R-3). An authority whose `n`th read, for each `n` that `when` selects, runs `change(n)`
+ * as that read begins: the change lands while the read is in flight, before its answer reaches the call.
+ */
+function duringAuthorityReads(inner: Authority, when: (n: number) => boolean, change: (n: number) => void): Authority & { reads: () => number } {
+  let n = 0;
+  return {
+    available: inner.available,
+    reason: inner.reason,
+    blockAll: inner.blockAll,
+    subscribe: (l) => inner.subscribe(l),
+    update: (c) => inner.update(c),
+    async read() {
+      const k = ++n;
+      if (when(k)) change(k);
+      return inner.read();
+    },
+    reads: () => n,
+  };
+}
+
+/** The words of an injected unreadable authority (the browser's authority throws its reason; authority.ts). */
+const UNREADABLE = "the authorization record could not be read (injected)";
+/** An authority whose `at`th read throws, as the browser's does when its record cannot be read. */
+function throwingAt(inner: Authority, at: number): Authority & { reads: () => number } {
+  let n = 0;
+  return {
+    available: inner.available,
+    reason: inner.reason,
+    blockAll: inner.blockAll,
+    subscribe: (l) => inner.subscribe(l),
+    update: (c) => inner.update(c),
+    async read() {
+      if (++n === at) throw new Error(UNREADABLE);
+      return inner.read();
+    },
+    reads: () => n,
+  };
+}
+
+/**
+ * The review's F-2 (R-3): a rendering held at its last step until `release`. That step is the governed host's hash of the
+ * surface it expanded (instantiate's `expansionSha256`): the first digest after the governor's `emit`, made in the same
+ * synchronous run, so no other work can come between them. No other digest is held, and nothing is answered for it.
+ */
+function heldRendering(governor: Governor) {
+  const subtle = globalThis.crypto.subtle;
+  const original = subtle.digest.bind(subtle);
+  let armed = false;
+  let used = false;
+  let held: (() => void) | null = null;
+  const spy = vi.spyOn(subtle, "digest").mockImplementation(((algorithm: AlgorithmIdentifier, data: BufferSource) => {
+    if (!armed) return original(algorithm, data);
+    armed = false;
+    return new Promise<ArrayBuffer>((resolve, reject) => {
+      held = () => void original(algorithm, data).then(resolve, reject);
+    });
+  }) as typeof subtle.digest);
+  const proxy = new Proxy(governor, {
+    get(t, p) {
+      const v = Reflect.get(t, p, t);
+      if (p === "emit" && !used) {
+        used = true;
+        armed = true;
+      }
+      return typeof v === "function" ? (v as (...a: unknown[]) => unknown).bind(t) : v;
+    },
+  });
+  return { governor: proxy, held: () => held !== null, release: () => held?.(), restore: () => spy.mockRestore() };
+}
+/** Until `ready` holds (each check a macrotask later), or fail. */
+async function until(ready: () => boolean, what: string) {
+  for (let i = 0; i < 500 && !ready(); i++) await new Promise((r) => setTimeout(r, 0));
+  if (!ready()) throw new Error(`never reached: ${what}`);
+}
+/** Time for any authorization begun now to finish (an in-memory authority, real hashing). */
+const settle = () => new Promise((r) => setTimeout(r, 200));
 
 /** The messages with each surface id named by position, so two renderings of the same inputs can be compared. */
 function normalized(messages: Json[]): string {
@@ -470,5 +548,79 @@ for (const ref of REFS)
         expect(sim.chosen).not.toBeNull();
         expect(r.fired()).toBe(true);
         expect(sim.resolution?.ok ? "RESOLVED across the withdrawal" : sim.resolution?.code).toBe("ineligible");
+      });
+
+      /* -------------------------------------------------------------- the independent review's F-2 (R-3): three of the plan's decisions */
+
+      it("G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsewhere then does not refuse; it authorizes again once it reads", async () => {
+        for (const which of ["ordinary", "promoted"] as const) {
+          const { s, ctx, ...v } = await setup(ref, line);
+          const c = v[which];
+          const authority = duringAuthorityReads(ctx.authority, (n) => n === 2, () => damage(s));
+          const auth = await authorizeReference({ ...ctx, authority }, await refOf(c));
+          expect(authority.reads(), `${which}: the confirming read was made, the change landing while it was in flight`).toBeGreaterThanOrEqual(2);
+          expect(auth.ok ? "AUTHORIZED across the change" : auth.code, which).toBe("ineligible");
+          if (!auth.ok) expect(auth.reasons?.filter((r) => r.kind === "promotion").map((r) => r.text), which).toEqual([expect.stringMatching(UNKNOWN)]);
+          // Control: another composition's entry lands in the block information at the same point: still authorized.
+          s.base.data.set(promotionsKey(s), s.record);
+          const elsewhere = duringAuthorityReads(ctx.authority, (n) => n === 2, () => addElsewhereEntry(s));
+          const still = await authorizeReference({ ...ctx, authority: elsewhere }, await refOf(c));
+          expect(elsewhere.reads()).toBeGreaterThanOrEqual(2);
+          expect(still.ok ? "authorized" : `${still.code}: ${still.reason}`, which).toBe("authorized");
+          s.base.data.set(promotionsKey(s), s.record);
+          expect((await authorizeReference(ctx, await refOf(c))).ok, `${which}: readable again, authorized by the existing rules`).toBe(true);
+        }
+      });
+
+      it("R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned", async () => {
+        const { shared, ctx, ordinary } = await setup(ref, line);
+        const c = ordinary;
+        const sha = await shaOf(c);
+        const plain = await resolve(ctx, await refOf(c), { data: okData(c) });
+        if (!plain.ok) throw new Error("the control did not resolve");
+        // Measured: how many reads the first authorization makes, alone, with nothing changing.
+        const alone = afterAuthorityReads(ctx.authority, () => false, () => undefined);
+        expect((await authorizeReference({ ...ctx, authority: alone }, await refOf(c))).ok).toBe(true);
+        for (const withdraw of [false, true]) {
+          const authority = afterAuthorityReads(ctx.authority, () => false, () => undefined);
+          const h = heldRendering(ctx.governor);
+          try {
+            const pending = resolve({ ...ctx, authority, governor: h.governor }, await refOf(c), { data: okData(c) });
+            await until(h.held, "the rendering held at its last step");
+            await settle();
+            expect(authority.reads(), "while the host renders, only the first authorization has read the authority").toBe(alone.reads());
+            if (withdraw) commit(shared, withdrawChange(c, sha, "device"));
+            h.release();
+            const res = await pending;
+            if (withdraw) {
+              expect(res.ok ? `RESOLVED across a withdrawal committed while it rendered (${res.components} components)` : res.code).toBe("ineligible");
+              expect("messages" in res, "no rendering is returned").toBe(false);
+              if (!res.ok) expect(res.reasons?.map((x) => x.text)).toContain(WITHDRAWN);
+            } else {
+              expect(res.ok ? "resolved" : `${res.code}: ${res.reason}`).toBe("resolved");
+              if (res.ok) expect(normalized(res.messages), "the held rendering, unchanged").toBe(normalized(plain.messages));
+            }
+          } finally {
+            h.restore();
+          }
+        }
+      });
+
+      it("R7 (L2-RD-7): an authority read that throws at a confirmation rejects the call, at authorizeReference and at resolve's second authorization, as a throw at the first read always has; readable again, it authorizes and resolves", async () => {
+        const { ctx, ordinary } = await setup(ref, line);
+        const r = await refOf(ordinary);
+        const input = { data: okData(ordinary) };
+        // Control, as before L-2: the call's first read throws.
+        await expect(authorizeReference({ ...ctx, authority: throwingAt(ctx.authority, 1) }, r)).rejects.toThrow(UNREADABLE);
+        // The confirming read throws.
+        const confirming = throwingAt(ctx.authority, 2);
+        await expect(authorizeReference({ ...ctx, authority: confirming }, r)).rejects.toThrow(UNREADABLE);
+        expect(confirming.reads()).toBe(2);
+        // resolve: the second authorization's confirming read, the call's fourth.
+        const second = throwingAt(ctx.authority, 4);
+        await expect(resolve({ ...ctx, authority: second }, r, input)).rejects.toThrow(UNREADABLE);
+        expect(second.reads()).toBe(4);
+        expect((await authorizeReference(ctx, r)).ok).toBe(true);
+        expect((await resolve(ctx, r, input)).ok).toBe(true);
       });
     });
