@@ -1,0 +1,18 @@
+checked (UTC): 2026-12-20T23:57:21Z
+origin/main: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+main tree: 2fed69f33921d2b96d9039a8b5da5d997dfa7812  accepted head 95494f3 tree: 2fed69f33921d2b96d9039a8b5da5d997dfa7812
+closure commit 91315e9: 91315e99de55ebb7f9e41d52851c60dcfe800858 on origin/claude/determined-hypatia-sehtfo 
+closure commits over main: 91315e99 19bd31c3 e8439010 
+paths changed by them outside docs/: 0
+paths changed by them: 167
+this branch: claude/brave-ramanujan-9dup9k, fast-forwarded from 697aa66 to 91315e99de55ebb7f9e41d52851c60dcfe800858
+code under apps/ packages/ e2e/ and playwright configs equal to main: yes
+recovery-ux-review tree at HEAD: b08de4ef646326b210c7aabebc0d087037529768  (66092bd's: b08de4ef646326b210c7aabebc0d087037529768)
+A6-DECISIONS sections: 22
+apps/composer/experimental/shell/projects-home.tsx blob e24d296c last changed 4e5eeb33
+apps/composer/experimental/shell/focus-later.ts blob af58e2b6 last changed 05a65b1b
+apps/composer/experimental/portability/words.ts blob e99bf9c4 last changed 4e5eeb33
+apps/composer/experimental/workspace/library.tsx blob d6ffdf59 last changed a335bb92
+apps/composer/experimental/portability/restore.ts blob f957bd8f last changed a335bb92
+apps/composer/experimental/shell/restore-rows.tsx blob c76e832b last changed a335bb92
+node v22.23.5, pnpm 10.25.0; pnpm install --frozen-lockfile: exit 0

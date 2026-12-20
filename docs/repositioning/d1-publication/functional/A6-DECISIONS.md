@@ -691,3 +691,25 @@ decision is rewritten, and the accepted architecture is not widened.
 | The automatic post-merge review | One unrequested comment on #198: the new focus move can take focus back if the designer moved elsewhere while the action was pending. The mechanism holds in the source; not exercised. **Recorded for the owner beside RU-RL-1a.** Not implemented |
 | Carried | RU-RL-2 to RU-RL-4; L-2's RL-1 to RL-5; L-1 and L-3 to L-8; the mutation-script concern; the one-showing recovery visibility limitation, accepted and not revisited; I4; the typed-input assessment; the catalog assessment; A7; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; U-1, U-2 and the optional wording refinements; A6.3b's O-1 to O-7 and L-2's final review's O-1 deferred; the review's I-1 to I-3; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
 | Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next increment**, which requires its own authorization |
+
+## 23. The pre-Pilot interaction-readiness increment authorized: I4, RU-RL-1 and RU-RL-1a
+
+The product owner accepted the formal closure of Recovery UX (section 22) and **authorized a bounded pre-Pilot
+accessibility and interaction-readiness increment** covering **I4**, **RU-RL-1** and **RU-RL-1a**. Sections 1 to 22
+stand as written; no accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Code baseline | Merged `main` at `697aa664cd1762df12b2ef3d895adcc45e20c90e` |
+| Closure-record reference | `91315e9` (Recovery UX's closure), with its outstanding closure records preserved and incorporated |
+| Reconciliation | The three findings reconciled with the source before implementation, **each with its own acceptance criteria** |
+| I4 | Correct the sticky approval bar's obstruction of keyboard focus; verify the affected interactions at 360 and 390 px and across the relevant desktop and mobile layouts |
+| RU-RL-1 | Accurate, actionable exception handling for Check again and for the recovery sweep after returned outcomes, preserving every data, journal, registry confirmation and lock invariant |
+| RU-RL-1a | Correct the intermittent loss of keyboard focus after a refused recovery action; verify the separately reported focus-stealing concern; recovery must not override a designer who has deliberately moved focus elsewhere |
+| Mechanisms | The established accessibility and error-presentation mechanisms reused where applicable |
+| Procedure | Failing-first evidence, positive and negative controls, keyboard-only verification and repeated timing-sensitive tests; the relevant unit, browser, regression, artifact-isolation and exact-head CI checks repeated |
+| Preserved | The mandatory real-device and screen-reader verification under **A8**, not begun |
+| Not authorized | A workspace redesign; a change of recovery architecture; the reliability checkpoint; remediation of historical evidence; catalog expansion; A7; A8. Any merge, deployment or activation. Self-acceptance |
+| Stop | A draft pull request, at the **independent acceptance checkpoint** |
+
+What the reconciliation found and what was done are in [INTERACTION-READINESS.md](INTERACTION-READINESS.md).

@@ -1121,6 +1121,15 @@ Record: [L-2.md](L-2.md), section 21; [A6-DECISIONS.md](A6-DECISIONS.md), sectio
 
 Record: [RECOVERY-UX.md](RECOVERY-UX.md), section 20; [A6-DECISIONS.md](A6-DECISIONS.md), section 22; evidence [recovery-ux-evidence/closure/](recovery-ux-evidence/closure/).
 
+### 7.49 The pre-Pilot interaction-readiness increment (I4, RU-RL-1, RU-RL-1a): authorized, built, at the independent acceptance checkpoint
+
+| | Decision or result |
+|---|---|
+| The authorization | The owner accepted Recovery UX's formal closure and authorized a **bounded pre-Pilot accessibility and interaction-readiness increment**: I4 (the sticky approval bar over keyboard focus, at 360 and 390 px and across the relevant layouts), RU-RL-1 (accurate, actionable exception handling for Check again and the sweep after returned outcomes, every recovery invariant preserved) and RU-RL-1a (focus lost after a refused recovery action, with the focus-stealing concern; recovery never overriding a designer who moved focus), reusing established mechanisms; failing-first, controls, keyboard-only and repeated timing tests, regression, isolation and exact-head CI; A8's real-device and screen-reader verification preserved; stopping at a draft pull request for independent acceptance ([A6-DECISIONS.md](A6-DECISIONS.md), section 23) |
+| Baseline | `main` at `697aa66`; this branch fast-forwarded to Recovery UX's closure `91315e9`, keeping `e843901`, `19bd31c` and `91315e9` as they are |
+| Reconciliation | Each finding against the source and the accepted rules; I4-D1 to D4, RL1-D1 to D7, RL1a-D1 to D4; separate acceptance criteria I4-AC1 to AC7, RL1-AC1 to AC8, RL1a-AC1 to AC6, and IR-AC1 to AC4; IR-RL-1 to RL-5, before any code ([INTERACTION-READINESS.md](INTERACTION-READINESS.md), sections 1 to 8). No material decision found. Newly observed and not corrected: the inspector's sticky tabs over controls reached backwards (IR-RL-5) |
+| Not authorized | A workspace redesign; a change of recovery architecture; the reliability checkpoint; remediation of historical evidence; catalog expansion; A7; A8; a merge, deployment or activation |
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

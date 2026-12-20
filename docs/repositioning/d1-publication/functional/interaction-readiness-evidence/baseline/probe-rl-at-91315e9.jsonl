@@ -1,0 +1,2 @@
+{"p":"rl1a","out":{"normal:restore-finish-<id>":10,"fast:BODY":10}}
+{"p":"steal","out":{"script":"during=BODY moved=nav-library after=restore-finish-<id>","tab":"during=BODY moved=project-open-ce8c6781-7ad8-42ba-9f68-63ade61d012e after=restore-finish-<id>","none":"during=BODY moved=BODY after=restore-finish-<id>"}}
