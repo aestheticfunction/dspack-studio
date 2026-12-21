@@ -2,7 +2,7 @@
  * The pre-Pilot interaction-readiness increment (docs/repositioning/d1-publication/functional/INTERACTION-READINESS.md;
  * A6-DECISIONS.md section 23). Written before the corrections, against Recovery UX's closure 91315e9.
  *
- * F1 to F6 (RL1a-AC5, RL1a-D2): `focusLater`'s `from`. With it, "focus has moved on" is measured from the elements focus
+ * F1 to F8 (RL1a-AC5, RL1a-D2): `focusLater`'s `from`. With it, "focus has moved on" is measured from the elements focus
  *   was on when the action began, not from the moment the move is asked for: focus on another element is left where it
  *   is; focus on one of `from`, or lost, is moved. Without it, nothing changes. Failing first: the option does not exist.
  * S1 (RL1-D1): what the designer is told when a check for unfinished restores stops on something no outcome names.

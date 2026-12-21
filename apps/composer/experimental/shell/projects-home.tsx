@@ -224,7 +224,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     const d = depsNow();
     if (a.kind === "check") {
       // RU-RL-1 (RL1-D2), F-3's steps: a check that stops is said, never left busy. An earlier alert is cleared when it
-      // starts (RU-RD-4), so one raised again is announced again. Check again is never disabled: focus stays on it.
+      // starts (RU-RD-4), so one raised again is announced again. Check again is not disabled while its own check runs
+      // (only while another recovery action does): focus stays on it.
       setFailure(null);
       setStatus({ text: "Checking…", busy: true });
       try {
