@@ -18,6 +18,9 @@
  *   - K4  Projects shown while every Web Locks request rejects; shown again without the fault.
  *   - K5  Restore a copy of a file that is not a copy while every Web Locks request rejects.
  *   - K6  Controls, with no fault.
+ *   - K7  (added after the failing-first commit, run at the baseline's artifact before the corrections were built)
+ *         Remove from the list, then its sweep rejects, with an earlier alert shown: the removal said, RL1-D1's alert
+ *         inserted anew (RL1-D4), focus on Restore a copy.
  * RU-RL-1a and the focus-stealing concern (RL1a-AC1 to AC4, AC6):
  *   - A1  The page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's
  *         exception, pressed by Enter, focus is on the row's Finish restoring, 10 of 10.
@@ -34,7 +37,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Locator, Page } from "@playwright/test";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { asUpload, local, newIds, restoreThroughChooser, seededCopy, storedKeys, tabTo, toProjects, type Ref } from "./a6-3b";
+import { asUpload, closeArrived, listedIds, local, newIds, restoreThroughChooser, seededCopy, storedKeys, tabTo, toProjects, type Ref } from "./a6-3b";
 import { newProject, screen, seed, start } from "./v5";
 import { openSample, showInspector } from "./workspace";
 
@@ -627,6 +630,43 @@ test.describe("RU-RL-1: a check for unfinished restores that rejects is said, ne
       await expect(page.getByTestId("import-project")).toBeFocused();
       await expect(alert(page)).toHaveCount(0);
       expect(errors).toEqual([]);
+    });
+
+    test(`K7 ${ref} (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy`, async ({ page }) => {
+      test.setTimeout(300_000);
+      // An unfinished restore (so the sweep requests a lock), and a restored project whose content has gone (its row
+      // offers Remove from the list: A6.3b's X15).
+      const { text } = await staged(page, ref);
+      const was = await listedIds(page);
+      await restoreThroughChooser(page, asUpload(NAME, text));
+      await closeArrived(page);
+      const [gone] = (await listedIds(page)).filter((x) => !was.includes(x));
+      expect(gone).toBeTruthy();
+      await page.evaluate((i) => localStorage.removeItem(`composer.project.vocab.${i}`), gone!);
+      await reshow(page);
+      await expect(page.getByTestId(`restore-unlist-${gone}`)).toBeVisible({ timeout: 30_000 });
+      // An earlier alert: a file that is not a copy.
+      await restoreThroughChooser(page, { name: "notes.composerproject.json", mimeType: "application/json", buffer: Buffer.from("not json") });
+      await expect(alert(page)).toHaveText(NOT_COPY, { timeout: 30_000 });
+      await markAlert(page);
+      const errors = pageErrors(page);
+
+      await lockFault(page, { reject: { from: 1 } });
+      await page.getByTestId(`restore-unlist-${gone}`).focus();
+      await page.keyboard.press("Enter");
+      const dialog = page.getByTestId("restore-remove-dialog");
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole("button", { name: "Keep it" })).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(page.getByTestId("restore-remove-confirm")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await checkStopped(page);
+      await expect.poll(() => alertIsNew(page), { timeout: 30_000 }).toBe(true);
+      await expect(status(page)).toHaveText(`Removed “${NAME}” from your projects.`);
+      await notBusy(page);
+      await expect(page.getByTestId("import-project")).toBeFocused();
+      expect(await listedIds(page)).not.toContain(gone);
+      expect(errors, "the rejection is handled").toEqual([]);
     });
   }
 });

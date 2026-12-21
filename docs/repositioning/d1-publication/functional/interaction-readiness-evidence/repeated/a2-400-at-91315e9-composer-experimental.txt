@@ -1,0 +1,70 @@
+
+Running 2 tests using 2 workers
+
+  ✘  2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:694:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (2.6m)
+  ✘  1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:694:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (2.8m)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:694:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 2
+
+      Object {
+        "Enter": Object {
+    -     "restore-finish-<id>": 400,
+    +     "BODY": 5,
+    +     "restore-finish-<id>": 395,
+        },
+        "click": Object {
+          "restore-finish-<id>": 400,
+        },
+      }
+
+      705 |       const result = { Enter: tally(out.Enter!, id), click: tally(out.click!, id) };
+      706 |       note({ p: "RL1a-A2", ref, v: versionOf(info), repeat: REPEAT, result });
+    > 707 |       expect(result).toEqual({ Enter: { "restore-finish-<id>": REPEAT }, click: { "restore-finish-<id>": REPEAT } });
+          |                      ^
+      708 |     });
+      709 |
+      710 |     test(`A3 ${ref} (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target`, async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:707:22
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-rl1a-base-composer-experimental/composer-interaction-readi-97f27-restoring-after-every-press-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:694:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 4
+
+      Object {
+        "Enter": Object {
+    -     "restore-finish-<id>": 400,
+    +     "BODY": 5,
+    +     "restore-finish-<id>": 395,
+        },
+        "click": Object {
+    -     "restore-finish-<id>": 400,
+    +     "BODY": 1,
+    +     "restore-finish-<id>": 399,
+        },
+      }
+
+      705 |       const result = { Enter: tally(out.Enter!, id), click: tally(out.click!, id) };
+      706 |       note({ p: "RL1a-A2", ref, v: versionOf(info), repeat: REPEAT, result });
+    > 707 |       expect(result).toEqual({ Enter: { "restore-finish-<id>": REPEAT }, click: { "restore-finish-<id>": REPEAT } });
+          |                      ^
+      708 |     });
+      709 |
+      710 |     test(`A3 ${ref} (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target`, async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:707:22
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-rl1a-base-composer-experimental/composer-interaction-readi-0ceda-restoring-after-every-press-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:694:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:694:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
