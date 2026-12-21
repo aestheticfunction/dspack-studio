@@ -713,3 +713,24 @@ stand as written; no accepted decision is rewritten here.
 | Stop | A draft pull request, at the **independent acceptance checkpoint** |
 
 What the reconciliation found and what was done are in [INTERACTION-READINESS.md](INTERACTION-READINESS.md).
+
+## 24. Targeted revisions of the interaction-readiness increment directed
+
+The product owner directed targeted revisions of pull request 199 at `143e516`, on the independent acceptance review
+([../interaction-readiness-review/REVIEW.md](../interaction-readiness-review/REVIEW.md), `fad47fb`: TARGETED
+REVISIONS REQUIRED; one material finding, F-1). Sections 1 to 23 stand as written; no accepted decision is rewritten
+here.
+
+| | Decision |
+|---|---|
+| The review | Preserved unedited, its 144 checksums verified |
+| **TR-1** | Directed: both multi-line fields (`edit-summary`, `state-description-input`) and their guidance kept clear of the sticky bar at the reported portrait and landscape sizes, with failing-first evidence and a negative control |
+| **TR-2** | Directed: the acceptance record and the identified code commentary corrected accurately |
+| RU-RL-1, RU-RL-1a, RL1a-D3 | **The review's conclusions accepted.** Those corrections are not reopened |
+| **IR-RL-5** | The inspector's sticky tabs over a focused control: designated **a mandatory pre-Pilot accessibility correction, separately authorized**. **Not implemented in this pull request** |
+| Preserved | Every other deferred finding (the review's N-1 to N-4, D3-1, T-1 to T-6, P-1, G-1 among them), every reliability observation (RO-1 to RO-4) and the reliability checkpoint's six items, A8's obligations (real-device, other-browser and screen-reader verification, R28 and N29 among them, with the review's three additions), and the performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), nothing recalibrated |
+| Procedure | Regression, artifact isolation, evidence verification and exact-head CI, completed again |
+| Not authorized | A merge, a deployment or an activation; any subsequent increment; IR-RL-5's correction until separately authorized |
+| Stop | Pull request 199 kept in draft, at **targeted independent acceptance** |
+
+What the revision found and did is in [INTERACTION-READINESS.md](INTERACTION-READINESS.md), sections 22 onwards.

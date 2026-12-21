@@ -5,6 +5,10 @@ baseline, the reconciliation of each finding with the source and the accepted ru
 criteria (separate for each finding), the retained limitations and the plan. The sections after them record what was
 done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 23.
 
+**Targeted revisions directed** after the independent review (TARGETED REVISIONS REQUIRED, F-1): TR-1 and TR-2, in
+section 22 and after, written before their code as sections 1 to 8 were; the direction is A6-DECISIONS section 24.
+The stop is at targeted independent acceptance.
+
 | | |
 |---|---|
 | Code baseline | `main` at `697aa664cd1762df12b2ef3d895adcc45e20c90e` (Recovery UX's merge) |
@@ -540,3 +544,121 @@ The work stops here, at the **independent acceptance checkpoint**. The draft pul
 activated by this branch, and the work is not accepted by its author. A7 and A8 are not begun; A8's real-device and
 screen-reader verification remains mandatory. The reliability checkpoint, RO-1 to RO-4, historical evidence and the
 catalogs are untouched.
+
+## 22. Targeted revisions, after the independent review
+
+Written before any code or test of the revision, as sections 1 to 8 were; what was done and observed follows from
+section 23. The owner's direction is [A6-DECISIONS.md](A6-DECISIONS.md), section 24.
+
+### 22.1 The review, and what the owner directed
+
+The independent review of the pull request at `143e516` is
+[../interaction-readiness-review/REVIEW.md](../interaction-readiness-review/REVIEW.md), `fad47fb` on
+`claude/gallant-ramanujan-ysz280`: **TARGETED REVISIONS REQUIRED**, one material finding (F-1, in I4), two required
+revisions (TR-1, TR-2), and everything else it was asked to verify holding. It is preserved unedited in this branch
+(`a27bce7`): 145 files, 144 of 144 checksums, its tree (`5a0a1390…`) equal to the review's.
+
+The owner directed TR-1 and TR-2; accepted the review's conclusions on RU-RL-1, RU-RL-1a and RL1a-D3, which are not
+reopened; designated **IR-RL-5 a mandatory, separately authorized pre-Pilot accessibility correction, not implemented
+in this pull request**; preserved every other deferred finding, reliability observation, A8 obligation and performance
+threshold; and set the stop at **targeted independent acceptance**, with the pull request in draft and no merge,
+deployment, activation or later increment authorized.
+
+### 22.2 F-1, reconciled with the source
+
+**What the review observed** (its section 3.4). The inspector's two multi-line fields, the composition's Summary
+(`edit-summary`, three rows, described by its hint "One or two sentences: what the screen is for.") and a state's
+description (`state-description-input`, two rows, described by nothing), reached by one Tab from the control before
+each (`edit-name`; `state-title-input`, whose Apply is disabled until the title changes) while the field straddles
+the line the scroll padding keeps clear, are left 7 to 53 per cent under `sheet-next`, and Summary's hint wholly under
+it: 3 landings of about 610 single Tabs at each of 360 × 800 and 390 × 844, 2 at 768 × 1024, 4 at 844 × 390. At
+800 × 360 and 844 × 390 the plain walk from the new field's name meets it with no scrolling by hand (`edit-summary`
+74 and 89 per cent shown).
+
+**The browser's part.** Chromium scrolls a newly focused input or button until its box is clear of the scroll
+padding; for a text area it scrolls the caret into view, not the box (the review's
+`outputs/i4/textarea-focus-scroll.txt`, outside Composer). So I4-D1's padding clears the field's first line, not the
+field. This is the second dependence of I4 on the engine's own scrolling; the first is IR-RL-7.
+
+**The module's part, read at `143e516`** (`sticky-clearance.ts`, `reveal()`, lines 91 to 128). A frame after focus
+arrives, `reveal()` compares the focused control's box with the bar's:
+
+1. Focus in the bar: the case of a confirmation lifted over the tabs (unaffected here).
+2. **The control and the bar overlap** (lines 110 to 117). The comment there says a control in the panel's flow "is
+   kept clear of a bar at the foot by the scroll padding", so an overlap must be a sticky tab under a bar in the flow;
+   the panel is scrolled back by at most `travel`, the distance from the bar's bottom to the panel's foot. For a bar
+   at the foot `travel` is 0, so nothing moves, and the function returns. **For a text area the premise is false**:
+   the padding does not keep it clear, the overlap is with a bar at the foot, and the branch does nothing.
+3. The bar wholly above the control: return.
+4. The control wholly above the bar: its guidance below it, where it fits, is scrolled into view above the bar. A
+   straddling field never reaches this step, so Summary's hint is never considered.
+
+So the review's mechanism is confirmed in the source, and the remedy is in step 2 alone.
+
+**The candidate's test.** P2 walks once from one position, at 390, 360 and 768 px; on that walk the text areas arrive
+from wholly out of view, where Chromium centres them. No test varied the position before the Tab or ran at a short
+viewport (the review's T-5).
+
+**Other text areas.** The inspector has one more, the Examples tab's JSON field (`data-form.tsx`, eight rows), on no
+walk the review or the candidate made. The correction is not specific to the two fields, so it applies there too;
+P6 and P7 do not exercise it (22.6).
+
+### 22.3 TR-1: decisions
+
+| | Decision |
+|---|---|
+| **TR1-D1** | In `reveal()`, when the focused control overlaps the bar **and the bar is at the panel's foot** (`travel` 0 or less: it cannot move down), the panel is scrolled on just enough for the control's box, and the guidance below it, to end 8 px above the bar (the gap I4-D1 and I4-D2 use); never so far that the control's top passes under the panel's tabs (or, with none, its content's top). Taller than the room, the control's top is kept and the rest is shown as far as it goes (as IR-RL-4 for guidance). When the bar is in the flow above the foot (`travel` above 0), the existing scroll back for a sticky tab under it is unchanged. Step 1 (focus in the bar) and step 3 (the bar above the control) are unchanged; so is step 4 for a control wholly above the bar |
+| **TR1-D2** | It applies however focus arrived, as I4-D2's guidance reveal already does: by Tab, by script, or by a tap or click on the part of a field shown above the bar, which then moves up by the part that was under the bar. The module cannot tell how focus arrived (a text field matches `:focus-visible` whichever way), and a field partly under a bar is the same obstruction to a pointer user who is about to type |
+| **TR1-D3** | Only `sticky-clearance.ts` changes for TR-1: no layout, style, markup, tab order or bar change, as the review requires. The scroll padding (I4-D1) stays the means for every other control; TR1-D1 is the step after it for a control the browser leaves under the bar |
+| **TR1-D4** | IR-RL-5 is not touched: the new step never moves a control under the tabs, and nothing is added for the tabs' own case. Its counts are measured again with the review's own probe (22.5, TR1-AC4) |
+
+### 22.4 TR-2: scope
+
+| | What is corrected, and how |
+|---|---|
+| **TR2-D1** | The record, by addition: the acceptance matrix (section 20) says I4-AC2 and I4-AC3 were met at `143e516`; they were not (F-1). Marked where it stands, with the observed state at `143e516` and after TR-1 recorded in the sections that follow. Nothing already written is removed |
+| **TR2-D2** | The record, by addition: section 3.1 and IR-RL-6 (section 18) say `promote-confirm` is a sticky `.cl-bar` in the inspector, on the same code path. It is in the New composition dialog (`new-composition-dialog`), in its own scroller (`nc-blocks`), which the hook does not watch; the review observed no obstruction there. Marked where each stands |
+| **TR2-D3** | The record, by addition: IR-RL-5's figures (sections 3.1 and 18) understate it; the review's counts (its section 3.6), its forward case onto `edit-name`, and the owner's designation are recorded with it |
+| **TR2-D4** | Code commentary in `sticky-clearance.ts`: the module header's statement that `promote-confirm` is a bar of the inspector, and `reveal()`'s comment that the padding keeps a control in the flow clear of a bar at the foot. Rewritten to say what the code does |
+| **TR2-D5** | The two other comment errors the review identified (its section 7.4): `projects-home.tsx` says Check again "is never disabled", where it is disabled while another action runs; the unit file's header says "F1 to F6" of its eight focus tests. Comment-only; the compiled chunk of `projects-home.tsx` is shown to be unchanged (TR2-AC3) |
+
+### 22.5 Acceptance criteria, separate for each revision
+
+Evidence types as in section 8.
+
+| | Criterion |
+|---|---|
+| **TR1-AC1** | At 360 × 800, 390 × 844 and 768 × 1024 (portrait) and 800 × 360 and 844 × 390 (landscape), at both A2UI versions: from every panel position 20 px apart at which the control before the field is wholly shown and the field is not wholly clear of the bar's 8 px line but begins above the panel's foot, focus put on that control without scrolling (as a tap does) and one Tab: `edit-summary` (from `edit-name`) and `state-description-input` (from `state-title-input`) are wholly clear of `sheet-next` (no sampled point is the bar; no overlap), not under the tabs; and Summary's hint ends above the bar wherever it fits with the field between the tabs and the bar. Each size and field has at least one such position (P6) |
+| **TR1-AC2** | At 800 × 360 and 844 × 390, at both A2UI versions: the keyboard walk from the new field's name, forwards and backwards, as P2: every control reached is wholly above `sheet-next`, and its guidance ends above it where it fits (P7) |
+| **TR1-AC3** | Failing first and negative controls: P6 and P7 fail at `143e516`'s code on those assertions, at both versions. With TR1-D1 removed in a rebuilt artifact (NC-T1) they fail again; with TR1-D1 clearing the field but not its guidance (NC-T2), P6 fails on Summary's hint. Both versions |
+| **TR1-AC4** | IR-RL-5 is not added to: the review's walk (its probe's Q1, unedited, at its eight sizes) run at the revised head, at `143e516` and at `main`; the stops under the tabs, wholly and in part, are not higher at the revised head than at `143e516` at any size. The review's single-Tab search (Q5) at its four sizes is run again: no landing under the bar |
+| **TR1-AC5** | Controls: P1 to P5 and every other test of the spec pass unchanged at both versions, once and five times over; at 1024 × 768 and 1440 × 900 no padding is set and no stop is moved (P4) |
+| **TR1-AC6** | Scope: in source, `sticky-clearance.ts` only (with TR2-D5's comments); the default artifact unchanged; the experimental and local-only artifacts differ from `143e516`'s only in the chunk that holds the module (and the build's renumbering) |
+| **TR2-AC1** | I4-AC2 and I4-AC3 recorded as observed at `143e516` (not met) and after TR-1; section 20 marked where it stands |
+| **TR2-AC2** | The `promote-confirm` statements (sections 3.1 and 18, the module's header) and `reveal()`'s comment corrected; IR-RL-5 restated with the review's counts and the owner's designation |
+| **TR2-AC3** | TR2-D5's comments corrected; the compiled chunk of `projects-home.tsx` byte-identical to `143e516`'s |
+| **TR-AC4** | Regression and CI: `pnpm test`, typecheck, every browser suite locally; the evidence manifests verified, the review's 144 of 144; exact-head CI read from the job logs; the performance thresholds unchanged and nothing recalibrated |
+
+### 22.6 Retained, and added
+
+- **IR-RL-1** (A8) unchanged and mandatory. The review's three additions for A8 (its section 11) are carried: other
+  engines' scroll to a focused control, including a text area under a scroll padding; RL1a-D3 where a click does not
+  focus and with a screen reader's reading cursor; announcement.
+- **IR-RL-7** gains F-1's mechanism: TR1-D1 is the step after the browser's own scroll; in an engine that scrolls a
+  text area's box, the step finds nothing to do; one that scrolls neither box nor caret clear is A8's to find.
+- **IR-RL-8** (new): TR1-D1 is general, but only the two fields of the review's walk are tested; the Examples tab's
+  JSON field (eight rows) is not. At a short viewport it may be taller than the room between the tabs and the bar;
+  then its top is kept and the rest shown as far as it goes.
+- **IR-RL-5**: the owner's designation (22.1). Not corrected here.
+- IR-RL-2 to IR-RL-4 and IR-RL-6 as written (IR-RL-6 with TR2-D2's correction); every deferred obligation of section 21
+  and of the review's section 11 preserved.
+
+### 22.7 Sequence
+
+| Step | What |
+|---|---|
+| R1 | This section, A6-DECISIONS section 24 and roadmap 7.50; no source |
+| R2 | P6 and P7 (and the two landscape sizes in the spec's table), committed at code identical to `143e516`, run against `143e516`'s experimental artifact at both A2UI versions, and seen to fail on the intended assertions |
+| R3 | TR1-D1 and TR2-D4/D5 in source; TR2-D1 to D3 in the record |
+| R4 | P6 and P7 pass; the spec at both versions once and five times over; NC-T1 and NC-T2 at both versions; the review's Q1 and Q5 at the revised head, `143e516` and `main` |
+| R5 | Regression (every suite), isolation against `143e516` and `91315e9`, the evidence manifests, production read (GET only), the push, exact-head CI read into the pull request's description; the stop at targeted independent acceptance |
