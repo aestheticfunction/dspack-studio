@@ -1,0 +1,21 @@
+
+Running 16 tests using 3 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 320x568: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.4s)
+  ✓   1 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 390x844: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.6s)
+  ✓   3 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 360x800: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.7s)
+  ✓   5 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.4s)
+  ✓   4 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 768x1024: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.8s)
+  ✓   6 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.5s)
+  ✓   7 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1024x768: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (9.1s)
+  ✓   8 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1440x900: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (9.6s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 320x568: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.1s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 360x800: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.8s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 390x844: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.9s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 768x1024: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.8s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1024x768: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (8.3s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.4s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (20.1s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1440x900: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (8.6s)
+
+  16 passed (1.7m)

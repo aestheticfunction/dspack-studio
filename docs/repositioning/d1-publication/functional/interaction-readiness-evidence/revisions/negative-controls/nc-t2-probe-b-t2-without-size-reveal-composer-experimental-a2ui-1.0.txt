@@ -1,0 +1,141 @@
+
+Running 5 tests using 3 workers
+
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (8.2s)
+  ✘  3 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (8.0s)
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (9.1s)
+  ✘  4 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.3s)
+  ✘  5 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.6s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "from 300 px: edit-summary [640..723]: its guidance «r1h»-hint ends at 745, under the bar from 731",
+    +   "from 320 px: edit-summary [640..723]: its guidance «r1h»-hint ends at 745, under the bar from 731",
+    +   "from 340 px: edit-summary [640..723]: its guidance «r1h»-hint ends at 745, under the bar from 731",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr-nc-t2-probe-b-t2-without-size-reveal-composer-experimental-a2ui-1.0/composer-interaction-readi-2e2aa-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "from 240 px: edit-summary [684..767]: its guidance «r1h»-hint ends at 789, under the bar from 775",
+    +   "from 260 px: edit-summary [684..767]: its guidance «r1h»-hint ends at 789, under the bar from 775",
+    +   "from 280 px: edit-summary [684..767]: its guidance «r1h»-hint ends at 789, under the bar from 775",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr-nc-t2-probe-b-t2-without-size-reveal-composer-experimental-a2ui-1.0/composer-interaction-readi-cb4c7-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "from 60 px: edit-summary [864..947]: its guidance «r23»-hint ends at 969, under the bar from 955",
+    +   "from 80 px: edit-summary [864..947]: its guidance «r23»-hint ends at 969, under the bar from 955",
+    +   "from 100 px: edit-summary [864..947]: its guidance «r23»-hint ends at 969, under the bar from 955",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr-nc-t2-probe-b-t2-without-size-reveal-composer-experimental-a2ui-1.0/composer-interaction-readi-278c7-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "from 440 px: edit-summary [199..282]: its guidance «r23»-hint ends at 304, under the bar from 291",
+    +   "from 460 px: edit-summary [199..282]: its guidance «r23»-hint ends at 304, under the bar from 291",
+    +   "from 480 px: edit-summary [199..282]: its guidance «r23»-hint ends at 304, under the bar from 291",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr-nc-t2-probe-b-t2-without-size-reveal-composer-experimental-a2ui-1.0/composer-interaction-readi-f65ca-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "from 400 px: edit-summary [229..312]: its guidance «r23»-hint ends at 334, under the bar from 321",
+    +   "from 420 px: edit-summary [229..312]: its guidance «r23»-hint ends at 334, under the bar from 321",
+    +   "from 440 px: edit-summary [229..312]: its guidance «r23»-hint ends at 334, under the bar from 321",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr-nc-t2-probe-b-t2-without-size-reveal-composer-experimental-a2ui-1.0/composer-interaction-readi-449c9-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  5 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 

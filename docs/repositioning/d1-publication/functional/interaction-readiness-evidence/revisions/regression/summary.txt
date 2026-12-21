@@ -1,0 +1,7 @@
+browser-experimental-full-part1:  861 passed (29.0m) 
+browser-experimental-full-part2:  5 skipped  342 passed (14.8m) 
+browser-composer-local:  69 passed (4.7m) 
+browser-composer-smoke:  131 passed (2.0m) 
+browser-composer-agent:  90 passed (3.4m) 
+browser-composer-agent-experimental:  10 passed (1.0m) 
+regression-done

@@ -1,0 +1,78 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index d29a0e61..167aa98d 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -1,15 +1,13 @@
+ /**
+  * A control reached in the inspector is not hidden by a sticky bar at its foot (I4; INTERACTION-READINESS.md I4-D1 to
+- * I4-D3 and TR1-D1; WCAG 2.2 SC 2.4.11).
++ * I4-D3; WCAG 2.2 SC 2.4.11).
+  *
+  * The inspector is a scrolling panel. On a phone or a narrow tablet it carries the toolbar's next step as a sticky bar
+- * at its foot (`sheet-next`), and in every layout the approval section's confirmations (`withdraw-confirm`,
+- * `restore-confirm`) are the same kind of bar while open. (The New composition dialog's `promote-confirm` is a sticky
+- * `.cl-bar` too, but in the dialog's own scroller, not the inspector: this module does not watch it.) Nothing told the
+- * browser that the bar covers the panel's last pixels, so its own scroll to a focused control stopped at the panel's
+- * edge, under the bar.
++ * at its foot (`sheet-next`), and in every layout an approval confirmation (`withdraw-confirm`, `restore-confirm`,
++ * `promote-confirm`) is the same kind of bar while it is open. Nothing told the browser that the bar covers the panel's
++ * last pixels, so its own scroll to a focused control stopped at the panel's edge, under the bar.
+  *
+- * Three things, while such a bar is shown, and nothing when none is:
++ * Two things, while such a bar is shown, and nothing when none is:
+  *
+  * - **The panel's scroll padding is the bar's height and 8 px** (I4-D1), as V6's Keep bar does for the stage and the app
+  *   bar for the page (WCAG technique C43). The browser's own scroll to a focused control, by keyboard or by script, then
+@@ -26,11 +24,6 @@
+  *   tabs, wholly or in part: when a tab has focus, or a control in the confirmation itself (the browser's scroll to it,
+  *   kept clear of the padding, lifts the confirmation with it), the panel is scrolled back just enough for the bar to
+  *   clear the tabs, as far as the bar can go before it reaches the foot.
+- * - **A control the browser leaves under a bar at the foot is scrolled clear** (TR1-D1). The padding does not clear
+- *   every control: for a text area Chromium scrolls its caret into view, not its box, so a multi-line field can stay
+- *   partly under the bar. A frame after focus arrives, the panel is scrolled on just enough for the control, and its
+- *   guidance, to end above the bar, never so far that its top passes under the panel's top or its sticky tabs; a
+- *   control taller than that room keeps its top in view.
+  *
+  * No bar, layout, style or tab order changes; the bar's markup is not touched.
+  */
+@@ -93,8 +86,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+ 
+   /**
+    * I4-D2: the focused control clear of a bar standing in the flow, its guidance shown above the bar without moving the
+-   * control under the tabs, and a confirmation with focus in it kept off the tabs. TR1-D1: a control left under a bar at
+-   * the foot scrolled clear, with its guidance, the same way.
++   * control under the tabs, and a confirmation with focus in it kept off the tabs.
+    */
+   const reveal = () => {
+     const el = panel.ownerDocument.activeElement;
+@@ -115,25 +107,21 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+       return;
+     }
+     const box = el.getBoundingClientRect();
+-    const overlaps = barTop < box.bottom - 0.5 && edge.bottom > box.top + 0.5;
+-    if (overlaps && travel > 0) {
+-      // They overlap, and the bar stands in the panel's flow above the foot. A control in the flow cannot overlap a bar in
+-      // the flow, so this is a control that stays put while the panel scrolls (a sticky tab) under it. Scrolled back until
+-      // the bar clears it, as far as the bar can go before it reaches the foot.
++    if (barTop < box.bottom - 0.5 && edge.bottom > box.top + 0.5) {
++      // They overlap. A control in the panel's flow is kept clear of a bar at the foot by the scroll padding, and a bar in
++      // the flow cannot overlap one, so this is a control that stays put while the panel scrolls (a sticky tab) under a
++      // bar in the flow above the foot. Scrolled back until the bar clears it.
+       const by = Math.min(Math.ceil(box.bottom - barTop + GAP), travel);
+       if (by > 0) panel.scrollTop -= by;
+       return;
+     }
+     // The bar stands above the control (the panel is scrolled past where it stands): nothing below the control is under it.
+-    if (!overlaps && barTop < box.bottom) return;
++    if (barTop < box.bottom) return;
+     if (box.top < top) return;
+-    // What is to end above the bar: the guidance below the control; and, if the control overlaps the bar at the foot (the
+-    // scroll padding did not clear it: the browser scrolled a text area's caret into view, not its box), the control.
+     const ends = guidanceOf(panel, el)
+       .map((h) => h.getBoundingClientRect())
+       .filter((r) => r.height > 0 && r.top >= box.top)
+       .map((r) => r.bottom);
+-    if (overlaps) ends.push(box.bottom);
+     if (!ends.length) return;
+     const by = Math.min(Math.ceil(Math.max(...ends) - (barTop - GAP)), Math.floor(box.top - top));
+     if (by > 0) panel.scrollTop += by;

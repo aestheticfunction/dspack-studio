@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index d29a0e61..77bae09e 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -74,7 +74,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+   let queued = 0;
+ 
+   const sizes = new ResizeObserver((entries) => {
+-    if (entries.some((e) => watchedGuidance.includes(e.target as HTMLElement))) revealDue = true;
++    void entries;
+     soon();
+   });
+   sizes.observe(panel);

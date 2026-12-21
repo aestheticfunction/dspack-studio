@@ -1,0 +1,17 @@
+size      | single Tabs: base · 143e516 · revised | landed under the bar | under the tabs only | other (a hint not shown, or outside the panel)
+360x800   | 611 · 611 · 611            | 62 · 3 · 0           | 6 · 6 · 6           | 5 · 0 · 0
+390x844   | 606 · 606 · 606            | 64 · 3 · 0           | 6 · 6 · 6           | 5 · 0 · 0
+768x1024  | - · 565 · 565              | - · 2 · 0            | - · 7 · 7           | - · 0 · 0
+844x390   | - · 416 · 416              | - · 4 · 0            | - · 7 · 7           | - · 0 · 0
+
+At the revised head, every landing not clear:
+  360x800: 3 edit-name INPUT tabs:partly; 3 edit-name INPUT tabs:wholly+outside-port:partly
+  390x844: 3 edit-name INPUT tabs:partly; 3 edit-name INPUT tabs:wholly+outside-port:partly
+  768x1024: 3 edit-name INPUT tabs:partly; 3 edit-name INPUT tabs:wholly; 1 new-field-cancel BUTTON tabs:partly
+  844x390: 3 edit-name INPUT tabs:partly; 3 edit-name INPUT tabs:wholly; 1 new-field-cancel BUTTON tabs:partly
+
+At 143e516, every landing under the bar:
+  360x800: 1 edit-summary TEXTAREA bar:partly hint:hidden; 2 state-description-input TEXTAREA bar:partly
+  390x844: 2 edit-summary TEXTAREA bar:partly hint:hidden; 1 state-description-input TEXTAREA bar:partly
+  768x1024: 1 edit-summary TEXTAREA bar:partly hint:hidden; 1 state-description-input TEXTAREA bar:partly
+  844x390: 2 edit-summary TEXTAREA bar:partly hint:hidden; 2 state-description-input TEXTAREA bar:partly

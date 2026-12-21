@@ -5,9 +5,9 @@ baseline, the reconciliation of each finding with the source and the accepted ru
 criteria (separate for each finding), the retained limitations and the plan. The sections after them record what was
 done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 23.
 
-**Targeted revisions directed** after the independent review (TARGETED REVISIONS REQUIRED, F-1): TR-1 and TR-2, in
-section 22 and after, written before their code as sections 1 to 8 were; the direction is A6-DECISIONS section 24.
-The stop is at targeted independent acceptance.
+**Targeted revisions directed and built** after the independent review (TARGETED REVISIONS REQUIRED, F-1): TR-1 and
+TR-2. Section 22 was written before their code, as sections 1 to 8 were; section 23 records what was done and
+observed. The direction is A6-DECISIONS section 24. The stop is at targeted independent acceptance.
 
 | | |
 |---|---|
@@ -15,6 +15,7 @@ The stop is at targeted independent acceptance.
 | Closure-record reference | `91315e99de55ebb7f9e41d52851c60dcfe800858` (Recovery UX's formal closure, with `19bd31c` and `e843901`), on which this branch starts |
 | Branch | `claude/brave-ramanujan-9dup9k` |
 | Code head | `150807a9187820bc838f0b44b60ce373872b6f42`, the last commit that changes code or tests; the commits after it change `docs/` only |
+| Revised code head | `9aca42dead4ad46bb8d08367125fcf72d82f7b2c`, the targeted revisions' last commit that changes code or tests (section 23); the commits after it change `docs/` only |
 | Authorized | A bounded pre-Pilot accessibility and interaction-readiness increment: **I4** (the sticky approval bar over keyboard focus), **RU-RL-1** (Check again and the sweep after a returned outcome, unguarded) and **RU-RL-1a** (focus lost after a refused recovery action; with it, the separately reported focus-stealing concern) |
 | Not done, and not authorized | A workspace redesign; any change of recovery architecture, storage, journal, registry confirmation or lock semantics; the reliability checkpoint and its six items; RO-1 to RO-4; remediation of historical evidence; catalog expansion; A7; A8, whose real-device and screen-reader verification stays mandatory and is not begun; a merge, a deployment or an activation of this work; self-acceptance |
 | Evidence | [interaction-readiness-evidence/](interaction-readiness-evidence/), with a SHA256SUMS manifest |
@@ -639,7 +640,7 @@ Evidence types as in section 8.
 |---|---|
 | **TR1-AC1** | At 360 × 800, 390 × 844 and 768 × 1024 (portrait) and 800 × 360 and 844 × 390 (landscape), at both A2UI versions: from every panel position 20 px apart at which the control before the field is wholly shown and the field is not wholly clear of the bar's 8 px line but begins above the panel's foot, focus put on that control without scrolling (as a tap does) and one Tab: `edit-summary` (from `edit-name`) and `state-description-input` (from `state-title-input`) are wholly clear of `sheet-next` (no sampled point is the bar; no overlap), not under the tabs; and Summary's hint ends above the bar wherever it fits with the field between the tabs and the bar. Each size and field has at least one such position (P6) |
 | **TR1-AC2** | At 800 × 360 and 844 × 390, at both A2UI versions: the keyboard walk from the new field's name, forwards and backwards, as P2: every control reached is wholly above `sheet-next`, and its guidance ends above it where it fits (P7) |
-| **TR1-AC3** | Failing first and negative controls: P6 and P7 fail at `143e516`'s code on those assertions, at both versions. With TR1-D1 removed in a rebuilt artifact (NC-T1) they fail again; with TR1-D1 clearing the field but not its guidance (NC-T2), P6 fails on Summary's hint. Both versions |
+| **TR1-AC3** | Failing first and negative controls: P6 and P7 fail at `143e516`'s code on those assertions, at both versions. With TR1-D1 removed in a rebuilt artifact (NC-T1) they fail again; with TR1-D1 clearing the field but not its guidance (NC-T2), P6 fails on Summary's hint. Both versions. *Amended after observing (section 23.9, E-12): NC-T2 survived, equivalent in effect (the existing guidance step shows the hint a frame later), shown by two probes; NC-T3 (the field cleared, no guidance revealed) added, and caught by P6* |
 | **TR1-AC4** | IR-RL-5 is not added to: the review's walk (its probe's Q1, unedited, at its eight sizes) run at the revised head, at `143e516` and at `main`; the stops under the tabs, wholly and in part, are not higher at the revised head than at `143e516` at any size. The review's single-Tab search (Q5) at its four sizes is run again: no landing under the bar |
 | **TR1-AC5** | Controls: P1 to P5 and every other test of the spec pass unchanged at both versions, once and five times over; at 1024 × 768 and 1440 × 900 no padding is set and no stop is moved (P4) |
 | **TR1-AC6** | Scope: in source, `sticky-clearance.ts` only (with TR2-D5's comments); the default artifact unchanged; the experimental and local-only artifacts differ from `143e516`'s only in the chunk that holds the module (and the build's renumbering) |
@@ -671,3 +672,224 @@ Evidence types as in section 8.
 | R3 | TR1-D1 and TR2-D4/D5 in source; TR2-D1 to D3 in the record |
 | R4 | P6 and P7 pass; the spec at both versions once and five times over; NC-T1 and NC-T2 at both versions; the review's Q1 and Q5 at the revised head, `143e516` and `main` |
 | R5 | Regression (every suite), isolation against `143e516` and `91315e9`, the evidence manifests, production read (GET only), the push, exact-head CI read into the pull request's description; the stop at targeted independent acceptance |
+
+## 23. Targeted revisions: what was done and observed
+
+The revised code head is `9aca42de`, the last commit that changes code or tests; the commits after it change `docs/`
+only. Evidence in [interaction-readiness-evidence/revisions/](interaction-readiness-evidence/revisions/).
+
+### 23.1 What was built
+
+| Revision | Change | Where |
+|---|---|---|
+| **TR-1** | TR1-D1 as written. In `reveal()`, the overlap of the focused control and the bar is computed once; while the bar stands in the flow above the foot (`travel` above 0) the scroll back for a sticky tab under it is as before; when the bar is at the foot, the step goes on to the guidance step, with the control's own bottom added to what must end 8 px above the bar, capped as before so that the control's top never passes under the tabs. A control wholly above or wholly below the bar is treated as before | `sticky-clearance.ts` (23 lines added, 11 removed, comments included) |
+| **TR-2**, code | The module header: the approval section's two confirmations named, and `promote-confirm` placed in the New composition dialog's own scroller, which the module does not watch; the third measure (TR1-D1) described. `reveal()`'s comment on the overlap: what the code does. `projects-home.tsx`: Check again is disabled while another recovery action runs, not while its own check does. The unit file's header: F1 to F8 | `sticky-clearance.ts`; `projects-home.tsx` and `interaction-readiness.test.ts`, comment only |
+| **TR-2**, record | Section 20's I4-AC2 and I4-AC3 marked not met at `143e516`; section 3.1 and IR-RL-6 marked on `promote-confirm`; section 3.1 and IR-RL-5 restated with the review's counts and the owner's designation; IR-RL-7 extended. Each a marked addition beside what stood; nothing removed | This record |
+| Tests | P6 and P7, and the two landscape sizes in the spec's table (section 22.5) | `e2e/composer-interaction-readiness.spec.ts` |
+
+The diff of code against `143e516`: those four files. No layout, style, markup, tab-order, bar or recovery change.
+
+### 23.2 Failing first
+
+The spec committed with P6 and P7 (`411908d`, code identical to `143e516`), run against `143e516`'s experimental
+artifact, rebuilt (`revisions/failing-first/`):
+
+| | A2UI 0.9.1 | A2UI 1.0 | What failed |
+|---|---|---|---|
+| P6, five sizes | **5 failed** of 5 | **5 failed** of 5 | 26 of 63 single Tabs per version left the field under `sheet-next`: Summary from 3 of its 6 positions at every size; the state's description from 1 (800 × 360) to 3. At 360 × 800, Summary at 671 to 754 px against the bar from 731 (the review's own figure), and at 691 to 774; at 390 × 844, 736 to 819 against 775. Each a sampled point on the bar or an overlap |
+| P7, two sizes | **2 failed** of 2 | **2 failed** of 2 | Summary at 229 to 312 px against the bar from 291 (800 × 360) and at 247 to 330 against 321 (844 × 390), its hint ending at 334 and 352 |
+
+Identical at the two versions. The first run of the spec, before it was committed and identical to it, failed the same
+way and is kept (`trial-1-*`). Summary's hint is not reached by P6's assertions at `143e516`, because the field itself
+overlaps the bar first; that the hint assertion catches a missing reveal is shown by NC-T3 (23.4).
+
+### 23.3 Passing, and repeated
+
+At the revised head, both A2UI versions (`revisions/passing/`):
+
+| | A2UI 0.9.1 | A2UI 1.0 |
+|---|---|---|
+| The spec, once (P1 to P7, K1 to K7, A1 to A3) | **43 passed** | **43 passed** |
+| The spec, five times over (`--repeat-each=5`) | **215 passed** | **215 passed** |
+
+- **P6** (TR1-AC1): 63 positions per version with the field across the bar's line, at least five per field and size;
+  none left the field on the bar or under the tabs. Each field, and Summary's hint, ends at least 8 px above the bar
+  but one: at 390 × 844 from 1,960 px the state's description already stood 1.7 px above the bar before the Tab, and
+  the browser did not move it. It does not overlap the bar, so TR1-D1 does not act (as written); it is wholly shown,
+  and its focus indicator is its border colour, inside its box.
+- **P7** (TR1-AC2): at 800 × 360 Summary at 177 to 260 px, its hint ending at 282, the bar from 291; at 844 × 390 at
+  207 to 290, the hint at 312, the bar from 321. Every other stop, forwards and backwards, as before.
+- **P1 to P5** (TR1-AC5) pass unchanged, P4 included (no padding and no move at 1024 × 768 and 1440 × 900).
+
+### 23.4 Negative controls
+
+Each one change to the revised head's source, applied by script (`revisions/tools/controls-rev.py`, and for I4's
+earlier controls the unchanged `negative-controls/controls.py`), the experimental artifact rebuilt, the tests named run
+at both A2UI versions, the source restored from git and the head's artifact rebuilt (`revisions/tools/nc-rev.sh`;
+`revisions/negative-controls/`):
+
+| Control | What it removes | Tests | Result (each A2UI version) |
+|---|---|---|---|
+| **NC-T1** | TR1-D1: the module as at `143e516` | P6, P7 | **Caught**, 7 of 7 failed |
+| **NC-T2** | TR1-D1's guidance: in the overlap case only the control is cleared | P6 | **Survived**, 5 of 5 passed. Equivalent in effect (below; E-12) |
+| **NC-T3** (added after NC-T2) | No guidance revealed, TR1-D1's move of the control kept | P6, P1 | **Caught**, 6 of 7 failed: P6 at every size (Summary at 640 to 723 px, its hint ending at 745 under the bar from 731, at 360 × 800), P1 at 390 × 844 |
+| Probe A (not a control) | TR1-D1 as built, without the reveal asked for when watched guidance reports a size | P6 | 5 of 5 passed: TR-1 does not depend on that second reveal |
+| Probe B (not a control) | NC-T2's change, and the same reveal taken away | P6 | 5 of 5 failed, on Summary's hint |
+| NC-I1 | I4-D1: no scroll padding | P1, P2, P4 at 390 | **Caught**, by P4 only: 1 failed, 5 passed (at `150807a`: 6 failed) |
+| NC-I2 | I4-D1: the bar observed by its content box | P4 at 390 | **Caught**, 1 of 1 |
+| NC-I3 | I4-D2: no guidance reveal (which now also removes TR1-D1's move) | P1, P2 | **Caught**, 4 of 5: P1 at 390 and P2 at every width (P1 at 360 passes, as at `150807a`) |
+| NC-I4 | I4-D2: no rule for a bar in the flow over a focused tab | P3, P5 | **Caught**, by P5 at every width (4 failed, 4 passed), as at `150807a` |
+| NC-I5 | I4-D2: no rule for a confirmation over the tabs with focus in it | P3, P5 | **Caught**, by P3 at every width (4 failed, 4 passed), as at `150807a` |
+
+**NC-T2 survived, and why.** When focus arrives, the module starts observing the control's guidance; the observer's
+first report comes in the same frame, after the step has run, and asks for the step again on the next frame. By then
+the control has been cleared, so it no longer overlaps the bar, and the existing guidance step (I4-D2) shows the hint.
+The end state is the same, reached in two moves a frame apart rather than one. Probe B, with that second reveal taken
+away, fails P6 on the hint; probe A, TR1-D1 as built without it, passes. So NC-T2 is equivalent in effect in
+Chromium, and TR1-D1 clears the field and its guidance in one move without relying on it. TR1-AC3 named NC-T2 as a
+control P6 would catch: that prediction was wrong (E-12), and NC-T3 was added after observing it.
+
+**NC-I1 is now caught by P4 alone.** With TR1-D1 in place, a control the browser leaves under the bar for want of the
+padding is scrolled clear a frame later, so P1 and P2 no longer see the padding's absence. P4, which asserts the
+padding, still does. The padding stays the means: it places a control clear in the browser's own scroll, before
+`focusin`, with no second movement; TR1-D1 is the step after it, for what the padding cannot clear.
+
+### 23.5 IR-RL-5 and the review's probe (TR1-AC4)
+
+The review's probe (`interaction-readiness-review/probes/zz-review-ir.spec.ts` and its configuration, copied unedited
+into the working tree for the runs, not committed, and removed after), parts Q1 and Q5, at the revised head, at
+`143e516` and at `91315e9` (main's code), each artifact from `revisions/tools/build-three.sh`, served from its own
+directory (`revisions/review-probe/`, `revisions/tools/probe-rev.sh`; the table by `revisions/tools/q1-compare.py`).
+
+**Q1, the review's walk at its eight sizes, both A2UI versions** (identical at the two):
+
+| Size | By Shift+Tab, under the tabs (wholly, partly): `main` · `143e516` · revised | Under the bar, both ways: `main` · `143e516` · revised |
+|---|---|---|
+| 320 × 568 | 6, 7 · 7, 4 · **7, 4** | 14, 6 · 0, 0 · **0, 0** |
+| 360 × 800 | 6, 6 · 7, 3 · **7, 3** | 8, 1 · 0, 0 · **0, 0** |
+| 390 × 844 | 3, 11 · 6, 1 · **6, 1** | 1, 8 · 0, 0 · **0, 0** |
+| 768 × 1024 | 3, 9 · 7, 10 · **7, 10** | 11, 6 · 0, 0 · **0, 0** |
+| 800 × 360 | 10, 13 · 22, 10 · **22, 10** | 14, 7 · 0, 2 · **0, 0** |
+| 844 × 390 | 10, 13 · 11, 12 · **11, 12** | 8, 16 · 0, 2 · **0, 0** |
+| 1024 × 768 | 1, 1 · 1, 1 · **1, 1** | 0, 0 · 0, 0 · **0, 0** |
+| 1440 × 900 | 0, 2 · 0, 2 · **0, 2** | 0, 0 · 0, 0 · **0, 0** |
+
+- **IR-RL-5 is not added to.** The stops under the tabs at the revised head equal `143e516`'s at every size, in each
+  direction (by Tab: none under the tabs at any of the three), at both versions.
+- The counts at `main` and `143e516` are the review's, to the stop (its section 3.6), in this environment.
+- The review's own assertion on Q1 (no stop under a sticky bar, either way) passes at every size at the revised head:
+  16 of 16. At `143e516` it failed at 800 × 360 and 844 × 390 (the review's `probe-as-published-at-head.txt`).
+
+**Q5, one Tab from every wheel position and every control shown there, A2UI 0.9.1:**
+
+| Size | Single Tabs (the same at each artifact) | Landed under the bar: `main` · `143e516` · revised | Under the tabs only: `143e516` · revised |
+|---|---|---|---|
+| 360 × 800 | 611 | 62 · 3 · **0** | 6 · 6 |
+| 390 × 844 | 606 | 64 · 3 · **0** | 6 · 6 |
+| 768 × 1024 | 565 | not run (as by the review) · 2 · **0** | 7 · 7 |
+| 844 × 390 | 416 | not run (as by the review) · 4 · **0** | 7 · 7 |
+
+At `143e516` every landing under the bar was one of the two text areas, Summary's with its hint hidden; at the revised
+head there is none (`q5-compare.txt`). What remains not clear is IR-RL-5's forward case: `edit-name` reached under
+the tabs, 6 times at each size, and `new-field-cancel` once at 768 × 1024 and 844 × 390, as at `143e516`. The counts
+at `main` and `143e516` are the review's (its section 3.4), in this environment.
+
+### 23.6 Regression
+
+Saved in [interaction-readiness-evidence/revisions/regression/](interaction-readiness-evidence/revisions/regression/),
+at `0a74521`'s code and tests (a commit after the revised code head that changes `docs/` only, so `9aca42de`'s code
+and tests). Every browser suite ran through `tools/wrapper.config.ts`, one at a time, against the revised head's three
+artifacts that `revisions/tools/build-three.sh` left in place (`revisions/tools/regress-rev.sh`); each log is headed
+with what it ran. Nothing was rerun to pass.
+
+| Suite | Result |
+|---|---|
+| `pnpm test`, every package (`pnpm-test-and-typecheck.txt`) | Every package passes, each with section 14's count: Composer **2,415**, composer-core 1,104, authority 421 and 3 skipped, block-bench 305, shadcn-renderers 107, agent 66, shadcn-form-renderers 37, composer-runner 35, replay 25, a2ui-ingest 24, worker-runtime 19, wireframe 11, agui-bridge 10, web 6, scenarios 5, contracts 2, a2ui-versions 2. The revisions add no unit test (TR1-D4) |
+| `pnpm -r typecheck` | 18 of 18 packages clean |
+| **The complete experimental suite**, A2UI 0.9.1 (`browser-experimental-full-part1.txt`) | **861 passed** (29.0 min): section 14's 854, and P6 at five sizes and P7 at two |
+| **The complete experimental suite**, A2UI 1.0 (`browser-experimental-full-part2.txt`) | **342 passed, 5 skipped** (14.8 min): section 14's 335 and the same seven; the five skips are the 1.0 project's own, the same five tests as in section 14 |
+| Both versions | **1,203 passed, 5 skipped, none failed or flaky** |
+| The local demonstration (`browser-composer-local.txt`) | 69 passed |
+| Smoke and product (`browser-composer-smoke.txt`) | 131 passed |
+| Agent mode (`browser-composer-agent.txt`) | 90 passed |
+| The experimental and local-only builds against the real local agent (`browser-composer-agent-experimental.txt`) | 10 passed |
+
+Against `143e516`, the revisions change four files of code and tests (23.1); no performance threshold is touched and
+nothing is recalibrated.
+
+### 23.7 Isolation
+
+The default, experimental and local-only artifacts built at the revised head, at `143e516` and at `91315e9`, in the
+repository's own directory, the deployment checks run on each (`revisions/isolation/builds.txt`), and compared with
+the tools in `isolation/` (`revisions/isolation/`):
+
+| | Against `143e516` | Against `91315e9` (main's code) |
+|---|---|---|
+| Default artifact | **Unchanged**: 30 files, 0 differences unexplained (`compare-default-143e516.txt`) | **Unchanged**: 0 differences unexplained (`compare-default-91315e9.txt`) |
+| `check-default-artifact` | 30 files clean of 138 markers at the revised head and at `143e516` | 137 at the base, as before |
+| Experimental artifact | 58 files: **51 byte-identical, 7 differing, none alone, no renumbering** (`pair-experimental-143e516.txt`). Chunk 652, module 52652 (`library.tsx` with `sticky-clearance.ts`): three runs, each TR1-D1's (the overlap computed once and the `travel` condition; `!overlaps` in the return; the control's bottom pushed). 404.html, index.html, index.txt and chunks 373 and 822 equal once content hashes are placeholders. The webpack runtime: one consistent renaming, `{i↔d}` (`webpack-runtime-experimental-143e516.txt`, exit 0). **Chunk 113 (`projects-home.tsx`) byte-identical** (TR2-AC3) | **46 byte-identical, 12 differing, none alone**, with 337 renumbered 652 and 22337 52652, the same twelve files as at `150807a` (`pair-experimental-91315e9.txt`); the runtime re-ordered for 337 to 652, then one consistent renaming (`webpack-runtime-renumbered-experimental-91315e9.txt`, exit 0) |
+| Local-only artifact | The same: 51 byte-identical, 7 differing, none alone; module 24953 by the same three runs; the runtime equal once hashes are placeholders (`pair-local-143e516.txt`) | 46 byte-identical, 12 differing, none alone, with 972 renumbered 953 and 74972 24953 (`pair-local-91315e9.txt`; `webpack-runtime-renumbered-local-91315e9.txt`, exit 0) |
+| Deployment checks | At all three: `check-experimental-deploy` "configs and artifact pass"; with `--local-artifact`, "out-local carries all 4 runner markers; out-experimental carries none" | |
+| The sentence of RL1-D7 | In chunk 271 of the experimental and local-only artifacts, once, at the revised head; nowhere at the base; nowhere in the default artifact (`explain-*-91315e9.txt`) | |
+
+### 23.8 Production
+
+Read-only, GET requests only, through `tools/cf.sh` (`revisions/production/`).
+
+| | At the start of the revisions (14:04 UTC, `prod-revisions-start.txt`) | Before the push (15:03 UTC, `prod-revisions-end.txt`) |
+|---|---|---|
+| Deployment serving | `a24faa66`: version `fc49c96c` at 100% (Recovery UX's merge build), as at section 16's end | The same |
+| `HOSTED_AI` | "off" | "off" |
+| `/api/models` | 200, `scripted` only | The same |
+| `/api/authority`, `/api/authority/health` | 404 | 404 |
+| Version uploads since section 16 | `857e3d02` (03:56 UTC) under this branch's alias, from the push of `143e516`; `6ba44e9d` (08:42 UTC) under the review's branch's alias. Cloudflare's Git integration uploads a preview version for every branch's push; neither is deployed | None new: the same two |
+
+The first attempt at the start passed `cf.sh` a short version id where it takes the full one: its reading of the
+version's bindings failed (a Python traceback), and its other readings are as in the rerun ten seconds later; its
+output is kept (`prod-revisions-start-short-version-id.txt`). A reading
+after the push and exact-head CI is in the pull request's description. The revisions deployed, merged and activated
+nothing.
+
+### 23.9 Departures, and own errors
+
+| | What | Disposition |
+|---|---|---|
+| **E-12** | **NC-T2 was predicted to be caught and was not.** TR1-AC3 named it as the control P6 would catch on Summary's hint. It survives because the guidance observer's first report asks for the step again a frame later, and the existing guidance step then shows the hint (23.4) | Kept as run. Explained by two probes, each run at both versions. NC-T3 added after observing it, and caught. TR1-AC3 is marked where it stands; nothing removed |
+| E-13 | P6 places the panel by setting its scroll position, where the review's search turned the wheel: the module does not listen for scrolling, and the wheel leaves the panel in the same place. Each position is checked again once focus is on the control before the field, and a position the module has moved is not counted (none was) | As written in the test's own comment |
+| E-14 | The two NC-T2 probes take away a reveal the product relies on (I4-D2's reveal when guidance changes size); they are probes of a mechanism, not controls of a decision, and are listed apart from them | As recorded |
+
+None changes what was directed or any accepted rule. TR1-D1 to D4 and TR2-D1 to D5 are as written before the code.
+
+### 23.10 Acceptance matrix for the revisions, as observed
+
+| Criteria | Evidence | Observed |
+|---|---|---|
+| TR1-AC1 | B, KB, FF, NC (P6; NC-T1, NC-T3) | **Met** at 360 × 800, 390 × 844, 768 × 1024, 800 × 360 and 844 × 390, both versions: 63 positions per version, none on the bar or under the tabs; Summary's hint above the bar wherever it fits |
+| TR1-AC2 | B, KB, FF, NC (P7; NC-T1) | **Met** at 800 × 360 and 844 × 390, both versions |
+| TR1-AC3 | FF, NC (23.2, 23.4) | **Met as amended**: P6 and P7 fail at `143e516` at both versions; NC-T1 and NC-T3 caught at both versions. NC-T2 survived, equivalent in effect, explained by two probes (E-12) |
+| TR1-AC4 | The review's probe (23.5) | **Met**: on the review's Q1 the stops under the tabs equal `143e516`'s at every size, in each direction, at both versions (none higher); its assertion passes 16 of 16; on Q5, no landing under the bar at any of its four sizes |
+| TR1-AC5 | B (23.3) | **Met**: P1 to P5 and every other test pass, once and five times over, both versions |
+| TR1-AC6 | Diff; isolation (23.7) | **Met**: `sticky-clearance.ts` alone in source, with TR2-D5's comments; the default artifact unchanged; against `143e516` only module 52652 (24953 local-only) differs, by TR1-D1's three runs |
+| TR2-AC1 | This record | **Met**: section 20 marked; I4-AC2 and I4-AC3 as observed at `143e516` (not met) and after TR-1 (P6, P7, Q1, Q5: met) |
+| TR2-AC2 | This record; the module | **Met**: sections 3.1 and 18 and the module's header corrected on `promote-confirm`; `reveal()`'s comment; IR-RL-5 restated with the owner's designation |
+| TR2-AC3 | Isolation (23.7) | **Met**: both comments corrected; chunk 113 byte-identical to `143e516`'s |
+| TR-AC4 | 23.6, 23.7; CI in the pull request | **Met locally**: `pnpm test` and typecheck pass; every browser suite passes, the experimental suite 1,203 and 5 skipped, none failed or flaky (23.6); the review's 144 of 144 verified (`a27bce7`); the performance thresholds untouched. The evidence manifests at the head and exact-head CI are read after this record is committed, and are in the pull request's description |
+| I4-AC2, I4-AC3 (TR2-D1) | P2, P6, P7, the review's Q1 and Q5 | **Not met at `143e516`; met at the revised head** at 390, 360 and 768 px, and at 800 × 360 and 844 × 390 |
+
+### 23.11 Retained, at the revised head
+
+- **IR-RL-1** (A8): unchanged and mandatory, with the review's three additions; not begun.
+- **IR-RL-5**: designated by the owner a mandatory, separately authorized pre-Pilot accessibility correction. Not
+  corrected; not added to (23.5).
+- **IR-RL-7**, extended; **IR-RL-8**, new (section 22.6): the Examples tab's JSON field is not exercised.
+- IR-RL-2 to IR-RL-4 and IR-RL-6 (as corrected) as written. The review's N-1 to N-4, D3-1, T-1 to T-6 (T-5 now met by
+  P6 and P7), P-1 and G-1; RO-1 to RO-4 and the reliability checkpoint's six items; RU-RL-2 to RU-RL-4; every other
+  obligation of section 21 and of the review's section 11; the performance thresholds (strip 1.35; Overview 2.1 with
+  its 1.40 to 1.70 watch range), nothing recalibrated.
+
+### 23.12 The stop
+
+The work stops here, at **targeted independent acceptance**. The pull request stays in draft; it is not merged,
+deployed or activated, and the revisions are not accepted by their author. RU-RL-1, RU-RL-1a and RL1a-D3 were not
+reopened. IR-RL-5 is not implemented and waits for its own authorization. No subsequent increment is begun; A7 and A8
+are not begun, and A8's real-device and screen-reader verification remains mandatory.
