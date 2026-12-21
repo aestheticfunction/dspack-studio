@@ -1,0 +1,61 @@
+Failing first: e2e/composer-interaction-readiness.spec.ts at 91315e9's experimental artifact (code identical to main 697aa66).
+Each test, its status, and the first assertion that failed (with the first lines of its difference).
+
+composer-experimental-a2ui-1.0     failed  P1 390x844 (I4-AC1, AC6)     Error: reached by Tab | + Received  + 3 | + Array [ | +   "new-field-required [803..821]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+composer-experimental-a2ui-1.0     failed  P1 360x800 (I4-AC1, AC6)     Error: reached by Tab | + Received  + 3 | + Array [ | +   "new-field-required [771..789]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+composer-experimental-a2ui-1.0     failed  P2 390x844 (I4-AC2, AC3)     Error: expect(received).toEqual(expected) // deep equality | + Received  + 16 | + Array [ | +   "new-field-maxLength [742..786]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+composer-experimental-a2ui-1.0     failed  P2 360x800 (I4-AC2, AC3)     Error: expect(received).toEqual(expected) // deep equality | + Received  + 12 | + Array [ | +   "new-field-maxLength [710..754]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 731..800",
+composer-experimental-a2ui-1.0     failed  P2 768x1024 (I4-AC2, AC3)    Error: expect(received).toEqual(expected) // deep equality | + Received  + 18 | + Array [ | +   "new-field-required [964..982]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+composer-experimental-a2ui-1.0     passed  P3 1440x900 (I4-AC4)         
+composer-experimental-a2ui-1.0     passed  P3 1024x768 (I4-AC4)         
+composer-experimental-a2ui-1.0     failed  P3 390x844 (I4-AC4)          Error: expect(received).toEqual(expected) // deep equality | + Received  + 11 | + Array [ | +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+composer-experimental-a2ui-1.0     passed  P4 1024x768 (I4-AC5, control) 
+composer-experimental-a2ui-1.0     passed  P4 1440x900 (I4-AC5, control) 
+composer-experimental-a2ui-1.0     failed  P4 390x844 (I4-AC5)          Error: the bar's height and 8 px | Expected: <= 1 | Received:    77
+composer-experimental-a2ui-1.0     failed  K1 astryx (RL1-AC1, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K2 astryx (RL1-AC2, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K3 astryx (RL1-AC3)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K4 astryx (RL1-AC4)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K5 astryx (RL1-AC5)          Error: the rejection is handled | + Received  + 3 | + Array [ | +   "TypeError: injected: lock request 1 (composer.experimental.restore.57b2b107-f1ec-4e22-a2b8-292d6a037525)",
+composer-experimental-a2ui-1.0     passed  K6 astryx (RL1-AC7, control) 
+composer-experimental-a2ui-1.0     failed  K1 shadcn (RL1-AC1, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K2 shadcn (RL1-AC2, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K3 shadcn (RL1-AC3)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K4 shadcn (RL1-AC4)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental-a2ui-1.0     failed  K5 shadcn (RL1-AC5)          Error: the rejection is handled | + Received  + 3 | + Array [ | +   "TypeError: injected: lock request 1 (composer.experimental.restore.0e333fb7-a247-4094-b9f5-f21d9a90004f)",
+composer-experimental-a2ui-1.0     passed  K6 shadcn (RL1-AC7, control) 
+composer-experimental-a2ui-1.0     failed  A1 astryx (RL1a-AC1)         Error: after a returned refusal | + Received  + 1 | +   "BODY": 10,
+composer-experimental-a2ui-1.0     passed  A2 astryx (RL1a-AC2)         
+composer-experimental-a2ui-1.0     failed  A3 astryx (RL1a-AC3, AC4)    Error: expect(received).toEqual(expected) // deep equality | + Received  + 8 | + Array [ | +   "refusal:script: focus on restore-finish-ba352fbe-d5b9-4e10-adc8-11523f0dda07, expected nav-library",
+composer-experimental-a2ui-1.0     failed  A1 shadcn (RL1a-AC1)         Error: after a returned refusal | + Received  + 1 | +   "BODY": 10,
+composer-experimental-a2ui-1.0     passed  A2 shadcn (RL1a-AC2)         
+composer-experimental-a2ui-1.0     failed  A3 shadcn (RL1a-AC3, AC4)    Error: expect(received).toEqual(expected) // deep equality | + Received  + 8 | + Array [ | +   "refusal:script: focus on restore-finish-81d11cdf-0112-4426-aabb-aff4a841ca55, expected nav-library",
+composer-experimental              failed  P1 390x844 (I4-AC1, AC6)     Error: reached by Tab | + Received  + 3 | + Array [ | +   "new-field-required [803..821]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+composer-experimental              failed  P1 360x800 (I4-AC1, AC6)     Error: reached by Tab | + Received  + 3 | + Array [ | +   "new-field-required [771..789]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+composer-experimental              failed  P2 390x844 (I4-AC2, AC3)     Error: expect(received).toEqual(expected) // deep equality | + Received  + 16 | + Array [ | +   "new-field-maxLength [742..786]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+composer-experimental              failed  P2 360x800 (I4-AC2, AC3)     Error: expect(received).toEqual(expected) // deep equality | + Received  + 12 | + Array [ | +   "new-field-maxLength [710..754]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 731..800",
+composer-experimental              failed  P2 768x1024 (I4-AC2, AC3)    Error: expect(received).toEqual(expected) // deep equality | + Received  + 18 | + Array [ | +   "new-field-required [964..982]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+composer-experimental              passed  P3 1440x900 (I4-AC4)         
+composer-experimental              passed  P3 1024x768 (I4-AC4)         
+composer-experimental              failed  P3 390x844 (I4-AC4)          Error: expect(received).toEqual(expected) // deep equality | + Received  + 11 | + Array [ | +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+composer-experimental              passed  P4 1024x768 (I4-AC5, control) 
+composer-experimental              passed  P4 1440x900 (I4-AC5, control) 
+composer-experimental              failed  P4 390x844 (I4-AC5)          Error: the bar's height and 8 px | Expected: <= 1 | Received:    77
+composer-experimental              failed  K1 astryx (RL1-AC1, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K2 astryx (RL1-AC2, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K3 astryx (RL1-AC3)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K4 astryx (RL1-AC4)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K5 astryx (RL1-AC5)          Error: the rejection is handled | + Received  + 3 | + Array [ | +   "TypeError: injected: lock request 1 (composer.experimental.restore.989fd887-3a28-45e4-8a36-553ab32e8c59)",
+composer-experimental              passed  K6 astryx (RL1-AC7, control) 
+composer-experimental              failed  K1 shadcn (RL1-AC1, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K2 shadcn (RL1-AC2, AC8)     Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K3 shadcn (RL1-AC3)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K4 shadcn (RL1-AC4)          Error: expect(locator).toHaveText(expected) failed | Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+composer-experimental              failed  K5 shadcn (RL1-AC5)          Error: the rejection is handled | + Received  + 3 | + Array [ | +   "TypeError: injected: lock request 1 (composer.experimental.restore.d10a63ab-9fe4-4d4c-94e7-db84adab99e7)",
+composer-experimental              passed  K6 shadcn (RL1-AC7, control) 
+composer-experimental              failed  A1 astryx (RL1a-AC1)         Error: after a returned refusal | + Received  + 1 | +   "BODY": 10,
+composer-experimental              passed  A2 astryx (RL1a-AC2)         
+composer-experimental              failed  A3 astryx (RL1a-AC3, AC4)    Error: expect(received).toEqual(expected) // deep equality | + Received  + 8 | + Array [ | +   "refusal:script: focus on restore-finish-a81e6a03-e7ec-4341-bfa9-591e64a931b4, expected nav-library",
+composer-experimental              failed  A1 shadcn (RL1a-AC1)         Error: after a returned refusal | + Received  + 1 | +   "BODY": 10,
+composer-experimental              passed  A2 shadcn (RL1a-AC2)         
+composer-experimental              failed  A3 shadcn (RL1a-AC3, AC4)    Error: expect(received).toEqual(expected) // deep equality | + Received  + 8 | + Array [ | +   "refusal:script: focus on restore-finish-7cf2ce37-c9da-415f-8d88-b637c1c2c71c, expected nav-library",

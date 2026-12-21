@@ -90,7 +90,7 @@ corrected.
 | Projects' first showing | `useEffect(() => void sweep())` | No rows; nothing said; the rejection is unhandled |
 | F-3's and R-1's `catch` | `await sweep(true).catch(() => [])` | Handled already: the alert says what happened, and a sweep that fails after it is caught |
 
-`sweepRestores` rejects when a Web Locks request for a restore's lock rejects or listing the stored keys throws. What it
+`sweepRestores` rejects when a Web Locks request for a restore's lock rejects (or anything else inside it throws; listing the stored keys does not: it is caught, corrected at step 2, section 3.8). What it
 may change before rejecting is what any showing may change under its own rules (A6.3-D3): it drops the journal of a
 restore already listed, and removes what a restore copied that never reached "staged", each inside that restore's lock.
 It never touches a listed project or the project list. So a rejected sweep leaves the rows **possibly out of date**, and
@@ -174,6 +174,19 @@ be reversed on its own.
 **None found that the authorized scope cannot satisfy.** The corrections are presentation and focus only: one shell
 module's option, one component's handlers and sentences, one workspace hook. No storage, lock, journal or registry rule
 is reached.
+
+### 3.8 Added at step 2, before any code: what the failing-first runs showed
+
+Written after the tests were run at the baseline and before any source was changed. The decisions above stand; one is
+refined, the reading of one source path is corrected, and three points of the tests' own design are recorded.
+
+| | What | Effect |
+|---|---|---|
+| **I4-D2, refined** | Two cases I4-D2 as written does not reach. (a) On the A4 review's own path, Space changes "Always supplied"'s hint from one line to three while the checkbox keeps focus, so a reveal made only when focus arrives is too early for the hint that I4 names. (b) With `withdraw-confirm` open at 390 px, the confirmation is tall (about 340 px) and stands **in the panel's flow**, not at its foot; scrolled up with what precedes it, it is drawn over the foot of the sticky tabs, so a focused tab (`tab-publish`) is partly under it (`failing-first/`: "tab-publish [165..209] … bar at 201..539"). Scroll padding cannot help a control that does not scroll | The reveal also runs when the focused control's guidance changes size, and, when the bar overlaps a focused control that stays put while the panel scrolls (it sits above the bar's top), the panel is scrolled back just enough for the bar to clear it, as far as the bar can move before it reaches the foot. Both are the same module, the same frame, and only while a sticky bar is shown. I4-AC1 and I4-AC4 test them |
+| **Section 3.3, corrected** | `sweepRestores` lists keys inside a `try` (`allKeys`): a throwing listing is caught, not a rejection. It rejects on a Web Locks request that rejects, or on anything else that throws inside it | No decision changes. RL1-AC6's unit test rejects at each lock request in turn |
+| Test design | Check again is offered only on a row that cannot be finished (A6.3b: an unreadable journal, an unreadable list, a browser without Web Locks). A staged restore offers Finish restoring instead. K1 and K6 use an unreadable journal beside a listed project, which offers Check again and requests that restore's lock | The behaviour tested is the one RU-RL-1 names; recorded so the reviewer can see why the set-up differs from K2 to K5 |
+| Test design | A3 delays only the action's own lock request, not the sweep's after it (otherwise five rows of 1.2 s each delay the re-enabling, and the test measured its own wait). After the removal's dialog closes, a first Tab can leave the document; the "Tab" move presses on (at most three times) until focus is on a control | Both observed on the first baseline runs, before any source change; the final failing-first run is of the spec as committed |
+| Test design | A2 (ordinary timing, 25 Enter and 25 clicks per case) **passes at the baseline**, as expected: RU-RL-1a is intermittent under ordinary timing (22 of 1,300 in the review). It is the repeated control. The deterministic failing-first evidence is A1 (frames on the next microtask), which fails 10 of 10 at the baseline on both the returned refusal and R-1's exception path | The evidence runs of at least 1,300 presses (RL1a-AC2) are made at the baseline and at the head and compared |
 
 ## 4. Acceptance criteria
 
