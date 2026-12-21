@@ -1,0 +1,8 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -160,5 +160,4 @@
+     watchedGuidance = el ? guidanceOf(panel, el) : [];
+     for (const h of watchedGuidance) sizes.observe(h);
+-    revealDue = true;
+     soon();
+   };

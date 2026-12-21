@@ -1,0 +1,107 @@
+revised head a520dda3ef6d36356957ceef598244bb2eb64807  tree 4480c3645c3c9e3eb0e8e96cefd7383eebb3de30
+first-reviewed head 143e516835b447a8f51dbbca505132517b4c3a4c  (an ancestor of the revised head: yes)
+base 697aa664cd1762df12b2ef3d895adcc45e20c90e  (an ancestor of the revised head: yes; merge-base 697aa664cd1762df12b2ef3d895adcc45e20c90e)
+
+== commits after the first-reviewed head, each with the areas it changes (A added, M modified, D deleted)
+a27bce7 2026-12-21 11:52:49 +0000 docs(interaction-readiness): preserve the independent review of PR #199, unedited   parents: 143e516
+      docs/ A 145
+3712758 2026-12-21 11:58:43 +0000 docs(interaction-readiness): targeted revisions directed; F-1 reconciled, TR-1 and TR-2 criteria before code   parents: a27bce7
+      docs/ M 3
+411908d 2026-12-21 12:02:52 +0000 test(interaction-readiness): TR-1 failing first: P6 and P7, multi-line fields against the sticky bar   parents: 3712758
+      e2e M 1
+      outside docs: 106	1	e2e/composer-interaction-readiness.spec.ts
+9aca42d 2026-12-21 12:07:43 +0000 fix(interaction-readiness): TR-1: a field left under a bar at the foot is scrolled clear, with its guidance   parents: 411908d
+      apps/composer/ M 3
+      outside docs: 1	1	apps/composer/experimental/portability/interaction-readiness.test.ts
+      outside docs: 2	1	apps/composer/experimental/shell/projects-home.tsx
+      outside docs: 23	11	apps/composer/experimental/workspace/sticky-clearance.ts
+0a74521 2026-12-21 12:53:37 +0000 docs(interaction-readiness): TR-2: the record corrected by addition   parents: 9aca42d
+      docs/ M 1
+a520dda 2026-12-21 15:04:45 +0000 docs(interaction-readiness): targeted revisions recorded; section 23 and the evidence   parents: 0a74521
+      docs/ A 117
+      docs/ M 4
+
+== every path outside docs/ changed between the first-reviewed head and the revised head
+ .../portability/interaction-readiness.test.ts      |   2 +-
+ apps/composer/experimental/shell/projects-home.tsx |   3 +-
+ .../experimental/workspace/sticky-clearance.ts     |  34 ++++---
+ e2e/composer-interaction-readiness.spec.ts         | 107 ++++++++++++++++++++-
+ 4 files changed, 132 insertions(+), 14 deletions(-)
+
+== the revised code head: the last commit that changes anything outside docs/
+9aca42dead4ad46bb8d08367125fcf72d82f7b2c fix(interaction-readiness): TR-1: a field left under a bar at the foot is scrolled clear, with its guidance
+
+== the two comment-only files: the diff with comment lines removed (expect nothing)
+-- apps/composer/experimental/shell/projects-home.tsx: changed lines that are not comment lines:
+   (all changed lines: 3)
+-- apps/composer/experimental/portability/interaction-readiness.test.ts: changed lines that are not comment lines:
+   (all changed lines: 2)
+
+== unchanged since the first-reviewed head (blob or tree at 143e516 = at the revised head)
+  apps/composer/experimental/shell/focus-later.ts  d214bec9 d214bec9 same
+  apps/composer/experimental/portability/words.ts  30658642 30658642 same
+  apps/composer/experimental/workspace/library.tsx  b8e473e6 b8e473e6 same
+  apps/composer/experimental/portability/restore.ts  f957bd8f f957bd8f same
+  apps/composer/experimental/portability/locks.ts  5b941d5f 5b941d5f same
+  apps/composer/experimental/shell/restore-rows.tsx  c76e832b c76e832b same
+  apps/composer/experimental/portability/report.ts  9beb1a9c 9beb1a9c same
+  apps/composer/experimental/portability/save-copy.ts  d61f9361 d61f9361 same
+  apps/composer/experimental/workspace/element-inspector.tsx  9e7c970d 9e7c970d same
+  apps/composer/experimental/workspace/data-form.tsx  a4790334 a4790334 same
+  apps/composer/scripts/check-default-artifact.mjs  38e48edc 38e48edc same
+  apps/composer/scripts/check-experimental-deploy.mjs  53eb31e1 53eb31e1 same
+  apps/composer/next.config.mjs  2b00da4b 2b00da4b same
+  e2e/composer-v5-drawing.spec.ts  44c7e672 44c7e672 same
+  e2e/serve-composer.mjs  204737a5 204737a5 same
+  pnpm-lock.yaml  d9a22c16 d9a22c16 same
+  package.json  3f79967d 3f79967d same
+  apps/composer/package.json  2be758a2 2be758a2 same
+  tree apps/composer/app  b1fe09b2 b1fe09b2 same
+  tree apps/composer/worker  078b03b5 078b03b5 same
+  tree apps/composer/lib  e8968743 e8968743 same
+  tree packages  ca1f7a68 ca1f7a68 same
+  tree .github  92bb660c 92bb660c same
+  tree acceptance  665b1a60 665b1a60 same
+  playwright and wrangler configurations changed: 0
+  files changed in e2e/ other than the increment's spec: 0
+  files changed under apps/composer/experimental other than the three: 0
+  the performance thresholds as they stand at the revised head (e2e/composer-v5-drawing.spec.ts):
+     111:    expect(mounted).toBeLessThan(36);
+     153:const LIMIT = { strip: 1.35, overview: 2.1 } as const;
+     251:        expect(counts[n][where].stageElements, `${n} steps, ${where}: stage elements`).toBeLessThanOrEqual(Math.floor(COUNTS[n][where].stageElements * ELEMENTS_OVER));
+     257:      expect(ratio[where], `${where}: twenty steps against twelve, ${ratio[where].toFixed(2)} against at most ${LIMIT[where]}`).toBeLessThanOrEqual(LIMIT[where]);
+     310:      expect(at2.bottom, JSON.stringify(at2)).toBeLessThanOrEqual(at2.height);
+     312:      expect(at2.boardTop, JSON.stringify(at2)).toBeLessThan(at2.height);
+     352:    expect(Math.abs(said.y - (button.y + button.height)), "directly under the button").toBeLessThan(24);
+
+== records that existed at the first-reviewed head: lines added and removed between it and the revised head
+21	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+357	4	docs/repositioning/d1-publication/functional/INTERACTION-READINESS.md
+11	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+1	0	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/README.md
+118	1	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/SHA256SUMS
+deleted or renamed paths: 0
+files added: 262  (under the preserved review: 145; under interaction-readiness-evidence/revisions: 117; elsewhere: 0)
+
+== every removed line in those records: kept whole, with one insertion? (record-additions.py)
+  docs/repositioning/d1-publication/functional/A6-DECISIONS.md: lines added 21, removed 0, of which kept whole with one insertion: 0
+   kept: "| **IR-RL-5** | As written: the inspector's stic"...  one insertion of 620 characters, in italics True: ". *Restated at the targeted revisions (TR2-D3): understated here. On the review's walk of 70 Tabs and 90 Shift+Tabs, who"...
+   kept: '| **IR-RL-6** (new) | I4 is verified with `sheet'...  one insertion of 267 characters, in italics True: '*Corrected (TR2-D2): of the two, only `restore-confirm` is in the inspector and on this code path (the review exercised '...
+   kept: '| **IR-RL-7** (new) | I4-D1 relies on the paddin'...  one insertion of 150 characters, in italics True: ". *Extended at the targeted revisions (section 22.6): Chromium scrolls a text area's caret, not its box, into view (F-1)"...
+   kept: '| I4-AC2, AC3 | B, KB, FF, NC (P2; NC-I1, NC-I3)'...  one insertion of 402 characters, in italics True: ". *Corrected (TR2-D1, section 22.4): **not met at `143e516`**. P2's single walk met them; from other panel positions the"...
+  docs/repositioning/d1-publication/functional/INTERACTION-READINESS.md: lines added 357, removed 4, of which kept whole with one insertion: 4
+  docs/repositioning/d1-publication/functional/ROADMAP.md: lines added 11, removed 0, of which kept whole with one insertion: 0
+  docs/repositioning/d1-publication/functional/interaction-readiness-evidence/README.md: lines added 1, removed 0, of which kept whole with one insertion: 0
+   NOT KEPT in docs/repositioning/d1-publication/functional/interaction-readiness-evidence/SHA256SUMS: 17088d8576d283a54a66ded037d3b4c4beb5b1dbc463042acbed076d186fac8b  README.md
+  docs/repositioning/d1-publication/functional/interaction-readiness-evidence/SHA256SUMS: lines added 118, removed 1, of which kept whole with one insertion: 0
+
+== the preserved review in the pull request against the review as published (fad47fb)
+  tree of docs/repositioning/d1-publication/interaction-readiness-review at the revised head: 5a0a13905608a6d593b1ed7fd6c24c3835b0fcd5
+  tree of docs/repositioning/d1-publication/interaction-readiness-review at fad47fb:               5a0a13905608a6d593b1ed7fd6c24c3835b0fcd5
+  files: 145; the commit that added it changes nothing else: 0
+  earlier preserved reviews, tree at 143e516 against the revised head:
+     recovery-ux-review b08de4ef b08de4ef same
+     a6-3b-corrections-review 49425461 49425461 same
+  the original increment's evidence, files changed or removed since 143e516 (outside revisions/): 2
+     M	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/README.md
+     M	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/SHA256SUMS

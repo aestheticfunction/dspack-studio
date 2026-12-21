@@ -1,0 +1,19 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 [composer-experimental] › e2e/zz-review-tr-pointer.spec.ts:198:3 › corrections review, pointer › INV: the Design tab's controls that have guidance below them (3.4s)
+  ✓   2 [composer-experimental] › e2e/zz-review-tr-pointer.spec.ts:218:5 › corrections review, pointer › MP 390x844: a checkbox and a button pressed with the mouse, held and quick, in four placements (25.5s)
+  ✓   3 [composer-experimental] › e2e/zz-review-tr-pointer.spec.ts:218:5 › corrections review, pointer › MP 768x1024: a checkbox and a button pressed with the mouse, held and quick, in four placements (24.9s)
+  ✓   4 [composer-experimental] › e2e/zz-review-tr-pointer.spec.ts:218:5 › corrections review, pointer › MP 844x390: a checkbox and a button pressed with the mouse, held and quick, in four placements (25.3s)
+  ✓   5 [composer-experimental] › e2e/zz-review-tr-pointer.spec.ts:230:5 › corrections review, pointer › MC 1440x900: with withdraw-confirm open, a control 14 px above the confirmation at the foot, pressed 3 px above it, held (3.4s)
+  ✓   6 [composer-experimental] › e2e/zz-review-tr-pointer.spec.ts:230:5 › corrections review, pointer › MC 1024x768: with withdraw-confirm open, a control 14 px above the confirmation at the foot, pressed 3 px above it, held (3.0s)
+  ✓   7 [composer-experimental] › e2e/zz-review-tr-pointer.spec.ts:289:3 › corrections review, pointer: touch › MT 390x844: the same cases tapped (11.7s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-pointer.spec.ts:198:3 › corrections review, pointer › INV: the Design tab's controls that have guidance below them (3.3s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-pointer.spec.ts:218:5 › corrections review, pointer › MP 390x844: a checkbox and a button pressed with the mouse, held and quick, in four placements (25.1s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-pointer.spec.ts:218:5 › corrections review, pointer › MP 768x1024: a checkbox and a button pressed with the mouse, held and quick, in four placements (25.3s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-pointer.spec.ts:218:5 › corrections review, pointer › MP 844x390: a checkbox and a button pressed with the mouse, held and quick, in four placements (25.4s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-pointer.spec.ts:230:5 › corrections review, pointer › MC 1440x900: with withdraw-confirm open, a control 14 px above the confirmation at the foot, pressed 3 px above it, held (3.3s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-pointer.spec.ts:230:5 › corrections review, pointer › MC 1024x768: with withdraw-confirm open, a control 14 px above the confirmation at the foot, pressed 3 px above it, held (3.2s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-pointer.spec.ts:289:3 › corrections review, pointer: touch › MT 390x844: the same cases tapped (12.3s)
+
+  14 passed (3.3m)

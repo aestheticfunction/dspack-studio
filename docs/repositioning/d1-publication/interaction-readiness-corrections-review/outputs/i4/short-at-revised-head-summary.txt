@@ -1,0 +1,29 @@
+The JSON field at short viewports (zz-review-tr-short.spec.ts): revised head a520dda
+====================================================================================
+
+J2 (IR-RL-8): the JSON field with twelve lines at short viewports, reached by Tab; then Control+End; then a character typed
+  568x320   A2UI 0.9.1:
+      layout narrow; bar sheet-next; field 172.75 px; room between the tabs and the bar 148.39 px; before it: SUMMARY:Edit the data as JSON
+      positions 5; reached 5: top not under the tabs 5, first line shown 5, foot under the bar 5 (by [24.36] px)
+      after Control+End: last line shown 5; field's top under the tabs 5; foot under the bar 0. After a character typed: last line shown 5
+         from 760: reached {'box': [102.61, 275.36], 'roomTop': 102.61, 'barTop': 251, 'underTabs': 0, 'underBar': 24.36, 'line': [113.61, 132.46], 'lineShown': True, 'fieldScroll': 0, 'panelScroll': 925}
+            at the end {'box': [71.61, 244.36], 'roomTop': 102.61, 'barTop': 251, 'underTabs': 31, 'underBar': 0, 'line': [225.96, 244.81], 'lineShown': True, 'fieldScroll': 64, 'panelScroll': 956}
+         from 780: reached {'box': [102.61, 275.36], 'roomTop': 102.61, 'barTop': 251, 'underTabs': 0, 'underBar': 24.36, 'line': [113.61, 132.46], 'lineShown': True, 'fieldScroll': 0, 'panelScroll': 925}
+            at the end {'box': [71.61, 244.36], 'roomTop': 102.61, 'barTop': 251, 'underTabs': 31, 'underBar': 0, 'line': [225.96, 244.81], 'lineShown': True, 'fieldScroll': 64, 'panelScroll': 956}
+  640x340   A2UI 0.9.1:
+      layout narrow; bar sheet-next; field 172.75 px; room between the tabs and the bar 164.8 px; before it: SUMMARY:Edit the data as JSON
+      positions 6; reached 6: top not under the tabs 6, first line shown 6, foot under the bar 6 (by [7.95] px)
+      after Control+End: last line shown 6; field's top under the tabs 6; foot under the bar 0. After a character typed: last line shown 6
+         from 740: reached {'box': [106.2, 278.95], 'roomTop': 106.2, 'barTop': 271, 'underTabs': 0, 'underBar': 7.95, 'line': [117.2, 136.05], 'lineShown': True, 'fieldScroll': 0, 'panelScroll': 925}
+            at the end {'box': [91.2, 263.95], 'roomTop': 106.2, 'barTop': 271, 'underTabs': 15, 'underBar': 0, 'line': [245.55, 264.4], 'lineShown': True, 'fieldScroll': 64, 'panelScroll': 940}
+         from 760: reached {'box': [106.2, 278.95], 'roomTop': 106.2, 'barTop': 271, 'underTabs': 0, 'underBar': 7.95, 'line': [117.2, 136.05], 'lineShown': True, 'fieldScroll': 0, 'panelScroll': 925}
+            at the end {'box': [91.2, 263.95], 'roomTop': 106.2, 'barTop': 271, 'underTabs': 15, 'underBar': 0, 'line': [245.55, 264.4], 'lineShown': True, 'fieldScroll': 64, 'panelScroll': 940}
+  667x375   A2UI 0.9.1:
+      layout narrow; bar sheet-next; field 172.75 px; room between the tabs and the bar 193.5 px; before it: SUMMARY:Edit the data as JSON
+      positions 7; reached 7: top not under the tabs 7, first line shown 7, foot under the bar 0 (by [0] px)
+      after Control+End: last line shown 7; field's top under the tabs 0; foot under the bar 0. After a character typed: last line shown 7
+         from 720: reached {'box': [124.5, 297.25], 'roomTop': 112.5, 'barTop': 306, 'underTabs': 0, 'underBar': 0, 'line': [135.5, 154.35], 'lineShown': True, 'fieldScroll': 0, 'panelScroll': 913}
+            at the end {'box': [124.5, 297.25], 'roomTop': 112.5, 'barTop': 306, 'underTabs': 0, 'underBar': 0, 'line': [278.85, 297.7], 'lineShown': True, 'fieldScroll': 64, 'panelScroll': 913}
+         from 740: reached {'box': [124.5, 297.25], 'roomTop': 112.5, 'barTop': 306, 'underTabs': 0, 'underBar': 0, 'line': [135.5, 154.35], 'lineShown': True, 'fieldScroll': 0, 'panelScroll': 913}
+            at the end {'box': [124.5, 297.25], 'roomTop': 112.5, 'barTop': 306, 'underTabs': 0, 'underBar': 0, 'line': [278.85, 297.7], 'lineShown': True, 'fieldScroll': 64, 'panelScroll': 913}
+

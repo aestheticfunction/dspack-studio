@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/zz-review-tr-short.spec.ts:89:3 › J2 568x320: the JSON field with twelve lines, reached by Tab; then the caret on its last line; then a character typed (7.6s)
+  ✓  2 [composer-experimental] › e2e/zz-review-tr-short.spec.ts:89:3 › J2 640x340: the JSON field with twelve lines, reached by Tab; then the caret on its last line; then a character typed (8.6s)
+  ✓  3 [composer-experimental] › e2e/zz-review-tr-short.spec.ts:89:3 › J2 667x375: the JSON field with twelve lines, reached by Tab; then the caret on its last line; then a character typed (8.6s)
+
+  3 passed (26.0s)

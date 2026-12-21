@@ -1,0 +1,14 @@
+worktree at a520dda3ef6d36356957ceef598244bb2eb64807; probe sha256 87bcc3d8ba3e5171169dddde7fdcdcb40fb484ee9418f5a2d781306eb53b6530; steps 1,2,3,4
+== tr-probe-at-revised-head: 18:00:04 UTC
+   exit 1;  6 failed; 20 skipped; 24 passed (11.2m);
+== tr-pointer-at-revised-head: 18:11:16 UTC
+   exit 0;  44 skipped; 6 passed (34.2s);
+== tr-pointer-at-143e516: 18:11:51 UTC
+   exit 0;  22 skipped; 3 passed (14.7s);
+== tr-pointer-at-main: 18:12:06 UTC
+   exit 0;  22 skipped; 3 passed (14.3s);
+== tr-probe-at-143e516: 18:12:21 UTC
+   exit 0;  14 skipped; 11 passed (4.8m);
+== tr-pairs-at-revised-head: 18:17:11 UTC
+   exit 0;  18 skipped; 7 passed (44.3m);
+done 19:01:32 UTC

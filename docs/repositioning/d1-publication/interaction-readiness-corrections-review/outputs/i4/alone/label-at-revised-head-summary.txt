@@ -1,0 +1,27 @@
+The pointer probe's supplement (zz-review-tr-label.spec.ts), run alone, five times a case: revised-head
+=======================================================================================================
+
+ML (zz-review-tr-label.spec.ts): the checkbox's LABEL pressed with the mouse, held
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      a: the checkbox wholly shown, 9 px clear, its hint under the bar; its label pressed at the label's centre: placed 5 of 5; click on the label 5; checkbox toggled 5; panel moved [23, 56]; click went to {'label-of-new-field-required': 5}
+      b: 14 px of the checkbox above the bar; its label pressed 3 px above the bar: placed 5 of 5; click on the label 5; checkbox toggled 5; panel moved [36, 69]; click went to {'label-of-new-field-required': 5}
+  768x1024  A2UI 0.9.1 and 1.0, identical:
+      a: the checkbox wholly shown, 9 px clear, its hint under the bar; its label pressed at the label's centre: placed 5 of 5; click on the label 5; checkbox toggled 5; panel moved [23]; click went to {'label-of-new-field-required': 5}
+      b: 14 px of the checkbox above the bar; its label pressed 3 px above the bar: placed 5 of 5; click on the label 5; checkbox toggled 5; panel moved [36]; click went to {'label-of-new-field-required': 5}
+
+MF (zz-review-tr-label.spec.ts): a text field with its hint under the bar pressed with the mouse, held, then one character typed
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      new-field-example wholly shown, 9 px clear, its hint under the bar; pressed at its centre, then 'x' typed: placed 5 of 5; has focus 5; took the character 5; click event on the field 0; panel moved [39]
+  768x1024  A2UI 0.9.1 and 1.0, identical:
+      new-field-example wholly shown, 9 px clear, its hint under the bar; pressed at its centre, then 'x' typed: placed 5 of 5; has focus 5; took the character 5; click event on the field 5; panel moved [21]
+
+MS (zz-review-tr-label.spec.ts): the select pressed with the mouse, held; 300 ms after the release
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      c: wholly shown, well clear of the bar; pressed at its centre (control): placed 5 of 5; list open 5; click event on the select 5; has focus 5; panel moved [0]
+      a: wholly shown, 9 px clear, its hint under the bar; pressed at its centre: placed 5 of 5; list open 5; click event on the select 5; has focus 5; panel moved [21]
+      b: 14 px of it above the bar; pressed 3 px above the bar: placed 5 of 5; list open 5; click event on the select 0; has focus 5; panel moved [60]
+  768x1024  A2UI 0.9.1 and 1.0, identical:
+      c: wholly shown, well clear of the bar; pressed at its centre (control): placed 5 of 5; list open 5; click event on the select 5; has focus 5; panel moved [0]
+      a: wholly shown, 9 px clear, its hint under the bar; pressed at its centre: placed 5 of 5; list open 5; click event on the select 5; has focus 5; panel moved [21]
+      b: 14 px of it above the bar; pressed 3 px above the bar: placed 5 of 5; list open 5; click event on the select 0; has focus 5; panel moved [60]
+

@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -116,5 +116,5 @@
+     }
+     const box = el.getBoundingClientRect();
+-    const overlaps = barTop < box.bottom - 0.5 && edge.bottom > box.top + 0.5;
++    const overlaps = barTop < box.bottom - 4 && edge.bottom > box.top + 0.5;
+     if (overlaps && travel > 0) {
+       // They overlap, and the bar stands in the panel's flow above the foot. A control in the flow cannot overlap a bar in

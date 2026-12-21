@@ -1,0 +1,32 @@
+The original probe's summary at 143e516 (the published review's outputs/probe/probe-as-published-at-head-summary.txt) against the same probe's summary at the revised head a520dda (probe-as-published-at-revised-head-summary.txt): diff, titles apart. '<' is 143e516, '>' the revised head.
+27,28c27,28
+<   0.9.1 800x360   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 58, 'tabs:wholly': 16, 'tabs:partly': 10, 'tabs:wholly+outside-port:partly': 6}
+<   0.9.1 844x390   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 67, 'tabs:wholly+outside-port:partly': 4, 'tabs:wholly': 7, 'tabs:partly': 12}
+---
+>   0.9.1 800x360   narrow ['sheet-next'] | {'clear': 70} | {'clear': 58, 'tabs:wholly': 16, 'tabs:partly': 10, 'tabs:wholly+outside-port:partly': 6}
+>   0.9.1 844x390   narrow ['sheet-next'] | {'clear': 70} | {'clear': 67, 'tabs:wholly+outside-port:partly': 4, 'tabs:wholly': 7, 'tabs:partly': 12}
+35,36c35,36
+<   1.0   800x360   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 58, 'tabs:wholly': 16, 'tabs:partly': 10, 'tabs:wholly+outside-port:partly': 6}
+<   1.0   844x390   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 67, 'tabs:wholly+outside-port:partly': 4, 'tabs:wholly': 7, 'tabs:partly': 12}
+---
+>   1.0   800x360   narrow ['sheet-next'] | {'clear': 70} | {'clear': 58, 'tabs:wholly': 16, 'tabs:partly': 10, 'tabs:wholly+outside-port:partly': 6}
+>   1.0   844x390   narrow ['sheet-next'] | {'clear': 70} | {'clear': 67, 'tabs:wholly+outside-port:partly': 4, 'tabs:wholly': 7, 'tabs:partly': 12}
+45d44
+<     0.9.1 800x360 forward: edit-summary bar:partly 0.74 [229, 312] x2 | guidance not wholly shown: edit-summary's «r23»-hint shown 0 x2
+47d45
+<     0.9.1 844x390 forward: edit-summary bar:partly 0.89 [247, 330] x2 | guidance not wholly shown: edit-summary's «r23»-hint shown 0 x2
+51c49
+<     0.9.1 1440x900 forward:  | guidance not wholly shown: new-field-example's «r2l»-example-hint shown 0 x1
+---
+>     0.9.1 1440x900 forward:  | guidance not wholly shown: new-field-example's «r2m»-example-hint shown 0 x1
+53d50
+<     1.0 1440x900 forward:  | guidance not wholly shown: new-field-example's «r2m»-example-hint shown 0 x1
+144c141
+<     refusal           wheel              BODY -> restore-finish-<id> scrollY [0, 120] || BODY -> restore-finish-<id> scrollY [120, 120]
+---
+>     refusal           wheel              BODY -> restore-finish-<id> scrollY [0, 120]
+156c153
+<     exception         wheel              BODY -> restore-finish-<id> scrollY [0, 120] || BODY -> restore-finish-<id> scrollY [120, 120]
+---
+>     exception         wheel              BODY -> restore-finish-<id> scrollY [0, 120]
+(end of diff; 173 lines compared)

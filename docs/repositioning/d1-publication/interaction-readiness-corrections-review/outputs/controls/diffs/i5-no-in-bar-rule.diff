@@ -1,0 +1,11 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -109,8 +109,4 @@
+       // Focus in the confirmation: the browser's scroll to the control, kept clear of the padding, can lift a confirmation
+       // in the flow over the panel's tabs. Scrolled back until it clears them; the control moves down with it, still shown.
+-      if (barTop < top - 0.5) {
+-        const by = Math.min(Math.ceil(top + GAP - barTop), travel);
+-        if (by > 0) panel.scrollTop -= by;
+-      }
+       return;
+     }

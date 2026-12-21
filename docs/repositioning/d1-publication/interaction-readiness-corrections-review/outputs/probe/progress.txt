@@ -1,0 +1,6 @@
+worktree at a520dda3ef6d36356957ceef598244bb2eb64807; probe sha256 1568d2c96af478908789c9a56659ae3c7b65f084fc8fb1f1e98132bb85db5d42
+== probe-as-published-at-revised-head: 17:30:41 UTC
+   exit 0;  12 skipped; 62 passed (11.0m);
+== probe-pairs-at-revised-head: 17:41:44 UTC
+   exit 0;  66 skipped; 8 passed (47.8m);
+done 18:29:33 UTC

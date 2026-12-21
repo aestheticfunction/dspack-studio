@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -136,5 +136,5 @@
+     if (overlaps) ends.push(box.bottom);
+     if (!ends.length) return;
+-    const by = Math.min(Math.ceil(Math.max(...ends) - (barTop - GAP)), Math.floor(box.top - top));
++    const by = Math.ceil(Math.max(...ends) - (barTop - GAP));
+     if (by > 0) panel.scrollTop += by;
+   };

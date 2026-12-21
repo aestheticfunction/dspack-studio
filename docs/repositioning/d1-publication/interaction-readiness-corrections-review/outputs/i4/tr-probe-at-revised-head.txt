@@ -1,0 +1,214 @@
+
+Running 50 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 360x800: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓   2 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 390x844: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✘   4 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 800x360: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.2m)
+  ✓   3 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 768x1024: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✘   5 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 844x390: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.3m)
+  -   7 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 360x800: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -   8 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 390x844: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -   9 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 768x1024: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  10 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 800x360: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  11 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 844x390: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  12 [composer-experimental] › e2e/zz-review-tr.spec.ts:328:5 › corrections review TR-1 › PF 320x568: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  13 [composer-experimental] › e2e/zz-review-tr.spec.ts:328:5 › corrections review TR-1 › PF 800x360: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  ✓  14 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 360x800: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (11.2s)
+  ✓   6 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 320x568: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓  15 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 390x844: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (12.4s)
+  ✓  17 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 800x360: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (7.1s)
+  ✓  16 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 768x1024: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (11.9s)
+  -  19 [composer-experimental] › e2e/zz-review-tr.spec.ts:491:5 › corrections review TR-1 › M1 390x844: a control pressed with the mouse, or tapped, when the panel is moved a frame after focus arrives: is the click delivered?
+  -  20 [composer-experimental] › e2e/zz-review-tr.spec.ts:491:5 › corrections review TR-1 › M1 768x1024: a control pressed with the mouse, or tapped, when the panel is moved a frame after focus arrives: is the click delivered?
+  ✓  18 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 844x390: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (7.4s)
+  ✓  21 [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 360x800: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top (6.7s)
+  ✓  22 [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 390x844: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top (6.7s)
+  -  24 [composer-experimental] › e2e/zz-review-tr.spec.ts:593:3 › corrections review TR-1, device pixel ratio 3 with touch › M2 390x844: the same controls tapped (touch), partly under the bar and with a hint under it
+  ✘  23 [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 844x390: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top (5.7s)
+  ✓  25 [composer-experimental] › e2e/zz-review-tr.spec.ts:644:3 › corrections review TR-1, the 1.7 px case pictured › X1 390x844: state-description-input reached by Tab where the browser leaves it less than 8 px above the bar (52.8s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 360x800: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 390x844: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓  28 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 768x1024: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✘  29 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 800x360: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.2m)
+  ✘  30 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 844x390: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.3m)
+  -  32 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 360x800: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  33 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 390x844: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  34 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 768x1024: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  35 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 800x360: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  36 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 844x390: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  37 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:328:5 › corrections review TR-1 › PF 320x568: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  38 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:328:5 › corrections review TR-1 › PF 800x360: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  ✓  39 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 360x800: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (11.7s)
+  ✓  40 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 390x844: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (12.2s)
+  ✓  41 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 768x1024: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (11.4s)
+  ✓  42 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 800x360: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (6.3s)
+  ✓  31 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 320x568: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  -  44 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:491:5 › corrections review TR-1 › M1 390x844: a control pressed with the mouse, or tapped, when the panel is moved a frame after focus arrives: is the click delivered?
+  -  45 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:491:5 › corrections review TR-1 › M1 768x1024: a control pressed with the mouse, or tapped, when the panel is moved a frame after focus arrives: is the click delivered?
+  ✓  43 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 844x390: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (7.3s)
+  ✓  46 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 360x800: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top (6.8s)
+  ✓  47 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 390x844: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top (6.7s)
+  -  49 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:593:3 › corrections review TR-1, device pixel ratio 3 with touch › M2 390x844: the same controls tapped (touch), partly under the bar and with a hint under it
+  ✘  48 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 844x390: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top (5.5s)
+  ✓  50 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:644:3 › corrections review TR-1, the 1.7 px case pictured › X1 390x844: state-description-input reached by Tab where the browser leaves it less than 8 px above the bar (50.3s)
+
+
+  1) [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 800x360: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+
+    Error: the hint is shown wherever it fits
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "edit-summary from 490: hint shown 0",
+    + ]
+
+      314 |         expect(all.filter((c) => c.verdict.includes("bar")).map((c) => `${c.field} from ${c.at}: ${c.verdict}`), "no field under the bar").toEqual([]);
+      315 |         expect(all.filter((c) => c.after.underTabs > 0.005).map((c) => `${c.field} from ${c.at}`), "no field under the tabs").toEqual([]);
+    > 316 |         expect(all.filter((c) => c.hint !== null && c.hintFits && c.hint < 0.995).map((c) => `${c.field} from ${c.at}: hint shown ${r2(c.hint!)}`), "the hint is shown wherever it fits").toEqual([]);
+          |                                                                                                                                                                                           ^
+      317 |       }
+      318 |     });
+      319 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-tr.spec.ts:316:187
+
+    Error Context: ../pw2/results-tr-probe-at-revised-head/zz-review-tr-corrections-r-d1134-ition-near-or-under-the-bar-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 844x390: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+
+    Error: the hint is shown wherever it fits
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "edit-summary from 444: hint shown 0",
+    + ]
+
+      314 |         expect(all.filter((c) => c.verdict.includes("bar")).map((c) => `${c.field} from ${c.at}: ${c.verdict}`), "no field under the bar").toEqual([]);
+      315 |         expect(all.filter((c) => c.after.underTabs > 0.005).map((c) => `${c.field} from ${c.at}`), "no field under the tabs").toEqual([]);
+    > 316 |         expect(all.filter((c) => c.hint !== null && c.hintFits && c.hint < 0.995).map((c) => `${c.field} from ${c.at}: hint shown ${r2(c.hint!)}`), "the hint is shown wherever it fits").toEqual([]);
+          |                                                                                                                                                                                           ^
+      317 |       }
+      318 |     });
+      319 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-tr.spec.ts:316:187
+
+    Error Context: ../pw2/results-tr-probe-at-revised-head/zz-review-tr-corrections-r-d53e3-ition-near-or-under-the-bar-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 844x390: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top 
+
+    Error: the hint is shown wherever it fits
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "edit-summary from 444: hint shown 0",
+    + ]
+
+      587 |       }
+      588 |       note({ p: "F2", size, v: versionOf(info), dpr: await page.evaluate(() => devicePixelRatio), out });
+    > 589 |       if (ASSERT) expect(all.filter((c) => c.hint !== null && c.hintFits && c.hint < 0.995).map((c) => `${c.field} from ${c.at}: hint shown ${r2(c.hint!)}`), "the hint is shown wherever it fits").toEqual([]);
+          |                                                                                                                                                                                                     ^
+      590 |     });
+      591 |   }
+      592 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-tr.spec.ts:589:197
+
+    Error Context: ../pw2/results-tr-probe-at-revised-head/zz-review-tr-corrections-r-bdb7b-ithin-2-px-of-the-bar-s-top-composer-experimental/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 800x360: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+
+    Error: the hint is shown wherever it fits
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "edit-summary from 490: hint shown 0",
+    + ]
+
+      314 |         expect(all.filter((c) => c.verdict.includes("bar")).map((c) => `${c.field} from ${c.at}: ${c.verdict}`), "no field under the bar").toEqual([]);
+      315 |         expect(all.filter((c) => c.after.underTabs > 0.005).map((c) => `${c.field} from ${c.at}`), "no field under the tabs").toEqual([]);
+    > 316 |         expect(all.filter((c) => c.hint !== null && c.hintFits && c.hint < 0.995).map((c) => `${c.field} from ${c.at}: hint shown ${r2(c.hint!)}`), "the hint is shown wherever it fits").toEqual([]);
+          |                                                                                                                                                                                           ^
+      317 |       }
+      318 |     });
+      319 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-tr.spec.ts:316:187
+
+    Error Context: ../pw2/results-tr-probe-at-revised-head/zz-review-tr-corrections-r-d1134-ition-near-or-under-the-bar-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 844x390: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+
+    Error: the hint is shown wherever it fits
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "edit-summary from 444: hint shown 0",
+    + ]
+
+      314 |         expect(all.filter((c) => c.verdict.includes("bar")).map((c) => `${c.field} from ${c.at}: ${c.verdict}`), "no field under the bar").toEqual([]);
+      315 |         expect(all.filter((c) => c.after.underTabs > 0.005).map((c) => `${c.field} from ${c.at}`), "no field under the tabs").toEqual([]);
+    > 316 |         expect(all.filter((c) => c.hint !== null && c.hintFits && c.hint < 0.995).map((c) => `${c.field} from ${c.at}: hint shown ${r2(c.hint!)}`), "the hint is shown wherever it fits").toEqual([]);
+          |                                                                                                                                                                                           ^
+      317 |       }
+      318 |     });
+      319 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-tr.spec.ts:316:187
+
+    Error Context: ../pw2/results-tr-probe-at-revised-head/zz-review-tr-corrections-r-d53e3-ition-near-or-under-the-bar-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 844x390: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top 
+
+    Error: the hint is shown wherever it fits
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "edit-summary from 444: hint shown 0",
+    + ]
+
+      587 |       }
+      588 |       note({ p: "F2", size, v: versionOf(info), dpr: await page.evaluate(() => devicePixelRatio), out });
+    > 589 |       if (ASSERT) expect(all.filter((c) => c.hint !== null && c.hintFits && c.hint < 0.995).map((c) => `${c.field} from ${c.at}: hint shown ${r2(c.hint!)}`), "the hint is shown wherever it fits").toEqual([]);
+          |                                                                                                                                                                                                     ^
+      590 |     });
+      591 |   }
+      592 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-tr.spec.ts:589:197
+
+    Error Context: ../pw2/results-tr-probe-at-revised-head/zz-review-tr-corrections-r-bdb7b-ithin-2-px-of-the-bar-s-top-composer-experimental-a2ui-1-0/error-context.md
+
+  6 failed
+    [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 800x360: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+    [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 844x390: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+    [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 844x390: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top 
+    [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 800x360: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+    [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 844x390: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar 
+    [composer-experimental-a2ui-1.0] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 844x390: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top 
+  20 skipped
+  24 passed (11.2m)

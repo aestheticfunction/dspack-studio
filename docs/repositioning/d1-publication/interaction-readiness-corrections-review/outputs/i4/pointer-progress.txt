@@ -1,0 +1,8 @@
+worktree at a520dda3ef6d36356957ceef598244bb2eb64807; probe sha256 4be89aed8e40bf3868bece4792860c74c8e67898ece1ee850a6563ae5f69541e; N=3
+== pointer-at-revised-head: 18:14:37 UTC
+   exit 0;  14 passed (2.6m);
+== pointer-at-143e516: 18:17:17 UTC
+   exit 0;  7 passed (1.3m);
+== pointer-at-main: 18:18:34 UTC
+   exit 0;  7 passed (1.3m);
+done 18:19:55 UTC
