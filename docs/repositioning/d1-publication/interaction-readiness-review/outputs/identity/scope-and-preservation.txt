@@ -1,0 +1,99 @@
+head 143e516835b447a8f51dbbca505132517b4c3a4c  tree 2970eeda8c5535ba423a28d73292fb0d66d5c7d1
+base 697aa664cd1762df12b2ef3d895adcc45e20c90e  tree 2fed69f33921d2b96d9039a8b5da5d997dfa7812
+merge-base 697aa664cd1762df12b2ef3d895adcc45e20c90e  (the base is an ancestor of the head: yes)
+
+== commits base..head, each with the top-level areas it changes (files added/modified/deleted)
+e843901 2026-12-20 20:39:36 +0000 docs(recovery-ux): preserve the independent acceptance review 66092bd, unedited
+      docs/ A 105
+19bd31c 2026-12-20 20:49:22 +0000 docs(recovery-ux): closure readings before main CI completes
+      docs/ A 41
+91315e9 2026-12-20 21:31:56 +0000 docs(recovery-ux): accepted, merged (697aa66) and closed
+      docs/ A 16
+      docs/ M 5
+1620e73 2026-12-20 23:59:54 +0000 docs(interaction-readiness): authorization, baseline, reconciliation and plan, before any code
+      docs/ A 16
+      docs/ M 2
+e593fc7 2026-12-21 00:43:06 +0000 test(interaction-readiness): failing-first tests for I4, RU-RL-1 and RU-RL-1a at unchanged code
+      apps/composer/ A 1
+      docs/ A 5
+      docs/ M 2
+      e2e A 1
+      playwright.composer-experimental.config.ts M 1
+98f93b6 2026-12-21 00:44:19 +0000 test(interaction-readiness): S1's word check reads whole words
+      apps/composer/ M 1
+      docs/ A 1
+4e2f61b 2026-12-21 00:51:18 +0000 test(interaction-readiness): K7, Remove from the list with a failing sweep; baseline repeated presses
+      docs/ A 5
+      e2e M 1
+eacad89 2026-12-21 01:04:17 +0000 test(interaction-readiness): two test-design corrections found when the corrections first ran
+      e2e M 1
+e7d8ec5 2026-12-21 01:04:26 +0000 fix(interaction-readiness): I4, RU-RL-1 and RU-RL-1a corrections
+      apps/composer/ A 1
+      apps/composer/ M 5
+6aa8698 2026-12-21 02:01:27 +0000 test(interaction-readiness): P3 also faults a confirmation drawn over the tabs while focus is in it
+      e2e M 1
+d13dad2 2026-12-21 02:01:27 +0000 fix(interaction-readiness): I4's scroll padding constant while a bar is shown; a confirmation kept off the tabs
+      apps/composer/ M 1
+150807a 2026-12-21 02:19:28 +0000 test(interaction-readiness): P3 at 360 px; P5, a tab reached after the wheel lifts the confirmation over it
+      e2e M 1
+f978555 2026-12-21 03:03:28 +0000 docs(interaction-readiness): results so far; passing, controls, isolation and step-3 evidence
+      docs/ A 179
+      docs/ M 3
+143e516 2026-12-21 03:54:13 +0000 docs(interaction-readiness): regression, production at the end, evidence manifest
+      docs/ A 9
+      docs/ M 3
+
+== code and tests: every path outside docs/ changed between base and head
+ .../portability/interaction-readiness.test.ts      | 300 +++++++
+ apps/composer/experimental/portability/words.ts    |  10 +
+ apps/composer/experimental/shell/focus-later.ts    |  15 +-
+ apps/composer/experimental/shell/projects-home.tsx |  65 +-
+ apps/composer/experimental/workspace/library.tsx   |   3 +
+ .../experimental/workspace/sticky-clearance.ts     | 186 +++++
+ apps/composer/scripts/check-default-artifact.mjs   |   3 +
+ e2e/composer-interaction-readiness.spec.ts         | 883 +++++++++++++++++++++
+ playwright.composer-experimental.config.ts         |   4 +-
+ 9 files changed, 1453 insertions(+), 16 deletions(-)
+
+== the code head: the last commit that changes anything outside docs/
+150807a9187820bc838f0b44b60ce373872b6f42 test(interaction-readiness): P3 at 360 px; P5, a tab reached after the wheel lifts the confirmation over it
+paths outside docs/ changed after it: 0
+
+== files said to be unchanged by design (blob at base = blob at head)
+  apps/composer/experimental/portability/restore.ts  f957bd8f f957bd8f same
+  apps/composer/experimental/portability/locks.ts  5b941d5f 5b941d5f same
+  apps/composer/experimental/shell/restore-rows.tsx  c76e832b c76e832b same
+  apps/composer/experimental/portability/report.ts  9beb1a9c 9beb1a9c same
+  apps/composer/experimental/portability/save-copy.ts  d61f9361 d61f9361 same
+  apps/composer/experimental/workspace/runtime.ts  588ece20 588ece20 same
+  apps/composer/experimental/workspace/storage.ts  dd3fae89 dd3fae89 same
+  apps/composer/app/project-registry.ts  a11a5ca2 a11a5ca2 same
+  pnpm-lock.yaml  d9a22c16 d9a22c16 same
+  tree apps/composer/app  b1fe09b2 b1fe09b2 same
+  tree packages  ca1f7a68 ca1f7a68 same
+  tree .github  92bb660c 92bb660c same
+  playwright configurations changed: playwright.composer-experimental.config.ts 
+  thresholds: lines changed in e2e/ outside the new spec: 0
+
+== RU-RL-1 and RU-RL-1a code at e7d8ec5 (where the repeated runs and their controls were made) against the head
+  apps/composer/experimental/shell/projects-home.tsx  same
+  apps/composer/experimental/shell/focus-later.ts  same
+  apps/composer/experimental/portability/words.ts  same
+  sticky-clearance.ts at d13dad2 against the head: same
+
+== records that existed at the base: lines added and removed (a removal is a change to an accepted record)
+50	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+252	1	docs/repositioning/d1-publication/functional/RECOVERY-UX.md
+28	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+1	0	docs/repositioning/d1-publication/functional/recovery-ux-evidence/README.md
+58	1	docs/repositioning/d1-publication/functional/recovery-ux-evidence/SHA256SUMS
+deleted or renamed paths under docs/: 0
+
+== the same, for this increment's own commits only (1620e73^..head)
+22	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+11	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+deleted or renamed: 0
+
+== the preserved Recovery UX review
+  tree at head: b08de4ef646326b210c7aabebc0d087037529768
+  tree at 66092bd: b08de4ef646326b210c7aabebc0d087037529768

@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/shell/focus-later.ts
++++ b/apps/composer/experimental/shell/focus-later.ts
+@@ -103,5 +103,5 @@
+       const lost = !now || now === d.body || now.isConnected === false;
+       const stayed = options.from ? options.from.includes(now) : now === focusWhenAsked;
+-      if (!lost && !stayed) return;
++      if (!stayed) return;
+       const target = find();
+       if (!target) return;

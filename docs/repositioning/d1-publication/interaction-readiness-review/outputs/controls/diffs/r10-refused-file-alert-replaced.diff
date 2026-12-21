@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -201,5 +201,5 @@
+         setFailure(said);
+         // RU-RL-1 (RL1-D5): these leave no row to show; a check that stops after them leaves their alert as it is.
+-        await sweep(true).catch(() => []);
++        await sweep(true).catch(() => setFailure(RESTORE.checkStopped));
+       } else await settle(said.text, outcome.id);
+     } finally {

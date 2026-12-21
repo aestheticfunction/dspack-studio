@@ -1,0 +1,16 @@
+{"p":"A1","ref":"astryx","v":"0.9.1","timing":"ordinary","presses":200,"result":{"Enter":{"restore-finish-<id>":200},"click":{"restore-finish-<id>":200}}}
+{"p":"A1","ref":"shadcn","v":"0.9.1","timing":"ordinary","presses":200,"result":{"Enter":{"restore-finish-<id>":200},"click":{"restore-finish-<id>":200}}}
+{"p":"A1","ref":"astryx","v":"0.9.1","timing":"processor throttled 4x","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"shadcn","v":"0.9.1","timing":"processor throttled 4x","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"astryx","v":"0.9.1","timing":"frames on a zero timer","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"shadcn","v":"0.9.1","timing":"frames on a zero timer","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"astryx","v":"0.9.1","timing":"frames on the next microtask","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"shadcn","v":"0.9.1","timing":"frames on the next microtask","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"astryx","v":"1.0","timing":"ordinary","presses":200,"result":{"Enter":{"restore-finish-<id>":200},"click":{"restore-finish-<id>":200}}}
+{"p":"A1","ref":"shadcn","v":"1.0","timing":"ordinary","presses":200,"result":{"Enter":{"restore-finish-<id>":200},"click":{"restore-finish-<id>":200}}}
+{"p":"A1","ref":"astryx","v":"1.0","timing":"processor throttled 4x","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"astryx","v":"1.0","timing":"frames on a zero timer","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"shadcn","v":"1.0","timing":"processor throttled 4x","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"astryx","v":"1.0","timing":"frames on the next microtask","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"shadcn","v":"1.0","timing":"frames on a zero timer","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}
+{"p":"A1","ref":"shadcn","v":"1.0","timing":"frames on the next microtask","presses":50,"result":{"Enter":{"restore-finish-<id>":50},"click":{"restore-finish-<id>":50}}}

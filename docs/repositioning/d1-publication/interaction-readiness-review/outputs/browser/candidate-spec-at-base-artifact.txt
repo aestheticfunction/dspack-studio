@@ -1,0 +1,1734 @@
+
+Running 72 tests using 2 workers
+
+  ✘   2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (3.5s)
+  ✘   1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (3.5s)
+  ✘   3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (14.4s)
+  ✘   4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (14.4s)
+  ✓   6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.6s)
+  ✓   7 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.8s)
+  ✘   5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (14.3s)
+  ✘   8 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (16.1s)
+  ✘  10 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.0s)
+  ✘  11 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.9s)
+  ✘   9 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (15.7s)
+  ✘  12 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.6s)
+  ✘  13 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.9s)
+  ✓  14 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:364:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (7.6s)
+  ✓  15 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:364:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (7.5s)
+  ✘  16 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:381:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (8.2s)
+  ✘  17 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (33.0s)
+  ✘  18 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (32.1s)
+  ✘  19 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (32.2s)
+  ✘  21 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (2.8s)
+  ✓  22 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:673:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 astryx (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (2.3s)
+  ✘  20 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (32.9s)
+  ✘  23 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (33.4s)
+  ✘  24 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (33.5s)
+  ✘  25 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (32.5s)
+  ✘  26 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (32.5s)
+  ✘  28 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.2s)
+  ✓  29 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:673:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 shadcn (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (2.7s)
+  ✘  27 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (33.3s)
+  ✘  31 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (4.6s)
+  ✘  30 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (33.2s)
+  ✓  32 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (11.3s)
+  ✘  34 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.0s)
+  ✓  35 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.0s)
+  ✘  33 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (25.9s)
+  ✘  37 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (3.4s)
+  ✘  38 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (3.0s)
+  ✘  36 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.7s)
+  ✘  39 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (14.2s)
+  ✘  40 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (13.9s)
+  ✘  41 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (13.9s)
+  ✓  42 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (3.0s)
+  ✓  43 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.9s)
+  ✘  44 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (15.7s)
+  ✘  45 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (15.9s)
+  ✘  46 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.4s)
+  ✘  47 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.0s)
+  ✘  48 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.1s)
+  ✘  49 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.2s)
+  ✓  50 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:364:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (7.4s)
+  ✓  51 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:364:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (7.2s)
+  ✘  52 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:381:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (7.8s)
+  ✘  53 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (32.8s)
+  ✘  54 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (32.4s)
+  ✘  55 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (32.6s)
+  ✘  57 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (2.8s)
+  ✘  56 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (33.0s)
+  ✓  58 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:673:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 astryx (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (2.5s)
+  ✘  59 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (33.4s)
+  ✘  60 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (33.3s)
+  ✘  61 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (33.0s)
+  ✘  62 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (33.0s)
+  ✘  64 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.5s)
+  ✓  65 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:673:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 shadcn (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (2.9s)
+  ✘  63 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (33.8s)
+  ✘  67 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (4.9s)
+  ✘  66 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (33.5s)
+  ✓  68 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.4s)
+  ✘  70 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.1s)
+  ✘  69 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.2s)
+  ✓  71 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.9s)
+  ✘  72 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (27.3s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+
+    Error: reached by Tab
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "new-field-required [803..821]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    + ]
+
+      250 |       note({ p: "I4-P1", size, v: versionOf(info), step: "reached", stop: reached });
+      251 |       expect(reached.bar?.id, "sheet-next is shown").toBe("sheet-next");
+    > 252 |       expect(faults(reached, true), "reached by Tab").toEqual([]);
+          |                                                       ^
+      253 |       expect(reached.points.filter((p) => p === "bar"), "no sampled point of the checkbox is the bar").toEqual([]);
+      254 |       expect(reached.hints.length, "the checkbox is described by its hint").toBeGreaterThan(0);
+      255 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:252:55
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-cf899--no-overflow-no-axe-finding-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+
+    Error: reached by Tab
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "new-field-required [771..789]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    + ]
+
+      250 |       note({ p: "I4-P1", size, v: versionOf(info), step: "reached", stop: reached });
+      251 |       expect(reached.bar?.id, "sheet-next is shown").toBe("sheet-next");
+    > 252 |       expect(faults(reached, true), "reached by Tab").toEqual([]);
+          |                                                       ^
+      253 |       expect(reached.points.filter((p) => p === "bar"), "no sampled point of the checkbox is the bar").toEqual([]);
+      254 |       expect(reached.hints.length, "the checkbox is described by its hint").toBeGreaterThan(0);
+      255 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:252:55
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-7fd7b--no-overflow-no-axe-finding-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 16
+
+    - Array []
+    + Array [
+    +   "new-field-maxLength [742..786]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "new-field-required [803..821]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-title-input [694..738]: its guidance cl-state-title-hint ends at 828, under the bar from 775",
+    +   "state-guard-always [769..787]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "SUMMARY:Technical details [765..809]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-required [768..786]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-example [800..844]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-preview [772..816]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-description-input [793..865]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,off,off,off); bar at 775..844",
+    +   "state-duplicate [782..826]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-new [800..844]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "SUMMARY:Technical details [765..809]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-required [768..786]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-example [800..844]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    + ]
+
+      284 |       expect(forward.length, "the traversal stays in the inspector").toBeGreaterThan(20);
+      285 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+    > 286 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      287 |     });
+      288 |   }
+      289 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:286:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-37bc7--its-guidance-ends-above-it-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "new-field-maxLength [710..754]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "new-field-required [771..789]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "state-title-input [662..706]: its guidance cl-state-title-hint ends at 796, under the bar from 731",
+    +   "state-guard-always [737..755]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "SUMMARY:Technical details [733..777]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "new-field-required [736..754]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "state-title-input [662..706]: its guidance cl-state-title-hint ends at 796, under the bar from 731",
+    +   "state-guard-always [737..755]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "SUMMARY:Technical details [733..777]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "new-field-required [736..754]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    + ]
+
+      284 |       expect(forward.length, "the traversal stays in the inspector").toBeGreaterThan(20);
+      285 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+    > 286 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      287 |     });
+      288 |   }
+      289 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:286:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-36c42--its-guidance-ends-above-it-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   "new-field-required [964..982]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-preview [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-description-input [956..1028]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-duplicate [962..1006]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-new [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "SUMMARY:Technical details [944..988]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "edit-summary [978..1061]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,off,off,off); bar at 955..1024",
+    +   "new-field-required [929..947]: its guidance new-field-required-hint ends at 970, under the bar from 955",
+    +   "new-field-example [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-preview [912..956]: overlaps the bar at 955..1024",
+    +   "state-rename-input [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-purpose [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "SUMMARY:Technical details [944..988]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "edit-summary [978..1061]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,off,off,off); bar at 955..1024",
+    +   "new-field-required [929..947]: its guidance new-field-required-hint ends at 970, under the bar from 955",
+    +   "new-field-example [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    + ]
+
+      284 |       expect(forward.length, "the traversal stays in the inspector").toBeGreaterThan(20);
+      285 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+    > 286 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      287 |     });
+      288 |   }
+      289 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:286:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-44eb3--its-guidance-ends-above-it-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    + ]
+
+      318 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      319 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 320 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      321 |     });
+      322 |   }
+      323 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:320:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-3df14-ector-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    + ]
+
+      318 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      319 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 320 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      321 |     });
+      322 |   }
+      323 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:320:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-c46a8-ector-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [57..89]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 69..395",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-c3d8d-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [57..89]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 69..395",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-5ce46-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [165..209]: overlaps the bar at 207..545",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-5c90e-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [145..189]: overlaps the bar at 188..526",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-1858c-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:381:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard 
+
+    Error: the bar's height and 8 px
+
+    the bar's height and 8 px
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    77
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      389 |     const padding = () => panel.evaluate((p) => parseFloat(p.style.scrollPaddingBottom || "0"));
+      390 |     const height = () => bar.evaluate((b) => b.getBoundingClientRect().height);
+    > 391 |     await expect.poll(async () => Math.abs((await padding()) - ((await height()) + 8)), { message: "the bar's height and 8 px" }).toBeLessThanOrEqual(1);
+          |                                                                                                                                   ^
+      392 |     // The bar grows (its text wraps, or more is said): the padding follows.
+      393 |     const was = await height();
+      394 |     await bar.evaluate((b) => void (b.style.paddingBottom = "48px"));
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:391:131
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-74341-eached-and-used-by-keyboard-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:565:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-b1f74-ut-the-fault-Checked-again--composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:604:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-17070-restoring-storage-unchanged-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:621:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-138ac-ly-that-restore-s-keys-gone-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:645:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-7be9a--the-fault-the-row-no-alert-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+
+    Error: the rejection is handled
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "TypeError: injected: lock request 1 (composer.experimental.restore.c49b20fd-a4f2-4554-81bc-66a02bb039b0)",
+    + ]
+
+      668 |       await expect(alert(page)).toHaveText(NOT_COPY);
+      669 |       expect(await stored(page)).toEqual(was);
+    > 670 |       expect(errors, "the rejection is handled").toEqual([]);
+          |                                                  ^
+      671 |     });
+      672 |
+      673 |     test(`K6 ${ref} (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy`, async ({ page }) => {
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:670:50
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-c1521-age-error-storage-unchanged-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Received: "That file isn’t a Composer project copy. Nothing was added to your projects."
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+        64 × locator resolved to <p role="alert" class="ph__error" data-testid="import-error">That file isn’t a Composer project copy. Nothing …</p>
+           - unexpected value "That file isn’t a Composer project copy. Nothing was added to your projects."
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:733:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-b6bea-new-focus-on-Restore-a-copy-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:565:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-41767-ut-the-fault-Checked-again--composer-experimental/error-context.md
+
+  20) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:604:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-5ae37-restoring-storage-unchanged-composer-experimental/error-context.md
+
+  21) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:621:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-3e264-ly-that-restore-s-keys-gone-composer-experimental/error-context.md
+
+  22) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:645:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-4e359--the-fault-the-row-no-alert-composer-experimental/error-context.md
+
+  23) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+
+    Error: the rejection is handled
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "TypeError: injected: lock request 1 (composer.experimental.restore.772e668a-90f0-4295-ac01-f9d06bdcff21)",
+    + ]
+
+      668 |       await expect(alert(page)).toHaveText(NOT_COPY);
+      669 |       expect(await stored(page)).toEqual(was);
+    > 670 |       expect(errors, "the rejection is handled").toEqual([]);
+          |                                                  ^
+      671 |     });
+      672 |
+      673 |     test(`K6 ${ref} (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy`, async ({ page }) => {
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:670:50
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-58800-age-error-storage-unchanged-composer-experimental/error-context.md
+
+  24) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Received: "That file isn’t a Composer project copy. Nothing was added to your projects."
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+        64 × locator resolved to <p role="alert" class="ph__error" data-testid="import-error">That file isn’t a Composer project copy. Nothing …</p>
+           - unexpected value "That file isn’t a Composer project copy. Nothing was added to your projects."
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:733:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-55e53-new-focus-on-Restore-a-copy-composer-experimental/error-context.md
+
+  25) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      797 |       }
+      798 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 799 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      800 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      801 |       expect(errors).toEqual([]);
+      802 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:799:62
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-2b513-n-Finish-restoring-10-of-10-composer-experimental/error-context.md
+
+  26) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-651fc083-63f0-4912-b8f0-333355d6f88e, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-651fc083-63f0-4912-b8f0-333355d6f88e, expected project-open-14bde7b2-5b04-4253-a703-1c03d8a8d78a",
+    +   "exception:script: focus on restore-finish-651fc083-63f0-4912-b8f0-333355d6f88e, expected nav-library",
+    +   "exception:tab: focus on restore-finish-651fc083-63f0-4912-b8f0-333355d6f88e, expected project-open-14bde7b2-5b04-4253-a703-1c03d8a8d78a",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-ccff4-ng-focus-goes-to-the-target-composer-experimental/error-context.md
+
+  27) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      797 |       }
+      798 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 799 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      800 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      801 |       expect(errors).toEqual([]);
+      802 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:799:62
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-6af4c-n-Finish-restoring-10-of-10-composer-experimental/error-context.md
+
+  28) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-cab227ab-cab2-4afb-a16f-86383c9b1836, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-cab227ab-cab2-4afb-a16f-86383c9b1836, expected project-open-13254cbc-0087-45dd-b483-27ce35e3fc31",
+    +   "exception:script: focus on restore-finish-cab227ab-cab2-4afb-a16f-86383c9b1836, expected nav-library",
+    +   "exception:tab: focus on restore-finish-cab227ab-cab2-4afb-a16f-86383c9b1836, expected project-open-13254cbc-0087-45dd-b483-27ce35e3fc31",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-a09b1-ng-focus-goes-to-the-target-composer-experimental/error-context.md
+
+  29) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+
+    Error: reached by Tab
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "new-field-required [803..821]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    + ]
+
+      250 |       note({ p: "I4-P1", size, v: versionOf(info), step: "reached", stop: reached });
+      251 |       expect(reached.bar?.id, "sheet-next is shown").toBe("sheet-next");
+    > 252 |       expect(faults(reached, true), "reached by Tab").toEqual([]);
+          |                                                       ^
+      253 |       expect(reached.points.filter((p) => p === "bar"), "no sampled point of the checkbox is the bar").toEqual([]);
+      254 |       expect(reached.hints.length, "the checkbox is described by its hint").toBeGreaterThan(0);
+      255 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:252:55
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-cf899--no-overflow-no-axe-finding-composer-experimental-a2ui-1-0/error-context.md
+
+  30) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+
+    Error: reached by Tab
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "new-field-required [771..789]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    + ]
+
+      250 |       note({ p: "I4-P1", size, v: versionOf(info), step: "reached", stop: reached });
+      251 |       expect(reached.bar?.id, "sheet-next is shown").toBe("sheet-next");
+    > 252 |       expect(faults(reached, true), "reached by Tab").toEqual([]);
+          |                                                       ^
+      253 |       expect(reached.points.filter((p) => p === "bar"), "no sampled point of the checkbox is the bar").toEqual([]);
+      254 |       expect(reached.hints.length, "the checkbox is described by its hint").toBeGreaterThan(0);
+      255 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:252:55
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-7fd7b--no-overflow-no-axe-finding-composer-experimental-a2ui-1-0/error-context.md
+
+  31) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 16
+
+    - Array []
+    + Array [
+    +   "new-field-maxLength [742..786]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "new-field-required [803..821]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-title-input [694..738]: its guidance cl-state-title-hint ends at 828, under the bar from 775",
+    +   "state-guard-always [769..787]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "SUMMARY:Technical details [765..809]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-required [768..786]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-example [800..844]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-preview [772..816]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-description-input [793..865]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,off,off,off); bar at 775..844",
+    +   "state-duplicate [782..826]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "state-new [800..844]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "SUMMARY:Technical details [765..809]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-required [768..786]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "new-field-example [800..844]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    + ]
+
+      284 |       expect(forward.length, "the traversal stays in the inspector").toBeGreaterThan(20);
+      285 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+    > 286 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      287 |     });
+      288 |   }
+      289 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:286:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-37bc7--its-guidance-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  32) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "new-field-maxLength [710..754]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "new-field-required [771..789]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "state-title-input [662..706]: its guidance cl-state-title-hint ends at 796, under the bar from 731",
+    +   "state-guard-always [737..755]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "SUMMARY:Technical details [733..777]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "new-field-required [736..754]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "state-title-input [662..706]: its guidance cl-state-title-hint ends at 796, under the bar from 731",
+    +   "state-guard-always [737..755]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "SUMMARY:Technical details [733..777]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "new-field-required [736..754]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    + ]
+
+      284 |       expect(forward.length, "the traversal stays in the inspector").toBeGreaterThan(20);
+      285 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+    > 286 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      287 |     });
+      288 |   }
+      289 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:286:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-36c42--its-guidance-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  33) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   "new-field-required [964..982]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-preview [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-description-input [956..1028]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-duplicate [962..1006]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-new [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "SUMMARY:Technical details [944..988]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "edit-summary [978..1061]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,off,off,off); bar at 955..1024",
+    +   "new-field-required [929..947]: its guidance new-field-required-hint ends at 970, under the bar from 955",
+    +   "new-field-example [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-preview [912..956]: overlaps the bar at 955..1024",
+    +   "state-rename-input [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "state-purpose [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "SUMMARY:Technical details [944..988]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "edit-summary [978..1061]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,off,off,off); bar at 955..1024",
+    +   "new-field-required [929..947]: its guidance new-field-required-hint ends at 970, under the bar from 955",
+    +   "new-field-example [980..1024]: a sampled point is the bar (bar,bar,bar,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    + ]
+
+      284 |       expect(forward.length, "the traversal stays in the inspector").toBeGreaterThan(20);
+      285 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+    > 286 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      287 |     });
+      288 |   }
+      289 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:286:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-44eb3--its-guidance-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  34) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "withdraw-confirm-button [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 201..539",
+    +   "BUTTON:Keep it approved [483..527]: inside the bar, which is drawn over the panel's tabs (165..209) at 201..539, above the foot at 844",
+    + ]
+
+      318 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      319 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 320 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      321 |     });
+      322 |   }
+      323 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:320:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-3df14-ector-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  35) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    + ]
+
+      318 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      319 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 320 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      321 |     });
+      322 |   }
+      323 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:320:106
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-c46a8-ector-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  36) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [57..89]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 71..397",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-c3d8d-e-tab-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  37) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [57..89]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 71..397",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-5ce46-e-tab-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  38) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [165..209]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 190..528",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-5c90e-e-tab-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  39) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 170..508",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-1858c-e-tab-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  40) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:381:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard 
+
+    Error: the bar's height and 8 px
+
+    the bar's height and 8 px
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    77
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      389 |     const padding = () => panel.evaluate((p) => parseFloat(p.style.scrollPaddingBottom || "0"));
+      390 |     const height = () => bar.evaluate((b) => b.getBoundingClientRect().height);
+    > 391 |     await expect.poll(async () => Math.abs((await padding()) - ((await height()) + 8)), { message: "the bar's height and 8 px" }).toBeLessThanOrEqual(1);
+          |                                                                                                                                   ^
+      392 |     // The bar grows (its text wraps, or more is said): the padding follows.
+      393 |     const was = await height();
+      394 |     await bar.evaluate((b) => void (b.style.paddingBottom = "48px"));
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:391:131
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-74341-eached-and-used-by-keyboard-composer-experimental-a2ui-1-0/error-context.md
+
+  41) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:565:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-b1f74-ut-the-fault-Checked-again--composer-experimental-a2ui-1-0/error-context.md
+
+  42) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:604:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-17070-restoring-storage-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  43) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:621:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-138ac-ly-that-restore-s-keys-gone-composer-experimental-a2ui-1-0/error-context.md
+
+  44) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:645:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-7be9a--the-fault-the-row-no-alert-composer-experimental-a2ui-1-0/error-context.md
+
+  45) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+
+    Error: the rejection is handled
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "TypeError: injected: lock request 1 (composer.experimental.restore.296e7f7a-dade-44ca-afc0-5f1362699861)",
+    + ]
+
+      668 |       await expect(alert(page)).toHaveText(NOT_COPY);
+      669 |       expect(await stored(page)).toEqual(was);
+    > 670 |       expect(errors, "the rejection is handled").toEqual([]);
+          |                                                  ^
+      671 |     });
+      672 |
+      673 |     test(`K6 ${ref} (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy`, async ({ page }) => {
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:670:50
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-c1521-age-error-storage-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  46) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Received: "That file isn’t a Composer project copy. Nothing was added to your projects."
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+        64 × locator resolved to <p role="alert" class="ph__error" data-testid="import-error">That file isn’t a Composer project copy. Nothing …</p>
+           - unexpected value "That file isn’t a Composer project copy. Nothing was added to your projects."
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:733:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-b6bea-new-focus-on-Restore-a-copy-composer-experimental-a2ui-1-0/error-context.md
+
+  47) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:565:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-41767-ut-the-fault-Checked-again--composer-experimental-a2ui-1-0/error-context.md
+
+  48) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:604:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-5ae37-restoring-storage-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  49) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:621:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-3e264-ly-that-restore-s-keys-gone-composer-experimental-a2ui-1-0/error-context.md
+
+  50) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:645:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-4e359--the-fault-the-row-no-alert-composer-experimental-a2ui-1-0/error-context.md
+
+  51) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+
+    Error: the rejection is handled
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "TypeError: injected: lock request 1 (composer.experimental.restore.86bb4a49-12a7-471d-bfb9-25fa669c9219)",
+    + ]
+
+      668 |       await expect(alert(page)).toHaveText(NOT_COPY);
+      669 |       expect(await stored(page)).toEqual(was);
+    > 670 |       expect(errors, "the rejection is handled").toEqual([]);
+          |                                                  ^
+      671 |     });
+      672 |
+      673 |     test(`K6 ${ref} (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy`, async ({ page }) => {
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:670:50
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-58800-age-error-storage-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  52) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Received: "That file isn’t a Composer project copy. Nothing was added to your projects."
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+        64 × locator resolved to <p role="alert" class="ph__error" data-testid="import-error">That file isn’t a Composer project copy. Nothing …</p>
+           - unexpected value "That file isn’t a Composer project copy. Nothing was added to your projects."
+
+
+      525 | const alert = (page: Page) => page.getByTestId("import-error");
+      526 | async function checkStopped(page: Page) {
+    > 527 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      528 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      529 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      530 | }
+        at checkStopped (/tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:527:29)
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:733:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-55e53-new-focus-on-Restore-a-copy-composer-experimental-a2ui-1-0/error-context.md
+
+  53) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      797 |       }
+      798 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 799 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      800 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      801 |       expect(errors).toEqual([]);
+      802 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:799:62
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-2b513-n-Finish-restoring-10-of-10-composer-experimental-a2ui-1-0/error-context.md
+
+  54) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-411fe7e4-d7b2-4e74-9954-c828b5ef9982, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-411fe7e4-d7b2-4e74-9954-c828b5ef9982, expected project-open-f34f1d8e-1c33-4f80-946d-29c86bd07a92",
+    +   "exception:script: focus on restore-finish-411fe7e4-d7b2-4e74-9954-c828b5ef9982, expected nav-library",
+    +   "exception:tab: focus on restore-finish-411fe7e4-d7b2-4e74-9954-c828b5ef9982, expected project-open-f34f1d8e-1c33-4f80-946d-29c86bd07a92",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-ccff4-ng-focus-goes-to-the-target-composer-experimental-a2ui-1-0/error-context.md
+
+  55) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      797 |       }
+      798 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 799 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      800 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      801 |       expect(errors).toEqual([]);
+      802 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:799:62
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-6af4c-n-Finish-restoring-10-of-10-composer-experimental-a2ui-1-0/error-context.md
+
+  56) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-24b947f0-22d7-421f-8f9b-2c2f355716a4, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-24b947f0-22d7-421f-8f9b-2c2f355716a4, expected project-open-f076e1c6-d392-478d-8216-014a7ca2ebb8",
+    +   "exception:script: focus on restore-finish-24b947f0-22d7-421f-8f9b-2c2f355716a4, expected nav-library",
+    +   "exception:tab: focus on restore-finish-24b947f0-22d7-421f-8f9b-2c2f355716a4, expected project-open-f076e1c6-d392-478d-8216-014a7ca2ebb8",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-interaction-readi-a09b1-ng-focus-goes-to-the-target-composer-experimental-a2ui-1-0/error-context.md
+
+  56 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:381:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:381:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:552:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:593:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:613:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:632:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:705:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+  16 passed (10.4m)
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

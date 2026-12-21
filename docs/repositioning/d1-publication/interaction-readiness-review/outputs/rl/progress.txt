@@ -1,0 +1,6 @@
+== rl1a-at-head: 07:05:29 UTC
+   exit 0;  70 skipped; 4 passed (4.7m);
+== rl1a-at-base: 07:10:12 UTC
+   exit 0;  70 skipped; 4 passed (2.5m);
+== V5 budget, base and head alternately: 07:12:39 UTC
+done 07:23:03 UTC

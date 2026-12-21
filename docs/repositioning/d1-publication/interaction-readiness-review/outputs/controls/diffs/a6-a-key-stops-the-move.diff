@@ -1,0 +1,17 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -150,6 +150,8 @@
+    */
+   const chosenFrom = useRef<Element[]>([]);
++  const choseAt = useRef(0);
+   const chose = (...els: Array<Element | null | undefined>) => {
+     chosenFrom.current = els.filter((el): el is Element => !!el);
++    choseAt.current = focusLater.mark();
+   };
+   const byTestId = (id: string) => document.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+@@ -162,4 +164,5 @@
+   const settleFocus = (find: () => HTMLElement | null | undefined) => {
+     flushSync(() => setRestoring(false));
++    if (focusLater.actedSince(choseAt.current)) return;
+     focusLater(find, { frames: 2, from: chosenFrom.current });
+   };

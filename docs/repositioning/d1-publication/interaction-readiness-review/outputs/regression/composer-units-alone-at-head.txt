@@ -1,0 +1,7 @@
+Composer's unit suite at 143e516835b447a8f51dbbca505132517b4c3a4c, alone; 08:35:34 UTC
+   ✓ Convert an estimate to a project, through the governed host > failed, pending and unknown outcomes: failed allows a new confirmation; pending and unknown wait; each reads as such  1202ms
+   ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  385ms
+   ✓ the first run in the sample world > a failed reservation is tried again on a new confirmation, for the same reservation: its ordinal stays 1  301ms
+ Test Files  120 passed (120)
+      Tests  2415 passed (2415)
+exit: 0; worktree: 0 changed or untracked files; 08:36:50 UTC

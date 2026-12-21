@@ -1,0 +1,8 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -153,5 +153,4 @@
+   panel.addEventListener("focusin", onFocusIn, true);
+   const changes = new MutationObserver(soon);
+-  changes.observe(panel, { childList: true, subtree: true });
+   measure();
+ 

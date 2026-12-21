@@ -1,0 +1,22 @@
+The pairwise search at the head
+===============================
+
+Q5, the pairwise search: from every wheel position (40 px apart) and every control shown clear there, one Tab
+  A2UI  size      pairs  landed not clear, by control, element and verdict
+  0.9.1 360x800     611  9: {'edit-summary TEXTAREA bar:partly hint:hidden': 1, 'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly+outside-port:partly': 3, 'state-description-input TEXTAREA bar:partly': 2}
+        e.g. panel at 320: edit-name -> edit-summary (TEXTAREA) bar:partly, shown 0.72, box [671, 754], bar top 731, guidance shown 0
+        e.g. panel at 2012: state-title-input -> state-description-input (TEXTAREA) bar:partly, shown 0.54, box [692, 764], bar top 731, guidance shown None
+        e.g. panel at 2040: state-title-input -> state-description-input (TEXTAREA) bar:partly, shown 0.93, box [664, 736], bar top 731, guidance shown None
+  0.9.1 390x844     606  9: {'edit-summary TEXTAREA bar:partly hint:hidden': 2, 'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly+outside-port:partly': 3, 'state-description-input TEXTAREA bar:partly': 1}
+        e.g. panel at 254: edit-name -> edit-summary (TEXTAREA) bar:partly, shown 0.47, box [736, 819], bar top 775, guidance shown 0
+        e.g. panel at 280: edit-name -> edit-summary (TEXTAREA) bar:partly, shown 0.78, box [710, 793], bar top 775, guidance shown 0
+        e.g. panel at 1925: state-title-input -> state-description-input (TEXTAREA) bar:partly, shown 0.54, box [736, 808], bar top 775, guidance shown None
+  0.9.1 768x1024    565  9: {'edit-summary TEXTAREA bar:partly hint:hidden': 1, 'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly': 3, 'new-field-cancel BUTTON tabs:partly': 1, 'state-description-input TEXTAREA bar:partly': 1}
+        e.g. panel at 80: edit-name -> edit-summary (TEXTAREA) bar:partly, shown 0.69, box [898, 981], bar top 955, guidance shown 0
+        e.g. panel at 1520: state-title-input -> state-description-input (TEXTAREA) bar:partly, shown 0.63, box [910, 982], bar top 955, guidance shown None
+  0.9.1 844x390     416  11: {'edit-summary TEXTAREA bar:partly hint:hidden': 2, 'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly': 3, 'new-field-cancel BUTTON tabs:partly': 1, 'state-description-input TEXTAREA bar:partly': 2}
+        e.g. panel at 400: edit-name -> edit-summary (TEXTAREA) bar:partly, shown 0.47, box [282, 365], bar top 321, guidance shown 0
+        e.g. panel at 440: edit-name -> edit-summary (TEXTAREA) bar:partly, shown 0.95, box [242, 325], bar top 321, guidance shown 0
+        e.g. panel at 1810: state-title-input -> state-description-input (TEXTAREA) bar:partly, shown 0.54, box [282, 354], bar top 321, guidance shown None
+        e.g. panel at 1840: state-title-input -> state-description-input (TEXTAREA) bar:partly, shown 0.96, box [252, 324], bar top 321, guidance shown None
+

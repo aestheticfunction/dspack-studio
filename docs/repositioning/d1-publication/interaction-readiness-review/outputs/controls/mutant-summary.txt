@@ -1,0 +1,37 @@
+Each mutant is one change to the head's source (diffs/<name>.diff), built into its own experimental artifact, and the
+candidate's tests of its area run against it at A2UI 0.9.1 (m0, the unchanged control: the whole spec, both versions).
+
+mutant                                          tests  caught by (the candidate's tests that failed)  |  what it removes
+m0-unchanged                             0 f  72 p    control: all pass                            |  nothing (control)
+i1-no-padding                            6 f  10 p    caught: P1 (2), P2 (3), P4 (1)               |  I4-D1: the scroll padding
+i2-padding-without-gap                   1 f  15 p    caught: P4 (1)                               |  the 8 px kept between a control and the bar
+i3-no-guidance-reveal                    4 f  12 p    caught: P1 (1), P2 (3)                       |  I4-D2: guidance scrolled above the bar
+i4-no-sticky-tab-rule                    4 f  12 p    caught: P5 (4)                               |  I4-D2: a bar in the flow scrolled back off a focused sticky tab
+i5-no-in-bar-rule                        4 f  12 p    caught: P3 (4)                               |  I4-D2: a confirmation with focus in it scrolled back off the tabs
+i6-second-build                          4 f  12 p    caught: P3 (4)                               |  the final build: I4 as committed in e7d8ec5 (the padding chosen at focusin)
+i7-content-box                           1 f  15 p    caught: P4 (1)                               |  the bar measured by its border box
+i8-no-reveal-when-guidance-grows         1 f  15 p    caught: P1 (1)                               |  I4-D2 (section 3.8): the reveal when the focused control's guidance changes size
+i9-reveal-ignores-the-tabs               0 f  16 p    SURVIVED                                     |  I4-D2/I4-AC3: the control never moved under the tabs to show its guidance
+i10-no-mutation-observer                 0 f  16 p    SURVIVED                                     |  I4-D1: measured when bars come or go
+i11-first-bar-not-sticky-checked         0 f  16 p    SURVIVED                                     |  only a bar drawn sticky counts
+r1-check-uncaught                        2 f  12 p    caught: K1 (2)                               |  RL1-D2: Check again's catch
+r2-check-stays-busy                      2 f  12 p    caught: K1 (2)                               |  RL1-D2: the busy line cleared
+r3-check-keeps-earlier-alert             2 f  12 p    caught: K1 (2)                               |  RL1-D2: the earlier alert cleared when Check again starts
+r4-check-drops-rows                      2 f  12 p    caught: K1 (2)                               |  RD-1/RD-2: a failed check keeps the rows shown
+r5-settle-uncaught                       6 f   8 p    caught: K2 (2), K3 (2), K7 (2)               |  RL1-D3: settle's catch
+r6-settle-hides-outcome                  2 f  12 p    caught: K2 (2)                               |  RL1-D3: the outcome shown, not only announced, when the check stopped
+r7-settle-retries                        0 f  14 p    SURVIVED                                     |  "nothing is retried in place of the sweep"
+r8-first-showing-uncaught                2 f  12 p    caught: K4 (2)                               |  RL1-D6
+r9-refused-file-uncaught                 2 f  12 p    caught: K5 (2)                               |  RL1-D5
+r10-refused-file-alert-replaced          2 f  12 p    caught: K5 (2)                               |  RL1-D5: the refusal's own alert stays
+r11-unlist-keeps-alert                   2 f  12 p    caught: K7 (2)                               |  RL1-D4
+r12-check-says-checked                   0 f  14 p    SURVIVED                                     |  a stopped check never says "Checked again."
+a1-no-flushsync                          2 f   4 p    caught: A1 (2)                               |  RL1a-D1: the controls drawn enabled at once
+a2-one-frame-no-enable                   2 f   4 p    caught: A1 (2)                               |  RL1a-D1: the baseline's order
+a3-one-frame-with-flushsync              0 f   6 p    SURVIVED                                     |  the second frame only
+a4-no-from                               2 f   4 p    caught: A3 (2)                               |  RL1a-D2: measured from where the action was chosen
+a5-from-never-moves-lost-focus           6 f   0 p    caught: A1 (2), A2 (2), A3 (2)               |  focus lost on the body is restored
+a6-a-key-stops-the-move                  2 f   4 p    caught: A3 (2)                               |  RL1a-D3: a key, press or wheel during the action does not by itself stop the move
+a7-from-is-the-target-only               0 f   6 p    SURVIVED                                     |  `from` holds the element that had focus (the confirmation's button)
+
+23 caught, 7 survived, of 30 mutants; the unchanged control apart.

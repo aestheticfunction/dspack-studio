@@ -1,0 +1,16 @@
+== guard script: sha256 ea90991fc25d9a1273a7a22d3f4c83e2c03df34292a5e49b6bd2e14991218142; blob at the head 38e48edc24adf80f83ccb95efbdc78e4d1b1b11d, in the worktree 38e48edc24adf80f83ccb95efbdc78e4d1b1b11d
+== 1. the head's default artifact, as built (expect clean)
+check-default-artifact: 30 files clean of 138 markers
+   exit 0
+== 2. the same, with the new marker planted (expect a failure naming it)
+   planted in 306-9f4e5b9dbc23e6f8.js: check for unfinished restores
+check-default-artifact: the default build carries interface-block code:
+  out/_next/static/chunks/306-9f4e5b9dbc23e6f8.js contains check for unfinished restores
+   exit 1
+== 3. the head's experimental artifact given to the guard as if it were the default (expect a failure naming the new marker among others)
+check-default-artifact: the default build carries interface-block code:
+  out/_next/static/chunks/271.aaa96dff21c7bb79.js contains check for unfinished restores
+   exit 1
+== 4. the base's default artifact under the head's guard (expect clean: the default artifact is the same program)
+check-default-artifact: 30 files clean of 138 markers
+   exit 0

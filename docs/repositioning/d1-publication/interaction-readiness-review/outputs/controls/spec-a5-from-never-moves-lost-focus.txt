@@ -1,0 +1,182 @@
+
+Running 6 tests using 2 workers
+
+  ✘  2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.4s)
+  ✘  1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.6s)
+  ✘  4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.9s)
+  ✘  3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.0s)
+  ✘  5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.3s)
+  ✘  6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.3s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      797 |       }
+      798 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 799 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      800 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      801 |       expect(errors).toEqual([]);
+      802 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:799:62
+
+    Error Context: ../pw/results-a5-from-never-moves-lost-focus/composer-interaction-readi-2b513-n-Finish-restoring-10-of-10-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+        "Enter": Object {
+    -     "restore-finish-<id>": 25,
+    +     "BODY": 25,
+        },
+        "click": Object {
+    -     "restore-finish-<id>": 25,
+    +     "BODY": 25,
+        },
+      }
+
+      815 |       const result = { Enter: tally(out.Enter!, id), click: tally(out.click!, id) };
+      816 |       note({ p: "RL1a-A2", ref, v: versionOf(info), repeat: REPEAT, result });
+    > 817 |       expect(result).toEqual({ Enter: { "restore-finish-<id>": REPEAT }, click: { "restore-finish-<id>": REPEAT } });
+          |                      ^
+      818 |     });
+      819 |
+      820 |     test(`A3 ${ref} (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target`, async ({ page }, info) => {
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:817:22
+
+    Error Context: ../pw/results-a5-from-never-moves-lost-focus/composer-interaction-readi-97f27-restoring-after-every-press-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:none: focus on BODY, expected restore-finish-3fadd9ab-9766-4467-b3eb-2454c4edc9b4",
+    +   "refusal:key: focus on BODY, expected restore-finish-3fadd9ab-9766-4467-b3eb-2454c4edc9b4",
+    +   "exception:none: focus on BODY, expected restore-finish-3fadd9ab-9766-4467-b3eb-2454c4edc9b4",
+    +   "exception:key: focus on BODY, expected restore-finish-3fadd9ab-9766-4467-b3eb-2454c4edc9b4",
+    +   "remove:none: focus on BODY, expected import-project",
+    +   "remove:key: focus on BODY, expected import-project",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-a5-from-never-moves-lost-focus/composer-interaction-readi-ccff4-ng-focus-goes-to-the-target-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      797 |       }
+      798 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 799 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      800 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      801 |       expect(errors).toEqual([]);
+      802 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:799:62
+
+    Error Context: ../pw/results-a5-from-never-moves-lost-focus/composer-interaction-readi-6af4c-n-Finish-restoring-10-of-10-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+        "Enter": Object {
+    -     "restore-finish-<id>": 25,
+    +     "BODY": 25,
+        },
+        "click": Object {
+    -     "restore-finish-<id>": 25,
+    +     "BODY": 25,
+        },
+      }
+
+      815 |       const result = { Enter: tally(out.Enter!, id), click: tally(out.click!, id) };
+      816 |       note({ p: "RL1a-A2", ref, v: versionOf(info), repeat: REPEAT, result });
+    > 817 |       expect(result).toEqual({ Enter: { "restore-finish-<id>": REPEAT }, click: { "restore-finish-<id>": REPEAT } });
+          |                      ^
+      818 |     });
+      819 |
+      820 |     test(`A3 ${ref} (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target`, async ({ page }, info) => {
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:817:22
+
+    Error Context: ../pw/results-a5-from-never-moves-lost-focus/composer-interaction-readi-0ceda-restoring-after-every-press-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:none: focus on BODY, expected restore-finish-6184b798-0283-4714-91a6-70581b252d02",
+    +   "refusal:key: focus on BODY, expected restore-finish-6184b798-0283-4714-91a6-70581b252d02",
+    +   "exception:none: focus on BODY, expected restore-finish-6184b798-0283-4714-91a6-70581b252d02",
+    +   "exception:key: focus on BODY, expected restore-finish-6184b798-0283-4714-91a6-70581b252d02",
+    +   "remove:none: focus on BODY, expected import-project",
+    +   "remove:key: focus on BODY, expected import-project",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-a5-from-never-moves-lost-focus/composer-interaction-readi-a09b1-ng-focus-goes-to-the-target-composer-experimental/error-context.md
+
+  6 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 

@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -38,5 +38,5 @@
+ /** The sticky bar shown at the panel's foot, if any. */
+ function barOf(panel: HTMLElement): HTMLElement | null {
+-  for (const el of Array.from(panel.querySelectorAll<HTMLElement>(".cl-bar"))) if (shown(el) && sticky(el)) return el;
++  for (const el of Array.from(panel.querySelectorAll<HTMLElement>(".cl-bar"))) if (shown(el)) return el;
+   return null;
+ }

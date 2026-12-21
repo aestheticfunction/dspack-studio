@@ -1,0 +1,8 @@
+experimental/workspace/simulation-lifecycle.test.ts at 143e516835b447a8f51dbbca505132517b4c3a4c, alone, three times; 08:39:03 UTC
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+worktree: 0 changed or untracked files
