@@ -8,9 +8,11 @@
  *   - P1  The A4 review's own path at 390 and 360 px, by keyboard alone: "Always supplied" and its hint, before and after
  *         Space; no horizontal overflow; no axe finding.
  *   - P2  Every control reached by Tab, forwards and backwards, at 390, 360 and 768 px with `sheet-next` shown.
- *   - P3  An approval confirmation (`withdraw-confirm`) open in the Sample at 1440, 1024 and 390 px.
+ *   - P3  An approval confirmation (`withdraw-confirm`) open in the Sample at 1440, 1024, 390 and 360 px.
  *   - P4  Controls: at 1024 and 1440 px no bar is shown and the panel's scroll padding is left alone; the padding
  *         follows `sheet-next` as it appears, changes height and goes; `sheet-next`'s primary reached and used by keyboard.
+ *   - P5  (added at step 3, run at the baseline's artifact) With `withdraw-confirm` open, the panel scrolled by the wheel
+ *         until the confirmation is over the tabs, then Tab to the active tab, at 1440, 1024, 390 and 360 px.
  * RU-RL-1 (RL1-AC1 to AC5, AC7, AC8): a check for unfinished restores that rejects is said, never left busy.
  *   - K1  Check again while every Web Locks request rejects, by keyboard alone; again under the fault; again without it.
  *   - K2  Finish restoring returns a refusal, then its sweep rejects, by keyboard alone.
@@ -285,23 +287,28 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
     });
   }
 
-  for (const size of ["1440x900", "1024x768", "390x844"] as const) {
+  /** The Sample's inspector at `size`, its Publish tab, and `withdraw-confirm` open (focus on Keep it approved). */
+  async function withdrawConfirmOpen(page: Page, size: keyof typeof VIEWPORTS) {
+    await page.setViewportSize(VIEWPORTS[size]);
+    await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("composer.experimental.workspace.onboarding"))
+        localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } }));
+    });
+    await page.goto("/");
+    await openSample(page);
+    await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+    await showInspector(page);
+    await page.getByTestId("tab-publish").click();
+    await page.getByTestId("withdraw").click();
+    await expect(page.getByTestId("withdraw-confirm")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Keep it approved" })).toBeFocused();
+  }
+
+  for (const size of ["1440x900", "1024x768", "390x844", "360x800"] as const) {
     test(`P3 ${size} (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it`, async ({ page }, info) => {
       test.setTimeout(240_000);
-      await page.setViewportSize(VIEWPORTS[size]);
-      await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
-      await page.addInitScript(() => {
-        if (!localStorage.getItem("composer.experimental.workspace.onboarding"))
-          localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } }));
-      });
-      await page.goto("/");
-      await openSample(page);
-      await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
-      await showInspector(page);
-      await page.getByTestId("tab-publish").click();
-      await page.getByTestId("withdraw").click();
-      await expect(page.getByTestId("withdraw-confirm")).toBeVisible();
-      await expect(page.getByRole("button", { name: "Keep it approved" })).toBeFocused();
+      await withdrawConfirmOpen(page, size);
       const opened = (await measure(page))!;
       expect(opened.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
       // Backwards from the confirmation to the panel's top, then forwards through every control to the confirmation.
@@ -311,6 +318,45 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+    });
+  }
+
+  for (const size of ["1440x900", "1024x768", "390x844", "360x800"] as const) {
+    test(`P5 ${size} (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it`, async ({ page }, info) => {
+      test.setTimeout(240_000);
+      await withdrawConfirmOpen(page, size);
+      // From the control before the active tab (in the panel's header, or before the panel), by keyboard.
+      await page.getByTestId("tab-publish").focus();
+      await page.keyboard.press("Shift+Tab");
+      await frames(page);
+      // The designer scrolls the panel with the wheel, 20 px at a time, until the confirmation, which stands in the panel's
+      // flow, is first drawn over the tabs (the tabs themselves move up until they stick).
+      const panel = page.getByTestId("inspector");
+      const geometry = () =>
+        panel.evaluate((p) => {
+          const bar = p.querySelector<HTMLElement>('[data-testid="withdraw-confirm"]')!.getBoundingClientRect();
+          const tabs = [...p.querySelectorAll<HTMLElement>(".cl-tabs")].find((t) => getComputedStyle(t).position === "sticky" && t.getClientRects().length > 0)!.getBoundingClientRect();
+          const r = p.getBoundingClientRect();
+          return { over: bar.top < tabs.bottom - 0.5 && bar.bottom > tabs.top + 0.5, scrollTop: p.scrollTop, x: r.left + r.width / 2, y: (r.top + r.bottom) / 2 };
+        });
+      let g = await geometry();
+      await page.mouse.move(g.x, g.y);
+      let steps = 0;
+      while (!g.over && steps < 60) {
+        const was = g.scrollTop;
+        await page.mouse.wheel(0, 20);
+        await expect.poll(async () => (g = await geometry()).scrollTop, { message: "the panel scrolls" }).toBeGreaterThan(was);
+        steps += 1;
+      }
+      expect(g.over, "the confirmation is drawn over the tabs before the tab is reached").toBe(true);
+      await frames(page);
+      await page.keyboard.press("Tab");
+      await expect(page.getByTestId("tab-publish")).toBeFocused();
+      await frames(page);
+      const reached = (await measure(page))!;
+      note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+      expect(faults(reached, true)).toEqual([]);
     });
   }
 
