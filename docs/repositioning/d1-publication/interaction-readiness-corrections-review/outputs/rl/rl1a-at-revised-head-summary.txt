@@ -1,0 +1,13 @@
+RU-RL-1a: repeated presses at the revised head a520dda (the original probe's part A1, N=100)
+============================================================================================
+
+
+A1, Finish restoring after a returned refusal: where focus is 300 ms after it settles
+    frames on a zero timer         Enter  {'restore-finish-<id>': 100}
+    frames on a zero timer         click  {'restore-finish-<id>': 100}
+    frames on the next microtask   Enter  {'restore-finish-<id>': 100}
+    frames on the next microtask   click  {'restore-finish-<id>': 100}
+    ordinary                       Enter  {'restore-finish-<id>': 400}
+    ordinary                       click  {'restore-finish-<id>': 400}
+    processor throttled 4x         Enter  {'restore-finish-<id>': 100}
+    processor throttled 4x         click  {'restore-finish-<id>': 100}

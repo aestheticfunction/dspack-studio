@@ -1,0 +1,3 @@
+CI run 50829525288 (head a520dda), the experimental browser step: the V5 drawing budget's own line, from the job log
+(limits in e2e/composer-v5-drawing.spec.ts, unchanged: strip 1.35, overview 2.1)
+2026-12-21T15:37:46.6742143Z V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":48.199999999953434,"overview":286.6500000001397},"20":{"strip":51.75,"overview":466.79999999993015}},"ratio":{"strip":1.073651452283195,"overview":1.6284667713228769}}

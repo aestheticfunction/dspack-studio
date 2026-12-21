@@ -1,0 +1,106 @@
+== start: read 2026-12-21T17:22:22Z (the first read of this review; taken by hand before pr-state.sh was copied here, so only these values were kept)
+state open | draft true | merged false | head claude/brave-ramanujan-9dup9k a520dda3ef6d36356957ceef598244bb2eb64807 | base main 697aa664cd1762df12b2ef3d895adcc45e20c90e | commits 20 | changed files 653 | mergeable_state clean | updated 2026-12-21T16:00:44Z | review comments 0 | comments 1
+== second read (script): read 2026-12-21T17:26:29Z
+state open | draft true | merged false | head claude/brave-ramanujan-9dup9k a520dda3ef6d36356957ceef598244bb2eb64807 | base main 697aa664cd1762df12b2ef3d895adcc45e20c90e | commits 20 | changed files 653 | +58854 -18 | mergeable_state clean | updated 2026-12-21T16:00:44Z | review comments 0 | comments 1
+branch head on the remote: a520dda3ef6d36356957ceef598244bb2eb64807
+main on the remote: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+reviews on the pull request: 0; issue comments: 1
+commits, oldest first:
+   e843901 2026-12-20T20:39:36Z docs(recovery-ux): preserve the independent acceptance review 66092bd, unedited
+   19bd31c 2026-12-20T20:49:22Z docs(recovery-ux): closure readings before main CI completes
+   91315e9 2026-12-20T21:31:56Z docs(recovery-ux): accepted, merged (697aa66) and closed
+   1620e73 2026-12-20T23:59:54Z docs(interaction-readiness): authorization, baseline, reconciliation and plan, before any code
+   e593fc7 2026-12-21T00:43:06Z test(interaction-readiness): failing-first tests for I4, RU-RL-1 and RU-RL-1a at unchanged code
+   98f93b6 2026-12-21T00:44:19Z test(interaction-readiness): S1's word check reads whole words
+   4e2f61b 2026-12-21T00:51:18Z test(interaction-readiness): K7, Remove from the list with a failing sweep; baseline repeated presses
+   eacad89 2026-12-21T01:04:17Z test(interaction-readiness): two test-design corrections found when the corrections first ran
+   e7d8ec5 2026-12-21T01:04:26Z fix(interaction-readiness): I4, RU-RL-1 and RU-RL-1a corrections
+   6aa8698 2026-12-21T02:01:27Z test(interaction-readiness): P3 also faults a confirmation drawn over the tabs while focus is in it
+   d13dad2 2026-12-21T02:01:27Z fix(interaction-readiness): I4's scroll padding constant while a bar is shown; a confirmation kept off the tabs
+   150807a 2026-12-21T02:19:28Z test(interaction-readiness): P3 at 360 px; P5, a tab reached after the wheel lifts the confirmation over it
+   f978555 2026-12-21T03:03:28Z docs(interaction-readiness): results so far; passing, controls, isolation and step-3 evidence
+   143e516 2026-12-21T03:54:13Z docs(interaction-readiness): regression, production at the end, evidence manifest
+   a27bce7 2026-12-21T11:52:49Z docs(interaction-readiness): preserve the independent review of PR #199, unedited
+   3712758 2026-12-21T11:58:43Z docs(interaction-readiness): targeted revisions directed; F-1 reconciled, TR-1 and TR-2 criteria before code
+   411908d 2026-12-21T12:02:52Z test(interaction-readiness): TR-1 failing first: P6 and P7, multi-line fields against the sticky bar
+   9aca42d 2026-12-21T12:07:43Z fix(interaction-readiness): TR-1: a field left under a bar at the foot is scrolled clear, with its guidance
+   0a74521 2026-12-21T12:53:37Z docs(interaction-readiness): TR-2: the record corrected by addition
+   a520dda 2026-12-21T15:04:45Z docs(interaction-readiness): targeted revisions recorded; section 23 and the evidence
+== during the review: read 2026-12-21T18:42:52Z
+state open | draft true | merged false | head claude/brave-ramanujan-9dup9k a520dda3ef6d36356957ceef598244bb2eb64807 | base main 697aa664cd1762df12b2ef3d895adcc45e20c90e | commits 20 | changed files 653 | +58854 -18 | mergeable_state clean | updated 2026-12-21T16:00:44Z | review comments 0 | comments 1
+branch head on the remote: a520dda3ef6d36356957ceef598244bb2eb64807
+main on the remote: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+reviews on the pull request: 0; issue comments: 1
+commits, oldest first:
+   e843901 2026-12-20T20:39:36Z docs(recovery-ux): preserve the independent acceptance review 66092bd, unedited
+   19bd31c 2026-12-20T20:49:22Z docs(recovery-ux): closure readings before main CI completes
+   91315e9 2026-12-20T21:31:56Z docs(recovery-ux): accepted, merged (697aa66) and closed
+   1620e73 2026-12-20T23:59:54Z docs(interaction-readiness): authorization, baseline, reconciliation and plan, before any code
+   e593fc7 2026-12-21T00:43:06Z test(interaction-readiness): failing-first tests for I4, RU-RL-1 and RU-RL-1a at unchanged code
+   98f93b6 2026-12-21T00:44:19Z test(interaction-readiness): S1's word check reads whole words
+   4e2f61b 2026-12-21T00:51:18Z test(interaction-readiness): K7, Remove from the list with a failing sweep; baseline repeated presses
+   eacad89 2026-12-21T01:04:17Z test(interaction-readiness): two test-design corrections found when the corrections first ran
+   e7d8ec5 2026-12-21T01:04:26Z fix(interaction-readiness): I4, RU-RL-1 and RU-RL-1a corrections
+   6aa8698 2026-12-21T02:01:27Z test(interaction-readiness): P3 also faults a confirmation drawn over the tabs while focus is in it
+   d13dad2 2026-12-21T02:01:27Z fix(interaction-readiness): I4's scroll padding constant while a bar is shown; a confirmation kept off the tabs
+   150807a 2026-12-21T02:19:28Z test(interaction-readiness): P3 at 360 px; P5, a tab reached after the wheel lifts the confirmation over it
+   f978555 2026-12-21T03:03:28Z docs(interaction-readiness): results so far; passing, controls, isolation and step-3 evidence
+   143e516 2026-12-21T03:54:13Z docs(interaction-readiness): regression, production at the end, evidence manifest
+   a27bce7 2026-12-21T11:52:49Z docs(interaction-readiness): preserve the independent review of PR #199, unedited
+   3712758 2026-12-21T11:58:43Z docs(interaction-readiness): targeted revisions directed; F-1 reconciled, TR-1 and TR-2 criteria before code
+   411908d 2026-12-21T12:02:52Z test(interaction-readiness): TR-1 failing first: P6 and P7, multi-line fields against the sticky bar
+   9aca42d 2026-12-21T12:07:43Z fix(interaction-readiness): TR-1: a field left under a bar at the foot is scrolled clear, with its guidance
+   0a74521 2026-12-21T12:53:37Z docs(interaction-readiness): TR-2: the record corrected by addition
+   a520dda 2026-12-21T15:04:45Z docs(interaction-readiness): targeted revisions recorded; section 23 and the evidence
+== end of the review, before publication: read 2026-12-21T21:43:13Z
+state open | draft true | merged false | head claude/brave-ramanujan-9dup9k a520dda3ef6d36356957ceef598244bb2eb64807 | base main 697aa664cd1762df12b2ef3d895adcc45e20c90e | commits 20 | changed files 653 | +58854 -18 | mergeable_state clean | updated 2026-12-21T16:00:44Z | review comments 0 | comments 1
+branch head on the remote: a520dda3ef6d36356957ceef598244bb2eb64807
+main on the remote: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+reviews on the pull request: 0; issue comments: 1
+commits, oldest first:
+   e843901 2026-12-20T20:39:36Z docs(recovery-ux): preserve the independent acceptance review 66092bd, unedited
+   19bd31c 2026-12-20T20:49:22Z docs(recovery-ux): closure readings before main CI completes
+   91315e9 2026-12-20T21:31:56Z docs(recovery-ux): accepted, merged (697aa66) and closed
+   1620e73 2026-12-20T23:59:54Z docs(interaction-readiness): authorization, baseline, reconciliation and plan, before any code
+   e593fc7 2026-12-21T00:43:06Z test(interaction-readiness): failing-first tests for I4, RU-RL-1 and RU-RL-1a at unchanged code
+   98f93b6 2026-12-21T00:44:19Z test(interaction-readiness): S1's word check reads whole words
+   4e2f61b 2026-12-21T00:51:18Z test(interaction-readiness): K7, Remove from the list with a failing sweep; baseline repeated presses
+   eacad89 2026-12-21T01:04:17Z test(interaction-readiness): two test-design corrections found when the corrections first ran
+   e7d8ec5 2026-12-21T01:04:26Z fix(interaction-readiness): I4, RU-RL-1 and RU-RL-1a corrections
+   6aa8698 2026-12-21T02:01:27Z test(interaction-readiness): P3 also faults a confirmation drawn over the tabs while focus is in it
+   d13dad2 2026-12-21T02:01:27Z fix(interaction-readiness): I4's scroll padding constant while a bar is shown; a confirmation kept off the tabs
+   150807a 2026-12-21T02:19:28Z test(interaction-readiness): P3 at 360 px; P5, a tab reached after the wheel lifts the confirmation over it
+   f978555 2026-12-21T03:03:28Z docs(interaction-readiness): results so far; passing, controls, isolation and step-3 evidence
+   143e516 2026-12-21T03:54:13Z docs(interaction-readiness): regression, production at the end, evidence manifest
+   a27bce7 2026-12-21T11:52:49Z docs(interaction-readiness): preserve the independent review of PR #199, unedited
+   3712758 2026-12-21T11:58:43Z docs(interaction-readiness): targeted revisions directed; F-1 reconciled, TR-1 and TR-2 criteria before code
+   411908d 2026-12-21T12:02:52Z test(interaction-readiness): TR-1 failing first: P6 and P7, multi-line fields against the sticky bar
+   9aca42d 2026-12-21T12:07:43Z fix(interaction-readiness): TR-1: a field left under a bar at the foot is scrolled clear, with its guidance
+   0a74521 2026-12-21T12:53:37Z docs(interaction-readiness): TR-2: the record corrected by addition
+   a520dda 2026-12-21T15:04:45Z docs(interaction-readiness): targeted revisions recorded; section 23 and the evidence
+== before publication: read 2026-12-21T21:46:55Z
+state open | draft true | merged false | head claude/brave-ramanujan-9dup9k a520dda3ef6d36356957ceef598244bb2eb64807 | base main 697aa664cd1762df12b2ef3d895adcc45e20c90e | commits 20 | changed files 653 | +58854 -18 | mergeable_state clean | updated 2026-12-21T16:00:44Z | review comments 0 | comments 1
+branch head on the remote: a520dda3ef6d36356957ceef598244bb2eb64807
+main on the remote: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+reviews on the pull request: 0; issue comments: 1
+commits, oldest first:
+   e843901 2026-12-20T20:39:36Z docs(recovery-ux): preserve the independent acceptance review 66092bd, unedited
+   19bd31c 2026-12-20T20:49:22Z docs(recovery-ux): closure readings before main CI completes
+   91315e9 2026-12-20T21:31:56Z docs(recovery-ux): accepted, merged (697aa66) and closed
+   1620e73 2026-12-20T23:59:54Z docs(interaction-readiness): authorization, baseline, reconciliation and plan, before any code
+   e593fc7 2026-12-21T00:43:06Z test(interaction-readiness): failing-first tests for I4, RU-RL-1 and RU-RL-1a at unchanged code
+   98f93b6 2026-12-21T00:44:19Z test(interaction-readiness): S1's word check reads whole words
+   4e2f61b 2026-12-21T00:51:18Z test(interaction-readiness): K7, Remove from the list with a failing sweep; baseline repeated presses
+   eacad89 2026-12-21T01:04:17Z test(interaction-readiness): two test-design corrections found when the corrections first ran
+   e7d8ec5 2026-12-21T01:04:26Z fix(interaction-readiness): I4, RU-RL-1 and RU-RL-1a corrections
+   6aa8698 2026-12-21T02:01:27Z test(interaction-readiness): P3 also faults a confirmation drawn over the tabs while focus is in it
+   d13dad2 2026-12-21T02:01:27Z fix(interaction-readiness): I4's scroll padding constant while a bar is shown; a confirmation kept off the tabs
+   150807a 2026-12-21T02:19:28Z test(interaction-readiness): P3 at 360 px; P5, a tab reached after the wheel lifts the confirmation over it
+   f978555 2026-12-21T03:03:28Z docs(interaction-readiness): results so far; passing, controls, isolation and step-3 evidence
+   143e516 2026-12-21T03:54:13Z docs(interaction-readiness): regression, production at the end, evidence manifest
+   a27bce7 2026-12-21T11:52:49Z docs(interaction-readiness): preserve the independent review of PR #199, unedited
+   3712758 2026-12-21T11:58:43Z docs(interaction-readiness): targeted revisions directed; F-1 reconciled, TR-1 and TR-2 criteria before code
+   411908d 2026-12-21T12:02:52Z test(interaction-readiness): TR-1 failing first: P6 and P7, multi-line fields against the sticky bar
+   9aca42d 2026-12-21T12:07:43Z fix(interaction-readiness): TR-1: a field left under a bar at the foot is scrolled clear, with its guidance
+   0a74521 2026-12-21T12:53:37Z docs(interaction-readiness): TR-2: the record corrected by addition
+   a520dda 2026-12-21T15:04:45Z docs(interaction-readiness): targeted revisions recorded; section 23 and the evidence

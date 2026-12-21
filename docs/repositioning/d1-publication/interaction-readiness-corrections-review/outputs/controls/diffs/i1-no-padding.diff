@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -88,5 +88,5 @@
+       if (bar) sizes.observe(bar, { box: "border-box" });
+     }
+-    const value = bar ? `${Math.ceil(bar.getBoundingClientRect().height) + GAP}px` : "";
++    const value = "";
+     if (panel.style.scrollPaddingBottom !== value) panel.style.scrollPaddingBottom = value;
+   };

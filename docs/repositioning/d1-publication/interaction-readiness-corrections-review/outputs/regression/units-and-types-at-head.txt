@@ -1,0 +1,93 @@
+at a520dda3ef6d36356957ceef598244bb2eb64807; 21:34:05 UTC
+== pnpm --filter @dspack-studio/contracts build:catalogs
+A2UI 1.0 (shadcn-v3 production contract): 27 components, 3 casualty examples
+contracts build clean
+== pnpm test
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+apps/authority test:    ✓ a person's settlement needs the adapter's evidence > failed, with the fence's proof of no effect: the lock is released and a fresh attempt is accepted  1659ms
+packages/block-bench test:    ✓ refinements on each arm's own fresh result > production and capped arms refine over the full prior surface; a refinement with no passing fresh result is skipped, not failed  341ms
+packages/block-bench test:    ✓ add and remove refinements are checked for the operation they ask for (live/operation.ts) > checks only add and remove refinements that passed: a content or structural change, and a failed refinement, carry
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:    ✓ a run directory stays whole across resumes > re-running a failed fresh cell re-runs the refinements skipped for want of it, and keeps what the failed attempt spent  2479ms
+packages/block-bench test:  Test Files  20 passed (20)
+packages/block-bench test:       Tests  305 passed (305)
+apps/authority test:    ✓ the directory only routes: a delayed, failed or inconsistent locator delays, never grants > a credential whose locator has not been written cannot be used until it is; its revocation needs no locator at all  1308
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:    ✓ consequential actions, synthetic outcomes only > a failed outcome: you can try again, on a new screen with a new key  423ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > failed, pending and unknown outcomes: failed allows a new confirmation; pending and unknown wait; each reads as such  1273ms
+apps/composer test:    ✓ the first run in the sample world > a failed reservation is tried again on a new confirmation, for the same reservation: its ordinal stays 1  391ms
+apps/composer test:    ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  419ms
+apps/composer test:  ✓ experimental/portability/interaction-readiness.test.ts (16 tests) 847ms
+apps/composer test:  Test Files  120 passed (120)
+apps/composer test:       Tests  2415 passed (2415)
+exit of pnpm test: 0
+== pnpm -r typecheck
+packages/a2ui-versions typecheck: Done
+packages/a2ui-ingest typecheck$ tsc -p tsconfig.json
+packages/agui-bridge typecheck$ tsc -p tsconfig.json
+packages/contracts typecheck$ tsc -p tsconfig.json
+packages/composer-core typecheck$ tsc -p tsconfig.json
+packages/contracts typecheck: Done
+packages/agui-bridge typecheck: Done
+packages/a2ui-ingest typecheck: Done
+packages/composer-core typecheck: Done
+apps/authority typecheck$ node scripts/prepare-gates.mjs && tsc -p tsconfig.json
+packages/block-bench typecheck$ tsc -p tsconfig.json
+packages/astryx-renderers typecheck$ tsc -p tsconfig.json
+packages/replay typecheck$ tsc -p tsconfig.json
+apps/authority typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+packages/replay typecheck: Done
+packages/shadcn-renderers typecheck$ tsc -p tsconfig.json
+packages/astryx-renderers typecheck: Done
+packages/wireframe-renderers typecheck$ tsc -p tsconfig.json
+packages/wireframe-renderers typecheck: Done
+packages/worker-runtime typecheck$ node scripts/prepare-gates.mjs && tsc -p tsconfig.json
+packages/shadcn-renderers typecheck: Done
+packages/worker-runtime typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+packages/block-bench typecheck: Done
+apps/authority typecheck: Done
+packages/worker-runtime typecheck: Done
+packages/scenarios typecheck$ tsc -p tsconfig.json
+apps/composer-runner typecheck$ node ../authority/scripts/prepare-gates.mjs && tsc -p tsconfig.json
+packages/shadcn-form-renderers typecheck$ tsc -p tsconfig.json
+apps/composer-runner typecheck: prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+packages/scenarios typecheck: Done
+packages/shadcn-form-renderers typecheck: Done
+apps/composer-runner typecheck: Done
+apps/agent typecheck$ tsc -p tsconfig.json
+apps/composer typecheck$ node scripts/demo-assets.mjs && tsc -p tsconfig.json
+apps/web typecheck$ tsc -p tsconfig.json
+apps/composer typecheck: [composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+apps/composer typecheck: [composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+apps/web typecheck: Done
+apps/agent typecheck: Done
+apps/composer typecheck: Done
+exit of typecheck: 0
+worktree: 0 changed or untracked files; 21:38:33 UTC

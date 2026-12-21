@@ -1,0 +1,74 @@
+This review's probe (zz-review-tr.spec.ts) at the revised head a520dda
+======================================================================
+
+F1: one Tab into each multi-line field from every whole-pixel panel position at which the control before it can be
+    tapped and the field's foot is within 10 px above the bar's top, or below it. gap = the bar's top less the field's
+    foot after the Tab (negative: the field's foot is under the bar).
+  320x568   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: positions 127 (481 to 607 px); moved by the correction 127; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 30.42 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+      state-description-input: positions 150 (2193 to 2342 px); moved by the correction 140; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 0.05 px; gap under 8 px at 8 positions; guidance not wholly shown at 0
+         gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 2333: 0.05 -> 0.05; 0; None; 2334: 1.05 -> 1.05; 0; None; 2335: 2.05 -> 2.05; 0; None; 2336: 3.05 -> 3.05; 0; None; 2337: 4.05 -> 4.05; 0; None; 2338: 5.05 -> 5.05; 0; None; 2339: 6.05 -> 6.05; 0; None; 2340: 7.05 -> 7.05; 0; None
+  360x800   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: positions 126 (227 to 352 px); moved by the correction 126; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 30.05 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+      state-description-input: positions 151 (1905 to 2055 px); moved by the correction 140; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap -0.33 px; gap under 8 px at 9 positions; guidance not wholly shown at 0
+         gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 2045: -0.33 -> -0.33; 0; None; 2046: 0.67 -> 0.67; 0; None; 2047: 1.67 -> 1.67; 0; None; 2048: 2.67 -> 2.67; 0; None; 2049: 3.67 -> 3.67; 0; None; 2050: 4.67 -> 4.67; 0; None; 2051: 5.67 -> 5.67; 0; None; 2052: 6.67 -> 6.67; 0; None; 2053: 7.67 -> 7.67; 0; None
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: positions 126 (182 to 307 px); moved by the correction 126; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 30.05 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+      state-description-input: positions 151 (1818 to 1968 px); moved by the correction 140; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap -0.33 px; gap under 8 px at 9 positions; guidance not wholly shown at 0
+         gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 1958: -0.33 -> -0.33; 0; None; 1959: 0.67 -> 0.67; 0; None; 1960: 1.67 -> 1.67; 0; None; 1961: 2.67 -> 2.67; 0; None; 1962: 3.67 -> 3.67; 0; None; 1963: 4.67 -> 4.67; 0; None; 1964: 5.67 -> 5.67; 0; None; 1965: 6.67 -> 6.67; 0; None; 1966: 7.67 -> 7.67; 0; None
+  768x1024  A2UI 0.9.1 and 1.0, identical:
+      edit-summary: positions 116 (0 to 115 px); moved by the correction 116; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 30.48 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+      state-description-input: positions 150 (1407 to 1556 px); moved by the correction 140; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 0.3 px; gap under 8 px at 8 positions; guidance not wholly shown at 0
+         gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 1547: 0.3 -> 0.3; 0; None; 1548: 1.3 -> 1.3; 0; None; 1549: 2.3 -> 2.3; 0; None; 1550: 3.3 -> 3.3; 0; None; 1551: 4.3 -> 4.3; 0; None; 1552: 5.3 -> 5.3; 0; None; 1553: 6.3 -> 6.3; 0; None; 1554: 7.3 -> 7.3; 0; None
+  800x360   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: positions 127 (374 to 500 px); moved by the correction 126; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap -0.33 px; gap under 8 px at 1 positions; guidance not wholly shown at 1
+         gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 490: -0.33 -> -0.33; 0; 0
+         GUIDANCE NOT SHOWN (position: gap; fraction shown; fits between the tabs and the bar): 490: -0.33 px; 0; True
+      state-description-input: positions 92 (1792 to 1883 px); moved by the correction 92; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 8.48 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+  844x390   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: positions 127 (328 to 454 px); moved by the correction 126; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap -0.03 px; gap under 8 px at 1 positions; guidance not wholly shown at 1
+         gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 444: -0.03 -> -0.03; 0; 0
+         GUIDANCE NOT SHOWN (position: gap; fraction shown; fits between the tabs and the bar): 444: -0.03 px; 0; True
+      state-description-input: positions 118 (1703 to 1820 px); moved by the correction 118; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 8.78 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+
+F2: the same at a device pixel ratio of 3, positions a third of a pixel apart asked for, only where the field's foot is
+    within 2 px of the bar's top. (position: gap before -> after; moved; guidance shown)
+  360x800   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: 4 positions: 341: -1.95 -> 30.05; 32; 1; 342: -0.95 -> 30.05; 31; 1; 343: 0.05 -> 30.05; 30; 1; 344: 1.05 -> 30.05; 29; 1
+      state-description-input: 4 positions: 2044: -1.33 -> 8.67; 10; None; 2045: -0.33 -> -0.33; 0; None; 2046: 0.67 -> 0.67; 0; None; 2047: 1.67 -> 1.67; 0; None
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: 4 positions: 296: -1.95 -> 30.05; 32; 1; 297: -0.95 -> 30.05; 31; 1; 298: 0.05 -> 30.05; 30; 1; 299: 1.05 -> 30.05; 29; 1
+      state-description-input: 4 positions: 1957: -1.33 -> 8.67; 10; None; 1958: -0.33 -> -0.33; 0; None; 1959: 0.67 -> 0.67; 0; None; 1960: 1.67 -> 1.67; 0; None
+  844x390   A2UI 0.9.1 and 1.0, identical:
+      edit-summary: 4 positions: 443: -1.03 -> 30.97; 32; 1; 444: -0.03 -> -0.03; 0; 0; 445: 0.97 -> 30.97; 30; 1; 446: 1.97 -> 30.97; 29; 1
+      state-description-input: 0 positions: 
+
+X1: state-description-input at 390x844 (device pixel ratio 2), where the browser leaves it less than 8 px above the bar
+            A2UI 0.9.1 and 1.0, identical:
+      positions 151; left less than 8 px above the bar and clear by this review's measure: 9: 1958: -0.33, 1959: 0.67, 1960: 1.67, 1961: 2.67, 1962: 3.67, 1963: 4.67, 1964: 5.67, 1965: 6.67, 1966: 7.67
+      not focused: outline none 3px rgb(231, 223, 210) offset 0px; bottom border 1px solid rgb(43, 43, 36); box-shadow none
+      from 1958: field 703.33..775.33, bar from 775, gap -0.33 px, moved 0; focused: outline solid 2px rgb(151, 176, 99) offset 2px; bottom border 1px solid rgb(126, 150, 82); :focus-visible True
+         so the outline's lower side is drawn from 777.33 to 779.33 px: wholly under the bar
+      from 1959: field 702.33..774.33, bar from 775, gap 0.67 px, moved 0; focused: outline solid 2px rgb(151, 176, 99) offset 2px; bottom border 1px solid rgb(126, 150, 82); :focus-visible True
+         so the outline's lower side is drawn from 776.33 to 778.33 px: wholly under the bar
+      from 1960: field 701.33..773.33, bar from 775, gap 1.67 px, moved 0; focused: outline solid 2px rgb(151, 176, 99) offset 2px; bottom border 1px solid rgb(126, 150, 82); :focus-visible True
+         so the outline's lower side is drawn from 775.33 to 777.33 px: wholly under the bar
+
+J1 (IR-RL-8): the Examples tab's JSON field, reached by Tab from the control before it at every twentieth panel position at
+    which that control can be tapped; then Control+End
+  360x800   A2UI 0.9.1 and 1.0, identical:
+      field 172.75 px; room between the tabs and sheet-next 542 px (534 less the 8 px); described by None; before it: SUMMARY:Edit the data as JSON
+      positions 18; reached 18: clear 18, under the bar 0, under the tabs 0; least shown 1; after Control+End: last line shown 18, under the tabs 0, under the bar 0
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      field 172.75 px; room between the tabs and sheet-next 566 px (558 less the 8 px); described by None; before it: SUMMARY:Edit the data as JSON
+      positions 18; reached 18: clear 18, under the bar 0, under the tabs 0; least shown 1; after Control+End: last line shown 18, under the tabs 0, under the bar 0
+  768x1024  A2UI 0.9.1 and 1.0, identical:
+      field 172.75 px; room between the tabs and sheet-next 566 px (558 less the 8 px); described by None; before it: SUMMARY:Edit the data as JSON
+      positions 18; reached 18: clear 18, under the bar 0, under the tabs 0; least shown 1; after Control+End: last line shown 18, under the tabs 0, under the bar 0
+  800x360   A2UI 0.9.1 and 1.0, identical:
+      field 172.75 px; room between the tabs and sheet-next 181.19 px (173.19 less the 8 px); described by None; before it: SUMMARY:Edit the data as JSON
+      positions 7; reached 7: clear 7, under the bar 0, under the tabs 0; least shown 1; after Control+End: last line shown 7, under the tabs 0, under the bar 0
+  844x390   A2UI 0.9.1 and 1.0, identical:
+      field 172.75 px; room between the tabs and sheet-next 205.8 px (197.8 less the 8 px); described by None; before it: SUMMARY:Edit the data as JSON
+      positions 8; reached 8: clear 8, under the bar 0, under the tabs 0; least shown 1; after Control+End: last line shown 8, under the tabs 0, under the bar 0
+

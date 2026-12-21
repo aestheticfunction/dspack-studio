@@ -1,0 +1,9 @@
+19:01:38 UTC: 1 candidate spec
+19:31:29 UTC: 2 mutants
+20:29:48 UTC: 3 RU-RL-1a, part A1
+20:32:18 UTC:   exit 0;  70 skipped; 4 passed (2.5m);
+20:32:18 UTC: 4 V5 budget
+20:42:48 UTC: 5 pointer probe alone
+20:49:32 UTC: 6 complete experimental suite
+21:34:05 UTC: 7 units and types
+21:38:33 UTC: all done

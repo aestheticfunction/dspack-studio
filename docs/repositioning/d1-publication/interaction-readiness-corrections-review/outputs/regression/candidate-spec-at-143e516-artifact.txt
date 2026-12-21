@@ -1,0 +1,475 @@
+
+Running 86 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.6s)
+  ✓   2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.6s)
+  ✓   3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.2s)
+  ✓   4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.3s)
+  ✓   6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (3.0s)
+  ✓   7 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (3.0s)
+  ✓   5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.6s)
+  ✓   8 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.1s)
+  ✓  10 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.0s)
+  ✓  11 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.1s)
+  ✓   9 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (16.7s)
+  ✓  12 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.8s)
+  ✓  13 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.7s)
+  ✓  14 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (7.9s)
+  ✓  15 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.0s)
+  ✓  16 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:385:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (3.9s)
+  ✘  17 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.7s)
+  ✘  18 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (8.4s)
+  ✘  19 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (8.3s)
+  ✘  20 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.5s)
+  ✘  21 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.8s)
+  ✘  22 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (19.5s)
+  ✓  24 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (3.5s)
+  ✘  23 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (19.6s)
+  ✓  25 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:698:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (2.9s)
+  ✓  26 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:718:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (3.4s)
+  ✓  27 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:737:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (4.2s)
+  ✓  28 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:762:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.3s)
+  ✓  29 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:778:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 astryx (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (2.9s)
+  ✓  30 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:810:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (4.0s)
+  ✓  31 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (4.0s)
+  ✓  32 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:698:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (2.8s)
+  ✓  33 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:718:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (3.0s)
+  ✓  34 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:737:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (4.5s)
+  ✓  35 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:762:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.4s)
+  ✓  36 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:778:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 shadcn (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (3.4s)
+  ✓  37 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:810:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (4.2s)
+  ✓  38 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:878:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.1s)
+  ✓  39 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:909:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.1s)
+  ✓  41 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:878:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.1s)
+  ✓  42 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:909:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.4s)
+  ✓  40 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:925:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.4s)
+  ✓  44 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (3.7s)
+  ✓  45 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.3s)
+  ✓  43 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:925:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.9s)
+  ✓  46 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.2s)
+  ✓  48 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.5s)
+  ✓  49 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.8s)
+  ✓  47 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.1s)
+  ✓  50 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (3.1s)
+  ✓  51 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.9s)
+  ✓  52 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.8s)
+  ✓  53 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.1s)
+  ✓  54 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.1s)
+  ✓  55 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.9s)
+  ✓  56 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.5s)
+  ✓  57 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.3s)
+  ✓  58 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.1s)
+  ✓  59 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:385:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (3.7s)
+  ✘  60 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.2s)
+  ✘  61 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.4s)
+  ✘  63 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.1s)
+  ✘  62 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (8.0s)
+  ✘  64 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.5s)
+  ✘  65 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (19.1s)
+  ✓  67 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (3.6s)
+  ✓  68 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:698:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (2.2s)
+  ✘  66 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (18.7s)
+  ✓  69 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:718:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (2.9s)
+  ✓  71 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.1s)
+  ✓  72 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:778:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 astryx (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (2.7s)
+  ✓  70 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:737:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (4.3s)
+  ✓  73 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:810:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (3.9s)
+  ✓  74 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:657:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (4.0s)
+  ✓  75 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:698:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (2.7s)
+  ✓  76 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:718:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (3.0s)
+  ✓  78 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.3s)
+  ✓  77 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:737:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (4.6s)
+  ✓  79 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:778:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 shadcn (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (3.0s)
+  ✓  80 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:810:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (3.9s)
+  ✓  81 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:878:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (4.5s)
+  ✓  82 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:909:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (11.3s)
+  ✓  84 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:878:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.2s)
+  ✓  85 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:909:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.3s)
+  ✓  83 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:925:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.4s)
+  ✓  86 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:925:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.9s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "from 300 px: edit-summary [691..774]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "from 320 px: edit-summary [671..754]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 731..800",
+    +   "from 340 px: edit-summary [651..734]: overlaps the bar at 731..800",
+    +   "from 2000 px: state-description-input [692..764]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 731..800",
+    +   "from 2020 px: state-description-input [684..756]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 731..800",
+    +   "from 2040 px: state-description-input [664..736]: overlaps the bar at 731..800",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-2e2aa-ummary-s-hint-ends-above-it-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "from 240 px: edit-summary [736..819]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "from 260 px: edit-summary [730..813]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "from 280 px: edit-summary [710..793]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "from 1920 px: state-description-input [736..808]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "from 1940 px: state-description-input [721..793]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-cb4c7-ummary-s-hint-ends-above-it-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "from 60 px: edit-summary [917..1000]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "from 80 px: edit-summary [898..981]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    +   "from 100 px: edit-summary [878..961]: overlaps the bar at 955..1024",
+    +   "from 1500 px: state-description-input [917..989]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    +   "from 1520 px: state-description-input [910..982]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    +   "from 1540 px: state-description-input [890..962]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-278c7-ummary-s-hint-ends-above-it-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "from 440 px: edit-summary [252..335]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 291..360",
+    +   "from 460 px: edit-summary [238..321]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    +   "from 480 px: edit-summary [218..301]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    +   "from 1880 px: state-description-input [253..325]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-f65ca-ummary-s-hint-ends-above-it-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "from 400 px: edit-summary [282..365]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 321..390",
+    +   "from 420 px: edit-summary [262..345]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    +   "from 440 px: edit-summary [242..325]: overlaps the bar at 321..390",
+    +   "from 1800 px: state-description-input [282..354]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    +   "from 1820 px: state-description-input [272..344]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-449c9-ummary-s-hint-ends-above-it-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "edit-summary [229..312]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    +   "edit-summary [229..312]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    + ]
+
+      527 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+      528 |       expect(forward.some((s) => s.id === "edit-summary"), "the walk reaches Summary").toBe(true);
+    > 529 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      530 |     });
+      531 |   }
+      532 | });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:529:106
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-dd37e--its-guidance-ends-above-it-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "edit-summary [247..330]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    +   "edit-summary [247..330]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    + ]
+
+      527 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+      528 |       expect(forward.some((s) => s.id === "edit-summary"), "the walk reaches Summary").toBe(true);
+    > 529 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      530 |     });
+      531 |   }
+      532 | });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:529:106
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-af13a--its-guidance-ends-above-it-composer-experimental/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "from 300 px: edit-summary [691..774]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 731..800",
+    +   "from 320 px: edit-summary [671..754]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 731..800",
+    +   "from 340 px: edit-summary [651..734]: overlaps the bar at 731..800",
+    +   "from 2000 px: state-description-input [692..764]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 731..800",
+    +   "from 2020 px: state-description-input [684..756]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 731..800",
+    +   "from 2040 px: state-description-input [664..736]: overlaps the bar at 731..800",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-2e2aa-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "from 240 px: edit-summary [736..819]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 775..844",
+    +   "from 260 px: edit-summary [730..813]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "from 280 px: edit-summary [710..793]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "from 1920 px: state-description-input [736..808]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    +   "from 1940 px: state-description-input [721..793]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 775..844",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-cb4c7-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "from 60 px: edit-summary [917..1000]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 955..1024",
+    +   "from 80 px: edit-summary [898..981]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    +   "from 100 px: edit-summary [878..961]: overlaps the bar at 955..1024",
+    +   "from 1500 px: state-description-input [917..989]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    +   "from 1520 px: state-description-input [910..982]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    +   "from 1540 px: state-description-input [890..962]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 955..1024",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-278c7-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "from 440 px: edit-summary [252..335]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 291..360",
+    +   "from 460 px: edit-summary [238..321]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    +   "from 480 px: edit-summary [218..301]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    +   "from 1880 px: state-description-input [253..325]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-f65ca-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "from 400 px: edit-summary [282..365]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 321..390",
+    +   "from 420 px: edit-summary [262..345]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    +   "from 440 px: edit-summary [242..325]: overlaps the bar at 321..390",
+    +   "from 1800 px: state-description-input [282..354]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    +   "from 1820 px: state-description-input [272..344]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-449c9-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "edit-summary [229..312]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    +   "edit-summary [229..312]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 291..360",
+    + ]
+
+      527 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+      528 |       expect(forward.some((s) => s.id === "edit-summary"), "the walk reaches Summary").toBe(true);
+    > 529 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      530 |     });
+      531 |   }
+      532 | });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:529:106
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-dd37e--its-guidance-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "edit-summary [247..330]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    +   "edit-summary [247..330]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 321..390",
+    + ]
+
+      527 |       expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+      528 |       expect(forward.some((s) => s.id === "edit-summary"), "the walk reaches Summary").toBe(true);
+    > 529 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      530 |     });
+      531 |   }
+      532 | });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:529:106
+
+    Error Context: ../pw2/results-candidate-spec-at-143e516-artifact/composer-interaction-readi-af13a--its-guidance-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  14 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+  72 passed (6.3m)

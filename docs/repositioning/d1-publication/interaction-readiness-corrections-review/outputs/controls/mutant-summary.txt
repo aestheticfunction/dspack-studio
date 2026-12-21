@@ -1,0 +1,113 @@
+Each mutant is one change to the revised head's source (diffs/<name>.diff), built into its own experimental artifact,
+and the candidate's tests named run against it at both A2UI versions (m0, the unchanged control: the tests the t mutants run).
+Failed tests are given as test (number of sizes failed at 0.9.1 / at 1.0).
+
+m0-unchanged
+   removes: nothing (control)
+   expected: none
+   tests run: the whole spec; 0 failed, 86 passed
+   control: all pass
+
+t1-module-as-at-143e516
+   removes: TR1-D1 (the module as first reviewed)
+   expected: P6 at five sizes, P7 at two
+   tests run: P6 |P7 |P1 |P2; 14 failed, 10 passed
+   caught: P6 (5/5), P7 (2/2)
+   sizes: P6: 360x800 390x844 768x1024 800x360 844x390; P7: 800x360 844x390
+
+t2-control-only-when-overlapping
+   removes: the candidate's NC-T2: in the overlap case only the control is cleared, not its guidance
+   expected: the record says: passes, because a second reveal shows the guidance (E-12)
+   tests run: P6 |P7 |P1 |P2; 0 failed, 24 passed
+   SURVIVED
+
+t2a-no-reveal-on-guidance-resize
+   removes: the candidate's probe A: no reveal when the watched guidance reports a size
+   expected: P6 passes (TR1-D1 does it in one step); P1 after Space fails
+   tests run: P6 |P7 |P1 |P2; 2 failed, 22 passed
+   caught: P1 (1/1)
+   sizes: P1: 390x844
+
+t2b-t2-and-t2a-together
+   removes: the candidate's probe B: both
+   expected: P6 fails on Summary's hint
+   tests run: P6 |P7 |P1 |P2; 16 failed, 8 passed
+   caught: P1 (1/1), P6 (5/5), P7 (2/2)
+   sizes: P1: 390x844; P6: 360x800 390x844 768x1024 800x360 844x390; P7: 800x360 844x390
+
+t3-no-guidance-revealed
+   removes: the candidate's NC-T3: no guidance is ever revealed; TR1-D1's move of the control kept
+   expected: P6 (Summary's hint), P1, P2
+   tests run: P6 |P7 |P1 |P2; 22 failed, 2 passed
+   caught: P1 (1/1), P2 (3/3), P6 (5/5), P7 (2/2)
+   sizes: P1: 390x844; P2: 360x800 390x844 768x1024; P6: 360x800 390x844 768x1024 800x360 844x390; P7: 800x360 844x390
+
+t4-reveal-ignores-the-tabs
+   removes: the cap that keeps a control's top below the tabs (the original review's i9, T-2), now also on TR1-D1's move
+   expected: P6 or P7 at a short size, if a field and its hint are taller than the room
+   tests run: P6 |P7 |P1 |P2; 0 failed, 24 passed
+   SURVIVED
+
+t5-control-cleared-with-no-gap
+   removes: the 8 px kept between a cleared control and the bar (the control ends exactly at the bar's top)
+   expected: nothing, if the tests ask only that it does not overlap
+   tests run: P6 |P7 |P1 |P2; 0 failed, 24 passed
+   SURVIVED
+
+t6-control-not-moved-guidance-only
+   removes: TR1-D1's move of the control itself (guidance below an overlapping control is still revealed)
+   expected: P6 on state-description-input, which has no guidance
+   tests run: P6 |P7 |P1 |P2; 10 failed, 14 passed
+   caught: P6 (5/5)
+   sizes: P6: 360x800 390x844 768x1024 800x360 844x390
+
+t7-overlap-needs-4px
+   removes: a field up to 4 px under the bar is left there (and guidance below it is not revealed)
+   expected: P6, only if one of its positions, 20 px apart, leaves a field 0.5 to 4 px under the bar
+   tests run: P6 |P7 |P1 |P2; 2 failed, 22 passed
+   caught: P6 (1/1)
+   sizes: P6: 360x800
+
+t8-no-reveal-at-all-a-frame-after-focus
+   removes: the reveal a frame after focus arrives (only a guidance size report triggers one)
+   expected: P6 on state-description-input (no guidance, so no report)
+   tests run: P6 |P7 |P1 |P2; 10 failed, 14 passed
+   caught: P6 (5/5)
+   sizes: P6: 360x800 390x844 768x1024 800x360 844x390
+
+i1-no-padding
+   removes: I4-D1: the scroll padding
+   expected: at 143e516: P1, P2, P4 390. The record says: now P4 alone, TR1-D1 clearing the control a frame later
+   tests run: I4:; 2 failed, 44 passed
+   caught: P4 (1/1)
+   sizes: P4: 390x844
+
+i3-no-guidance-reveal
+   removes: I4-D2 and TR1-D1: nothing is scrolled on
+   expected: P1, P2, P6, P7
+   tests run: I4:; 22 failed, 24 passed
+   caught: P1 (1/1), P2 (3/3), P6 (5/5), P7 (2/2)
+   sizes: P1: 390x844; P2: 360x800 390x844 768x1024; P6: 360x800 390x844 768x1024 800x360 844x390; P7: 800x360 844x390
+
+i4-no-sticky-tab-rule
+   removes: I4-D2: a bar in the flow scrolled back off a focused sticky tab
+   expected: P5
+   tests run: I4:; 8 failed, 38 passed
+   caught: P5 (4/4)
+   sizes: P5: 1024x768 1440x900 360x800 390x844
+
+i5-no-in-bar-rule
+   removes: I4-D2: a confirmation with focus in it scrolled back off the tabs
+   expected: P3
+   tests run: I4:; 8 failed, 38 passed
+   caught: P3 (4/4)
+   sizes: P3: 1024x768 1440x900 360x800 390x844
+
+i7-content-box
+   removes: the bar measured by its border box
+   expected: P4 390
+   tests run: I4:; 2 failed, 44 passed
+   caught: P4 (1/1)
+   sizes: P4: 390x844
+
+12 caught, 3 survived, of 15 mutants; the unchanged control apart.

@@ -1,0 +1,17 @@
+== head at a520dda3ef6d36356957ceef598244bb2eb64807; pnpm-lock.yaml against 143e516: same
+-- default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 21.0s
+check-default-artifact: 30 files clean of 138 markers
+-- experimental
+ ✓ Compiled successfully in 25.0s
+-- local-only
+ ✓ Compiled successfully in 19.0s
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+-- check-default-artifact (again, alone)
+check-default-artifact: 30 files clean of 138 markers
+at a520dda3ef6d36356957ceef598244bb2eb64807; tracked files changed: 0

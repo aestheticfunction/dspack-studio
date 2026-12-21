@@ -1,0 +1,31 @@
+
+Running 25 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 360x800: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓   2 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 390x844: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓   4 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 800x360: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.2m)
+  ✓   3 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 768x1024: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓   5 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 844x390: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.4m)
+  -   7 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 360x800: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -   8 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 390x844: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -   9 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 768x1024: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  10 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 800x360: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  11 [composer-experimental] › e2e/zz-review-tr.spec.ts:322:5 › corrections review TR-1 › PB 844x390: from every wheel position, and from every control shown clear there, one Shift+Tab: where the control before lands
+  -  12 [composer-experimental] › e2e/zz-review-tr.spec.ts:328:5 › corrections review TR-1 › PF 320x568: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  13 [composer-experimental] › e2e/zz-review-tr.spec.ts:328:5 › corrections review TR-1 › PF 800x360: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  ✓  14 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 360x800: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (11.9s)
+  ✓  15 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 390x844: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (11.4s)
+  ✓   6 [composer-experimental] › e2e/zz-review-tr.spec.ts:297:5 › corrections review TR-1 › F1 320x568: the two multi-line fields, one Tab from the control before, from every whole-pixel position near or under the bar (1.5m)
+  ✓  17 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 800x360: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (7.8s)
+  ✓  16 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 768x1024: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (12.9s)
+  -  19 [composer-experimental] › e2e/zz-review-tr.spec.ts:491:5 › corrections review TR-1 › M1 390x844: a control pressed with the mouse, or tapped, when the panel is moved a frame after focus arrives: is the click delivered?
+  -  20 [composer-experimental] › e2e/zz-review-tr.spec.ts:491:5 › corrections review TR-1 › M1 768x1024: a control pressed with the mouse, or tapped, when the panel is moved a frame after focus arrives: is the click delivered?
+  -  21 [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 360x800: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top
+  -  22 [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 390x844: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top
+  -  23 [composer-experimental] › e2e/zz-review-tr.spec.ts:573:5 › corrections review TR-1, device pixel ratio 3 with touch › F2 844x390: the two fields from every third-of-a-pixel position at which the field's foot is within 2 px of the bar's top
+  -  24 [composer-experimental] › e2e/zz-review-tr.spec.ts:593:3 › corrections review TR-1, device pixel ratio 3 with touch › M2 390x844: the same controls tapped (touch), partly under the bar and with a hint under it
+  -  25 [composer-experimental] › e2e/zz-review-tr.spec.ts:644:3 › corrections review TR-1, the 1.7 px case pictured › X1 390x844: state-description-input reached by Tab where the browser leaves it less than 8 px above the bar
+  ✓  18 [composer-experimental] › e2e/zz-review-tr.spec.ts:396:5 › corrections review TR-1 › J1 844x390: IR-RL-8, the Examples tab's JSON field reached by Tab, and with the caret on its last line (7.6s)
+
+  14 skipped
+  11 passed (4.8m)

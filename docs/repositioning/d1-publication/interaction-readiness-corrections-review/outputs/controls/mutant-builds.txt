@@ -1,0 +1,16 @@
+   build m0-unchanged:  ✓ Compiled successfully in 13.0s
+   build t1-module-as-at-143e516:  ✓ Compiled successfully in 10.0s
+   build t2-control-only-when-overlapping:  ✓ Compiled successfully in 10.0s
+   build t2a-no-reveal-on-guidance-resize:  ✓ Compiled successfully in 8.0s
+   build t2b-t2-and-t2a-together:  ✓ Compiled successfully in 9.0s
+   build t3-no-guidance-revealed:  ✓ Compiled successfully in 9.0s
+   build t4-reveal-ignores-the-tabs:  ✓ Compiled successfully in 10.0s
+   build t5-control-cleared-with-no-gap:  ✓ Compiled successfully in 8.0s
+   build t6-control-not-moved-guidance-only:  ✓ Compiled successfully in 9.0s
+   build t7-overlap-needs-4px:  ✓ Compiled successfully in 10.0s
+   build t8-no-reveal-at-all-a-frame-after-focus:  ✓ Compiled successfully in 10.0s
+   build i1-no-padding:  ✓ Compiled successfully in 10.0s
+   build i3-no-guidance-reveal:  ✓ Compiled successfully in 9.0s
+   build i4-no-sticky-tab-rule:  ✓ Compiled successfully in 10.0s
+   build i5-no-in-bar-rule:  ✓ Compiled successfully in 10.0s
+   build i7-content-box:  ✓ Compiled successfully in 10.0s
