@@ -11,20 +11,19 @@
  *
  * - **The panel's scroll padding is the bar's height and 8 px** (I4-D1), as V6's Keep bar does for the stage and the app
  *   bar for the page (WCAG technique C43). The browser's own scroll to a focused control, by keyboard or by script, then
- *   stops clear of the bar. A bar at the foot covers only what comes before it, so while focus is in the bar, or on what
- *   follows a confirmation in the panel's flow, there is none: the browser's scroll there is its own, as before, and does
- *   not lift the confirmation over the panel's tabs. Measured when the bar (border box included) or the panel changes
- *   size, when bars come or go (one measure a frame), and at once when focus arrives in the panel, before the browser
- *   scrolls to it.
+ *   stops clear of the bar. Measured when the bar (its border box) or the panel changes size, when bars come or go (one
+ *   measure a frame), and when focus arrives in the panel. Chromium scrolls to a newly focused control before `focusin`
+ *   is dispatched, so the padding is in place before focus moves, not set by it.
  * - **The guidance that follows a control is shown with it, and a bar in the panel's flow is kept off a control that
  *   stays put** (I4-D2). A control's guidance (what its `aria-describedby` names, below it, in the panel) can still end
  *   under the bar once the browser has scrolled the control itself into view. A frame after focus arrives, and again when
  *   that guidance changes size while the control keeps focus (its text changes), the panel is scrolled on just enough for
  *   the guidance to end above the bar, and never so far that the control passes under the panel's top or its sticky
  *   tabs. Guidance taller than that room is shown as far as the control allows (IR-RL-4). And a confirmation that stands
- *   in the panel's flow, above its foot (the panel scrolled with what precedes it), can be drawn over a control that does
- *   not scroll, a sticky tab, wholly or in part: the panel is then scrolled back just enough for the bar to clear it, as
- *   far as the bar can go before it reaches the foot.
+ *   in the panel's flow, above its foot (the panel scrolled with what precedes it), can be drawn over the panel's sticky
+ *   tabs, wholly or in part: when a tab has focus, or a control in the confirmation itself (the browser's scroll to it,
+ *   kept clear of the padding, lifts the confirmation with it), the panel is scrolled back just enough for the bar to
+ *   clear the tabs, as far as the bar can go before it reaches the foot.
  *
  * No bar, layout, style or tab order changes; the bar's markup is not touched.
  */
@@ -48,8 +47,6 @@ function roomTop(panel: HTMLElement): number {
   for (const el of Array.from(panel.querySelectorAll<HTMLElement>(".cl-tabs"))) if (shown(el) && sticky(el)) return el.getBoundingClientRect().bottom;
   return panel.getBoundingClientRect().top + panel.clientTop;
 }
-/** Whether `el` is in `bar` or follows it in the document: nothing a bar at the foot covers. */
-const atOrAfter = (bar: Element, el: Element) => bar.contains(el) || (bar.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
 /** A control's guidance in the panel: what its `aria-describedby` names, shown. */
 function guidanceOf(panel: HTMLElement, el: Element): HTMLElement[] {
   const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
@@ -75,41 +72,51 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
   });
   sizes.observe(panel);
 
-  /** I4-D1: the scroll padding, from the bar shown now and where focus is (`focus`, or the document's). */
-  const measure = (focus: Element | null = panel.ownerDocument.activeElement) => {
+  /** I4-D1: the scroll padding, from the bar shown now. */
+  const measure = () => {
     const next = barOf(panel);
     if (next !== bar) {
       if (bar) sizes.unobserve(bar);
       bar = next;
       if (bar) sizes.observe(bar, { box: "border-box" });
     }
-    const past = !!bar && !!focus && panel.contains(focus) && atOrAfter(bar, focus);
-    const value = bar && !past ? `${Math.ceil(bar.getBoundingClientRect().height) + GAP}px` : "";
+    const value = bar ? `${Math.ceil(bar.getBoundingClientRect().height) + GAP}px` : "";
     if (panel.style.scrollPaddingBottom !== value) panel.style.scrollPaddingBottom = value;
   };
 
   /**
-   * I4-D2: the focused control clear of a bar standing in the flow, and its guidance shown above the bar, without moving
-   * the control under the tabs.
+   * I4-D2: the focused control clear of a bar standing in the flow, its guidance shown above the bar without moving the
+   * control under the tabs, and a confirmation with focus in it kept off the tabs.
    */
   const reveal = () => {
     const el = panel.ownerDocument.activeElement;
-    if (!bar || !el || el !== watched || !panel.contains(el) || bar.contains(el)) return;
-    const box = el.getBoundingClientRect();
+    if (!bar || !el || el !== watched || !panel.contains(el)) return;
     const edge = bar.getBoundingClientRect();
     const barTop = edge.top;
+    // How far the bar can move down before it reaches the foot: scrolling the panel back moves a bar in the flow down by
+    // as much; a bar at the foot has no way to go.
+    const travel = Math.floor(footOf(panel) - edge.bottom);
+    const top = roomTop(panel);
+    if (bar.contains(el)) {
+      // Focus in the confirmation: the browser's scroll to the control, kept clear of the padding, can lift a confirmation
+      // in the flow over the panel's tabs. Scrolled back until it clears them; the control moves down with it, still shown.
+      if (barTop < top - 0.5) {
+        const by = Math.min(Math.ceil(top + GAP - barTop), travel);
+        if (by > 0) panel.scrollTop -= by;
+      }
+      return;
+    }
+    const box = el.getBoundingClientRect();
     if (barTop < box.bottom - 0.5 && edge.bottom > box.top + 0.5) {
       // They overlap. A control in the panel's flow is kept clear of a bar at the foot by the scroll padding, and a bar in
       // the flow cannot overlap one, so this is a control that stays put while the panel scrolls (a sticky tab) under a
-      // bar in the flow above the foot. Scrolling back moves the bar down, clear of it, as far as the bar can go before it
-      // reaches the foot (a bar at the foot has no way to go: nothing is done).
-      const by = Math.min(Math.ceil(box.bottom - barTop + GAP), Math.floor(footOf(panel) - edge.bottom));
+      // bar in the flow above the foot. Scrolled back until the bar clears it.
+      const by = Math.min(Math.ceil(box.bottom - barTop + GAP), travel);
       if (by > 0) panel.scrollTop -= by;
       return;
     }
     // The bar stands above the control (the panel is scrolled past where it stands): nothing below the control is under it.
     if (barTop < box.bottom) return;
-    const top = roomTop(panel);
     if (box.top < top) return;
     const ends = guidanceOf(panel, el)
       .map((h) => h.getBoundingClientRect())
@@ -132,10 +139,10 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     if (!queued) queued = view.requestAnimationFrame(frame);
   };
 
-  /** Focus arrives in the panel: the padding is made current before the browser scrolls to it; its guidance is watched. */
+  /** Focus arrives in the panel: the padding is made current, and the control's guidance is watched. */
   const onFocusIn = (event: FocusEvent) => {
+    measure();
     const el = event.target instanceof Element ? event.target : null;
-    measure(el);
     for (const h of watchedGuidance) sizes.unobserve(h);
     watched = el;
     watchedGuidance = el ? guidanceOf(panel, el) : [];
