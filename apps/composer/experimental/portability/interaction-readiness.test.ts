@@ -197,7 +197,8 @@ describe("S1 (RL1-D1): what a check for unfinished restores that stopped says", 
   it("claims nothing about what was or was not removed, finished or restored, which it cannot know", () => {
     const s = stopped();
     expect(s).toBeDefined();
-    expect(`${s?.text} ${s?.next}`).not.toMatch(/removed|Restored|finished|was added|nothing/i);
+    // Whole words: "unfinished restores" names what is checked, not a claim that anything finished.
+    expect(`${s?.text} ${s?.next}`).not.toMatch(/\b(removed|restored|finished|was added|nothing)\b/i);
     expect(s?.text).toContain("didn’t expect");
   });
 });
