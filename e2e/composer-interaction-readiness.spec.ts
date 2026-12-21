@@ -17,6 +17,15 @@
  *         `edit-summary` and `state-description-input`: from every panel position at which the field is across the
  *         bar's line, one Tab from the control before it, at 360 × 800, 390 × 844, 768 × 1024, 800 × 360 and 844 × 390.
  *   - P7  (TR-1, as P6) Every control reached by Tab, forwards and backwards, at 800 × 360 and 844 × 390.
+ *   - P8  (added at the second targeted revisions, TR-4, written against a520dda: section 24) The two multi-line fields
+ *         from every whole-pixel position near or under the bar's line, one Tab, at 800 × 360 and 844 × 390: each ends at
+ *         or above the bar, its focus indicator too, and Summary's hint 8 px above it.
+ *   - P9  (TR-3, as P8) A checkbox and a button pressed with the mouse, held as a click is, partly under `sheet-next` and
+ *         (the checkbox) wholly above it with its hint under it, at 390 × 844, 768 × 1024 and 844 × 390: each receives
+ *         the click; once the press is over the checkbox and its hint are clear of the bar.
+ *   - P10 (TR-3, as P8) Preserved: the mouse on Summary partly under the bar (focus, typing, then cleared); focus moved
+ *         during a press stays where it was moved; and with emulated touch, taps on the same controls.
+ *   - P11 (TR-3, as P8) A press whose release the page never sees does not hold back the keyboard's reveal.
  * RU-RL-1 (RL1-AC1 to AC5, AC7, AC8): a check for unfinished restores that rejects is said, never left busy.
  *   - K1  Check again while every Web Locks request rejects, by keyboard alone; again under the fault; again without it.
  *   - K2  Finish restoring returns a refusal, then its sweep rejects, by keyboard alone.
@@ -529,6 +538,323 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
     });
   }
+
+  /* ---------------------------------------------------------------- the second targeted revisions (section 24) */
+
+  /** The focused control's box, its guidance, the bar, the tabs, and its focus indicator's lower edge (box + outline). */
+  const geometry = (page: Page) =>
+    page.getByTestId("inspector").evaluate((p) => {
+      const el = document.activeElement as HTMLElement | null;
+      const shown = (e: HTMLElement) => e.getClientRects().length > 0;
+      const bar = [...p.querySelectorAll<HTMLElement>(".cl-bar")].find((x) => getComputedStyle(x).position === "sticky" && shown(x)) ?? null;
+      const tabs = [...p.querySelectorAll<HTMLElement>(".cl-tabs")].find((t) => getComputedStyle(t).position === "sticky" && shown(t)) ?? null;
+      if (!el || !p.contains(el)) return null;
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      const ring = cs.outlineStyle !== "none" ? Math.max(0, parseFloat(cs.outlineOffset) || 0) + (parseFloat(cs.outlineWidth) || 0) : 0;
+      const hints = (el.getAttribute("aria-describedby") ?? "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((id) => document.getElementById(id))
+        .filter((h): h is HTMLElement => !!h && p.contains(h) && shown(h) && h.getBoundingClientRect().height > 0 && h.getBoundingClientRect().top >= r.top)
+        .map((h) => h.getBoundingClientRect().bottom);
+      return {
+        id: el.getAttribute("data-testid") ?? el.tagName,
+        top: r.top,
+        bottom: r.bottom,
+        ring,
+        outline: `${cs.outlineStyle} ${cs.outlineWidth} offset ${cs.outlineOffset}`,
+        hint: hints.length ? Math.max(...hints) : null,
+        barTop: bar ? bar.getBoundingClientRect().top : null,
+        barId: bar?.getAttribute("data-testid") ?? null,
+        tabsBottom: tabs ? tabs.getBoundingClientRect().bottom : p.getBoundingClientRect().top + p.clientTop,
+        scrollTop: p.scrollTop,
+      };
+    });
+  type Geometry = NonNullable<Awaited<ReturnType<typeof geometry>>>;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+
+  for (const size of ["800x360", "844x390"] as const) {
+    test(`P8 ${size} (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it`, async ({ page }, info) => {
+      test.setTimeout(1_200_000);
+      await page.setViewportSize(VIEWPORTS[size]);
+      await converted(page, `TR-4 ${size}`);
+      await newFieldForm(page);
+      const panel = page.getByTestId("inspector");
+      const cases: Array<{ field: string; at: number; g: Geometry; faults: string[] }> = [];
+      const skipped: Array<{ field: string; at: number; why: string }> = [];
+      for (const f of FIELDS) {
+        // Every whole-pixel position at which the control before the field can be tapped and the field's foot lies from
+        // 10 px above the bar's top to the panel's foot. Found with focus nowhere, by setting the panel's scroll position.
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        await frames(page);
+        const found = await panel.evaluate(
+          (p, { from, to }) => {
+            const a = p.querySelector<HTMLElement>(`[data-testid="${from}"]`);
+            const b = p.querySelector<HTMLElement>(`[data-testid="${to}"]`);
+            const shown = (e: HTMLElement) => e.getClientRects().length > 0;
+            const bar = [...p.querySelectorAll<HTMLElement>(".cl-bar")].find((x) => getComputedStyle(x).position === "sticky" && shown(x));
+            const tabs = [...p.querySelectorAll<HTMLElement>(".cl-tabs")].find((t) => getComputedStyle(t).position === "sticky" && shown(t));
+            if (!a || !b || !bar) return { error: `missing: ${!a ? from : ""} ${!b ? to : ""} ${!bar ? "bar" : ""}`, positions: [] as number[] };
+            const pr = p.getBoundingClientRect();
+            const foot = pr.top + p.clientTop + p.clientHeight;
+            const max = p.scrollHeight - p.clientHeight;
+            const was = p.scrollTop;
+            const out = new Set<number>();
+            for (let t = 0; t <= max; t += 1) {
+              p.scrollTop = t;
+              const ra = a.getBoundingClientRect();
+              const rb = b.getBoundingClientRect();
+              const top = bar.getBoundingClientRect().top;
+              const room = tabs ? tabs.getBoundingClientRect().bottom : pr.top + p.clientTop;
+              const hit = document.elementFromPoint(ra.left + ra.width / 2, ra.top + ra.height / 2);
+              const tappable = ra.top >= room - 0.5 && ra.bottom <= top + 0.5 && !!hit && (hit === a || a.contains(hit));
+              if (tappable && rb.bottom > top - 10 && rb.top < foot - 0.5) out.add(p.scrollTop);
+            }
+            p.scrollTop = was;
+            return { error: "", positions: [...out] };
+          },
+          { from: f.from, to: f.to },
+        );
+        expect(found.error, `${f.to}: the field, the control before it and the bar are in the panel`).toBe("");
+        for (const at of found.positions) {
+          await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+          await panel.evaluate((p, t) => void (p.scrollTop = t), at);
+          await frames(page, 2);
+          await panel.getByTestId(f.from).evaluate((e) => (e as HTMLElement).focus({ preventScroll: true }));
+          await frames(page, 2);
+          const held = (await geometry(page))!;
+          const before = await panel.getByTestId(f.to).evaluate((e) => e.getBoundingClientRect().bottom);
+          if (held.id !== f.from || held.barTop === null || !(before > held.barTop - 10)) {
+            skipped.push({ field: f.to, at, why: held.id !== f.from ? `focus on ${held.id}` : `the field's foot at ${r2(before)}, more than 10 px above the bar` });
+            continue;
+          }
+          await page.keyboard.press("Tab");
+          await expect(panel.getByTestId(f.to), `Tab from ${f.from} reaches ${f.to}`).toBeFocused();
+          await frames(page, 4);
+          const g = (await geometry(page))!;
+          const out: string[] = [];
+          const at2 = `${f.to} [${r2(g.top)}..${r2(g.bottom)}], bar from ${g.barTop === null ? "none" : r2(g.barTop)}`;
+          if (g.barTop === null || g.barId !== "sheet-next") out.push(`${at2}: sheet-next not shown`);
+          else {
+            if (g.bottom > g.barTop + 0.01) out.push(`${at2}: the field ends under the bar`);
+            if (g.bottom + g.ring > g.barTop + 0.01) out.push(`${at2}: its focus indicator (${g.outline}) ends at ${r2(g.bottom + g.ring)}, under the bar`);
+            if (g.top < g.tabsBottom - 0.5) out.push(`${at2}: under the tabs, which end at ${r2(g.tabsBottom)}`);
+            if (f.described) {
+              if (g.hint === null) out.push(`${at2}: not described by a shown hint`);
+              else if (g.hint - g.top <= g.barTop - g.tabsBottom - 8 && g.hint > g.barTop - 8 + 0.5) out.push(`${at2}: its hint ends at ${r2(g.hint)}, not 8 px above the bar`);
+            }
+          }
+          cases.push({ field: f.to, at, g, faults: out });
+        }
+      }
+      note({ p: "TR4-P8", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, top: r2(c.g.top), bottom: r2(c.g.bottom), ring: c.g.ring, hint: c.g.hint === null ? null : r2(c.g.hint), barTop: c.g.barTop === null ? null : r2(c.g.barTop), tabsBottom: r2(c.g.tabsBottom), faults: c.faults })), skipped });
+      for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: positions with ${f.to} near or under the bar's line`).toBeGreaterThan(20);
+      expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+    });
+  }
+
+  /** Scroll the inspector, focus nowhere and the pointer away, so that the control `id` has `visible` px of its box above the bar's top, or (`visible` null) is wholly above it with `clear` px between. */
+  async function place(page: Page, id: string, visible: number | null, clear = 0) {
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.mouse.move(2, 2);
+    await page.getByTestId("inspector").evaluate(
+      (p, { id, visible, clear }) => {
+        const el = p.querySelector<HTMLElement>(`[data-testid="${id}"]`)!;
+        const bar = [...p.querySelectorAll<HTMLElement>(".cl-bar")].find((x) => getComputedStyle(x).position === "sticky" && x.getClientRects().length > 0)!;
+        for (let i = 0; i < 4; i++) {
+          const r = el.getBoundingClientRect();
+          const top = bar.getBoundingClientRect().top;
+          p.scrollTop += r.top - (visible === null ? top - clear - r.height : top - visible);
+        }
+      },
+      { id, visible, clear },
+    );
+    await frames(page, 2);
+    return control(page, id);
+  }
+  /** A control's box, its guidance's foot, the bar's top, and what is drawn at a point. */
+  const control = (page: Page, id: string, at?: { x: number; y: number }) =>
+    page.getByTestId("inspector").evaluate(
+      (p, { id, at }) => {
+        const el = p.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+        const bar = [...p.querySelectorAll<HTMLElement>(".cl-bar")].find((x) => getComputedStyle(x).position === "sticky" && x.getClientRects().length > 0) ?? null;
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        const hints = (el.getAttribute("aria-describedby") ?? "")
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((h) => document.getElementById(h))
+          .filter((h): h is HTMLElement => !!h && h.getClientRects().length > 0 && h.getBoundingClientRect().top >= r.top)
+          .map((h) => h.getBoundingClientRect().bottom);
+        const hit = at ? document.elementFromPoint(at.x, at.y) : null;
+        return {
+          top: r.top,
+          bottom: r.bottom,
+          x: r.left + Math.min(r.width / 2, 40),
+          hint: hints.length ? Math.max(...hints) : null,
+          barTop: bar ? bar.getBoundingClientRect().top : null,
+          barId: bar?.getAttribute("data-testid") ?? null,
+          checked: el instanceof HTMLInputElement && el.type === "checkbox" ? el.checked : null,
+          focused: document.activeElement === el,
+          scrollTop: p.scrollTop,
+          hitsIt: at ? !!hit && (hit === el || el.contains(hit)) : null,
+        };
+      },
+      { id, at },
+    );
+  /** A press of the mouse held as a click is: button down, three of the page's frames and 80 ms, button up. */
+  async function heldClick(page: Page, x: number, y: number) {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await frames(page, 3);
+    await page.waitForTimeout(40);
+    await page.mouse.up();
+  }
+  const reopen = async (page: Page) => {
+    if ((await page.getByTestId("new-field-name").count()) === 0) await newFieldForm(page);
+  };
+
+  for (const size of ["390x844", "768x1024", "844x390"] as const) {
+    test(`P9 ${size} (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar`, async ({ page }, info) => {
+      test.setTimeout(300_000);
+      await page.setViewportSize(VIEWPORTS[size]);
+      await converted(page, `TR-3 ${size}`);
+      await newFieldForm(page);
+      const seen: Array<Record<string, unknown>> = [];
+      const cases = [
+        { name: "F-2: the checkbox, 14 px above the bar, pressed 3 px above the bar", id: "new-field-required", visible: 14, clear: 0, y: (g: { top: number; bottom: number; barTop: number }) => g.barTop - 3 },
+        { name: "F-2: the checkbox, 14 px above the bar, pressed 3 px below its top", id: "new-field-required", visible: 14, clear: 0, y: (g: { top: number; bottom: number; barTop: number }) => g.top + 3 },
+        { name: "F-3: the checkbox wholly shown 9 px above the bar, its hint under the bar, pressed at its centre", id: "new-field-required", visible: null, clear: 9, y: (g: { top: number; bottom: number; barTop: number }) => (g.top + g.bottom) / 2 },
+        { name: "F-2: Cancel, 14 px above the bar, pressed 3 px above the bar", id: "new-field-cancel", visible: 14, clear: 0, y: (g: { top: number; bottom: number; barTop: number }) => g.barTop - 3 },
+      ];
+      for (const c of cases)
+        for (let trial = 0; trial < 2; trial++) {
+          await reopen(page);
+          const g = (await place(page, c.id, c.visible, c.clear))!;
+          expect(g.barId, `${c.name}: sheet-next is shown`).toBe("sheet-next");
+          const barTop = g.barTop!;
+          const y = c.y({ top: g.top, bottom: g.bottom, barTop });
+          const pre = (await control(page, c.id, { x: g.x, y }))!;
+          expect(pre.hitsIt, `${c.name}: the press lands on the control`).toBe(true);
+          if (c.visible === null) expect(pre.hint !== null && pre.hint > barTop + 0.5, `${c.name}: its hint is under the bar before the press`).toBe(true);
+          await heldClick(page, g.x, y);
+          await frames(page, 4);
+          if (c.id === "new-field-cancel") {
+            const closed = (await page.getByTestId("new-field-name").count()) === 0;
+            seen.push({ case: c.name, trial, acted: closed });
+            expect(closed, `${c.name} (trial ${trial + 1}): Cancel acts, the form closes`).toBe(true);
+            continue;
+          }
+          const a = (await control(page, c.id))!;
+          seen.push({ case: c.name, trial, changed: a.checked !== g.checked, focused: a.focused, top: r2(a.top), bottom: r2(a.bottom), hint: a.hint === null ? null : r2(a.hint), barTop: a.barTop === null ? null : r2(a.barTop), moved: r2(a.scrollTop - g.scrollTop) });
+          expect(a.checked, `${c.name} (trial ${trial + 1}): the checkbox changes`).toBe(!g.checked);
+          expect(a.focused, `${c.name}: the checkbox keeps focus`).toBe(true);
+          expect(a.bottom, `${c.name}: once the press is over, the checkbox is wholly clear of the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+          expect(a.hint ?? 0, `${c.name}: once the press is over, its hint ends above the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+        }
+      note({ p: "TR3-P9", size, v: versionOf(info), seen });
+    });
+  }
+
+  for (const size of ["390x844", "844x390"] as const) {
+    test(`P10 ${size} (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there`, async ({ page }, info) => {
+      test.setTimeout(240_000);
+      await page.setViewportSize(VIEWPORTS[size]);
+      await converted(page, `TR-3 mouse ${size}`);
+      await newFieldForm(page);
+      const panel = page.getByTestId("inspector");
+      // edit-summary with 20 px of its box above the bar, pressed 8 px above the bar.
+      const g = (await place(page, "edit-summary", 20))!;
+      expect(g.barId).toBe("sheet-next");
+      const y = g.barTop! - 8;
+      expect((await control(page, "edit-summary", { x: g.x, y }))!.hitsIt, "the press lands on Summary").toBe(true);
+      await heldClick(page, g.x, y);
+      await expect(panel.getByTestId("edit-summary"), "Summary has focus").toBeFocused();
+      await page.keyboard.press("End");
+      await page.keyboard.type("Q");
+      await expect(panel.getByTestId("edit-summary"), "Summary takes what is typed").toHaveValue(/Q$/);
+      await frames(page, 4);
+      const s = (await control(page, "edit-summary"))!;
+      expect(s.bottom, "once the press is over, Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+      expect(s.hint ?? Infinity, "and its hint ends above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
+
+      // A press held on the checkbox, focus moved meanwhile by script to the new field's name (assistive technology):
+      // when the press ends, focus is still on the name, and the panel is not scrolled for the checkbox.
+      const c = (await place(page, "new-field-required", 14))!;
+      await page.mouse.move(c.x, c.barTop! - 3);
+      await page.mouse.down();
+      await frames(page, 3);
+      await panel.getByTestId("new-field-name").evaluate((e) => (e as HTMLElement).focus({ preventScroll: true }));
+      await frames(page, 3);
+      const beforeUp = await panel.evaluate((p) => p.scrollTop);
+      await page.mouse.up();
+      await frames(page, 4);
+      const afterUp = await panel.evaluate((p) => p.scrollTop);
+      note({ p: "TR3-P10", size, v: versionOf(info), summary: { top: r2(s.top), bottom: r2(s.bottom), hint: s.hint === null ? null : r2(s.hint), barTop: r2(s.barTop!) }, moved: { beforeUp, afterUp } });
+      await expect(panel.getByTestId("new-field-name"), "focus stays where it was moved").toBeFocused();
+      expect(afterUp, "the panel is not scrolled for the checkbox when the press ends").toBe(beforeUp);
+    });
+  }
+
+  test.describe("emulated touch", () => {
+    test.use({ hasTouch: true });
+    for (const size of ["390x844", "844x390"] as const) {
+      test(`P10 ${size} touch (TR3-AC3): tapped near sheet-next, the checkbox changes, Cancel acts, and Summary has focus and is then cleared with its hint`, async ({ page }, info) => {
+        test.setTimeout(240_000);
+        await page.setViewportSize(VIEWPORTS[size]);
+        await converted(page, `TR-3 touch ${size}`);
+        await newFieldForm(page);
+        const panel = page.getByTestId("inspector");
+        const seen: Array<Record<string, unknown>> = [];
+        for (const [visible, clear, label] of [[14, 0, "14 px above the bar, tapped 3 px above it"], [null, 9, "wholly shown 9 px above the bar, its hint under it, tapped at its centre"]] as const) {
+          const g = (await place(page, "new-field-required", visible, clear))!;
+          const y = visible === null ? (g.top + g.bottom) / 2 : g.barTop! - 3;
+          await page.touchscreen.tap(g.x, y);
+          await frames(page, 4);
+          const a = (await control(page, "new-field-required"))!;
+          seen.push({ case: `the checkbox ${label}`, changed: a.checked !== g.checked, bottom: r2(a.bottom), hint: a.hint === null ? null : r2(a.hint), barTop: r2(a.barTop!) });
+          expect(a.checked, `the checkbox ${label}: changes`).toBe(!g.checked);
+          expect(a.bottom, `the checkbox ${label}: then wholly clear of the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+        }
+        const k = (await place(page, "new-field-cancel", 14))!;
+        await page.touchscreen.tap(k.x, k.barTop! - 3);
+        await frames(page, 4);
+        expect(await page.getByTestId("new-field-name").count(), "Cancel tapped 3 px above the bar acts").toBe(0);
+        const g = (await place(page, "edit-summary", 20))!;
+        await page.touchscreen.tap(g.x, g.barTop! - 8);
+        await expect(panel.getByTestId("edit-summary"), "Summary tapped above the bar has focus").toBeFocused();
+        await frames(page, 4);
+        const s = (await control(page, "edit-summary"))!;
+        seen.push({ case: "Summary, 20 px above the bar, tapped 8 px above it", bottom: r2(s.bottom), hint: s.hint === null ? null : r2(s.hint), barTop: r2(s.barTop!) });
+        note({ p: "TR3-P10-touch", size, v: versionOf(info), seen });
+        expect(s.bottom, "Summary is then wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+        expect(s.hint ?? Infinity, "and its hint ends above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
+      });
+    }
+  });
+
+  test("P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it", async ({ page }, info) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize(VIEWPORTS["390x844"]);
+    await converted(page, "TR-3 keyboard");
+    await newFieldForm(page);
+    const panel = page.getByTestId("inspector");
+    const g = (await place(page, "edit-summary", 20))!;
+    const name = (await control(page, "edit-name"))!;
+    expect(name.bottom <= g.barTop! && name.top > 0, "the control before Summary is shown").toBe(true);
+    // A primary press in the panel, as a context menu or a lost window would leave it: no release follows.
+    await panel.evaluate((p) => p.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, composed: true, button: 0, buttons: 1, isPrimary: true, pointerType: "mouse", pointerId: 1 })));
+    await panel.getByTestId("edit-name").evaluate((e) => (e as HTMLElement).focus({ preventScroll: true }));
+    await frames(page, 3);
+    await page.keyboard.press("Tab");
+    await expect(panel.getByTestId("edit-summary")).toBeFocused();
+    await frames(page, 4);
+    const s = (await control(page, "edit-summary"))!;
+    note({ p: "TR3-P11", v: versionOf(info), before: { top: r2(g.top), bottom: r2(g.bottom) }, after: { top: r2(s.top), bottom: r2(s.bottom), hint: s.hint === null ? null : r2(s.hint), barTop: r2(s.barTop!) } });
+    expect(s.bottom, "Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+    expect(s.hint ?? Infinity, "its hint ends 8 px above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
+  });
 });
 
 /* ================================================================== RU-RL-1 and RU-RL-1a: Projects' recovery rows */
