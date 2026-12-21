@@ -743,15 +743,16 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
           if (c.id === "new-field-cancel") {
             const closed = (await page.getByTestId("new-field-name").count()) === 0;
             seen.push({ case: c.name, trial, acted: closed });
-            expect(closed, `${c.name} (trial ${trial + 1}): Cancel acts, the form closes`).toBe(true);
+            // Soft, case by case: each case's outcome is reported, not only the first to fail.
+            expect.soft(closed, `${c.name} (trial ${trial + 1}): Cancel acts, the form closes`).toBe(true);
             continue;
           }
           const a = (await control(page, c.id))!;
           seen.push({ case: c.name, trial, changed: a.checked !== g.checked, focused: a.focused, top: r2(a.top), bottom: r2(a.bottom), hint: a.hint === null ? null : r2(a.hint), barTop: a.barTop === null ? null : r2(a.barTop), moved: r2(a.scrollTop - g.scrollTop) });
-          expect(a.checked, `${c.name} (trial ${trial + 1}): the checkbox changes`).toBe(!g.checked);
-          expect(a.focused, `${c.name}: the checkbox keeps focus`).toBe(true);
-          expect(a.bottom, `${c.name}: once the press is over, the checkbox is wholly clear of the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
-          expect(a.hint ?? 0, `${c.name}: once the press is over, its hint ends above the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+          expect.soft(a.checked, `${c.name} (trial ${trial + 1}): the checkbox changes`).toBe(!g.checked);
+          expect.soft(a.focused, `${c.name} (trial ${trial + 1}): the checkbox keeps focus`).toBe(true);
+          expect.soft(a.bottom, `${c.name} (trial ${trial + 1}): once the press is over, the checkbox is wholly clear of the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+          expect.soft(a.hint ?? 0, `${c.name} (trial ${trial + 1}): once the press is over, its hint ends above the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
         }
       note({ p: "TR3-P9", size, v: versionOf(info), seen });
     });
@@ -771,7 +772,8 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
       expect((await control(page, "edit-summary", { x: g.x, y }))!.hitsIt, "the press lands on Summary").toBe(true);
       await heldClick(page, g.x, y);
       await expect(panel.getByTestId("edit-summary"), "Summary has focus").toBeFocused();
-      await page.keyboard.press("End");
+      // To the end of the text (End alone goes to the end of the line the caret is on).
+      await page.keyboard.press("Control+End");
       await page.keyboard.type("Q");
       await expect(panel.getByTestId("edit-summary"), "Summary takes what is typed").toHaveValue(/Q$/);
       await frames(page, 4);
