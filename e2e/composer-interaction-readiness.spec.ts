@@ -354,10 +354,18 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
     expect(s.points.every((p) => p === "self")).toBe(true);
     const primaryId = await page.getByTestId("sheet-primary").getAttribute("data-primary-id");
     const statusBefore = await bar.locator(".cl-bar__line").textContent();
+    // What the primary does: its step's status or the primary changes, the bar goes, or it opens its own dialog (Approve
+    // asks first, in a dialog of its own beside the inspector's sheet).
+    const dialogs = () => page.getByRole("dialog").count();
+    const dialogsBefore = await dialogs();
     await page.keyboard.press("Enter");
     await expect
-      .poll(async () => `${await bar.locator(".cl-bar__line").textContent().catch(() => "")}|${await page.getByTestId("sheet-primary").getAttribute("data-primary-id").catch(() => "")}|${await bar.count()}`, { timeout: 30_000, message: `the primary (${primaryId}) did something` })
-      .not.toBe(`${statusBefore}|${primaryId}|1`);
+      .poll(async () => `${await bar.locator(".cl-bar__line").textContent().catch(() => "")}|${await page.getByTestId("sheet-primary").getAttribute("data-primary-id").catch(() => "")}|${await bar.count()}|${await dialogs()}`, { timeout: 30_000, message: `the primary (${primaryId}) did something` })
+      .not.toBe(`${statusBefore}|${primaryId}|1|${dialogsBefore}`);
+    if ((await dialogs()) > dialogsBefore) {
+      await page.keyboard.press("Escape");
+      await expect.poll(dialogs).toBe(dialogsBefore);
+    }
 
     // The bar goes (a wide layout shows none): the padding goes with it.
     await page.setViewportSize(VIEWPORTS["1440x900"]);
@@ -413,6 +421,16 @@ async function fastFrames(page: Page) {
 }
 /** Every key and its text, without the view state a page writes when it is shown. */
 const stored = async (page: Page) => Object.fromEntries(Object.entries(await local(page)).filter(([k]) => !/\.(view|library|context)$/.test(k)));
+/**
+ * What is stored, with the time each listed project was last opened left out: a reload opens the project last opened
+ * again (the workspace's own behaviour, not the sweep's), which sets that time. Everything else is compared as stored.
+ */
+const storedApartFromOpening = async (page: Page) => {
+  const all = await stored(page);
+  const list = all["composer.projects.v1"];
+  if (list) all["composer.projects.v1"] = JSON.stringify((JSON.parse(list) as Record<string, unknown>[]).map(({ lastOpenedAt: _opened, ...rest }) => rest));
+  return all;
+};
 
 /**
  * `count` restores of one copy, each stopped after "staged" and unlisted (A6.3b's F-3 path: the registry lock cannot be
@@ -562,7 +580,7 @@ test.describe("RU-RL-1: a check for unfinished restores that rejects is said, ne
     test(`K4 ${ref} (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert`, async ({ page }) => {
       test.setTimeout(240_000);
       const { ids } = await staged(page, ref);
-      const was = await stored(page);
+      const was = await storedApartFromOpening(page);
       await page.addInitScript(() => {
         if (sessionStorage.getItem("ir.fault") !== "locks") return;
         LockManager.prototype.request = function () {
@@ -574,7 +592,7 @@ test.describe("RU-RL-1: a check for unfinished restores that rejects is said, ne
       await reshow(page);
       await checkStopped(page);
       await notBusy(page);
-      expect(await stored(page)).toEqual(was);
+      expect(await storedApartFromOpening(page)).toEqual(was);
       expect(errors, "the rejection is handled").toEqual([]);
 
       await page.evaluate(() => sessionStorage.removeItem("ir.fault"));
