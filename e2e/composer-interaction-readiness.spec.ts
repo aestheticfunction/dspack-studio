@@ -13,6 +13,10 @@
  *         follows `sheet-next` as it appears, changes height and goes; `sheet-next`'s primary reached and used by keyboard.
  *   - P5  (added at step 3, run at the baseline's artifact) With `withdraw-confirm` open, the panel scrolled by the wheel
  *         until the confirmation is over the tabs, then Tab to the active tab, at 1440, 1024, 390 and 360 px.
+ *   - P6  (added at the targeted revisions, TR-1, written against 143e516: section 22) The two multi-line fields,
+ *         `edit-summary` and `state-description-input`: from every panel position at which the field is across the
+ *         bar's line, one Tab from the control before it, at 360 × 800, 390 × 844, 768 × 1024, 800 × 360 and 844 × 390.
+ *   - P7  (TR-1, as P6) Every control reached by Tab, forwards and backwards, at 800 × 360 and 844 × 390.
  * RU-RL-1 (RL1-AC1 to AC5, AC7, AC8): a check for unfinished restores that rejects is said, never left busy.
  *   - K1  Check again while every Web Locks request rejects, by keyboard alone; again under the fault; again without it.
  *   - K2  Finish restoring returns a refusal, then its sweep rejects, by keyboard alone.
@@ -232,7 +236,7 @@ async function traverse(page: Page, key: "Tab" | "Shift+Tab", max = 60) {
   return stops;
 }
 
-const VIEWPORTS = { "390x844": { width: 390, height: 844 }, "360x800": { width: 360, height: 800 }, "768x1024": { width: 768, height: 1024 }, "1024x768": { width: 1024, height: 768 }, "1440x900": { width: 1440, height: 900 } } as const;
+const VIEWPORTS = { "390x844": { width: 390, height: 844 }, "360x800": { width: 360, height: 800 }, "768x1024": { width: 768, height: 1024 }, "1024x768": { width: 1024, height: 768 }, "1440x900": { width: 1440, height: 900 }, "800x360": { width: 800, height: 360 }, "844x390": { width: 844, height: 390 } } as const;
 
 test.describe("I4: a control reached by keyboard in the inspector is not hidden by its sticky bar", () => {
   for (const size of ["390x844", "360x800"] as const) {
@@ -424,6 +428,107 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
     await expect(page.getByTestId("sheet-next")).toHaveCount(0);
     await expect.poll(() => panel.evaluate((p) => p.style.scrollPaddingBottom)).toBe("");
   });
+
+  /** TR-1: the inspector's two multi-line fields on the review's walk, each with the control before it in the Tab order. */
+  const FIELDS = [
+    { from: "edit-name", to: "edit-summary", described: true },
+    { from: "state-title-input", to: "state-description-input", described: false },
+  ] as const;
+
+  for (const size of ["360x800", "390x844", "768x1024", "800x360", "844x390"] as const) {
+    test(`P6 ${size} (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it`, async ({ page }, info) => {
+      test.setTimeout(420_000);
+      await page.setViewportSize(VIEWPORTS[size]);
+      await converted(page, `TR-1 ${size}`);
+      await newFieldForm(page);
+      const panel = page.getByTestId("inspector");
+      const cases: Array<{ field: string; at: number; before: { top: number; bottom: number }; stop: Stop; faults: string[] }> = [];
+      const skipped: Array<{ field: string; at: number; why: string }> = [];
+      for (const f of FIELDS) {
+        // The panel positions, 20 px apart, at which the control before the field is wholly shown (a tap could focus it)
+        // and the field is not wholly clear of the bar's 8 px line but begins above the panel's foot. Found with focus
+        // nowhere, by setting the panel's scroll position (the module does not listen for scrolling; the wheel would
+        // leave the panel in the same place).
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        await frames(page);
+        const found = await panel.evaluate(
+          (p, { from, to }) => {
+            const a = p.querySelector<HTMLElement>(`[data-testid="${from}"]`);
+            const b = p.querySelector<HTMLElement>(`[data-testid="${to}"]`);
+            const shown = (e: HTMLElement) => e.getClientRects().length > 0;
+            const bar = [...p.querySelectorAll<HTMLElement>(".cl-bar")].find((x) => getComputedStyle(x).position === "sticky" && shown(x));
+            const tabs = [...p.querySelectorAll<HTMLElement>(".cl-tabs")].find((t) => getComputedStyle(t).position === "sticky" && shown(t));
+            if (!a || !b || !bar) return { error: `missing: ${!a ? from : ""} ${!b ? to : ""} ${!bar ? "bar" : ""}`, positions: [] as number[] };
+            const pr = p.getBoundingClientRect();
+            const foot = pr.top + p.clientTop + p.clientHeight;
+            const max = p.scrollHeight - p.clientHeight;
+            const was = p.scrollTop;
+            const out = new Set<number>();
+            for (let t = 0; t <= max + 19; t += 20) {
+              p.scrollTop = Math.min(t, max);
+              const ra = a.getBoundingClientRect();
+              const rb = b.getBoundingClientRect();
+              const top = bar.getBoundingClientRect().top;
+              const room = tabs ? tabs.getBoundingClientRect().bottom : pr.top + p.clientTop;
+              const hit = document.elementFromPoint(ra.left + ra.width / 2, ra.top + ra.height / 2);
+              const tappable = ra.top >= room - 0.5 && ra.bottom <= top + 0.5 && !!hit && (hit === a || a.contains(hit));
+              const across = rb.bottom > top - 8 + 0.5 && rb.top < foot - 0.5;
+              if (tappable && across) out.add(p.scrollTop);
+            }
+            p.scrollTop = was;
+            return { error: "", positions: [...out] };
+          },
+          { from: f.from, to: f.to },
+        );
+        expect(found.error, `${f.to}: the field, the control before it and the bar are in the panel`).toBe("");
+        for (const at of found.positions) {
+          await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+          await panel.evaluate((p, t) => void (p.scrollTop = t), at);
+          await frames(page);
+          // The designer taps the control before the field (focus, no scroll), then presses Tab.
+          await panel.getByTestId(f.from).evaluate((e) => (e as HTMLElement).focus({ preventScroll: true }));
+          await frames(page);
+          const held = (await measure(page))!;
+          const before = await panel.getByTestId(f.to).evaluate((e) => {
+            const r = e.getBoundingClientRect();
+            return { top: r.top, bottom: r.bottom };
+          });
+          // Still across the line once focus is on the control before it (the module may have moved the panel for that
+          // control's own guidance); otherwise this position is not a case.
+          if (held.id !== f.from || !held.bar || !(before.bottom > held.bar.top - 8 + 0.5 && before.top < held.foot - 0.5)) {
+            skipped.push({ field: f.to, at, why: held.id !== f.from ? `focus on ${held.id}` : `the field at ${Math.round(before.top)}..${Math.round(before.bottom)}, clear of the bar's line` });
+            continue;
+          }
+          await page.keyboard.press("Tab");
+          await expect(panel.getByTestId(f.to), `Tab from ${f.from} reaches ${f.to}`).toBeFocused();
+          await frames(page);
+          const stop = (await measure(page))!;
+          cases.push({ field: f.to, at, before, stop, faults: faults(stop, true) });
+          expect(stop.bar?.id, "sheet-next is shown").toBe("sheet-next");
+          if (f.described) expect(stop.hints.length, `${f.to} is described by its hint`).toBeGreaterThan(0);
+        }
+      }
+      note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+      expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+    });
+  }
+
+  for (const size of ["800x360", "844x390"] as const) {
+    test(`P7 ${size} (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it`, async ({ page }, info) => {
+      test.setTimeout(300_000);
+      await page.setViewportSize(VIEWPORTS[size]);
+      await converted(page, `TR-1 ${size}`);
+      await newFieldForm(page);
+      const forward = await traverse(page, "Tab", 70);
+      const backward = await traverse(page, "Shift+Tab", 90);
+      note({ p: "TR1-P7", size, v: versionOf(info), forward, backward });
+      expect(forward.length, "the traversal stays in the inspector").toBeGreaterThan(20);
+      expect(forward.every((s) => s.bar?.id === "sheet-next"), "sheet-next is shown throughout").toBe(true);
+      expect(forward.some((s) => s.id === "edit-summary"), "the walk reaches Summary").toBe(true);
+      expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+    });
+  }
 });
 
 /* ================================================================== RU-RL-1 and RU-RL-1a: Projects' recovery rows */
