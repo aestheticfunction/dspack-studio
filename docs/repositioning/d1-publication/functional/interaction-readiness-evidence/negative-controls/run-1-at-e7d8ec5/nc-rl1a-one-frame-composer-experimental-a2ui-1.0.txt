@@ -1,0 +1,60 @@
+
+Running 2 tests using 2 workers
+
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:721:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.8s)
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:721:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (6.3s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:721:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      745 |       }
+      746 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 747 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      748 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      749 |       expect(errors).toEqual([]);
+      750 |     });
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:747:62
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1a-one-frame-composer-experimental-a2ui-1.0/composer-interaction-readi-2b513-n-Finish-restoring-10-of-10-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:721:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+
+    Error: after a returned refusal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "restore-finish-<id>": 10,
+    +   "BODY": 10,
+      }
+
+      745 |       }
+      746 |       note({ p: "RL1a-A1", ref, v: versionOf(info), refusal: tally(refusal, id), exception: tally(exception, id) });
+    > 747 |       expect(tally(refusal, id), "after a returned refusal").toEqual({ "restore-finish-<id>": 10 });
+          |                                                              ^
+      748 |       expect(tally(exception, id), "after R-1's exception").toEqual({ "restore-finish-<id>": 10 });
+      749 |       expect(errors).toEqual([]);
+      750 |     });
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:747:62
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1a-one-frame-composer-experimental-a2ui-1.0/composer-interaction-readi-6af4c-n-Finish-restoring-10-of-10-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:721:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:721:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 

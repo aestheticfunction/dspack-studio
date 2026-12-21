@@ -1,0 +1,7 @@
+ apps/composer/experimental/portability/words.ts    |  10 --
+ apps/composer/experimental/shell/focus-later.ts    |  15 +-
+ apps/composer/experimental/shell/projects-home.tsx |  65 ++------
+ apps/composer/experimental/workspace/library.tsx   |   3 -
+ .../experimental/workspace/sticky-clearance.ts     | 179 ---------------------
+ apps/composer/scripts/check-default-artifact.mjs   |   3 -
+ 6 files changed, 14 insertions(+), 261 deletions(-)

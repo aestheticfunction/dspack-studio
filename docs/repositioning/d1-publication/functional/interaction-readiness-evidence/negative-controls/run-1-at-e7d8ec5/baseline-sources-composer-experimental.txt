@@ -1,0 +1,89 @@
+
+Running 3 tests using 3 workers
+
+  ✘  3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (7.8s)
+  ✘  1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:580:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (34.1s)
+  ✘  2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:580:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (34.3s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard 
+
+    Error: the bar's height and 8 px
+
+    the bar's height and 8 px
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    77
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      337 |     const padding = () => panel.evaluate((p) => parseFloat(p.style.scrollPaddingBottom || "0"));
+      338 |     const height = () => bar.evaluate((b) => b.getBoundingClientRect().height);
+    > 339 |     await expect.poll(async () => Math.abs((await padding()) - ((await height()) + 8)), { message: "the bar's height and 8 px" }).toBeLessThanOrEqual(1);
+          |                                                                                                                                   ^
+      340 |     // The bar grows (its text wraps, or more is said): the padding follows.
+      341 |     const was = await height();
+      342 |     await bar.evaluate((b) => void (b.style.paddingBottom = "48px"));
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:339:131
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-74341-eached-and-used-by-keyboard-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:580:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      473 | const alert = (page: Page) => page.getByTestId("import-error");
+      474 | async function checkStopped(page: Page) {
+    > 475 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      476 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      477 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      478 | }
+        at checkStopped (/home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:475:29)
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:593:13
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-7be9a--the-fault-the-row-no-alert-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:580:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      473 | const alert = (page: Page) => page.getByTestId("import-error");
+      474 | async function checkStopped(page: Page) {
+    > 475 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      476 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      477 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      478 | }
+        at checkStopped (/home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:475:29)
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:593:13
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-4e359--the-fault-the-row-no-alert-composer-experimental/error-context.md
+
+  3 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:580:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:580:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert 

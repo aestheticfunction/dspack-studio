@@ -1,0 +1,60 @@
+
+Running 2 tests using 2 workers
+
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:605:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.4s)
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:605:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.3s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:605:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+
+    Error: the rejection is handled
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "TypeError: injected: lock request 1 (composer.experimental.restore.4a0b95c5-b370-4159-862d-430fe840b9f3)",
+    + ]
+
+      616 |       await expect(alert(page)).toHaveText(NOT_COPY);
+      617 |       expect(await stored(page)).toEqual(was);
+    > 618 |       expect(errors, "the rejection is handled").toEqual([]);
+          |                                                  ^
+      619 |     });
+      620 |
+      621 |     test(`K6 ${ref} (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy`, async ({ page }) => {
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:618:50
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1-refused-file-uncaught-composer-experimental-a2ui-1.0/composer-interaction-readi-c1521-age-error-storage-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:605:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+
+    Error: the rejection is handled
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "TypeError: injected: lock request 1 (composer.experimental.restore.ee269a9a-5a77-4da0-be93-18c640477c59)",
+    + ]
+
+      616 |       await expect(alert(page)).toHaveText(NOT_COPY);
+      617 |       expect(await stored(page)).toEqual(was);
+    > 618 |       expect(errors, "the rejection is handled").toEqual([]);
+          |                                                  ^
+      619 |     });
+      620 |
+      621 |     test(`K6 ${ref} (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy`, async ({ page }) => {
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:618:50
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1-refused-file-uncaught-composer-experimental-a2ui-1.0/composer-interaction-readi-58800-age-error-storage-unchanged-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:605:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:605:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged 

@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..afa64acd 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -160,7 +160,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+    * action, so focus they, or their assistive technology, moved to another control while it ran stays there.
+    */
+   const settleFocus = (find: () => HTMLElement | null | undefined) => {
+-    flushSync(() => setRestoring(false));
++    setRestoring(false);
+     focusLater(find, { frames: 2, from: chosenFrom.current });
+   };
+ 

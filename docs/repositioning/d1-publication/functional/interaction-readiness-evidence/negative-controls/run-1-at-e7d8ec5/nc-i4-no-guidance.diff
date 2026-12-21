@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 466ec4ee..6cf01e69 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -117,7 +117,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+       .map((r) => r.bottom);
+     if (!ends.length) return;
+     const by = Math.min(Math.ceil(Math.max(...ends) - (barTop - GAP)), Math.floor(box.top - top));
+-    if (by > 0) panel.scrollTop += by;
++    void by;
+   };
+ 
+   const frame = () => {

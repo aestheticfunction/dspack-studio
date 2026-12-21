@@ -1,0 +1,66 @@
+
+Running 2 tests using 2 workers
+
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:768:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.7s)
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:768:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (27.2s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:768:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-8ccc3686-77e2-4394-80f8-6b6f81e9bde7, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-8ccc3686-77e2-4394-80f8-6b6f81e9bde7, expected project-open-3e2f92cf-63e0-4407-b3e1-b192994b4b92",
+    +   "exception:script: focus on restore-finish-8ccc3686-77e2-4394-80f8-6b6f81e9bde7, expected nav-library",
+    +   "exception:tab: focus on restore-finish-8ccc3686-77e2-4394-80f8-6b6f81e9bde7, expected project-open-3e2f92cf-63e0-4407-b3e1-b192994b4b92",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      825 |       }
+      826 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 827 |       expect(fails).toEqual([]);
+          |                     ^
+      828 |       expect(errors).toEqual([]);
+      829 |     });
+      830 |   }
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:827:21
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1a-no-from-composer-experimental-a2ui-1.0/composer-interaction-readi-ccff4-ng-focus-goes-to-the-target-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:768:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-2b29e746-14b2-4637-8faa-d42cc07d71f9, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-2b29e746-14b2-4637-8faa-d42cc07d71f9, expected project-open-d4a43128-5e8f-4dc4-8c56-da3bd8eaa669",
+    +   "exception:script: focus on restore-finish-2b29e746-14b2-4637-8faa-d42cc07d71f9, expected nav-library",
+    +   "exception:tab: focus on restore-finish-2b29e746-14b2-4637-8faa-d42cc07d71f9, expected project-open-d4a43128-5e8f-4dc4-8c56-da3bd8eaa669",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      825 |       }
+      826 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 827 |       expect(fails).toEqual([]);
+          |                     ^
+      828 |       expect(errors).toEqual([]);
+      829 |     });
+      830 |   }
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:827:21
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1a-no-from-composer-experimental-a2ui-1.0/composer-interaction-readi-a09b1-ng-focus-goes-to-the-target-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:768:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:768:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 

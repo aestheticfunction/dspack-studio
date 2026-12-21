@@ -1,0 +1,17 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..27fd71a0 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -137,11 +137,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     // RU-RL-1 (RL1-D3): if the check after the outcome stops, the outcome is still said, shown (no row is known to say
+     // it), and the designer is told that what is shown may be out of date. Nothing else is done in its place.
+     let found: RecoveryRow[] | null = null;
+-    try {
+-      found = await sweep(true);
+-    } catch {
+-      setFailure(RESTORE.checkStopped);
+-    }
++    found = await sweep(true);
+     setStatus({ text: sentence, busy: false, quiet: !!found && !!id && found.some((r) => "id" in r && r.id === id) });
+   };
+   /**

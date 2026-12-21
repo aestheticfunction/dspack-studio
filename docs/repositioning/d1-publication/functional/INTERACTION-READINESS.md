@@ -10,6 +10,7 @@ done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), sect
 | Code baseline | `main` at `697aa664cd1762df12b2ef3d895adcc45e20c90e` (Recovery UX's merge) |
 | Closure-record reference | `91315e99de55ebb7f9e41d52851c60dcfe800858` (Recovery UX's formal closure, with `19bd31c` and `e843901`), on which this branch starts |
 | Branch | `claude/brave-ramanujan-9dup9k` |
+| Code head | `150807a9187820bc838f0b44b60ce373872b6f42`, the last commit that changes code or tests; the commits after it change `docs/` only |
 | Authorized | A bounded pre-Pilot accessibility and interaction-readiness increment: **I4** (the sticky approval bar over keyboard focus), **RU-RL-1** (Check again and the sweep after a returned outcome, unguarded) and **RU-RL-1a** (focus lost after a refused recovery action; with it, the separately reported focus-stealing concern) |
 | Not done, and not authorized | A workspace redesign; any change of recovery architecture, storage, journal, registry confirmation or lock semantics; the reliability checkpoint and its six items; RO-1 to RO-4; remediation of historical evidence; catalog expansion; A7; A8, whose real-device and screen-reader verification stays mandatory and is not begun; a merge, a deployment or an activation of this work; self-acceptance |
 | Evidence | [interaction-readiness-evidence/](interaction-readiness-evidence/), with a SHA256SUMS manifest |
@@ -188,6 +189,20 @@ refined, the reading of one source path is corrected, and three points of the te
 | Test design | A3 delays only the action's own lock request, not the sweep's after it (otherwise five rows of 1.2 s each delay the re-enabling, and the test measured its own wait). After the removal's dialog closes, a first Tab can leave the document; the "Tab" move presses on (at most three times) until focus is on a control | Both observed on the first baseline runs, before any source change; the final failing-first run is of the spec as committed |
 | Test design | A2 (ordinary timing, 25 Enter and 25 clicks per case) **passes at the baseline**, as expected: RU-RL-1a is intermittent under ordinary timing (22 of 1,300 in the review). It is the repeated control. The deterministic failing-first evidence is A1 (frames on the next microtask), which fails 10 of 10 at the baseline on both the returned refusal and R-1's exception path | The evidence runs of at least 1,300 presses (RL1a-AC2) are made at the baseline and at the head and compared |
 
+### 3.9 Added at step 3, while the corrections were built: what the runs at the head showed
+
+Written as the corrections were built, from runs kept in [interaction-readiness-evidence/step-3/](interaction-readiness-evidence/step-3/).
+RU-RL-1's and RU-RL-1a's decisions were built as written and did not change. I4's were built twice before the form
+that is committed last; I4-D1 ends as it was written at step 1, I4-D2 gains one case, and two tests are added.
+
+| | What | Effect |
+|---|---|---|
+| **First build** (not committed) | I4-D1 and I4-D2 as written, with the case of section 3.8 for a sticky tab only where the tab's top is below the bar's. First run of the spec at the head, A2UI 0.9.1: **25 of 31** (`step-3/first-run-at-head-0.9.1.txt`). P3 failed at 1440, 1024 and 390 px: the scroll padding also applies when the browser scrolls to the confirmation's own buttons, and lifted the confirmation, which stands in the panel's flow, over the tabs; `tab-publish`, reached after it, was wholly under it (1440: the tab at 57 to 89 px, the bar at 14 to 340). P4's 390 px test failed: the padding did not follow a bar grown by its own padding, because the `ResizeObserver` watched the bar's content box. K4 failed for both design systems on the test's own design (section 17, E-4) | The bar is observed by its border box |
+| **Second build**, committed in `e7d8ec5` | The padding chosen when focus arrives in the panel: none while focus is in the bar or on what follows it, so the browser's scroll there is as before. The case for a sticky tab under a bar in the flow applies to any overlap. **31 of 31** at both A2UI versions, and **155 of 155** at each repeated five times (`step-3/second-design-at-e7d8ec5/`) | Superseded. Its observations showed the confirmation lifted when Tab moved from `tab-publish` into it (A2UI 0.9.1: from 389 to 14 px at 1440, and to −52 px at 1024, partly above the panel's top), which no assertion caught: its negative control (the padding whatever focus is on) survived P3, 3 of 3 passing in each A2UI version (`negative-controls/run-1-at-e7d8ec5/`). A probe outside Composer (`step-3/probe-focus-order/`) showed why: **Chromium scrolls a newly focused element into view before it dispatches `focusin`**, on Tab and on `focus()`. A padding chosen at `focusin` is applied one move late; the means I4-D1 described ("measured at once when focus arrives, before the browser scrolls to it") cannot work |
+| **Final build**, `d13dad2` | **I4-D1 as written at step 1:** the padding is the bar's height and 8 px whenever a bar is shown, in place before focus moves (measured from the bar's border box). **I4-D2 gains one case:** with focus in the confirmation, a confirmation in the panel's flow drawn over the panel's tabs is scrolled back until it clears them, as far as it can go before it reaches the foot; its control moves down with it and stays shown. The case for a sticky tab under a bar in the flow is kept for any overlap | Same module, same frame, only while a bar is shown. With focus in the confirmation it now stands 8 px below the tabs (97 px at 1440 and 1024; 217 at 390; 197 at 360). At the baseline it stood at 389 px (A2UI 0.9.1) and 431 px (1.0) at 1440 and 1024, and **over the tabs' last 8 and 20 px at 390 and 360** (`failing-first/observations.jsonl`; `negative-controls/run-3-i4-at-150807a/baseline-sources-*`) |
+| **A control added to P3**, `6aa8698` | With focus in the bar, P3 checked only that the control is not covered. It now also faults a bar, with focus in it, drawn over the tabs while it could still move down (its bottom above the panel's foot): a control on the correction (I4-AC5: the stops are not made worse) | At the baseline it holds at 1440 and 1024 px; at 390 and 360 px it does not, where P3 already fails on `tab-publish`. It catches the second build at every width it runs (`negative-controls/run-2-i4-at-d13dad2/`) |
+| **P3 at 360 px; P5**, `150807a` | P3 ran at 390 px but not at 360 px, the other width I4 names: added. And with focus in the confirmation kept off the tabs, P3 no longer reaches the case for a sticky tab under a bar in the flow; its negative control survived P3 (`run-2-i4-at-d13dad2/`). **P5** reaches it on a path a designer takes: with the confirmation open and focus on the control before the active tab, the panel scrolled by the wheel, 20 px at a time, until the confirmation is first drawn over the tabs, then Tab to the active tab, which must be wholly clear of it; at 1440, 1024, 390 and 360 px | Both run at the baseline's artifact (section 10). I4-AC4's widths become 1440, 1024, 390 and 360 px |
+
 ## 4. Acceptance criteria
 
 Separate for each finding. Evidence types in section 8.
@@ -199,7 +214,7 @@ Separate for each finding. Evidence types in section 8.
 | **I4-AC1** | At 390 × 844 and 360 × 800, the A4 review's own path by keyboard alone (the new field's name, Tab to "Always supplied", Space): the checkbox is wholly visible and wholly above `sheet-next`, and its hint ends above the bar, within the panel |
 | **I4-AC2** | At 390, 360 and 768 px (narrow), every control in the inspector reached by Tab, forwards and backwards, is wholly above `sheet-next`; no reached control is hidden by it, even in part |
 | **I4-AC3** | Wherever it fits between the panel's top and the bar, the guidance that follows a reached control ends above the bar; the control itself is never moved under the panel's top or its tabs to show it |
-| **I4-AC4** | With an approval confirmation open (`withdraw-confirm`), at 1440 × 900, 1024 × 768 and 390 × 844, every control reached by Tab in the inspector, the confirmation's own included, is wholly clear of it |
+| **I4-AC4** | With an approval confirmation open (`withdraw-confirm`), at 1440 × 900, 1024 × 768 and 390 × 844, every control reached by Tab in the inspector, the confirmation's own included, is wholly clear of it. *Amended at step 3 (section 3.9): also at 360 × 800, and a tab reached by Tab after the wheel has drawn the confirmation over the tabs (P5)* |
 | **I4-AC5** | Controls: where no sticky bar is shown (1024 × 768 and 1440 × 900 by default) the panel's scroll padding is not changed and the focus stops are as at the baseline; `sheet-next` still shows the status and its primary, reached and used by keyboard; the padding follows the bar when it appears, changes height and goes |
 | **I4-AC6** | No horizontal overflow at 360 and 390 px; no new axe finding in the inspector (WCAG 2.2 AA tags) |
 | **I4-AC7** | At both A2UI versions (0.9.1, 1.0). Chromium at emulated widths only: real iOS, Safari, VoiceOver and every other screen reader stay A8's (IR-RL-1) |
@@ -288,3 +303,227 @@ keyboard alone; **R** repeated; **FF** failing first; **NC** negative control.
 | RL1a-AC5 | U, FF |
 | IR-AC3 | NC at both A2UI versions, both design systems: no scroll padding (I4-D1); no guidance reveal (I4-D2); Check again uncaught (RL1-D2); `settle` uncaught (RL1-D3); a `catch` that says nothing (RL1-D3); the first showing uncaught (RL1-D6); no `flushSync` (E-6's order alone, RL1a-D1); the original one-frame order (RL1a-D1); no `from` (RL1a-D2) |
 | IR-AC1, AC4 | The diff; the three artifacts at base and head; `check-default-artifact`; `check-experimental-deploy`; the local suites and CI at the exact head |
+
+## 9. What was built
+
+The code head is `150807a` (the last commit that changes code or tests); the commits after it change `docs/` only.
+
+| Finding | Change | Where |
+|---|---|---|
+| **I4** | While a sticky bar (`.cl-bar`, `position: sticky`) is shown in the inspector, the panel's `scroll-padding-bottom` is the bar's height and 8 px, measured from the bar's border box when the bar or the panel changes size, when bars come or go (one measure a frame) and when focus arrives in the panel; cleared when none is shown (I4-D1). A frame after focus arrives, and when a focused control's guidance changes size, the guidance (what its `aria-describedby` names, below it, in the panel) is scrolled into view above the bar, never moving the control under the panel's top or tabs; a bar in the panel's flow drawn over a focused sticky tab, or drawn over the tabs while focus is in the bar itself, is scrolled back until it clears them, as far as it can go before it reaches the foot (I4-D2, with section 3.9) | `experimental/workspace/sticky-clearance.ts` (new: `keepClearOfStickyBar`, `useStickyClearance`); one call in `library.tsx` on the inspector panel (I4-D3). No bar, layout, style or tab order changes |
+| **RU-RL-1** | One sentence pair, `RESTORE.checkStopped` (RL1-D1). Check again clears an earlier alert when it starts and, if its sweep rejects, clears the busy line and shows the alert; focus stays on Check again (RL1-D2). `settle` catches its sweep: the outcome is still said, not busy and not quiet, with the alert (RL1-D3). Both removals clear an earlier alert when the confirmed removal starts (RL1-D4). After `refused-file` and `not-restored` a rejected sweep is caught and their own alert stays (RL1-D5). Projects' first showing shows the alert if its sweep rejects (RL1-D6). The sentence's ASCII part is a `check-default-artifact` marker (RL1-D7) | `projects-home.tsx`, `words.ts`, `check-default-artifact.mjs`. Nothing is removed, finished or retried in place of a sweep; `restore.ts`, `locks.ts`, the registry and every storage reader and writer are unchanged |
+| **RU-RL-1a** and the focus-stealing concern | Every focus move made when a recovery action settles goes through one helper, `settleFocus`: the controls are enabled and drawn at once (`flushSync(() => setRestoring(false))`), then `focusLater` is asked for the move after two frames (RL1a-D1), with `from` set to where the designer chose the action (the row's button, and for a removal the confirmation's button). `focusLater`'s new `from` option measures "focus has moved on" from there: focus on any other element is left where it is; still on one of `from`, or lost, it is moved (RL1a-D2, D3). Targets unchanged (RL1a-D4) | `projects-home.tsx`; `focus-later.ts` (one option; one condition changed). Without `from`, `focusLater` is unchanged |
+
+The diff of code against the baseline: 9 files, under `apps/composer/` and `e2e/`, and the configuration's `testMatch`
+(IR-AC1; the list in section 6, as planned).
+
+## 10. Failing first
+
+Saved in [interaction-readiness-evidence/failing-first/](interaction-readiness-evidence/failing-first/) and, for the
+tests added later, in [negative-controls/](interaction-readiness-evidence/negative-controls/) (`baseline-sources-*`:
+the six source files put back as at `91315e9`, the spec at the head, the experimental artifact rebuilt).
+
+| | At | Result | What failed |
+|---|---|---|---|
+| Unit, `interaction-readiness.test.ts` | `91315e9`'s code (`e593fc7`; again after `98f93b6`, section 17, E-3) | **3 failed**, 13 passed | F1 (`from` is ignored: focus moved to another element is taken back) and S1, both (`RESTORE.checkStopped` is not defined). F2 to F8 and D1 at both design systems pass: `focusLater`'s existing rules and the sweep's data rules hold before the correction |
+| Browser, 29 tests, A2UI 0.9.1 and 1.0 | `91315e9`'s artifact (`e593fc7`) | **21 failed**, 8 passed, in each | P1 and P2 at every width: the reached control under `sheet-next` ("Always supplied" at 803 to 821 px under the bar from 775 at 390; 771 to 789 under 731 at 360). P3 at 390 px: `tab-publish` partly under `withdraw-confirm`. P4 at 390 px: no padding. K1 to K4: no alert. K5: the rejection unhandled (a page error). A1: focus on the page body 10 of 10, after the refusal and after the exception. A3: the script and Tab moves taken back (the "none" and "key" moves pass). **Passing, as controls:** P3 at 1440 and 1024 (no stop covered at the baseline in the Sample), P4 at 1024 and 1440, K6 at both design systems, A2 at both (section 3.8) (`failing-first-summary.txt`) |
+| K7 (added in `4e2f61b`) | `91315e9`'s artifact | **4 failed** of 4 | No alert: the earlier alert is kept, not inserted anew |
+| K4 and P4 at 390 px as corrected in `eacad89` (section 17, E-4, E-5) | `91315e9`'s sources, rebuilt | **3 failed** of 3 in each version | At the same assertions as before the corrections of the tests: K4 no alert, P4 no padding (`run-1-at-e7d8ec5/baseline-sources-*`) |
+| P3 with the control of `6aa8698` | `91315e9`'s sources, rebuilt | P3 at 1440 and 1024 **pass**; P3 at 390 **fails**, in each version | As before: the added assertion holds at 1440 and 1024 px (`run-2-i4-at-d13dad2/baseline-sources-*`) |
+| P3 at 360 px and P5 (added in `150807a`) | `91315e9`'s sources, rebuilt | **5 failed** of 5 in each version | P3 at 360: `tab-publish` under the confirmation (169 to 507 px over the tab at 145 to 189), and the confirmation over the tabs with focus in it. P5 at every width: the tab under the confirmation after the wheel (1440: the tab at 57 to 89 px, the bar from 69) (`run-3-i4-at-150807a/baseline-sources-*`) |
+
+## 11. Passing, at the head
+
+Saved in [interaction-readiness-evidence/passing/](interaction-readiness-evidence/passing/), at `150807a`'s code and
+tests against the head's artifact from `isolation/build-both.sh`.
+
+| | Result |
+|---|---|
+| Unit, `interaction-readiness.test.ts` | **16 of 16**; the Composer units **2,415 of 2,415** (120 files; at the baseline 2,399 and 119, section 1) (`passing/unit-composer.txt`) |
+| Browser, `composer-interaction-readiness.spec.ts`, 36 tests, both design systems, A2UI 0.9.1 and 1.0 | **36 of 36** in each A2UI version (`passing/browser-*.txt`); repeated five times (`--repeat-each=5`): **180 of 180** in each (`passing/repeat5-*.txt`). The spec's observations are kept (`passing/observations-*.jsonl`) |
+| Typecheck | `pnpm -r typecheck`: 18 of 18 packages clean (`regression/pnpm-test-and-typecheck.txt`) |
+
+What the browser tests establish, per criterion:
+
+| | Shown by |
+|---|---|
+| I4-AC1 | P1 at 390 and 360 px, by keyboard alone: "Always supplied" at 726 to 744 px with `sheet-next` from 775 (390), its hint ending at 767; after Space (the hint now three lines) the checkbox at 691 to 709, the hint ending at 766. At 360: 425 to 443, the hint ending at 466 and, after Space, at 499, the bar from 731. Every sampled point is the checkbox |
+| I4-AC2, AC3 | P2 at 390, 360 and 768 px: 60 stops by Tab and 60 by Shift+Tab from the new field's name, every one wholly clear of `sheet-next`, no sampled point the bar, its guidance above the bar where it fits, and none placed under the panel's sticky tabs forwards. **Backwards, some stops are under the sticky tabs**, as at the baseline (IR-RL-5, not I4's bar, and not asserted): at 390 px one stop ("Always supplied", wholly, twice in the 60), at 360 px three (two of them in part), at 768 px five (two of them wholly), in each A2UI version (`passing/observations-*.jsonl`) |
+| I4-AC4 | P3 at 1440, 1024, 390 and 360 px with `withdraw-confirm` open: every stop, the confirmation's own included, wholly clear of it, and with focus in it the confirmation 8 px below the tabs (its top at 97 px at 1440 and 1024, 217 at 390, 197 at 360), not over them. Backwards at 360 px one stop (`test-in-playground`) is a third under the sticky tabs (IR-RL-5). P5 at the same widths: `tab-publish`, reached by Tab after the wheel has first drawn the confirmation over the tabs, every sampled point itself, the confirmation scrolled back to 8 px below it |
+| I4-AC5 | P4 at 1024 and 1440 px: no bar, the padding untouched at every stop (`auto` computed). P4 at 390 px: the padding equals the bar's height and 8 px as the bar appears, grows (its padding changed) and shrinks, and goes at 1440 px; `sheet-primary` reached by Tab, every sampled point itself, and used by Enter (Approve opens its dialog, closed by Escape) |
+| I4-AC6 | P1: no horizontal overflow at 390 and 360 px; axe (WCAG 2.0 to 2.2 A and AA tags) finds nothing in `tabpanel-design` and `sheet-next` |
+| RL1-AC1 | K1: Check again by Enter under the fault: not busy, not "Checking…", the alert (`role="alert"`) with RL1-D1's sentences and next step, focus on Check again, the rows and every stored key as before, no page error; pressed again, the alert is a new element; without the fault, "Checked again.", the alert gone |
+| RL1-AC2 | K2: Finish restoring by Enter returns its refusal, then the sweep's lock request rejects: the refusal's sentence in the status line, not busy, the alert, focus on Finish restoring, storage unchanged, no page error |
+| RL1-AC3 | K3: Remove what was copied by keyboard, then the sweep rejects, a second unfinished restore present: the removal said, the alert, focus on Restore a copy, only the chosen restore's keys gone. K7: Remove from the list, the same, with an earlier alert inserted anew (RL1-D4) |
+| RL1-AC4 | K4: Projects shown while every lock request rejects: the alert, no page error, storage unchanged apart from the project last opened (E-4); shown again without the fault: the row, no alert |
+| RL1-AC5 | K5: a file that is not a copy while every lock request rejects: the refusal's own alert, not RL1-D1's, stays; not busy; no page error |
+| RL1-AC6 | D1 (unit), both design systems: `sweepRestores` rejecting at its first, second and third lock request over a listed restore with its journal, a staged restore, an unreadable journal and a project that is not a restore: every stored value equal before and after, except the listed restore's journal, dropped only when the sweep reached it (its own rule) |
+| RL1-AC7 | K6, no fault: "Checked again." (quiet); a refusal said with focus on Finish restoring; Remove what was copied removes and focuses Restore a copy |
+| RL1-AC8 | K1 to K7 at both design systems and both A2UI versions; Check again, Finish restoring and the removals by keyboard |
+| RL1a-AC1 | A1: frames answered on the next microtask; focus on Finish restoring after 10 of 10 presses of Enter after the refusal and 10 of 10 after the exception |
+| RL1a-AC2 | A2: 25 Enter and 25 clicks per case in the suite; the evidence runs of section 12 |
+| RL1a-AC3, AC4 | A3: the restore's lock delayed; focus moved by script (as assistive technology may, no key) or by Tab while Finish restoring (refusal and exception) or Remove what was copied is pending stays where it was moved; with no move, and with a key that moves nothing, focus goes to the target |
+| RL1a-AC5 | F1 to F8 (unit, `focusLater` over its fake document): with `from`, another element is left; one of `from`, or lost, is moved; a newer move still wins; without `from`, the existing cases unchanged |
+| RL1a-AC6 | A1 to A3 at both design systems and both A2UI versions |
+
+## 12. Repeated, the timing-sensitive tests
+
+Saved in [interaction-readiness-evidence/repeated/](interaction-readiness-evidence/repeated/). A2 with
+`IR_REPEAT=400`: 400 presses of Enter and 400 clicks per design system and A2UI version, 1,600 of each, after a
+returned refusal of Finish restoring, with ordinary timing and no injection.
+
+| | Enter: focus on the page body | Click: focus on the page body |
+|---|---|---|
+| Baseline `91315e9` (`a2-400-at-91315e9*`) | **17 of 1,600** (0.9.1: Astryx 5, shadcn/ui 5; 1.0: 4, 3) | **1 of 1,600** (0.9.1 shadcn/ui) |
+| Head, at `e7d8ec5` (`a2-400-at-head*`) | **0 of 1,600**: focus on the row's Finish restoring after every press | **0 of 1,600** |
+
+The head run is at `e7d8ec5`. The commits after it change `sticky-clearance.ts` and the spec's I4 tests only:
+`projects-home.tsx`, `focus-later.ts` and `words.ts` are byte-identical at `e7d8ec5` and at the code head. The review
+recorded 22 of 1,300 at Recovery UX's head and 5 of 400 at `main`, and none of 3,800 clicks; the baseline here lost
+focus on one click of 1,600.
+
+The whole spec repeated five times at the code head (section 11) runs A1 50 times per case and A2's 50 presses five
+times per case; and the second build's runs (`step-3/second-design-at-e7d8ec5/`), with identical RU-RL-1 and RU-RL-1a
+code, five times more.
+
+## 13. Negative controls
+
+Saved in [interaction-readiness-evidence/negative-controls/](interaction-readiness-evidence/negative-controls/), with
+the scripts (`controls.py`, `nc.sh`). Each browser control is one change to the head's source, applied by script, the
+experimental artifact rebuilt, the tests it takes away run at **both A2UI versions** (both design systems where the
+test has them), the source then restored from git and the head's artifact rebuilt; each record holds its diff, its
+build's output and every result. The unit controls change the source in place and run the unit file.
+
+| Control | What it removes | Caught by | Result (per A2UI version) |
+|---|---|---|---|
+| NC-U1 (unit) | `from`: "focus has moved on" measured from the ask, as at the baseline | F1 | **Caught**, 1 of 16 failed |
+| NC-U2 (unit) | RL1-D1's sentence claims an outcome ("Nothing was removed.") | S1 | **Caught**, 2 of 16 |
+| NC-I1 | I4-D1: no scroll padding | P1, P2, P4 (390) | **Caught**, 6 of 6 |
+| NC-I2 | I4-D1: the bar observed by its content box | P4 (390), at the padding after the bar grows | **Caught**, 1 of 1 |
+| NC-I3 | I4-D2: no guidance reveal | P1 (390), P2 at every width | **Caught**, 4 of 5. P1 at 360 passes: there the checkbox stands mid-panel and its hint fits above the bar unaided; P2 at 360 catches the reveal at that width (the state title's hint) |
+| NC-I4 | I4-D2: no rule for a sticky tab under a bar in the flow | P5 at every width | **Caught**, 4 of 8 (P5; P3 passes, section 3.9) |
+| NC-I5 | I4-D2: no rule for a confirmation over the tabs with focus in it | P3 at every width | **Caught**, 4 of 8 (P3; P5 passes) |
+| NC-I6 | I4 as committed in `e7d8ec5` (the padding chosen at `focusin`; no rule for focus in the confirmation) | P3 at every width | **Caught**, 4 of 4 |
+| NC-R1 | RL1-D2: Check again's sweep not caught | K1 | **Caught**, 2 of 2 |
+| NC-R2 | RL1-D3: `settle`'s sweep not caught | K2, K3 | **Caught**, 4 of 4 |
+| NC-R3 | RL1-D3: caught, but nothing said | K2, K3 | **Caught**, 4 of 4 |
+| NC-R4 | RL1-D4: `setFailure(null)` back where it was (Remove what was copied only) | K7, at "inserted anew" | **Caught**, 2 of 2 |
+| NC-R5 | RL1-D5: the sweep after a refused file not caught | K5, at the page error | **Caught**, 2 of 2 |
+| NC-R6 | RL1-D6: the first showing's sweep not caught | K4 | **Caught**, 2 of 2 |
+| NC-A1 | RL1a-D1: no `flushSync` (the controls enabled by an ordinary update) | A1 | **Caught**, 2 of 2 |
+| NC-A2 | RL1a-D1: the baseline's order for a refusal (one frame, nothing enabled first) | A1 | **Caught**, 2 of 2 |
+| NC-A3 | RL1a-D2: no `from` | A3, the script and Tab moves taken back | **Caught**, 2 of 2 |
+
+Three runs: `run-1-at-e7d8ec5/` (every RU-RL-1 and RU-RL-1a control, and I4's against the second build; superseded
+for I4: there the control "the padding whatever focus is on" survived, section 3.9), `run-2-i4-at-d13dad2/` (I4's
+controls against the final build; NC-I4 survived P3) and `run-3-i4-at-150807a/` (NC-I4 and NC-I5 with P5). The
+RU-RL-1 and RU-RL-1a controls were run against `e7d8ec5`, whose `projects-home.tsx`, `focus-later.ts` and `words.ts`
+are those of the code head. I4's controls in `run-2-i4-at-d13dad2/` ran P3 at four widths: P3 at 360 px had been added
+to the spec in the working tree while that run was in progress, after its `baseline-sources` run (P3 at three widths)
+and before its first control (section 17, E-10). Between `6aa8698` and `150807a` P3 changes only by that width and
+by a helper it shares with P5, its assertions the same; `sticky-clearance.ts` is the same at `d13dad2` and at the code
+head.
+
+## 14. Regression
+
+Saved in [interaction-readiness-evidence/regression/](interaction-readiness-evidence/regression/), at `150807a`'s code
+and tests. Every browser suite ran through `tools/wrapper.config.ts` (section 17, E-9), one at a time, against the
+head's three artifacts that `isolation/build-both.sh` left in place; each log is headed with what it ran. Nothing was
+rerun to pass.
+
+| Suite | Result |
+|---|---|
+⟨REGRESSION⟩
+
+## 15. Isolation
+
+Saved in [interaction-readiness-evidence/isolation/](interaction-readiness-evidence/isolation/). `build-both.sh` built
+the default, experimental and local-only artifacts at the head `150807a` and at the base `91315e9` (code identical to
+`main` `697aa66`), in the repository's own directory, and ran the deployment checks on each (`builds.txt`, exit 0).
+
+| | Result |
+|---|---|
+| Default artifact (`out`) | **Unchanged.** 30 files each; 27 byte-identical; 404.html, index.html and index.txt equal once the build id and the render key are normalised; **0 differences unexplained** (`compare-default.txt`). `check-default-artifact`: the head's 30 files are clean of 138 markers, the base's of 137; the one added is RL1-D7's |
+| Deployment checks | At head and base: `check-experimental-deploy` "configs and artifact pass"; with `--local-artifact`, "out-local carries all 4 runner markers; out-experimental carries none" |
+| Experimental artifact (`out-experimental`) | 58 files each. The inherited `compare-artifacts.py` leaves 9 differences unexplained (`compare-experimental.txt`, exit 1): the change renumbered one chunk (337 to 652) and the workspace module in it (22337 to 52652), and that tool pairs chunks only by name. **`pair-chunks.py`** (new; files paired by name with content hashes, the build id and the renumbered ids as placeholders, then compared module by module: a module over 50,000 characters statement by statement, with identifiers of one or two characters as placeholders) **pairs every file: 46 byte-identical, 12 differing, none alone** (`pair-experimental.txt`). Of the 12: 404.html, index.html, index.txt and chunks 14, 176, 373 and 822 are equal once those are placeholders. Chunk 113, module 57113 (`projects-home.tsx`): 14 runs, each a part of RU-RL-1's or RU-RL-1a's correction (the first showing's `catch`, `settle`'s `try`, the `quiet` condition with `chose` and `byTestId`, the `catch` after a refused file, `settleFocus` in place of the one- and two-frame moves, Check again's `try`, `chose` at Finish restoring and at the removals, `setFailure(null)` moved). Chunk 271, module 22454 (`words.ts`): one insertion, `RESTORE.checkStopped`. Chunk 547, module 19605 (`focus-later.ts`): the `from` rule. Chunk 652 (was 337), module 52652 (`library.tsx`, with `sticky-clearance.ts` inlined): its helpers, the hook with `keepClearOfStickyBar`, a declaration list moved after them, and the closing of the chunk's last module, which changed places with module 23626 (otherwise a renaming). The webpack runtime: its id-to-hash object re-ordered for 337 to 652, then one consistent renaming of one-letter identifiers, `{i↔c}` (`webpack-runtime-renumbered-experimental.txt`, exit 0; the inherited `webpack-runtime.py`, which does not know of the renumbering, fails, `webpack-runtime-experimental.txt`) |
+| Local-only artifact (`out-local`) | The same with chunk 972 to 953 and module 74972 to 24953: **46 byte-identical, 12 differing, none alone** (`pair-local.txt`). Modules 57113, 22454 and 19605 differ exactly as in the experimental artifact, character for character; module 24953 by three runs (the helpers, the hook, the moved declaration list); the webpack runtime re-ordered for 972 to 953, then one consistent renaming (`webpack-runtime-renumbered-local.txt`, exit 0) |
+| The new sentence | At the head, in one file of each of the experimental and local-only artifacts (chunk 271), once; nowhere at the base; nowhere in the default artifact (`explain-experimental.txt`, `explain-local.txt`, `compare-default.txt`) |
+
+The tools copied from `recovery-ux-evidence/isolation/` differ from it only in their paths, base and marker;
+`pair-chunks.py` and `webpack-runtime-renumbered.py` are new, and their outputs are kept beside the inherited tools'.
+
+## 16. Production
+
+Read-only, GET requests only (`production/`), as at the baseline.
+
+| | At the baseline (23:51 UTC) | At the end (⟨PRODTIME⟩) |
+|---|---|---|
+⟨PRODUCTION⟩
+
+This branch deployed, merged and activated nothing.
+
+## 17. Departures from the plan, and own errors
+
+Each is kept in the evidence; nothing was rerun to pass.
+
+| | What | Disposition |
+|---|---|---|
+| **E-1** | **I4-D1's means, as written, cannot work in Chromium,** and the first two builds of I4 had defects that tests caught, or did not (section 3.9). The first build's padding lifted a confirmation in the flow over the tabs; the second build chose the padding at `focusin`, which Chromium dispatches after its scroll, so it applied one move late, and **no assertion caught the lift** (its control survived P3, 3 of 3 in each A2UI version) | Found in the second build's own observations and explained by a probe. The final build is I4-D1 as written, its stated means corrected, with I4-D2's added case. P3 gained a control assertion (`6aa8698`); P3 at 360 px and P5 were added (`150807a`), each run at the baseline first, and every I4 control was run again against the final build (section 13). The second build's passing runs are kept, not presented as the head's |
+| **E-2** | **A host was guessed at step 1.** Before reading the records for the production host, one read-only request was sent to a host name I had assumed; the session's proxy refused it (HTTP 403) and nothing was reached | The host recorded in the closure records was then used (section 1). Recorded as an error of method; no request other than GET was sent to any host |
+| **E-3** | **S1's word check matched "unfinished"** (`finished` inside a longer word), so the test forbade the sentence it requires | Fixed in `98f93b6` (whole words only), before any source change; S1 rerun at the baseline's code: the same 3 of 16 fail (`failing-first/unit-at-91315e9-after-s1-word-fix.txt`) |
+| **E-4** | **K4 compared every stored value across a reload**, and a reload opens the project last opened again, which sets its `lastOpenedAt` (the workspace's behaviour, not the sweep's). At the baseline K4 fails before that comparison (no alert), so it was first seen at the head | Corrected in `eacad89`: that time is left out of the comparison, everything else compared as stored. Rerun at the baseline's sources: fails at the same assertion as before (section 10) |
+| **E-5** | **P4's check that `sheet-primary` did something** missed what Approve does: it opens its own dialog | Corrected in `eacad89`: dialogs are counted too, and the dialog is closed by Escape. At the baseline P4 fails before that check (no padding) |
+| **E-6** | **K7 was added after the failing-first commit** (`4e2f61b`): RL1-D4 (Remove from the list clearing an earlier alert) had no test of its own | Run at the baseline's artifact before the corrections were built: 4 of 4 fail. NC-R4 is caught by it |
+| **E-7** | Test-design fixes before the failing-first commit, each observed on the first baseline runs and recorded in section 3.8: P3's overlap rule (a bar scrolled away above a control is not over it), the tabs rule (the header's controls and the tab itself are not under the tabs), K1's set-up (an unreadable journal, so that Check again is offered), A1's alert mark (only when an alert exists), A3's delay (the action's own lock only) and its Tab move (pressed until focus is on a control) | The committed tests' runs at the baseline are the ones recorded |
+| **E-8** | P5's first form computed the wheel's distance from where the tabs stood at the top of the panel, before they stick, and never drew the confirmation over them: its precondition failed at every width at the head | Corrected before `150807a`: the wheel turns 20 px at a time until the confirmation first reaches the tabs, and the precondition is asserted. The first form was not committed |
+| E-9 | This container's browser, as Recovery UX's E-1: every local browser run went through `tools/wrapper.config.ts` (the browser path, trace off, output outside the repository). The repository's configurations are unchanged but for the new spec's name in `testMatch` | As recorded |
+| **E-10** | **The spec was edited while a control run was in progress.** P3 at 360 px was added to the spec in the working tree after `run-2-i4-at-d13dad2/`'s `baseline-sources` run had finished and before its first control was built; the controls after it ran P3 at four widths, the baseline at three. The runner uses the spec as it stands in the working tree | Recorded in section 13. P3 at 360 px and P5 were then committed (`150807a`) and run at the baseline's sources (`run-3-i4-at-150807a/`: 5 of 5 fail), with NC-I4 and NC-I5 against them. The controls' results are not affected: P3's assertions are the same at every width |
+
+None changes what was authorized or any accepted product rule. RL1-D1 to D7 and RL1a-D1 to D4 are as written before the
+code. I4-D1 is as written, its stated means corrected (E-1); I4-D2 gains one case; I4-AC4's widths gain 360 px and its
+evidence P5 (section 3.9).
+
+## 18. Retained limitations, at the head
+
+| | As observed |
+|---|---|
+| **IR-RL-1** | As written: Chromium at emulated widths, emulated keyboard input. **A8's real-device and screen-reader verification (R28, N29 among them) stays mandatory and was not begun.** Announcement is evidenced by `role="alert"` and the alert's re-insertion |
+| **IR-RL-2** | As written: every fault is injected into the page's own `LockManager.prototype.request`, `requestAnimationFrame`, `SubtleCrypto.prototype.digest` or a delayed lock request; none into Composer's code |
+| **IR-RL-3** | As written: after a rejected sweep the rows may be out of date, and the designer is told so |
+| **IR-RL-4** | As written: guidance named by `aria-describedby`, below its control, is revealed; taller than the room, as far as the control allows |
+| **IR-RL-5** | As written: the inspector's sticky tabs cover controls reached backwards (Shift+Tab), in every layout. Not I4's bar; not corrected. I4-D2's cases keep a confirmation off the tabs; they do not keep the tabs off a control |
+| **IR-RL-6** (new) | I4 is verified with `sheet-next` and with `withdraw-confirm`. `restore-confirm` and `promote-confirm` are the same `.cl-bar`, sticky in the same panel, and take the same code path; they are not exercised separately. A confirmation with focus in it now stands 8 px below the tabs where the padding lifted it, not where the baseline left it (at 1440 and 1024 px, its top at 97 px rather than 389 or 431): wholly shown, but placed differently |
+| **IR-RL-7** (new) | I4-D1 relies on the padding being in place before focus moves, because Chromium scrolls before `focusin` (section 3.9); other engines' order is not verified here (A8) |
+| Carried | As listed in section 5 |
+
+## 19. Exact-head CI
+
+In the pull request's description, read from the job logs at GitHub, as Recovery UX's was: a commit recording it would
+move the head away from the run.
+
+## 20. Acceptance matrix, as observed
+
+| Criteria | Evidence | Observed |
+|---|---|---|
+| I4-AC1 | B, KB, FF, NC (P1; NC-I1, NC-I3) | Met at 390 and 360 px, both versions |
+| I4-AC2, AC3 | B, KB, FF, NC (P2; NC-I1, NC-I3) | Met at 390, 360 and 768 px, both versions |
+| I4-AC4 | B, KB, FF, NC (P3, P5; NC-I4 to NC-I6) | Met at 1440, 1024, 390 and 360 px, both versions |
+| I4-AC5, AC6 | B, KB, NC (P4; NC-I2), axe, overflow | Met |
+| I4-AC7 | Both A2UI versions; Chromium only | Met as bounded; A8 not begun |
+| RL1-AC1 to AC5, AC7, AC8 | B, FI, KB, FF, NC (K1 to K7; NC-R1 to NC-R6) | Met at both design systems and versions |
+| RL1-AC6 | U (D1) | Met |
+| RL1a-AC1 | B, FI, KB, FF, NC (A1; NC-A1, NC-A2) | Met, 10 of 10 per case |
+| RL1a-AC2 | B, KB, R (A2; section 12) | Met: 0 of 1,600 Enter and 0 of 1,600 clicks at the head, against 17 and 1 at the baseline |
+| RL1a-AC3, AC4 | B, FI, KB, FF, NC (A3; NC-A3) | Met |
+| RL1a-AC5 | U, FF, NC (F1 to F8; NC-U1) | Met |
+| IR-AC1 | Diff; isolation (section 15) | ⟨IRAC1⟩ |
+| IR-AC2 | Section 10 | Met |
+| IR-AC3 | Section 13 | Met: every control caught at both A2UI versions, after P5 was added for NC-I4 |
+| IR-AC4 | Sections 14, 19 | ⟨IRAC4⟩ |
+
+## 21. The stop
+
+The work stops here, at the **independent acceptance checkpoint**. The draft pull request is not merged, deployed or
+activated by this branch, and the work is not accepted by its author. A7 and A8 are not begun; A8's real-device and
+screen-reader verification remains mandatory. The reliability checkpoint, RO-1 to RO-4, historical evidence and the
+catalogs are untouched.

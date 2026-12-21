@@ -1,0 +1,7 @@
+baseline-sources [P3 360|P5 ] composer-experimental:  5 failed 
+baseline-sources [P3 360|P5 ] composer-experimental-a2ui-1.0:  5 failed 
+nc-i4-no-tab-rule [P3 |P5 ] composer-experimental:  4 failed  4 passed (21.5s) 
+nc-i4-no-tab-rule [P3 |P5 ] composer-experimental-a2ui-1.0:  4 failed  4 passed (28.7s) 
+nc-i4-no-inbar-rule [P3 |P5 ] composer-experimental:  4 failed  4 passed (23.1s) 
+nc-i4-no-inbar-rule [P3 |P5 ] composer-experimental-a2ui-1.0:  4 failed  4 passed (30.0s) 
+head artifact rebuilt

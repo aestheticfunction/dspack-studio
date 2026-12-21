@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0">
+<div id="p" style="height:400px;overflow:auto;scroll-padding-bottom:300px">
+  <button id="a" style="position:sticky;top:0">A</button>
+  <div style="height:200px"></div>
+  <button id="b">B</button>
+  <div style="height:1000px"></div>
+</div>
+<script>
+const p=document.getElementById('p'); window.log=[];
+p.addEventListener('focusin',e=>{ log.push(['focusin',e.target.id,p.scrollTop]); if(e.target.id==='b') p.style.scrollPaddingBottom='0px'; },true);
+p.addEventListener('scroll',()=>log.push(['scroll',p.scrollTop]));
+</script></body></html>

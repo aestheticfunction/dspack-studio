@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..a06d5dfb 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -140,7 +140,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     try {
+       found = await sweep(true);
+     } catch {
+-      setFailure(RESTORE.checkStopped);
++      /* nothing said */
+     }
+     setStatus({ text: sentence, busy: false, quiet: !!found && !!id && found.some((r) => "id" in r && r.id === id) });
+   };
