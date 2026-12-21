@@ -122,6 +122,8 @@ type Stop = {
   tabsBottom: number;
   inTabs: boolean;
   hints: Array<Box & { id: string }>;
+  /** The bottom of what the panel shows. */
+  foot: number;
   padding: string;
   scrollTop: number;
 };
@@ -174,6 +176,7 @@ const measure = (page: Page): Promise<Stop | null> =>
       tabsBottom: tabs ? tabs.getBoundingClientRect().bottom : contentTop,
       inTabs: !!tabs && tabs.contains(el),
       hints: hints.map((h) => ({ id: h.getAttribute("data-testid") ?? h.id, ...box(h) })),
+      foot: contentTop + panel.clientHeight,
       padding: panel.style.scrollPaddingBottom,
       scrollTop: panel.scrollTop,
     };
@@ -182,7 +185,9 @@ const measure = (page: Page): Promise<Stop | null> =>
 /**
  * What I4-AC2 to AC4 require of one stop. A sticky bar is at the panel's foot, or, once the panel is scrolled past where
  * it stands, above what follows it; either way a control is hidden by it only where the two overlap. So: no sampled
- * point of the control is the bar and its box does not overlap the bar's (a control inside the bar: nothing covers it).
+ * point of the control is the bar and its box does not overlap the bar's (a control inside the bar: nothing covers it;
+ * and, as a control on the correction (I4-AC5), the bar is not drawn over the panel's sticky tabs while it could still
+ * move down, so the correction's scroll padding does not lift a confirmation over them).
  * Reached forwards, it is not placed under the panel's sticky tabs (IR-RL-5 records that backwards it can be: not I4's
  * bar, and not corrected). And the guidance that follows it, wherever it fits between the tabs and a bar below the
  * control, ends above that bar.
@@ -194,6 +199,7 @@ function faults(s: Stop, forward: boolean): string[] {
   const bar = s.bar;
   if (s.inBar) {
     if (s.points.some((p) => p !== "self")) out.push(`${at}: inside the bar, covered (${s.points.join(",")})`);
+    if (bar.top < s.tabsBottom - 0.5 && bar.bottom < s.foot - 0.5) out.push(`${at}: inside the bar, which is drawn over the panel's tabs (${Math.round(s.tabsTop)}..${Math.round(s.tabsBottom)}) at ${Math.round(bar.top)}..${Math.round(bar.bottom)}, above the foot at ${Math.round(s.foot)}`);
     return out;
   }
   const overlaps = s.box.bottom > bar.top + 0.5 && s.box.top < bar.bottom - 0.5;
