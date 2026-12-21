@@ -734,3 +734,26 @@ here.
 | Stop | Pull request 199 kept in draft, at **targeted independent acceptance** |
 
 What the revision found and did is in [INTERACTION-READINESS.md](INTERACTION-READINESS.md), sections 22 onwards.
+
+## 25. Second targeted revisions of the interaction-readiness increment directed
+
+The product owner accepted the targeted independent review's verdict on pull request 199 at `a520dda`
+([../interaction-readiness-corrections-review/REVIEW.md](../interaction-readiness-corrections-review/REVIEW.md),
+published at `6b04c37`: TARGETED REVISIONS REQUIRED; F-2 the condition, F-3 disclosed, F-4 required) and directed a
+second set of targeted revisions. Sections 1 to 24 stand as written; no accepted decision is rewritten here.
+
+| | Decision |
+|---|---|
+| The reviews | The second review preserved unedited, its 158 checksums verified, together with the original review's preservation (144) |
+| **TR-3** | Directed, **explicitly extended to F-3**, which shares F-2's interaction mechanism: automatic panel scrolling does not interrupt ordinary pointer activation. Failing-first tests for F-2 and for F-3, and meaningful negative controls. Keyboard navigation, guidance visibility, touch behaviour and deliberate user focus changes preserved |
+| **TR-4** | Directed: F-4's subpixel overlap corrected at the reported landscape sizes, with the actual geometry of the field, its guidance and its focus indicator verified |
+| The interaction matrix | Keyboard, mouse and emulated touch exercised together before the implementation is completed. No input modality's correctness traded for another's |
+| **TR-5** | Directed: the acceptance record corrected by addition, the inaccurate explanation of the 1.7 px case included |
+| E-12, RU-RL-1, RU-RL-1a, RL1a-D3, IR-RL-8 | **The review's conclusions accepted.** Not reopened |
+| **IR-RL-5** | Kept as designated (section 24): a mandatory pre-Pilot accessibility correction, separately authorized; not implemented in this pull request |
+| A8 | Every obligation retained, the review's newly identified real-device pointer checks included (its section 11, additions 4 to 6) |
+| Procedure | Regression, artifact isolation, evidence verification, production verification and exact-head CI, completed again |
+| Not authorized | A merge, a deployment or an activation; unrelated accessibility remediation; any subsequent roadmap increment; IR-RL-5's correction until separately authorized |
+| Stop | Pull request 199 kept in draft, at **targeted independent acceptance** |
+
+What the revision found and did is in [INTERACTION-READINESS.md](INTERACTION-READINESS.md), sections 24 onwards.

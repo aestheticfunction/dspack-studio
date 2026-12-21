@@ -9,6 +9,10 @@ done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), sect
 TR-2. Section 22 was written before their code, as sections 1 to 8 were; section 23 records what was done and
 observed. The direction is A6-DECISIONS section 24. The stop is at targeted independent acceptance.
 
+**Second targeted revisions directed** after the targeted independent review (TARGETED REVISIONS REQUIRED, F-2, with
+F-3 and F-4): TR-3, TR-4 and TR-5, in section 24 and after, written before their code; the direction is A6-DECISIONS
+section 25. The stop is at targeted independent acceptance.
+
 | | |
 |---|---|
 | Code baseline | `main` at `697aa664cd1762df12b2ef3d895adcc45e20c90e` (Recovery UX's merge) |
@@ -893,3 +897,130 @@ The work stops here, at **targeted independent acceptance**. The pull request st
 deployed or activated, and the revisions are not accepted by their author. RU-RL-1, RU-RL-1a and RL1a-D3 were not
 reopened. IR-RL-5 is not implemented and waits for its own authorization. No subsequent increment is begun; A7 and A8
 are not begun, and A8's real-device and screen-reader verification remains mandatory.
+
+## 24. Second targeted revisions, after the targeted independent review
+
+Written before any code or test of the revision, as sections 1 to 8 and 22 were; what was done and observed follows
+from section 25. The owner's direction is [A6-DECISIONS.md](A6-DECISIONS.md), section 25.
+
+### 24.1 The review, and what the owner directed
+
+The targeted independent review of the pull request at `a520dda` is
+[../interaction-readiness-corrections-review/REVIEW.md](../interaction-readiness-corrections-review/REVIEW.md),
+published at `6b04c37` on `claude/gallant-ramanujan-ysz280`: **TARGETED REVISIONS REQUIRED**. TR-1 resolves F-1 for
+the keyboard and TR-2 corrects the record accurately; one thing previously accepted is not preserved (**F-2**, the
+condition); the same mechanism in I4-D2 since `143e516` is disclosed as an omission of the original review (**F-3**);
+and a half-pixel gap in TR-1's own lines leaves a hint hidden at one position at each landscape size (**F-4**). It is
+preserved unedited in this branch (`63a2b52`): 159 files, 158 of 158 checksums, its tree (`dfeb865a…`) equal to the
+review's. The original review's preservation holds: tree `5a0a1390…`, equal to `fad47fb`'s, 144 of 144.
+
+The owner directed TR-3 (F-2, **explicitly extended to F-3**), TR-4 (F-4) and TR-5 (the record); required the
+keyboard, mouse and emulated touch matrix to be exercised together before the implementation is completed, with no
+modality's correctness traded for another's; accepted the review's conclusions on E-12, RU-RL-1, RU-RL-1a, RL1a-D3
+and IR-RL-8, which are not reopened; kept IR-RL-5 as designated (separately authorized, mandatory before Pilot, not
+implemented here); retained every A8 obligation, the review's real-device pointer checks included; and set the stop at
+**targeted independent acceptance**, with the pull request in draft and no merge, deployment, activation, unrelated
+accessibility remediation or later increment authorized.
+
+### 24.2 F-2, F-3 and F-4, reconciled with the source
+
+**The module at `a520dda`** (`sticky-clearance.ts`). `onFocusIn` (line 155) marks a reveal due whenever focus arrives
+in the panel and asks for a frame; the guidance observer does the same when the focused control's guidance changes
+size (line 77). `frame()` (line 142) makes the reveal on that frame, whatever is happening to the pointer. `reveal()`
+(line 99) then, in order:
+
+1. focus in the bar: a confirmation lifted over the tabs is scrolled back (I4-D2);
+2. the control overlaps a bar standing in the flow above the foot (`travel` above 0): scrolled back (I4-D2);
+3. `if (!overlaps && barTop < box.bottom) return;` (line 128): taken to mean the bar stands above the control;
+4. the control's top under the tabs: return;
+5. what is to end 8 px above the bar: the guidance below the control, and the control itself if it overlaps the bar
+   (`overlaps`, which needs more than half a pixel); the panel is scrolled on by that much, capped at the tabs (I4-D2,
+   TR1-D1).
+
+**F-2 and F-3: one mechanism.** With a mouse, focus arrives when the button goes down. The reveal is made on the next
+frame (about 16 ms); an ordinary click is held 80 to 150 ms. Steps 2 and 5 move the panel while the button is down;
+when it comes up the control is no longer under the pointer, the press and the release are on different elements,
+and the browser delivers the click to their common ancestor. Step 5 with the control overlapping the bar is F-2
+(TR1-D1, new at `a520dda`); step 5 with the control wholly above the bar and its guidance under it is F-3 (I4-D2,
+since `143e516`). Nothing in the module knows a press is under way. The review's observations agree with this
+reading in every row: a tap is unaffected because Chromium sends the touch's press and release before it focuses the
+control (the click follows at once, before the frame); a label is unaffected because it focuses its checkbox only
+when its click is complete; a text field and a select have done their work at the press.
+
+**F-4: the tolerance of step 3.** Step 5's `overlaps` allows half a pixel; step 3 allows none. A field whose foot is
+from 0 to 0.5 px under the bar's top is therefore neither "overlapping" nor "above the bar" to the code, but taken by
+step 3 for a control below the bar, and the function returns before the guidance is considered. The intent of step 3
+(its comment: the panel scrolled past where the bar stands, nothing below the control under it) is that the bar is
+wholly above the control: its bottom at or above the control's top.
+
+**What is not the module's**: the focus ring. `:focus-visible` (`apps/composer/app/globals.css`) draws a 2 px outline
+at a 2 px offset; a text field matches it however focus arrived. Its lower side lies 2 to 4 px below the field's box.
+Where TR1-D1 or I4-D2 moves a field, the field ends 8 px or more above the bar and the ring is clear of it; where the
+browser leaves a field from half a pixel under the bar to 8 px above it and nothing overlaps (N-5), the ring's lower
+side can be under the bar (section 23.3's sentence on the 1.7 px case is corrected in 24.5).
+
+### 24.3 TR-3 and TR-4: decisions
+
+| | Decision |
+|---|---|
+| **TR3-D1** | **A control pressed with a pointer is not moved before the press is over.** While the primary button of a pointer is down after a press in the panel (`pointerdown` with `button` 0, of a mouse, a pen or a touch contact), `frame()` makes no reveal: the reveal due a frame after focus, or on a change of the guidance's size, waits. When the press ends (`pointerup` or `pointercancel`, anywhere in the window) a frame is asked for, and the reveal is made then: after the browser has delivered the click, which it dispatches with the release, before any frame. Every step of `reveal()` waits, not only the two that F-2 and F-3 name, so the rule holds for each. The press's own end is the signal; no timer |
+| **TR3-D2** | A press whose end the page does not see does not hold the step back for good: the press is also over when the window loses focus (`blur`) and at a key press other than a modifier alone (Shift, Control, Alt, Meta). Keyboard navigation never waits on a press. A press with another button (a context menu's) is not tracked, and is as at `a520dda` |
+| **TR3-D3** | Touch is unchanged in Chromium: a tap's press and release come before the browser focuses the control, so the reveal finds no press under way and is made a frame after focus, as at `a520dda` (TR1-D2's tap stands). Where an engine focuses at the touch's start, the same rule holds the move until the finger lifts (A8, the review's addition 4) |
+| **TR3-D4** | Preserved after the press: the reveal is still made, so a control focused by a press is cleared of the bar and has its guidance shown once the press is over (TR1-D2, I4-D2). It acts on the control that has focus when it runs, as now (`el === watched`): a designer, or assistive technology, that moved focus elsewhere during the press is followed, never overridden. The keyboard path is unchanged: no press, no wait |
+| **TR3-D5** | A second press that follows a first quickly (a double click) can meet the panel as moved after the first press. Observed in the interaction matrix and recorded; not designed for here. A drag that starts on a control is not disturbed: nothing moves until the button is released |
+| **TR4-D1** | Step 3 returns only when the bar is wholly above the control: `!overlaps && edge.bottom <= box.top + 0.5`. A field from 0 to 0.5 px under the bar's top then reaches step 5, and its guidance is shown above the bar, the field with it. The half-pixel tolerance of `overlaps` is unchanged, so a field with no guidance that far under the bar is left where it is (I4-AC2's measure; N-5, which the owner did not direct, is unchanged) |
+| **TR-D6** | Scope: `sticky-clearance.ts` alone changes in source, with the spec. No layout, style, markup, tab order or bar change; IR-RL-5 untouched (the new rule moves nothing that was not moved before, only later) |
+
+### 24.4 Acceptance criteria, separate for each revision
+
+Evidence types as in section 8. "Held as a click is": the mouse button down, three of the page's frames and 80 ms,
+the button up, nothing else between.
+
+| | Criterion |
+|---|---|
+| **TR3-AC1** (F-2) | At 390 × 844, 768 × 1024 and 844 × 390, at both A2UI versions: `new-field-required` with 14 px of its box above `sheet-next`, pressed with the mouse 3 px above the bar and again 3 px below its own top, held as a click is, changes; `new-field-cancel` placed the same way and pressed 3 px above the bar, acts (the new field's form closes). Once the press is over, the checkbox, still focused, is wholly clear of the bar and its hint ends above it (P9) |
+| **TR3-AC2** (F-3) | The same sizes and versions: `new-field-required` wholly shown 9 px above the bar, its hint under the bar, pressed with the mouse at its centre and held, changes; once the press is over its hint ends above the bar (P9) |
+| **TR3-AC3** (touch preserved) | The same placements tapped (emulated touch, 390 × 844 and 844 × 390, both versions): the checkbox changes and Cancel acts; `edit-summary` partly under the bar, tapped above the bar, has focus and is then wholly clear of the bar with its hint above it, as at `a520dda` (P10) |
+| **TR3-AC4** (mouse on other controls, and deliberate focus) | `edit-summary` partly under the bar, pressed with the mouse above the bar and held: focused, takes typed text, and once the press is over is wholly clear with its hint above the bar. With a press held on `new-field-required`, focus moved by script to `new-field-name`: when the press ends, focus is still on `new-field-name` and the panel is not scrolled for the checkbox. Both at 390 × 844 and 844 × 390, both versions (P10) |
+| **TR3-AC5** (keyboard preserved) | P1 to P7 pass unchanged at both versions, once and five times over. A press the page did not see end (a `pointerdown` in the panel with no release) does not hold the keyboard back: Tab from it reaches `edit-summary` partly under the bar, and it is cleared with its hint shown (P11) |
+| **TR3-AC6** (failing first, controls) | P9 fails at `a520dda`'s artifact at both versions, on the F-2 cases and on the F-3 case. Negative controls in rebuilt artifacts, both versions: NC-P1 (no press tracked) fails P9; NC-P2 (only TR1-D1's step waits, not the guidance step) fails P9's F-3 case and passes its F-2 cases; NC-P3 (nothing asked for when the press ends) fails P10's after-the-press assertions; NC-P4 (TR3-D2 removed) fails P11; NC-P5 (the wait ends at the next frame, not at the release) fails P9 |
+| **TR3-AC7** (the matrix) | Before the implementation is completed: keyboard (Tab, Shift+Tab, Space, Enter), mouse (held, quick, double click, press and drag off) and emulated touch (tap) on the checkbox's box, its label, Cancel, a text field, `edit-summary` and the kind select, in three placements (clear; wholly above with the guidance under the bar; partly under the bar), at 390 × 844, 768 × 1024 and 844 × 390, at both versions, at `a520dda` and at the candidate. No activation delivered at `a520dda` or at `main` is lost at the candidate; every activation lost at `a520dda` for F-2 and F-3 is delivered; the guidance shown after a press at `a520dda` is shown at the candidate once the press is over; the keyboard rows are the same. Departures recorded, not hidden |
+| **TR4-AC1** (F-4) | At 800 × 360 and 844 × 390, at both versions: from every whole-pixel panel position at which the control before the field can be tapped and the field's foot lies between 10 px above the bar's top and the panel's foot, one Tab: `edit-summary` and `state-description-input` end at or above the bar's top (no overlap at all), not under the tabs; Summary's hint ends at least 8 px above the bar wherever field and hint fit; and the focus indicator (the box with the computed outline width and offset) ends at or above the bar's top (P8) |
+| **TR4-AC2** (failing first, control) | P8 fails at `a520dda`'s artifact at both landscape sizes and both versions (F-4's positions). With step 3 as at `a520dda` in a rebuilt artifact (NC-F4), P8 fails again |
+| **TR4-AC3** (N-5 unchanged) | At 360 × 800 and 390 × 844, the whole-pixel positions at which the browser leaves `state-description-input` from half a pixel under the bar to 8 px above it are observed with the ring's geometry, at `a520dda` and at the revised head, and are the same (an evidence probe, not an assertion) |
+| **TR5-AC1** | The record corrected by addition: R-3 (the 1.7 px case's focus indicator), R-4 (section 23.3's 8 px claim and 23.10's I4-AC3), R-5 (TR1-D2 and a press), IR-RL-8 as the review observed it; F-2, F-3, F-4 and N-5 recorded with what is done about each; nothing already written removed |
+| **TR-AC8** | Scope and regression: in source `sticky-clearance.ts` alone; the default artifact unchanged; the experimental and local-only artifacts differ from `a520dda`'s only in the module's chunk. `pnpm test`, typecheck, every browser suite; the evidence manifests verified, the two reviews' 144 and 158 among them; production read (GET only); exact-head CI read from the job logs; the performance thresholds unchanged, nothing recalibrated |
+
+### 24.5 TR-5: what the record says that is corrected, by addition
+
+| | Where | The correction |
+|---|---|---|
+| **R-3** | Section 23.3, the 1.7 px case | The field's focus indicator is not its border colour alone: from the keyboard it also carries the global `:focus-visible` outline (2 px, offset 2 px), whose lower side lies 2 to 4 px below the box. At that position (gap 1.67 px) the ring's lower side is wholly under the bar; three sides and the border colour are in view. The case meets the criteria as written (I4-AC2, TR1-AC1) and is one of a band (N-5) |
+| **R-4** | Section 23.3, "each field, and Summary's hint, ends at least 8 px above the bar but one"; section 23.10, I4-AC3 "met at the revised head" | True of P6's 63 positions only. At whole-pixel steps the state's description is left inside the 8 px line at eight or nine positions a portrait size (N-5), and Summary's hint was hidden at one position a landscape size (F-4). I4-AC3 at `a520dda` is met but for F-4 |
+| **R-5** | Section 22.3, TR1-D2; section 23 | TR1-D2 names a press on a partly hidden field as intended and considers only fields. With a control that acts on a click, the move made a frame after a mouse press loses the click (F-2, at `a520dda`), as the guidance step did since `143e516` (F-3) |
+| IR-RL-8 | Section 22.6 | The review exercised `example-json`: cleared wherever it fits at every size the increment names and at the two landscape sizes; under about 350 px of height its top is kept and the line being edited is shown |
+
+### 24.6 Retained, and added
+
+- **IR-RL-1** (A8) unchanged and mandatory, with the original review's three additions and the second review's three
+  (its section 11): a press and a tap on real devices and in other engines (F-2, F-3); panels that rest at fractional
+  positions (F-4, N-5); an on-screen keyboard (IR-RL-8).
+- **IR-RL-5**: as designated. Not corrected; TR-3 and TR-4 move nothing that was not moved before.
+- **N-5** (the review's): the 8 px line is not kept for a field the browser leaves inside it; under 4 px the ring's
+  lower side is under the bar. Recorded; the owner's to choose; not changed (TR4-D1).
+- The review's T-7 is answered by P9 to P11; T-8 in part by P8 (the landscape sizes, a pixel at a time). T-2 (the
+  limit at the tabs), the 8 px (its mutant t5) and `example-json` remain test obligations for when the module is next
+  touched.
+- IR-RL-2 to IR-RL-4, IR-RL-6 and IR-RL-7 as written and amended; IR-RL-8 as observed by the review; every deferred
+  obligation of sections 21, 22.6 and 23.11 and of both reviews' sections 11 preserved; the performance thresholds
+  unchanged.
+
+### 24.7 Sequence
+
+| Step | What |
+|---|---|
+| S1 | This section, A6-DECISIONS section 25 and roadmap 7.51; no source |
+| S2 | P8 to P11, committed at code identical to `a520dda`, run against `a520dda`'s experimental artifact at both A2UI versions, and seen to fail on the intended assertions (P10 and P11's preservation assertions pass there, as controls) |
+| S3 | TR3-D1, TR3-D2 and TR4-D1 in source |
+| S4 | The interaction matrix (TR3-AC7) at `a520dda` and at the candidate, both versions, before the implementation is completed; P1 to P11 pass, once and five times over; the negative controls, both versions; N-5 observed (TR4-AC3) |
+| S5 | TR-5 in the record; regression (every suite), isolation against `a520dda` and `91315e9`, the evidence manifests, production read (GET only), the push, exact-head CI read into the pull request's description; the stop at targeted independent acceptance |
