@@ -1,0 +1,8 @@
+# playwright.composer-smoke.config.ts, at 150807a's code and tests, through tools/wrapper.config.ts (CFG=playwright.composer-smoke.config.ts), against the head's artifacts from isolation/build-both.sh
+TypeError: p.testMatch.filter is not a function or its return value is not iterable
+    at map (file:///tmp/claude-0/s/888723837667/scratchpad/tools/wrapper.config.ts:14:90)
+    at Array.map (<anonymous>)
+    at file:///tmp/claude-0/s/888723837667/scratchpad/tools/wrapper.config.ts:14:4
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+EXIT 1
+Mon Dec 21 03:46:36 UTC 2026

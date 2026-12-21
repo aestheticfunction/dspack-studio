@@ -1,0 +1,210 @@
+# playwright.composer-local.config.ts, at 150807a's code and tests, through tools/wrapper.config.ts (CFG=playwright.composer-local.config.ts), against the head's artifacts from isolation/build-both.sh
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 69 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 4f28851b at 2026-12-21T03:42:11.900Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✓   1 [composer-local] › e2e/composer-local-a6-3a.spec.ts:161:1 › S1 · an ordinary finalized device version, record readable: sent and stored, as before (2.5s)
+[WebServer] composer-runner: seeded demonstration beaf0899 at 2026-12-21T03:42:15.315Z
+  ✓   2 [composer-local] › e2e/composer-local-a6-3a.spec.ts:173:3 › S2 · the same version, record unreadable before the page loads: refused, nothing leaves, the record is kept (2.9s)
+[WebServer] composer-runner: seeded demonstration ee6ef05f at 2026-12-21T03:42:18.305Z
+  ✓   3 [composer-local] › e2e/composer-local-a6-3a.spec.ts:173:3 › S2 · the same version, record unreadable after the page loaded: refused, nothing leaves, the record is kept (3.2s)
+[WebServer] composer-runner: seeded demonstration 3f6ce290 at 2026-12-21T03:42:21.392Z
+  ✓   4 [composer-local] › e2e/composer-local-a6-3a.spec.ts:188:1 › S3 · a finalized block-made version with unresolved block items, record readable: refused, nothing leaves (2.9s)
+[WebServer] composer-runner: seeded demonstration 0198ec22 at 2026-12-21T03:42:24.683Z
+  ✓   5 [composer-local] › e2e/composer-local-a6-3a.spec.ts:202:1 › S4 · a genuinely packaged Sample version, record unreadable: sent, as the owner accepts (3.8s)
+[WebServer] composer-runner: seeded demonstration d6053be5 at 2026-12-21T03:42:28.373Z
+  ✓   6 [composer-local] › e2e/composer-local-a6-3a.spec.ts:213:1 › S5 · an ordinary draft, record made unreadable while the confirmation is open: refused before it is finalized (3.7s)
+[WebServer] composer-runner: seeded demonstration e43d3f79 at 2026-12-21T03:42:32.218Z
+  ✓   7 [composer-local] › e2e/composer-local-a6-3a.spec.ts:234:1 › S6 · the record becomes unreadable during preparation, after the draft is final here: refused at the late gate, nothing leaves (3.9s)
+[WebServer] composer-runner: seeded demonstration f640efe1 at 2026-12-21T03:42:36.023Z
+  ✓   8 [composer-local] › e2e/composer-local-a6-3a.spec.ts:256:1 › S7 · Send as the next number from a finalized version, record unreadable: refused before a new draft is made (3.6s)
+[WebServer] composer-runner: seeded demonstration 23a2eb70 at 2026-12-21T03:42:39.368Z
+  ✓   9 [composer-local] › e2e/composer-local-a6-3a.spec.ts:273:1 › S8 · a block-made draft with an unresolved block item, record readable: Send is not offered, nothing leaves (3.3s)
+[WebServer] composer-runner: seeded demonstration 41cea11b at 2026-12-21T03:42:42.917Z
+  ✓  10 [composer-local] › e2e/composer-local-a6-3a.spec.ts:289:1 › recorded · the record made unreadable as the request leaves the page (3.4s)
+[WebServer] composer-runner: seeded demonstration 3e5749b4 at 2026-12-21T03:42:46.458Z
+  ✓  11 [composer-local] › e2e/composer-local-agents.spec.ts:117:1 › ready and eligible with the full key; screens in place but not eligible with the find-only key; each answer is its own key's (3.9s)
+[WebServer] composer-runner: seeded demonstration a4a86ccc at 2026-12-21T03:42:50.219Z
+  ✓  12 [composer-local] › e2e/composer-local-agents.spec.ts:166:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again (3.7s)
+[WebServer] composer-runner: seeded demonstration fd224ca5 at 2026-12-21T03:42:53.784Z
+  ✓  13 [composer-local] › e2e/composer-local-agents.spec.ts:216:1 › published for A2UI 0.9.1 and not offered in 1.0; the 0.9.1 answer is kept for 0.9.1 (3.7s)
+[WebServer] composer-runner: seeded demonstration c631db6c at 2026-12-21T03:42:57.946Z
+  ✓  14 [composer-local] › e2e/composer-local-agents.spec.ts:238:1 › staging first: a composition missing in one group; open the exact version; publish it to the intended group separately; observe that group (4.6s)
+[WebServer] composer-runner: seeded demonstration 37f215c7 at 2026-12-21T03:43:02.491Z
+  ✓  15 [composer-local] › e2e/composer-local-agents.spec.ts:292:1 › navigation opens only the exact version: a different v5 on this device is said, and nothing else is opened (5.0s)
+[WebServer] composer-runner: seeded demonstration c4c68d87 at 2026-12-21T03:43:07.146Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓  16 [composer-local] › e2e/composer-local-agents.spec.ts:322:1 › a lost observation keeps the earlier answer, dated, as not current; Ask now recovers; a changed publication makes an answer old (3.4s)
+[WebServer] composer-runner: seeded demonstration b3e8d967 at 2026-12-21T03:43:10.528Z
+[WebServer] composer-runner: seeded demonstration 60157c31 at 2026-12-21T03:43:13.697Z
+  ✓  17 [composer-local] › e2e/composer-local-agents.spec.ts:348:1 › the demonstration changes: nothing asked before is drawn as this session's (4.4s)
+[WebServer] composer-runner: seeded demonstration b420ce56 at 2026-12-21T03:43:15.209Z
+  ✓  18 [composer-local] › e2e/composer-local-agents.spec.ts:359:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only (3.9s)
+[WebServer] composer-runner: seeded demonstration ea64cce1 at 2026-12-21T03:43:19.208Z
+  ✓  19 [composer-local] › e2e/composer-local-agents.spec.ts:407:1 › the device's own evaluation stays, closed, under the group's answer; Agents and the Publish panel lead to each other (3.7s)
+[WebServer] composer-runner: seeded demonstration 390f546e at 2026-12-21T03:43:22.649Z
+  ✓  20 [composer-local] › e2e/composer-local-agents.spec.ts:440:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone (3.4s)
+[WebServer] composer-runner: seeded demonstration 1767ce02 at 2026-12-21T03:43:26.301Z
+  ✓  21 [composer-local] › e2e/composer-local-agents.spec.ts:440:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone (3.7s)
+[WebServer] composer-runner: seeded demonstration 4020a535 at 2026-12-21T03:43:29.712Z
+  ✓  22 [composer-local] › e2e/composer-local-agents.spec.ts:440:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone (3.8s)
+[WebServer] composer-runner: seeded demonstration 43f39604 at 2026-12-21T03:43:33.987Z
+  ✓  23 [composer-local] › e2e/composer-local-d13a.spec.ts:22:1 › AC57: a project's Compositions asks the runner nothing; the Sample stays the connected demonstration (5.9s)
+[WebServer] composer-runner: seeded demonstration 3eaec957 at 2026-12-21T03:43:39.811Z
+  ✓  24 [composer-local] › e2e/composer-local-v6d.spec.ts:64:1 › V6d: Approved for is its facts, as labelled lines, then its actions; every word and step stays (3.1s)
+[WebServer] composer-runner: seeded demonstration d5e5c4ac at 2026-12-21T03:43:42.731Z
+  ✓  25 [composer-local] › e2e/composer-local-v6d.spec.ts:115:3 › V6d: the Publish tab at 1440 px passes axe, scrolls no sideways, and its actions are 44 px on a phone (3.4s)
+[WebServer] composer-runner: seeded demonstration 8b04973f at 2026-12-21T03:43:46.082Z
+  ✓  26 [composer-local] › e2e/composer-local-v6d.spec.ts:115:3 › V6d: the Publish tab at 390 px passes axe, scrolls no sideways, and its actions are 44 px on a phone (3.6s)
+[WebServer] composer-runner: seeded demonstration 94123425 at 2026-12-21T03:43:49.723Z
+  ✓  27 [composer-local] › e2e/composer-local.spec.ts:113:1 › the demonstration: send, approve and publish v5; agents can't run it; stop publishing and v4 is eligible again (6.5s)
+[WebServer] composer-runner: seeded demonstration b7341639 at 2026-12-21T03:43:56.293Z
+  ✓  28 [composer-local] › e2e/composer-local.spec.ts:282:1 › AC12: no file of the local-only artifact holds key material (1.4s)
+[WebServer] composer-runner: seeded demonstration 504ee162 at 2026-12-21T03:43:57.624Z
+[WebServer] composer-runner: test person: Ben
+  ✓  29 [composer-local] › e2e/composer-local.spec.ts:293:1 › AC5: an author-only person is shown their roles and offered Copy approval request; the authority is unchanged (3.7s)
+[WebServer] composer-runner: seeded demonstration d89e5ec6 at 2026-12-21T03:44:01.402Z
+  ✓  30 [composer-local] › e2e/composer-local.spec.ts:319:1 › AC4, AC26 and AC23: A2UI 1.0 is approved on its own; before then, a missing screen never reads eligible (5.1s)
+[WebServer] composer-runner: seeded demonstration 47cc9e38 at 2026-12-21T03:44:06.644Z
+  ✓  31 [composer-local] › e2e/composer-local.spec.ts:351:1 › AC7: withdrawal needs a reason and ends every publication; restoring one A2UI version leaves the other voided (3.9s)
+[WebServer] composer-runner: seeded demonstration b53de33c at 2026-12-21T03:44:10.289Z
+  ✓  32 [composer-local] › e2e/composer-local.spec.ts:383:1 › AC20: a different v5 already on the authority is a conflict, offered as v6; nothing is overwritten (4.3s)
+[WebServer] composer-runner: seeded demonstration 24f76011 at 2026-12-21T03:44:14.551Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"approve","offline":false}
+[WebServer] composer-runner: lost the answer to approve, which the authority answered 200 (fault switch)
+  ✓  33 [composer-local] › e2e/composer-local.spec.ts:422:3 › AC21: Approve's answer lost after-forwarding: outcome not known, until Check now says what is true now (3.1s)
+[WebServer] composer-runner: seeded demonstration e95f517c at 2026-12-21T03:44:17.741Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"approve","offline":false}
+[WebServer] composer-runner: lost approve before forwarding (fault switch)
+  ✓  34 [composer-local] › e2e/composer-local.spec.ts:422:3 › AC21: Approve's answer lost before-forwarding: outcome not known, until Check now says what is true now (3.4s)
+[WebServer] composer-runner: seeded demonstration 9de34868 at 2026-12-21T03:44:21.192Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"validate","offline":false}
+[WebServer] composer-runner: lost validate before forwarding (fault switch)
+  ✓  35 [composer-local] › e2e/composer-local.spec.ts:443:1 › partial: Send stores v5 and its checks get no answer; it reads stored, not checked, until Run the authority's checks (4.1s)
+[WebServer] composer-runner: seeded demonstration 6f0b1ff2 at 2026-12-21T03:44:25.205Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓  36 [composer-local] › e2e/composer-local.spec.ts:465:1 › AC11: the runner stops answering: the last answer stays, dated and marked old; it comes back when the runner does (3.7s)
+[WebServer] composer-runner: seeded demonstration 21e320be at 2026-12-21T03:44:29.107Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓  37 [composer-local] › e2e/composer-local.spec.ts:488:1 › AC11: a runner that has not answered since the page opened: nothing from the authority is drawn, nothing is offered to send (3.4s)
+[WebServer] composer-runner: seeded demonstration cd5f54e0 at 2026-12-21T03:44:32.542Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓  38 [composer-local] › e2e/composer-local.spec.ts:508:1 › AC11: asking what agents get while the runner is not answering marks every earlier answer old (3.5s)
+[WebServer] composer-runner: seeded demonstration d39b05c9 at 2026-12-21T03:44:36.034Z
+  ✓  39 [composer-local] › e2e/composer-local.spec.ts:532:3 › AC15 and AC24 at 1280: the person is in the scope label, the roles in the panel; the canvas starts within 200 px (3.4s)
+[WebServer] composer-runner: seeded demonstration 33d10dae at 2026-12-21T03:44:39.410Z
+  ✓  40 [composer-local] › e2e/composer-local.spec.ts:532:3 › AC15 and AC24 at 820: the person is in the scope label, the roles in the panel; the canvas starts within 300 px (3.5s)
+[WebServer] composer-runner: seeded demonstration aa8d1332 at 2026-12-21T03:44:42.866Z
+  ✓  41 [composer-local] › e2e/composer-local.spec.ts:532:3 › AC15 and AC24 at 390: the person is in the scope label, the roles in the panel; the canvas starts within 360 px (3.0s)
+[WebServer] composer-runner: seeded demonstration 8604f61b at 2026-12-21T03:44:45.732Z
+  ✓  42 [composer-local] › e2e/composer-local.spec.ts:556:1 › AC15 and AC24 at 390 with the fallback faces: the local scope label keeps two lines; the canvas starts within 360 px (2.8s)
+[WebServer] composer-runner: seeded demonstration 36221e43 at 2026-12-21T03:44:48.486Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓  43 [composer-local] › e2e/composer-local.spec.ts:579:3 › no axe finding at 1440 px in the connected Publish panel, the stale state and the send dialog (5.2s)
+[WebServer] composer-runner: seeded demonstration bc2b3bc4 at 2026-12-21T03:44:53.894Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓  44 [composer-local] › e2e/composer-local.spec.ts:579:3 › no axe finding at 820 px in the connected Publish panel, the stale state and the send dialog (5.1s)
+[WebServer] composer-runner: seeded demonstration 7020a9c0 at 2026-12-21T03:44:59.062Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓  45 [composer-local] › e2e/composer-local.spec.ts:579:3 › no axe finding at 390 px in the connected Publish panel, the stale state and the send dialog (4.8s)
+[WebServer] composer-runner: seeded demonstration 20fe428a at 2026-12-21T03:45:03.676Z
+  ✓  46 [composer-local] › e2e/composer-local.spec.ts:614:1 › AC22: an observation names its source, time and key; the find-only key's answer is that key's (2.7s)
+[WebServer] composer-runner: seeded demonstration 7765f2f2 at 2026-12-21T03:45:06.540Z
+[WebServer] composer-runner: test person: Ben
+  ✓  47 [composer-local] › e2e/composer-local.spec.ts:633:1 › the harness: the person is switched outside the product, and a page left open is told to reload (4.4s)
+[WebServer] composer-runner: seeded demonstration 774a0873 at 2026-12-21T03:45:10.839Z
+[WebServer] composer-runner: test person: Ben
+  ✓  48 [composer-local] › e2e/composer-local.spec.ts:648:1 › N1: inside the harness, Ben's Copy approval request reaches the clipboard, and sends nothing (3.1s)
+[WebServer] composer-runner: seeded demonstration 6f3e72c6 at 2026-12-21T03:45:14.084Z
+[WebServer] composer-runner: seeded demonstration 280aaae6 at 2026-12-21T03:45:16.913Z
+  ✓  49 [composer-local] › e2e/composer-local.spec.ts:678:1 › a page left open across a reset is told the demonstration changed, and sends nothing more (4.3s)
+[WebServer] composer-runner: seeded demonstration 0701817e at 2026-12-21T03:45:18.376Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"publish","offline":false}
+[WebServer] composer-runner: lost publish before forwarding (fault switch)
+  ✓  50 [composer-local] › e2e/composer-local.spec.ts:746:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads concierge-staging's records only (3.5s)
+[WebServer] composer-runner: seeded demonstration e2f4901b at 2026-12-21T03:45:21.998Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"publish","offline":false}
+[WebServer] composer-runner: lost the answer to publish, which the authority answered 200 (fault switch)
+  ✓  51 [composer-local] › e2e/composer-local.spec.ts:746:3 › B1: Publish v4 to concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads concierge-staging's records only (3.7s)
+[WebServer] composer-runner: seeded demonstration bef95c75 at 2026-12-21T03:45:25.584Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"stop-publishing","offline":false}
+[WebServer] composer-runner: lost stop-publishing before forwarding (fault switch)
+  ✓  52 [composer-local] › e2e/composer-local.spec.ts:767:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost before-forwarding: Check now reads the targeted publication (3.4s)
+[WebServer] composer-runner: seeded demonstration f8ea77e9 at 2026-12-21T03:45:29.137Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"stop-publishing","offline":false}
+[WebServer] composer-runner: lost the answer to stop-publishing, which the authority answered 200 (fault switch)
+  ✓  53 [composer-local] › e2e/composer-local.spec.ts:767:3 › B1: Stop publishing concierge-staging while concierge-test is live, its answer lost after-forwarding: Check now reads the targeted publication (3.6s)
+[WebServer] composer-runner: seeded demonstration b73820dc at 2026-12-21T03:45:32.654Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"stop-publishing","offline":false}
+[WebServer] composer-runner: lost the answer to stop-publishing, which the authority answered 200 (fault switch)
+  ✓  54 [composer-local] › e2e/composer-local.spec.ts:786:1 › B1: the targeted publication ended, and another tab published v4 to the same group since: Check now tells the two records apart (5.2s)
+[WebServer] composer-runner: seeded demonstration 8c94ce05 at 2026-12-21T03:45:37.838Z
+  ✓  55 [composer-local] › e2e/composer-local.spec.ts:807:1 › B1: v4 live to both groups and concierge-staging asked: the status sentence and its Stop publishing action are both about concierge-staging (3.4s)
+[WebServer] composer-runner: seeded demonstration d4576161 at 2026-12-21T03:45:41.250Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"publish","offline":false}
+[WebServer] composer-runner: lost publish before forwarding (fault switch)
+  ✓  56 [composer-local] › e2e/composer-local.spec.ts:820:1 › B1: while a write's outcome is not known, no other write for the version can be sent; it stays the one named until Check now (3.4s)
+[WebServer] composer-runner: seeded demonstration 9010f653 at 2026-12-21T03:45:44.794Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"approve","offline":false}
+[WebServer] composer-runner: lost approve before forwarding (fault switch)
+  ✓  57 [composer-local] › e2e/composer-local.spec.ts:837:1 › B2: an approval lost before forwarding, then made in another tab: Check now says what is true now, not which request did it (5.3s)
+[WebServer] composer-runner: seeded demonstration e8c689d5 at 2026-12-21T03:45:50.107Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"publish","offline":false}
+[WebServer] composer-runner: lost the answer to publish, which the authority answered 200 (fault switch)
+[WebServer] composer-runner: seeded demonstration b1e08856 at 2026-12-21T03:45:53.549Z
+  ✓  58 [composer-local] › e2e/composer-local.spec.ts:855:1 › B2: a publication lost after forwarding, then the demonstration is reset: nothing is settled from the new demonstration, before or after a reload (6.1s)
+[WebServer] composer-runner: seeded demonstration 5c372524 at 2026-12-21T03:45:56.174Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"approve","offline":false}
+[WebServer] composer-runner: lost the answer to approve, which the authority answered 200 (fault switch)
+[WebServer] composer-runner: test person: Ben
+  ✓  59 [composer-local] › e2e/composer-local.spec.ts:882:1 › B2: the test person changed while an approval's outcome is not known: Check now keeps it unknown (3.1s)
+[WebServer] composer-runner: seeded demonstration 9256b2e0 at 2026-12-21T03:45:59.218Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"approve","offline":false}
+[WebServer] composer-runner: lost approve before forwarding (fault switch)
+  ✓  60 [composer-local] › e2e/composer-local.spec.ts:895:1 › B2: an A2UI switch while an approval for 1.0 is not known: the marker stays, for 1.0, and Check now reads 1.0 (3.2s)
+[WebServer] composer-runner: seeded demonstration 5b9db446 at 2026-12-21T03:46:02.406Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"publish","offline":false}
+[WebServer] composer-runner: lost publish before forwarding (fault switch)
+  ✓  61 [composer-local] › e2e/composer-local.spec.ts:910:1 › B2: a reload, and another composition and back, while a publication's outcome is not known: still said, and Check now settles it from that group's records (4.9s)
+[WebServer] composer-runner: seeded demonstration b3f57503 at 2026-12-21T03:46:07.363Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"withdraw","offline":false}
+[WebServer] composer-runner: lost withdraw before forwarding (fault switch)
+  ✓  62 [composer-local] › e2e/composer-local.spec.ts:934:3 › B2: Withdraw approval, its answer lost before-forwarding: Check now says the approval as it stands (3.4s)
+[WebServer] composer-runner: seeded demonstration a317a72c at 2026-12-21T03:46:10.799Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"withdraw","offline":false}
+[WebServer] composer-runner: lost the answer to withdraw, which the authority answered 200 (fault switch)
+  ✓  63 [composer-local] › e2e/composer-local.spec.ts:934:3 › B2: Withdraw approval, its answer lost after-forwarding: Check now says the approval as it stands (3.8s)
+[WebServer] composer-runner: seeded demonstration af26a108 at 2026-12-21T03:46:14.532Z
+[WebServer] composer-runner: faults: {"lose":"before-forwarding","loseOnly":"send","offline":false}
+[WebServer] composer-runner: lost send before forwarding (fault switch)
+  ✓  64 [composer-local] › e2e/composer-local.spec.ts:957:3 › B2: Send, its answer lost before-forwarding: Check now says what the authority stores now (3.5s)
+[WebServer] composer-runner: seeded demonstration 4d1ee7fd at 2026-12-21T03:46:18.105Z
+[WebServer] composer-runner: faults: {"lose":"after-forwarding","loseOnly":"send","offline":false}
+[WebServer] composer-runner: lost the answer to send, which the authority answered 200 (fault switch)
+  ✓  65 [composer-local] › e2e/composer-local.spec.ts:957:3 › B2: Send, its answer lost after-forwarding: Check now says what the authority stores now (3.9s)
+[WebServer] composer-runner: seeded demonstration bd44642b at 2026-12-21T03:46:21.811Z
+  ✓  66 [composer-local] › e2e/composer-local.spec.ts:994:3 › B3: in A2UI 0.9.1, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted (3.5s)
+[WebServer] composer-runner: seeded demonstration 6d9a2de4 at 2026-12-21T03:46:25.553Z
+  ✓  67 [composer-local] › e2e/composer-local.spec.ts:994:3 › B3: in A2UI 1.0, a draft of Hotel search v1 with its private field masked and its checks passing is never offered Send; nothing is submitted (3.8s)
+[WebServer] composer-runner: seeded demonstration 769f9a36 at 2026-12-21T03:46:29.235Z
+  ✓  68 [composer-local] › e2e/composer-local.spec.ts:1010:1 › B3: a final, masked version of Hotel search approved on this device is never offered Send; nothing is submitted (4.2s)
+[WebServer] composer-runner: seeded demonstration 69d912c2 at 2026-12-21T03:46:33.289Z
+  ✓  69 [composer-local] › e2e/composer-local.spec.ts:1028:1 › B4: v4 offered only for 0.9.1: asked in 1.0 it is never offered, in either group; asked in 0.9.1 it is, exactly (3.6s)
+
+  69 passed (4.5m)
+EXIT 0
+Mon Dec 21 03:46:35 UTC 2026

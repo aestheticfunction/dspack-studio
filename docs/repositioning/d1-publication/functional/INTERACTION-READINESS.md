@@ -428,12 +428,20 @@ head.
 
 Saved in [interaction-readiness-evidence/regression/](interaction-readiness-evidence/regression/), at `150807a`'s code
 and tests. Every browser suite ran through `tools/wrapper.config.ts` (section 17, E-9), one at a time, against the
-head's three artifacts that `isolation/build-both.sh` left in place; each log is headed with what it ran. Nothing was
-rerun to pass.
+head's three artifacts that `isolation/build-both.sh` left in place; each log is headed with what it ran (smoke and
+product's at `f978555`, a commit that changes `docs/` only, so the same code and tests). Nothing was rerun to pass.
 
 | Suite | Result |
 |---|---|
-⟨REGRESSION⟩
+| `pnpm test`, every package (`pnpm-test-and-typecheck.txt`) | Every package passes: Composer **2,415** (2,399 and this branch's 16), composer-core 1,104, authority 421 and 3 skipped, block-bench 305, shadcn-renderers 107, agent 66, shadcn-form-renderers 37, composer-runner 35, replay 25, a2ui-ingest 24, worker-runtime 19, wireframe 11, agui-bridge 10, web 6, scenarios 5, contracts 2, a2ui-versions 2 |
+| `pnpm -r typecheck` | 18 of 18 packages clean |
+| **The complete experimental suite**, A2UI 0.9.1 (`browser-experimental-full-part1.txt`) | **854 passed** (27.5 min) |
+| **The complete experimental suite**, A2UI 1.0 (`browser-experimental-full-part2.txt`) | **335 passed, 5 skipped** (13.5 min); the skips are the 1.0 project's own, as at Recovery UX |
+| Both versions | **1,189 passed, 5 skipped, none failed or flaky**: Recovery UX's 1,117 and this spec's 36 in each version |
+| The local demonstration (`browser-composer-local.txt`) | 69 passed |
+| Smoke and product (`browser-composer-smoke.txt`) | 131 passed. Its first run stopped before any test, on a defect in the local wrapper, not in Composer (section 17, E-11; `browser-composer-smoke-wrapper-error.txt`) |
+| Agent mode (`browser-composer-agent.txt`) | 90 passed |
+| The experimental and local-only builds against the real local agent (`browser-composer-agent-experimental.txt`) | 10 passed |
 
 ## 15. Isolation
 
@@ -456,9 +464,13 @@ The tools copied from `recovery-ux-evidence/isolation/` differ from it only in t
 
 Read-only, GET requests only (`production/`), as at the baseline.
 
-| | At the baseline (23:51 UTC) | At the end (⟨PRODTIME⟩) |
+| | At the baseline (23:51 UTC, `prod-start.txt`) | At the end (03:53 UTC, `prod-end.txt`) |
 |---|---|---|
-⟨PRODUCTION⟩
+| Deployment serving | `a24faa66`: version `fc49c96c` at 100% (Recovery UX's merge build) | The same |
+| `HOSTED_AI` | "off" | "off" |
+| `/api/models` | 200, `scripted` only | The same |
+| `/api/authority`, `/api/authority/health` | 404 | 404 |
+| Version uploads under this branch's alias | None | One, `dc731aa3` (03:05 UTC), from the push of `f978555`: Cloudflare's Git integration uploads a preview version for every branch's push. It is not deployed |
 
 This branch deployed, merged and activated nothing.
 
@@ -478,6 +490,7 @@ Each is kept in the evidence; nothing was rerun to pass.
 | **E-8** | P5's first form computed the wheel's distance from where the tabs stood at the top of the panel, before they stick, and never drew the confirmation over them: its precondition failed at every width at the head | Corrected before `150807a`: the wheel turns 20 px at a time until the confirmation first reaches the tabs, and the precondition is asserted. The first form was not committed |
 | E-9 | This container's browser, as Recovery UX's E-1: every local browser run went through `tools/wrapper.config.ts` (the browser path, trace off, output outside the repository). The repository's configurations are unchanged but for the new spec's name in `testMatch` | As recorded |
 | **E-10** | **The spec was edited while a control run was in progress.** P3 at 360 px was added to the spec in the working tree after `run-2-i4-at-d13dad2/`'s `baseline-sources` run had finished and before its first control was built; the controls after it ran P3 at four widths, the baseline at three. The runner uses the spec as it stands in the working tree | Recorded in section 13. P3 at 360 px and P5 were then committed (`150807a`) and run at the baseline's sources (`run-3-i4-at-150807a/`: 5 of 5 fail), with NC-I4 and NC-I5 against them. The controls' results are not affected: P3's assertions are the same at every width |
+| **E-11** | **The local wrapper broke on a configuration whose project names one spec as a string.** This branch's wrapper always rebuilt each project's `testMatch` as a list (to add the new spec with `EXTRA`); Recovery UX's left projects unchanged when not narrowing. Smoke and product's first project names its spec as a string, so the first run stopped while loading the configuration, before any test (`regression/browser-composer-smoke-wrapper-error.txt`) | The wrapper now changes `testMatch` only when `ONLY` or `EXTRA` asks, and reads one pattern or a list; its copy in `tools/` is the one used. Listing then gave 131 tests for smoke and product (as at Recovery UX), 1,194 for the experimental suite (as the runs already made) and 36 for the spec. Smoke and product then ran: 131 passed. No repository file changed |
 
 None changes what was authorized or any accepted product rule. RL1-D1 to D7 and RL1a-D1 to D4 are as written before the
 code. I4-D1 is as written, its stated means corrected (E-1); I4-D2 gains one case; I4-AC4's widths gain 360 px and its
@@ -516,10 +529,10 @@ move the head away from the run.
 | RL1a-AC2 | B, KB, R (A2; section 12) | Met: 0 of 1,600 Enter and 0 of 1,600 clicks at the head, against 17 and 1 at the baseline |
 | RL1a-AC3, AC4 | B, FI, KB, FF, NC (A3; NC-A3) | Met |
 | RL1a-AC5 | U, FF, NC (F1 to F8; NC-U1) | Met |
-| IR-AC1 | Diff; isolation (section 15) | ⟨IRAC1⟩ |
+| IR-AC1 | Diff; isolation (section 15) | Met: 9 files, as planned in section 6; the default artifact unchanged and clean of the new marker; every experimental and local-only difference is the correction, the sentence, renumbering or renaming; both deploy guards pass |
 | IR-AC2 | Section 10 | Met |
 | IR-AC3 | Section 13 | Met: every control caught at both A2UI versions, after P5 was added for NC-I4 |
-| IR-AC4 | Sections 14, 19 | ⟨IRAC4⟩ |
+| IR-AC4 | Sections 14, 19 | Met locally: every suite passes at the code head, logs read, nothing rerun to pass (smoke and product's first run stopped on the wrapper, E-11). Exact-head CI in the pull request's description (section 19) |
 
 ## 21. The stop
 
