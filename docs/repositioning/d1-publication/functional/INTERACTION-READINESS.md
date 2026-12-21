@@ -57,6 +57,11 @@ The approval section's confirmations (`withdraw-confirm`, `restore-confirm`, and
 browser that the bar covers the panel's last pixels, so its own scroll to a focused control stops at the panel's edge,
 under the bar.
 
+*Corrected at the targeted revisions (TR2-D2, section 22.4): `promote-confirm` is not in the inspector. It is a sticky
+`.cl-bar` in the New composition dialog (`new-composition-dialog`), in that dialog's own scroller (`nc-blocks`), which
+the correction does not watch; the independent review observed no obstruction there. `withdraw-confirm` and
+`restore-confirm` are the inspector's confirmations.*
+
 Reproduced at the baseline's experimental artifact, by Tab from the new data field's name through the inspector
 (`baseline/probe-i4-summary.txt`; the probe in `baseline/probes/`, not part of any suite):
 
@@ -76,6 +81,10 @@ supplied"'s hint at 360) still ended under it: the browser scrolls the control i
 (Design, Examples, Checks) in every layout: 10, 6 and 8 stops at 390, 360 and 768; 2 at 1024 and 1440. That is the same
 class of defect (SC 2.4.11) from a different element, which I4 does not name. It is recorded here (IR-RL-5), not
 corrected.
+
+*Understated (TR2-D3, section 22.4): on the independent review's longer walk the counts are higher, and it also happens
+forwards onto the first field; the review's counts and the owner's designation are with IR-RL-5 in section 18 and in
+section 23.*
 
 ### 3.2 I4: established mechanisms
 
@@ -508,9 +517,9 @@ evidence P5 (section 3.9).
 | **IR-RL-2** | As written: every fault is injected into the page's own `LockManager.prototype.request`, `requestAnimationFrame`, `SubtleCrypto.prototype.digest` or a delayed lock request; none into Composer's code |
 | **IR-RL-3** | As written: after a rejected sweep the rows may be out of date, and the designer is told so |
 | **IR-RL-4** | As written: guidance named by `aria-describedby`, below its control, is revealed; taller than the room, as far as the control allows |
-| **IR-RL-5** | As written: the inspector's sticky tabs cover controls reached backwards (Shift+Tab), in every layout. Not I4's bar; not corrected. I4-D2's cases keep a confirmation off the tabs; they do not keep the tabs off a control |
-| **IR-RL-6** (new) | I4 is verified with `sheet-next` and with `withdraw-confirm`. `restore-confirm` and `promote-confirm` are the same `.cl-bar`, sticky in the same panel, and take the same code path; they are not exercised separately. A confirmation with focus in it now stands 8 px below the tabs where the padding lifted it, not where the baseline left it (at 1440 and 1024 px, its top at 97 px rather than 389 or 431): wholly shown, but placed differently |
-| **IR-RL-7** (new) | I4-D1 relies on the padding being in place before focus moves, because Chromium scrolls before `focusin` (section 3.9); other engines' order is not verified here (A8) |
+| **IR-RL-5** | As written: the inspector's sticky tabs cover controls reached backwards (Shift+Tab), in every layout. Not I4's bar; not corrected. I4-D2's cases keep a confirmation off the tabs; they do not keep the tabs off a control. *Restated at the targeted revisions (TR2-D3): understated here. On the review's walk of 70 Tabs and 90 Shift+Tabs, wholly and partly under the tabs going backwards at the head: 7, 4 at 320 × 568; 7, 3 at 360; 6, 1 at 390; 7, 10 at 768; 22, 10 at 800 × 360; 11, 12 at 844 × 390; 1, 1 at 1024; 0, 2 at 1440 (the review's section 3.6). It also happens forwards, onto `edit-name` from a scrolled panel. An SC 2.4.11 failure, material to Pilot's accessibility. **Designated by the owner a mandatory, separately authorized pre-Pilot accessibility correction; not implemented in this pull request** (A6-DECISIONS section 24)* |
+| **IR-RL-6** (new) | I4 is verified with `sheet-next` and with `withdraw-confirm`. `restore-confirm` and `promote-confirm` are the same `.cl-bar`, sticky in the same panel, and take the same code path; they are not exercised separately. *Corrected (TR2-D2): of the two, only `restore-confirm` is in the inspector and on this code path (the review exercised it: as `withdraw-confirm`); `promote-confirm` is in the New composition dialog's own scroller, which the correction does not watch (section 3.1).* A confirmation with focus in it now stands 8 px below the tabs where the padding lifted it, not where the baseline left it (at 1440 and 1024 px, its top at 97 px rather than 389 or 431): wholly shown, but placed differently |
+| **IR-RL-7** (new) | I4-D1 relies on the padding being in place before focus moves, because Chromium scrolls before `focusin` (section 3.9); other engines' order is not verified here (A8). *Extended at the targeted revisions (section 22.6): Chromium scrolls a text area's caret, not its box, into view (F-1); TR1-D1 is the step after it* |
 | Carried | As listed in section 5 |
 
 ## 19. Exact-head CI
@@ -523,7 +532,7 @@ move the head away from the run.
 | Criteria | Evidence | Observed |
 |---|---|---|
 | I4-AC1 | B, KB, FF, NC (P1; NC-I1, NC-I3) | Met at 390 and 360 px, both versions |
-| I4-AC2, AC3 | B, KB, FF, NC (P2; NC-I1, NC-I3) | Met at 390, 360 and 768 px, both versions |
+| I4-AC2, AC3 | B, KB, FF, NC (P2; NC-I1, NC-I3) | Met at 390, 360 and 768 px, both versions. *Corrected (TR2-D1, section 22.4): **not met at `143e516`**. P2's single walk met them; from other panel positions the inspector's two multi-line fields were left partly under `sheet-next`, Summary's hint wholly under it, at 360, 390 and 768 px, and on the plain walk at 800 × 360 and 844 × 390 (the review's F-1; reproduced by P6 and P7 at `143e516`, section 23). As observed after TR-1: section 23* |
 | I4-AC4 | B, KB, FF, NC (P3, P5; NC-I4 to NC-I6) | Met at 1440, 1024, 390 and 360 px, both versions |
 | I4-AC5, AC6 | B, KB, NC (P4; NC-I2), axe, overflow | Met |
 | I4-AC7 | Both A2UI versions; Chromium only | Met as bounded; A8 not begun |
