@@ -1,0 +1,76 @@
+A2UI 0.9.1
+
+Q1: sheet-next shown (narrow layouts); 70 stops by Tab, 90 by Shift+Tab; and the A4 review's own stop
+  size      | A4 stop, base -> head              | by Tab, under the bar: base -> head | by Shift+Tab, under the tabs: base -> head | every stop under bar or tabs, of 160: base -> head
+  320x568   |           clear -> clear           | 14w  6p ->  0w  0p          |  6w  7p ->  7w  4p                 |  33 ->  11
+  360x800   |      bar:wholly -> clear           |  8w  1p ->  0w  0p          |  6w  6p ->  7w  3p                 |  21 ->  10
+  390x844   |      bar:wholly -> clear           |  1w  8p ->  0w  0p          |  3w 11p ->  6w  1p                 |  23 ->   7
+  768x1024  |      bar:wholly -> clear           | 11w  6p ->  0w  0p          |  3w  9p ->  7w 10p                 |  29 ->  17
+  800x360   |           clear -> clear           | 14w  7p ->  0w  2p          | 10w 13p -> 22w 10p                 |  44 ->  34
+  844x390   |           clear -> clear           |  8w 16p ->  0w  2p          | 10w 13p -> 11w 12p                 |  47 ->  25
+  1024x768  |           clear -> clear           |  0w  0p ->  0w  0p          |  1w  1p ->  1w  1p                 |   2 ->   2
+  1440x900  |           clear -> clear           |  0w  0p ->  0w  0p          |  0w  2p ->  0w  2p                 |   2 ->   2
+
+Q2: a confirmation open in the Sample; 80 stops each way, and four stops by Tab from every wheel position
+  bar      size      | both ways, under the bar: base -> head | both ways, under the tabs: base -> head | from the wheel positions, under the bar / under the tabs: base -> head | confirmation over the tabs with focus in it (px, - is none): base -> head
+  withdraw 360x800   |  0w  9p ->  0w  0p             |  0w 10p ->  0w 10p              |  7 /  4 ->  0 /  0                                                | 20 -> -
+  withdraw 390x844   |  0w  9p ->  0w  0p             |  0w  0p ->  0w  0p              |  6 /  2 ->  0 /  0                                                | 8 -> -
+  withdraw 768x1024  |  9w  0p ->  0w  0p             | 21w  0p ->  0w  0p              |  5 /  4 ->  0 /  0                                                | 239 -> -
+  withdraw 844x390   |  9w  0p ->  0w  0p             |  0w  0p ->  0w 40p              |  4 /  2 ->  0 / 15                                                | 80 -> -
+  withdraw 1024x768  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  5 /  2 ->  0 /  0                                                | - -> -
+  withdraw 1440x900  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  6 /  4 ->  0 /  0                                                | - -> -
+  restore  360x800   |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  4 /  4 ->  0 /  0                                                | - -> -
+  restore  390x844   |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  3 /  2 ->  0 /  0                                                | - -> -
+  restore  768x1024  | 11w  0p ->  0w  0p             | 22w  0p ->  0w  0p              |  4 /  4 ->  0 /  0                                                | - -> -
+  restore  844x390   |  0w 11p ->  0w  0p             |  0w  0p ->  0w  0p              |  3 /  2 ->  0 /  0                                                | - -> -
+  restore  1024x768  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  3 /  2 ->  0 /  0                                                | - -> -
+  restore  1440x900  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  4 /  4 ->  0 /  0                                                | - -> -
+
+A2UI 1.0
+
+Q1: sheet-next shown (narrow layouts); 70 stops by Tab, 90 by Shift+Tab; and the A4 review's own stop
+  size      | A4 stop, base -> head              | by Tab, under the bar: base -> head | by Shift+Tab, under the tabs: base -> head | every stop under bar or tabs, of 160: base -> head
+  320x568   |           clear -> clear           | 14w  6p ->  0w  0p          |  6w  7p ->  7w  4p                 |  33 ->  11
+  360x800   |      bar:wholly -> clear           |  8w  1p ->  0w  0p          |  6w  6p ->  7w  3p                 |  21 ->  10
+  390x844   |      bar:wholly -> clear           |  1w  8p ->  0w  0p          |  3w 11p ->  6w  1p                 |  23 ->   7
+  768x1024  |      bar:wholly -> clear           | 11w  6p ->  0w  0p          |  3w  9p ->  7w 10p                 |  29 ->  17
+  800x360   |           clear -> clear           | 14w  7p ->  0w  2p          | 10w 13p -> 22w 10p                 |  44 ->  34
+  844x390   |           clear -> clear           |  8w 16p ->  0w  2p          | 10w 13p -> 11w 12p                 |  47 ->  25
+  1024x768  |           clear -> clear           |  0w  0p ->  0w  0p          |  1w  1p ->  1w  1p                 |   2 ->   2
+  1440x900  |           clear -> clear           |  0w  0p ->  0w  0p          |  0w  2p ->  0w  2p                 |   2 ->   2
+
+Q2: a confirmation open in the Sample; 80 stops each way, and four stops by Tab from every wheel position
+  bar      size      | both ways, under the bar: base -> head | both ways, under the tabs: base -> head | from the wheel positions, under the bar / under the tabs: base -> head | confirmation over the tabs with focus in it (px, - is none): base -> head
+  withdraw 360x800   |  0w  9p ->  0w  0p             |  0w 10p ->  0w 10p              |  7 /  2 ->  0 /  0                                                | 20 -> -
+  withdraw 390x844   |  0w  9p ->  0w  0p             |  0w  0p ->  0w  0p              |  7 /  2 ->  0 /  0                                                | 8 -> -
+  withdraw 768x1024  |  9w  0p ->  0w  0p             | 21w  0p ->  0w  0p              |  5 /  4 ->  0 /  0                                                | 239 -> -
+  withdraw 844x390   |  9w  0p ->  0w  0p             |  0w  0p ->  0w 40p              |  4 /  2 ->  0 / 15                                                | 80 -> -
+  withdraw 1024x768  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  6 /  2 ->  0 /  0                                                | - -> -
+  withdraw 1440x900  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  7 /  4 ->  0 /  0                                                | - -> -
+  restore  360x800   |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  3 /  2 ->  0 /  0                                                | - -> -
+  restore  390x844   |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  4 /  4 ->  0 /  0                                                | - -> -
+  restore  768x1024  | 11w  0p ->  0w  0p             | 22w  0p ->  0w  0p              |  4 /  4 ->  0 /  0                                                | - -> -
+  restore  844x390   |  0w 11p ->  0w  0p             |  0w  0p ->  0w  0p              |  3 /  2 ->  0 /  0                                                | - -> -
+  restore  1024x768  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  4 /  2 ->  0 /  0                                                | - -> -
+  restore  1440x900  |  0w  0p ->  0w  0p             |  0w  0p ->  0w  0p              |  4 /  4 ->  0 /  0                                                | - -> -
+
+Q5 (A2UI 0.9.1): one Tab from every control shown clear at every wheel position: where the next control lands
+  size      | pairs base, head | landed under the bar: base -> head | of those, multi-line fields (TEXTAREA): base -> head | landed under the tabs: base -> head
+  360x800   |     611, 611     |      62 -> 3                        |       7 -> 3                                         |       6 -> 6
+  390x844   |     606, 606     |      64 -> 3                        |       6 -> 3                                         |       6 -> 6
+  768x1024  | not run, 565     | not run -> 2                        | not run -> 2                                         | not run -> 7
+  844x390   | not run, 416     | not run -> 4                        | not run -> 4                                         | not run -> 7
+
+  At the head, every landing under the bar:
+    360x800: panel at 320: Tab from edit-name to edit-summary (TEXTAREA): 72% of it shown, 671..754 against the bar from 731; its guidance 0% shown
+    360x800: panel at 2012: Tab from state-title-input to state-description-input (TEXTAREA): 54% of it shown, 692..764 against the bar from 731; its guidance none
+    360x800: panel at 2040: Tab from state-title-input to state-description-input (TEXTAREA): 93% of it shown, 664..736 against the bar from 731; its guidance none
+    390x844: panel at 254: Tab from edit-name to edit-summary (TEXTAREA): 47% of it shown, 736..819 against the bar from 775; its guidance 0% shown
+    390x844: panel at 280: Tab from edit-name to edit-summary (TEXTAREA): 78% of it shown, 710..793 against the bar from 775; its guidance 0% shown
+    390x844: panel at 1925: Tab from state-title-input to state-description-input (TEXTAREA): 54% of it shown, 736..808 against the bar from 775; its guidance none
+    768x1024: panel at 80: Tab from edit-name to edit-summary (TEXTAREA): 69% of it shown, 898..981 against the bar from 955; its guidance 0% shown
+    768x1024: panel at 1520: Tab from state-title-input to state-description-input (TEXTAREA): 63% of it shown, 910..982 against the bar from 955; its guidance none
+    844x390: panel at 400: Tab from edit-name to edit-summary (TEXTAREA): 47% of it shown, 282..365 against the bar from 321; its guidance 0% shown
+    844x390: panel at 440: Tab from edit-name to edit-summary (TEXTAREA): 95% of it shown, 242..325 against the bar from 321; its guidance 0% shown
+    844x390: panel at 1810: Tab from state-title-input to state-description-input (TEXTAREA): 54% of it shown, 282..354 against the bar from 321; its guidance none
+    844x390: panel at 1840: Tab from state-title-input to state-description-input (TEXTAREA): 96% of it shown, 252..324 against the bar from 321; its guidance none

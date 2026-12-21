@@ -1,0 +1,87 @@
+== (1) main 697aa66: the head's unit file (2fbbb28) against main's code
+   × F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F1 focus moved to another element while the action ran, before the move was asked for: left there 8ms
+     → expected FakeElement{ …(3) } to be FakeElement{ …(3) } // Object.is equality
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F2 focus lost on the body while the action ran (the pressed button was disabled): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F3 focus lost with an element that left the page: moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F4 focus still on one of `from` (the confirmation's button, the row's button): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F5 a key pressed during the action, before the move is asked for, does not by itself stop it (RL1a-D3); one in its frames still does 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F6 focus moved elsewhere in the frames after the move was asked for: left there, with `from` as without 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F7 without `from`, unchanged: focus where it was when the move was asked for is moved, wherever that is 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F8 a newer move still wins with `from` 0ms
+   × S1 (RL1-D1): what a check for unfinished restores that stopped says > what happened, that what is shown may be out of date, and what to do 1ms
+     → expected undefined to deeply equal { …(2) }
+   × S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know 0ms
+     → expected undefined to be defined
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 176ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 92ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 108ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 110ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 65ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 70ms
+ FAIL  experimental/portability/zz-review-ff-head.test.ts > F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F1 focus moved to another element while the action ran, before the move was asked for: left there
+AssertionError: expected FakeElement{ …(3) } to be FakeElement{ …(3) } // Object.is equality
+ FAIL  experimental/portability/zz-review-ff-head.test.ts > S1 (RL1-D1): what a check for unfinished restores that stopped says > what happened, that what is shown may be out of date, and what to do
+AssertionError: expected undefined to deeply equal { …(2) }
+ FAIL  experimental/portability/zz-review-ff-head.test.ts > S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know
+AssertionError: expected undefined to be defined
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+
+== (2) main: the unit file as first committed (e593fc7) against main's code
+   × F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F1 focus moved to another element while the action ran, before the move was asked for: left there 8ms
+     → expected FakeElement{ …(3) } to be FakeElement{ …(3) } // Object.is equality
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F2 focus lost on the body while the action ran (the pressed button was disabled): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F3 focus lost with an element that left the page: moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F4 focus still on one of `from` (the confirmation's button, the row's button): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F5 a key pressed during the action, before the move is asked for, does not by itself stop it (RL1a-D3); one in its frames still does 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F6 focus moved elsewhere in the frames after the move was asked for: left there, with `from` as without 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F7 without `from`, unchanged: focus where it was when the move was asked for is moved, wherever that is 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F8 a newer move still wins with `from` 0ms
+   × S1 (RL1-D1): what a check for unfinished restores that stopped says > what happened, that what is shown may be out of date, and what to do 1ms
+     → expected undefined to deeply equal { …(2) }
+   × S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know 0ms
+     → expected undefined to be defined
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text  318ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 148ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 129ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 166ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 74ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 80ms
+ FAIL  experimental/portability/zz-review-ff-e593fc7.test.ts > F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F1 focus moved to another element while the action ran, before the move was asked for: left there
+AssertionError: expected FakeElement{ …(3) } to be FakeElement{ …(3) } // Object.is equality
+ FAIL  experimental/portability/zz-review-ff-e593fc7.test.ts > S1 (RL1-D1): what a check for unfinished restores that stopped says > what happened, that what is shown may be out of date, and what to do
+AssertionError: expected undefined to deeply equal { …(2) }
+ FAIL  experimental/portability/zz-review-ff-e593fc7.test.ts > S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know
+AssertionError: expected undefined to be defined
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+
+== (3) the head 143e516: interaction-readiness.test.ts
+ ✓ experimental/portability/interaction-readiness.test.ts (16 tests) 899ms
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+
+== (4) the head's code: the unit file as first committed (e593fc7)
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F1 focus moved to another element while the action ran, before the move was asked for: left there 1ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F2 focus lost on the body while the action ran (the pressed button was disabled): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F3 focus lost with an element that left the page: moved 3ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F4 focus still on one of `from` (the confirmation's button, the row's button): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F5 a key pressed during the action, before the move is asked for, does not by itself stop it (RL1a-D3); one in its frames still does 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F6 focus moved elsewhere in the frames after the move was asked for: left there, with `from` as without 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F7 without `from`, unchanged: focus where it was when the move was asked for is moved, wherever that is 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F8 a newer move still wins with `from` 0ms
+   ✓ S1 (RL1-D1): what a check for unfinished restores that stopped says > what happened, that what is shown may be out of date, and what to do 1ms
+   × S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know 8ms
+     → expected 'Composer couldn’t check for unfinishe…' not to match /removed|Restored|finished|was added|…/i
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 179ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 117ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 84ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 136ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 75ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 61ms
+ FAIL  experimental/portability/zz-review-ff-e593fc7.test.ts > S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know
+AssertionError: expected 'Composer couldn’t check for unfinishe…' not to match /removed|Restored|finished|was added|…/i
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+
+worktree left at 143e516835b447a8f51dbbca505132517b4c3a4c; status: 0 changed or untracked files

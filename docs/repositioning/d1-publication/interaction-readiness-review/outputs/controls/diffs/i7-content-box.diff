@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -79,5 +79,5 @@
+       if (bar) sizes.unobserve(bar);
+       bar = next;
+-      if (bar) sizes.observe(bar, { box: "border-box" });
++      if (bar) sizes.observe(bar);
+     }
+     const value = bar ? `${Math.ceil(bar.getBoundingClientRect().height) + GAP}px` : "";

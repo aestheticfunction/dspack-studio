@@ -1,0 +1,49 @@
+
+Running 16 tests using 2 workers
+
+  ✘   2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.4s)
+  ✓   1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (5.3s)
+  ✓   4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.4s)
+  ✓   3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.8s)
+  ✓   6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.9s)
+  ✓   7 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.9s)
+  ✓   5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:276:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.4s)
+  ✓   8 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (16.9s)
+  ✓  10 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.7s)
+  ✓  11 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.4s)
+  ✓   9 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.0s)
+  ✓  12 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.5s)
+  ✓  13 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.4s)
+  ✓  14 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:364:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.1s)
+  ✓  15 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:364:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.0s)
+  ✓  16 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:381:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (4.1s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+
+    Error: after Space
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "new-field-required [725..743]: its guidance new-field-required-hint ends at 800, under the bar from 775",
+    + ]
+
+      261 |       const spaced = (await measure(page))!;
+      262 |       note({ p: "I4-P1", size, v: versionOf(info), step: "space", stop: spaced });
+    > 263 |       expect(faults(spaced, true), "after Space").toEqual([]);
+          |                                                   ^
+      264 |       const h = spaced.hints.find((x) => x.id === "new-field-required-hint");
+      265 |       expect(h, "the new hint is shown").toBeTruthy();
+      266 |       expect(h!.bottom, "the new hint ends above the bar").toBeLessThanOrEqual(spaced.bar!.top + 0.5);
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:263:51
+
+    Error Context: ../pw/results-i8-no-reveal-when-guidance-grows/composer-interaction-readi-cf899--no-overflow-no-axe-finding-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:239:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding 
+  15 passed (1.1m)

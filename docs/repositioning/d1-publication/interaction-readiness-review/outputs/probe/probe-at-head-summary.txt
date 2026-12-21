@@ -1,0 +1,178 @@
+The probe's first run at the head (an earlier version of the probe; kept)
+=========================================================================
+
+Q1, the A4 review's path (new field's name, Tab x3 to "Always supplied", Space)
+  A2UI  size      reached: verdict, box, sheet-next top, hint ends | after Space: verdict, box, hint ends
+  0.9.1 320x568   clear, 335..353, bar 499, hint 392 | clear, 335..353, bar 499, hint 410
+  0.9.1 360x800   clear, 425..443, bar 731, hint 466 | clear, 424..442, bar 731, hint 499
+  0.9.1 390x844   clear, 726..744, bar 775, hint 767 | clear, 691..709, bar 775, hint 766
+  0.9.1 768x1024  clear, 905..923, bar 955, hint 946 | clear, 905..923, bar 955, hint 946
+  0.9.1 800x360   clear, 165..183, bar 291, hint 206 | clear, 165..183, bar 291, hint 206
+  0.9.1 844x390   clear, 231..249, bar 321, hint 272 | clear, 231..249, bar 321, hint 272
+  0.9.1 1024x768  clear, 712..730, bar -, hint 769 (shown 0.97) | clear, 712..730, bar -, hint 787 (shown 0.65)
+  0.9.1 1440x900  clear, 778..796, bar -, hint 835 | clear, 778..796, bar -, hint 853
+  1.0   320x568   clear, 335..353, bar 499, hint 392 | clear, 335..353, bar 499, hint 410
+  1.0   360x800   clear, 425..443, bar 731, hint 466 | clear, 424..442, bar 731, hint 499
+  1.0   390x844   clear, 726..744, bar 775, hint 767 | clear, 691..709, bar 775, hint 766
+  1.0   768x1024  clear, 905..923, bar 955, hint 946 | clear, 905..923, bar 955, hint 946
+  1.0   800x360   clear, 165..183, bar 291, hint 206 | clear, 165..183, bar 291, hint 206
+  1.0   844x390   clear, 231..249, bar 321, hint 272 | clear, 231..249, bar 321, hint 272
+  1.0   1024x768  clear, 712..730, bar -, hint 769 (shown 0.97) | clear, 712..730, bar -, hint 787 (shown 0.65)
+  1.0   1440x900  clear, 778..796, bar -, hint 835 | clear, 778..796, bar -, hint 853
+
+Q1, the inspector with the new-field form open: every stop by Tab (70) and by Shift+Tab (90)
+  A2UI  size      layout bars | forwards by verdict | backwards by verdict
+  0.9.1 320x568   narrow ['sheet-next'] | {'clear': 70} | {'clear': 79, 'tabs:partly': 4, 'tabs:wholly': 7}
+  0.9.1 360x800   narrow ['sheet-next'] | {'clear': 70} | {'clear': 80, 'tabs:wholly': 7, 'tabs:partly': 3}
+  0.9.1 390x844   narrow ['sheet-next'] | {'clear': 70} | {'clear': 83, 'tabs:wholly': 6, 'tabs:partly': 1}
+  0.9.1 768x1024  narrow ['sheet-next'] | {'clear': 70} | {'clear': 73, 'tabs:wholly': 3, 'tabs:wholly+outside-port:partly': 4, 'tabs:partly': 10}
+  0.9.1 800x360   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 58, 'tabs:wholly': 16, 'tabs:partly': 10, 'tabs:wholly+outside-port:partly': 6}
+  0.9.1 844x390   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 67, 'tabs:wholly+outside-port:partly': 4, 'tabs:wholly': 7, 'tabs:partly': 12}
+  0.9.1 1024x768  medium [] | {'clear': 20} | {'clear': 24, 'tabs:wholly+outside-port:partly': 1, 'tabs:partly': 1}
+  0.9.1 1440x900  wide [] | {'clear': 20} | {'clear': 24, 'tabs:partly+outside-port:partly': 2}
+  1.0   320x568   narrow ['sheet-next'] | {'clear': 70} | {'clear': 79, 'tabs:partly': 4, 'tabs:wholly': 7}
+  1.0   360x800   narrow ['sheet-next'] | {'clear': 70} | {'clear': 80, 'tabs:wholly': 7, 'tabs:partly': 3}
+  1.0   390x844   narrow ['sheet-next'] | {'clear': 70} | {'clear': 83, 'tabs:wholly': 6, 'tabs:partly': 1}
+  1.0   768x1024  narrow ['sheet-next'] | {'clear': 70} | {'clear': 73, 'tabs:wholly': 3, 'tabs:wholly+outside-port:partly': 4, 'tabs:partly': 10}
+  1.0   800x360   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 58, 'tabs:wholly': 16, 'tabs:partly': 10, 'tabs:wholly+outside-port:partly': 6}
+  1.0   844x390   narrow ['sheet-next'] | {'clear': 68, 'bar:partly': 2} | {'clear': 67, 'tabs:wholly+outside-port:partly': 4, 'tabs:wholly': 7, 'tabs:partly': 12}
+  1.0   1024x768  medium [] | {'clear': 20} | {'clear': 24, 'tabs:wholly+outside-port:partly': 1, 'tabs:partly': 1}
+  1.0   1440x900  wide [] | {'clear': 20} | {'clear': 24, 'tabs:partly+outside-port:partly': 2}
+
+  Stops not clear, distinct (size: direction control verdict shown-fraction box x times), A2UI 0.9.1 and where 1.0 differs:
+    0.9.1 320x568 backward: new-field-example tabs:wholly 0.01 [104, 148] x3; new-field-kind tabs:partly 0.51 [126, 170] x3; state-purpose tabs:partly 0.53 [126, 170] x1; state-title-input tabs:wholly 0 [103, 147] x4
+    0.9.1 360x800 backward: new-field-add tabs:wholly 0 [145, 189] x1; new-field-cancel tabs:wholly 0 [145, 189] x1; new-field-kind tabs:wholly 0.02 [146, 190] x1; new-field-name tabs:wholly 0.01 [145, 189] x2; state-guard-always tabs:partly 0.68 [183, 201] x3; state-purpose tabs:wholly 0 [145, 189] x1; state-rename-input tabs:wholly 0.01 [145, 189] x1
+    0.9.1 390x844 backward: new-field-add tabs:wholly 0 [165, 209] x1; new-field-cancel tabs:wholly 0 [165, 209] x1; new-field-kind tabs:partly 0.29 [178, 222] x1; new-field-required tabs:wholly 0 [165, 183] x2; state-purpose tabs:wholly 0 [165, 209] x1; state-rename-input tabs:wholly 0.01 [165, 209] x1 | guidance not wholly shown: new-field-required's new-field-required-hint shown 0.58 x2
+    0.9.1 768x1024 backward: new-field-add tabs:partly 0.67 [375, 419] x1; new-field-cancel tabs:partly 0.67 [375, 419] x1; new-field-maxLength tabs:wholly 0 [345, 389] x2; new-field-required tabs:partly 0.24 [375, 393] x2; state-description-input tabs:partly 0.47 [351, 423] x3; state-duplicate tabs:wholly+outside-port:partly 0 [345, 389] x3; state-new tabs:partly 0.77 [379, 423] x3; state-purpose tabs:wholly 0 [345, 389] x1; state-rename-input tabs:wholly+outside-port:partly 0 [345, 389] x1
+    0.9.1 800x360 forward: edit-summary bar:partly 0.74 [229, 312] x2 | guidance not wholly shown: edit-summary's «r22»-hint shown 0 x2
+    0.9.1 800x360 backward: action-leads-submit-data-collection tabs:wholly 0 [70, 88] x3; edit-name tabs:partly 0.23 [76, 120] x3; new-field-add tabs:wholly+outside-port:partly 0 [65, 109] x3; new-field-cancel tabs:wholly+outside-port:partly 0 [65, 109] x3; new-field-maxLength tabs:wholly 0 [66, 110] x3; new-field-name tabs:wholly 0 [66, 110] x3; new-field-required tabs:wholly 0 [83, 101] x3; state-duplicate tabs:partly 0.74 [99, 143] x3; state-preview tabs:partly 0.25 [77, 121] x4; state-purpose tabs:wholly 0 [66, 110] x4 | guidance not wholly shown: new-field-required's new-field-required-hint shown 0.79 x3
+    0.9.1 844x390 forward: edit-summary bar:partly 0.89 [247, 330] x2 | guidance not wholly shown: edit-summary's «r23»-hint shown 0 x2
+    0.9.1 844x390 backward: action-leads-submit-data-collection tabs:partly 0.17 [100, 118] x3; edit-name tabs:partly 0.51 [94, 138] x3; new-field-example tabs:partly 0.43 [90, 134] x3; new-field-name tabs:wholly 0.01 [72, 116] x3; state-purpose tabs:wholly+outside-port:partly 0 [71, 115] x4; state-rename-input tabs:wholly 0 [71, 115] x4; state-row-data-collection tabs:partly 0.17 [71, 124] x3
+    0.9.1 1024x768 forward:  | guidance not wholly shown: new-field-required's new-field-required-hint shown 0.65 x1
+    0.9.1 1024x768 backward: new-field-maxLength tabs:partly 0.26 [57, 100] x1; state-preview tabs:wholly+outside-port:partly 0 [57, 89] x1
+    0.9.1 1440x900 forward:  | guidance not wholly shown: new-field-example's «r2m»-example-hint shown 0 x1
+    0.9.1 1440x900 backward: new-field-example tabs:partly+outside-port:partly 0.25 [57, 100] x1; state-title-input tabs:partly+outside-port:partly 0.24 [57, 100] x1
+    1.0 800x360 forward: edit-summary bar:partly 0.74 [229, 312] x2 | guidance not wholly shown: edit-summary's «r23»-hint shown 0 x2
+  horizontal overflow at any size: False
+
+Q2, a confirmation open in the Sample: every stop by Tab both ways (80 each), and Tab from every wheel position
+  A2UI  bar      size      sticky/in inspector/height | forwards | backwards | wheel positions, stops, not clear | bar top less tabs bottom with focus in the bar (min)
+  0.9.1 restore  360x800   sticky/True/177 | {'clear': 80} | {'clear': 80} | 15, 60, 0 | 48
+  0.9.1 restore  390x844   sticky/True/177 | {'clear': 80} | {'clear': 80} | 13, 52, 0 | 60
+  0.9.1 restore  768x1024  sticky/True/155 | {'clear': 80} | {'clear': 80} | 10, 40, 0 | 236
+  0.9.1 restore  844x390   sticky/True/155 | {'clear': 80} | {'clear': 80} | 15, 60, 0 | 8
+  0.9.1 restore  1024x768  sticky/True/165 | {'clear': 5} | {'clear': 2} | 13, 52, 0 | 8
+  0.9.1 restore  1440x900  sticky/True/165 | {'clear': 5} | {'clear': 2} | 11, 44, 0 | 8
+  0.9.1 withdraw 360x800   sticky/True/337 | {'clear': 80} | {'clear': 70, 'tabs:partly': 10} | 16, 64, 0 | 8
+  0.9.1 withdraw 390x844   sticky/True/337 | {'clear': 80} | {'clear': 80} | 15, 60, 0 | 8
+  0.9.1 withdraw 768x1024  sticky/True/251 | {'clear': 80} | {'clear': 80} | 10, 40, 0 | 8
+  0.9.1 withdraw 844x390   sticky/True/229 | {'clear': 60, 'tabs:partly': 20} | {'clear': 60, 'tabs:partly': 20} | 15, 60, 15 | 8
+  0.9.1 withdraw 1024x768  sticky/True/325 | {'clear': 5} | {'clear': 2} | 14, 56, 0 | 8
+  0.9.1 withdraw 1440x900  sticky/True/325 | {'clear': 5} | {'clear': 2} | 12, 48, 0 | 8
+  1.0   restore  360x800   sticky/True/177 | {'clear': 80} | {'clear': 80} | 15, 60, 0 | 48
+  1.0   restore  390x844   sticky/True/177 | {'clear': 80} | {'clear': 80} | 14, 56, 0 | 60
+  1.0   restore  768x1024  sticky/True/155 | {'clear': 80} | {'clear': 80} | 10, 40, 0 | 236
+  1.0   restore  844x390   sticky/True/155 | {'clear': 80} | {'clear': 80} | 15, 60, 0 | 8
+  1.0   restore  1024x768  sticky/True/165 | {'clear': 5} | {'clear': 2} | 14, 56, 0 | 8
+  1.0   restore  1440x900  sticky/True/165 | {'clear': 5} | {'clear': 2} | 11, 44, 0 | 8
+  1.0   withdraw 360x800   sticky/True/337 | {'clear': 80} | {'clear': 70, 'tabs:partly': 10} | 17, 68, 0 | 8
+  1.0   withdraw 390x844   sticky/True/337 | {'clear': 80} | {'clear': 80} | 16, 64, 0 | 8
+  1.0   withdraw 768x1024  sticky/True/251 | {'clear': 80} | {'clear': 80} | 10, 40, 0 | 8
+  1.0   withdraw 844x390   sticky/True/229 | {'clear': 60, 'tabs:partly': 20} | {'clear': 60, 'tabs:partly': 20} | 15, 60, 15 | 8
+  1.0   withdraw 1024x768  sticky/True/325 | {'clear': 5} | {'clear': 2} | 15, 60, 0 | 8
+  1.0   withdraw 1440x900  sticky/True/325 | {'clear': 5} | {'clear': 2} | 13, 52, 0 | 8
+
+  Stops not clear, distinct:
+    0.9.1 withdraw 360x800: backward test-in-playground tabs:partly 0.6 x10
+    0.9.1 withdraw 844x390: backward SUMMARY:Technical details tabs:partly 0.43 x10; backward test-in-playground tabs:partly 0.43 x10; forward SUMMARY:Technical details tabs:partly 0.43 x10; forward test-in-playground tabs:partly 0.43 x10; wheel test-in-playground tabs:partly  x15
+    1.0 withdraw 360x800: backward test-in-playground tabs:partly 0.6 x10
+    1.0 withdraw 844x390: backward SUMMARY:Technical details tabs:partly 0.43 x10; backward test-in-playground tabs:partly 0.43 x10; forward SUMMARY:Technical details tabs:partly 0.43 x10; forward test-in-playground tabs:partly 0.43 x10; wheel test-in-playground tabs:partly  x15
+
+Q3, promote-confirm (A2UI 0.9.1)
+  1440x900: {'position': 'sticky', 'inInspector': False, 'inDialog': 'new-composition-dialog', 'classes': 'cl-bar cl-bar--confirm'}; scroller {'bar': [495, 730], 'bottom': '-14px', 'scroller': {'id': 'nc-blocks', 'scrollTop': 2, 'max': 186, 'padding': 'auto'}}
+     its own controls, points hit of 9: [('SUMMARY:What this means', 9), ('promote-confirm-button', 9), ('BUTTON:Cancel', 9)]; the dialog by Tab {'stops': 4, 'inBar': 2, 'clear': 4, 'under': [], 'other': []}; by Shift+Tab {'stops': 6, 'inBar': 3, 'clear': 6, 'under': [], 'other': []}
+  390x844: {'position': 'sticky', 'inInspector': False, 'inDialog': 'new-composition-dialog', 'classes': 'cl-bar cl-bar--confirm'}; scroller {'bar': [292, 594], 'bottom': '-16px', 'scroller': {'id': 'nc-blocks', 'scrollTop': 334, 'max': 429, 'padding': 'auto'}}
+     its own controls, points hit of 9: [('SUMMARY:What this means', 9), ('promote-confirm-button', 9), ('BUTTON:Cancel', 9)]; the dialog by Tab {'stops': 4, 'inBar': 2, 'clear': 4, 'under': [], 'other': []}; by Shift+Tab {'stops': 6, 'inBar': 3, 'clear': 6, 'under': [], 'other': []}
+  360x800: {'position': 'sticky', 'inInspector': False, 'inDialog': 'new-composition-dialog', 'classes': 'cl-bar cl-bar--confirm'}; scroller {'bar': [247, 572], 'bottom': '-16px', 'scroller': {'id': 'nc-blocks', 'scrollTop': 369, 'max': 497, 'padding': 'auto'}}
+     its own controls, points hit of 9: [('SUMMARY:What this means', 9), ('promote-confirm-button', 9), ('BUTTON:Cancel', 9)]; the dialog by Tab {'stops': 4, 'inBar': 2, 'clear': 4, 'under': [], 'other': []}; by Shift+Tab {'stops': 6, 'inBar': 3, 'clear': 6, 'under': [], 'other': []}
+
+Q3, promote-confirm (A2UI 1.0)
+  1440x900: {'position': 'sticky', 'inInspector': False, 'inDialog': 'new-composition-dialog', 'classes': 'cl-bar cl-bar--confirm'}; scroller {'bar': [495, 730], 'bottom': '-14px', 'scroller': {'id': 'nc-blocks', 'scrollTop': 2, 'max': 186, 'padding': 'auto'}}
+     its own controls, points hit of 9: [('SUMMARY:What this means', 9), ('promote-confirm-button', 9), ('BUTTON:Cancel', 9)]; the dialog by Tab {'stops': 4, 'inBar': 2, 'clear': 4, 'under': [], 'other': []}; by Shift+Tab {'stops': 6, 'inBar': 3, 'clear': 6, 'under': [], 'other': []}
+  390x844: {'position': 'sticky', 'inInspector': False, 'inDialog': 'new-composition-dialog', 'classes': 'cl-bar cl-bar--confirm'}; scroller {'bar': [292, 594], 'bottom': '-16px', 'scroller': {'id': 'nc-blocks', 'scrollTop': 334, 'max': 429, 'padding': 'auto'}}
+     its own controls, points hit of 9: [('SUMMARY:What this means', 9), ('promote-confirm-button', 9), ('BUTTON:Cancel', 9)]; the dialog by Tab {'stops': 4, 'inBar': 2, 'clear': 4, 'under': [], 'other': []}; by Shift+Tab {'stops': 6, 'inBar': 3, 'clear': 6, 'under': [], 'other': []}
+  360x800: {'position': 'sticky', 'inInspector': False, 'inDialog': 'new-composition-dialog', 'classes': 'cl-bar cl-bar--confirm'}; scroller {'bar': [247, 572], 'bottom': '-16px', 'scroller': {'id': 'nc-blocks', 'scrollTop': 369, 'max': 497, 'padding': 'auto'}}
+     its own controls, points hit of 9: [('SUMMARY:What this means', 9), ('promote-confirm-button', 9), ('BUTTON:Cancel', 9)]; the dialog by Tab {'stops': 4, 'inBar': 2, 'clear': 4, 'under': [], 'other': []}; by Shift+Tab {'stops': 6, 'inBar': 3, 'clear': 6, 'under': [], 'other': []}
+
+Q4, layout changes in one page (A2UI 0.9.1): 1440x900 padding '' bar None; 390x844 padding '77px' bar 69; 1440x900 padding '' bar None; 360x800 padding '77px' bar 69; 768x1024 padding '77px' bar 69; 1024x768 padding '' bar None; 390x844 padding '77px' bar 69 | then the A4 path: clear
+Q4, layout changes in one page (A2UI 1.0): 1440x900 padding '' bar None; 390x844 padding '77px' bar 69; 1440x900 padding '' bar None; 360x800 padding '77px' bar 69; 768x1024 padding '77px' bar 69; 1024x768 padding '' bar None; 390x844 padding '77px' bar 69 | then the A4 path: clear
+
+R1, Check again under five faults  (a block identical across design systems and A2UI versions is printed once; ids are written <id>)
+  A2UI and design system: 0.9.1 astryx, 0.9.1 shadcn, 1.0 astryx, 1.0 shadcn
+    every request rejects (TypeError): status '' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus restore-check-again | rows 2 disabled 0 | storage gone [] outside the chosen - added [] changed [] | lock requests 1 (later 1) locks {'held': [], 'pending': []} | rows as before True | page errors 0
+    every request throws synchronously: status '' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus restore-check-again | rows 2 disabled 0 | storage gone [] outside the chosen - added [] changed [] | lock requests 1 (later 1) locks {'held': [], 'pending': []} | rows as before True | page errors 0
+    every request rejects after 400 ms: status '' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus restore-check-again | rows 2 disabled 0 | storage gone [] outside the chosen - added [] changed [] | lock requests 1 (later 1) locks {'held': [], 'pending': []} | rows as before True | page errors 0
+    every request rejects with a DOMException: status '' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus restore-check-again | rows 2 disabled 0 | storage gone [] outside the chosen - added [] changed [] | lock requests 1 (later 1) locks {'held': [], 'pending': []} | rows as before True | page errors 0
+    the second request rejects: status '' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus restore-check-again | rows 2 disabled 0 | storage gone [] outside the chosen - added [] changed [] | lock requests 2 (later 2) locks {'held': [], 'pending': []} | rows as before True | page errors 0
+
+R2, the check after a returned outcome fails  (a block identical across design systems and A2UI versions is printed once; ids are written <id>)
+  A2UI and design system: 0.9.1 astryx, 0.9.1 shadcn, 1.0 astryx, 1.0 shadcn
+    finish-refusal, then the sweep's request rejects: status 'What was copied from “Pilot copy” is no longe…' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus restore-finish-<id> | rows 5 disabled 0 | storage gone 0 outside the chosen [] added [] changed [] | lock requests 2 (later 2) locks {'held': [], 'pending': []} | other staged journal kept True | page errors 0
+    finish-refusal, then the sweep's request throws: status 'What was copied from “Pilot copy” is no longe…' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus restore-finish-<id> | rows 5 disabled 0 | storage gone 0 outside the chosen [] added [] changed [] | lock requests 2 (later 2) locks {'held': [], 'pending': []} | other staged journal kept True | page errors 0
+    remove-what-was-copied, then the sweep's request rejects: status 'Removed what was copied from “Pilot copy”.' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus import-project | rows 5 disabled 0 | storage gone 8 outside the chosen [] added [] changed [] | lock requests 2 (later 2) locks {'held': [], 'pending': []} | other staged journal kept True | page errors 0
+    remove-what-was-copied, then the sweep's request throws: status 'Removed what was copied from “Pilot copy”.' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus import-project | rows 5 disabled 0 | storage gone 8 outside the chosen [] added [] changed [] | lock requests 2 (later 2) locks {'held': [], 'pending': []} | other staged journal kept True | page errors 0
+    a file that is not a copy, every request rejects: status '' busy=false quiet=False | alert 'That file isn’t a Composer project copy…' next None | focus import-project | rows 5 disabled 0 | storage gone 0 outside the chosen [] added [] changed [] | lock requests 1 (later 1) locks {'held': [], 'pending': []} | other staged journal kept True | page errors 0
+    remove-from-the-list, then every request rejects: status 'Removed “Pilot copy” from your projects.' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus import-project | rows 5 disabled 0 | storage gone 6 outside the chosen [] added [] changed [] | lock requests 1 (later 1) locks {'held': [], 'pending': []} | other staged journal kept True | page errors 0
+
+R3, Projects' first showing under a fault  (a block identical across design systems and A2UI versions is printed once; ids are written <id>)
+  A2UI and design system: 0.9.1 astryx, 0.9.1 shadcn, 1.0 astryx, 1.0 shadcn
+    reject: status '' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus nav-projects | rows 0 disabled 0 | storage gone [] outside the chosen - added [] changed ['composer.projects.v1'] | reload landed on Projects False | page errors 0
+    throw: status '' busy=false quiet=False | alert 'CHECK-STOPPED' next 'Reload the page to check again.' | focus nav-projects | rows 0 disabled 0 | storage gone [] outside the chosen - added [] changed ['composer.projects.v1'] | reload landed on Projects False | page errors 0
+    after a plain reload: {'projectsShown': False, 'row': 0, 'alert': 0}
+
+A2, what the designer does while an action is pending: where the act left focus -> where focus is after it settles
+  (identical rows across design systems and A2UI versions are printed once)
+    refusal           script-nav         nav-library -> nav-library
+    refusal           script-card        project-open-<id> -> project-open-<id>
+    refusal           script-dismiss     restore-finish-<id> -> restore-finish-<id>
+    refusal           tab                project-open-<id> -> project-open-<id>
+    refusal           shift-tab          import-project -> import-project
+    refusal           click-new-project  new-project-name -> new-project-name (in a dialog)
+    refusal           click-blank        MAIN -> MAIN
+    refusal           none               BODY -> restore-finish-<id>
+    refusal           key-shift          BODY -> restore-finish-<id>
+    refusal           enter-again        BODY -> restore-finish-<id>
+    refusal           arrow-down         BODY -> restore-finish-<id> scrollY [0, 40]
+    refusal           wheel              BODY -> restore-finish-<id> scrollY [0, 120]
+    exception         script-nav         nav-library -> nav-library
+    exception         script-card        project-open-<id> -> project-open-<id>
+    exception         script-dismiss     import-error-dismiss -> import-error-dismiss
+    exception         tab                project-open-<id> -> project-open-<id>
+    exception         shift-tab          import-project -> import-project
+    exception         click-new-project  new-project-name -> new-project-name (in a dialog)
+    exception         click-blank        MAIN -> MAIN
+    exception         none               BODY -> restore-finish-<id>
+    exception         key-shift          BODY -> restore-finish-<id>
+    exception         enter-again        BODY -> restore-finish-<id>
+    exception         arrow-down         BODY -> restore-finish-<id> scrollY [0, 40] || BODY -> restore-finish-<id> scrollY [0, 51]
+    exception         wheel              BODY -> restore-finish-<id> scrollY [0, 120] || BODY -> restore-finish-<id> scrollY [120, 120]
+    remove            script-nav         nav-library -> nav-library
+    remove            tab                skip-link -> skip-link
+    remove            click-new-project  new-project-name -> new-project-name (in a dialog)
+    remove            none               BODY -> import-project
+    remove            enter-again        BODY -> import-project
+    remove            click-blank        MAIN -> MAIN
+    remove-exception  none               BODY -> restore-remove-<removed-id>
+    remove-exception  script-nav         nav-library -> nav-library
+    remove-exception  tab                skip-link -> skip-link
+
+A3, Remove from the list with a slow check, Finish restoring on another row pressed meanwhile (A2UI 0.9.1): Finish restoring offered during the check: True
+    just after Finish restoring is pressed (the removal's check still pending): status 'Restoring “Pilot copy”…' busy=true quiet=False | alert None next None | focus BODY | rows 2 disabled 3 | Finish restoring disabled True
+    after the removal's check settled; Finish restoring still pending: status 'Removed “Pilot copy” from your projects.' busy=false quiet=False | alert None next None | focus import-project | rows 1 disabled 0 | Finish restoring disabled False
+    after Finish restoring settled: status 'Removed “Pilot copy” from your projects.' busy=false quiet=False | alert None next None | focus import-project | rows 1 disabled 0 | Finish restoring disabled False
+    page errors []
+A3, Remove from the list with a slow check, Finish restoring on another row pressed meanwhile (A2UI 1.0): Finish restoring offered during the check: True
+    just after Finish restoring is pressed (the removal's check still pending): status 'Restoring “Pilot copy”…' busy=true quiet=False | alert None next None | focus restore-finish-<id> | rows 2 disabled 3 | Finish restoring disabled True
+    after the removal's check settled; Finish restoring still pending: status 'Removed “Pilot copy” from your projects.' busy=false quiet=False | alert None next None | focus import-project | rows 1 disabled 0 | Finish restoring disabled False
+    after Finish restoring settled: status 'Removed “Pilot copy” from your projects.' busy=false quiet=False | alert None next None | focus import-project | rows 1 disabled 0 | Finish restoring disabled False
+    page errors []

@@ -1,0 +1,10 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -161,6 +161,5 @@
+    */
+   const settleFocus = (find: () => HTMLElement | null | undefined) => {
+-    flushSync(() => setRestoring(false));
+-    focusLater(find, { frames: 2, from: chosenFrom.current });
++    focusLater(find, { frames: 1, from: chosenFrom.current });
+   };
+ 

@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -31,5 +31,5 @@
+ 
+ /** The space kept between a focused control (or its guidance) and the bar, as V6's Keep bar keeps. */
+-const GAP = 8;
++const GAP = 0;
+ 
+ const shown = (el: Element) => el.getClientRects().length > 0;

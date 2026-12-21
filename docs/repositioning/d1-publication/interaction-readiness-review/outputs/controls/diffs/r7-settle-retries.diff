@@ -1,0 +1,8 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -142,4 +142,5 @@
+     } catch {
+       setFailure(RESTORE.checkStopped);
++      found = await sweep(true).catch(() => null);
+     }
+     setStatus({ text: sentence, busy: false, quiet: !!found && !!id && found.some((r) => "id" in r && r.id === id) });
