@@ -29,6 +29,7 @@
  * Export was; a repository project keeps Export. A project made by a restore is labelled "Restored copy".
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import { useComposer } from "../../app/state";
 import { relativeTime } from "../../app/ui";
 import { listProjects, type StoredProject } from "../../app/projects";
@@ -118,7 +119,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     return found;
   };
   useEffect(() => {
-    void sweep();
+    // RU-RL-1 (RL1-D6): a check that stops on something no outcome names is said; what is shown may be out of date.
+    sweep().catch(() => setFailure(RESTORE.checkStopped));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const opened = (id: string, sentence: string) => {
@@ -132,8 +134,34 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
    * thing for this restore, the status line only announces it; otherwise it is shown.
    */
   const settle = async (sentence: string, id?: string) => {
-    const found = await sweep(true);
-    setStatus({ text: sentence, busy: false, quiet: !!id && found.some((r) => "id" in r && r.id === id) });
+    // RU-RL-1 (RL1-D3): if the check after the outcome stops, the outcome is still said, shown (no row is known to say
+    // it), and the designer is told that what is shown may be out of date. Nothing else is done in its place.
+    let found: RecoveryRow[] | null = null;
+    try {
+      found = await sweep(true);
+    } catch {
+      setFailure(RESTORE.checkStopped);
+    }
+    setStatus({ text: sentence, busy: false, quiet: !!found && !!id && found.some((r) => "id" in r && r.id === id) });
+  };
+  /**
+   * Where focus was when the designer chose the recovery action that is running (RU-RL-1a, RL1a-D2): the control they
+   * chose it with, and for a removal the confirmation's button too.
+   */
+  const chosenFrom = useRef<Element[]>([]);
+  const chose = (...els: Array<Element | null | undefined>) => {
+    chosenFrom.current = els.filter((el): el is Element => !!el);
+  };
+  const byTestId = (id: string) => document.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+  /**
+   * RU-RL-1a (RL1a-D1, D2): every focus move made when a recovery action settles. The controls are enabled again and
+   * drawn at once, so the target is enabled in the page before the move is asked for (focus on a button still disabled
+   * would be lost on the page body); the move waits two frames; and it is measured from where the designer chose the
+   * action, so focus they, or their assistive technology, moved to another control while it ran stays there.
+   */
+  const settleFocus = (find: () => HTMLElement | null | undefined) => {
+    flushSync(() => setRestoring(false));
+    focusLater(find, { frames: 2, from: chosenFrom.current });
   };
 
   const onRestoreFile = async (file: File | null) => {
@@ -171,7 +199,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
       if (outcome.kind === "refused-file" || outcome.kind === "not-restored") {
         setStatus(null);
         setFailure(said);
-        await sweep(true);
+        // RU-RL-1 (RL1-D5): these leave no row to show; a check that stops after them leaves their alert as it is.
+        await sweep(true).catch(() => []);
       } else await settle(said.text, outcome.id);
     } finally {
       setRestoring(false);
@@ -182,27 +211,35 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
    * R-1 (RECOVERY-UX.md RU-RD-2, RU-RD-3), F-3's steps for Finish restoring and Remove what was copied: the status line
    * stops being busy, the alert says what happened and what to do, the sweep derives the rows and the list again under its
    * own rules (it is the only thing here that may change storage), and focus goes to the row's own button for the action,
-   * where the designer can press it again, or to Restore a copy if the row is gone. The controls are enabled again before
-   * the move is asked for, and it waits two frames (the target's enabled state is drawn by that change): focus on a button
-   * still disabled would be lost. The caller's `finally` clears `restoring` as before.
+   * where the designer can press it again, or to Restore a copy if the row is gone, as every move when a recovery action
+   * settles is made (`settleFocus`). The caller's `finally` clears `restoring` as before.
    */
   const unexpected = async (said: { text: string; next: string }, retry: string) => {
     setStatus(null);
     setFailure(said);
     await sweep(true).catch(() => []);
-    setRestoring(false);
-    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${retry}"]`) ?? restoreRef.current, { frames: 2 });
+    settleFocus(() => byTestId(retry) ?? restoreRef.current);
   };
   const act = async (a: RowAction) => {
     const d = depsNow();
     if (a.kind === "check") {
+      // RU-RL-1 (RL1-D2), F-3's steps: a check that stops is said, never left busy. An earlier alert is cleared when it
+      // starts (RU-RD-4), so one raised again is announced again. Check again is never disabled: focus stays on it.
+      setFailure(null);
       setStatus({ text: "Checking…", busy: true });
-      await sweep(true);
+      try {
+        await sweep(true);
+      } catch {
+        setStatus(null);
+        setFailure(RESTORE.checkStopped);
+        return;
+      }
       setStatus({ text: "Checked again.", busy: false, quiet: true });
       return;
     }
     if (a.kind === "remove" || a.kind === "unlist") return setConfirming(a);
     if (!d) return;
+    chose(document.activeElement, byTestId(`restore-finish-${a.id}`));
     setFailure(null);
     setRestoring(true);
     setStatus({ text: RESTORE.progress(a.name || "the copy"), busy: true });
@@ -219,7 +256,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
       }
       if (o.kind === "restored") return opened(a.id, finishSentence(o, a.name));
       await settle(finishSentence(o, a.name));
-      focusLater(() => document.querySelector<HTMLElement>(`[data-testid="restore-finish-${a.id}"]`) ?? restoreRef.current, { frames: 1 });
+      settleFocus(() => byTestId(`restore-finish-${a.id}`) ?? restoreRef.current);
     } finally {
       setRestoring(false);
     }
@@ -227,15 +264,17 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
   /** The designer's confirmed removal (RD-8): what was copied, or an empty entry from the list (X15). */
   const confirmRemove = async () => {
     const a = confirming;
+    if (a) chose(document.activeElement, byTestId(`restore-${a.kind}-${a.id}`));
     setConfirming(null);
     if (!a) return;
+    // RU-RL-1 (RL1-D4): an earlier alert is cleared when either removal starts, so one raised after it is announced anew.
+    setFailure(null);
     if (a.kind === "unlist") {
       deleteProject(a.id);
       await settle(`Removed “${a.name}” from your projects.`);
     } else {
       const d = depsNow();
       if (!d) return;
-      setFailure(null);
       setRestoring(true);
       try {
         let o: Awaited<ReturnType<typeof removeCopied>>;
@@ -251,7 +290,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         setRestoring(false);
       }
     }
-    focusLater(() => restoreRef.current, { frames: 1 });
+    settleFocus(() => restoreRef.current);
   };
 
   const open = (id: string) => {
