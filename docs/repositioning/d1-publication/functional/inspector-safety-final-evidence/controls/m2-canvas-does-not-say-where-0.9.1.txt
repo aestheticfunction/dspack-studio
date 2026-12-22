@@ -1,0 +1,77 @@
+
+Running 24 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 320x568 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.4s)
+  ✓   2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 360x640 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (6.5s)
+  ✓   3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 375x548 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.4s)
+  ✓   4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.0s)
+  ✓   6 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x844 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.5s)
+  ✓   5 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (6.2s)
+  ✓   7 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 640x360 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.5s)
+  ✓   8 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.2s)
+  ✓  10 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 880x450 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.2s)
+  ✓   9 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (6.7s)
+  ✓  11 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 1440x900 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.7s)
+  ✓  12 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 640x360 Sample (IX-AC3): the menu's item to withdraw pressed twice with the mouse does not withdraw (20.6s)
+  ✓  13 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 844x390 Sample (IX-AC3): the menu's item to withdraw pressed twice with the mouse does not withdraw (19.7s)
+  ✓  14 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 320x568 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (19.2s)
+  ✓  15 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 390x664 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (19.3s)
+  ✓  16 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 360x640 project (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (20.1s)
+  ✓  17 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 880x450 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (19.3s)
+  ✘  18 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1139:3 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored (6.0s)
+  ✓  19 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 640x360 Sample touch (IX-AC3): the menu's item to withdraw tapped twice does not withdraw (17.7s)
+  ✓  20 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 844x390 Sample touch (IX-AC3): the menu's item to withdraw tapped twice does not withdraw (17.5s)
+  ✓  21 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 320x568 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore (17.4s)
+  ✓  22 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 390x664 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore (17.4s)
+  ✓  23 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 360x640 project touch (IX-AC3): the menu's item to restore tapped twice does not restore (18.8s)
+  ✓  24 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 880x450 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore (17.1s)
+
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1139:3 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored 
+
+    Error: the restoring button is at least 8 px from where it was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -40.62
+
+      1144 |     note({ p: "C1", v: versionOf(info), places: places.length, clear: places.map(clear) });
+      1145 |     expect(places.length).toBeGreaterThan(3);
+    > 1146 |     expect.soft(Math.min(...places.map(clear)), "the restoring button is at least 8 px from where it was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                    ^
+      1147 |     const closest = [...places].sort((a, b) => rowsMeet(b) - rowsMeet(a))[0]!;
+      1148 |     expect(await pressedTwice(page, fromCanvas(page), closest.at, "mouse", () => restoredSince(page)), "pressed twice").toEqual([]);
+      1149 |   });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1146:116
+
+    Error: pressed twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1146 |     expect.soft(Math.min(...places.map(clear)), "the restoring button is at least 8 px from where it was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      1147 |     const closest = [...places].sort((a, b) => rowsMeet(b) - rowsMeet(a))[0]!;
+    > 1148 |     expect(await pressedTwice(page, fromCanvas(page), closest.at, "mouse", () => restoredSince(page)), "pressed twice").toEqual([]);
+           |                                                                                                                         ^
+      1149 |   });
+      1150 |   test.describe("emulated touch", () => {
+      1151 |     test.use({ hasTouch: true });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1148:121
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m2-canvas-does-not-say-where-experimental-3810-composer-experimental/composer-inspector-safety--225cc-d-twice-nothing-is-restored-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1139:3 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored 
+  23 passed (2.4m)

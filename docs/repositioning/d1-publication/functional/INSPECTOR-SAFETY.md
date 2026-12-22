@@ -608,3 +608,52 @@ up to about 100 px of space above or below them.
 column beside it is free, so there the acting button is kept clear **above or below**, not to the side. If the page is scrolled between
 the two presses it can come under the pointer. At every other size, and for every other control here, the two never share a column and
 scrolling cannot bring them together.
+
+## 35. Negative controls
+
+Each is one change to the head's source, built, and run at both versions
+([controls/summary.txt](inspector-safety-final-evidence/controls/summary.txt)). **All nine are caught at both versions; one of them only after the tests
+were made stronger.**
+
+| Control | Taken away | Caught by |
+|---|---|---|
+| x1 | Restore approval… at the end of its row | X1 and X2 at every size: restored |
+| x2 | The confirmation's two columns | X1 at 320 × 568, 1024 × 480 and 1440 × 900; X2 at 320 × 568 |
+| p1 | The Playground confirmation's halves | P1 and P2 at every size: withdrawn |
+| p2 | The Playground's control in its half | P1 at every size; P2 at two |
+| m1 | The menu says where it was pressed | M1 and M2, the same cases that failed before the correction |
+| m2 | The canvas says where it was pressed | C1 |
+| **m3** | The two buttons may change ends | **Not caught at first: all 24 tests passed in both versions.** The row then moves up or down instead, and a double press is still safe, but a scroll between the two presses can undo it. That is what IX-D3 chose the side for, and no test held it. M1 now also requires the side at the three landscape sizes (`9d269c5`); it passes at the head and fails with this control, 4 of 4 in each version |
+| m4 | Space added over or under the row | M1 on upright phones; M2: restored |
+| m5 | Placed again while the page settles | M1 and M2, as m4 |
+
+That was a gap in the tests, not in the correction: the routes of section 34 had already measured the side at those sizes. No source changed.
+
+## 36. The inventory
+
+One bounded pass over the application's source for every control that opens an approval or a destructive confirmation, other than those
+corrected here. Each was pressed for real at the places it can stand, at 320 × 568, 390 × 844, 640 × 360, 844 × 390 and 1440 × 900 (connected
+dialogs: the last two and 390 × 844), and pressed twice, 100 ms apart, where it and the acting button share a place
+([inventory/summary.txt](inspector-safety-final-evidence/inventory/summary.txt)). **All of it was there before this increment. Nothing below was changed.**
+
+| | Control | A second press |
+|---|---|---|
+| **IS-RL-10** | **Remove, on the default build's Projects page.** "Really remove?" takes its place at the same left edge | **Removes the project at every place and every size, a desktop's among them.** Nothing else in the inventory does so on a desktop. This is the build production serves, and the project cannot be recovered |
+| **IS-RL-11** | **Approve on this device…, in the inspector's Checks tab.** Opens a centred dialog | **Grants the approval** at 320 × 568, 390 × 844 and 640 × 360, at 3 or 4 of the 11 to 26 places. The toolbar's never meets its dialog |
+| **IS-RL-12** | Dialogs that remove or discard: **Remove what was copied** (an unfinished restore); **Remove…**, a project, from its card's menu; **Discard draft vN…**, from the version menu | Remove what was copied: removed at every size but 1440 × 900. A project: removed on upright phones. A draft: discarded at 640 × 360 |
+| **IS-RL-13** | Build's inspector: **Remove step…**; **Remove…**, a kept screen | A step: removed at every size but 1440 × 900. A screen: removed at 320 × 568 |
+| **IS-RL-14** | The connected dialogs, in the local-only artifact: **Approve for A2UI…**, **Stop publishing…**, **Publish to an agent group…** | Acted at 390 × 844; Publish at 844 × 390 too. The connected **Withdraw approval…** is safe: its button is disabled until a reason is chosen |
+| **IS-RL-9** | Not a confirmation, found on the way: the Playground's toolbar is 6 px wider than a 320 px screen (section 34) | - |
+
+**Clear at every place measured:** Remove, a data field; Remove, an element of the structure; the toolbar's Approve on this device….
+
+**Read, not measured:** leaving Build with drafts not kept ("Leave without it") opens 6 px below the bar that holds the link, so they do not meet.
+"Remove from list", for an unfinished restore, uses the same dialog as "Remove what was copied" (IS-RL-12). "Promote to a draft" approves and removes nothing.
+Several controls act at once with no confirmation (a draft screen's Discard, an outline's Discard, a journey's delete in the default build, an example's
+Remove); a second press cannot confirm what is not asked, so they are outside this inventory.
+
+**Bounds.** The version menu's Discard draft was pressed with the page as it opens, not at every scroll position, so it may meet its button at more
+sizes than 640 × 360. A2UI 1.0 was measured at two sizes; the results were the same. "Never meets" means at these five sizes.
+
+The corrections would not all be this one: IS-RL-10 and IS-RL-13 are F-5's shape, a confirmation in its control's place. IS-RL-11,
+IS-RL-12 and IS-RL-14 are dialogs centred in the window, closer to IS-RL-6.

@@ -1,0 +1,11 @@
+{"p":"P1","size":"320x568","v":"0.9.1","places":20,"apart":[-126.11],"rowsMeet":20}
+{"p":"P1","size":"390x844","v":"0.9.1","places":25,"apart":[-102.27],"rowsMeet":25}
+{"p":"P1","size":"640x360","v":"0.9.1","places":15,"apart":[-1.27],"rowsMeet":15}
+{"p":"P1","size":"844x390","v":"0.9.1","places":14,"apart":[-1.27],"rowsMeet":14}
+{"p":"P1","size":"1024x768","v":"0.9.1","places":2,"apart":[-1.27],"rowsMeet":2}
+{"p":"P1","size":"1440x900","v":"0.9.1","places":1,"apart":[-1.27],"rowsMeet":1}
+{"p":"P2","size":"320x568","v":"0.9.1","how":"mouse","meetBy":44,"apart":-126.11,"seen":[{"x":0.75,"y":0.5,"gap":100}]}
+{"p":"P2","size":"844x390","v":"0.9.1","how":"mouse","meetBy":44,"apart":-1.27,"seen":[]}
+{"p":"P2","size":"320x568","v":"0.9.1","how":"tap","meetBy":44,"apart":-126.11,"seen":[{"x":0.5,"y":0.5,"gap":100}]}
+{"p":"P2","size":"1440x900","v":"0.9.1","how":"mouse","meetBy":32,"apart":-1.27,"seen":[]}
+{"p":"P2","size":"844x390","v":"0.9.1","how":"tap","meetBy":44,"apart":-1.27,"seen":[{"x":1,"y":0.5,"gap":100}]}

@@ -1,0 +1,94 @@
+
+Running 4 tests using 1 worker
+
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 640x360 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.4s)
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.5s)
+  ✘  3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (7.1s)
+  ✘  4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 880x450 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.6s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 640x360 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: and to the side of it
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -62.77
+
+      1122 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      1123 |       // On a phone held sideways a column is free, so it is clear to the side, and scrolling between the presses cannot undo that.
+    > 1124 |       if (["640x360", "844x390", "880x450"].includes(size)) expect(Math.min(...aside), "and to the side of it").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                 ^
+      1125 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1126 |     });
+      1127 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1124:113
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m3-ends-never-changed-experimental-3885-composer-experimental-a2ui-1.0/composer-inspector-safety--1571f-hdrawal-and-the-restoration-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: and to the side of it
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -62.77
+
+      1122 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      1123 |       // On a phone held sideways a column is free, so it is clear to the side, and scrolling between the presses cannot undo that.
+    > 1124 |       if (["640x360", "844x390", "880x450"].includes(size)) expect(Math.min(...aside), "and to the side of it").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                 ^
+      1125 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1126 |     });
+      1127 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1124:113
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m3-ends-never-changed-experimental-3885-composer-experimental-a2ui-1.0/composer-inspector-safety--7d39a-hdrawal-and-the-restoration-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: and to the side of it
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -1.06
+
+      1122 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      1123 |       // On a phone held sideways a column is free, so it is clear to the side, and scrolling between the presses cannot undo that.
+    > 1124 |       if (["640x360", "844x390", "880x450"].includes(size)) expect(Math.min(...aside), "and to the side of it").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                 ^
+      1125 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1126 |     });
+      1127 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1124:113
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m3-ends-never-changed-experimental-3885-composer-experimental-a2ui-1.0/composer-inspector-safety--59ec9-hdrawal-and-the-restoration-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 880x450 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: and to the side of it
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -62.77
+
+      1122 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      1123 |       // On a phone held sideways a column is free, so it is clear to the side, and scrolling between the presses cannot undo that.
+    > 1124 |       if (["640x360", "844x390", "880x450"].includes(size)) expect(Math.min(...aside), "and to the side of it").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                 ^
+      1125 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1126 |     });
+      1127 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1124:113
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m3-ends-never-changed-experimental-3885-composer-experimental-a2ui-1.0/composer-inspector-safety--3b477-hdrawal-and-the-restoration-composer-experimental-a2ui-1-0/error-context.md
+
+  4 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 640x360 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 880x450 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 

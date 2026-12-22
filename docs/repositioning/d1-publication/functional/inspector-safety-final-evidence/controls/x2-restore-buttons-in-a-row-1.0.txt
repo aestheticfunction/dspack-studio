@@ -1,0 +1,171 @@
+
+Running 18 tests using 2 workers
+
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (10.3s)
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 360x640 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (10.7s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 640x360 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (7.6s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 375x548 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (10.6s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 844x390 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (8.1s)
+  ✘   6 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 1024x480 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (10.6s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 390x844 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (10.2s)
+  ✘   9 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 project (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (12.6s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 1440x900 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (10.2s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 844x390 project (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (9.3s)
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 320x568 (IX-AC1): Restore approval… pressed twice with the mouse at the same place restores nothing (10.5s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 375x548 (IX-AC1): Restore approval… pressed twice with the mouse at the same place restores nothing (24.6s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 640x360 (IX-AC1): Restore approval… pressed twice with the mouse at the same place restores nothing (22.6s)
+  ✘  15 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:941:7 › IS-RL-7: a second press where Restore approval… was pressed does not restore › emulated touch › X2 320x568 touch (IX-AC1): Restore approval… tapped twice at the same place restores nothing (10.2s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 844x390 (IX-AC1): Restore approval… pressed twice with the mouse at the same place restores nothing (23.2s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:941:7 › IS-RL-7: a second press where Restore approval… was pressed does not restore › emulated touch › X2 375x548 touch (IX-AC1): Restore approval… tapped twice at the same place restores nothing (23.4s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:941:7 › IS-RL-7: a second press where Restore approval… was pressed does not restore › emulated touch › X2 640x360 touch (IX-AC1): Restore approval… tapped twice at the same place restores nothing (20.8s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:941:7 › IS-RL-7: a second press where Restore approval… was pressed does not restore › emulated touch › X2 844x390 touch (IX-AC1): Restore approval… tapped twice at the same place restores nothing (20.5s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+
+    Error: the restoring button is at least 8 px to the side of where Restore approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -26.7
+
+      918 |       note({ p: "X1", size, v: versionOf(info), where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      919 |       expect(places.length, "Restore approval… is pressed at several places").toBeGreaterThan(5);
+    > 920 |       expect(Math.min(...places.map(apart)), "the restoring button is at least 8 px to the side of where Restore approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                          ^
+      921 |     });
+      922 |
+      923 |   async function restoreTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:920:138
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-x2-restore-buttons-in-a-row-experimental-3803-composer-experimental-a2ui-1.0/composer-inspector-safety--f8a6a-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 1024x480 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+
+    Error: the restoring button is at least 8 px to the side of where Restore approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -7.7
+
+      918 |       note({ p: "X1", size, v: versionOf(info), where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      919 |       expect(places.length, "Restore approval… is pressed at several places").toBeGreaterThan(5);
+    > 920 |       expect(Math.min(...places.map(apart)), "the restoring button is at least 8 px to the side of where Restore approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                          ^
+      921 |     });
+      922 |
+      923 |   async function restoreTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:920:138
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-x2-restore-buttons-in-a-row-experimental-3803-composer-experimental-a2ui-1.0/composer-inspector-safety--7c302-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 1440x900 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+
+    Error: the restoring button is at least 8 px to the side of where Restore approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -7.7
+
+      918 |       note({ p: "X1", size, v: versionOf(info), where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      919 |       expect(places.length, "Restore approval… is pressed at several places").toBeGreaterThan(5);
+    > 920 |       expect(Math.min(...places.map(apart)), "the restoring button is at least 8 px to the side of where Restore approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                          ^
+      921 |     });
+      922 |
+      923 |   async function restoreTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:920:138
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-x2-restore-buttons-in-a-row-experimental-3803-composer-experimental-a2ui-1.0/composer-inspector-safety--e5390-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 project (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+
+    Error: the restoring button is at least 8 px to the side of where Restore approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -26.7
+
+      918 |       note({ p: "X1", size, v: versionOf(info), where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      919 |       expect(places.length, "Restore approval… is pressed at several places").toBeGreaterThan(5);
+    > 920 |       expect(Math.min(...places.map(apart)), "the restoring button is at least 8 px to the side of where Restore approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                          ^
+      921 |     });
+      922 |
+      923 |   async function restoreTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:920:138
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-x2-restore-buttons-in-a-row-experimental-3803-composer-experimental-a2ui-1.0/composer-inspector-safety--76e2f-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 320x568 (IX-AC1): Restore approval… pressed twice with the mouse at the same place restores nothing 
+
+    Error: pressed twice (mouse)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      928 |     const seen = await pressedTwice(page, inPanel(page), places[0]!.at, how, () => restoredSince(page));
+      929 |     note({ p: "X2", size, v, how, meetBy: r2(rowsMeet(places[0]!)), apart: apart(places[0]!), seen });
+    > 930 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+          |                                            ^
+      931 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      932 |   }
+      933 |   for (const size of ["320x568", "375x548", "640x360", "844x390"])
+        at restoreTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:930:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:936:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-x2-restore-buttons-in-a-row-experimental-3803-composer-experimental-a2ui-1.0/composer-inspector-safety--72c94-same-place-restores-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:941:7 › IS-RL-7: a second press where Restore approval… was pressed does not restore › emulated touch › X2 320x568 touch (IX-AC1): Restore approval… tapped twice at the same place restores nothing 
+
+    Error: pressed twice (tap)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      928 |     const seen = await pressedTwice(page, inPanel(page), places[0]!.at, how, () => restoredSince(page));
+      929 |     note({ p: "X2", size, v, how, meetBy: r2(rowsMeet(places[0]!)), apart: apart(places[0]!), seen });
+    > 930 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+          |                                            ^
+      931 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      932 |   }
+      933 |   for (const size of ["320x568", "375x548", "640x360", "844x390"])
+        at restoreTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:930:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:943:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-x2-restore-buttons-in-a-row-experimental-3803-composer-experimental-a2ui-1.0/composer-inspector-safety--907ed-same-place-restores-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  6 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 1024x480 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 1440x900 Sample (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 project (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 320x568 (IX-AC1): Restore approval… pressed twice with the mouse at the same place restores nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:941:7 › IS-RL-7: a second press where Restore approval… was pressed does not restore › emulated touch › X2 320x568 touch (IX-AC1): Restore approval… tapped twice at the same place restores nothing 
+  12 passed (2.6m)
