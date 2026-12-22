@@ -15,6 +15,8 @@
  *   - T3  (RL5-AC3) Backwards with `withdraw-confirm` open in the Sample.
  *   - T4  (RL5-AC5) Control: a control partly under the tabs, pressed or tapped, receives the click; the panel stays.
  *   - T5  (RL5-AC6) Control: focus on the active tab moves nothing; a section reached from elsewhere stands where it did.
+ *   - T6  (RL5-AC8, added once the correction was first built) A text area the room does not hold, dragged taller: the
+ *         caret's line is shown, clear of the tabs and the bar, by Tab and Shift+Tab.
  *
  * Agent-free and local; every value is synthetic. Chromium at emulated sizes only: real devices, other browsers and
  * screen readers stay A8's (IS-RL-3).
@@ -489,5 +491,57 @@ test.describe("IR-RL-5: a control reached by keyboard is not under the inspector
       expect(moved).toEqual([0, 0]);
       expect(section).toBeGreaterThanOrEqual(6);
       expect(section).toBeLessThanOrEqual(10);
+    });
+
+  for (const [size, tall] of [["844x390", 300], ["800x360", 250], ["390x844", 600]] as const)
+    test(`T6 ${size} (RL5-AC8): a text area ${tall} px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar`, async ({ page }, info) => {
+      test.setTimeout(180_000);
+      await page.setViewportSize(sizeOf(size));
+      await converted(page, `IR-RL-5 tall ${size}`);
+      const panel = page.getByTestId("inspector");
+      const area = page.getByTestId("state-description-input");
+      // As its handle drags it; filled with short lines to its foot, so that each caret position is a known line.
+      const lines = await area.evaluate((e, tall) => {
+        (e as HTMLElement).style.height = `${tall}px`;
+        const cs = getComputedStyle(e);
+        return Math.floor((tall - parseFloat(cs.paddingTop) * 2 - 2) / parseFloat(cs.lineHeight));
+      }, tall);
+      await area.fill(Array.from({ length: lines }, () => "x").join("\n"));
+      const hidden: string[] = [];
+      let taller = 0;
+      let cases = 0;
+      for (const [key, from] of [["Tab", "state-title-apply"], ["Shift+Tab", "state-description-apply"]] as const)
+        for (const line of [0, Math.floor(lines / 2), lines - 1])
+          for (const off of [-300, -150, -60, 0, 60, 150, 300]) {
+            // Focus on the control before (or after) it, which stands `off` px from the panel's middle.
+            await panel.evaluate((p, [line, from, off]) => {
+              (document.activeElement as HTMLElement | null)?.blur();
+              p.querySelector<HTMLTextAreaElement>('[data-testid="state-description-input"]')!.setSelectionRange(line * 2, line * 2);
+              const f = p.querySelector<HTMLButtonElement>(`[data-testid="${from}"]`)!;
+              f.disabled = false;
+              f.focus({ preventScroll: true });
+              p.scrollTop += f.getBoundingClientRect().top - (p.getBoundingClientRect().top + p.clientHeight / 2) + off;
+            }, [line, from, off] as const);
+            await frames(page, 2);
+            await page.keyboard.press(key);
+            await expect(area).toBeFocused();
+            await frames(page, 3);
+            const m = (await measure(page))!;
+            const caret = await area.evaluate((e, line) => {
+              const cs = getComputedStyle(e);
+              const height = parseFloat(cs.lineHeight);
+              const top = e.getBoundingClientRect().top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) + line * height - e.scrollTop;
+              return { top, bottom: top + height };
+            }, line);
+            const foot = m.bar ? m.bar.top : m.foot;
+            cases += 1;
+            if (m.bottom - m.top > foot - m.tabs!.bottom) taller += 1;
+            const at = `${key}, line ${line + 1} of ${lines}, from ${off} px: the caret's line [${r2(caret.top)}..${r2(caret.bottom)}]`;
+            if (caret.top < m.tabs!.bottom - 1) hidden.push(`${at} is under the tabs, which end at ${r2(m.tabs!.bottom)}`);
+            if (caret.bottom > foot + 1) hidden.push(`${at} is under ${m.bar ? "the bar from" : "the panel's foot at"} ${r2(foot)}`);
+          }
+      note({ p: "T6", size, tall, v: versionOf(info), cases, taller, hidden });
+      expect(taller, "the text area is taller than the room").toBe(cases);
+      expect(hidden).toEqual([]);
     });
 });

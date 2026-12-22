@@ -40,9 +40,9 @@
  *   panel, under the tabs, where it is. A frame after focus arrives by keyboard, the panel is scrolled back just enough
  *   for the control to begin 8 px below the tabs, before the moves above, which then see where it stands. Not scroll
  *   padding at the top: the tabs would lie within it, and focus on a tab would scroll the panel. Never for focus that a
- *   pointer's press brought (IS-D6): the control was under the pointer, and stays there. A control taller than the room
- *   below the tabs moves by no more than the tabs' height and 8 px, so what the browser had just shown of it stays shown
- *   (IS-D7).
+ *   pointer's press brought (IS-D6): the control was under the pointer, and stays there. A control the room below the tabs
+ *   does not hold (a text area dragged taller) is moved only as far as its end stays in the room, or, if the browser
+ *   scrolled the panel back to reach it, as far as the tabs cover, so the caret the browser showed stays shown (IS-D7).
  *
  * None of these moves is made while a pointer's press is under way (TR3-D1, TR3-D2): with a mouse, focus arrives when the
  * button goes down, and a panel moved before it comes up takes the control from under the pointer, so the browser
@@ -96,6 +96,9 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
   /** IS-D6: the last input was not a pointer's press; and whether the focus now watched arrived so, its step not yet made. */
   let keyed = true;
   let arrived = false;
+  /** IS-D7: where the panel was at the last key press, and whether the browser then scrolled it back to what took focus. */
+  let scrolled = panel.scrollTop;
+  let lifted = false;
 
   const sizes = new ResizeObserver((entries) => {
     if (entries.some((e) => watchedGuidance.includes(e.target as HTMLElement))) revealDue = true;
@@ -124,10 +127,12 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     if (box.top >= over.bottom + GAP - 0.5 || box.bottom <= over.top) return;
     const edge = bar?.getBoundingClientRect();
     const foot = edge && edge.top > over.bottom ? Math.min(edge.top, footOf(panel)) : footOf(panel);
-    // To the gap below the tabs. A control the room does not hold (IS-D7): no further than its end keeps the gap above
-    // the room's foot, or, if it ends past that already, than the tabs' height and the gap.
-    const by = Math.min(over.bottom + GAP - box.top, Math.max(foot - GAP - box.bottom, over.height + GAP));
-    if (by > 0) panel.scrollTop -= Math.ceil(by);
+    const by = Math.ceil(over.bottom + GAP - box.top);
+    // IS-D7: a control the room does not hold moves only as far as its end stays in the room. But if the browser scrolled the
+    // panel back to it, what it showed (a text area's caret) is at the panel's top, under the tabs: that far, then.
+    const room = Math.floor(foot - box.bottom);
+    const move = by <= room ? by : Math.max(room, lifted ? Math.min(by, Math.ceil(over.height) + GAP) : 0);
+    if (move > 0) panel.scrollTop -= move;
   };
 
   /**
@@ -206,6 +211,8 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     for (const h of watchedGuidance) sizes.observe(h);
     revealDue = true;
     arrived = keyed;
+    // Chromium has already scrolled the panel to the control when `focusin` is dispatched.
+    lifted = panel.scrollTop < scrolled;
     soon();
   };
   panel.addEventListener("focusin", onFocusIn, true);
@@ -227,6 +234,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
   const onKey = (event: KeyboardEvent) => {
     if (event.key === "Shift" || event.key === "Control" || event.key === "Alt" || event.key === "Meta") return;
     keyed = true;
+    scrolled = panel.scrollTop;
     onPressEnd();
   };
   /** IS-D6: any pointer's press, wherever it lands: focus it brings, itself or through a script it runs, is not the keyboard's. */
