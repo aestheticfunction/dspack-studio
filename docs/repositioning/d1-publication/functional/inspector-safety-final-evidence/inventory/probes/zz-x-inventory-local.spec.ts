@@ -1,4 +1,4 @@
-// Evidence only: the inventory's connected dialogs (INSPECTOR-SAFETY.md section 38), in the local-only artifact with the local
+// Evidence only: the inventory's connected dialogs (INSPECTOR-SAFETY.md section 36), in the local-only artifact with the local
 // demonstration runner. Each control that opens one, pressed at every place it can stand; then twice where the two meet.
 import { appendFileSync } from "node:fs";
 import type { APIRequestContext, Page } from "@playwright/test";

@@ -1,0 +1,23 @@
+
+Running 18 tests using 2 workers
+
+  ✓   2 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Discard draft vN… (version menu) > dialog 390x844 (4.1s)
+  ✓   1 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Discard draft vN… (version menu) > dialog 844x390 (4.1s)
+  ✓   4 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Approve on this device… (Checks tab) > dialog 844x390 (6.4s)
+  ✓   5 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Approve on this device… (toolbar) > dialog 390x844 (3.4s)
+  ✓   3 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Approve on this device… (Checks tab) > dialog 390x844 (11.8s)
+  ✓   6 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Approve on this device… (toolbar) > dialog 844x390 (3.9s)
+  ✓   8 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, a data field (inspector) 844x390 (6.0s)
+  ✓   7 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, a data field (inspector) 390x844 (10.1s)
+  ✓   9 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, an element (Structure's toolbar) 390x844 (4.1s)
+  ✓  11 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove…, a kept screen (Build) 390x844 (2.8s)
+  ✓  10 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, an element (Structure's toolbar) 844x390 (5.4s)
+  ✓  12 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove…, a kept screen (Build) 844x390 (4.0s)
+  ✓  13 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove step…, a journey's step (Build) 390x844 (6.4s)
+  ✓  15 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove…, a project (its card's menu) > dialog 390x844 (2.0s)
+  ✓  14 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove step…, a journey's step (Build) 844x390 (6.0s)
+  ✓  16 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove…, a project (its card's menu) > dialog 844x390 (1.8s)
+  ✓  18 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove what was copied (an unfinished restore) > dialog 844x390 (8.2s)
+  ✓  17 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove what was copied (an unfinished restore) > dialog 390x844 (12.4s)
+
+  18 passed (59.4s)

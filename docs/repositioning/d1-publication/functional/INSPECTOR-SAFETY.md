@@ -552,3 +552,59 @@ At both A2UI versions; at 13 sizes for the probes, and the sizes named in the te
 | **IX-AC10** | Regression, thresholds, isolation, checksums, production (GET only) and exact-head CI as IS-AC1 to IS-AC3 |
 
 Retained: IS-RL-2 to IS-RL-5 as they are, IS-RL-5 under A8; all of A8's items and every deferred obligation of A6-DECISIONS section 26.
+
+## 33. Failing first
+
+The tests were added to `e2e/composer-inspector-safety.spec.ts` and committed (`3b45afc`) before the correction: 64 in each version.
+W4 was taken out in the same commit (IX-AC9). At `6a3ac10`'s artifact **52 of 64 failed at 0.9.1 and 48 at 1.0, each on the assertion it
+was written for** ([failing-first/](inspector-safety-final-evidence/failing-first/)):
+
+| Test | Before |
+|---|---|
+| **X1** (IX-AC1), 8 sizes in the Sample, 2 in a project | Fails at all 10: columns shared |
+| **X2** (IX-AC1), 4 sizes, mouse and tap | Fails at all 8: the approval was restored |
+| **P1** (IX-AC2), 6 sizes; **P2**, mouse at 3, tap at 2 | All 11 fail: the withdrawing button is under the control everywhere, and the approval was withdrawn |
+| **M1** (IX-AC3), 11 cases | 10 fail at 0.9.1; 8 at 1.0. 1440 × 900 passes in both, the two being far apart |
+| **M2** (IX-AC3), 6 cases, mouse and tap | All 12 fail at 0.9.1: withdrawn, or restored. At 1.0, 10 |
+| **C1** (IX-AC4) | Fails |
+| **X3, P3, M3** (IX-AC5 to AC7), 11 | Pass: controls |
+
+The four that pass only at 1.0 are the menu's restoration in the Sample at 320 × 568 (M1, and M2 by mouse and tap) and 375 × 548 (M1). The Sample's
+text is laid out differently there, and the two were already 20 and 31 px apart. All three findings fail first in both versions.
+
+A first form of the double press was run before that commit and corrected by it: it pressed at three points and missed the acting button at
+two sizes (P2 at 844 × 390 and 1440 × 900 passed when they should not), and at 320 × 568 it chose a place where part of the
+Playground's control was off the screen. It now presses at 5 points across the middle and 3 more near each edge.
+
+## 34. What was built
+
+**The correction** (`55e6d8c`).
+
+| | |
+|---|---|
+| **Restore approval…, in the inspector** | IX-D1: the two class names IS-RL-1 introduced, and one CSS rule. At all 13 sizes the restoring button is 29 px or more to the side |
+| **The Playground's withdrawal** | IX-D2: a row of two halves. 6 px or more to the side at every size |
+| **The version menu's items; Restore approval… on the canvas** | IX-D3 to IX-D5: `confirm-place.ts`, about 60 lines and with its own unit tests. 8 px or more away from the menu's item, 11 px or more from the canvas's button |
+
+[passing/routes/summary.txt](inspector-safety-final-evidence/passing/routes/summary.txt) has every route at every size, measured as the baseline was: **no place
+is shared on any of them.** No line of the approval's own code changed.
+
+What a designer sees ([pictures](inspector-safety-final-evidence/passing/pictures/)): Restore approval… is at the right of the panel, as Withdraw
+approval… is. In the Playground, "Withdraw approval of Hotel search v2…" keeps to the left half and may wrap; its confirmation has Cancel
+at the left and the withdrawing button from the middle. **Opened from the version menu, the confirmation can look different from
+the one opened in the inspector**: on a phone held sideways its two buttons may have changed over, and on an upright phone there may be
+up to about 100 px of space above or below them.
+
+**Departures:**
+
+| | |
+|---|---|
+| **IX-D3's least space, or the whole** | Where the row is sticky or the sheet is short, the least space can be used up by the sheet's own movement. The whole height of both boxes and their gaps is then tried. The decision named the least only |
+| **IX-D6, the CSS** | It said IW-D1's rules are not edited. Three rules were added beside them for the changed-over order; none was changed, but the comment above them was |
+| **P1's overflow check was changed after the correction** | P1 failed at 320 × 568 on the page's own width: **the Playground's toolbar is 6 px too wide there, and was before this** ([overflow.jsonl](inspector-safety-final-evidence/passing/overflow.jsonl): 326 px in both artifacts). It now checks the section that was changed. Recorded as IS-RL-9 |
+| **Confirmation focus in the Playground** | Opening it does not move focus to Cancel, now as before. Not named, not changed |
+
+**Limit.** The menu's item is 250 px wide. On an upright phone (320 to 390 px), and for the restoration in a project at 640 × 360, no
+column beside it is free, so there the acting button is kept clear **above or below**, not to the side. If the page is scrolled between
+the two presses it can come under the pointer. At every other size, and for every other control here, the two never share a column and
+scrolling cannot bring them together.

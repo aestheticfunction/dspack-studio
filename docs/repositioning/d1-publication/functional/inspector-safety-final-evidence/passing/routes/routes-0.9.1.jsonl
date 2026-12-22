@@ -1,0 +1,104 @@
+{"size":"320x568","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":118.67,"o":[49,299,340,384],"d":[16,140,503,547]}}
+{"size":"320x568","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":185.2,"o":[49,299,252,296],"d":[16,140,481,525]}}
+{"size":"320x568","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":46.08,"o":[49,299,252,296],"d":[16,140,342,386]}}
+{"size":"320x568","v":"0.9.1","route":"tab","what":"restore","places":34,"share":0,"dx":[29.83,29.83],"closest":{"at":0,"dx":29.83,"dy":-36.27,"o":[170,304,531,575],"d":[16,140,524,568]}}
+{"size":"320x568","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":8.86,"o":[49,299,340,384],"d":[16,140,393,437]}}
+{"size":"320x568","v":"0.9.1","route":"canvas","what":"restore","places":9,"share":0,"dx":[11.83,11.83],"closest":{"at":0,"dx":11.83,"dy":11.25,"o":[34,168,468,512],"d":[180,304,524,568]}}
+{"size":"320x568","v":"0.9.1","route":"playground","what":"withdraw","places":40,"share":0,"dx":[6,6],"closest":{"at":936,"dx":6,"dy":-44,"o":[38,162,535,596],"d":[168,292,535,579]}}
+{"size":"320x568","v":"0.9.1","route":"toolbar","what":"restore","places":7,"share":0,"dx":[28.08,28.08],"closest":{"at":0,"dx":28.08,"dy":164.48,"o":[168,304,153,197],"d":[16,140,362,406]}}
+{"size":"360x640","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":65.75,"o":[89,339,340,384],"d":[16,180,450,494]}}
+{"size":"360x640","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":153.97,"o":[89,339,252,296],"d":[16,180,450,494]}}
+{"size":"360x640","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":8.16,"o":[89,339,252,296],"d":[16,180,304,348]}}
+{"size":"360x640","v":"0.9.1","route":"tab","what":"restore","places":34,"share":0,"dx":[29.83,29.83],"closest":{"at":0,"dx":29.83,"dy":-4.37,"o":[210,344,544,588],"d":[16,180,584,628]}}
+{"size":"360x640","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":8.94,"o":[89,339,340,384],"d":[16,180,393,437]}}
+{"size":"360x640","v":"0.9.1","route":"canvas","what":"restore","places":1,"share":0,"dx":[11.83,11.83],"closest":{"at":0,"dx":11.83,"dy":104,"o":[34,168,436,480],"d":[180,344,584,628]}}
+{"size":"360x640","v":"0.9.1","route":"toolbar","what":"restore","places":1,"share":0,"dx":[28.08,28.08],"closest":{"at":0,"dx":28.08,"dy":160.94,"o":[208,344,148,192],"d":[16,180,353,397]}}
+{"size":"375x548","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[-79.16,-79.16],"closest":{"at":0,"dx":-79.16,"dy":49.19,"o":[104,354,340,384],"d":[16,183,433,477]}}
+{"size":"360x640","v":"0.9.1","route":"playground","what":"withdraw","places":45,"share":0,"dx":[6,6],"closest":{"at":828,"dx":6,"dy":-44,"o":[44,177,602,663],"d":[183,316,602,646]}}
+{"size":"375x548","v":"0.9.1","route":"tab","what":"restore","places":33,"share":0,"dx":[29.83,29.83],"closest":{"at":12,"dx":29.83,"dy":-20.19,"o":[225,359,516,560],"d":[16,195,492,536]}}
+{"size":"375x548","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[-79.16,-79.16],"closest":{"at":0,"dx":-79.16,"dy":137.41,"o":[104,354,252,296],"d":[16,183,433,477]}}
+{"size":"375x548","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":8.38,"o":[104,354,340,384],"d":[16,195,392,436]}}
+{"size":"375x548","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[-91,-91],"closest":{"at":0,"dx":-91,"dy":8.59,"o":[104,354,252,296],"d":[16,195,305,349]}}
+{"size":"375x548","v":"0.9.1","route":"canvas","what":"restore","places":8,"share":0,"dx":[11.83,11.83],"closest":{"at":0,"dx":11.83,"dy":12,"o":[34,168,436,480],"d":[180,359,492,536]}}
+{"size":"375x548","v":"0.9.1","route":"toolbar","what":"restore","places":7,"share":0,"dx":[28.08,28.08],"closest":{"at":0,"dx":28.08,"dy":181.38,"o":[223,359,148,192],"d":[16,195,373,417]}}
+{"size":"390x664","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[-64.16,-64.16],"closest":{"at":0,"dx":-64.16,"dy":70.08,"o":[119,369,340,384],"d":[16,183,454,498]}}
+{"size":"375x548","v":"0.9.1","route":"playground","what":"withdraw","places":38,"share":0,"dx":[6,6],"closest":{"at":912,"dx":6,"dy":-44,"o":[44,185,518,562],"d":[191,331,518,562]}}
+{"size":"390x664","v":"0.9.1","route":"tab","what":"restore","places":33,"share":0,"dx":[43.3,43.3],"closest":{"at":0,"dx":43.3,"dy":36.3,"o":[240,374,528,572],"d":[16,197,608,652]}}
+{"size":"390x664","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[-64.16,-64.16],"closest":{"at":0,"dx":-64.16,"dy":158.3,"o":[119,369,252,296],"d":[16,183,454,498]}}
+{"size":"390x664","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[-77.53,-77.53],"closest":{"at":0,"dx":-77.53,"dy":8.27,"o":[119,369,340,384],"d":[16,197,392,436]}}
+{"size":"390x664","v":"0.9.1","route":"canvas","what":"restore","places":1,"share":0,"dx":[25.3,25.3],"closest":{"at":0,"dx":25.3,"dy":128,"o":[34,168,436,480],"d":[193,374,608,652]}}
+{"size":"390x664","v":"0.9.1","route":"toolbar","what":"restore","places":1,"share":0,"dx":[41.55,41.55],"closest":{"at":0,"dx":41.55,"dy":134.27,"o":[238,374,148,192],"d":[16,197,326,370]}}
+{"size":"390x664","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[-77.53,-77.53],"closest":{"at":0,"dx":-77.53,"dy":8.48,"o":[119,369,252,296],"d":[16,197,304,348]}}
+{"size":"390x844","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[-64.16,-64.16],"closest":{"at":0,"dx":-64.16,"dy":114.55,"o":[119,369,340,384],"d":[16,183,499,543]}}
+{"size":"390x844","v":"0.9.1","route":"tab","what":"restore","places":33,"share":0,"dx":[43.3,43.3],"closest":{"at":0,"dx":43.3,"dy":84.56,"o":[240,374,572,616],"d":[16,197,701,745]}}
+{"size":"390x664","v":"0.9.1","route":"playground","what":"withdraw","places":48,"share":0,"dx":[6,6],"closest":{"at":792,"dx":6,"dy":-44,"o":[44,192,638,682],"d":[198,346,638,682]}}
+{"size":"390x844","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[-77.53,-77.53],"closest":{"at":0,"dx":-77.53,"dy":8.73,"o":[119,369,340,384],"d":[16,197,393,437]}}
+{"size":"390x844","v":"0.9.1","route":"canvas","what":"restore","places":1,"share":0,"dx":[25.3,25.3],"closest":{"at":0,"dx":25.3,"dy":220.73,"o":[34,168,436,480],"d":[193,374,701,745]}}
+{"size":"390x844","v":"0.9.1","route":"toolbar","what":"restore","places":1,"share":0,"dx":[41.55,41.55],"closest":{"at":0,"dx":41.55,"dy":197.73,"o":[238,374,148,192],"d":[16,197,390,434]}}
+{"size":"390x844","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[-64.16,-64.16],"closest":{"at":0,"dx":-64.16,"dy":202.77,"o":[119,369,252,296],"d":[16,183,499,543]}}
+{"size":"390x844","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[-77.53,-77.53],"closest":{"at":0,"dx":-77.53,"dy":163.95,"o":[119,369,252,296],"d":[16,197,460,504]}}
+{"size":"640x360","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[73.08,73.08],"closest":{"at":0,"dx":73.08,"dy":-31.61,"o":[134,384,316,360],"d":[457,624,304,348]}}
+{"size":"390x844","v":"0.9.1","route":"playground","what":"withdraw","places":51,"share":0,"dx":[6,6],"closest":{"at":612,"dx":6,"dy":-44,"o":[44,192,818,862],"d":[198,346,818,862]}}
+{"size":"640x360","v":"0.9.1","route":"tab","what":"restore","places":21,"share":0,"dx":[293.3,293.3],"closest":{"at":120,"dx":293.3,"dy":-16.02,"o":[490,624,332,376],"d":[16,197,304,348]}}
+{"size":"640x360","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[59.7,59.7],"closest":{"at":0,"dx":59.7,"dy":55.52,"o":[134,384,316,360],"d":[443,624,217,261]}}
+{"size":"640x360","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[12.31,12.31],"closest":{"at":0,"dx":12.31,"dy":1.45,"o":[195,445,257,301],"d":[16,183,303,347]}}
+{"size":"640x360","v":"0.9.1","route":"canvas","what":"restore","places":13,"share":0,"dx":[275.3,275.3],"closest":{"at":0,"dx":275.3,"dy":-40.62,"o":[34,168,307,351],"d":[443,624,304,348]}}
+{"size":"640x360","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[-1.06,-1.06],"closest":{"at":0,"dx":-1.06,"dy":8,"o":[195,445,252,296],"d":[16,197,304,348]}}
+{"size":"640x360","v":"0.9.1","route":"toolbar","what":"restore","places":11,"share":0,"dx":[141.55,141.55],"closest":{"at":0,"dx":141.55,"dy":67.48,"o":[338,474,105,149],"d":[16,197,217,261]}}
+{"size":"768x1024","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[201.08,201.08],"closest":{"at":0,"dx":201.08,"dy":246.8,"o":[134,384,301,345],"d":[585,752,592,636]}}
+{"size":"640x360","v":"0.9.1","route":"playground","what":"withdraw","places":30,"share":0,"dx":[6,6],"closest":{"at":972,"dx":6,"dy":-44,"o":[44,293,327,371],"d":[299,466,327,371]}}
+{"size":"768x1024","v":"0.9.1","route":"tab","what":"restore","places":29,"share":0,"dx":[421.3,421.3],"closest":{"at":0,"dx":421.3,"dy":62.88,"o":[618,752,710,754],"d":[16,197,817,861]}}
+{"size":"768x1024","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[12.31,12.31],"closest":{"at":0,"dx":12.31,"dy":297.02,"o":[195,445,252,296],"d":[16,183,593,637]}}
+{"size":"768x1024","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[187.7,187.7],"closest":{"at":0,"dx":187.7,"dy":472.05,"o":[134,384,301,345],"d":[571,752,817,861]}}
+{"size":"768x1024","v":"0.9.1","route":"canvas","what":"restore","places":1,"share":0,"dx":[403.3,403.3],"closest":{"at":0,"dx":403.3,"dy":485.42,"o":[34,168,288,332],"d":[571,752,817,861]}}
+{"size":"768x1024","v":"0.9.1","route":"toolbar","what":"restore","places":1,"share":0,"dx":[226.86,226.86],"closest":{"at":0,"dx":226.86,"dy":712.05,"o":[423,559,61,105],"d":[16,197,817,861]}}
+{"size":"768x1024","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[126,126],"closest":{"at":0,"dx":126,"dy":285.27,"o":[195,445,252,296],"d":[571,752,581,625]}}
+{"size":"844x390","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[277.08,277.08],"closest":{"at":0,"dx":277.08,"dy":-39.31,"o":[134,384,301,345],"d":[661,828,296,340]}}
+{"size":"844x390","v":"0.9.1","route":"tab","what":"restore","places":23,"share":0,"dx":[497.3,497.3],"closest":{"at":72,"dx":497.3,"dy":-13.62,"o":[694,828,364,408],"d":[16,197,334,378]}}
+{"size":"844x390","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[263.7,263.7],"closest":{"at":0,"dx":263.7,"dy":34.75,"o":[134,384,301,345],"d":[647,828,222,266]}}
+{"size":"768x1024","v":"0.9.1","route":"playground","what":"withdraw","places":50,"share":0,"dx":[6,6],"closest":{"at":264,"dx":6,"dy":-44,"o":[44,293,996,1040],"d":[299,466,996,1040]}}
+{"size":"844x390","v":"0.9.1","route":"canvas","what":"restore","places":9,"share":0,"dx":[453.3,453.3],"closest":{"at":0,"dx":453.3,"dy":2.38,"o":[60,194,288,332],"d":[647,828,334,378]}}
+{"size":"844x390","v":"0.9.1","route":"toolbar","what":"restore","places":3,"share":0,"dx":[226.86,226.86],"closest":{"at":0,"dx":226.86,"dy":117.25,"o":[423,559,61,105],"d":[16,197,222,266]}}
+{"size":"844x390","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[12.31,12.31],"closest":{"at":0,"dx":12.31,"dy":39.53,"o":[195,445,213,257],"d":[16,183,297,341]}}
+{"size":"844x390","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[202,202],"closest":{"at":0,"dx":202,"dy":-34.53,"o":[195,445,213,257],"d":[647,828,222,266]}}
+{"size":"844x390","v":"0.9.1","route":"playground","what":"withdraw","places":28,"share":0,"dx":[6,6],"closest":{"at":900,"dx":6,"dy":-44,"o":[44,293,360,404],"d":[299,466,360,404]}}
+{"size":"880x450","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[313.08,313.08],"closest":{"at":0,"dx":313.08,"dy":-37.89,"o":[134,384,301,345],"d":[697,864,307,351]}}
+{"size":"880x450","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[12.31,12.31],"closest":{"at":0,"dx":12.31,"dy":50.33,"o":[195,445,213,257],"d":[16,183,307,351]}}
+{"size":"880x450","v":"0.9.1","route":"tab","what":"restore","places":27,"share":0,"dx":[533.3,533.3],"closest":{"at":0,"dx":533.3,"dy":-18.7,"o":[730,864,426,470],"d":[16,197,401,445]}}
+{"size":"880x450","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[238,238],"closest":{"at":0,"dx":238,"dy":-23.73,"o":[195,445,213,257],"d":[683,864,233,277]}}
+{"size":"880x450","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[299.7,299.7],"closest":{"at":0,"dx":299.7,"dy":-38.05,"o":[134,384,301,345],"d":[683,864,295,339]}}
+{"size":"880x450","v":"0.9.1","route":"canvas","what":"restore","places":4,"share":0,"dx":[471.3,471.3],"closest":{"at":0,"dx":471.3,"dy":69.25,"o":[78,212,288,332],"d":[683,864,401,445]}}
+{"size":"880x450","v":"0.9.1","route":"toolbar","what":"restore","places":3,"share":0,"dx":[226.86,226.86],"closest":{"at":0,"dx":226.86,"dy":190.05,"o":[423,559,61,105],"d":[16,197,295,339]}}
+{"size":"1024x480","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[43.17,323.17],"closest":{"at":0,"dx":43.17,"dy":-20.45,"o":[408,658,245,277],"d":[701,844,257,298]}}
+{"size":"880x450","v":"0.9.1","route":"playground","what":"withdraw","places":33,"share":0,"dx":[6,6],"closest":{"at":840,"dx":6,"dy":-44,"o":[44,293,420,464],"d":[299,466,420,464]}}
+{"size":"1024x480","v":"0.9.1","route":"tab","what":"restore","places":35,"share":0,"dx":[29.83,29.83],"closest":{"at":96,"dx":29.83,"dy":59.44,"o":[874,1008,357,389],"d":[701,844,257,298]}}
+{"size":"1024x480","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[339,339],"closest":{"at":0,"dx":339,"dy":40.52,"o":[112,362,184,216],"d":[701,844,257,298]}}
+{"size":"1024x480","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[339,339],"closest":{"at":0,"dx":339,"dy":-23.52,"o":[112,362,248,280],"d":[701,844,257,298]}}
+{"size":"1024x480","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[339,339],"closest":{"at":0,"dx":339,"dy":40.7,"o":[112,362,184,216],"d":[701,844,257,298]}}
+{"size":"1024x480","v":"0.9.1","route":"playground","what":"withdraw","places":4,"share":0,"dx":[6,6],"closest":{"at":540,"dx":6,"dy":-32,"o":[44,293,334,375],"d":[299,466,334,366]}}
+{"size":"1024x480","v":"0.9.1","route":"canvas","what":"restore","places":19,"share":0,"dx":[532.83,532.83],"closest":{"at":0,"dx":532.83,"dy":-31.61,"o":[34,168,266,298],"d":[701,844,257,298]}}
+{"size":"1024x480","v":"0.9.1","route":"toolbar","what":"restore","places":3,"share":0,"dx":[195,195],"closest":{"at":0,"dx":195,"dy":156.48,"o":[370,506,68,100],"d":[701,844,257,298]}}
+{"size":"1024x768","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[43.17,323.17],"closest":{"at":0,"dx":43.17,"dy":101.55,"o":[408,658,245,277],"d":[701,844,379,420]}}
+{"size":"1024x768","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[339,339],"closest":{"at":0,"dx":339,"dy":209.52,"o":[112,362,184,216],"d":[701,844,426,467]}}
+{"size":"1024x768","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[339,339],"closest":{"at":0,"dx":339,"dy":1.7,"o":[112,362,184,216],"d":[701,844,218,259]}}
+{"size":"1024x768","v":"0.9.1","route":"tab","what":"restore","places":32,"share":0,"dx":[29.83,29.83],"closest":{"at":0,"dx":29.83,"dy":96.56,"o":[874,1008,453,485],"d":[701,844,582,623]}}
+{"size":"1024x768","v":"0.9.1","route":"playground","what":"withdraw","places":3,"share":0,"dx":[6,6],"closest":{"at":348,"dx":6,"dy":-32,"o":[44,293,678,719],"d":[299,466,678,710]}}
+{"size":"1024x768","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[339,339],"closest":{"at":0,"dx":339,"dy":116.48,"o":[112,362,248,280],"d":[701,844,397,438]}}
+{"size":"1024x768","v":"0.9.1","route":"canvas","what":"restore","places":1,"share":0,"dx":[532.83,532.83],"closest":{"at":0,"dx":532.83,"dy":98.61,"o":[34,168,266,298],"d":[701,844,397,438]}}
+{"size":"1024x768","v":"0.9.1","route":"toolbar","what":"restore","places":1,"share":0,"dx":[195,195],"closest":{"at":0,"dx":195,"dy":296.48,"o":[370,506,68,100],"d":[701,844,397,438]}}
+{"size":"1280x480","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[299.17,579.17],"closest":{"at":0,"dx":299.17,"dy":-20.45,"o":[408,658,245,277],"d":[957,1100,257,298]}}
+{"size":"1280x480","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[520.89,520.89],"closest":{"at":0,"dx":520.89,"dy":43.77,"o":[186,436,181,213],"d":[957,1100,257,298]}}
+{"size":"1280x480","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[520.89,520.89],"closest":{"at":0,"dx":520.89,"dy":43.95,"o":[186,436,181,213],"d":[957,1100,257,298]}}
+{"size":"1280x480","v":"0.9.1","route":"playground","what":"withdraw","places":2,"share":0,"dx":[6,6],"closest":{"at":564,"dx":6,"dy":-32,"o":[44,293,457,498],"d":[299,466,457,489]}}
+{"size":"1280x480","v":"0.9.1","route":"tab","what":"restore","places":36,"share":0,"dx":[29.83,29.83],"closest":{"at":108,"dx":29.83,"dy":55.44,"o":[1130,1264,353,385],"d":[957,1100,257,298]}}
+{"size":"1280x480","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[579.17,579.17],"closest":{"at":0,"dx":579.17,"dy":-20.27,"o":[128,378,245,277],"d":[957,1100,257,298]}}
+{"size":"1440x900","v":"0.9.1","route":"menu","what":"withdraw","places":4,"share":0,"dx":[459.17,459.17],"closest":{"at":0,"dx":459.17,"dy":393.55,"o":[408,658,245,277],"d":[1117,1260,671,712]}}
+{"size":"1280x480","v":"0.9.1","route":"canvas","what":"restore","places":19,"share":0,"dx":[714.83,714.83],"closest":{"at":0,"dx":714.83,"dy":-34.89,"o":[108,242,260,292],"d":[957,1100,257,298]}}
+{"size":"1280x480","v":"0.9.1","route":"toolbar","what":"restore","places":3,"share":0,"dx":[403.63,403.63],"closest":{"at":0,"dx":403.63,"dy":159.73,"o":[417,553,65,97],"d":[957,1100,257,298]}}
+{"size":"1440x900","v":"0.9.1","route":"tab","what":"restore","places":32,"share":0,"dx":[29.83,29.83],"closest":{"at":0,"dx":29.83,"dy":96.56,"o":[1290,1424,453,485],"d":[1117,1260,582,623]}}
+{"size":"1440x900","v":"0.9.1","route":"menu","what":"restore","places":4,"share":0,"dx":[459.17,459.17],"closest":{"at":0,"dx":459.17,"dy":-13.73,"o":[408,658,245,277],"d":[1117,1260,218,259]}}
+{"size":"1440x900","v":"0.9.1","route":"canvas","what":"restore","places":1,"share":0,"dx":[654.83,654.83],"closest":{"at":0,"dx":654.83,"dy":0.89,"o":[328,462,260,292],"d":[1117,1260,218,259]}}
+{"size":"1440x900","v":"0.9.1","route":"toolbar","what":"restore","places":1,"share":0,"dx":[283.63,283.63],"closest":{"at":0,"dx":283.63,"dy":120.73,"o":[697,833,65,97],"d":[1117,1260,218,259]}}
+{"size":"1440x900","v":"0.9.1","route":"menu in a project","what":"withdraw","places":4,"share":0,"dx":[400.89,400.89],"closest":{"at":0,"dx":400.89,"dy":259.77,"o":[466,716,181,213],"d":[1117,1260,473,514]}}
+{"size":"1440x900","v":"0.9.1","route":"menu in a project","what":"restore","places":4,"share":0,"dx":[400.89,400.89],"closest":{"at":0,"dx":400.89,"dy":98.95,"o":[466,716,181,213],"d":[1117,1260,312,353]}}
+{"size":"1440x900","v":"0.9.1","route":"playground","what":"withdraw","places":4,"share":0,"dx":[6,6],"closest":{"at":252,"dx":6,"dy":-32,"o":[324,573,774,815],"d":[579,746,774,806]}}

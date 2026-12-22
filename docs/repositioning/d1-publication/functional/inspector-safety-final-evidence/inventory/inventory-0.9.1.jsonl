@@ -1,0 +1,45 @@
+{"case":"Discard draft vN… (version menu) > dialog","size":"390x844","v":"0.9.1","places":1,"share":0,"columns":33.58,"rows":-200,"pressed":[119,369,208,252],"acting":[36,153,452,496]}
+{"case":"Discard draft vN… (version menu) > dialog","size":"320x568","v":"0.9.1","places":1,"share":0,"columns":103.58,"rows":-72.5,"pressed":[49,299,208,252],"acting":[36,153,325,369]}
+{"case":"Discard draft vN… (version menu) > dialog","size":"640x360","v":"0.9.1","places":1,"share":1,"columns":116.58,"rows":35.5,"pressed":[89,339,208,252],"acting":[109,226,200,244],"at100ms":true}
+{"case":"Discard draft vN… (version menu) > dialog","size":"844x390","v":"0.9.1","places":1,"share":0,"columns":116.58,"rows":-1.5,"pressed":[89,339,169,213],"acting":[211,328,215,259]}
+{"case":"Discard draft vN… (version menu) > dialog","size":"1440x900","v":"0.9.1","places":1,"share":0,"columns":-147,"rows":-294.5,"pressed":[112,362,149,181],"acting":[509,626,476,508]}
+{"case":"Approve on this device… (Checks tab) > dialog","size":"320x568","v":"0.9.1","places":18,"share":3,"columns":167.8,"rows":42.45,"pressed":[16,204,373,417],"acting":[36,283,371,415],"at100ms":true}
+{"case":"Approve on this device… (Checks tab) > dialog","size":"640x360","v":"0.9.1","places":11,"share":4,"columns":94.8,"rows":35.36,"pressed":[16,204,257,301],"acting":[109,356,249,293],"at100ms":true}
+{"case":"Approve on this device… (Checks tab) > dialog","size":"390x844","v":"0.9.1","places":26,"share":4,"columns":167.8,"rows":37.17,"pressed":[16,204,497,541],"acting":[36,283,491,535],"at100ms":true}
+{"case":"Approve on this device… (Checks tab) > dialog","size":"844x390","v":"0.9.1","places":11,"share":0,"columns":-7.2,"rows":8.97,"pressed":[16,204,299,343],"acting":[211,458,264,308]}
+{"case":"Approve on this device… (toolbar) > dialog","size":"320x568","v":"0.9.1","places":1,"share":0,"columns":152.16,"rows":-131.09,"pressed":[16,188,196,240],"acting":[36,283,371,415]}
+{"case":"Approve on this device… (toolbar) > dialog","size":"390x844","v":"0.9.1","places":1,"share":0,"columns":80.92,"rows":-298.56,"pressed":[202,374,148,192],"acting":[36,283,491,535]}
+{"case":"Approve on this device… (toolbar) > dialog","size":"640x360","v":"0.9.1","places":1,"share":0,"columns":-96.08,"rows":-104.56,"pressed":[452,624,100,144],"acting":[109,356,249,293]}
+{"case":"Approve on this device… (Checks tab) > dialog","size":"1440x900","v":"0.9.1","places":31,"share":0,"columns":-361.23,"rows":22.17,"pressed":[1117,1305,534,566],"acting":[509,756,525,557]}
+{"case":"Approve on this device… (toolbar) > dialog","size":"844x390","v":"0.9.1","places":1,"share":0,"columns":-48.08,"rows":-158.56,"pressed":[506,678,61,105],"acting":[211,458,264,308]}
+{"case":"Approve on this device… (toolbar) > dialog","size":"1440x900","v":"0.9.1","places":1,"share":0,"columns":-22.89,"rows":-427.56,"pressed":[779,951,65,97],"acting":[509,756,525,557]}
+{"case":"Remove, a data field (inspector)","size":"320x568","v":"0.9.1","places":14,"share":0,"columns":-4.44,"rows":4.5,"pressed":[225,293,315,359],"acting":[99,221,275,319]}
+{"case":"Remove, a data field (inspector)","size":"640x360","v":"0.9.1","places":8,"share":0,"columns":-322.33,"rows":1.5,"pressed":[543,613,195,239],"acting":[99,221,153,197]}
+{"case":"Remove, a data field (inspector)","size":"390x844","v":"0.9.1","places":24,"share":0,"columns":-72.33,"rows":-73,"pressed":[293,363,606,650],"acting":[99,221,723,767]}
+{"case":"Remove, a data field (inspector)","size":"844x390","v":"0.9.1","places":8,"share":0,"columns":-526.33,"rows":-15.5,"pressed":[747,817,230,274],"acting":[99,221,171,215]}
+{"case":"Remove, an element (Structure's toolbar)","size":"320x568","v":"0.9.1","places":10,"share":0,"columns":44,"rows":-249.69,"pressed":[16,60,172,216],"acting":[16,249,466,510]}
+{"case":"Remove, an element (Structure's toolbar)","size":"390x844","v":"0.9.1","places":1,"share":0,"columns":-7.34,"rows":-257.69,"pressed":[256,300,122,166],"acting":[16,249,424,468]}
+{"case":"Remove, a data field (inspector)","size":"1440x900","v":"0.9.1","places":34,"share":0,"columns":-21.33,"rows":-83.5,"pressed":[1343,1413,753,785],"acting":[1200,1322,868,900]}
+{"case":"Remove, an element (Structure's toolbar)","size":"640x360","v":"0.9.1","places":7,"share":0,"columns":-7.34,"rows":8.31,"pressed":[256,300,122,166],"acting":[16,249,158,202]}
+{"case":"Remove, an element (Structure's toolbar)","size":"844x390","v":"0.9.1","places":5,"share":0,"columns":-7.34,"rows":-6.69,"pressed":[256,300,122,166],"acting":[16,249,173,217]}
+{"case":"Remove, an element (Structure's toolbar)","size":"1440x900","v":"0.9.1","places":1,"share":0,"columns":28.66,"rows":-249.69,"pressed":[220,252,165,197],"acting":[16,249,447,479]}
+{"case":"Remove…, a kept screen (Build)","size":"390x844","v":"0.9.1","places":1,"share":0,"columns":81.67,"rows":-80,"pressed":[16,183,634,678],"acting":[29,111,758,802]}
+{"case":"Remove…, a kept screen (Build)","size":"640x360","v":"0.9.1","places":4,"share":0,"columns":81.67,"rows":-4,"pressed":[16,183,276,316],"acting":[29,111,320,360]}
+{"case":"Remove…, a kept screen (Build)","size":"320x568","v":"0.9.1","places":5,"share":2,"columns":81.67,"rows":32,"pressed":[16,183,449,493],"acting":[29,111,437,481],"at100ms":true}
+{"case":"Remove…, a kept screen (Build)","size":"844x390","v":"0.9.1","places":4,"share":0,"columns":81.67,"rows":-5,"pressed":[16,183,305,345],"acting":[29,111,350,390]}
+{"case":"Remove…, a kept screen (Build)","size":"1440x900","v":"0.9.1","places":1,"share":0,"columns":81.67,"rows":-105,"pressed":[1117,1284,571,611],"acting":[1130,1212,716,756]}
+{"case":"Remove step…, a journey's step (Build)","size":"320x568","v":"0.9.1","places":7,"share":1,"columns":111.45,"rows":23,"pressed":[16,140,503,547],"acting":[29,142,524,568],"at100ms":true}
+{"case":"Remove step…, a journey's step (Build)","size":"390x844","v":"0.9.1","places":7,"share":1,"columns":111.45,"rows":3,"pressed":[16,140,759,803],"acting":[29,142,800,844],"at100ms":true}
+{"case":"Remove step…, a journey's step (Build)","size":"640x360","v":"0.9.1","places":7,"share":2,"columns":111.45,"rows":27,"pressed":[16,140,299,343],"acting":[29,142,316,360],"at100ms":true}
+{"case":"Remove…, a project (its card's menu) > dialog","size":"320x568","v":"0.9.1","places":0,"share":0}
+{"case":"Remove step…, a journey's step (Build)","size":"1440x900","v":"0.9.1","places":6,"share":0,"columns":111.45,"rows":-8,"pressed":[1117,1241,812,852],"acting":[1130,1243,860,900]}
+{"case":"Remove step…, a journey's step (Build)","size":"844x390","v":"0.9.1","places":7,"share":2,"columns":111.45,"rows":27,"pressed":[16,140,329,373],"acting":[29,142,346,390],"at100ms":true}
+{"case":"Remove…, a project (its card's menu) > dialog","size":"640x360","v":"0.9.1","places":1,"share":0,"columns":-106.86,"rows":-71.69,"pressed":[128,298,317,353],"acting":[405,535,206,246]}
+{"case":"Remove…, a project (its card's menu) > dialog","size":"390x844","v":"0.9.1","places":1,"share":0,"columns":170,"rows":-146.34,"pressed":[186,356,636,672],"acting":[171,356,446,490]}
+{"case":"Remove…, a project (its card's menu) > dialog","size":"844x390","v":"0.9.1","places":1,"share":0,"columns":-106.86,"rows":-56.59,"pressed":[230,400,317,353],"acting":[507,637,221,261]}
+{"case":"Remove…, a project (its card's menu) > dialog","size":"1440x900","v":"0.9.1","places":1,"share":0,"columns":-284.86,"rows":-37,"pressed":[350,520,553,589],"acting":[805,935,476,516]}
+{"case":"Remove what was copied (an unfinished restore) > dialog","size":"320x568","v":"0.9.1","places":20,"share":4,"columns":251,"rows":33.59,"pressed":[35,287,343,387],"acting":[34,286,333,377],"at100ms":true}
+{"case":"Remove what was copied (an unfinished restore) > dialog","size":"640x360","v":"0.9.1","places":16,"share":3,"columns":35.44,"rows":37.66,"pressed":[186,378,191,231],"acting":[343,535,193,233],"at100ms":true}
+{"case":"Remove what was copied (an unfinished restore) > dialog","size":"390x844","v":"0.9.1","places":33,"share":4,"columns":215.7,"rows":33.92,"pressed":[35,357,435,479],"acting":[140,356,445,489],"at100ms":true}
+{"case":"Remove what was copied (an unfinished restore) > dialog","size":"844x390","v":"0.9.1","places":15,"share":3,"columns":40.44,"rows":37.02,"pressed":[597,789,205,245],"acting":[445,637,208,248],"at100ms":true}
+{"case":"Remove what was copied (an unfinished restore) > dialog","size":"1440x900","v":"0.9.1","places":25,"share":0,"columns":-105.75,"rows":16.97,"pressed":[1041,1233,486,526],"acting":[743,935,463,503]}

@@ -1,0 +1,17 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 1 test using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 5470def8 at 2026-12-22T23:17:36.491Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+[WebServer] composer-runner: seeded demonstration b715d7f6 at 2026-12-22T23:17:47.694Z
+[WebServer] composer-runner: seeded demonstration 401cdbb4 at 2026-12-22T23:18:00.806Z
+[WebServer] composer-runner: seeded demonstration 365a20c1 at 2026-12-22T23:18:09.409Z
+  ✓  1 [local] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/local/zz-x-inventory-local.spec.ts:26:7 › connected dialogs 390x844 (38.4s)
+
+  1 passed (42.7s)
