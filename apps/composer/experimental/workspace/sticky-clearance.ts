@@ -32,6 +32,11 @@
  *   guidance, to end above the bar, never so far that its top passes under the panel's top or its sticky tabs; a
  *   control taller than that room keeps its top in view.
  *
+ * None of these moves is made while a pointer's press is under way (TR3-D1, TR3-D2): with a mouse, focus arrives when the
+ * button goes down, and a panel moved before it comes up takes the control from under the pointer, so the browser
+ * delivers the click elsewhere. A move due during a press waits until the press ends, and is made on the next frame,
+ * after the click.
+ *
  * No bar, layout, style or tab order changes; the bar's markup is not touched.
  */
 import { useEffect, useRef } from "react";
@@ -72,6 +77,8 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
   let watchedGuidance: HTMLElement[] = [];
   let revealDue = false;
   let queued = 0;
+  /** TR3-D1: a primary press that began in the panel and has not ended. */
+  let pressing = false;
 
   const sizes = new ResizeObserver((entries) => {
     if (entries.some((e) => watchedGuidance.includes(e.target as HTMLElement))) revealDue = true;
@@ -124,8 +131,9 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
       if (by > 0) panel.scrollTop -= by;
       return;
     }
-    // The bar stands above the control (the panel is scrolled past where it stands): nothing below the control is under it.
-    if (!overlaps && barTop < box.bottom) return;
+    // The bar stands wholly above the control (the panel is scrolled past where it stands): nothing below the control is
+    // under it. A control that ends inside the bar by no more than the overlap's half pixel is not one of these (TR4-D1).
+    if (!overlaps && edge.bottom <= box.top + 0.5) return;
     if (box.top < top) return;
     // What is to end above the bar: the guidance below the control; and, if the control overlaps the bar at the foot (the
     // scroll padding did not clear it: the browser scrolled a text area's caret into view, not its box), the control.
@@ -142,7 +150,8 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
   const frame = () => {
     queued = 0;
     measure();
-    if (revealDue) {
+    // TR3-D1: not while a press is under way; the reveal stays due, and is made on the frame after the press ends.
+    if (revealDue && !pressing) {
       revealDue = false;
       reveal();
     }
@@ -163,6 +172,29 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     soon();
   };
   panel.addEventListener("focusin", onFocusIn, true);
+
+  /**
+   * TR3-D1: a press of a pointer's primary button (a mouse's, a pen's, a touch contact's) in the panel holds every move
+   * until it ends; then a frame is asked for, which comes after the click the release completes. TR3-D2: a press whose
+   * end the page does not see (the window lost, a context menu) is also over at the window's blur and at a key press
+   * other than a modifier alone, so the keyboard never waits on it.
+   */
+  const onPress = (event: PointerEvent) => {
+    if (event.button === 0 && event.isPrimary) pressing = true;
+  };
+  const onPressEnd = () => {
+    if (!pressing) return;
+    pressing = false;
+    soon();
+  };
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key !== "Shift" && event.key !== "Control" && event.key !== "Alt" && event.key !== "Meta") onPressEnd();
+  };
+  panel.addEventListener("pointerdown", onPress, true);
+  view.addEventListener("pointerup", onPressEnd, true);
+  view.addEventListener("pointercancel", onPressEnd, true);
+  view.addEventListener("blur", onPressEnd);
+  view.addEventListener("keydown", onKey, true);
   const changes = new MutationObserver(soon);
   changes.observe(panel, { childList: true, subtree: true });
   measure();
@@ -172,6 +204,11 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     sizes.disconnect();
     changes.disconnect();
     panel.removeEventListener("focusin", onFocusIn, true);
+    panel.removeEventListener("pointerdown", onPress, true);
+    view.removeEventListener("pointerup", onPressEnd, true);
+    view.removeEventListener("pointercancel", onPressEnd, true);
+    view.removeEventListener("blur", onPressEnd);
+    view.removeEventListener("keydown", onKey, true);
     panel.style.scrollPaddingBottom = "";
   };
 }
