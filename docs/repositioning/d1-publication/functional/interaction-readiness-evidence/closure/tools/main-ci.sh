@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Closure (L-2's, unchanged): collect main CI for the merge (read-only GETs to the GitHub REST API): jobs, steps, check-runs and each job's log.
+# L-2 closure: collect main CI for the merge (read-only GETs to the GitHub REST API): jobs, steps, check-runs and each job's log.
 set -u
 R=repos/aestheticfunction/dspack-studio
 RUN=${1:?run id}; SHA=${2:?commit}; OUT=${3:?dir}

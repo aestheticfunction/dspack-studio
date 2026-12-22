@@ -1,6 +1,6 @@
 # Interaction readiness · I4, RU-RL-1 and RU-RL-1a
 
-**Authorized; built; at the independent acceptance checkpoint.** Sections 1 to 8 were written before any code: the
+**Accepted, merged (`a7094c0`) and closed: I4 is corrected and RU-RL-1 and RU-RL-1a are satisfied; F-5 and IR-RL-5 are mandatory pre-Pilot corrections, each separately authorized (section 26).** Sections 1 to 8 were written before any code: the
 baseline, the reconciliation of each finding with the source and the accepted rules, the decisions, the acceptance
 criteria (separate for each finding), the retained limitations and the plan. The sections after them record what was
 done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 23.
@@ -1295,3 +1295,265 @@ deployed or activated, and the revisions are not accepted by their author. E-12,
 IR-RL-8 were not reopened. IR-RL-5 is not implemented and waits for its own authorization, a mandatory correction
 before Pilot. No other accessibility remediation and no subsequent increment is begun; A7 and A8 are not begun, and
 A8's real-device and screen-reader verification, with the second review's pointer checks, remains mandatory.
+
+## 26. Interaction readiness accepted, integrated and closed
+
+Sections 1 to 25 stand as written; nothing in them is rewritten here. What the final review found beyond them is added
+here (26.7). Evidence: [interaction-readiness-evidence/closure/](interaction-readiness-evidence/closure/).
+
+### 26.1 Acceptance
+
+The owner accepted the final independent review and authorized, following the established merge and closure
+procedure (RECOVERY-UX.md, section 20):
+- the merge of #199 at its exact accepted head `eebbb07c33efd8340815a93e02909aa4c717c7cd`;
+- its verification on `main`, in production and of artifact isolation, with hosted AI still off and no authority
+  deployed;
+- the increment's formal closure, with the instruction that, if main CI failed, the evidence was to be preserved and
+  the work stopped before closure, with no rerun unless authorized.
+
+The owner also directed:
+- that **F-5** be designated, **beside IR-RL-5, a separate mandatory pre-Pilot correction**, with the inherited hazard,
+  its widened reach under this pull request, the destructive consequence and the absence of Undo recorded explicitly;
+- that **IR-RL-9** be supplemented by addition with the final review's findings and kept under A8;
+- that the **Overview reading of 1.7257** be recorded as a watch-range excursion, without changing thresholds;
+- that every other deferred obligation, reliability observation and A8 requirement be preserved.
+
+The authorization does not extend to implementing F-5, IR-RL-5 or any subsequent increment, nor to activating
+experimental functionality or hosted AI.
+
+| Review | Commit | Verdict |
+|---|---|---|
+| The independent acceptance review of #199 at `143e516` | `fad47fb` (`claude/gallant-ramanujan-ysz280`) | **TARGETED REVISIONS REQUIRED**: F-1. Answered by TR-1 and TR-2 (sections 22, 23) |
+| The targeted independent review at `a520dda` | `6b04c37` (the same branch) | **TARGETED REVISIONS REQUIRED**: F-2, with F-3 and F-4. Answered by TR-3 to TR-5 (sections 24, 25) |
+| **The final targeted independent review at `eebbb07`** | `e09306d872eeb83c690310570da8ce7775011e0a` (the same branch, parent `6b04c37`) | **ACCEPT.** TR-3 resolves F-2 and F-3 (120 of 120 and 30 of 30 held presses delivered; the panel moved during the press in 0 of 726 placements; keyboard and touch unchanged); TR-4 resolves F-4; E-15 accurate and the controls meaningful; TR-5 accurate and by addition; recovery and accessibility as accepted (focus on Finish restoring in 1,400 of 1,400 presses); regression, isolation, evidence and exact-head CI verified. **IR-RL-9 not material to Pilot**, retained under A8. **F-5 material to Pilot**, separate, not a condition; recommended a mandatory pre-Pilot correction beside IR-RL-5. Overview 1.7257 an excursion, not a failure |
+
+### 26.2 Before merging
+
+Every check was read directly ([closure/merge/](interaction-readiness-evidence/closure/merge/), from
+[closure/tools/premerge.sh](interaction-readiness-evidence/closure/tools/premerge.sh)).
+
+| Check | Result |
+|---|---|
+| The pull request | #199 at `eebbb07c33efd8340815a93e02909aa4c717c7cd`, the accepted head. Base `main` at `697aa664cd1762df12b2ef3d895adcc45e20c90e`, unmoved, and the merge base. Open, draft, mergeable and `clean`; 28 commits. No reviews or review comments; one issue comment, from the Cloudflare bot |
+| Exact-head CI | Run 50954818539 at the accepted head, attempt 1: `test`, `protocol-p0` and Workers Builds succeeded. `production-hosted-ai-off` was skipped, as on every pull request, and is not counted as a pass. The branch's other runs, 50724356979 (`143e516`) and 50829525288 (`a520dda`), each attempt 1, succeeded. The last commit that changes code or tests is `efd4a2ff`; nothing outside `docs/` changed after it |
+| The final review | `e09306d`, parent `6b04c37`, adds only `interaction-readiness-second-corrections-review/`: **212 tracked files, 211 of 211 checksums** from a clean extract, none unlisted; tree `c2e9666c`. It names `eebbb07` as the exact head and `697aa66` as the base, and its verdict reads "**ACCEPT.**". It was absent from the accepted head |
+| The two earlier reviews | `interaction-readiness-review/` (tree `5a0a1390`) and `interaction-readiness-corrections-review/` (tree `dfeb865a`) are the same trees at the accepted head and at `e09306d` as at `fad47fb` and `6b04c37`; **144 of 144 and 158 of 158** from clean extracts of each |
+| Governing and earlier records | Every record preserved at Recovery UX's closure `91315e9` is unchanged at the accepted head (`RECOVERY-UX.md`, `recovery-ux-evidence/`, L-2's, A6.3b's, A6.3a's, A6.2's and the architecture's records and evidence, V6's acceptance); all **44** review directories there are unchanged. `A6-DECISIONS.md` (+66, −0) and `ROADMAP.md` (+33, −0) changed by addition only; the only other record changed under `docs/` is this one. From a clean extract of the accepted head, **58 manifests, 57 in full**, this evidence's 493 of 493 among them; `a6-2-evidence/main-ci-failure/` stays at 27 of 28, the acknowledged inheritance. From a clean extract of the review, 56 manifests, 55 in full, its own 211 of 211 among them |
+| Scope | From `697aa66`, outside `docs/`: `sticky-clearance.ts`, `interaction-readiness.test.ts` and `composer-interaction-readiness.spec.ts` (new); `projects-home.tsx`, `focus-later.ts`, `library.tsx`, `words.ts` (modified); `check-default-artifact.mjs` (one marker); `playwright.composer-experimental.config.ts` (the new spec). Nothing under `apps/composer/app/`, `packages/`, the authority, the runner, `.github/`, the lockfile or a `package.json` |
+| Production | At 12:35:34Z, immediately before the merge, deployment `a24faa66` served `fc49c96c` at 100%, with `HOSTED_AI` "off", no D1 database, no Worker routes on the zone and `/api/authority` 404. Preview uploads were not deployed: this branch's (`dc731aa3`, `857e3d02`, `3be18ce6`, `867439b1`) and the review branch's (`6ba44e9d`, `c7f892f4`, `aa0cdbd7`) |
+| Performance at the accepted head | Strip **1.2070**; Overview **1.7257**, above the 1.40 to 1.70 watch range and below the 2.1 limit (26.6) |
+
+No change was made to the candidate after its acceptance.
+
+### 26.3 The merge
+
+#199 was marked ready and merged by merge commit **`a7094c0eb4ffc991405323888fcb8ed7720509d0`**
+(2026-12-22T12:35:57Z). The merge call was pinned to the accepted head with `sha`.
+
+| | |
+|---|---|
+| Parents | `697aa664cd1762df12b2ef3d895adcc45e20c90e` (`main`) and `eebbb07c33efd8340815a93e02909aa4c717c7cd` (the accepted head) |
+| Tree | `3d20f6bc598311275e0320a5796506e62d0acf81`, the accepted head's. `git diff eebbb07 a7094c0` is empty: no unreviewed change entered `main` |
+
+The final review was then preserved, unedited, on the implementation branch: `1173c20` (parent `a7094c0`) adds only
+`interaction-readiness-second-corrections-review/`, 212 files, tree `c2e9666c`, equal to `e09306d`'s and
+byte-identical to its extract, 211 of 211 checksums from a clean extract. It is not on `main`, so the merge's tree
+stays the accepted head's. The two earlier reviews were already in the accepted head, preserved unedited at `a27bce7` and `63a2b52`, and are
+unchanged.
+
+Evidence: [closure/merge/merge.txt](interaction-readiness-evidence/closure/merge/merge.txt) and
+[closure/preserved/](interaction-readiness-evidence/closure/preserved/).
+
+### 26.4 Main CI
+
+Run **51058990333** on the merge (`push`, attempt 1) **succeeded**, 12:36:01Z to 13:32:41Z, every job on its first
+attempt. Nothing was rerun. Every result below was read from the job logs
+([closure/ci/main/](interaction-readiness-evidence/closure/ci/main/)).
+
+| Check | Result |
+|---|---|
+| Unit tests | Composer **2,415** (`interaction-readiness.test.ts` among them); composer-core **1,104**; authority **421** (3 skipped); block-bench 305; shadcn-renderers 107; agent 66; shadcn-form-renderers 37; composer-runner 35; replay 25; a2ui-ingest 24; worker-runtime 19; wireframe 11; agui-bridge 10; web 6; scenarios 5; contracts 2; a2ui-versions 2 |
+| Types and gates | `pnpm -r typecheck`: 18 packages. `prepare-gates: artifact 038449ff… matches its lock` |
+| Interop | Independent agent: "2 A2UI versions, 8 journeys, **190/190** checks passed". S3 interop **4 of 4** |
+| Browser suites | web **109 passed, 4 skipped**; smoke and product **131**; agent mode **90**; experimental **1,223 passed, 5 skipped**, at both A2UI versions, the increment's spec among them; local-only **69**; real local agent **10**. No failed, flaky, retried or did-not-run line; "Upload Playwright report on failure" skipped, as when nothing fails |
+| Default artifact | `check-default-artifact: 30 files clean of 138 markers` |
+| Isolation | `check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none` |
+| Performance | Strip **1.0679** (limit 1.35). Overview **1.6186** (limit 2.1), inside the 1.40 to 1.70 watch range |
+| Protocol P0 | **"baseline unchanged"**. S3 validators: MCP 146 (1 n/a), A2UI 166, AG-UI 128, every control ok |
+| Hosted AI off | **Ran on `main` and passed**: 20 rounds from 12:36:24Z to 12:45:57Z, spanning the deployment at 12:38:21Z |
+| Workers Builds | Passed: build `aa1e7f0c`, version `c52fc021` |
+
+**Every required check has a passing result on `a7094c0`, from one attempt.**
+
+### 26.5 Production
+
+Every check was read-only: GET requests to Cloudflare's API and the live site, and the repository's own verifier and
+specs, unmodified ([closure/production/](interaction-readiness-evidence/closure/production/)). The increment adds
+nothing to the default artifact, so production is compared with a default build of the merged tree
+([closure/isolation/](interaction-readiness-evidence/closure/isolation/)).
+
+| Check | Result |
+|---|---|
+| Deployment | The existing integration deployed the merge: Workers Builds uploaded **`c52fc021-484f-4d61-bf21-5edafece83e5`**, and deployment **`ab486c29-3de3-49ef-9264-4290b2c8e702`** has served it at 100% since 12:38:21Z, 2 min 24 s after the merge. Nothing was deployed by hand and no setting changed. Bindings (`HOSTED_AI` and `BETA_OPERATOR_LOG` "off", `AI`, `ASSETS`, `PROPOSE_RATE_LIMIT`), compatibility date 2026-08-08 with `nodejs_compat`, and handler `fetch` are identical to `fc49c96c`'s. Unchanged at 13:34:10Z, after main CI |
+| The served artifact | The merged default build against `main`'s (`697aa66`), built in the same directory: 30 paths, 27 byte-identical, the three pages equal once the build id and render key are normalised, **0 differences unexplained**. Production serves 24 of the 30 local files byte for byte; its three pages equal the local ones once the build id, render key, entry-chunk names and the edge's analytics beacon are masked; the three local names it does not serve are the entry chunks. **Against Recovery UX's closure mirror of `fc49c96c`, 26 of production's 29 served files are byte-identical**; the other three are the pages. Mirrored again after main CI: byte-identical to the first reading. **The deployed default artifact is the merged default build, unchanged in content** |
+| Isolation, as served | The repository's `check-default-artifact`, unmodified, over production's 29 served files: **clean of all 138 markers**, RL1-D7's sentence among them. None of the increment's markers is served ("check for unfinished restores", `scrollPaddingBottom`, `keepClearOfStickyBar`, `cl-bar`, "Check again", `edit-summary`, `new-field-required`, `sheet-next`), nor "Finish restoring", "Remove what was copied", "Restore a copy", "unfinished restore" or R-1's sentence. The one served file with the word "pressing" is chunk `414`, byte-identical to its copy in `fc49c96c`: catalog prose ("pressing Escape") |
+| Isolation, as built | At the merge: `check-default-artifact` clean of 138 markers (137 at `697aa66`); `check-experimental-deploy`, with and without `--local-artifact`, passes. The merge's experimental and local-only builds against the head's (the same code, `efd4a2ff`'s): the increment's chunks **byte-identical** (`113` and `271` in both; the module's, `652` in the experimental and `953` in the local-only build); the webpack runtime the same program under one renaming; `373`, `822` and the pages equal once content hashes, the build id and the render key are placeholders. RL1-D7's sentence in chunk `271` of the experimental and local-only builds only; the module's scroll-padding write in its own chunk only; neither in any file of the default build |
+| Hosted AI | Off: `production-hosted-ai-off` ran on `main` and passed (26.4). The repository's verifier, unmodified: `HOSTED_AI` "off" on `c52fc021`, the active version, and on the latest upload (`95aa2e79`, then `18b4023e` after main CI, previews from this branch, not deployed); `/api/models` offers only `scripted`; `/api/propose` is refused (503 "unavailable") before any provider call |
+| Authority | Absent: no D1 database; the only Durable Object namespace is another site's (`af-site`), as before; no Worker routes on the zone; `/api/authority` and `/api/authority/health` return 404. The same before the merge and after it |
+| Production smoke | **31 of 32** against the live site. The failure is the clean-load test, the known environmental exception: this session's proxy refuses `static.cloudflareinsights.com` (20 refusals), and Chromium also logged its own `/favicon.ico` 404, which the site has never served. The probe shows the same lines as Recovery UX's ([prod-404-probe.txt](interaction-readiness-evidence/closure/production/prod-404-probe.txt)) |
+| Production rendering | **54 of 54** |
+| A6a's default build | A6a's default spec against the live site: **11 of 11** |
+
+**The increment was not exercised through production**, and it is not present there: it is experimental only. Its
+acceptance rests on the three independent reviews, the failing-first and passing tests, the negative controls, the
+interaction matrix, the regression evidence and artifact isolation.
+
+### 26.6 Every CI run, candidate to `main`
+
+Each row was read from the run's own `test` log ([closure/ci/ci-history.txt](interaction-readiness-evidence/closure/ci/ci-history.txt)).
+CI runs on `main` and on pull requests. The pull request was opened at `143e516`, and the commits before it were
+pushed without one, so they had no run.
+
+| Run | Attempt | Head | What the head is | Result: Composer units; experimental browser tests; strip / Overview |
+|---|---|---|---|---|
+| 50724356979 | 1 | `143e516` | the candidate the original review examined | passed; 2,415; 1,189 (5 skipped); 1.1190 / 1.6502 |
+| 50829525288 | 1 | `a520dda` | the first revisions, examined by the targeted review | passed; 2,415; 1,203 (5 skipped); 1.0737 / 1.6285 |
+| 50954818539 | 1 | `eebbb07` | **the accepted head** | passed; 2,415; 1,223 (5 skipped); 1.2070 / **1.7257** |
+| 51058990333 | 1 | `a7094c0` | **`main`, the merge** | passed; 2,415; 1,223 (5 skipped); 1.0679 / 1.6186 |
+
+On every row `protocol-p0` passed with "baseline unchanged" and Workers Builds passed. `production-hosted-ai-off` was
+skipped on the pull-request runs (it runs only on `main`) and is not a pass there; it ran on `main` and passed. No run
+was repeated.
+
+**The Overview watch: an excursion, recorded at the owner's direction.** One reading was above the 1.40 to 1.70 watch
+range and below the 2.1 limit: **1.7257 (CI's log: 1.72569675) at `eebbb07`, the accepted head**, run 50954818539.
+It was reported in the pull request's description when CI ran, and until now in no committed file (the final review's
+N-7). It is a watch-range excursion, not a threshold failure. The final review found it not to be the change: run alone,
+the two artifacts alternately, `a520dda`'s Overview read 1.79, 1.58 and 1.76 and the head's 1.75, 1.82 and 1.70, all
+passing; V5 is measured at 1440 × 900, where the sticky bar does not exist, and the only compiled difference between
+the two is the module's chunk. It is of the size of Recovery UX's 1.7270 at `95494f3`. `main` then measured 1.6186, inside the range. **The limits
+(strip 1.35, Overview 2.1) and the 1.40 to 1.70 watch range are unchanged; nothing was recalibrated and no run was
+repeated for it.**
+
+### 26.7 Final dispositions
+
+| Finding | Disposition |
+|---|---|
+| The increment: I4, RU-RL-1 and RU-RL-1a, with TR-1 to TR-5 | **Accepted** by the final review. **RU-RL-1 and RU-RL-1a, the required pre-Pilot corrections recorded at Recovery UX's closure (A6-DECISIONS section 22), are satisfied**, with the separately reported focus-stealing concern (RL1a-D3 accepted). **I4 is corrected**: a control reached by the keyboard, and, after TR-3, one pressed with a mouse or tapped, is kept clear of the sticky approval bar with its guidance, at the sizes the record and the reviews give, in Chromium |
+| **F-5**: a second press where a state's Remove… was pressed can remove the state (the final review's section 8) | **Designated by the owner, beside IR-RL-5, a separate mandatory pre-Pilot correction.** Not corrected here, and not authorized: it needs its own authorization. As the owner directed, recorded explicitly: **the hazard.** Pressing Remove… on a state that other declarations depend on opens the confirmation and puts focus on its safe button, "Keep it"; the browser scrolls the panel to bring it into view; the removing button, "Remove it and update 3 declarations" (81 px wide), comes to rest with its right end on the leftmost 12 px of where Remove… was pressed (an area 12 px wide and 1 to 44 px high). A second press there, with the mouse or a tap, at 100 ms or 1,000 ms, lands on it. **Inherited:** at `main` it removed the state 4 of 4 times at 844 × 390, and the place exists there at 640 × 360 (14 of 35 positions), 800 × 360 (14 of 35), 667 × 375 (12 of 38), 844 × 390 (12 of 40), 880 × 450 (7 of 48) and 375 × 548 (9 of 117). **Widened by this pull request, since `143e516`, and unchanged by TR-3 to TR-5:** 14 positions at every landscape size tried (667 × 375 and 844 × 390 from 12; 880 × 450 from 7) and 21 at 375 × 548 (from 9); and **new at portrait sizes where `main` has no such place**: 360 × 640 (0 to 4 of 74), 390 × 664 (0 to 5 of 149) and 375 × 667 (0 to 5 of 149), where it removed the state 4 of 4 times at `143e516` and at `a520dda` and 8 of 8 at `eebbb07`. The three heads give the same places; the review attributes the widening, as likely and not shown, to I4-D1's scroll padding (77 px at the head, `auto` at `main`). It does not arise at heights of 732 px or more, for a state nothing depends on (its button is 146 px away), or for a data field (322 px away). **The destructive consequence:** the state is removed and the declarations that depended on it are rewritten. **No Undo:** Undo answers "nothing to undo"; state edits are not in the Undo history, so neither the state nor the declarations can be brought back. **The exposure until it is corrected:** a state with dependents; a window under 900 px wide and under about 700 px high; Remove… in a particular band above the bar; a second press on the left seventh of the removing button. Unlikely on any one press, and not recoverable when it happens. **The review's recommended criterion**, for the correction's authorization: after a press on Remove… (for a state, and by the same rule for any control in the inspector that opens a confirmation), no second press at the same place removes anything, at any window size, with the mouse or by touch; with a test that fails at `main` at a landscape size and at the head at 360 × 640. On real devices it is A8's addition 9 |
+| **IR-RL-5**: the inspector's sticky tabs cover a control reached going backwards | **Unchanged: a mandatory pre-Pilot accessibility correction, separately authorized** (A6-DECISIONS section 24). Not corrected; the final review finds it unchanged by TR-3 and TR-4 |
+| **IR-RL-9**: a second press after the panel has moved (section 25.10) | **Not material to Pilot; retained under A8; no further implementation**, as the final review concludes and the owner directs. **Supplemented by addition** with what the final review found, beyond section 25.10's description: **(a)** the common case is a lost second press: in 336 of 630 mouse trials and 144 of 268 taps the second press landed on nothing that acts, because the control had moved away; nothing happens, and the control is then in view with its guidance, so the next aimed press works. **(b)** Another control is activated only where the first press was 1 to 5 px above the bar's top, on a control partly under it, and only on four of the seven controls of the review's band probe; three forms, each in every trial of its case with the mouse and with taps (but for the checkbox tapped through its label 1,000 ms apart): a state's row → **the next state's row is selected**; the state's description field with an edit not yet applied → **its own Apply applies the designer's pending text** ("Description saved"; the earlier description is not restored by Undo, as state edits are not in the Undo history; it is the designer's own text, in the field they pressed, and can be typed over); the "Always supplied" checkbox → **focus moves to the Example value field's label**, or, with presses 400 ms apart or less, off the checkbox to the panel. In none of 898 trials was a state or a data field removed. **(c)** A double or triple click near the bar **does not select what was pointed at, once**: in a field wholly above the bar with its hint under it, a double click selects a different word (the text moved 21 px under the pointer); in a field partly under the bar it selects nothing and focus leaves the field; a dragged selection is unaffected (72 trials at the head, 36 at `main`); repeated, the gesture selects normally. **(d)** Ordinary repeated use works: 300 of 300 presses aimed at the control after the first. Across 726 held presses on every control that can stand against the bar, the panel moved while the button was down in 0 and the click went elsewhere in 0. **The kind select's move at the first press is the browser's own scroll** (the scroll padding, I4-D1, since `143e516`), not TR-3's, as section 25.10 said was likely. On real devices: A8's additions 7 (a double tap and a double click) and 8 (the window losing focus during a press) |
+| **The Overview excursion** (26.6) | **Recorded as a watch-range excursion**, at the owner's direction: 1.7257 at `eebbb07`, below the 2.1 limit. The thresholds and the watch range unchanged; nothing recalibrated or rerun |
+| N-5 | Unchanged (section 25.6): the band in which the browser leaves a field less than 8 px above the bar. The owner's to choose; not a condition |
+| N-6 | Recorded as the final review wrote it: three lines of TR3-D2 and TR3-D3 that no test pins (the window's blur, a cancelled press, touch and pen tracking); not faults at the head. The blur path is A8's addition 8 |
+| N-7 | Resolved by addition: the excursion is now in this committed record (26.6) |
+| IR-RL-8 | **Retained** as the final review classifies it: a test obligation (the Examples tab's JSON field has no test) |
+| E-12, RU-RL-1, RU-RL-1a, RL1a-D3 | As accepted by the targeted review and the owner; not reopened. The final review finds them intact |
+| **The automatic post-merge review** (26.10) | **Recorded for the owner**, with my own error E-17. Not one of the accepted reviews; not authorized; nothing changed; no reply posted |
+| Retained | Every limitation, obligation and deferral of 26.9 |
+
+**Additions to sections 25.10 and 25.12, not corrections of them.** Section 25.10's description of IR-RL-9 was
+accurate as far as it went and narrower than what happens; the table above supplements it. Section 25.12's retained
+list stands, with F-5 added beside IR-RL-5. Section 25.12 kept the thresholds by name before CI ran; 26.6 adds the
+excursion.
+
+The accepted architecture is not widened, no storage, journal, registry confirmation, lock or recovery rule is changed,
+and no accepted decision is reopened.
+
+### 26.8 Interaction readiness is closed
+
+- **The increment is merged and formally closed:** merged at `a7094c0`, its tree the accepted head's, and verified on
+  `main` (run 51058990333, attempt 1, every job passing) and in production.
+- **RU-RL-1 and RU-RL-1a, required pre-Pilot corrections, are satisfied; I4 is corrected.**
+- **F-5 and IR-RL-5 are mandatory pre-Pilot corrections**, not begun; each needs its own authorization.
+- **It is experimental only.** It is in no artifact production serves, and nothing was activated. Hosted AI is off; no
+  authority is deployed.
+- The next roadmap increment has not begun.
+
+### 26.9 Carried, and every deferral, unchanged
+
+Nothing below was decided, implemented, dropped or rescheduled by the closure, except where 26.7 records the owner's
+dispositions.
+
+- **F-5 and IR-RL-5, mandatory pre-Pilot corrections, each separately authorized** (26.7).
+- **IR-RL-9**, supplemented, under A8; **IR-RL-1 to IR-RL-4 and IR-RL-6 to IR-RL-8** as written and amended; N-5 and
+  N-6; the reviews' T-2, the 8 px (mutant t5) and `example-json` test obligations.
+- **A8, mandatory before Pilot, not begun:** real devices, other browsers and screen readers, R28 and N29 among them,
+  with the nine additions of the three reviews: the original review's three (other engines' scroll to a focused
+  control, a text area under a scroll padding included; RL1a-D3 where a click does not focus and with a screen reader's
+  reading cursor; announcement), the targeted review's three (its section 11, additions 4 to 6, the pointer checks)
+  and the final review's three (7, a double tap and a double click near the bar; 8, the window losing focus during a
+  press; 9, F-5 on real devices, before and after its correction).
+- RU-RL-2 to RU-RL-4 as written.
+- **RO-1, RO-2, RO-3 and RO-4**, unresolved pre-Pilot reliability observations, separate from the checkpoint. RO-2 is
+  recurring and requires targeted investigation. Any investigation, and whether any joins the checkpoint, is
+  separately authorized.
+- **The mutation-script concern** (L-2.md 21.7), for the pre-Pilot reliability assessment.
+- **The pre-Pilot A reliability checkpoint**, recorded, not authorized, with its **six** items, unchanged:
+  1. CI failure-artifact collection, with screenshots and traces retained;
+  2. the intermittent Sample Agents presentation at A2UI 1.0;
+  3. the inherited disclosure test race;
+  4. the unexplained stage-height failure;
+  5. the two optional F-1 mutation-coverage gaps (A6.2's);
+  6. the block-bench dry-run timeout on `main`.
+- **Optional test hardening**: Recovery UX's review's T-1 to T-5. L-2's final review's O-1 deferred.
+- **The typed-input assessment**, **the catalog assessment** and **A7**.
+- **L-2's RL-1 to RL-5**, RL-1's residual window among them; **L-1 and L-3 to L-8**; A6.3-D2's, D5's and D12's
+  limitations; the unsigned-file limitation; **the one-showing recovery visibility limitation**, accepted for Pilot and
+  not revisited; U-1 and U-2 and every optional wording refinement not made; A6.3b's O-1 to O-7 and T-1, T-2 deferred;
+  Recovery UX's review's I-1 to I-3.
+- **The existing performance thresholds and watches:** strip limit 1.35; Overview limit 2.1 with its 1.40 to 1.70
+  watch range; the excursions recorded (L-2's, Recovery UX's 1.7270 and this 1.7257); nothing recalibrated.
+- Activation, hosted AI, authority provisioning, package publication and paid inference: not authorized.
+
+### 26.10 Discrepancies, errors and decisions
+
+- **Production served the merge while main CI was running.** The existing integration deploys on push to `main`,
+  independently of CI, as at every earlier closure. What it deployed is the merged default build, unchanged in content,
+  with the increment absent (26.5). Main CI then passed. Nothing was deployed by hand.
+- **The production version changed** from `fc49c96c` to `c52fc021`, through the existing integration, as the merge's
+  build. Its content equals the merged default build apart from per-build values, 26 of its 29 served files are
+  byte-identical to `fc49c96c`'s, and its configuration is identical.
+- **The automatic post-merge review.** Seven and a half minutes after the merge, GitHub's Copilot reviewer, started automatically
+  (run 51058990594, "Running Copilot Code Review", on `a7094c0`), posted a review on #199 (12:43:30Z, "COMMENTED", on
+  commit `eebbb07`). It was not requested and is not one of the accepted reviews. Its one comment, on
+  `interaction-readiness-evidence/step-3/probe-focus-order/run.js`: the probe uses `require` and `__dirname` beneath the
+  root package's `"type": "module"`, so running it where it is committed fails at once. **Checked, the claim holds**
+  ([closure/post-merge/probe-focus-order-check.txt](interaction-readiness-evidence/closure/post-merge/probe-focus-order-check.txt)):
+  `node run.js` in place fails with "require is not defined in ES module scope". **E-17, my own error:** I ran the probe
+  from a scratch directory, where no package scope made it an ES module, and committed it under one that does, without
+  running it there. The same bytes, copied outside the repository as `run.cjs` beside a copy of `focus-order.html`, run
+  five times: the `Tab:` line equals the recorded output each time; the `script focus():` line has, each time, one
+  entry more than the recorded output, `["scroll",0]` before `focusin` on `b` (the scroll event of the probe's own reset
+  of the panel to 0, logged after the log was cleared; why the recorded run lacks it is not investigated). What the
+  probe was committed to show holds in all five: Chromium had scrolled the panel to 182 when `focusin` on `b` fired
+  (section 3.9). The committed probe is preserved evidence and is not changed here; renaming it `.cjs` (with the
+  manifest updated) is the owner's to direct. No reply was posted
+  ([closure/post-merge/automatic-review.txt](interaction-readiness-evidence/closure/post-merge/automatic-review.txt)).
+- **One tooling error of mine, before its output was committed.** `compare-artifacts.py` was first called with its
+  arguments in Recovery UX's closure order (directories first, then the label); it takes the label first, and failed.
+  It was called again correctly; the committed output is the second.
+- **The hosted-AI verifier's network.** Run unmodified with `NODE_USE_ENV_PROXY=1` and a placeholder token the proxy
+  replaces, as at the earlier closures.
+- **The favicon 404.** As at earlier closures, the clean-load smoke test logged Chromium's own `/favicon.ico` 404
+  beside the beacon refusal. Not new.
+- **Names.** The final review's F-5 is not A6.3a's F-5 (a promotion's provenance, A6-DECISIONS section 12), and its
+  F-2 to F-4 are not A6.3a's either. Its N-5 to N-7 continue the targeted review's N-numbers; its additions 7 to 9
+  continue A8's list. E-17 continues this record's own errors.
+- **The status line above section 1 is edited in place** to say that the increment is closed, as Recovery UX's was at
+  its closure. The header table and sections 1 to 25 are otherwise unchanged.
+- **Redaction.** The Cloudflare account id is replaced with `<account>` wherever it would appear in the committed copy;
+  the Workers Build summary is kept without its dashboard links.
+- **Not verified:** the increment in production (it is not there); Firefox, Safari, real iOS and Android devices; any
+  screen reader. Chromium only.
+- **Decision:** the closure records follow Recovery UX's pattern: documentation-only commits on the implementation branch
+  after the merge, with no new pull request:
+  - `1173c20` preserves the final review, unedited;
+  - `df4262c` commits the closure readings gathered while main CI ran;
+  - the closure commit records the rest.
+
+**Next:** the next roadmap increment requires its own authorization; nothing in it has started. Before Pilot, F-5 and
+IR-RL-5 (mandatory corrections), the reliability checkpoint's six items, RO-2's targeted investigation, RO-1, RO-3 and
+RO-4, the mutation-script concern, the typed-input assessment and the catalog assessment each need their own
+authorization, and A8's real-device, other-browser and screen-reader verification remains, with its nine additions. No
+experimental activation, hosted AI, authority provisioning, package publication or paid inference.

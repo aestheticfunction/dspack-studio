@@ -1,0 +1,54 @@
+# Every CI run, candidate to main, read from each run's own test log (tools/ci_row.py). CI runs on main and on pull requests; the
+# pull request was opened at 143e516, so the earlier commits had no run.
+
+## run 50724356979, 143e516: the candidate the original review examined
+run 50724356979 ci event pull_request head 143e516835b447a8f51dbbca505132517b4c3a4c attempt 1 completed success created 2026-12-21T03:54:39Z updated 2026-12-21T04:47:13Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1189 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.1190, overview 1.6502
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 50829525288, a520dda: the first revisions, examined by the targeted review
+run 50829525288 ci event pull_request head a520dda3ef6d36356957ceef598244bb2eb64807 attempt 1 completed success created 2026-12-21T15:05:12Z updated 2026-12-21T15:59:31Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1203 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0737, overview 1.6285
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 50954818539, eebbb07: the accepted head
+run 50954818539 ci event pull_request head eebbb07c33efd8340815a93e02909aa4c717c7cd attempt 1 completed success created 2026-12-22T02:31:57Z updated 2026-12-22T03:42:59Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1223 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.2070, overview 1.7257
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51058990333, a7094c0: main, the merge
+run 51058990333 ci event push head a7094c0eb4ffc991405323888fcb8ed7720509d0 attempt 1 completed success created 2026-12-22T12:36:01Z updated 2026-12-22T13:32:41Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1223 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0679, overview 1.6186
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

@@ -1,0 +1,806 @@
+# The automatic post-merge review of #199, read through the REST API at 12:46:41Z. Started automatically at the merge
+# (run 51058990594, "Running Copilot Code Review", event dynamic, on a7094c0). Not requested; not one of the accepted reviews. No reply was posted.
+
+## review 6460075126 by copilot-pull-request-reviewer[bot], COMMENTED, 2026-12-22T12:43:30Z, on commit eebbb07c33efd8340815a93e02909aa4c717c7cd
+
+<!-- ccr-overview-v2 -->
+
+### 🟡 Changes recommended
+
+The focus-order probe fails immediately under the package’s ES-module configuration because it uses CommonJS globals, preventing the recorded evidence from being reproduced.
+
+<details open>
+<summary><strong>1 open issue</strong></summary>
+
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Use ESM-compatible globals or rename the probe to .cjs](https://github.com/aestheticfunction/dspack-studio/pull/199#discussion_r5017282751) · New
+</details>
+
+<details>
+<summary><strong>What changed in this PR</strong></summary>
+
+This PR improves interaction readiness in experimental Composer: keeping inspector controls visible, reporting failed recovery checks, and preserving focus after recovery actions. It also preserves review evidence and targeted revision results; production activation and real-device verification remain separate.
+
+**Changes:**
+- Refines sticky-bar clearance and defers reveals during pointer presses.
+- Adds recovery-check failure guidance and guarded focus restoration.
+- Records baseline comparisons, negative controls, regression results, and artifact isolation.
+
+| File | Description |
+| ---- | ----------- |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​pr-state.sh` | Preserves read-only PR-state probe. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​full-experimental.sh` | Preserves experimental-suite runner. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​progress.txt` | Records recovery-focus runs. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-base.txt` | Records baseline focus observations. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​progress.txt` | Records regression runs and follow-ups. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​experimental-test-list-at-head.txt` | Records experimental test inventory. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m9-sweep-uncaught.diff` | Preserves uncaught-sweep negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m8-finish-catch-deletes.diff` | Preserves destructive-finish negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m7-remove-catch-deletes.diff` | Preserves destructive-removal negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m6-no-clear-at-remove.diff` | Preserves stale-alert removal control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m5-no-clear-at-finish.diff` | Preserves stale-alert finish control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m4-focus-restore-a-copy.diff` | Preserves alternate-focus negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m2-remove-rethrows.diff` | Preserves removal-rethrow negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m12-finish-catch-retries.diff` | Preserves automatic-retry negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m11-sweep-without-list.diff` | Preserves incomplete-refresh negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m10-e6-original-order.diff` | Preserves earlier focus-order control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m1-finish-rethrows.diff` | Preserves finish-rethrow negative control. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​progress.txt` | Records browser comparison runs. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​pr-state.sh` | Preserves interaction-readiness PR probe. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​full-experimental.sh` | Preserves full-suite review runner. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​rl1a-at-head-summary.txt` | Summarizes candidate focus retention. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​rl1a-at-base-summary.txt` | Summarizes baseline focus loss. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​progress.txt` | Records focus and budget runs. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​regression/​simulation-lifecycle-alone-x3.txt` | Records repeated lifecycle checks. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​regression/​progress.txt` | Records full experimental-suite result. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​regression/​composer-units-alone-at-head.txt` | Records Composer unit-suite result. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​progress.txt` | Records original and corrected probes. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-pairs-at-base.txt` | Records baseline single-Tab search. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r9-refused-file-uncaught.diff` | Preserves refused-file exception control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r8-first-showing-uncaught.diff` | Preserves initial-sweep exception control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r7-settle-retries.diff` | Preserves automatic-sweep retry control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r6-settle-hides-outcome.diff` | Preserves hidden-outcome negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r5-settle-uncaught.diff` | Preserves post-outcome exception control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r4-check-drops-rows.diff` | Preserves dropped-recovery-rows control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r3-check-keeps-earlier-alert.diff` | Preserves stale-check-alert control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r2-check-stays-busy.diff` | Preserves stuck-busy negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r12-check-says-checked.diff` | Preserves false-success negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r11-unlist-keeps-alert.diff` | Preserves stale-unlist-alert control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r10-refused-file-alert-replaced.diff` | Preserves overwritten-file-alert control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​r1-check-uncaught.diff` | Preserves uncaught-check negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​m0-unchanged.diff` | Preserves unchanged control patch. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i9-reveal-ignores-the-tabs.diff` | Preserves unbounded-reveal negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i8-no-reveal-when-guidance-grows.diff` | Preserves guidance-resize negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i7-content-box.diff` | Preserves bar-measurement negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i5-no-in-bar-rule.diff` | Preserves confirmation-clearance negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i4-no-sticky-tab-rule.diff` | Preserves sticky-tab clearance control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i3-no-guidance-reveal.diff` | Preserves disabled-guidance reveal control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i2-padding-without-gap.diff` | Preserves zero-clearance-gap control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i11-first-bar-not-sticky-checked.diff` | Preserves incorrect-bar selection control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i10-no-mutation-observer.diff` | Preserves disabled-mutation-observer control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i1-no-padding.diff` | Preserves disabled-scroll-padding control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​a7-from-is-the-target-only.diff` | Preserves restricted-focus-origin control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​a6-a-key-stops-the-move.diff` | Preserves key-cancels-focus control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​a5-from-never-moves-lost-focus.diff` | Preserves unrecovered-focus control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​a4-no-from.diff` | Preserves omitted-focus-origin control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​a3-one-frame-with-flushsync.diff` | Preserves one-frame focus control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​a2-one-frame-no-enable.diff` | Preserves disabled-target focus control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​a1-no-flushsync.diff` | Preserves asynchronous-enable control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​browser/​progress.txt` | Records baseline and repeated candidate runs. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​pr-state.sh` | Preserves targeted-review PR probe. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​full-experimental.sh` | Preserves targeted-review suite runner. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​rl/​rl1a-at-revised-head-summary.txt` | Summarizes revised-head focus retention. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​queue-progress.txt` | Records targeted-review execution order. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​progress.txt` | Records preserved probes against revisions. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​isolation/​build-head.txt` | Records builds and isolation checks. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​short-at-revised-head.txt` | Records revised short-viewport observations. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​short-at-143e516.txt` | Records earlier short-viewport observations. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​progress.txt` | Records clearance and pointer probes. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-progress.txt` | Records cross-version pointer comparisons. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-progress.txt` | Records isolated repeated pointer probes. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-progress.txt` | Records isolated label-click probes. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t8-no-reveal-at-all-a-frame-after-focus.diff` | Preserves disabled-focus-reveal control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t7-overlap-needs-4px.diff` | Preserves altered-overlap-tolerance control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t6-control-not-moved-guidance-only.diff` | Preserves guidance-only clearance control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t5-control-cleared-with-no-gap.diff` | Preserves gapless-control clearance control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t4-reveal-ignores-the-tabs.diff` | Preserves unbounded-scroll negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t3-no-guidance-revealed.diff` | Preserves omitted-guidance negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t2b-t2-and-t2a-together.diff` | Preserves combined guidance negative control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t2a-no-reveal-on-guidance-resize.diff` | Preserves disabled-resize reveal control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t2-control-only-when-overlapping.diff` | Preserves overlap-only clearance control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​m0-unchanged.diff` | Preserves unchanged control patch. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​i7-content-box.diff` | Preserves revised bar-measurement control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​i5-no-in-bar-rule.diff` | Preserves revised confirmation-clearance control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​i4-no-sticky-tab-rule.diff` | Preserves revised sticky-tab control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​i3-no-guidance-reveal.diff` | Preserves disabled-reveal control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​i1-no-padding.diff` | Preserves revised scroll-padding control. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​ci/​ci-run-50829525288-v5-budget.txt` | Records CI drawing-budget measurements. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​README.md` | Links Recovery UX closure evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​probe-404.cjs` | Preserves production request-error probe. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-spot-checks.txt` | Records experimental-marker absence. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-mirror-log.txt` | Records initial production artifact mirror. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-mirror-final-log.txt` | Records final mirror equality. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-hosted-ai.txt` | Records hosted-generation safeguards. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-hosted-ai-final.txt` | Records final hosted-generation safeguards. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-check-default.txt` | Records production artifact marker check. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​mirror-vs-40cab3b9.txt` | Compares production artifact versions. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​authority.txt` | Records authority resource state. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​preserved/​review-preserved.txt` | Records review-preservation integrity. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​merge/​ready-response.json` | Preserves earlier PR readiness response. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​merge/​merge.txt` | Records Recovery UX merge identity. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​merge/​merge-response.json` | Preserves Recovery UX merge response. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​merge/​authority-premerge.txt` | Records pre-merge authority state. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​isolation/​builds.txt` | Records merge-artifact isolation checks. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​pr/​run.txt` | Records earlier PR CI result. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​pr/​run-50634464804-production-hosted-ai-off.txt` | Preserves unavailable skipped-job log response. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​pr/​jobs.tsv` | Records earlier PR job results. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​pr/​check-runs.txt` | Records earlier PR check conclusions. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​workers-build.txt` | Records earlier main Worker build. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​run.txt` | Records post-merge CI result. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​jobs.tsv` | Records post-merge job results. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​check-runs.txt` | Records post-merge check conclusions. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​tools/​package.json` | Defines evidence tools as ES modules. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​tools/​manifests.sh` | Adds evidence checksum verification script. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​probe-focus-order/​run.js` | Adds browser focus-order probe runner. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​probe-focus-order/​output.txt` | Records scroll-before-focus observations. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​probe-focus-order/​focus-order.html` | Adds isolated focus-order fixture. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q5-at-revised-head.txt` | Records revised single-Tab probe runs. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q5-at-revised-head-observations.jsonl` | Records remaining tab-overlap observations. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q5-at-base.txt` | Records baseline single-Tab probe runs. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q5-at-143e516.txt` | Records original-head single-Tab runs. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​progress.txt` | Records revision comparison sequence. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​summary.txt` | Summarizes first-revision browser regressions. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t3-no-guidance-at-all.diffstat.txt` | Records omitted-guidance control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t3-no-guidance-at-all.diff` | Preserves omitted-guidance negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-b-t2-without-size-reveal.diffstat.txt` | Records combined-guidance control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-a-fix-without-size-reveal.diffstat.txt` | Records disabled-resize control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-a-fix-without-size-reveal.diff` | Preserves disabled-resize reveal probe. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-no-guidance-when-overlapping.diffstat.txt` | Records overlap-guidance control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-no-guidance-when-overlapping.diff` | Preserves overlap-guidance negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t1-no-tr1.diffstat.txt` | Records first-correction removal size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-tab-rule.diffstat.txt` | Records sticky-tab control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-tab-rule.diff` | Preserves disabled-tab-clearance control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-padding.diffstat.txt` | Records disabled-padding control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-padding.diff` | Preserves disabled-padding negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-inbar-rule.diffstat.txt` | Records confirmation-clearance control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-inbar-rule.diff` | Preserves disabled-confirmation-clearance control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-guidance.diffstat.txt` | Records disabled-guidance control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-guidance.diff` | Preserves disabled-reveal negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-content-box.diffstat.txt` | Records bar-measurement control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-content-box.diff` | Preserves content-box measurement control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​webpack-runtime-renumbered-local-91315e9.txt` | Accounts for local runtime renumbering. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​webpack-runtime-renumbered-experimental-91315e9.txt` | Accounts for experimental runtime renumbering. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​webpack-runtime-experimental-143e516.txt` | Accounts for revised runtime renaming. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​compare-default-91315e9.txt` | Records default isolation against baseline. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​compare-default-143e516.txt` | Records default isolation against original head. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​chain-s5.sh` | Preserves second-revision regression sequence. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-cand-composer-experimental.txt` | Records candidate N-5 observation runs. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-a520-composer-experimental.txt` | Records earlier N-5 observation runs. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​webpack-runtime-renumbered-local-91315e9.txt` | Accounts for final local runtime changes. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​webpack-runtime-renumbered-experimental-91315e9.txt` | Accounts for final experimental runtime changes. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​webpack-runtime-local-a520dda.txt` | Compares local runtimes between revisions. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​webpack-runtime-experimental-a520dda.txt` | Compares experimental runtimes between revisions. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​compare-default-a520dda.txt` | Records unchanged default artifact between revisions. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​compare-default-91315e9.txt` | Records final default isolation against baseline. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​builds-head.txt` | Records final builds and deployment guards. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p5-one-frame.diffstat.txt` | Records one-frame press-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p5-one-frame.diff` | Preserves premature-press-release negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p4-no-blur-or-key.diffstat.txt` | Records missing-press-recovery control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p4-no-blur-or-key.diff` | Preserves disabled-blur/key recovery control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p3-nothing-at-release.diffstat.txt` | Records missing-release-scheduling control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p3-nothing-at-release.diff` | Preserves disabled-release reveal control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p2-only-overlap-waits.diffstat.txt` | Records overlap-only deferral control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p1-no-press.diffstat.txt` | Records disabled-press tracking control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-p1-no-press.diff` | Preserves disabled-press tracking control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-f4-old-step-3.diffstat.txt` | Records old-overlap-guard control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​nc-f4-old-step-3.diff` | Preserves pre-tolerance-correction negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​after-e15/​summary.txt` | Records corrected P11 detecting its control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​after-e15/​nc-p4-no-blur-or-key.diffstat.txt` | Records rerun press-recovery control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​controls/​after-e15/​nc-p4-no-blur-or-key.diff` | Preserves control used with corrected P11. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​after-e15/​p11-at-a520dda-composer-experimental.txt` | Records corrected P11 baseline result. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​after-e15/​p11-at-a520dda-composer-experimental.jsonl` | Records P11 baseline clearance geometry. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​after-e15/​p11-at-a520dda-composer-experimental-a2ui-1.0.txt` | Records A2UI 1.0 P11 baseline result. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​after-e15/​p11-at-a520dda-composer-experimental-a2ui-1.0.jsonl` | Records A2UI 1.0 baseline geometry. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​repeated/​a2-400-at-head.jsonl` | Records repeated candidate focus counts. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​repeated/​a2-400-at-head-composer-experimental.txt` | Records repeated candidate focus runs. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​repeated/​a2-400-at-head-composer-experimental-a2ui-1.0.txt` | Records repeated A2UI 1.0 focus runs. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​repeated/​a2-400-at-91315e9.jsonl` | Records repeated baseline focus-loss counts. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​regression/​browser-composer-smoke-wrapper-error.txt` | Preserves wrapper configuration failure evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-3-i4-at-150807a/​summary.txt` | Summarizes third-round clearance controls. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-3-i4-at-150807a/​nc-i4-no-tab-rule.diffstat.txt` | Records third-round tab-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-3-i4-at-150807a/​nc-i4-no-tab-rule.diff` | Preserves third-round tab-clearance control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-3-i4-at-150807a/​nc-i4-no-inbar-rule.diffstat.txt` | Records third-round confirmation-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-3-i4-at-150807a/​nc-i4-no-inbar-rule.diff` | Preserves third-round confirmation-clearance control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-3-i4-at-150807a/​baseline-sources.diffstat.txt` | Records third-round baseline reversal scope. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-second-design.diffstat.txt` | Records superseded-design control scope. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-tab-rule.diffstat.txt` | Records second-round tab-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-tab-rule.diff` | Preserves second-round tab-clearance control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-padding.diffstat.txt` | Records second-round padding-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-padding.diff` | Preserves second-round disabled-padding control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-inbar-rule.diffstat.txt` | Records second-round confirmation-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-inbar-rule.diff` | Preserves second-round confirmation-clearance control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-guidance.diffstat.txt` | Records second-round guidance-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-no-guidance.diff` | Preserves second-round disabled-reveal control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-content-box.diffstat.txt` | Records second-round measurement-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​nc-i4-content-box.diff` | Preserves second-round bar-measurement control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-2-i4-at-d13dad2/​baseline-sources.diffstat.txt` | Records second-round baseline reversal scope. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-unit-sentence-claims.diff` | Preserves inaccurate-recovery-message control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-unit-no-from.diff` | Preserves ignored-focus-origin unit control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1a-one-frame.diffstat.txt` | Records one-frame recovery-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1a-one-frame.diff` | Preserves one-frame recovery-focus control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1a-no-from.diffstat.txt` | Records omitted-focus-origin control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1a-no-from.diff` | Preserves omitted-focus-origin browser control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1a-no-flushsync.diffstat.txt` | Records asynchronous-enable control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1a-no-flushsync.diff` | Preserves asynchronous-enable focus control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-unlist-keeps-alert.diffstat.txt` | Records stale-unlist-alert control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-settle-uncaught.diffstat.txt` | Records uncaught-post-outcome control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-settle-uncaught.diff` | Preserves uncaught-post-outcome sweep control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-settle-silent.diffstat.txt` | Records silent-sweep-failure control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-settle-silent.diff` | Preserves silent-sweep-failure negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-refused-file-uncaught.diffstat.txt` | Records refused-file exception-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-refused-file-uncaught.diff` | Preserves refused-file exception control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-first-showing-uncaught.diffstat.txt` | Records initial-sweep exception-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-first-showing-uncaught.diff` | Preserves initial-sweep exception control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-check-uncaught.diffstat.txt` | Records uncaught-check control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-rl1-check-uncaught.diff` | Preserves uncaught-check negative control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-padding-everywhere.diffstat.txt` | Records unconditional-padding control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-padding-everywhere.diff` | Preserves unconditional-padding control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-padding-everywhere-composer-experimental.txt` | Records surviving padding-control result. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-no-padding.diffstat.txt` | Records first-round padding-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-no-padding.diff` | Preserves first-round disabled-padding control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-no-overlap-rule.diffstat.txt` | Records disabled-overlap-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-no-overlap-rule.diff` | Preserves disabled-overlap-clearance control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-no-guidance.diffstat.txt` | Records first-round guidance-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-no-guidance.diff` | Preserves first-round guidance-reveal control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-content-box.diffstat.txt` | Records first-round measurement-control size. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​nc-i4-content-box.diff` | Preserves first-round bar-measurement control. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​negative-controls/​run-1-at-e7d8ec5/​baseline-sources.diffstat.txt` | Records initial baseline reversal scope. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​isolation/​webpack-runtime-renumbered-local.txt` | Accounts for local runtime renumbering. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​isolation/​webpack-runtime-renumbered-experimental.txt` | Accounts for experimental runtime renumbering. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​isolation/​webpack-runtime-local.txt` | Preserves initial local comparison mismatch. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​isolation/​webpack-runtime-experimental.txt` | Preserves initial experimental comparison mismatch. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​isolation/​compare-default.txt` | Records default-artifact isolation. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​baseline/​unit-composer-at-91315e9.txt` | Records baseline Composer unit totals. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​baseline/​probe-rl-at-91315e9.jsonl` | Records baseline focus loss and stealing. |
+| `apps/​composer/​scripts/​check-default-artifact.mjs` | Adds experimental recovery-text marker. |
+| `apps/​composer/​experimental/​workspace/​library.tsx` | Attaches inspector clearance handling. |
+| `apps/​composer/​experimental/​portability/​words.ts` | Adds recovery-check failure guidance. |
+| `playwright.composer-experimental.config.ts` | This file's changes may not have been reviewed. |
+| `e2e/​composer-interaction-readiness.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​REVIEW.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​zz-review.playwright.config.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​zz-review-recovery.test.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​zz-review-recovery-ux.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​verify-manifests.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​v6a-r3-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​unit-failing-first.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​rl-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​rl-1a-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​pw-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​production-read-only.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​page-at-failure.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​p5-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​observations-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​mutants.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​mutant-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​mutant-artifacts.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​marker-guard.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​identity-scope.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​extra-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​ci-identity.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​ci-extract.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​build-artifacts.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​browser-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​probes/​artifact-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​unit/​unit-probe-notes.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​unit/​failing-first-unit.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-head-enter-first-with-indices.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-head-enter-first-with-indices-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-head-click-first-with-indices.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-head-click-first-with-indices-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​rl/​p5-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​v6a-whole-spec-x3-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​v6a-whole-spec-x3-at-base-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​v6a-r3-x60-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​v6a-r3-x60-at-base-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​pnpm-test-and-typecheck.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​regression/​experimental-complete-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​production/​production-read-only-start.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​production/​production-read-only-end.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​preservation/​manifests.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​identity/​scope-and-preservation.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​identity/​pr-state.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-x5-at-m10-e6-original-order.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m9-sweep-uncaught.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m8-finish-catch-deletes.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m7-remove-catch-deletes.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m6-no-clear-at-remove.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m5-no-clear-at-finish.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m4-focus-restore-a-copy.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m3-sentences-swapped.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m2-remove-rethrows.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m12-finish-catch-retries.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m11-sweep-without-list.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m10-e6-original-order.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m1-finish-rethrows.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​spec-m0-unchanged.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​progress.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​probe-m12-finish-catch-retries.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​p5-at-m10-e6-original-order.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​p5-at-m10-e6-original-order-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​mutant-builds.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​mutant-artifacts.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​controls/​diffs/​m3-sentences-swapped.diff` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​ci/​ci-run-50634464804-identity.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​ci/​ci-run-50634464804-extract.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​probe-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​probe-observations-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​probe-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​probe-at-head-as-published.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​probe-as-published-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​probe-as-published-observations-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​page-at-failure-at-base-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​failing-first-and-passing-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​candidate-spec-at-head-x3.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​candidate-spec-at-base-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​browser/​candidate-spec-35e6319-at-base-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​artifacts/​marker-guard.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​artifacts/​build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​outputs/​artifacts/​artifact-comparison.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​recovery-ux-review/​LIMITATIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​REVIEW.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​zz-review.playwright.config.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​zz-review-ir.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​verify-manifests.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​unit-regression.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​unit-failing-first.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​timing-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​textarea-focus-scroll.cjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​production-read-only.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​probe-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​probe-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​mutants.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​mutant-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​mutant-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​marker-guard.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​identity-scope.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​i4-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​final-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​ci-identity.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​ci-extract.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​build-artifacts.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​browser-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​probes/​artifact-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​unit/​unit-failing-first.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​v5-budget-base-and-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​rl1a-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​rl1a-at-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​rl1a-at-base.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​rl/​rl1a-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​regression/​units-and-types-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​regression/​experimental-complete-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​production/​production-read-only-start.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​production/​production-read-only-end.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-pairs-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-pairs-at-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-pairs-at-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-pairs-at-base-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-pairs-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-at-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-at-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-at-base.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-at-base-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-as-published-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-as-published-at-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-as-published-at-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-as-published-at-base.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-as-published-at-base-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​probe/​probe-as-published-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​preservation/​manifests.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​identity/​scope-and-preservation.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​identity/​pr-state.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​i4/​textarea-focus-scroll.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​i4/​base-and-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r9-refused-file-uncaught.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r8-first-showing-uncaught.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r7-settle-retries.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r6-settle-hides-outcome.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r5-settle-uncaught.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r4-check-drops-rows.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r3-check-keeps-earlier-alert.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r2-check-stays-busy.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r12-check-says-checked.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r11-unlist-keeps-alert.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r10-refused-file-alert-replaced.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-r1-check-uncaught.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-m0-unchanged.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i9-reveal-ignores-the-tabs.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i8-no-reveal-when-guidance-grows.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i7-content-box.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i6-second-build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i5-no-in-bar-rule.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i4-no-sticky-tab-rule.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i3-no-guidance-reveal.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i2-padding-without-gap.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i11-first-bar-not-sticky-checked.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i10-no-mutation-observer.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-i1-no-padding.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-a7-from-is-the-target-only.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-a6-a-key-stops-the-move.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-a5-from-never-moves-lost-focus.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-a4-no-from.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-a3-one-frame-with-flushsync.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-a2-one-frame-no-enable.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​spec-a1-no-flushsync.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​progress.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​mutant-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​mutant-builds.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​controls/​diffs/​i6-second-build.diff` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​ci/​ci-run-50724356979-identity.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​ci/​ci-run-50724356979-extract.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​browser/​candidate-spec-e593fc7-at-base-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​browser/​candidate-spec-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​browser/​candidate-spec-at-head-x3.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​browser/​candidate-spec-at-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​browser/​candidate-spec-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​browser/​candidate-spec-at-base-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​artifacts/​marker-guard.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​artifacts/​build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​outputs/​artifacts/​artifact-comparison.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-review/​LIMITATIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​REVIEW.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​zz-review.playwright.config.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​zz-review-tr.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​zz-review-tr-short.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​zz-review-tr-pointer.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​zz-review-tr-label.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​zz-review-ir.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​verify-manifests.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​unit-regression.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​tr-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​tr-probe-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​record-additions.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​production-read-only.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​probe-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​probe-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​pointer-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​mutants-tr.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​mutant-summary-tr.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​mutant-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​label-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​identity-scope.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​i4-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​final-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​ci-identity.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​ci-extract.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​candidate-spec-runs.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​build-head.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​probes/​artifact-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​rl/​rl1a-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​rl/​rl1a-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​regression/​v5-budget-143e516-and-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​regression/​units-and-types-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​regression/​progress.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​regression/​experimental-complete-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​regression/​candidate-spec-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​regression/​candidate-spec-at-revised-head-x3.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​regression/​candidate-spec-at-143e516-artifact.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​production/​production-read-only-start.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​production/​production-read-only-end.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​summary-143e516-against-revised-head.diff.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​probe-pairs-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​probe-pairs-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​probe-pairs-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​probe-as-published-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​probe-as-published-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​probe/​probe-as-published-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​isolation/​artifacts-main-against-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​isolation/​artifacts-143e516-against-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​identity/​scope-and-preservation.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​identity/​pr-state.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​identity/​manifests-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-probe-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-probe-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-probe-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-probe-at-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-probe-at-143e516-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-probe-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pointer-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pointer-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pointer-at-main.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pointer-at-main-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pointer-at-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pointer-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pairs-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pairs-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​tr-pairs-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​short-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​short-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​short-at-143e516-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​short-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-main.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-main-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-main-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-143e516-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​pointer-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​interrupted/​tr-probe-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​interrupted/​tr-probe-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​interrupted/​stray-rows-written-after-the-restart.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-main.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-main-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-main-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-143e516-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​pointer-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-revised-head-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-main.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-main-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-main-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-143e516-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​i4/​alone/​label-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t8-no-reveal-at-all-a-frame-after-focus.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t7-overlap-needs-4px.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t6-control-not-moved-guidance-only.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t5-control-cleared-with-no-gap.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t4-reveal-ignores-the-tabs.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t3-no-guidance-revealed.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t2b-t2-and-t2a-together.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t2a-no-reveal-on-guidance-resize.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t2-control-only-when-overlapping.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-t1-module-as-at-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-m0-unchanged.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-i7-content-box.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-i5-no-in-bar-rule.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-i4-no-sticky-tab-rule.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-i3-no-guidance-reveal.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​spec-i1-no-padding.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​progress.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​mutant-summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​mutant-builds.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​controls/​diffs/​t1-module-as-at-143e516.diff` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​ci/​ci-run-50829525288-identity.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​outputs/​ci/​ci-run-50829525288-extract.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​interaction-readiness-corrections-review/​LIMITATIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​ROADMAP.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​RECOVERY-UX.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​prod-closure.config.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​prod_served.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​premerge.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​mirror.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​masked.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​main-ci.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​ci_row.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​cf.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​build-merge-main.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​tools/​authority.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-specs.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-served.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-mirror-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​prod-404-probe.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​masked-comparison.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​cf-postmerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​production/​cf-final.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​post-merge/​automatic-review.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​merge/​premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​merge/​manifests-premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​merge/​cf-premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​isolation/​runtime-and-chunks.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​isolation/​compare.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​identities.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​pr/​steps.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​pr/​run-50634464804-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​pr/​run-50634464804-protocol-p0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​steps.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​run-50677108627-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​run-50677108627-protocol-p0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​main/​run-50677108627-production-hosted-ai-off.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​closure/​ci/​ci-history.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​INTERACTION-READINESS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​tools/​wrapper.config.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​tools/​cf.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​second-design-at-e7d8ec5/​unit-composer.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​second-design-at-e7d8ec5/​repeat5-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​second-design-at-e7d8ec5/​repeat5-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​second-design-at-e7d8ec5/​observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​second-design-at-e7d8ec5/​browser-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​second-design-at-e7d8ec5/​browser-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​step-3/​first-run-at-head-0.9.1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​tools/​regress-rev.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​tools/​q5-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​tools/​q1-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​tools/​probe-rev.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​tools/​nc-rev.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​tools/​controls-rev.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​tools/​build-three.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q5-compare.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q5-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q5-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q1-compare.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q1-at-revised-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q1-at-revised-head-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q1-at-base.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q1-at-base-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q1-at-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​review-probe/​q1-at-143e516-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​pnpm-test-and-typecheck.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​browser-experimental-full-part2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​browser-experimental-full-part1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​browser-composer-smoke.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​browser-composer-local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​browser-composer-agent.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​regression/​browser-composer-agent-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​production/​prod-revisions-start.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​production/​prod-revisions-start-short-version-id.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​production/​prod-revisions-end.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-repeat5-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-repeat5-composer-experimental-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-repeat5-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-repeat5-composer-experimental-a2ui-1.0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-once-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-once-composer-experimental-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-once-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​spec-once-composer-experimental-a2ui-1.0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​p6-p7-first-run-a2ui-0.9.1-uncommitted-fix.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​passing/​p6-p7-first-run-a2ui-0.9.1-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t3-no-guidance-at-all.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t3-no-guidance-at-all-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t3-no-guidance-at-all-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-b-t2-without-size-reveal.diff` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-b-t2-without-size-reveal.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-b-t2-without-size-reveal-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-b-t2-without-size-reveal-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-a-fix-without-size-reveal.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-a-fix-without-size-reveal-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-probe-a-fix-without-size-reveal-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-no-guidance-when-overlapping.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-no-guidance-when-overlapping-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t2-no-guidance-when-overlapping-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t1-no-tr1.diff` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t1-no-tr1.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t1-no-tr1-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-t1-no-tr1-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-tab-rule.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-tab-rule-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-tab-rule-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-padding.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-padding-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-padding-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-inbar-rule.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-inbar-rule-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-inbar-rule-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-guidance.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-guidance-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-no-guidance-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-content-box.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-content-box-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​nc-i4-content-box-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​negative-controls/​head-rebuild.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​pair-local-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​pair-local-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​pair-experimental-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​pair-experimental-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​explain-local-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​explain-local-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​explain-experimental-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​explain-experimental-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​compare-local-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​compare-experimental-143e516.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​isolation/​builds.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​failing-first/​trial-1-at-143e516-a2ui-0.9.1-uncommitted-spec.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​failing-first/​trial-1-at-143e516-a2ui-0.9.1-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​failing-first/​at-143e516-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​failing-first/​at-143e516-composer-experimental-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​failing-first/​at-143e516-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions/​failing-first/​at-143e516-composer-experimental-a2ui-1.0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​zz-ir-n5.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​zz-ir-matrix.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​tr5-patch.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​regress-rev2.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​nc-rev2.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​n5-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​matrix-summary.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​matrix-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​iso-rev2.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​finalize-s5.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​fill.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​controls-rev2.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​chain-s4.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​chain-e15.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​tools/​build-one.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​repeat/​x5-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​repeat/​x5-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​regression/​pnpm-test-and-typecheck.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​regression/​browser-experimental-full-part2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​regression/​browser-experimental-full-part1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​regression/​browser-composer-smoke.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​regression/​browser-composer-local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​regression/​browser-composer-agent.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​regression/​browser-composer-agent-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​production/​prod-revisions-2-start.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​production/​prod-revisions-2-end.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​compare-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​compare-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-cand-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-cand-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-cand-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-a520-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-a520-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​n5/​at-a520-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​summary-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​summary-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v3/​at-a520dda-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v3/​at-a520dda-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v3/​at-a520dda-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v3/​at-a520dda-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v2/​at-a520dda-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v2/​at-a520dda-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v2/​at-a520dda-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v2/​at-a520dda-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v1/​at-a520dda-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v1/​at-a520dda-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v1/​at-a520dda-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​probe-v1/​at-a520dda-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​compare-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​compare-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-candidate-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-candidate-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-candidate-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-candidate-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-a520dda-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-a520dda-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-a520dda-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-a520dda-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-91315e9-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-91315e9-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-91315e9-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-91315e9-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-143e516-composer-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-143e516-composer-experimental.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-143e516-composer-experimental-a2ui-1.0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​matrix/​at-143e516-composer-experimental-a2ui-1.0.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​pair-local-a520dda.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​pair-local-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​pair-experimental-a520dda.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​pair-experimental-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​explain-local-a520dda.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​explain-local-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​explain-experimental-a520dda.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​explain-experimental-91315e9.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​compare-local-a520dda.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​interaction-readiness-evidence/​revisions-2/​isolation/​compare-experimental-a520dda.txt` | This file's changes may not have been reviewed. |
+| ...and 202 more changed file(s) | These changes may not have been reviewed. |
+</details>
+
+<sub>Review effort: Balanced</sub>
+
+## its inline comment
+
+comment 5017282751 on docs/repositioning/d1-publication/functional/interaction-readiness-evidence/step-3/probe-focus-order/run.js line 1, commit eebbb07c33efd8340815a93e02909aa4c717c7cd, 2026-12-22T12:43:29Z
+
+This probe is a `.js` file beneath the root package's `"type": "module"`, with no intervening package scope. Running it with Node therefore fails immediately with `ReferenceError: require is not defined`; `__dirname` is also unavailable. Rename it to `.cjs` or convert both globals to ES-module equivalents, and update the evidence manifest so the recorded focus-order probe can be reproduced.

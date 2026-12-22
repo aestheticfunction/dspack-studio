@@ -1,0 +1,12 @@
+checked (UTC): 2026-12-22T13:35:44Z
+origin/main: a7094c0eb4ffc991405323888fcb8ed7720509d0
+merge: a7094c0eb4ffc991405323888fcb8ed7720509d0, parents 697aa664cd1762df12b2ef3d895adcc45e20c90e eebbb07c33efd8340815a93e02909aa4c717c7cd tree 3d20f6bc598311275e0320a5796506e62d0acf81
+accepted head: eebbb07c33efd8340815a93e02909aa4c717c7cd, tree 3d20f6bc598311275e0320a5796506e62d0acf81
+final review: e09306d872eeb83c690310570da8ce7775011e0a on origin/claude/gallant-ramanujan-ysz280 (e09306d872eeb83c690310570da8ce7775011e0a), parent 6b04c3720d87b11eb41f45fb7c5459008c882978
+earlier reviews: fad47fb34ea26afc95c7a370d7ad0bb8436f0131 (interaction-readiness-review, tree 5a0a13905608a6d593b1ed7fd6c24c3835b0fcd5), 6b04c3720d87b11eb41f45fb7c5459008c882978 (interaction-readiness-corrections-review, tree dfeb865a53b0132412b8cc85cd6c822e5ced4569)
+final review preserved: 1173c20f7a580ba22030725323d44b920b63b36c (parent the merge); interaction-readiness-second-corrections-review tree c2e9666c31f07455f2d37c235022bde56a78ce99
+closure readings: df4262cc (parent 1173c20)
+implementation branch origin/claude/brave-ramanujan-9dup9k: df4262cc22409e11dff112860268c89ff92b7d03
+main CI: run 51058990333, attempt 1, success; exact-head CI: run 50954818539, attempt 1, success; earlier pull-request runs 50724356979 (143e516) and 50829525288 (a520dda), each attempt 1, success
+production: deployment ab486c29-3de3-49ef-9264-4290b2c8e702 serving c52fc021-484f-4d61-bf21-5edafece83e5 at 100% since 2026-12-22T12:38:21Z (Workers Build aa1e7f0c); before: deployment a24faa66 serving fc49c96c
+PR #199: closed merged true at 2026-12-22T12:35:57Z merge_commit a7094c0eb4ffc991405323888fcb8ed7720509d0
