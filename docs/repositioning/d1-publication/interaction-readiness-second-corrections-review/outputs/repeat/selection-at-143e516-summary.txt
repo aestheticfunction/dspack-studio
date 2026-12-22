@@ -1,0 +1,37 @@
+This review's probe at 143e516's artifact, A2UI 0.9.1, 390 x 844: text selection (T)
+====================================================================================
+
+T. Text selection: a double click, a triple click and a dragged press at the same point of the field's first line
+----------------------------------------------------------------------------------------------------
+runs: A2UI 0.9.1 390x844
+
+edit-summary | c: clear of the bar (control)
+   double : selected 'bravo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   triple : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   drag   : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 0 px   [all runs]
+
+edit-summary | a: wholly above the bar, 9 px clear, its hint under it
+   double : selected 'kilo' in the field; focus in the field; panel moved 21 px (21 after the first click; second lands on the same control)   [all runs]
+   triple : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 21 px (21 after the first click; second lands on the same control)   [all runs]
+   drag   : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 21 px   [all runs]
+
+edit-summary | b: 22 px of it above the bar
+   double : selected 'bravo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   triple : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   drag   : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 0 px   [all runs]
+
+new-field-example | c: clear of the bar (control)
+   double : selected 'bravo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   triple : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   drag   : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 0 px   [all runs]
+
+new-field-example | a: wholly above the bar, 9 px clear, its hint under it
+   double : selected '' in the field; focus on inspector; panel moved 39 px (39 after the first click; second lands on nothing that acts); page selection ' '   [all runs]
+   triple : selected '' in the field; focus on inspector; panel moved 39 px (39 after the first click; second lands on nothing that acts); page selection 'Kept in the example, so the canvas has something to show. Ch'   [all runs]
+   drag   : selected '' in the field; focus in the field; panel moved 39 px   [all runs]
+
+new-field-example | b: 22 px of it above the bar
+   double : selected 'bravo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   triple : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   drag   : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 0 px   [all runs]
+

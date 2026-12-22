@@ -1,0 +1,21 @@
+
+Running 16 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 844x390 100 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (40.3s)
+  ✓   1 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 844x390 1000 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (40.8s)
+  ✓   3 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 360x640 100 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (1.1m)
+  ✓   4 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 360x640 1000 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (1.1m)
+  ✓   5 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 844x390 100 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (34.3s)
+  ✓   6 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 844x390 1000 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (35.3s)
+  ✓   7 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 360x640 100 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (56.3s)
+  ✓   8 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 360x640 1000 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (57.3s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 844x390 100 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (40.6s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 844x390 1000 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (40.8s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 360x640 100 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (1.1m)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 360x640 1000 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (1.1m)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 844x390 100 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (33.6s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 844x390 1000 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (34.6s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 360x640 100 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (55.6s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 360x640 1000 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (56.0s)
+
+  16 passed (6.8m)

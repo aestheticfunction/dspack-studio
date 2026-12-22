@@ -1,0 +1,59 @@
+This review's probe at eebbb07: text selection (T), both A2UI versions, 390 x 844, 768 x 1024 and 844 x 390
+===========================================================================================================
+
+T. Text selection: a double click, a triple click and a dragged press at the same point of the field's first line
+----------------------------------------------------------------------------------------------------
+runs: A2UI 0.9.1 390x844; A2UI 0.9.1 768x1024; A2UI 0.9.1 844x390; A2UI 1.0 390x844; A2UI 1.0 768x1024; A2UI 1.0 844x390
+
+edit-summary | c: clear of the bar (control)
+   double : selected 'bravo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   triple : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   drag   : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 0 px   [all runs]
+
+edit-summary | a: wholly above the bar, 9 px clear, its hint under it
+   double : selected 'tango' in the field; focus in the field; panel moved 21 px (21 after the first click; second lands on the same control)   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   double : selected 'kilo' in the field; focus in the field; panel moved 21 px (21 after the first click; second lands on the same control)   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   double : selected ' ' in the field; focus in the field; panel moved 22 px (22 after the first click; second lands on the same control)   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   triple : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 21 px (21 after the first click; second lands on the same control)   [0.9.1 768x1024 x2, 0.9.1 390x844 x2, 1.0 390x844 x2, 1.0 768x1024 x2]
+   triple : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 22 px (22 after the first click; second lands on the same control)   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   drag   : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 21 px   [0.9.1 768x1024 x2, 0.9.1 390x844 x2, 1.0 390x844 x2, 1.0 768x1024 x2]
+   drag   : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 22 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+
+edit-summary | b: 22 px of it above the bar
+   double : selected 'whiskey' in the field; focus in the field; panel moved 64 px (64 after the first click; second lands on the same control)   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   double : selected '' in the field; focus on inspector; panel moved 91 px (91 after the first click; second lands on nothing that acts); page selection ' '   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   double : selected '' in the field; focus on inspector; panel moved 92 px (92 after the first click; second lands on nothing that acts); page selection ' '   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   triple : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 64 px (64 after the first click; second lands on the same control)   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   triple : selected '' in the field; focus on inspector; panel moved 91 px (91 after the first click; second lands on nothing that acts); page selection 'One or two sentences: what the screen is for.\n\n'   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   triple : selected '' in the field; focus on inspector; panel moved 92 px (92 after the first click; second lands on nothing that acts); page selection 'One or two sentences: what the screen is for.\n\n'   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   drag   : selected 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey' in the field; focus in the field; panel moved 64 px   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   drag   : selected 'ravo charlie delta e' in the field; focus in the field; panel moved 91 px   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   drag   : selected 'ravo charlie delta e' in the field; focus in the field; panel moved 92 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+
+new-field-example | c: clear of the bar (control)
+   double : selected 'bravo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   triple : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 0 px (0 after the first click; second lands on the same control)   [all runs]
+   drag   : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 0 px   [all runs]
+
+new-field-example | a: wholly above the bar, 9 px clear, its hint under it
+   double : selected 'echo' in the field; focus in the field; panel moved 21 px (21 after the first click; second lands on the same control)   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   double : selected '' in the field; focus on inspector; panel moved 39 px (39 after the first click; second lands on nothing that acts); page selection ' '   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   double : selected 'echo' in the field; focus in the field; panel moved 22 px (22 after the first click; second lands on the same control)   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   triple : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 21 px (21 after the first click; second lands on the same control)   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   triple : selected '' in the field; focus on inspector; panel moved 39 px (39 after the first click; second lands on nothing that acts); page selection 'Kept in the example, so the canvas has something to show. Ch'   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   triple : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 22 px (22 after the first click; second lands on the same control)   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   drag   : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 21 px   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   drag   : selected '' in the field; focus in the field; panel moved 39 px   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   drag   : selected 'alpha bravo charlie delta echo' in the field; focus in the field; panel moved 22 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+
+new-field-example | b: 22 px of it above the bar
+   double : selected '' in the field; focus on inspector; panel moved 52 px (52 after the first click; second lands on nothing that acts); page selection ' '   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   double : selected '' in the field; focus on inspector; panel moved 70 px (70 after the first click; second lands on nothing that acts); page selection 'per'   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   double : selected '' in the field; focus on inspector; panel moved 53 px (53 after the first click; second lands on nothing that acts); page selection ' '   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   triple : selected '' in the field; focus on inspector; panel moved 52 px (52 after the first click; second lands on nothing that acts); page selection 'Kept in the example, so the canvas has something to show. Ch'   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   triple : selected '' in the field; focus on inspector; panel moved 70 px (70 after the first click; second lands on nothing that acts); page selection 'Kept in the example, so the canvas has something to show. Ch'   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   triple : selected '' in the field; focus on inspector; panel moved 53 px (53 after the first click; second lands on nothing that acts); page selection 'Kept in the example, so the canvas has something to show. Ch'   [0.9.1 844x390 x2, 1.0 844x390 x2]
+   drag   : selected '' in the field; focus in the field; panel moved 52 px   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   drag   : selected '' in the field; focus in the field; panel moved 70 px   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   drag   : selected 'ravo charlie delta e' in the field; focus in the field; panel moved 53 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+

@@ -1,0 +1,33 @@
+tr-pointer-at-head at eebbb07, run alone
+========================================
+
+M1 (the first form of the pointer probe; its 'instant' timing has a protocol call between press and release, so a frame may pass: see MP)
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      new-field-required  held    a: wholly shown, its hint under the bar; pressed at its centre     delivered True; panel moved 56; toggled True; click went to ['new-field-required']
+      new-field-required  instant a: wholly shown, its hint under the bar; pressed at its centre     delivered True; panel moved 23; toggled True; click went to ['new-field-required']
+      new-field-required  held    b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 69; toggled True; click went to ['new-field-required']
+      new-field-required  held    b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 36; toggled True; click went to ['new-field-required']
+      new-field-required  instant b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 69; toggled True; click went to ['new-field-required']
+      new-field-required  instant b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 36; toggled True; click went to ['new-field-required']
+      new-field-cancel    held    b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+      new-field-cancel    held    b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+      new-field-cancel    instant b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+      new-field-cancel    instant b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+  768x1024  A2UI 0.9.1 and 1.0, identical:
+      new-field-required  held    a: wholly shown, its hint under the bar; pressed at its centre     delivered True; panel moved 23; toggled True; click went to ['new-field-required']
+      new-field-required  instant a: wholly shown, its hint under the bar; pressed at its centre     delivered True; panel moved 23; toggled True; click went to ['new-field-required']
+      new-field-required  held    b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 36; toggled True; click went to ['new-field-required']
+      new-field-required  held    b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 36; toggled True; click went to ['new-field-required']
+      new-field-required  instant b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 36; toggled True; click went to ['new-field-required']
+      new-field-required  instant b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 36; toggled True; click went to ['new-field-required']
+      new-field-cancel    held    b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+      new-field-cancel    held    b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+      new-field-cancel    instant b: 14 px of it above the bar; pressed 3 px above the bar           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+      new-field-cancel    instant b: 14 px of it above the bar; pressed 3 px below its top           delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+
+M2 (first form): tapped
+            A2UI 0.9.1 and 1.0, identical:
+      new-field-required  tap     a: wholly shown, its hint under the bar; tapped at its centre      delivered True; panel moved 56; toggled True; click went to ['new-field-required']
+      new-field-required  tap     b: partly under the bar; tapped 3 px above the bar                 delivered True; panel moved 38; toggled True; click went to ['new-field-required']
+      new-field-cancel    tap     b: partly under the bar; tapped 3 px above the bar                 delivered True; panel moved 0; toggled None; click went to ['new-field-cancel']
+

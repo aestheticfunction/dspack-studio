@@ -1,0 +1,65 @@
+== default: base 30 files, 3817616 bytes; head 30 files, 3817616 bytes
+   paths only at base: []; only at head: []
+   byte-identical: 27; equal once per-build values (and a renumbered chunk's numbers) are written the same: 3 ['404.html', 'index.html', 'index.txt']
+   differing beyond that: 0 []
+   phrases (files carrying each, base / head):
+      'check for unfinished restores': 0 / 0 []
+      'What is shown below may be out of date': 0 / 0 []
+      'Reload the page to check again': 0 / 0 []
+      'scrollPaddingBottom': 0 / 0 []
+      'aria-describedby': 2 / 2 ['_next/static/chunks/414.HASH.js', '_next/static/chunks/923.HASH.js']
+      'Finish restoring': 0 / 0 []
+      'Restore a copy': 0 / 0 []
+      'cl-bar': 0 / 0 []
+
+== experimental: base 58 files, 5713922 bytes; head 58 files, 5714461 bytes
+   paths only at base: []; only at head: []
+   byte-identical: 51; equal once per-build values (and a renumbered chunk's numbers) are written the same: 5 ['404.html', '_next/static/chunks/373.HASH.js', '_next/static/chunks/822.HASH.js', 'index.html', 'index.txt']
+   differing beyond that: 2 ['_next/static/chunks/652.HASH.js', '_next/static/chunks/webpack-HASH.js']
+   -- _next/static/chunks/652.HASH.js (652.930c5ca984d997b3.js -> 652.dec414e28c46fcc3.js; 539546 -> 540085 characters; 269367 -> 269623 tokens): 6 runs only at the head (577 characters), 3 only at the base (58 characters)
+      head: [,§=0,§=!1,§=§ ResizeObserver(]
+      head: [§(!§&&§.bottom<=§.§+.5||§.§<§]
+      head: [§(),§&&!§&&(§=!]
+      head: [ §=§=>{0===§.button&&§.isPrimary&&(§=!0)},§=()=>{§&&(§=!]
+      head: [§=§=>{"Shift"!==§.§&&"Control"!==§.§&&"§"!==§.§&&"Meta"!==§.§&&§()};§.addEventListener("pointerdown",§,!0),§.addEventListener("pointerup",§,!0),§.addEventListener("pointercancel",§,!0),§.addEventListener("blur",§),§.addEventListener("keydown",§,!0)]
+      head: [,!0),§.removeEventListener("pointerdown",§,!0),§.removeEventListener("pointerup",§,!0),§.removeEventListener("pointercancel",§,!0),§.removeEventListener("blur",§),§.removeEventListener("keydown",§,!0)]
+      base: [,§=0,§=§ ResizeObserver(]
+      base: [§(!§&&§<§.bottom||§.§<§]
+      base: [§(),§&&(§=!]
+   -- _next/static/chunks/webpack-HASH.js (webpack-7972b94e6cf7a418.js -> webpack-cbe19a92972f90c3.js; 5109 -> 5109 characters; 3050 -> 3050 tokens): 0 runs only at the head (0 characters), 0 only at the base (0 characters): the same tokens, in another order or under a renaming of short identifiers
+   phrases (files carrying each, base / head):
+      'check for unfinished restores': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'What is shown below may be out of date': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Reload the page to check again': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'scrollPaddingBottom': 1 / 1 ['_next/static/chunks/652.HASH.js']
+      'aria-describedby': 6 / 6 ['_next/static/chunks/113.HASH.js', '_next/static/chunks/176.HASH.js', '_next/static/chunks/271.HASH.js', '_next/static/chunks/652.HASH.js']
+      'Finish restoring': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Restore a copy': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'cl-bar': 1 / 1 ['_next/static/chunks/652.HASH.js']
+
+== local: base 58 files, 5812250 bytes; head 58 files, 5812789 bytes
+   paths only at base: []; only at head: []
+   byte-identical: 51; equal once per-build values (and a renumbered chunk's numbers) are written the same: 6 ['404.html', '_next/static/chunks/373.HASH.js', '_next/static/chunks/822.HASH.js', '_next/static/chunks/webpack-HASH.js', 'index.html', 'index.txt']
+   differing beyond that: 1 ['_next/static/chunks/953.HASH.js']
+   -- _next/static/chunks/953.HASH.js (953.891c63758605f3cf.js -> 953.f88786bff4f63336.js; 637534 -> 638073 characters; 316586 -> 316842 tokens): 6 runs only at the head (577 characters), 3 only at the base (58 characters)
+      head: [,§=0,§=!1,§=§ ResizeObserver(]
+      head: [§(!§&&§.bottom<=§.§+.5||§.§<§]
+      head: [§(),§&&!§&&(§=!]
+      head: [ §=§=>{0===§.button&&§.isPrimary&&(§=!0)},§=()=>{§&&(§=!]
+      head: [§=§=>{"Shift"!==§.§&&"Control"!==§.§&&"§"!==§.§&&"Meta"!==§.§&&§()};§.addEventListener("pointerdown",§,!0),§.addEventListener("pointerup",§,!0),§.addEventListener("pointercancel",§,!0),§.addEventListener("blur",§),§.addEventListener("keydown",§,!0)]
+      head: [,!0),§.removeEventListener("pointerdown",§,!0),§.removeEventListener("pointerup",§,!0),§.removeEventListener("pointercancel",§,!0),§.removeEventListener("blur",§),§.removeEventListener("keydown",§,!0)]
+      base: [,§=0,§=§ ResizeObserver(]
+      base: [§(!§&&§<§.bottom||§.§<§]
+      base: [§(),§&&(§=!]
+   phrases (files carrying each, base / head):
+      'check for unfinished restores': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'What is shown below may be out of date': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Reload the page to check again': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'scrollPaddingBottom': 1 / 1 ['_next/static/chunks/953.HASH.js']
+      'aria-describedby': 6 / 6 ['_next/static/chunks/113.HASH.js', '_next/static/chunks/176.HASH.js', '_next/static/chunks/271.HASH.js', '_next/static/chunks/855.HASH.js']
+      'Finish restoring': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'Restore a copy': 1 / 1 ['_next/static/chunks/271.HASH.js']
+      'cl-bar': 1 / 1 ['_next/static/chunks/953.HASH.js']
+
+chunk 113 byte-identical to a520dda's (113.6982a512d7432b8d.js)
+chunk 271 byte-identical to a520dda's (271.aaa96dff21c7bb79.js)

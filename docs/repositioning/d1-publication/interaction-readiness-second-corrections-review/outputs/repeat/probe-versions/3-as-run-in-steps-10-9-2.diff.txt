@@ -1,0 +1,90 @@
+zz-review-tr3.spec.ts as the runs named used it (sha256 024f91f14bcd77528d7431ab6cb22a3a737d3a5b67b8c26a099d187bffe3c45e) against the probe as published (sha256 dd075cff42bda35ca237c2bc695949fe764204f25b0540b71de5ce684d79c846).
+Lines marked - are in the earlier copy only; lines marked + are in the published probe only.
+
+--- as run
++++ as published
+@@ -33,6 +33,7 @@
+  *   T   Text selection in Summary (a text area) and the example value (a text field), each clear of the bar, wholly
+  *       above it with its hint under it, and partly under it: a double click on a word, a triple click, and a press
+  *       dragged along the first line. Read: what is selected, in which control, and where focus is.
++ *   TD  the dragged press alone, read at each stage (while down, at the end of the drag, at the release, afterwards).
+  *   U   The press's bookkeeping. U1 (touch): after a pan of the panel with a finger, is a move that becomes due still
+  *       made? U2: after a press on the panel's own scrollbar? U3: a key pressed while the button is down (TR3-D2).
+  *       U4: a press with the secondary button.
+@@ -907,6 +908,76 @@
+     });
+   }
+ });
++
++/* ------------------------------------------------------------------------- TD: a dragged selection, stage by stage */
++/**
++ * Part T's dragged press read the field only once, four frames after the release, and came straight after a triple
++ * click at the same point. This part isolates the drag: nothing is pressed for 700 ms before it, and the field is read
++ * while the button is down, at the end of the drag, at the release and six frames later.
++ */
++test.describe("second corrections review: TD, a dragged selection stage by stage", () => {
++  for (const size of SHEET) {
++    test(`TD ${size}: a dragged press along the first line of Summary and of the example value, read at each stage`, async ({ page }, info) => {
++      test.skip(!want("TD"));
++      test.setTimeout(900_000);
++      await page.setViewportSize(SIZES[size]!);
++      await converted(page, `R3 drag ${size}`);
++      await newFieldForm(page);
++      for (const id of ["edit-summary", "new-field-example"]) {
++        const f = page.getByTestId(id);
++        await f.scrollIntoViewIfNeeded();
++        await f.fill(id === "edit-summary" ? WORDS : "alpha bravo charlie delta echo");
++      }
++      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
++      const rows: Array<Record<string, unknown>> = [];
++      const plans = [
++        { name: "c: clear of the bar (control)", visible: null as number | null, clear: 90 },
++        { name: "a: wholly above the bar, 9 px clear, its hint under it", visible: null as number | null, clear: 9 },
++        { name: "b: 22 px of it above the bar", visible: 22 as number | null, clear: 0 },
++      ];
++      for (const id of ["edit-summary", "new-field-example"]) {
++        const sel = `[data-testid="${id}"]`;
++        for (const plan of plans)
++          for (let i = 0; i < N; i++) {
++            if ((await page.getByTestId("new-field-name").count()) === 0) { rows.push({ field: id, plan: plan.name, placed: false, why: "the new-field form is closed" }); continue; }
++            // A selection left by the trial before comes back when the field is focused again, and a press on selected
++            // text starts a drag of the text, not a selection. So the selection is collapsed while the field has focus.
++            await page.locator(sel).evaluate((e) => {
++              const f = e as HTMLInputElement;
++              f.focus({ preventScroll: true });
++              f.setSelectionRange(0, 0);
++              f.blur();
++            });
++            await frames(page, 3);
++            const g = await place(page, sel, plan.visible, plan.clear);
++            if (!g) { rows.push({ field: id, plan: plan.name, placed: false, why: "gone" }); continue; }
++            const x = g.left + 56;
++            const y = g.top + 12;
++            const pre = await under(page, sel, x, y);
++            if (!(pre.what === "the same control" && y < g.barTop - 1)) { rows.push({ field: id, plan: plan.name, placed: false, why: `the point is over ${pre.what}` }); continue; }
++            await page.waitForTimeout(700);
++            const stage = (u: Awaited<ReturnType<typeof under>>) => ({ selected: u.selected, caret: u.caret, focused: u.focused, focusOn: u.focusOn, moved: r2(u.scrollTop - g.scrollTop), over: u.what });
++            await page.mouse.move(x, y);
++            await page.mouse.down();
++            await frames(page, 2);
++            const down = stage(await under(page, sel, x, y));
++            for (let k = 1; k <= 6; k++) {
++              await page.mouse.move(x + k * 20, y);
++              await frames(page, 1);
++            }
++            const dragged = stage(await under(page, sel, x + 120, y));
++            await page.mouse.up();
++            const up = stage(await under(page, sel, x + 120, y));
++            await frames(page, 6);
++            const after = stage(await under(page, sel, x + 120, y));
++            rows.push({ field: id, plan: plan.name, placed: true, before: pre.selected, down, dragged, up, after });
++            await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
++          }
++      }
++      note({ p: "TD", size, v: versionOf(info), n: N, rows });
++    });
++  }
++});
+ 
+ /* ------------------------------------------------------------------------------------ U: the press's bookkeeping */
+ 

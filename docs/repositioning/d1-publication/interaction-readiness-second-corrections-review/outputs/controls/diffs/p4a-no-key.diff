@@ -1,0 +1,8 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -195,5 +195,4 @@
+   view.addEventListener("pointercancel", onPressEnd, true);
+   view.addEventListener("blur", onPressEnd);
+-  view.addEventListener("keydown", onKey, true);
+   const changes = new MutationObserver(soon);
+   changes.observe(panel, { childList: true, subtree: true });

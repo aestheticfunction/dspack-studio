@@ -1,0 +1,85 @@
+pointer-at-head at eebbb07, run alone
+=====================================
+
+INV: the Design tab with the new-field form open: 51 controls; with guidance (aria-describedby) shown in the panel: 6
+      edit-summary                 textarea  textarea  guidance below it: True  "One or two sentences: what the screen is for."
+      new-field-name               input     text      guidance below it: True  "For example “Customer name”. An agent supplies it "
+      new-field-kind               select    select-one guidance below it: True  "Words an agent supplies: a name, a title, a status"
+      new-field-required           input     checkbox  guidance below it: True  "Every use of the composition must give it a value."
+      new-field-example            input     text      guidance below it: True  "Kept in the example, so the canvas has something t"
+      state-title-input            input     text      guidance below it: True  "How designers see this state, up to 60 characters."
+
+MP: a control pressed with the mouse. held = button down, three frames and 80 ms, button up; quick = down, up at once. 'delivered' = a click event reached the control.
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      new-field-required  held  c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; toggled 5; panel moved [0]; click went to {'new-field-required': 5}
+      new-field-required  quick c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; toggled 5; panel moved [0]; click went to {'new-field-required': 5}
+      new-field-required  held  a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 5 of 5; toggled 5; panel moved [23, 56]; click went to {'new-field-required': 5}
+      new-field-required  quick a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 5 of 5; toggled 5; panel moved [23, 56]; click went to {'new-field-required': 5}
+      new-field-required  held  b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; toggled 5; panel moved [36, 69]; click went to {'new-field-required': 5}
+      new-field-required  quick b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; toggled 5; panel moved [36, 69]; click went to {'new-field-required': 5}
+      new-field-required  held  b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; toggled 5; panel moved [36, 69]; click went to {'new-field-required': 5}
+      new-field-required  quick b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; toggled 5; panel moved [36, 69]; click went to {'new-field-required': 5}
+      new-field-cancel    held  c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; panel moved [-11]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; panel moved [-11]; click went to {'new-field-cancel': 5}
+      new-field-cancel    held  a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 0 of 0; panel moved []; click went to {}  (no guidance: not a case)
+      new-field-cancel    quick a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 0 of 0; panel moved []; click went to {}  (no guidance: not a case)
+      new-field-cancel    held  b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    held  b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+  768x1024  A2UI 0.9.1 and 1.0, identical:
+      new-field-required  held  c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; toggled 5; panel moved [0]; click went to {'new-field-required': 5}
+      new-field-required  quick c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; toggled 5; panel moved [0]; click went to {'new-field-required': 5}
+      new-field-required  held  a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 5 of 5; toggled 5; panel moved [23]; click went to {'new-field-required': 5}
+      new-field-required  quick a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 5 of 5; toggled 5; panel moved [23]; click went to {'new-field-required': 5}
+      new-field-required  held  b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; toggled 5; panel moved [36]; click went to {'new-field-required': 5}
+      new-field-required  quick b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; toggled 5; panel moved [36]; click went to {'new-field-required': 5}
+      new-field-required  held  b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; toggled 5; panel moved [36]; click went to {'new-field-required': 5}
+      new-field-required  quick b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; toggled 5; panel moved [36]; click went to {'new-field-required': 5}
+      new-field-cancel    held  c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    held  a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 0 of 0; panel moved []; click went to {}  (no guidance: not a case)
+      new-field-cancel    quick a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 0 of 0; panel moved []; click went to {}  (no guidance: not a case)
+      new-field-cancel    held  b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    held  b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+  844x390   A2UI 0.9.1 and 1.0, identical:
+      new-field-required  held  c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; toggled 5; panel moved [0]; click went to {'new-field-required': 5}
+      new-field-required  quick c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; toggled 5; panel moved [0]; click went to {'new-field-required': 5}
+      new-field-required  held  a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 5 of 5; toggled 5; panel moved [22]; click went to {'new-field-required': 5}
+      new-field-required  quick a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 5 of 5; toggled 5; panel moved [22]; click went to {'new-field-required': 5}
+      new-field-required  held  b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; toggled 5; panel moved [35]; click went to {'new-field-required': 5}
+      new-field-required  quick b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; toggled 5; panel moved [35]; click went to {'new-field-required': 5}
+      new-field-required  held  b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; toggled 5; panel moved [35]; click went to {'new-field-required': 5}
+      new-field-required  quick b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; toggled 5; panel moved [35]; click went to {'new-field-required': 5}
+      new-field-cancel    held  c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; panel moved [-434]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; panel moved [-434]; click went to {'new-field-cancel': 5}
+      new-field-cancel    held  a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 0 of 0; panel moved []; click went to {}  (no guidance: not a case)
+      new-field-cancel    quick a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 0 of 0; panel moved []; click went to {}  (no guidance: not a case)
+      new-field-cancel    held  b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; panel moved [-314]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; panel moved [-314]; click went to {'new-field-cancel': 5}
+      new-field-cancel    held  b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; panel moved [-314]; click went to {'new-field-cancel': 5}
+      new-field-cancel    quick b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; panel moved [-314]; click went to {'new-field-cancel': 5}
+
+MT: the same cases tapped (touch)
+  390x844   A2UI 0.9.1 and 1.0, identical:
+      new-field-required  tap   c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; toggled 5; panel moved [0]; click went to {'new-field-required': 5}
+      new-field-required  tap   a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 5 of 5; toggled 5; panel moved [23, 56]; click went to {'new-field-required': 5}
+      new-field-required  tap   b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; toggled 5; panel moved [36, 69]; click went to {'new-field-required': 5}
+      new-field-required  tap   b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; toggled 5; panel moved [36, 69]; click went to {'new-field-required': 5}
+      new-field-cancel    tap   c: wholly shown, well clear of the bar; pressed at its centre (control)        delivered 5 of 5; panel moved [-11]; click went to {'new-field-cancel': 5}
+      new-field-cancel    tap   a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre delivered 0 of 0; panel moved []; click went to {}  (no guidance: not a case)
+      new-field-cancel    tap   b: 14 px of it above the bar; pressed 3 px above the bar                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+      new-field-cancel    tap   b: 14 px of it above the bar; pressed 3 px below its top                       delivered 5 of 5; panel moved [0]; click went to {'new-field-cancel': 5}
+
+MC: a wide layout with withdraw-confirm open: a control 14 px above the confirmation at the foot, pressed 3 px above it, held (clicks recorded and swallowed)
+  1024x768  A2UI 0.9.1 and 1.0, identical:
+      summary Technical details                    delivered 0 of 0; panel moved []; click went to {}  (not placed: -594.37 px above the confirmation, confirmation at the foot false, hit false)
+      summary How a version reaches agents         delivered 0 of 0; panel moved []; click went to {}  (not placed: -1044.37 px above the confirmation, confirmation at the foot false, hit false)
+      summary Technical details                    delivered 0 of 0; panel moved []; click went to {}  (not placed: -1103.37 px above the confirmation, confirmation at the foot false, hit false)
+  1440x900  A2UI 0.9.1 and 1.0, identical:
+      summary Technical details                    delivered 0 of 0; panel moved []; click went to {}  (not placed: -594.37 px above the confirmation, confirmation at the foot false, hit false)
+      summary How a version reaches agents         delivered 0 of 0; panel moved []; click went to {}  (not placed: -1044.37 px above the confirmation, confirmation at the foot false, hit false)
+      summary Technical details                    delivered 0 of 0; panel moved []; click went to {}  (not placed: -1103.37 px above the confirmation, confirmation at the foot false, hit false)
+

@@ -1,0 +1,30 @@
+This review's probe at eebbb07: repeated use (part R): a first press as placed, then four more aimed again at the control, both A2UI versions, three sizes
+==========================================================================================================================================================
+
+R. Ordinary repeated use: the first press as placed, then four more aimed at the control's centre where it now stands
+----------------------------------------------------------------------------------------------------
+runs: A2UI 0.9.1 390x844; A2UI 0.9.1 768x1024; A2UI 0.9.1 844x390; A2UI 1.0 390x844; A2UI 1.0 768x1024; A2UI 1.0 844x390
+
+new-field-required | a: wholly above the bar, 9 px clear, its guidance under it
+   press 1: delivered, panel then moved 23 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 768x1024 x2, 0.9.1 844x390 x2, 1.0 768x1024 x2, 1.0 844x390 x2]
+   press 1: delivered, panel then moved 56 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 390x844 x1, 1.0 390x844 x1]
+   press 1: delivered, panel then moved 24 px; press 2: delivered, panel then moved 33 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 390x844 x1, 1.0 390x844 x1]
+
+new-field-required | b: 14 px, 3 px above
+   press 1: delivered, panel then moved 36 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 768x1024 x2, 0.9.1 844x390 x2, 1.0 768x1024 x2, 1.0 844x390 x2]
+   press 1: delivered, panel then moved 69 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 390x844 x1, 1.0 390x844 x1]
+   press 1: delivered, panel then moved 37 px; press 2: delivered, panel then moved 33 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 390x844 x1, 1.0 390x844 x1]
+
+state-later | b: 14 px, 3 px above
+   press 1: delivered, panel then moved 38 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 768x1024 x2, 0.9.1 390x844 x2, 1.0 390x844 x2, 1.0 768x1024 x2]
+   press 1: delivered, panel then moved 39 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+
+state-row-second | b: 14 px, 3 px above
+   press 1: delivered, panel then moved 48 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   press 1: delivered, panel then moved 66 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   press 1: delivered, panel then moved 47 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+
+action-leads-submit-second | b: 14 px, 3 px above
+   press 1: delivered, panel then moved 12 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 768x1024 x2, 0.9.1 390x844 x2, 1.0 390x844 x2, 1.0 768x1024 x2]
+   press 1: delivered, panel then moved 13 px; press 2: delivered, panel then moved 0 px; press 3: delivered, panel then moved 0 px; press 4: delivered, panel then moved 0 px; press 5: delivered, panel then moved 0 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+

@@ -1,0 +1,24 @@
+This review's probe at eebbb07: repeated presses (part D) on Later alone, after the probe's correction, both A2UI versions, three sizes
+=======================================================================================================================================
+
+D. Real repeated presses with the mouse: the same point pressed twice; what the second press did
+----------------------------------------------------------------------------------------------------
+runs: A2UI 0.9.1 390x844 (n=1); A2UI 0.9.1 768x1024 (n=1); A2UI 0.9.1 844x390 (n=1); A2UI 1.0 390x844 (n=1); A2UI 1.0 768x1024 (n=1); A2UI 1.0 844x390 (n=1)
+
+
+state-later | b: 14 px, 3 px above
+     100 ms: second LOST: lands on nothing that acts   [6 of 6 runs: all]
+     400 ms: second LOST: lands on nothing that acts   [6 of 6 runs: all]
+    1000 ms: second LOST: lands on nothing that acts   [6 of 6 runs: all]
+
+state-later | b: 14 px, 3 px below its top
+     100 ms: second delivered to the same control   [6 of 6 runs: all]
+     400 ms: second delivered to the same control   [6 of 6 runs: all]
+    1000 ms: second delivered to the same control   [6 of 6 runs: all]
+
+first clicks delivered to the pressed control: 36 of 36 placed trials
+trials at whose end a state or a data field was removed: 0 of 36
+trials after which the probe had to bring a state or a data field back with Undo: 0 of 36
+      18  second LOST
+      18  second delivered to the same control
+

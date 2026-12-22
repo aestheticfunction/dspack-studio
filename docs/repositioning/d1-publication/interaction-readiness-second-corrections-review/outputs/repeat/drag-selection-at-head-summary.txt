@@ -1,0 +1,37 @@
+This review's probe, part TD (a dragged selection read stage by stage, twice a case), at eebbb07, both A2UI versions
+====================================================================================================================
+
+TD. A dragged press along a field's first line (120 px), read at each stage
+----------------------------------------------------------------------------------------------------
+runs: A2UI 0.9.1 390x844; A2UI 0.9.1 768x1024; A2UI 0.9.1 844x390; A2UI 1.0 390x844; A2UI 1.0 768x1024; A2UI 1.0 844x390
+
+edit-summary | c: clear of the bar (control)
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 0 px   [all runs]
+
+edit-summary | a: wholly above the bar, 9 px clear, its hint under it
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 21 px   [0.9.1 768x1024 x2, 0.9.1 390x844 x1, 1.0 390x844 x2, 1.0 768x1024 x2]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 21 px | six frames later: 'ravo charlie delta e', panel moved 21 px   [0.9.1 390x844 x1]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 22 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+
+edit-summary | b: 22 px of it above the bar
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 64 px   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 91 px   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 92 px | six frames later: 'ravo charlie delta e', panel moved 92 px   [0.9.1 844x390 x1]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 92 px   [0.9.1 844x390 x1, 1.0 844x390 x2]
+
+new-field-example | c: clear of the bar (control)
+   while down: '', panel moved 0 px | end of the drag: '', panel moved 0 px | at the release: '', panel moved 0 px | six frames later: '', panel moved 0 px   [0.9.1 768x1024 x2, 0.9.1 390x844 x2, 1.0 390x844 x2, 1.0 768x1024 x2]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 0 px   [0.9.1 844x390 x2, 1.0 844x390 x2]
+
+new-field-example | a: wholly above the bar, 9 px clear, its hint under it
+   while down: '', panel moved 0 px | end of the drag: '', panel moved 0 px | at the release: '', panel moved 21 px | six frames later: '', panel moved 21 px   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   while down: '', panel moved 0 px | end of the drag: '', panel moved 0 px | at the release: '', panel moved 39 px | six frames later: '', panel moved 39 px   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 22 px   [0.9.1 844x390 x1, 1.0 844x390 x2]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 22 px | six frames later: 'ravo charlie delta e', panel moved 22 px   [0.9.1 844x390 x1]
+
+new-field-example | b: 22 px of it above the bar
+   while down: '', panel moved 0 px | end of the drag: '', panel moved 0 px | at the release: '', panel moved 52 px | six frames later: '', panel moved 52 px   [0.9.1 768x1024 x2, 1.0 768x1024 x2]
+   while down: '', panel moved 0 px | end of the drag: '', panel moved 0 px | at the release: '', panel moved 70 px | six frames later: '', panel moved 70 px   [0.9.1 390x844 x2, 1.0 390x844 x2]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 53 px | six frames later: 'ravo charlie delta e', panel moved 53 px   [0.9.1 844x390 x1]
+   while down: '', panel moved 0 px | end of the drag: 'ravo charlie delta e', panel moved 0 px | at the release: 'ravo charlie delta e', panel moved 0 px | six frames later: 'ravo charlie delta e', panel moved 53 px   [0.9.1 844x390 x1, 1.0 844x390 x2]
+
