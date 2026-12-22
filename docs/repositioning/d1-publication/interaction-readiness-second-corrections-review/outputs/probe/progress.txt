@@ -1,0 +1,9 @@
+worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; probe sha256 1568d2c96af478908789c9a56659ae3c7b65f084fc8fb1f1e98132bb85db5d42
+== probe-as-published-at-head: 07:33:52 UTC
+   exit 0;  12 skipped; 62 passed (11.5m);
+== probe-pairs-at-head: 07:45:25 UTC
+   STOPPED at the session's background time limit after 2 of its 8 tests (both passed); kept in interrupted/; run again below
+worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; probe sha256 1568d2c96af478908789c9a56659ae3c7b65f084fc8fb1f1e98132bb85db5d42
+== probe-pairs-at-head: 08:05:58 UTC
+   exit 0;  66 skipped; 8 passed (46.9m);
+done 08:52:55 UTC

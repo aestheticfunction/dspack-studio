@@ -1,0 +1,10 @@
+worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr.spec.ts sha256 87bcc3d8ba3e5171169dddde7fdcdcb40fb484ee9418f5a2d781306eb53b6530; zz-review-tr-short.spec.ts sha256 213947c29f3795f15976acfea5999981516775e3a77cc1e8677a0bac8a1f28d0; steps 1,2
+== tr-probe-at-head: 08:52:55 UTC
+   exit 0;  20 skipped; 30 passed (10.9m);
+== short-at-head: 09:03:51 UTC
+   exit 0;  6 passed (30.6s);
+done 09:04:23 UTC
+worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr.spec.ts sha256 87bcc3d8ba3e5171169dddde7fdcdcb40fb484ee9418f5a2d781306eb53b6530; zz-review-tr-short.spec.ts sha256 213947c29f3795f15976acfea5999981516775e3a77cc1e8677a0bac8a1f28d0; steps 3
+== tr-pairs-at-head: 09:04:23 UTC
+   exit 0;  18 skipped; 7 passed (44.6m);
+done 09:48:59 UTC

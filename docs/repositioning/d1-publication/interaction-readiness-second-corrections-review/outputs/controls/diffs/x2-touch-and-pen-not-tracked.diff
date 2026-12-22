@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -181,5 +181,5 @@
+    */
+   const onPress = (event: PointerEvent) => {
+-    if (event.button === 0 && event.isPrimary) pressing = true;
++    if (event.button === 0 && event.isPrimary && event.pointerType === "mouse") pressing = true;
+   };
+   const onPressEnd = () => {

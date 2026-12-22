@@ -1,0 +1,378 @@
+
+Remove… for the state third
+---------------------------
+  mouse, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  35, opened  33, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  35, opened  33, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  38, opened  36, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 844x390:
+      main     places  40, opened  40, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  40, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  48, opened  46, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  74, opened  72, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 640x360:
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 800x360:
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 667x375:
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 844x390:
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 880x450:
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 360x640:
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 390x844:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 768x1024:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 844x390:
+      main     places  40, opened  40, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+
+Remove… for the state second
+----------------------------
+  mouse, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  35, opened  33, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  35, opened  33, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  38, opened  36, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 844x390:
+      main     places  40, opened  40, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  40, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  48, opened  46, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  74, opened  72, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 640x360:
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 800x360:
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 667x375:
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 844x390:
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 880x450:
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 360x640:
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 390x844:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 768x1024:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 844x390:
+      main     places  40, opened  40, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+
+Remove… for the state data-collection
+-------------------------------------
+  mouse, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED  14: Remove standing 13 to 91 px clear above the bar; shared area 12 to 12 px wide, 1 to 43 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 172 to 250 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      143e516  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  35, opened  33, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED  14: Remove standing 13 to 91 px clear above the bar; shared area 12 to 12 px wide, 1 to 43 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 172 to 250 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      143e516  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  35, opened  33, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED  12: Remove standing 25 to 91 px clear above the bar; shared area 12 to 12 px wide, 6 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 179 to 245 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      143e516  places  38, opened  38, SHARED  14: Remove standing 61 to 139 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  38, opened  36, SHARED  14: Remove standing 61 to 139 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  38, opened  38, SHARED  14: Remove standing 61 to 139 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 844x390:
+      main     places  40, opened  40, SHARED  12: Remove standing 25 to 91 px clear above the bar; shared area 12 to 12 px wide, 1 to 43 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 184 to 250 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      143e516  places  40, opened  40, SHARED  14: Remove standing 67 to 145 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  40, opened  38, SHARED  14: Remove standing 67 to 145 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  40, opened  40, SHARED  14: Remove standing 67 to 145 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   7: Remove standing 55 to 91 px clear above the bar; shared area 12 to 12 px wide, 6 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 209 to 245 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      143e516  places  48, opened  48, SHARED  14: Remove standing 91 to 169 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  48, opened  46, SHARED  14: Remove standing 91 to 169 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  48, opened  48, SHARED  14: Remove standing 91 to 169 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 375x548:
+      main     places 117, opened 117, SHARED   9: Remove standing 91 to 115 px clear above the bar; shared area 12 to 12 px wide, 2 to 26 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 246 to 270 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      143e516  places 117, opened 117, SHARED  21: Remove standing 130 to 190 px clear above the bar; shared area 12 to 12 px wide, 2 to 44 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 210 to 270 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 117, opened 115, SHARED  21: Remove standing 130 to 190 px clear above the bar; shared area 12 to 12 px wide, 2 to 44 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 210 to 270 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 117, opened 117, SHARED  21: Remove standing 130 to 190 px clear above the bar; shared area 12 to 12 px wide, 2 to 44 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 210 to 270 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places  74, opened  74, SHARED   4: Remove standing 169 to 187 px clear above the bar; shared area 12 to 12 px wide, 4 to 22 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 250 to 268 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places  74, opened  72, SHARED   4: Remove standing 169 to 187 px clear above the bar; shared area 12 to 12 px wide, 4 to 22 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 250 to 268 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places  74, opened  74, SHARED   4: Remove standing 169 to 187 px clear above the bar; shared area 12 to 12 px wide, 4 to 22 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 250 to 268 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 390x664:
+      main     places 149, opened 149, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 149, opened 149, SHARED   5: Remove standing 178 to 190 px clear above the bar; shared area 12 to 12 px wide, 3 to 15 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 257 to 269 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 149, opened 147, SHARED   5: Remove standing 178 to 190 px clear above the bar; shared area 12 to 12 px wide, 3 to 15 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 257 to 269 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 149, opened 149, SHARED   5: Remove standing 178 to 190 px clear above the bar; shared area 12 to 12 px wide, 3 to 15 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 257 to 269 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 375x667:
+      main     places 149, opened 149, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 149, opened 149, SHARED   5: Remove standing 178 to 190 px clear above the bar; shared area 12 to 12 px wide, 2 to 14 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 258 to 270 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 149, opened 147, SHARED   5: Remove standing 178 to 190 px clear above the bar; shared area 12 to 12 px wide, 2 to 14 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 258 to 270 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 149, opened 149, SHARED   5: Remove standing 178 to 190 px clear above the bar; shared area 12 to 12 px wide, 2 to 14 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 258 to 270 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 412x732:
+      main     places 167, opened 167, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 167, opened 167, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 167, opened 165, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 167, opened 167, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 360x740:
+      main     places 169, opened 169, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 169, opened 169, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 169, opened 167, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 169, opened 169, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 360x800:
+      main     places 186, opened 186, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 186, opened 186, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 186, opened 184, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 186, opened 186, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 414x896:
+      main     places 194, opened 194, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 194, opened 194, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 194, opened 192, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 194, opened 194, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 0.9.1, 820x1180:
+      main     places 194, opened 194, SHARED   0   [scroll padding auto; focus then on Keep it]
+      143e516  places 194, opened 194, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      a520dda  places 194, opened 192, SHARED   0   [scroll padding 77px; focus then on Keep it]
+      eebbb07  places 194, opened 194, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 640x360:
+      eebbb07  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 800x360:
+      eebbb07  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 667x375:
+      eebbb07  places  38, opened  38, SHARED  14: Remove standing 61 to 139 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 844x390:
+      eebbb07  places  40, opened  40, SHARED  14: Remove standing 67 to 145 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 880x450:
+      eebbb07  places  48, opened  48, SHARED  14: Remove standing 91 to 169 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 360x640:
+      eebbb07  places  74, opened  74, SHARED   4: Remove standing 169 to 187 px clear above the bar; shared area 12 to 12 px wide, 4 to 22 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 250 to 268 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 390x844:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  mouse, A2UI 1.0, 768x1024:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED  14: Remove standing 13 to 91 px clear above the bar; shared area 12 to 12 px wide, 1 to 43 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 172 to 250 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED  14: Remove standing 13 to 91 px clear above the bar; shared area 12 to 12 px wide, 1 to 43 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 172 to 250 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  35, opened  35, SHARED  14: Remove standing 55 to 133 px clear above the bar; shared area 12 to 12 px wide, 5 to 41 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 168 to 246 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED  12: Remove standing 25 to 91 px clear above the bar; shared area 12 to 12 px wide, 6 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 179 to 245 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  38, opened  38, SHARED  14: Remove standing 61 to 139 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 844x390:
+      main     places  40, opened  40, SHARED  12: Remove standing 25 to 91 px clear above the bar; shared area 12 to 12 px wide, 1 to 43 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 184 to 250 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  40, opened  40, SHARED  14: Remove standing 67 to 145 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   7: Remove standing 55 to 91 px clear above the bar; shared area 12 to 12 px wide, 6 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 209 to 245 px; the button reads ['Remove it and update 3 declarations']   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  48, opened  48, SHARED  14: Remove standing 91 to 169 px clear above the bar; shared area 12 to 12 px wide, 4 to 42 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 169 to 247 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places  74, opened  74, SHARED   4: Remove standing 169 to 187 px clear above the bar; shared area 12 to 12 px wide, 4 to 22 px high, of a pressed box 80.7 x 44.0 px; the panel had moved 250 to 268 px; the button reads ['Remove it and update 3 declarations']   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+  taps, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on Keep it]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on Keep it]
+
+Remove for the data field Caption
+---------------------------------
+  mouse, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places  35, opened  33, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places  35, opened  33, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places  38, opened  36, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 0.9.1, 844x390:
+      main     places  40, opened  40, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places  40, opened  38, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places  48, opened  46, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places  74, opened  72, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      143e516  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      a520dda  places 100, opened  98, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 640x360:
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 800x360:
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 667x375:
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 844x390:
+      eebbb07  places  40, opened  40, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 880x450:
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 360x640:
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 390x844:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  mouse, A2UI 1.0, 768x1024:
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 640x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 800x360:
+      main     places  35, opened  35, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places  35, opened  35, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 667x375:
+      main     places  38, opened  38, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places  38, opened  38, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 844x390:
+      main     places  40, opened  39, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places  40, opened  39, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 880x450:
+      main     places  48, opened  48, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places  48, opened  48, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 360x640:
+      main     places  74, opened  74, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places  74, opened  74, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 390x844:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+  taps, A2UI 0.9.1, 768x1024:
+      main     places 100, opened 100, SHARED   0   [scroll padding auto; focus then on data-field-caption-keep]
+      eebbb07  places 100, opened 100, SHARED   0   [scroll padding 77px; focus then on data-field-caption-keep]
+
+Totals of shared places, by build (the state other declarations depend on; every size read):
+  main     mouse A2UI 0.9.1: 68; taps A2UI 0.9.1: 59
+  143e516  mouse A2UI 0.9.1: 105
+  a520dda  mouse A2UI 0.9.1: 105
+  eebbb07  mouse A2UI 0.9.1: 105; mouse A2UI 1.0: 74; taps A2UI 0.9.1: 74

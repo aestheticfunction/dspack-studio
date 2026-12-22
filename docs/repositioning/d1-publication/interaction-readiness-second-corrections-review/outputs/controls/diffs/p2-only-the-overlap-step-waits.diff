@@ -1,0 +1,57 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -104,7 +104,7 @@
+    * the foot scrolled clear, with its guidance, the same way.
+    */
+-  const reveal = () => {
++  const reveal = (held = false): boolean => {
+     const el = panel.ownerDocument.activeElement;
+-    if (!bar || !el || el !== watched || !panel.contains(el)) return;
++    if (!bar || !el || el !== watched || !panel.contains(el)) return true;
+     const edge = bar.getBoundingClientRect();
+     const barTop = edge.top;
+@@ -120,8 +120,9 @@
+         if (by > 0) panel.scrollTop -= by;
+       }
+-      return;
++      return true;
+     }
+     const box = el.getBoundingClientRect();
+     const overlaps = barTop < box.bottom - 0.5 && edge.bottom > box.top + 0.5;
++    if (held && overlaps) return false;
+     if (overlaps && travel > 0) {
+       // They overlap, and the bar stands in the panel's flow above the foot. A control in the flow cannot overlap a bar in
+@@ -130,10 +131,10 @@
+       const by = Math.min(Math.ceil(box.bottom - barTop + GAP), travel);
+       if (by > 0) panel.scrollTop -= by;
+-      return;
++      return true;
+     }
+     // The bar stands wholly above the control (the panel is scrolled past where it stands): nothing below the control is
+     // under it. A control that ends inside the bar by no more than the overlap's half pixel is not one of these (TR4-D1).
+-    if (!overlaps && edge.bottom <= box.top + 0.5) return;
+-    if (box.top < top) return;
++    if (!overlaps && edge.bottom <= box.top + 0.5) return true;
++    if (box.top < top) return true;
+     // What is to end above the bar: the guidance below the control; and, if the control overlaps the bar at the foot (the
+     // scroll padding did not clear it: the browser scrolled a text area's caret into view, not its box), the control.
+@@ -143,7 +144,8 @@
+       .map((r) => r.bottom);
+     if (overlaps) ends.push(box.bottom);
+-    if (!ends.length) return;
++    if (!ends.length) return true;
+     const by = Math.min(Math.ceil(Math.max(...ends) - (barTop - GAP)), Math.floor(box.top - top));
+     if (by > 0) panel.scrollTop += by;
++    return true;
+   };
+ 
+@@ -152,8 +154,5 @@
+     measure();
+     // TR3-D1: not while a press is under way; the reveal stays due, and is made on the frame after the press ends.
+-    if (revealDue && !pressing) {
+-      revealDue = false;
+-      reveal();
+-    }
++    if (revealDue && reveal(pressing)) revealDue = false;
+   };
+   const soon = () => {

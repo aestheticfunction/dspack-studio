@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+  ✓   1 [composer-experimental] › e2e/zz-review-tr-label.spec.ts:151:5 › corrections review, pointer: labels and text fields › ML 390x844: the checkbox's label pressed with the mouse, held (7.1s)
+  ✓   2 [composer-experimental] › e2e/zz-review-tr-label.spec.ts:194:5 › corrections review, pointer: labels and text fields › MF 390x844: a text field with a hint under the bar pressed with the mouse, held, then a character typed (5.2s)
+  ✓   3 [composer-experimental] › e2e/zz-review-tr-label.spec.ts:222:5 › corrections review, pointer: labels and text fields › MS 390x844: the select pressed with the mouse, held: is its list open afterwards? (13.2s)
+  ✓   4 [composer-experimental] › e2e/zz-review-tr-label.spec.ts:151:5 › corrections review, pointer: labels and text fields › ML 768x1024: the checkbox's label pressed with the mouse, held (7.3s)
+  ✓   5 [composer-experimental] › e2e/zz-review-tr-label.spec.ts:194:5 › corrections review, pointer: labels and text fields › MF 768x1024: a text field with a hint under the bar pressed with the mouse, held, then a character typed (5.2s)
+  ✓   6 [composer-experimental] › e2e/zz-review-tr-label.spec.ts:222:5 › corrections review, pointer: labels and text fields › MS 768x1024: the select pressed with the mouse, held: is its list open afterwards? (13.2s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-label.spec.ts:151:5 › corrections review, pointer: labels and text fields › ML 390x844: the checkbox's label pressed with the mouse, held (7.5s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-label.spec.ts:194:5 › corrections review, pointer: labels and text fields › MF 390x844: a text field with a hint under the bar pressed with the mouse, held, then a character typed (5.7s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-label.spec.ts:222:5 › corrections review, pointer: labels and text fields › MS 390x844: the select pressed with the mouse, held: is its list open afterwards? (13.4s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-label.spec.ts:151:5 › corrections review, pointer: labels and text fields › ML 768x1024: the checkbox's label pressed with the mouse, held (7.2s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-label.spec.ts:194:5 › corrections review, pointer: labels and text fields › MF 768x1024: a text field with a hint under the bar pressed with the mouse, held, then a character typed (5.4s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-review-tr-label.spec.ts:222:5 › corrections review, pointer: labels and text fields › MS 768x1024: the select pressed with the mouse, held: is its list open afterwards? (13.5s)
+
+  12 passed (1.8m)

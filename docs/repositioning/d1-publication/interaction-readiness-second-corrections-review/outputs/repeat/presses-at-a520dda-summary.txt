@@ -1,0 +1,306 @@
+This review's probe at a520dda's artifact, A2UI 0.9.1, 390 x 844: repeated presses (D) and taps (DT) on nine controls, the band (W) and a select (K)
+====================================================================================================================================================
+
+K. A select partly under the bar, pressed once with the mouse: who moves the panel, and when
+----------------------------------------------------------------------------------------------------
+A2UI 0.9.1 390x844 new-field-kind, 14 px above the bar:
+     while the button is down: panel moved 60 px; writes of scrollTop by script: [22]; events: pointerdown, mousedown, focusin, scroll to 932, script writes scrollTop, scroll to 954
+     after the release: moved 60 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 30.05 px above the bar, focused True
+A2UI 0.9.1 390x844 new-field-kind, 30 px above the bar:
+     while the button is down: panel moved 44 px; writes of scrollTop by script: [22]; events: pointerdown, mousedown, focusin, scroll to 932, script writes scrollTop, scroll to 954
+     after the release: moved 44 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 30.05 px above the bar, focused True
+A2UI 0.9.1 390x844 state-purpose, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 2100
+     after the release: moved 38 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.17 px above the bar, focused True
+A2UI 0.9.1 390x844 state-purpose, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 2100
+     after the release: moved 22 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.17 px above the bar, focused True
+
+W. The band: a control partly under the bar pressed N px above the bar's top (click swallowed); what the pointer is over once the panel has moved
+----------------------------------------------------------------------------------------------------
+
+A2UI 0.9.1, 390x844
+  state-row-second (71.38 px high, 30 px of it above the bar): moved while down 50 px at most; after the release 50 to 50 px
+       pressed 1 to 5 px above the bar -> another control (state-row-data-collection)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-rename-input (44 px high, 30 px of it above the bar): moved while down 22 px at most; after the release 22 to 22 px
+       pressed 1 to 3 px above the bar -> another control, disabled (state-rename-apply)
+       pressed 4 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-description-input (72 px high, 30 px of it above the bar): moved while down 50 px at most; after the release 50 to 50 px
+       pressed 1 to 5 px above the bar -> another control, disabled (state-description-apply)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-cancel (44 px high, 30 px of it above the bar): moved while down 23 px at most; after the release 23 to 23 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-later (44 px high, 30 px of it above the bar): moved while down 22 px at most; after the release 22 to 22 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-required (18 px high, 14 px of it above the bar): moved while down 36 px at most; after the release 36 to 36 px
+       pressed 1 to 5 px above the bar -> another control's label (new-field-example)
+       pressed 6 to 12 px above the bar -> nothing that acts
+  action-leads-submit-second (18 px high, 14 px of it above the bar): moved while down 12 px at most; after the release 12 to 12 px
+       pressed 1 to 8 px above the bar -> the same control's label (action-leads-submit-second)
+       pressed 9 to 12 px above the bar -> the same control
+
+D. Real repeated presses with the mouse: the same point pressed twice; what the second press did
+----------------------------------------------------------------------------------------------------
+runs: A2UI 0.9.1 390x844 (n=1)
+
+
+new-field-required | c: wholly shown, well clear of the bar
+     100 ms: second delivered to the same control   [1 of 1 runs: all]
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+new-field-required | a: wholly above the bar, 9 px clear, its guidance under it
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+new-field-required | b: 14 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+new-field-required | b: 14 px, 3 px below its top
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+new-field-cancel | c: wholly shown, well clear of the bar
+     100 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+     400 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+    1000 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+
+new-field-cancel | b: 14 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+new-field-cancel | b: 14 px, 3 px below its top
+     100 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+     400 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+    1000 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+
+state-row-second | c: wholly shown, well clear of the bar
+     100 ms: second delivered to the same control   [1 of 1 runs: all]
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+state-row-second | b: 14 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+state-row-second | b: 36 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+state-row-second | b: 36 px, 18 px above
+     100 ms: second delivered to the same control   [1 of 1 runs: all]
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+inspect-input-nameInput | c: wholly shown, well clear of the bar
+     100 ms: the first click opened the element's own inspector (the panel is replaced); second: content-placeholder   [1 of 1 runs: all]
+     400 ms: the first click opened the element's own inspector (the panel is replaced); second: content-placeholder   [1 of 1 runs: all]
+    1000 ms: the first click opened the element's own inspector (the panel is replaced); second: content-placeholder   [1 of 1 runs: all]
+
+inspect-input-nameInput | b: 14 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+state-later | b: 14 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+state-later | b: 14 px, 3 px below its top
+     100 ms: second on the same control but delivered to []   [1 of 1 runs: all]
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+state-remove | c: wholly shown, well clear of the bar
+     100 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+     400 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+
+state-remove | n: wholly above the bar, 9 px clear
+     100 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+     400 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+
+state-remove | b: 14 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+state-remove | b: 14 px, 3 px below its top
+     100 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+     400 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+
+data-field-caption-remove | c: wholly shown, well clear of the bar
+     100 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind; still open: data-field-caption-confirm   [1 of 1 runs: all]
+     400 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind; still open: data-field-caption-confirm   [1 of 1 runs: all]
+    1000 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind; still open: data-field-caption-confirm   [1 of 1 runs: all]
+
+data-field-caption-remove | n: wholly above the bar, 9 px clear
+     100 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector; still open: data-field-caption-confirm   [1 of 1 runs: all]
+     400 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector; still open: data-field-caption-confirm   [1 of 1 runs: all]
+    1000 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to new-field-maxLength; still open: data-field-caption-confirm   [1 of 1 runs: all]
+
+data-field-caption-remove | b: 14 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+data-field-caption-remove | b: 14 px, 3 px below its top
+     100 ms: second LOST: lands on nothing that acts (the first click opened data-field-caption-confirm; still open: data-field-caption-confirm)   [1 of 1 runs: all]
+     400 ms: second LOST: lands on nothing that acts (the first click opened data-field-caption-confirm; still open: data-field-caption-confirm)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened data-field-caption-confirm; still open: data-field-caption-confirm)   [1 of 1 runs: all]
+
+state-description-input | b: 36 px, 3 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+edit-summary | b: 20 px, 8 px above
+     100 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+     400 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+    1000 ms: FIRST CLICK NOT DELIVERED to the control   [1 of 1 runs: all]
+
+first clicks delivered to the pressed control: 39 of 75 placed trials
+trials at whose end a state or a data field was removed: 0 of 75
+trials after which the probe had to bring a state or a data field back with Undo: 0 of 75
+      36  FIRST CLICK NOT DELIVERED to the control
+      12  second LOST
+      11  second delivered to the same control
+       6  the first click took the control away
+       3  the first click opened the element's own inspector
+       3  the first click opened data-field-caption-confirm, which took focus and the panel moved; second on another control
+       3  the first click opened data-field-caption-confirm, which took focus and the panel moved; second on another control's label
+       1  second on the same control but delivered to []
+
+DT. Real repeated taps (touch context): the same point pressed twice; what the second press did
+----------------------------------------------------------------------------------------------------
+runs: A2UI 0.9.1 390x844 (n=1)
+
+
+new-field-required | c: wholly shown, well clear of the bar
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+new-field-required | a: wholly above the bar, 9 px clear, its guidance under it
+     400 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+
+new-field-required | b: 14 px, 3 px above
+     400 ms: second on ANOTHER CONTROL'S LABEL (new-field-example): focus to new-field-example   [1 of 1 runs: all]
+    1000 ms: second on ANOTHER CONTROL'S LABEL (new-field-example): focus to new-field-example   [1 of 1 runs: all]
+
+new-field-required | b: 14 px, 3 px below its top
+     400 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+
+new-field-cancel | c: wholly shown, well clear of the bar
+     400 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+    1000 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+
+new-field-cancel | b: 14 px, 3 px above
+     400 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+    1000 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+
+new-field-cancel | b: 14 px, 3 px below its top
+     400 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+    1000 ms: the first click took the control away (as it is meant to); second on what replaced it: state-detail   [1 of 1 runs: all]
+
+state-row-second | c: wholly shown, well clear of the bar
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+state-row-second | b: 14 px, 3 px above
+     400 ms: second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection   [1 of 1 runs: all]
+    1000 ms: second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection   [1 of 1 runs: all]
+
+state-row-second | b: 36 px, 3 px above
+     400 ms: second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection   [1 of 1 runs: all]
+    1000 ms: second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection   [1 of 1 runs: all]
+
+state-row-second | b: 36 px, 18 px above
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+inspect-input-nameInput | c: wholly shown, well clear of the bar
+     400 ms: the first click opened the element's own inspector (the panel is replaced); second: content-placeholder   [1 of 1 runs: all]
+    1000 ms: the first click opened the element's own inspector (the panel is replaced); second: content-placeholder   [1 of 1 runs: all]
+
+inspect-input-nameInput | b: 14 px, 3 px above
+     400 ms: the first click opened the element's own inspector (the panel is replaced); second: content-placeholder-add-text   [1 of 1 runs: all]
+    1000 ms: the first click opened the element's own inspector (the panel is replaced); second: content-placeholder-add-text   [1 of 1 runs: all]
+
+state-later | b: 14 px, 3 px above
+     400 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+
+state-later | b: 14 px, 3 px below its top
+     400 ms: second delivered to the same control   [1 of 1 runs: all]
+    1000 ms: second delivered to the same control   [1 of 1 runs: all]
+
+state-remove | c: wholly shown, well clear of the bar
+     400 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+
+state-remove | n: wholly above the bar, 9 px clear
+     400 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+
+state-remove | b: 14 px, 3 px above
+     400 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+
+state-remove | b: 14 px, 3 px below its top
+     400 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened state-remove-panel; still open: state-remove-panel)   [1 of 1 runs: all]
+
+data-field-caption-remove | c: wholly shown, well clear of the bar
+     400 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind; still open: data-field-caption-confirm   [1 of 1 runs: all]
+    1000 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind; still open: data-field-caption-confirm   [1 of 1 runs: all]
+
+data-field-caption-remove | n: wholly above the bar, 9 px clear
+     400 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to new-field-maxLength; still open: data-field-caption-confirm   [1 of 1 runs: all]
+    1000 ms: the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to new-field-maxLength; still open: data-field-caption-confirm   [1 of 1 runs: all]
+
+data-field-caption-remove | b: 14 px, 3 px above
+     400 ms: second LOST: lands on nothing that acts (the first click opened data-field-caption-confirm; still open: data-field-caption-confirm)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened data-field-caption-confirm; still open: data-field-caption-confirm)   [1 of 1 runs: all]
+
+data-field-caption-remove | b: 14 px, 3 px below its top
+     400 ms: second LOST: lands on nothing that acts (the first click opened data-field-caption-confirm; still open: data-field-caption-confirm)   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts (the first click opened data-field-caption-confirm; still open: data-field-caption-confirm)   [1 of 1 runs: all]
+
+state-description-input | b: 36 px, 3 px above
+     400 ms: second ACTIVATES ANOTHER CONTROL (state-description-apply); pending edit applied: True; said: 'Description saved. The checks need to run again.'   [1 of 1 runs: all]
+    1000 ms: second ACTIVATES ANOTHER CONTROL (state-description-apply); pending edit applied: True; said: 'Description saved. The checks need to run again.'   [1 of 1 runs: all]
+
+edit-summary | b: 20 px, 8 px above
+     400 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+    1000 ms: second LOST: lands on nothing that acts   [1 of 1 runs: all]
+
+first clicks delivered to the pressed control: 50 of 50 placed trials
+trials at whose end a state or a data field was removed: 0 of 50
+trials after which the probe had to bring a state or a data field back with Undo: 0 of 50
+      20  second LOST
+       8  second delivered to the same control
+       6  the first click took the control away
+       6  second ACTIVATES ANOTHER CONTROL
+       4  the first click opened the element's own inspector
+       2  second on ANOTHER CONTROL'S LABEL
+       2  the first click opened data-field-caption-confirm, which took focus and the panel moved; second on another control
+       2  the first click opened data-field-caption-confirm, which took focus and the panel moved; second on another control's label
+

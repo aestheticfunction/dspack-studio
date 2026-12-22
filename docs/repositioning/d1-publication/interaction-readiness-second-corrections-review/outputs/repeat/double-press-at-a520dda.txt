@@ -1,0 +1,13 @@
+
+Running 8 tests using 2 workers
+
+  ✓  1 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 844x390 100 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (39.2s)
+  ✓  2 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 844x390 1000 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (39.9s)
+  ✓  3 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 360x640 100 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (1.1m)
+  ✓  4 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (mouse) › CX 360x640 1000 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it (1.1m)
+  ✓  5 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 844x390 100 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (32.8s)
+  ✓  6 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 844x390 1000 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (34.2s)
+  ✓  7 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 360x640 100 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (54.5s)
+  ✓  8 [composer-experimental] › e2e/zz-review-tr3.spec.ts:731:9 › second corrections review: CX, the double press for real (tap) › CXT 360x640 1000 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it (55.1s)
+
+  8 passed (3.3m)

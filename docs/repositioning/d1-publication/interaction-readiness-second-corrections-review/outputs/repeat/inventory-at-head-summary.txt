@@ -1,0 +1,338 @@
+This review's probe at eebbb07: the inventory (S), the band (W), a select (K) and the press's bookkeeping (U); both A2UI versions
+=================================================================================================================================
+
+S. The inventory: one held press of the mouse on each control placed against the bar, the click swallowed
+----------------------------------------------------------------------------------------------------
+
+A2UI 0.9.1, 1024x768: NO BAR at the inspector's foot at this size (64 controls listed, none can be placed against one)
+
+A2UI 0.9.1, 1280x800: NO BAR at the inspector's foot at this size (67 controls listed, none can be placed against one)
+
+A2UI 0.9.1, 1440x900: NO BAR at the inspector's foot at this size (64 controls listed, none can be placed against one)
+
+A2UI 0.9.1, 390x844: composition made fuller: {"dataFields": 1, "states": 3, "leadsTo": 3, "examples": 3}
+  tabs: design 39 controls, examples 22 controls, checks 6 controls, publish not shown
+  controls listed 67; placements pressed 114, on 36 controls
+  the panel moved WHILE THE BUTTON WAS DOWN in 0 of 114
+  the click went to something other than the pressed control in 0 of 114
+  the panel moved after the release in 114 of 114: 11 to 129 px
+  what then stands under the pointer (what a second press at the same place would land on), by placement:
+       73  nothing that acts
+       21  the same control's label
+        9  another control
+        6  another control, disabled
+        3  another control's label
+        2  the same control
+  every placement after which the pointer is over ANOTHER control or another control's label:
+     design   new-field-required                     -> another control's label: new-field-example   [3 placement(s); moved 35 to 41 px]
+     design   state-row-third                        -> another control: state-row-second   [3 placement(s); moved 12 to 66 px]
+     design   state-row-second                       -> another control: state-row-data-collection   [3 placement(s); moved 12 to 66 px]
+     design   state-rename-input                     -> another control, disabled: state-rename-apply   [3 placement(s); moved 11 to 38 px]
+     design   state-description-input                -> another control, disabled: state-description-apply   [3 placement(s); moved 11 to 66 px]
+     design   inspect-input-nameInput                -> another control: inspect-input-emailInput   [3 placement(s); moved 12 to 19 px]
+  not pressed:
+     not placeable there: checks:button "Close", checks:tt-redo, checks:tt-undo, design:button "Close", design:edit-name, design:tt-redo, design:tt-undo, examples:add-example, examples:button "Close", examples:duplicate-as-kept-from-build, examples:duplicate-as-kept-from-build-copy, examples:duplicate-as-kept-from-build-copy-2, examples:example-as-kept-from-build, examples:example-as-kept-from-build-copy, examples:example-as-kept-from-build-copy-2, examples:example-json, examples:example-json-apply, examples:remove-as-kept-from-build, examples:remove-as-kept-from-build-copy, examples:remove-as-kept-from-build-copy-2, examples:tt-redo, examples:tt-undo
+     not pressed: a select opens its list at the press: checks:state-select, design:new-field-kind, design:state-purpose, examples:example-state
+     not pressed: disabled: design:state-description-apply, design:state-earlier, design:state-guard-apply, design:state-rename-apply, design:state-title-apply
+
+A2UI 0.9.1, 768x1024: composition made fuller: {"dataFields": 1, "states": 3, "leadsTo": 3, "examples": 3}
+  tabs: design 39 controls, examples 22 controls, checks 6 controls, publish not shown
+  controls listed 67; placements pressed 108, on 36 controls
+  the panel moved WHILE THE BUTTON WAS DOWN in 0 of 108
+  the click went to something other than the pressed control in 0 of 108
+  the panel moved after the release in 108 of 108: 11 to 111 px
+  what then stands under the pointer (what a second press at the same place would land on), by placement:
+       66  nothing that acts
+       21  the same control's label
+        9  another control
+        6  another control, disabled
+        3  the same control
+        3  another control's label
+  every placement after which the pointer is over ANOTHER control or another control's label:
+     design   new-field-required                     -> another control's label: new-field-example   [3 placement(s); moved 35 to 41 px]
+     design   state-row-third                        -> another control: state-row-second   [3 placement(s); moved 12 to 48 px]
+     design   state-row-second                       -> another control: state-row-data-collection   [3 placement(s); moved 12 to 48 px]
+     design   state-rename-input                     -> another control, disabled: state-rename-apply   [3 placement(s); moved 11 to 38 px]
+     design   state-description-input                -> another control, disabled: state-description-apply   [3 placement(s); moved 11 to 66 px]
+     design   inspect-input-nameInput                -> another control: inspect-input-emailInput   [3 placement(s); moved 12 to 19 px]
+  not pressed:
+     not placeable there: checks:button "Close", checks:tt-redo, checks:tt-undo, design:button "Close", design:edit-name, design:edit-summary, design:tt-redo, design:tt-undo, examples:add-example, examples:button "Close", examples:duplicate-as-kept-from-build, examples:duplicate-as-kept-from-build-copy, examples:duplicate-as-kept-from-build-copy-2, examples:edit-example-title, examples:example-as-kept-from-build, examples:example-as-kept-from-build-copy, examples:example-as-kept-from-build-copy-2, examples:example-json, examples:example-json-apply, examples:remove-as-kept-from-build, examples:remove-as-kept-from-build-copy, examples:remove-as-kept-from-build-copy-2, examples:tt-redo, examples:tt-undo
+     not pressed: a select opens its list at the press: checks:state-select, design:new-field-kind, design:state-purpose, examples:example-state
+     not pressed: disabled: design:state-description-apply, design:state-earlier, design:state-guard-apply, design:state-rename-apply, design:state-title-apply
+
+A2UI 0.9.1, 844x390: composition made fuller: {"dataFields": 1, "states": 3, "leadsTo": 3, "examples": 3}
+  tabs: design 39 controls, examples 22 controls, checks 6 controls, publish not shown
+  controls listed 67; placements pressed 141, on 47 controls
+  the panel moved WHILE THE BUTTON WAS DOWN in 0 of 141
+  the click went to something other than the pressed control in 0 of 141
+  the panel moved after the release in 141 of 141: 11 to 110 px
+  what then stands under the pointer (what a second press at the same place would land on), by placement:
+       99  nothing that acts
+       21  the same control's label
+        9  another control
+        7  another control, disabled
+        3  another control's label
+        2  the same control
+  every placement after which the pointer is over ANOTHER control or another control's label:
+     design   new-field-required                     -> another control's label: new-field-example   [3 placement(s); moved 35 to 41 px]
+     design   state-row-third                        -> another control: state-row-second   [3 placement(s); moved 12 to 48 px]
+     design   state-row-second                       -> another control: state-row-data-collection   [3 placement(s); moved 11 to 47 px]
+     design   state-rename-input                     -> another control, disabled: state-rename-apply   [3 placement(s); moved 12 to 39 px]
+     design   state-title-input                      -> another control, disabled: state-title-apply   [1 placement(s); moved 71 to 71 px]
+     design   state-description-input                -> another control, disabled: state-description-apply   [3 placement(s); moved 12 to 67 px]
+     design   inspect-input-nameInput                -> another control: inspect-input-emailInput   [3 placement(s); moved 12 to 19 px]
+  not pressed:
+     not placeable there: checks:button "Close", checks:tt-redo, checks:tt-undo, design:button "Close", design:tt-redo, design:tt-undo, examples:button "Close", examples:duplicate-as-kept-from-build, examples:example-as-kept-from-build, examples:example-json, examples:example-json-apply, examples:remove-as-kept-from-build, examples:tt-redo, examples:tt-undo
+     not pressed: a select opens its list at the press: checks:state-select, design:new-field-kind, design:state-purpose, examples:example-state
+     not pressed: disabled: design:state-description-apply, design:state-earlier, design:state-guard-apply, design:state-rename-apply, design:state-title-apply
+
+A2UI 1.0, 1024x768: NO BAR at the inspector's foot at this size (64 controls listed, none can be placed against one)
+
+A2UI 1.0, 1280x800: NO BAR at the inspector's foot at this size (67 controls listed, none can be placed against one)
+
+A2UI 1.0, 1440x900: NO BAR at the inspector's foot at this size (64 controls listed, none can be placed against one)
+
+A2UI 1.0, 390x844: composition made fuller: {"dataFields": 1, "states": 3, "leadsTo": 3, "examples": 3}
+  tabs: design 39 controls, examples 22 controls, checks 6 controls, publish not shown
+  controls listed 67; placements pressed 114, on 36 controls
+  the panel moved WHILE THE BUTTON WAS DOWN in 0 of 114
+  the click went to something other than the pressed control in 0 of 114
+  the panel moved after the release in 114 of 114: 11 to 129 px
+  what then stands under the pointer (what a second press at the same place would land on), by placement:
+       73  nothing that acts
+       21  the same control's label
+        9  another control
+        6  another control, disabled
+        3  another control's label
+        2  the same control
+  every placement after which the pointer is over ANOTHER control or another control's label:
+     design   new-field-required                     -> another control's label: new-field-example   [3 placement(s); moved 35 to 41 px]
+     design   state-row-third                        -> another control: state-row-second   [3 placement(s); moved 12 to 66 px]
+     design   state-row-second                       -> another control: state-row-data-collection   [3 placement(s); moved 12 to 66 px]
+     design   state-rename-input                     -> another control, disabled: state-rename-apply   [3 placement(s); moved 11 to 38 px]
+     design   state-description-input                -> another control, disabled: state-description-apply   [3 placement(s); moved 11 to 66 px]
+     design   inspect-input-nameInput                -> another control: inspect-input-emailInput   [3 placement(s); moved 12 to 19 px]
+  not pressed:
+     not placeable there: checks:button "Close", checks:tt-redo, checks:tt-undo, design:button "Close", design:edit-name, design:tt-redo, design:tt-undo, examples:add-example, examples:button "Close", examples:duplicate-as-kept-from-build, examples:duplicate-as-kept-from-build-copy, examples:duplicate-as-kept-from-build-copy-2, examples:example-as-kept-from-build, examples:example-as-kept-from-build-copy, examples:example-as-kept-from-build-copy-2, examples:example-json, examples:example-json-apply, examples:remove-as-kept-from-build, examples:remove-as-kept-from-build-copy, examples:remove-as-kept-from-build-copy-2, examples:tt-redo, examples:tt-undo
+     not pressed: a select opens its list at the press: checks:state-select, design:new-field-kind, design:state-purpose, examples:example-state
+     not pressed: disabled: design:state-description-apply, design:state-earlier, design:state-guard-apply, design:state-rename-apply, design:state-title-apply
+
+A2UI 1.0, 768x1024: composition made fuller: {"dataFields": 1, "states": 3, "leadsTo": 3, "examples": 3}
+  tabs: design 39 controls, examples 22 controls, checks 6 controls, publish not shown
+  controls listed 67; placements pressed 108, on 36 controls
+  the panel moved WHILE THE BUTTON WAS DOWN in 0 of 108
+  the click went to something other than the pressed control in 0 of 108
+  the panel moved after the release in 108 of 108: 11 to 111 px
+  what then stands under the pointer (what a second press at the same place would land on), by placement:
+       66  nothing that acts
+       21  the same control's label
+        9  another control
+        6  another control, disabled
+        3  the same control
+        3  another control's label
+  every placement after which the pointer is over ANOTHER control or another control's label:
+     design   new-field-required                     -> another control's label: new-field-example   [3 placement(s); moved 35 to 41 px]
+     design   state-row-third                        -> another control: state-row-second   [3 placement(s); moved 12 to 48 px]
+     design   state-row-second                       -> another control: state-row-data-collection   [3 placement(s); moved 12 to 48 px]
+     design   state-rename-input                     -> another control, disabled: state-rename-apply   [3 placement(s); moved 11 to 38 px]
+     design   state-description-input                -> another control, disabled: state-description-apply   [3 placement(s); moved 11 to 66 px]
+     design   inspect-input-nameInput                -> another control: inspect-input-emailInput   [3 placement(s); moved 12 to 19 px]
+  not pressed:
+     not placeable there: checks:button "Close", checks:tt-redo, checks:tt-undo, design:button "Close", design:edit-name, design:edit-summary, design:tt-redo, design:tt-undo, examples:add-example, examples:button "Close", examples:duplicate-as-kept-from-build, examples:duplicate-as-kept-from-build-copy, examples:duplicate-as-kept-from-build-copy-2, examples:edit-example-title, examples:example-as-kept-from-build, examples:example-as-kept-from-build-copy, examples:example-as-kept-from-build-copy-2, examples:example-json, examples:example-json-apply, examples:remove-as-kept-from-build, examples:remove-as-kept-from-build-copy, examples:remove-as-kept-from-build-copy-2, examples:tt-redo, examples:tt-undo
+     not pressed: a select opens its list at the press: checks:state-select, design:new-field-kind, design:state-purpose, examples:example-state
+     not pressed: disabled: design:state-description-apply, design:state-earlier, design:state-guard-apply, design:state-rename-apply, design:state-title-apply
+
+A2UI 1.0, 844x390: composition made fuller: {"dataFields": 1, "states": 3, "leadsTo": 3, "examples": 3}
+  tabs: design 39 controls, examples 22 controls, checks 6 controls, publish not shown
+  controls listed 67; placements pressed 141, on 47 controls
+  the panel moved WHILE THE BUTTON WAS DOWN in 0 of 141
+  the click went to something other than the pressed control in 0 of 141
+  the panel moved after the release in 141 of 141: 11 to 110 px
+  what then stands under the pointer (what a second press at the same place would land on), by placement:
+       99  nothing that acts
+       21  the same control's label
+        9  another control
+        7  another control, disabled
+        3  another control's label
+        2  the same control
+  every placement after which the pointer is over ANOTHER control or another control's label:
+     design   new-field-required                     -> another control's label: new-field-example   [3 placement(s); moved 35 to 41 px]
+     design   state-row-third                        -> another control: state-row-second   [3 placement(s); moved 12 to 48 px]
+     design   state-row-second                       -> another control: state-row-data-collection   [3 placement(s); moved 11 to 47 px]
+     design   state-rename-input                     -> another control, disabled: state-rename-apply   [3 placement(s); moved 12 to 39 px]
+     design   state-title-input                      -> another control, disabled: state-title-apply   [1 placement(s); moved 71 to 71 px]
+     design   state-description-input                -> another control, disabled: state-description-apply   [3 placement(s); moved 12 to 67 px]
+     design   inspect-input-nameInput                -> another control: inspect-input-emailInput   [3 placement(s); moved 12 to 19 px]
+  not pressed:
+     not placeable there: checks:button "Close", checks:tt-redo, checks:tt-undo, design:button "Close", design:tt-redo, design:tt-undo, examples:button "Close", examples:duplicate-as-kept-from-build, examples:example-as-kept-from-build, examples:example-json, examples:example-json-apply, examples:remove-as-kept-from-build, examples:tt-redo, examples:tt-undo
+     not pressed: a select opens its list at the press: checks:state-select, design:new-field-kind, design:state-purpose, examples:example-state
+     not pressed: disabled: design:state-description-apply, design:state-earlier, design:state-guard-apply, design:state-rename-apply, design:state-title-apply
+
+K. A select partly under the bar, pressed once with the mouse: who moves the panel, and when
+----------------------------------------------------------------------------------------------------
+A2UI 0.9.1 390x844 new-field-kind, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 932
+     after the release: moved 60 px in all; writes by script: [22]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 954; the select ends 30.05 px above the bar, focused True
+A2UI 0.9.1 390x844 new-field-kind, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 932
+     after the release: moved 44 px in all; writes by script: [22]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 954; the select ends 30.05 px above the bar, focused True
+A2UI 0.9.1 390x844 state-purpose, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 2100
+     after the release: moved 38 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.17 px above the bar, focused True
+A2UI 0.9.1 390x844 state-purpose, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 2100
+     after the release: moved 22 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.17 px above the bar, focused True
+A2UI 0.9.1 844x390 new-field-kind, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 913
+     after the release: moved 61 px in all; writes by script: [23]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 936; the select ends 30.97 px above the bar, focused True
+A2UI 0.9.1 844x390 new-field-kind, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 913
+     after the release: moved 45 px in all; writes by script: [23]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 936; the select ends 30.97 px above the bar, focused True
+A2UI 0.9.1 844x390 state-purpose, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 1985
+     after the release: moved 38 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.28 px above the bar, focused True
+A2UI 0.9.1 844x390 state-purpose, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 1985
+     after the release: moved 22 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.28 px above the bar, focused True
+A2UI 1.0 390x844 new-field-kind, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 932
+     after the release: moved 60 px in all; writes by script: [22]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 954; the select ends 30.05 px above the bar, focused True
+A2UI 1.0 390x844 new-field-kind, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 932
+     after the release: moved 44 px in all; writes by script: [22]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 954; the select ends 30.05 px above the bar, focused True
+A2UI 1.0 390x844 state-purpose, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 2100
+     after the release: moved 38 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.17 px above the bar, focused True
+A2UI 1.0 390x844 state-purpose, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 2100
+     after the release: moved 22 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.17 px above the bar, focused True
+A2UI 1.0 844x390 new-field-kind, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 913
+     after the release: moved 61 px in all; writes by script: [23]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 936; the select ends 30.97 px above the bar, focused True
+A2UI 1.0 844x390 new-field-kind, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 913
+     after the release: moved 45 px in all; writes by script: [23]; events: pointerup, mouseup, click, script writes scrollTop, scroll to 936; the select ends 30.97 px above the bar, focused True
+A2UI 1.0 844x390 state-purpose, 14 px above the bar:
+     while the button is down: panel moved 38 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 1985
+     after the release: moved 38 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.28 px above the bar, focused True
+A2UI 1.0 844x390 state-purpose, 30 px above the bar:
+     while the button is down: panel moved 22 px; writes of scrollTop by script: none; events: pointerdown, mousedown, focusin, scroll to 1985
+     after the release: moved 22 px in all; writes by script: none; events: pointerup, mouseup, click; the select ends 8.28 px above the bar, focused True
+
+W. The band: a control partly under the bar pressed N px above the bar's top (click swallowed); what the pointer is over once the panel has moved
+----------------------------------------------------------------------------------------------------
+
+A2UI 0.9.1, 390x844
+  state-row-second (71.38 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 50 to 50 px
+       pressed 1 to 5 px above the bar -> another control (state-row-data-collection)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-rename-input (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 22 to 22 px
+       pressed 1 to 3 px above the bar -> another control, disabled (state-rename-apply)
+       pressed 4 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-description-input (72 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 50 to 50 px
+       pressed 1 to 5 px above the bar -> another control, disabled (state-description-apply)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-cancel (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-later (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 22 to 22 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-required (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 36 to 36 px
+       pressed 1 to 5 px above the bar -> another control's label (new-field-example)
+       pressed 6 to 12 px above the bar -> nothing that acts
+  action-leads-submit-second (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 12 to 12 px
+       pressed 1 to 8 px above the bar -> the same control's label (action-leads-submit-second)
+       pressed 9 to 12 px above the bar -> the same control
+
+A2UI 0.9.1, 844x390
+  state-row-second (53.19 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 31 to 31 px
+       pressed 1 to 5 px above the bar -> another control (state-row-data-collection)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-rename-input (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 3 px above the bar -> another control, disabled (state-rename-apply)
+       pressed 4 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-description-input (72 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 51 to 51 px
+       pressed 1 to 5 px above the bar -> another control, disabled (state-description-apply)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-cancel (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-later (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-required (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 36 to 36 px
+       pressed 1 to 5 px above the bar -> another control's label (new-field-example)
+       pressed 6 to 12 px above the bar -> nothing that acts
+  action-leads-submit-second (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 13 to 13 px
+       pressed 1 to 8 px above the bar -> the same control's label (action-leads-submit-second)
+       pressed 9 to 12 px above the bar -> the same control
+
+A2UI 1.0, 390x844
+  state-row-second (71.38 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 50 to 50 px
+       pressed 1 to 5 px above the bar -> another control (state-row-data-collection)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-rename-input (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 22 to 22 px
+       pressed 1 to 3 px above the bar -> another control, disabled (state-rename-apply)
+       pressed 4 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-description-input (72 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 50 to 50 px
+       pressed 1 to 5 px above the bar -> another control, disabled (state-description-apply)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-cancel (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-later (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 22 to 22 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-required (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 36 to 36 px
+       pressed 1 to 5 px above the bar -> another control's label (new-field-example)
+       pressed 6 to 12 px above the bar -> nothing that acts
+  action-leads-submit-second (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 12 to 12 px
+       pressed 1 to 8 px above the bar -> the same control's label (action-leads-submit-second)
+       pressed 9 to 12 px above the bar -> the same control
+
+A2UI 1.0, 844x390
+  state-row-second (53.19 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 31 to 31 px
+       pressed 1 to 5 px above the bar -> another control (state-row-data-collection)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-rename-input (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 3 px above the bar -> another control, disabled (state-rename-apply)
+       pressed 4 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-description-input (72 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 51 to 51 px
+       pressed 1 to 5 px above the bar -> another control, disabled (state-description-apply)
+       pressed 6 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-cancel (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  state-later (44 px high, 30 px of it above the bar): moved while down 0 px at most; after the release 23 to 23 px
+       pressed 1 to 8 px above the bar -> nothing that acts
+       pressed 9 to 20 px above the bar -> the same control
+  new-field-required (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 36 to 36 px
+       pressed 1 to 5 px above the bar -> another control's label (new-field-example)
+       pressed 6 to 12 px above the bar -> nothing that acts
+  action-leads-submit-second (18 px high, 14 px of it above the bar): moved while down 0 px at most; after the release 13 to 13 px
+       pressed 1 to 8 px above the bar -> the same control's label (action-leads-submit-second)
+       pressed 9 to 12 px above the bar -> the same control
+
+U. The press's bookkeeping
+----------------------------------------------------------------------------------------------------
+{"out": [{"hintAboveBarBy": 8.3, "moved": 22, "placed": true, "revealed": true, "step": "before any pan (control)"}, {"hintAboveBarBy": 8.3, "moved": 22, "panned": 81, "placed": true, "pointers": ["pointerdown:touch:0", "pointercancel:touch:0"], "revealed": true, "step": "after pan 1"}, {"hintAboveBarBy": 8.3, "moved": 22, "panned": 81, "placed": true, "pointers": ["pointerdown:touch:0", "pointercancel:touch:0"], "revealed": true, "step": "after pan 2"}, {"hintAboveBarBy": 8.3, "moved": 22, "panned": 81, "placed": true, "pointers": ["pointerdown:touch:0", "pointercancel:touch:0"], "revealed": true, "step": "after pan 3"}], "p": "U1", "size": "390x844", "v": "0.9.1"}
+{"out": [{"hintAboveBarBy": 8.3, "moved": 22, "placed": true, "revealed": true, "step": "before any pan (control)"}, {"hintAboveBarBy": 8.3, "moved": 22, "panned": 81, "placed": true, "pointers": ["pointerdown:touch:0", "pointercancel:touch:0"], "revealed": true, "step": "after pan 1"}, {"hintAboveBarBy": 8.3, "moved": 22, "panned": 81, "placed": true, "pointers": ["pointerdown:touch:0", "pointercancel:touch:0"], "revealed": true, "step": "after pan 2"}, {"hintAboveBarBy": 8.3, "moved": 22, "panned": 81, "placed": true, "pointers": ["pointerdown:touch:0", "pointercancel:touch:0"], "revealed": true, "step": "after pan 3"}], "p": "U1", "size": "390x844", "v": "1.0"}
+{"out": [{"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "revealed": true, "step": "before (control)"}, {"overflowY": "auto", "step": "the panel's scrollbar", "width": 0, "x": 767, "y": 684}, {"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "pointers": ["pointerdown:mouse:0", "pointerup:mouse:0"], "revealed": true, "scrolledBy": 0, "step": "after scrollbar press 1"}, {"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "pointers": ["pointerdown:mouse:0", "pointercancel:mouse:0"], "revealed": true, "scrolledBy": 0, "step": "after scrollbar press 2"}, {"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "pointers": ["pointerdown:mouse:0", "pointercancel:mouse:0"], "revealed": true, "scrolledBy": 0, "step": "after scrollbar press 3"}], "p": "U2", "size": "768x1024", "v": "0.9.1"}
+{"out": [{"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "revealed": true, "step": "before (control)"}, {"overflowY": "auto", "step": "the panel's scrollbar", "width": 0, "x": 767, "y": 684}, {"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "pointers": ["pointerdown:mouse:0", "pointerup:mouse:0"], "revealed": true, "scrolledBy": 0, "step": "after scrollbar press 1"}, {"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "pointers": ["pointerdown:mouse:0", "pointercancel:mouse:0"], "revealed": true, "scrolledBy": 0, "step": "after scrollbar press 2"}, {"hintAboveBarBy": 8.73, "moved": 23, "placed": true, "pointers": ["pointerdown:mouse:0", "pointercancel:mouse:0"], "revealed": true, "scrolledBy": 0, "step": "after scrollbar press 3"}], "p": "U2", "size": "768x1024", "v": "1.0"}
+{"n": 3, "out": [{"changed": true, "clickTo": ["new-field-required"], "key": "(none)", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "(none)", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "(none)", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Shift", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Shift", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Shift", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Control", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Control", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Control", "movedAfter": 69, "movedWhileDown": 0}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "F6", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "F6", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "F6", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "ArrowRight", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "ArrowRight", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "ArrowRight", "movedAfter": 70, "movedWhileDown": 70}], "p": "U3", "size": "390x844", "v": "0.9.1"}
+{"n": 3, "out": [{"changed": true, "clickTo": ["new-field-required"], "key": "(none)", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "(none)", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "(none)", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Shift", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Shift", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Shift", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Control", "movedAfter": 69, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Control", "movedAfter": 36, "movedWhileDown": 0}, {"changed": true, "clickTo": ["new-field-required"], "key": "Control", "movedAfter": 69, "movedWhileDown": 0}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "F6", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "F6", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "F6", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "ArrowRight", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "ArrowRight", "movedAfter": 70, "movedWhileDown": 70}, {"changed": false, "clickTo": ["add-data-field-form"], "key": "ArrowRight", "movedAfter": 70, "movedWhileDown": 70}], "p": "U3", "size": "390x844", "v": "1.0"}
+{"n": 3, "out": [{"case": "b: 14 px above the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 35, "movedWhileDown": 35}, {"case": "b: 14 px above the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 35, "movedWhileDown": 35}, {"case": "b: 14 px above the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 35, "movedWhileDown": 35}, {"case": "a: wholly above, its hint under the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 22, "movedWhileDown": 22}, {"case": "a: wholly above, its hint under the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 22, "movedWhileDown": 22}, {"case": "a: wholly above, its hint under the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 22, "movedWhileDown": 22}], "p": "U4", "size": "390x844", "v": "0.9.1"}
+{"n": 3, "out": [{"case": "b: 14 px above the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 35, "movedWhileDown": 35}, {"case": "b: 14 px above the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 35, "movedWhileDown": 35}, {"case": "b: 14 px above the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 35, "movedWhileDown": 35}, {"case": "a: wholly above, its hint under the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 22, "movedWhileDown": 22}, {"case": "a: wholly above, its hint under the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 22, "movedWhileDown": 22}, {"case": "a: wholly above, its hint under the bar", "changed": false, "events": ["contextmenu:new-field-required"], "focused": true, "movedAfter": 22, "movedWhileDown": 22}], "p": "U4", "size": "390x844", "v": "1.0"}

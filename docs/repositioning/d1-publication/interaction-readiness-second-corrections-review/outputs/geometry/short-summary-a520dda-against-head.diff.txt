@@ -1,0 +1,12 @@
+3c3
+<   568x320   A2UI 0.9.1:
+---
+>   568x320   A2UI 0.9.1 and 1.0, identical:
+11c11
+<   640x340   A2UI 0.9.1:
+---
+>   640x340   A2UI 0.9.1 and 1.0, identical:
+19c19
+<   667x375   A2UI 0.9.1:
+---
+>   667x375   A2UI 0.9.1 and 1.0, identical:

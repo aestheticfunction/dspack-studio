@@ -1,0 +1,8 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -193,5 +193,4 @@
+   panel.addEventListener("pointerdown", onPress, true);
+   view.addEventListener("pointerup", onPressEnd, true);
+-  view.addEventListener("pointercancel", onPressEnd, true);
+   view.addEventListener("blur", onPressEnd);
+   view.addEventListener("keydown", onKey, true);

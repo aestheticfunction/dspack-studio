@@ -1,0 +1,11 @@
+   build m0-unchanged:  ✓ Compiled successfully in 15.0s
+   build p1-no-press-tracked:  ✓ Compiled successfully in 13.0s
+   build p2-only-the-overlap-step-waits:  ✓ Compiled successfully in 13.0s
+   build p3-nothing-asked-when-the-press-ends:  ✓ Compiled successfully in 13.0s
+   build p4-no-blur-no-key:  ✓ Compiled successfully in 12.0s
+   build p4a-no-key:  ✓ Compiled successfully in 12.0s
+   build p4b-no-blur:  ✓ Compiled successfully in 12.0s
+   build p5-wait-ends-at-the-next-frame:  ✓ Compiled successfully in 13.0s
+   build f4-step-3-as-at-a520dda:  ✓ Compiled successfully in 11.0s
+   build x1-no-pointercancel:  ✓ Compiled successfully in 13.0s
+   build x2-touch-and-pen-not-tracked:  ✓ Compiled successfully in 13.0s

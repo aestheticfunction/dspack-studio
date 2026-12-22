@@ -1,0 +1,27 @@
+
+Running 21 tests using 2 workers
+
+  -   1 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:273:5 › second corrections review: S, the inventory › S 390x844: every control of the inspector against sheet-next, pressed once (the click swallowed): what then stands under the pointer
+  ✓   2 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:350:9 › second corrections review: K, a select › K 390x844 new-field-kind 14: one press of the mouse on a select with 14 px of it above the bar: who moves the panel, and when (4.8s)
+  ✓   3 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:350:9 › second corrections review: K, a select › K 390x844 new-field-kind 30: one press of the mouse on a select with 30 px of it above the bar: who moves the panel, and when (4.8s)
+  ✓   4 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:350:9 › second corrections review: K, a select › K 390x844 state-purpose 14: one press of the mouse on a select with 14 px of it above the bar: who moves the panel, and when (4.8s)
+  ✓   5 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:350:9 › second corrections review: K, a select › K 390x844 state-purpose 30: one press of the mouse on a select with 30 px of it above the bar: who moves the panel, and when (4.7s)
+  ✓   6 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:394:5 › second corrections review: W, the band › W 390x844: a control partly under the bar pressed 1 to 20 px above the bar, the click swallowed; what then stands under the pointer (43.6s)
+  ✓   7 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:572:5 › second corrections review: D, repeated presses with the mouse › D 390x844: a control pressed twice at the same place with the mouse, 100, 400 and 1,000 ms apart (1.6m)
+  -   9 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:709:7 › second corrections review: C, the confirmations (mouse) › C 390x844: Remove pressed once (mouse) at every place it can stand against the bar; where the removing button then stands
+  -  10 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:709:7 › second corrections review: C, the confirmations (tap) › CT 390x844: Remove pressed once (tap) at every place it can stand against the bar; where the removing button then stands
+  -  11 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:736:9 › second corrections review: CX, the double press for real (mouse) › CX 390x844 100 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it
+  -  12 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:736:9 › second corrections review: CX, the double press for real (mouse) › CX 390x844 400 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it
+  -  13 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:736:9 › second corrections review: CX, the double press for real (mouse) › CX 390x844 1000 ms: Remove… pressed twice (mouse) at one point, where the removing button comes under it
+  -  14 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:736:9 › second corrections review: CX, the double press for real (tap) › CXT 390x844 100 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it
+  -  15 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:736:9 › second corrections review: CX, the double press for real (tap) › CXT 390x844 400 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it
+  -  16 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:736:9 › second corrections review: CX, the double press for real (tap) › CXT 390x844 1000 ms: Remove… pressed twice (tap) at one point, where the removing button comes under it
+  -  17 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:785:5 › second corrections review: R, pressed again where the control now is › R 390x844: after the first press and the move, the control pressed again where it now stands, four times
+  -  18 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:844:5 › second corrections review: T, text selection › T 390x844: a double click, a triple click and a dragged press in Summary and in the example value, against sheet-next
+  -  19 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:931:3 › second corrections review: U, the press's bookkeeping (touch) › U1 390x844: after a pan of the panel with a finger, a move that becomes due is still made
+  -  20 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:999:3 › second corrections review: U, the press's bookkeeping (mouse) › U3 390x844: a key pressed while the mouse button is down on the checkbox partly under the bar
+  -  21 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:1028:3 › second corrections review: U, the press's bookkeeping (mouse) › U4 390x844: a press with the secondary button on the checkbox partly under the bar, and wholly above it with its hint under it
+  ✓   8 [composer-experimental] › e2e/zz-review-tr3.next.spec.ts:587:5 › second corrections review: D, repeated taps › DT 390x844: a control tapped twice at the same place, 400 and 1,000 ms apart (1.0m)
+
+  14 skipped
+  7 passed (1.9m)

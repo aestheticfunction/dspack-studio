@@ -1,0 +1,37 @@
+== m0-unchanged: 07:45:14 UTC
+   source restored: 0 changed files
+   the head's tests (P8 |P9 |P10 |P11 ): exit 0;  20 passed (3.4m); failed: 
+   P11 as first written (81f3af7): exit 0;  2 passed (9.7s); failed: 
+== p1-no-press-tracked: 07:49:51 UTC
+   source restored: 0 changed files
+   the head's tests (P9 |P10 |P11 ): exit 1;  6 failed; 10 passed (1.2m); failed:  1 P9 390x844@composer-experimental, 1 P9 390x844@composer-experimental-a2ui-1.0, 1 P9 768x1024@composer-experimental, 1 P9 768x1024@composer-experimental-a2ui-1.0, 1 P9 844x390@composer-experimental, 1 P9 844x390@composer-experimental-a2ui-1.0,
+== p2-only-the-overlap-step-waits: 07:51:57 UTC
+   source restored: 0 changed files
+   the head's tests (P9 |P10 ): exit 1;  6 failed; 8 passed (1.0m); failed:  1 P9 390x844@composer-experimental, 1 P9 390x844@composer-experimental-a2ui-1.0, 1 P9 768x1024@composer-experimental, 1 P9 768x1024@composer-experimental-a2ui-1.0, 1 P9 844x390@composer-experimental, 1 P9 844x390@composer-experimental-a2ui-1.0,
+== p3-nothing-asked-when-the-press-ends: 07:53:54 UTC
+   source restored: 0 changed files
+   the head's tests (P9 |P10 |P11 ): exit 1;  4 failed; 12 passed (1.1m); failed:  1 P10 390x844@composer-experimental, 1 P10 390x844@composer-experimental-a2ui-1.0, 1 P10 844x390@composer-experimental, 1 P10 844x390@composer-experimental-a2ui-1.0,
+== p4-no-blur-no-key: 07:55:55 UTC
+   source restored: 0 changed files
+   the head's tests (P11 |P1 |P2 |P9 |P10 ): exit 1;  2 failed; 24 passed (2.0m); failed:  1 P11 390x844@composer-experimental, 1 P11 390x844@composer-experimental-a2ui-1.0,
+   P11 as first written (81f3af7): exit 0;  2 passed (9.7s); failed: 
+== p4a-no-key: 07:59:01 UTC
+   source restored: 0 changed files
+   the head's tests (P11 |P9 |P10 ): exit 1;  2 failed; 14 passed (54.6s); failed:  1 P11 390x844@composer-experimental, 1 P11 390x844@composer-experimental-a2ui-1.0,
+   P11 as first written (81f3af7): exit 0;  2 passed (9.1s); failed: 
+== p4b-no-blur: 08:01:01 UTC
+   source restored: 0 changed files
+   the head's tests (P11 |P9 |P10 ): exit 0;  16 passed (57.5s); failed: 
+== p5-wait-ends-at-the-next-frame: 08:02:57 UTC
+   source restored: 0 changed files
+   the head's tests (P9 |P10 |P11 ): exit 1;  6 failed; 10 passed (58.2s); failed:  1 P9 390x844@composer-experimental, 1 P9 390x844@composer-experimental-a2ui-1.0, 1 P9 768x1024@composer-experimental, 1 P9 768x1024@composer-experimental-a2ui-1.0, 1 P9 844x390@composer-experimental, 1 P9 844x390@composer-experimental-a2ui-1.0,
+== f4-step-3-as-at-a520dda: 08:04:49 UTC
+   source restored: 0 changed files
+   the head's tests (P8 |P6 |P7 ): exit 1;  4 failed; 14 passed (4.1m); failed:  1 P8 800x360@composer-experimental, 1 P8 800x360@composer-experimental-a2ui-1.0, 1 P8 844x390@composer-experimental, 1 P8 844x390@composer-experimental-a2ui-1.0,
+== x1-no-pointercancel: 08:09:49 UTC
+   source restored: 0 changed files
+   the head's tests (P9 |P10 |P11 ): exit 0;  16 passed (56.1s); failed: 
+== x2-touch-and-pen-not-tracked: 08:11:40 UTC
+   source restored: 0 changed files
+   the head's tests (P9 |P10 |P11 ): exit 0;  16 passed (56.4s); failed: 
+done 08:13:32 UTC; build worktree: 0 tracked files changed; run worktree: 0

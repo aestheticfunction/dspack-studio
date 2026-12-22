@@ -1,0 +1,14 @@
+The original review's probe, part Q5 (every pair of stops), at eebbb07, both A2UI versions
+==========================================================================================
+
+Q5, the pairwise search: from every wheel position (40 px apart) and every control shown clear there, one Tab
+  A2UI  size      pairs  landed not clear, by control, element and verdict
+  0.9.1 360x800     611  6: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly+outside-port:partly': 3}
+  0.9.1 390x844     606  6: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly+outside-port:partly': 3}
+  0.9.1 768x1024    565  7: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly': 3, 'new-field-cancel BUTTON tabs:partly': 1}
+  0.9.1 844x390     416  7: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly': 3, 'new-field-cancel BUTTON tabs:partly': 1}
+  1.0   360x800     611  6: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly+outside-port:partly': 3}
+  1.0   390x844     606  6: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly+outside-port:partly': 3}
+  1.0   768x1024    565  7: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly': 3, 'new-field-cancel BUTTON tabs:partly': 1}
+  1.0   844x390     416  7: {'edit-name INPUT tabs:partly': 3, 'edit-name INPUT tabs:wholly': 3, 'new-field-cancel BUTTON tabs:partly': 1}
+
