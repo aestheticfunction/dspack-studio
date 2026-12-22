@@ -25,7 +25,8 @@
  *         the click; once the press is over the checkbox and its hint are clear of the bar.
  *   - P10 (TR-3, as P8) Preserved: the mouse on Summary partly under the bar (focus, typing, then cleared); focus moved
  *         during a press stays where it was moved; and with emulated touch, taps on the same controls.
- *   - P11 (TR-3, as P8) A press whose release the page never sees does not hold back the keyboard's reveal.
+ *   - P11 (TR-3, as P8) A press whose release the page never sees does not hold back the keyboard's reveal (Summary placed
+ *         where the browser's own scroll does not clear it: section 25, E-15).
  * RU-RL-1 (RL1-AC1 to AC5, AC7, AC8): a check for unfinished restores that rejects is said, never left busy.
  *   - K1  Check again while every Web Locks request rejects, by keyboard alone; again under the fault; again without it.
  *   - K2  Finish restoring returns a refusal, then its sweep rejects, by keyboard alone.
@@ -843,9 +844,21 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
     await converted(page, "TR-3 keyboard");
     await newFieldForm(page);
     const panel = page.getByTestId("inspector");
-    const g = (await place(page, "edit-summary", 20))!;
+    // Summary placed so that its first line ends 2 px above the scroll padding, its box across the bar: the browser keeps
+    // the caret's line in view and so has no reason to scroll for it (F-1's case); only the module's move clears it.
+    const room = await panel.evaluate((p) => {
+      const ta = p.querySelector<HTMLTextAreaElement>('[data-testid="edit-summary"]')!;
+      const cs = getComputedStyle(ta);
+      const line = parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) + (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2);
+      return { line, pad: parseFloat(p.style.scrollPaddingBottom) || 0, foot: p.getBoundingClientRect().top + p.clientTop + p.clientHeight };
+    });
+    const g0 = (await place(page, "edit-summary", 20))!;
+    const visible = Math.ceil(g0.barTop! - (room.foot - room.pad - room.line - 2));
+    const g = (await place(page, "edit-summary", visible))!;
     const name = (await control(page, "edit-name"))!;
     expect(name.bottom <= g.barTop! && name.top > 0, "the control before Summary is shown").toBe(true);
+    expect(g.top + room.line, "Summary's first line ends above the scroll padding").toBeLessThanOrEqual(room.foot - room.pad);
+    expect(g.bottom, "Summary's box crosses the bar's top").toBeGreaterThan(g.barTop! + 0.5);
     // A primary press in the panel, as a context menu or a lost window would leave it: no release follows.
     await panel.evaluate((p) => p.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, composed: true, button: 0, buttons: 1, isPrimary: true, pointerType: "mouse", pointerId: 1 })));
     await panel.getByTestId("edit-name").evaluate((e) => (e as HTMLElement).focus({ preventScroll: true }));
@@ -854,7 +867,7 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
     await expect(panel.getByTestId("edit-summary")).toBeFocused();
     await frames(page, 4);
     const s = (await control(page, "edit-summary"))!;
-    note({ p: "TR3-P11", v: versionOf(info), before: { top: r2(g.top), bottom: r2(g.bottom) }, after: { top: r2(s.top), bottom: r2(s.bottom), hint: s.hint === null ? null : r2(s.hint), barTop: r2(s.barTop!) } });
+    note({ p: "TR3-P11", v: versionOf(info), visible, room: { line: r2(room.line), pad: r2(room.pad), foot: r2(room.foot) }, before: { top: r2(g.top), bottom: r2(g.bottom), barTop: r2(g.barTop!) }, after: { top: r2(s.top), bottom: r2(s.bottom), hint: s.hint === null ? null : r2(s.hint), barTop: r2(s.barTop!) } });
     expect(s.bottom, "Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
     expect(s.hint ?? Infinity, "its hint ends 8 px above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
   });
