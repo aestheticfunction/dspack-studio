@@ -1,0 +1,8 @@
+## Authority resources (2026-12-22T12:41:58Z)
+D1 databases: []
+Durable Object namespaces: [('af-site_P5Accounting', 'af-site')]
+Worker scripts: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+Custom domains: [('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('composer.aesthetic-function.com', 'dspack-studio-composer'), ('regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('www.aesthetic-function.com', 'af-site'), ('www.regularsuperhero.com', 'regular-superhero')]
+Worker routes on the aesthetic-function.com zone: []
+/api/authority 404
+/api/authority/health 404

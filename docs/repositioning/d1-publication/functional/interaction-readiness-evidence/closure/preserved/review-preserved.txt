@@ -1,0 +1,8 @@
+checked (UTC): 2026-12-22T12:36:15Z
+preserving commit 1173c20f7a580ba22030725323d44b920b63b36c, parent a7094c0eb4ffc991405323888fcb8ed7720509d0
+paths changed from its parent: 212, outside the review directory: 0
+review directory tree at 1173c20f7a580ba22030725323d44b920b63b36c: c2e9666c31f07455f2d37c235022bde56a78ce99; at e09306d: c2e9666c31f07455f2d37c235022bde56a78ce99
+byte-identical to e09306d's extract
+checksums: 211/211 from a clean extract
+interaction-readiness-review at 1173c20f7a580ba22030725323d44b920b63b36c: 5a0a13905608a6d593b1ed7fd6c24c3835b0fcd5
+interaction-readiness-corrections-review at 1173c20f7a580ba22030725323d44b920b63b36c: dfeb865a53b0132412b8cc85cd6c822e5ced4569

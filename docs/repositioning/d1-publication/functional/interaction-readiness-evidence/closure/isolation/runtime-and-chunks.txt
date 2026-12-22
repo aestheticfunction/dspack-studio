@@ -1,0 +1,97 @@
+## experimental: the head's build vs the merge's (webpack-runtime.py from ../../isolation/, unchanged)
+base webpack-3ef11cbb1c66760c.js (5481 bytes, 3047 tokens); head webpack-515b85ad6fa85ed0.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 59; mapping (base -> head) where it differs: {'i': 'd', 'd': 'i'}
+exit 0
+## experimental: explain-chunks.py from ../../isolation/, unchanged (the marker: RL1-D7's sentence)
+404.html: differs in content; 10065 -> 10065 bytes; new sentence base 0 head 0
+_next/static/chunks/373.<hash>.js: differs in content; 62479 -> 62479 bytes; new sentence base 0 head 0
+_next/static/chunks/822.<hash>.js: differs in content; 270280 -> 270280 bytes; new sentence base 0 head 0
+_next/static/chunks/webpack.<hash>.js: differs in content; 5481 -> 5481 bytes; new sentence base 0 head 0
+index.html: differs in content; 7891 -> 7891 bytes; new sentence base 0 head 0
+index.txt: differs in content; 4507 -> 4507 bytes; new sentence base 0 head 0
+only in base: _next/static/m4qJZidT_hfY7jfxKbXd-/_buildManifest.js (505 bytes); new sentence 0
+only in base: _next/static/m4qJZidT_hfY7jfxKbXd-/_ssgManifest.js (80 bytes); new sentence 0
+only in head: _next/static/rUe5ReuBL_fwyJPUbTjoT/_buildManifest.js (505 bytes); new sentence 0
+only in head: _next/static/rUe5ReuBL_fwyJPUbTjoT/_ssgManifest.js (80 bytes); new sentence 0
+base: 58 files; files carrying the new sentence: 1 {'_next/static/chunks/271.aaa96dff21c7bb79.js': 1}
+head: 58 files; files carrying the new sentence: 1 {'_next/static/chunks/271.aaa96dff21c7bb79.js': 1}
+exit 0
+## local: the head's build vs the merge's (webpack-runtime.py from ../../isolation/, unchanged)
+base webpack-100f02ef87756e3e.js (5481 bytes, 3047 tokens); head webpack-c706e6a28eb3f863.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 103; mapping (base -> head) where it differs: {'i': 'd', 'd': 'i', 'f': 'l', 'l': 'f'}
+exit 0
+## local: explain-chunks.py from ../../isolation/, unchanged (the marker: RL1-D7's sentence)
+404.html: differs in content; 10065 -> 10065 bytes; new sentence base 0 head 0
+_next/static/chunks/373.<hash>.js: differs in content; 62479 -> 62479 bytes; new sentence base 0 head 0
+_next/static/chunks/822.<hash>.js: differs in content; 270280 -> 270280 bytes; new sentence base 0 head 0
+_next/static/chunks/webpack.<hash>.js: differs in content; 5481 -> 5481 bytes; new sentence base 0 head 0
+index.html: differs in content; 7891 -> 7891 bytes; new sentence base 0 head 0
+index.txt: differs in content; 4507 -> 4507 bytes; new sentence base 0 head 0
+only in base: _next/static/vT2GvEZpC-G5szzgFS7Bi/_buildManifest.js (505 bytes); new sentence 0
+only in base: _next/static/vT2GvEZpC-G5szzgFS7Bi/_ssgManifest.js (80 bytes); new sentence 0
+only in head: _next/static/kE1zBQDb53_2ERJcIk2om/_buildManifest.js (505 bytes); new sentence 0
+only in head: _next/static/kE1zBQDb53_2ERJcIk2om/_ssgManifest.js (80 bytes); new sentence 0
+base: 58 files; files carrying the new sentence: 1 {'_next/static/chunks/271.aaa96dff21c7bb79.js': 1}
+head: 58 files; files carrying the new sentence: 1 {'_next/static/chunks/271.aaa96dff21c7bb79.js': 1}
+exit 0
+## the increment's chunks, head build vs merge build
+experimental chunk 113: byte-identical (113.6982a512d7432b8d.js)
+experimental chunk 271: byte-identical (271.aaa96dff21c7bb79.js)
+experimental chunk 652: byte-identical (652.dec414e28c46fcc3.js)
+local chunk 113: byte-identical (113.6982a512d7432b8d.js)
+local chunk 271: byte-identical (271.aaa96dff21c7bb79.js)
+local chunk 953: byte-identical (953.f88786bff4f63336.js)
+## RL1-D7's sentence and the module's markers in the merge's builds
+default: 
+default (keepClearOfStickyBar's scroll-padding write): 
+experimental: merge-experimental/_next/static/chunks/271.aaa96dff21c7bb79.js 
+experimental (keepClearOfStickyBar's scroll-padding write): merge-experimental/_next/static/chunks/652.dec414e28c46fcc3.js 
+local: merge-local/_next/static/chunks/271.aaa96dff21c7bb79.js 
+local (keepClearOfStickyBar's scroll-padding write): merge-local/_next/static/chunks/953.f88786bff4f63336.js 
+main default: 0 files carry the sentence
+## experimental: pair-chunks.py from ../../isolation/, unchanged (head build vs merge build)
+base art-rev2/head-experimental: 58 files; head art/merge-experimental: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.b772898ea4975129.js -> _next/static/chunks/373.03ba3c4fb8a12bd2.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.deb419fec94b274b.js -> _next/static/chunks/822.0e7f874db6b59806.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-3ef11cbb1c66760c.js -> _next/static/chunks/webpack-515b85ad6fa85ed0.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 59 differing regions: 55 renamings, 4 content
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 52; differing 6; alone after pairing 0
+exit 0
+## local: pair-chunks.py from ../../isolation/, unchanged (head build vs merge build)
+base art-rev2/head-local: 58 files; head art/merge-local: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.9fb91dfab913a8fa.js -> _next/static/chunks/373.82cf4624ff73a4e1.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.3720ddac67c0e295.js -> _next/static/chunks/822.7c86ab340104e9e0.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-100f02ef87756e3e.js -> _next/static/chunks/webpack-c706e6a28eb3f863.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 103 differing regions: 95 renamings, 8 content
+   insert: base ''
+        head 'f<'
+   delete: base '<f'
+        head ''
+   insert: base ''
+        head 'l['
+   delete: base '[l'
+        head ''
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 52; differing 6; alone after pairing 0
+exit 0
