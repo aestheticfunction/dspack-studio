@@ -830,3 +830,22 @@ IS-RL-1. Section 27 stands as written.
 The criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 17 onward. Withdraw approval… is corrected and awaits
 independent acceptance. The same fault was found on three neighbours, which this authorization does not name and which are left as
 they were, for the owner: the version menu's withdrawal (IS-RL-6), Restore approval… (IS-RL-7) and the Playground's withdrawal (IS-RL-8).
+
+## 29. Inspector Interaction Safety: one final extension (IS-RL-7, IS-RL-8, IS-RL-6)
+
+The product owner answered the question section 28 left, after exact-head CI passed at `6a3ac10` (run 51172879890): one final bounded
+extension of pull request 200. Sections 27 and 28 stand as written.
+
+| | |
+|---|---|
+| Baseline | Pull request 200 at `6a3ac1084ffd6c21f86a2995732aeb3a5a6f0898` |
+| **IS-RL-7, IS-RL-8** | The established confirmation-placement principle applied to **Restore approval…** and **the Playground's withdrawal**, wherever appropriate |
+| **IS-RL-6** | **The version menu's withdrawal** reconciled separately: a narrowly scoped correction that prevents accidental confirmation, with no arbitrary delay and no change of approval semantics. Substantial architectural change would stop for a decision |
+| Before implementation | The plan and the acceptance criteria recorded |
+| Verification | Failing-first evidence and meaningful negative controls for all three; deliberate confirmation, cancellation, keyboard, mouse and touch; regression, isolation, evidence verification and exact-head CI |
+| Inventory | One bounded inventory of the remaining approval and destructive confirmation controls: findings reported, not implemented |
+| Preserved | All previously accepted behaviour, the deferred obligations and A8's requirements |
+| Not authorized | A merge, a deployment, an activation, or a subsequent increment |
+| Stop | Pull request 200 kept in draft, at **independent acceptance** |
+
+The plan, the criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 29 onward.

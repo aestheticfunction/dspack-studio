@@ -1184,6 +1184,9 @@ The owner then extended it, in the same pull request, to resolve IS-RL-1 ([A6-DE
 INSPECTOR-SAFETY.md, sections 17 onward). IS-RL-5 is retained under A8. Withdraw approval… is
 corrected; three neighbours with the same fault (IS-RL-6 to IS-RL-8) are recorded for the owner and not changed. The stop is the same.
 
+The owner then authorized one final extension, to those three ([A6-DECISIONS.md](A6-DECISIONS.md), section 29; INSPECTOR-SAFETY.md, sections 29
+onward), with one inventory of the remaining confirmations, reported only. The stop is the same.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

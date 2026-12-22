@@ -475,3 +475,80 @@ otherwise stands:
 
 Pull request 200 stays a draft, at **independent acceptance**. Nothing was merged, deployed or activated, and no review was acted on.
 The reliability checkpoint, A7 and A8 are not begun.
+
+---
+
+# Final extension: IS-RL-7, IS-RL-8 and IS-RL-6
+
+Sections 1 to 28 stand as written.
+
+## 29. Authorization and baseline
+
+Exact-head CI at `6a3ac1084ffd6c21f86a2995732aeb3a5a6f0898` passed on its first attempt (run 51172879890; `test` and `protocol-p0`
+succeeded, `production-hosted-ai-off` runs on `main` only): experimental 1,389 passed and 5 skipped, the 1,329 of `5d15c3f` and the 60 tests
+added since; every other count as before. Production, GET only, at 22:44 UTC: unchanged.
+
+The owner then authorized **one final bounded extension** of pull request 200:
+
+1. the placement principle for **Restore approval…** (IS-RL-7) and **the Playground's withdrawal** (IS-RL-8), wherever appropriate;
+2. **the version menu's withdrawal** (IS-RL-6), reconciled separately: a narrow correction, with no arbitrary delay and no change of
+   approval semantics; if it needed substantial architectural change, a stop for a decision;
+3. one bounded inventory of the remaining approval and destructive confirmations, reported, not implemented.
+
+The baseline is `6a3ac10`, whose application code is `a336c93`'s. `main` is still `a7094c0`. Evidence is in
+[inspector-safety-final-evidence/](inspector-safety-final-evidence/); the two sealed evidence directories are not edited.
+
+## 30. Reconciliation
+
+Every control that opens one of these confirmations, pressed at every place it can stand, at 13 sizes and both A2UI versions
+([baseline/summary.txt](inspector-safety-final-evidence/baseline/summary.txt)). "Shares" means that the acting button then lies under part of
+the pressed control.
+
+| Control | Opens | Shares |
+|---|---|---|
+| Restore approval…, in the inspector | `restore-confirm`, in its place, at the same left edge | At 320 × 568, 360 × 640, 375 × 548, 640 × 360, 844 × 390 and 880 × 450 (and 390 × 664 at A2UI 1.0). The columns are shared at every size |
+| **Restore approval…, on the canvas**, where a withdrawn version is refused | The same confirmation, in the sheet that covers the canvas | At 640 × 360. **New: section 21 did not name it** |
+| Restore approval…, the toolbar's next step | The same | Never: at least 68 px above it at every size |
+| **The version menu's "Withdraw approval of vN…"** | `withdraw-confirm`, in the sheet | At 640 × 360, 844 × 390 and 880 × 450 |
+| **The version menu's "Restore approval of vN…"** | `restore-confirm`, in the sheet | On upright phones too: at most sizes from 320 × 568 to 390 × 664, and at 640 × 360, 844 × 390 (a project) and 880 × 450 |
+| **The Playground's "Withdraw approval of <name>…"** | Its confirmation, in its place | **At every place, at every size where it could be pressed.** The control fills the row, so the withdrawing button is always wholly under it |
+
+**Restore and the Playground's withdrawal are F-5's cause**: the confirmation takes the control's place. **The menu's items, and the
+canvas's button, are not.** They stand elsewhere, in columns set by the composition's name, the menu and the page's scroll position, and
+the sheet is drawn over them. An item is 250 px wide; on a 320 px screen no column beside it is wide enough for a button. So no one
+fixed layout of the confirmation can clear every such press.
+
+Considered for those, and not chosen: a delay or a press ignored (excluded; and a deliberate press must act at once); the item leading only
+to the inspector's own control (one press more for every withdrawal, and it breaks accepted behaviour); the menu moved to the window's
+edge, or its items narrowed (it leaves its button, or its labels wrap, for every use of the menu); a dialog in place of the
+confirmation (another architecture).
+
+## 31. Decisions
+
+| | Decision |
+|---|---|
+| **IX-D1** | **IS-RL-7, in the inspector: IW-D1 as it is.** Restore approval… stands at the end of its row; "Run checks and restore vN" is in the first column; Cancel is in a last column wider than Restore approval… |
+| **IX-D2** | **IS-RL-8: the same principle, in halves.** The control keeps the row's first half, its name wrapping if it must; Cancel is in that half; the withdrawing button is in the second. A composition's name has no fixed width, so a half is what holds for every name. The order in the document (Cancel, then withdraw) does not change |
+| **IX-D3** | **IS-RL-6, and Restore approval… on the canvas: the confirmation is placed clear of where the pointer pressed.** The control pressed passes its box to the confirmation it opens. If the acting button's columns are clear of that box, nothing is done. If not, the two buttons change sides, and if that clears the columns it stays so: no scrolling can then bring them together. Only where neither does (an upright phone), and the acting button would stand in the pressed rows, is the row of buttons moved within the confirmation, up or down, by the least that leaves 8 px |
+| **IX-D4** | That is settled over the page's first frames after opening, while the browser and `sticky-clearance.ts` bring the focused button into view, and then never again. No press is ignored and nothing waits: the buttons act from the first frame |
+| **IX-D5** | A keyboard's or an assistive technology's press gives no box, and changes nothing. The order in the document, the names, focus on the safe button, the consequences, and what is recorded do not change for anyone |
+| **IX-D6** | Scope in source: `library.tsx`, `playground.tsx`, `version-menu.tsx` (the item passes itself), and one small module. F-5's rules, IW-D1's rules and `sticky-clearance.ts` are not edited. No authority, host, journal, lock or recovery code is touched |
+
+## 32. Acceptance criteria
+
+At both A2UI versions; at 13 sizes for the probes, and the sizes named in the tests.
+
+| | Criterion |
+|---|---|
+| **IX-AC1** (IS-RL-7) | Restore approval… in the inspector, pressed at every place it can stand, in the Sample and in a project: the restoring button is at least 8 px to the side. Pressed twice for real where the rows meet, mouse and tap, 100 ms and 1,000 ms apart: nothing is restored, and no check is run |
+| **IX-AC2** (IS-RL-8) | The Playground's withdrawal, at every place, from 320 px to a desktop: at least 6 px to the side (that row's own gap). Pressed twice, mouse and tap: nothing is withdrawn |
+| **IX-AC3** (IS-RL-6) | The version menu's withdrawal and restoration, in the Sample and in a project with one version, from several scroll positions of the page: the acting button is at least 8 px away, sideways or vertically. Pressed twice, mouse and tap: nothing is withdrawn or restored |
+| **IX-AC4** | The same for Restore approval… on the canvas. The toolbar's stays clear |
+| **IX-AC5** | Deliberate use is unchanged: aimed at, each acting button acts at once, by mouse, tap, Enter and Space, and records what it did before; the restoration still runs the checks |
+| **IX-AC6** | Cancelling is unchanged: focus opens on the safe button where it did; it closes the confirmation and records nothing. Opened by keyboard, the buttons stand as they do with no pointer |
+| **IX-AC7** | The consequences as before; no horizontal overflow; targets keep their height; no axe finding |
+| **IX-AC8** | IX-AC1 to AC4 fail at the baseline's artifact on those assertions. Each part of IX-D1 to D3 removed, in a rebuilt artifact, is caught |
+| **IX-AC9** | What was accepted stays: F-5, IR-RL-5, IS-RL-1 and `composer-interaction-readiness.spec.ts` pass with none of their lines changed, except W4, which held Restore approval… where it stood because IS-RL-1's authorization did not name it. This one does; W4 is replaced by IX-AC1 |
+| **IX-AC10** | Regression, thresholds, isolation, checksums, production (GET only) and exact-head CI as IS-AC1 to IS-AC3 |
+
+Retained: IS-RL-2 to IS-RL-5 as they are, IS-RL-5 under A8; all of A8's items and every deferred obligation of A6-DECISIONS section 26.
