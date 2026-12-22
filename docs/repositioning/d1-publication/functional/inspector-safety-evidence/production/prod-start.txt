@@ -1,0 +1,31 @@
+checked (UTC): 2026-12-22T14:27:55Z
+## Deployments (newest first)
+ab486c29-3de3-49ef-9264-4290b2c8e702 2026-12-22T12:38:21.148368Z wrangler {"workers/triggered_by": "deployment"} [('c52fc021-484f-4d61-bf21-5edafece83e5', 100)]
+a24faa66-eb40-4561-86cc-65a1232af676 2026-12-20T20:41:42.290728Z wrangler {"workers/triggered_by": "deployment"} [('fc49c96c-882b-4292-995d-39f5db2fb482', 100)]
+20694888-1545-48d5-9085-86cafa7b9d25 2026-12-20T08:55:53.546002Z wrangler {"workers/triggered_by": "deployment"} [('40cab3b9-30a6-477e-b5d0-76fe38784d9e', 100)]
+48470200-05c4-4b56-9e39-7d06c2c5e2d9 2026-12-19T14:31:40.042049Z wrangler {"workers/triggered_by": "deployment"} [('c5ba85c6-efde-45e1-9c30-484a6c3b0267', 100)]
+## Recent versions (uploads)
+4937e869 2026-12-22T13:38:38.52359Z {"workers/alias": "claude-brave-ramanujan-9dup9k", "workers/triggered_by": "version_upload"}
+18b4023e 2026-12-22T12:48:34.963561Z {"workers/alias": "claude-brave-ramanujan-9dup9k", "workers/triggered_by": "version_upload"}
+95aa2e79 2026-12-22T12:41:04.305469Z {"workers/alias": "claude-brave-ramanujan-9dup9k", "workers/triggered_by": "version_upload"}
+c52fc021 2026-12-22T12:38:20.324817Z {"workers/triggered_by": "version_upload"}
+aa0cdbd7 2026-12-22T12:24:34.261566Z {"workers/alias": "claude-gallant-ramanujan-ysz280", "workers/triggered_by": "version_upload"}
+867439b1 2026-12-22T02:33:47.036389Z {"workers/alias": "claude-brave-ramanujan-9dup9k", "workers/triggered_by": "version_upload"}
+c7f892f4 2026-12-21T21:49:44.079095Z {"workers/alias": "claude-gallant-ramanujan-ysz280", "workers/triggered_by": "version_upload"}
+3be18ce6 2026-12-21T15:07:02.674479Z {"workers/alias": "claude-brave-ramanujan-9dup9k", "workers/triggered_by": "version_upload"}
+c52fc021-484f-4d61-bf21-5edafece83e5 2026-12-22T12:38:20.324817Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
+## Endpoints (GET)
+/api/authority {"error":"not-found","message":"No such endpoint."}
+ 404
+/api/authority/health {"error":"not-found","message":"No such endpoint."}
+ 404
+/api/models {"models":["scripted"]}
+ 200
+## Authority resources (2026-12-22T14:27:58Z)
+D1 databases: []
+Durable Object namespaces: [('af-site_P5Accounting', 'af-site')]
+Worker scripts: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+Custom domains: [('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('composer.aesthetic-function.com', 'dspack-studio-composer'), ('regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('www.aesthetic-function.com', 'af-site'), ('www.regularsuperhero.com', 'regular-superhero')]
+Worker routes on the aesthetic-function.com zone: []
+/api/authority 404
+/api/authority/health 404

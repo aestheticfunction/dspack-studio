@@ -786,3 +786,23 @@ decision is rewritten, and the accepted architecture is not widened.
 | The automatic post-merge review | One unrequested comment on #199: an evidence probe (`step-3/probe-focus-order/run.js`) cannot run where it is committed, beneath `"type": "module"`. The claim holds; the probe reproduces when run as CommonJS. Recorded as the candidate's own error (E-17); the preserved evidence is not changed |
 | Carried | IR-RL-1 to IR-RL-4 and IR-RL-6 to IR-RL-8; the reviews' test obligations (T-2, the 8 px, `example-json`); RU-RL-2 to RU-RL-4; **RO-1, RO-2 (recurring; targeted investigation required), RO-3 and RO-4**, separate from the checkpoint; the mutation-script concern; the pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; Recovery UX's optional test hardening (T-1 to T-5) and I-1 to I-3; the typed-input assessment; the catalog assessment; A7; L-2's RL-1 to RL-5; L-1 and L-3 to L-8; the one-showing recovery visibility limitation, accepted; U-1, U-2, A6.3b's O-1 to O-7 and L-2's final review's O-1 deferred; the strip limit 1.35 and the Overview limit 2.1 with its 1.40 to 1.70 watch, its excursions recorded and nothing recalibrated |
 | Not authorized | F-5's and IR-RL-5's corrections until separately authorized; experimental activation, hosted AI, authority provisioning, package publication, paid inference; **the next increment**, which requires its own authorization |
+
+## 27. Inspector Interaction Safety authorized (F-5 and IR-RL-5)
+
+The product owner authorized a bounded pre-Pilot increment, provisionally titled Inspector Interaction Safety, for the
+two corrections designated mandatory in sections 24 and 26. Sections 1 to 26 stand as written; no accepted decision is
+rewritten here.
+
+| | |
+|---|---|
+| Code baseline | `main` at `a7094c0eb4ffc991405323888fcb8ed7720509d0` |
+| Closure-record reference | The documentation-only closure records through `76876aa`, incorporated by the established procedure |
+| Reconciliation | Both findings reconciled with the governing records, the source and the independent review at `e09306d` before implementation; the plan and separate acceptance criteria recorded |
+| **F-5** | Prevent an ordinary repeated mouse press or tap on a state's Remove… control from confirming the removal because the confirmation appears beneath the original pointer position. Deliberate confirmation, cancellation, keyboard operation and the state and dependency semantics preserved. No arbitrary global delay; no redesign of Undo |
+| **IR-RL-5** | Correct the inspector's sticky tabs obscuring keyboard-focused controls, backward navigation at narrow sizes included. The accepted I4 approval-bar correction and the keyboard, mouse and touch behaviour of pull request 199 preserved |
+| Verification | Failing-first evidence for both; the reported viewport sizes, both A2UI versions, keyboard, mouse and emulated touch; meaningful negative controls; recovery behaviour, artifact isolation, performance thresholds and historical records preserved; regression, evidence checksums, read-only production verification and exact-head CI |
+| **E-17** | To be recorded without editing the preserved historical evidence |
+| Not authorized | A merge, a deployment or an activation; unrelated accessibility remediation; the reliability checkpoint; any subsequent roadmap increment |
+| Stop | A draft pull request, at **independent acceptance** |
+
+What the reconciliation found and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md).

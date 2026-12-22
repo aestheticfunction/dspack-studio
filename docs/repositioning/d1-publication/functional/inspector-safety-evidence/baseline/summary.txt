@@ -1,0 +1,81 @@
+# Read from the three .jsonl files beside this one by tools/geometry-summary.py and tools/real-summary.py. A2UI 0.9.1, main's experimental artifact.
+# dx: how far apart sideways the removing button and the pressed control are; negative = they share that many px of columns.
+G 0.9.1 1024x768  second               places 105, SHARED   0, widest    0.0 px; sideways apart [-80.7]
+G 0.9.1 1024x768  data-collection      places 105, SHARED   0, widest    0.0 px; sideways apart [-80.7]
+G 0.9.1 1024x768  data field Caption   places 105, SHARED   0, widest    0.0 px; sideways apart [21.33]
+G 0.9.1 1440x900  second               places 127, SHARED   0, widest    0.0 px; sideways apart [-80.7]
+G 0.9.1 1440x900  data-collection      places 127, SHARED   0, widest    0.0 px; sideways apart [-80.7]
+G 0.9.1 1440x900  data field Caption   places 127, SHARED   0, widest    0.0 px; sideways apart [21.33]
+G 0.9.1 320x568   second               places  49, SHARED   0, widest    0.0 px; sideways apart [-80.7]
+G 0.9.1 320x568   data-collection      places  49, SHARED   9, widest   80.7 px; sideways apart [-80.7]
+G 0.9.1 320x568   data field Caption   places  49, SHARED   0, widest    0.0 px; sideways apart [2.33]
+G 0.9.1 360x640   second               places  59, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 360x640   data-collection      places  59, SHARED   5, widest   11.9 px; sideways apart [-11.95]
+G 0.9.1 360x640   data field Caption   places  59, SHARED   0, widest    0.0 px; sideways apart [42.33]
+G 0.9.1 375x548   second               places  46, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 375x548   data-collection      places  46, SHARED  11, widest   11.9 px; sideways apart [-11.95]
+G 0.9.1 375x548   data field Caption   places  46, SHARED   0, widest    0.0 px; sideways apart [57.33]
+G 0.9.1 375x667   second               places  62, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 375x667   data-collection      places  62, SHARED   3, widest   11.9 px; sideways apart [-11.95]
+G 0.9.1 375x667   data field Caption   places  62, SHARED   0, widest    0.0 px; sideways apart [57.33]
+G 0.9.1 390x664   second               places  62, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 390x664   data-collection      places  62, SHARED   3, widest   11.9 px; sideways apart [-11.95]
+G 0.9.1 390x664   data field Caption   places  62, SHARED   0, widest    0.0 px; sideways apart [72.33]
+G 0.9.1 390x844   second               places  85, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 390x844   data-collection      places  85, SHARED   0, widest    0.0 px; sideways apart [-11.95]
+G 0.9.1 390x844   data field Caption   places  85, SHARED   0, widest    0.0 px; sideways apart [72.33]
+G 0.9.1 640x360   second               places  21, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 640x360   data-collection      places  21, SHARED   6, widest   11.9 px; sideways apart [-11.95]
+G 0.9.1 640x360   data field Caption   places  20, SHARED   0, widest    0.0 px; sideways apart [322.33]
+G 0.9.1 768x1024  second               places  85, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 768x1024  data-collection      places  85, SHARED   0, widest    0.0 px; sideways apart [-11.95]
+G 0.9.1 768x1024  data field Caption   places  85, SHARED   0, widest    0.0 px; sideways apart [450.33]
+G 0.9.1 844x390   second               places  25, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 844x390   data-collection      places  25, SHARED   8, widest   11.9 px; sideways apart [-11.95]
+G 0.9.1 844x390   data field Caption   places  25, SHARED   0, widest    0.0 px; sideways apart [526.33]
+G 0.9.1 880x450   second               places  33, SHARED   0, widest    0.0 px; sideways apart [146.23]
+G 0.9.1 880x450   data-collection      places  33, SHARED  12, widest   11.9 px; sideways apart [-11.95]
+G 0.9.1 880x450   data field Caption   places  33, SHARED   0, widest    0.0 px; sideways apart [562.33]
+A 0.9.1 390x844 padding none | Shift+Tab onto the tab moves the panel by [0, 0] | a section reached from elsewhere stands 7.95 px below the tabs
+A 0.9.1 390x844 padding 52px | Shift+Tab onto the tab moves the panel by [-300, -305] | a section reached from elsewhere stands 59.95 px below the tabs
+A 0.9.1 844x390 padding none | Shift+Tab onto the tab moves the panel by [0, 0] | a section reached from elsewhere stands 7.83 px below the tabs
+A 0.9.1 844x390 padding 52px | Shift+Tab onto the tab moves the panel by [-125, -125] | a section reached from elsewhere stands 59.83 px below the tabs
+W 0.9.1 1024x480  Withdraw approval…   places   1, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 1024x768  Withdraw approval…   places  43, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 1440x900  Withdraw approval…   places  43, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 320x568   Withdraw approval…   places  43, SHARED   8, widest  146.0 px; sideways apart [-146]
+W 0.9.1 360x640   Withdraw approval…   places  40, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 375x548   Withdraw approval…   places  36, SHARED   1, widest  146.0 px; sideways apart [-146]
+W 0.9.1 375x667   Withdraw approval…   places  36, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 390x664   Withdraw approval…   places  36, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 390x844   Withdraw approval…   places  36, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 640x360   Withdraw approval…   places  32, SHARED  12, widest  146.0 px; sideways apart [-146]
+W 0.9.1 768x1024  Withdraw approval…   places  33, SHARED   0, widest    0.0 px; sideways apart [-146]
+W 0.9.1 844x390   Withdraw approval…   places  33, SHARED  11, widest  146.0 px; sideways apart [-146]
+W 0.9.1 880x450   Withdraw approval…   places  33, SHARED   3, widest  146.0 px; sideways apart [-146]
+
+## The double press, made for real
+0.9.1 1024x480  Remove… for a state nothing depends on       mouse  100 ms scrolls: page, places 35, shared 0, area None -> no shared place
+0.9.1 1024x480  Remove… for a state nothing depends on       tap   1000 ms scrolls: page, places 35, shared 0, area None -> no shared place
+0.9.1 320x568   Remove… for a state nothing depends on       mouse  100 ms scrolls: panel, places 29, shared 0, area None -> no shared place
+0.9.1 320x568   Remove… for a state nothing depends on       tap   1000 ms scrolls: panel, places 29, shared 0, area None -> no shared place
+0.9.1 360x640   Remove… for a state nothing depends on       mouse  100 ms scrolls: panel, places 34, shared 0, area None -> no shared place
+0.9.1 360x640   Remove… for a state nothing depends on       tap   1000 ms scrolls: panel, places 34, shared 0, area None -> no shared place
+0.9.1 844x390   Remove… for a state nothing depends on       mouse  100 ms scrolls: panel, places 17, shared 0, area None -> no shared place
+0.9.1 844x390   Remove… for a state nothing depends on       tap   1000 ms scrolls: panel, places 17, shared 0, area None -> no shared place
+0.9.1 1024x480  Remove… for a state others depend on         mouse  100 ms scrolls: page, places 35, shared 2, area [80.7, 17.06] -> REMOVED
+0.9.1 1024x480  Remove… for a state others depend on         tap   1000 ms scrolls: page, places 35, shared 2, area [80.7, 17.06] -> REMOVED
+0.9.1 320x568   Remove… for a state others depend on         mouse  100 ms scrolls: panel, places 29, shared 4, area [80.7, 40.94] -> REMOVED
+0.9.1 320x568   Remove… for a state others depend on         tap   1000 ms scrolls: panel, places 29, shared 4, area [80.7, 40.94] -> REMOVED
+0.9.1 360x640   Remove… for a state others depend on         mouse  100 ms scrolls: panel, places 34, shared 2, area [11.95, 16.06] -> REMOVED
+0.9.1 360x640   Remove… for a state others depend on         tap   1000 ms scrolls: panel, places 34, shared 2, area [11.95, 16.06] -> REMOVED
+0.9.1 844x390   Remove… for a state others depend on         mouse  100 ms scrolls: panel, places 17, shared 7, area [11.95, 39.06] -> REMOVED
+0.9.1 844x390   Remove… for a state others depend on         tap   1000 ms scrolls: panel, places 17, shared 7, area [11.95, 39.06] -> REMOVED
+0.9.1 1024x480  Withdraw approval…                           mouse  100 ms scrolls: page, places 29, shared 5, area [146, 27.38] -> WITHDRAWN
+0.9.1 1024x480  Withdraw approval…                           tap   1000 ms scrolls: page, places 29, shared 5, area [146, 27.38] -> WITHDRAWN
+0.9.1 320x568   Withdraw approval…                           mouse  100 ms scrolls: panel, places 28, shared 4, area [146, 43.75] -> WITHDRAWN
+0.9.1 320x568   Withdraw approval…                           tap   1000 ms scrolls: panel, places 28, shared 4, area [146, 43.75] -> WITHDRAWN
+0.9.1 360x640   Withdraw approval…                           mouse  100 ms scrolls: panel, places 27, shared 0, area None -> no shared place
+0.9.1 360x640   Withdraw approval…                           tap   1000 ms scrolls: panel, places 27, shared 0, area None -> no shared place
+0.9.1 844x390   Withdraw approval…                           mouse  100 ms scrolls: panel, places 23, shared 6, area [146, 38.23] -> WITHDRAWN
+0.9.1 844x390   Withdraw approval…                           tap   1000 ms scrolls: panel, places 23, shared 6, area [146, 38.23] -> WITHDRAWN

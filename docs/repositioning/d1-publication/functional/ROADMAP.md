@@ -1171,6 +1171,15 @@ Record: [RECOVERY-UX.md](RECOVERY-UX.md), section 20; [A6-DECISIONS.md](A6-DECIS
 
 Record: [INTERACTION-READINESS.md](INTERACTION-READINESS.md), section 26; [A6-DECISIONS.md](A6-DECISIONS.md), section 26; evidence [interaction-readiness-evidence/closure/](interaction-readiness-evidence/closure/).
 
+### 7.53 Inspector Interaction Safety (F-5, IR-RL-5): authorized, at the independent acceptance checkpoint
+
+The owner authorized the two mandatory pre-Pilot corrections that interaction readiness's closure carried, as one
+bounded increment ([A6-DECISIONS.md](A6-DECISIONS.md), section 27; [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md)): **F-5**,
+a second press where a state's Remove… was pressed can remove the state; and **IR-RL-5**, the inspector's sticky tabs
+cover a control reached by keyboard. E-17 is recorded with the preserved evidence unchanged. The reconciliation found
+F-5's hazard on Withdraw approval… as well (IS-RL-1); it is outside the authorization and is recorded for the owner. The
+stop is a draft pull request at independent acceptance. The reliability checkpoint, A7 and A8 are not begun.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked
