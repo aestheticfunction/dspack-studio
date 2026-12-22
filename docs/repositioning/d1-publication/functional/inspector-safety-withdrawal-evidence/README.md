@@ -12,6 +12,7 @@ evidence, in `../inspector-safety-evidence/`, is not edited.
 | `passing/` | `first-form/`: the head against `8343228`'s tests, with W2's two failures at 320 × 568 explained in section 23; `routes/`: the baseline's routes measured again; `escape/`: Escape and the Tab order, before and after; `pictures/` |
 | `controls/` | Each negative control's one change (`*.diff`) and its runs in both versions |
 | `repeated/` | The whole spec as committed (83 tests), three times in each version |
+| `review-walk/` | The independent review's own Q2, copied unedited into `e2e/` for the run and removed after, in both versions; `summary.txt` sets it beside the increment's run |
 | `regression/` | Every suite, complete |
 | `isolation/` | The three artifacts of the head against those before, and the default against `main`'s; the builds and the deployment guards |
 | `identity/` | Every checksum manifest verified from a clean extract |

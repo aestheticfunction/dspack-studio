@@ -827,4 +827,6 @@ IS-RL-1. Section 27 stands as written.
 | Not authorized | A merge, a deployment, an activation, or a subsequent increment |
 | Stop | Pull request 200 kept in draft, at **independent acceptance** |
 
-The criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 17 onward.
+The criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 17 onward. Withdraw approval… is corrected and awaits
+independent acceptance. The same fault was found on three neighbours, which this authorization does not name and which are left as
+they were, for the owner: the version menu's withdrawal (IS-RL-6), Restore approval… (IS-RL-7) and the Playground's withdrawal (IS-RL-8).

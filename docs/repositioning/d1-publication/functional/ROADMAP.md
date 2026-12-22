@@ -1181,7 +1181,8 @@ F-5's hazard on Withdraw approval… as well (IS-RL-1); it is outside the author
 stop is a draft pull request at independent acceptance. The reliability checkpoint, A7 and A8 are not begun.
 
 The owner then extended it, in the same pull request, to resolve IS-RL-1 ([A6-DECISIONS.md](A6-DECISIONS.md), section 28;
-INSPECTOR-SAFETY.md, sections 17 onward). IS-RL-5 is retained under A8. The stop is the same.
+INSPECTOR-SAFETY.md, sections 17 onward). IS-RL-5 is retained under A8. Withdraw approval… is
+corrected; three neighbours with the same fault (IS-RL-6 to IS-RL-8) are recorded for the owner and not changed. The stop is the same.
 
 ## 8. Unchanged boundaries
 

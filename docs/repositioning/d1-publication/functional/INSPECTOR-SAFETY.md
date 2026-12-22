@@ -428,4 +428,50 @@ Each is one change to the head's source, built, and run at both versions
 
 ## 25. Regression, isolation, production
 
-**Pending.** The complete regression is running; this section, the acceptance table and the checksums follow it.
+| What | Result |
+|---|---|
+| `pnpm test`; `pnpm -r typecheck` | Both exit 0 |
+| Experimental suite, complete, 0.9.1 and 1.0 | 954 passed; 435 passed, 5 skipped. Exactly the increment's 924 and 405 with the 30 new tests in each; the same five skips. The withdrawal, authority, refinement, version menu, Playground, recovery, journal and lock specs are among them, none of their lines changed |
+| **F-5, IR-RL-5, #199** (IW-AC8) | In those runs: the increment's 53 tests and `composer-interaction-readiness.spec.ts`'s 53 pass in each version, not a line changed |
+| **The independent review's own Q2, unedited** | Every control by Tab and Shift+Tab, and from every wheel position, with `withdraw-confirm` and `restore-confirm` open, 6 sizes, both versions: **all clear**, as before. `withdraw-confirm` is 9 px taller on a desktop and as tall as it was at the other four sizes ([review-walk/summary.txt](inspector-safety-withdrawal-evidence/review-walk/summary.txt)). The review's other parts were not run again: what they exercise is unchanged since the increment ran them |
+| The whole spec, 83 tests, three more times in each version | 498 of 498 |
+| Local-only, smoke, agent, agent with the experimental build | 69, 131, 90 and 10 passed |
+| Performance | No threshold changed; their tests are in the suites above |
+| **Default artifact** | **Unchanged**, against `5d15c3f`'s and against `main`'s: no difference beyond per-build values; clean of 138 markers |
+| Experimental and local-only artifacts | 51 of 58 files byte-identical to `5d15c3f`'s. In the application chunk that differs, exactly three places differ: the two class names and the CSS ([pair-experimental.txt](inspector-safety-withdrawal-evidence/isolation/pair-experimental.txt)). The webpack runtime differs by content hashes and a renaming of two letters; the rest are per-build values |
+| Deployment guards | Both pass |
+| Manifests, from a clean extract | 62, 61 in full: this extension's own, and every earlier one as before, the inherited `a6-2-evidence/main-ci-failure` at 27 of 28 among them ([identity/](inspector-safety-withdrawal-evidence/identity/)) |
+| Production, GET only | 19:57 and 21:10 UTC: the same deployment `ab486c29`, version `c52fc021` at 100%, `HOSTED_AI` "off", `/api/models` `scripted` only, `/api/authority` 404, no D1 database. This branch's pushes uploaded preview versions only |
+| Exact-head CI | In the pull request's description: a commit that recorded it would move the head |
+
+One run of the regression was stopped a few minutes in and started again, so that its logs are written outside the repository until
+complete. Its unfinished output was not kept; nothing had failed in it when it was stopped.
+
+## 26. Acceptance criteria
+
+| | Met | By |
+|---|---|---|
+| IW-AC1 | Yes | W1, 11 cases in each version: at least 18 px apart |
+| IW-AC2 | Yes, as W2 now stands (section 23) | W2, mouse and tap |
+| IW-AC3 | Yes | W3: mouse, tap, Enter, Space; one withdrawal recorded, of the same form |
+| IW-AC4 | Yes | W3; the Escape probe |
+| IW-AC5 | Yes | W3 |
+| IW-AC6 | Yes | The existing specs unmodified; W4; Restore approval… measured the same at all 13 sizes, by both routes |
+| IW-AC7 | Yes | Sections 22 and 24 |
+| IW-AC8 | Yes | Section 25 |
+| IW-AC9 | Yes, with CI in the pull request | Section 25 |
+
+## 27. Retained, and for the owner
+
+**IS-RL-1 is resolved for the control it names**, Withdraw approval… in the inspector, in the Sample and in a project. Section 21
+otherwise stands:
+
+- **IS-RL-5** stays under A8, unchanged.
+- **IS-RL-6, IS-RL-7 and IS-RL-8 ask for a decision.** Each is the same fault on another control, there before this increment, and
+  none is changed or made worse here. IS-RL-7 matters most: it **grants** an approval on a second press, once the checks pass. It and
+  IS-RL-8 look open to the same layout rule. IS-RL-6 is not (IW-D5), and still withdraws on a phone held sideways.
+
+## 28. The stop
+
+Pull request 200 stays a draft, at **independent acceptance**. Nothing was merged, deployed or activated, and no review was acted on.
+The reliability checkpoint, A7 and A8 are not begun.
