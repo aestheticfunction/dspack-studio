@@ -1,0 +1,347 @@
+size | target | placement | input | A outcome | A after | B outcome | B after | change
+390x844 | Cancel | clear | double | as meant |  | as meant |  | same
+390x844 | Cancel | clear | drag-off | as meant | clear | as meant | clear | same
+390x844 | Cancel | clear | held | as meant |  | as meant |  | same
+390x844 | Cancel | clear | quick | as meant |  | as meant |  | same
+390x844 | Cancel | clear | shift-tab | as meant |  | as meant |  | same
+390x844 | Cancel | clear | tab | as meant |  | as meant |  | same
+390x844 | Cancel | clear | tap | as meant |  | as meant |  | same
+390x844 | Cancel | partly | double | lost | clear | as meant |  | delivered
+390x844 | Cancel | partly | drag-off | as meant | clear | as meant | clear | same
+390x844 | Cancel | partly | held | lost | clear | as meant |  | delivered
+390x844 | Cancel | partly | quick | as meant |  | as meant |  | same
+390x844 | Cancel | partly | shift-tab | as meant |  | as meant |  | same
+390x844 | Cancel | partly | tab | as meant |  | as meant |  | same
+390x844 | Cancel | partly | tap | as meant |  | as meant |  | same
+390x844 | Summary | above | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | Summary | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | Summary | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | checkbox box | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | above | held | lost | clear, guidance shown | as meant | clear, guidance shown | delivered
+390x844 | checkbox box | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | checkbox box | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | partly | held | lost | clear, guidance shown | as meant | clear, guidance shown | delivered
+390x844 | checkbox box | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox box | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | checkbox label | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | checkbox label | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | checkbox label | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | example value field | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | example value field | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | example value field | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | above | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+390x844 | kind select | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+390x844 | kind select | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Cancel | clear | double | as meant |  | as meant |  | same
+768x1024 | Cancel | clear | drag-off | as meant | clear | as meant | clear | same
+768x1024 | Cancel | clear | held | as meant |  | as meant |  | same
+768x1024 | Cancel | clear | quick | as meant |  | as meant |  | same
+768x1024 | Cancel | clear | shift-tab | as meant |  | as meant |  | same
+768x1024 | Cancel | clear | tab | as meant |  | as meant |  | same
+768x1024 | Cancel | clear | tap | as meant |  | as meant |  | same
+768x1024 | Cancel | partly | double | lost | clear | as meant |  | delivered
+768x1024 | Cancel | partly | drag-off | as meant | clear | as meant | clear | same
+768x1024 | Cancel | partly | held | lost | clear | as meant |  | delivered
+768x1024 | Cancel | partly | quick | as meant |  | as meant |  | same
+768x1024 | Cancel | partly | shift-tab | as meant |  | as meant |  | same
+768x1024 | Cancel | partly | tab | as meant |  | as meant |  | same
+768x1024 | Cancel | partly | tap | as meant |  | as meant |  | same
+768x1024 | Summary | above | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+768x1024 | Summary | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | Summary | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+768x1024 | checkbox box | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | above | held | lost | clear, guidance shown | as meant | clear, guidance shown | delivered
+768x1024 | checkbox box | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+768x1024 | checkbox box | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | partly | held | lost | clear, guidance shown | as meant | clear, guidance shown | delivered
+768x1024 | checkbox box | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox box | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+768x1024 | checkbox label | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+768x1024 | checkbox label | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | checkbox label | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | above | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+768x1024 | example value field | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | example value field | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | above | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+768x1024 | kind select | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+768x1024 | kind select | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Cancel | clear | double | as meant | UNDER BAR | as meant | UNDER BAR | same
+844x390 | Cancel | clear | drag-off | as meant | clear | as meant | clear | same
+844x390 | Cancel | clear | held | as meant |  | as meant |  | same
+844x390 | Cancel | clear | quick | as meant |  | as meant |  | same
+844x390 | Cancel | clear | shift-tab | as meant |  | as meant |  | same
+844x390 | Cancel | clear | tab | as meant |  | as meant |  | same
+844x390 | Cancel | clear | tap | as meant |  | as meant |  | same
+844x390 | Cancel | partly | double | lost | clear | as meant |  | delivered
+844x390 | Cancel | partly | drag-off | as meant | clear | as meant | clear | same
+844x390 | Cancel | partly | held | lost | clear | as meant |  | delivered
+844x390 | Cancel | partly | quick | lost | clear | as meant |  | delivered
+844x390 | Cancel | partly | shift-tab | as meant |  | as meant |  | same
+844x390 | Cancel | partly | tab | as meant |  | as meant |  | same
+844x390 | Cancel | partly | tap | as meant |  | as meant |  | same
+844x390 | Summary | above | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | Summary | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | Summary | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | checkbox box | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | above | held | lost | clear, guidance shown | as meant | clear, guidance shown | delivered
+844x390 | checkbox box | above | quick | lost | clear, guidance shown | as meant | clear, guidance shown | delivered
+844x390 | checkbox box | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | checkbox box | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | partly | held | lost | clear, guidance shown | as meant | clear, guidance shown | delivered
+844x390 | checkbox box | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox box | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | checkbox label | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | checkbox label | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | checkbox label | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | example value field | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | example value field | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | example value field | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | above | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | kind select | above | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | above | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | above | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | above | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | above | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | above | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | clear | double | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | clear | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | clear | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | clear | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | clear | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | clear | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | clear | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | partly | double | lost | clear, guidance shown | lost | clear, guidance shown | same
+844x390 | kind select | partly | drag-off | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | partly | held | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | partly | quick | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | partly | shift-tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | partly | tab | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+844x390 | kind select | partly | tap | as meant | clear, guidance shown | as meant | clear, guidance shown | same
+
+A as meant: 301
+A lost: 38
+B as meant: 315
+B lost: 24
+delivered: 14
+same: 325

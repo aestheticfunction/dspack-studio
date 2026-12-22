@@ -1,0 +1,24 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 044f0bd9..23b3718b 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -143,6 +143,10 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+       .map((r) => r.bottom);
+     if (overlaps) ends.push(box.bottom);
+     if (!ends.length) return;
++    if (pressing && overlaps) {
++      revealDue = true;
++      return;
++    }
+     const by = Math.min(Math.ceil(Math.max(...ends) - (barTop - GAP)), Math.floor(box.top - top));
+     if (by > 0) panel.scrollTop += by;
+   };
+@@ -151,7 +155,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     queued = 0;
+     measure();
+     // TR3-D1: not while a press is under way; the reveal stays due, and is made on the frame after the press ends.
+-    if (revealDue && !pressing) {
++    if (revealDue) {
+       revealDue = false;
+       reveal();
+     }

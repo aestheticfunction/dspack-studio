@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 044f0bd9..0335014f 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -185,7 +185,6 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+   const onPressEnd = () => {
+     if (!pressing) return;
+     pressing = false;
+-    soon();
+   };
+   const onKey = (event: KeyboardEvent) => {
+     if (event.key !== "Shift" && event.key !== "Control" && event.key !== "Alt" && event.key !== "Meta") onPressEnd();

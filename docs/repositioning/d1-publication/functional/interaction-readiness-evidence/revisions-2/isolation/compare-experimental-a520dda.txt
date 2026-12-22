@@ -1,0 +1,20 @@
+[experimental, a520dda -> head]
+main: 58 files, build id Xom3os3NAukAFPBb1eH0u
+candidate: 58 files, build id m4qJZidT_hfY7jfxKbXd-
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: True
+  renamed: _next/static/chunks/373.5546fccf7f929686.js -> _next/static/chunks/373.b772898ea4975129.js
+  renamed: _next/static/chunks/652.930c5ca984d997b3.js -> _next/static/chunks/652.dec414e28c46fcc3.js
+  renamed: _next/static/chunks/822.8e11d9465f0a3c1c.js -> _next/static/chunks/822.deb419fec94b274b.js
+  renamed: _next/static/chunks/webpack-85df6b5df67fdcbb.js -> _next/static/chunks/webpack-3ef11cbb1c66760c.js
+byte-identical: 51; differing: 7
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/652.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-85df6b5df67fdcbb.js']; candidate ['_next/static/chunks/webpack-3ef11cbb1c66760c.js']
+differences not explained by these per-build values: 2
+EXIT 1

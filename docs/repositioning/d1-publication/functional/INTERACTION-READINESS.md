@@ -9,9 +9,9 @@ done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), sect
 TR-2. Section 22 was written before their code, as sections 1 to 8 were; section 23 records what was done and
 observed. The direction is A6-DECISIONS section 24. The stop is at targeted independent acceptance.
 
-**Second targeted revisions directed** after the targeted independent review (TARGETED REVISIONS REQUIRED, F-2, with
-F-3 and F-4): TR-3, TR-4 and TR-5, in section 24 and after, written before their code; the direction is A6-DECISIONS
-section 25. The stop is at targeted independent acceptance.
+**Second targeted revisions directed and built** after the targeted independent review (TARGETED REVISIONS REQUIRED,
+F-2, with F-3 and F-4): TR-3, TR-4 and TR-5. Section 24 was written before their code; section 25 records what was
+done and observed. The direction is A6-DECISIONS section 25. The stop is at targeted independent acceptance.
 
 | | |
 |---|---|
@@ -20,6 +20,7 @@ section 25. The stop is at targeted independent acceptance.
 | Branch | `claude/brave-ramanujan-9dup9k` |
 | Code head | `150807a9187820bc838f0b44b60ce373872b6f42`, the last commit that changes code or tests; the commits after it change `docs/` only |
 | Revised code head | `9aca42dead4ad46bb8d08367125fcf72d82f7b2c`, the targeted revisions' last commit that changes code or tests (section 23); the commits after it change `docs/` only |
+| Second revised code head | `efd4a2ff60b11591cd9920df45654f5bdf8a3928`, the second targeted revisions' last commit that changes code or tests (section 25); the commits after it change `docs/` only |
 | Authorized | A bounded pre-Pilot accessibility and interaction-readiness increment: **I4** (the sticky approval bar over keyboard focus), **RU-RL-1** (Check again and the sweep after a returned outcome, unguarded) and **RU-RL-1a** (focus lost after a refused recovery action; with it, the separately reported focus-stealing concern) |
 | Not done, and not authorized | A workspace redesign; any change of recovery architecture, storage, journal, registry confirmation or lock semantics; the reliability checkpoint and its six items; RO-1 to RO-4; remediation of historical evidence; catalog expansion; A7; A8, whose real-device and screen-reader verification stays mandatory and is not begun; a merge, a deployment or an activation of this work; self-acceptance |
 | Evidence | [interaction-readiness-evidence/](interaction-readiness-evidence/), with a SHA256SUMS manifest |
@@ -622,7 +623,7 @@ P6 and P7 do not exercise it (22.6).
 | | Decision |
 |---|---|
 | **TR1-D1** | In `reveal()`, when the focused control overlaps the bar **and the bar is at the panel's foot** (`travel` 0 or less: it cannot move down), the panel is scrolled on just enough for the control's box, and the guidance below it, to end 8 px above the bar (the gap I4-D1 and I4-D2 use); never so far that the control's top passes under the panel's tabs (or, with none, its content's top). Taller than the room, the control's top is kept and the rest is shown as far as it goes (as IR-RL-4 for guidance). When the bar is in the flow above the foot (`travel` above 0), the existing scroll back for a sticky tab under it is unchanged. Step 1 (focus in the bar) and step 3 (the bar above the control) are unchanged; so is step 4 for a control wholly above the bar |
-| **TR1-D2** | It applies however focus arrived, as I4-D2's guidance reveal already does: by Tab, by script, or by a tap or click on the part of a field shown above the bar, which then moves up by the part that was under the bar. The module cannot tell how focus arrived (a text field matches `:focus-visible` whichever way), and a field partly under a bar is the same obstruction to a pointer user who is about to type |
+| **TR1-D2** | It applies however focus arrived, as I4-D2's guidance reveal already does: by Tab, by script, or by a tap or click on the part of a field shown above the bar, which then moves up by the part that was under the bar. The module cannot tell how focus arrived (a text field matches `:focus-visible` whichever way), and a field partly under a bar is the same obstruction to a pointer user who is about to type. *Corrected at the second targeted revisions (section 24.5, R-5): TR1-D2 considered only fields. With a control that acts on a click, the move made a frame after a mouse press took the control from under the pointer before the release, and the click was lost (F-2, at `a520dda`), as the guidance step had since `143e516` (F-3). Since `81f3af79` no move is made while a pointer's press is under way; it is made once the press is over (TR3-D1, section 25)* |
 | **TR1-D3** | Only `sticky-clearance.ts` changes for TR-1: no layout, style, markup, tab order or bar change, as the review requires. The scroll padding (I4-D1) stays the means for every other control; TR1-D1 is the step after it for a control the browser leaves under the bar |
 | **TR1-D4** | IR-RL-5 is not touched: the new step never moves a control under the tabs, and nothing is added for the tabs' own case. Its counts are measured again with the review's own probe (22.5, TR1-AC4) |
 
@@ -662,7 +663,10 @@ Evidence types as in section 8.
   text area's box, the step finds nothing to do; one that scrolls neither box nor caret clear is A8's to find.
 - **IR-RL-8** (new): TR1-D1 is general, but only the two fields of the review's walk are tested; the Examples tab's
   JSON field (eight rows) is not. At a short viewport it may be taller than the room between the tabs and the bar;
-  then its top is kept and the rest shown as far as it goes.
+  then its top is kept and the rest shown as far as it goes. *Added at the second targeted revisions (section 24.5): the
+  second review exercised `example-json`: cleared wherever it fits at every size the increment names and at the two
+  landscape sizes; under about 350 px of height its top is kept and the line being edited is shown. Not reopened;
+  still not exercised by this increment's tests (section 24.6)*
 - **IR-RL-5**: the owner's designation (22.1). Not corrected here.
 - IR-RL-2 to IR-RL-4 and IR-RL-6 as written (IR-RL-6 with TR2-D2's correction); every deferred obligation of section 21
   and of the review's section 11 preserved.
@@ -720,7 +724,15 @@ At the revised head, both A2UI versions (`revisions/passing/`):
   none left the field on the bar or under the tabs. Each field, and Summary's hint, ends at least 8 px above the bar
   but one: at 390 × 844 from 1,960 px the state's description already stood 1.7 px above the bar before the Tab, and
   the browser did not move it. It does not overlap the bar, so TR1-D1 does not act (as written); it is wholly shown,
-  and its focus indicator is its border colour, inside its box.
+  and its focus indicator is its border colour, inside its box. *Corrected at the second targeted revisions (section
+  24.5, R-3 and R-4): the field's focus indicator is not its border colour alone. Focused from the keyboard it also
+  carries the global `:focus-visible` outline (2 px, solid, offset 2 px), whose lower side lies 2 to 4 px below the
+  box; at that position (gap 1.67 px) the ring's lower side is wholly under the bar, three sides and the border colour
+  in view. The case meets the criteria as written (I4-AC2, TR1-AC1) and is one of a band (N-5: nine positions at
+  360 × 800 and at 390 × 844, eight at 320 × 568 and at 768 × 1024; section 25.6). "Each field, and Summary's hint,
+  ends at least 8 px above the bar but one" is true of P6's 63 positions only: a pixel at a time, the state's
+  description is left inside the 8 px line at those positions (N-5, unchanged), and Summary's hint was hidden under
+  the bar at one position at each landscape size (F-4, corrected by TR-4; section 25)*
 - **P7** (TR1-AC2): at 800 × 360 Summary at 177 to 260 px, its hint ending at 282, the bar from 291; at 844 × 390 at
   207 to 290, the hint at 312, the bar from 321. Every other stop, forwards and backwards, as before.
 - **P1 to P5** (TR1-AC5) pass unchanged, P4 included (no padding and no move at 1024 × 768 and 1440 × 900).
@@ -878,7 +890,7 @@ None changes what was directed or any accepted rule. TR1-D1 to D4 and TR2-D1 to 
 | TR2-AC2 | This record; the module | **Met**: sections 3.1 and 18 and the module's header corrected on `promote-confirm`; `reveal()`'s comment; IR-RL-5 restated with the owner's designation |
 | TR2-AC3 | Isolation (23.7) | **Met**: both comments corrected; chunk 113 byte-identical to `143e516`'s |
 | TR-AC4 | 23.6, 23.7; CI in the pull request | **Met locally**: `pnpm test` and typecheck pass; every browser suite passes, the experimental suite 1,203 and 5 skipped, none failed or flaky (23.6); the review's 144 of 144 verified (`a27bce7`); the performance thresholds untouched. The evidence manifests at the head and exact-head CI are read after this record is committed, and are in the pull request's description |
-| I4-AC2, I4-AC3 (TR2-D1) | P2, P6, P7, the review's Q1 and Q5 | **Not met at `143e516`; met at the revised head** at 390, 360 and 768 px, and at 800 × 360 and 844 × 390 |
+| I4-AC2, I4-AC3 (TR2-D1) | P2, P6, P7, the review's Q1 and Q5 | **Not met at `143e516`; met at the revised head** at 390, 360 and 768 px, and at 800 × 360 and 844 × 390. *Corrected at the second targeted revisions (section 24.5, R-4): at the revised head (`a520dda`) I4-AC3 is met but for F-4, Summary's hint under the bar at one whole-pixel position at each landscape size (corrected by TR-4, P8); and a control pressed with a mouse near the bar was moved before the release (F-2, F-3; corrected by TR-3, P9). Sections 25.4 and 25.11* |
 
 ### 23.11 Retained, at the revised head
 
@@ -982,9 +994,9 @@ the button up, nothing else between.
 | **TR3-AC2** (F-3) | The same sizes and versions: `new-field-required` wholly shown 9 px above the bar, its hint under the bar, pressed with the mouse at its centre and held, changes; once the press is over its hint ends above the bar (P9) |
 | **TR3-AC3** (touch preserved) | The same placements tapped (emulated touch, 390 × 844 and 844 × 390, both versions): the checkbox changes and Cancel acts; `edit-summary` partly under the bar, tapped above the bar, has focus and is then wholly clear of the bar with its hint above it, as at `a520dda` (P10) |
 | **TR3-AC4** (mouse on other controls, and deliberate focus) | `edit-summary` partly under the bar, pressed with the mouse above the bar and held: focused, takes typed text, and once the press is over is wholly clear with its hint above the bar. With a press held on `new-field-required`, focus moved by script to `new-field-name`: when the press ends, focus is still on `new-field-name` and the panel is not scrolled for the checkbox. Both at 390 × 844 and 844 × 390, both versions (P10) |
-| **TR3-AC5** (keyboard preserved) | P1 to P7 pass unchanged at both versions, once and five times over. A press the page did not see end (a `pointerdown` in the panel with no release) does not hold the keyboard back: Tab from it reaches `edit-summary` partly under the bar, and it is cleared with its hint shown (P11) |
-| **TR3-AC6** (failing first, controls) | P9 fails at `a520dda`'s artifact at both versions, on the F-2 cases and on the F-3 case. Negative controls in rebuilt artifacts, both versions: NC-P1 (no press tracked) fails P9; NC-P2 (only TR1-D1's step waits, not the guidance step) fails P9's F-3 case and passes its F-2 cases; NC-P3 (nothing asked for when the press ends) fails P10's after-the-press assertions; NC-P4 (TR3-D2 removed) fails P11; NC-P5 (the wait ends at the next frame, not at the release) fails P9 |
-| **TR3-AC7** (the matrix) | Before the implementation is completed: keyboard (Tab, Shift+Tab, Space, Enter), mouse (held, quick, double click, press and drag off) and emulated touch (tap) on the checkbox's box, its label, Cancel, a text field, `edit-summary` and the kind select, in three placements (clear; wholly above with the guidance under the bar; partly under the bar), at 390 × 844, 768 × 1024 and 844 × 390, at both versions, at `a520dda` and at the candidate. No activation delivered at `a520dda` or at `main` is lost at the candidate; every activation lost at `a520dda` for F-2 and F-3 is delivered; the guidance shown after a press at `a520dda` is shown at the candidate once the press is over; the keyboard rows are the same. Departures recorded, not hidden |
+| **TR3-AC5** (keyboard preserved) | P1 to P7 pass unchanged at both versions, once and five times over. A press the page did not see end (a `pointerdown` in the panel with no release) does not hold the keyboard back: Tab from it reaches `edit-summary` partly under the bar, and it is cleared with its hint shown (P11). *Amended after observing (section 25.10, E-15): as first written P11 placed Summary where the browser's own scroll cleared it, so it did not depend on the module; it now places Summary with its first line above the scroll padding and its box across the bar, both asserted* |
+| **TR3-AC6** (failing first, controls) | P9 fails at `a520dda`'s artifact at both versions, on the F-2 cases and on the F-3 case. Negative controls in rebuilt artifacts, both versions: NC-P1 (no press tracked) fails P9; NC-P2 (only TR1-D1's step waits, not the guidance step) fails P9's F-3 case and passes its F-2 cases; NC-P3 (nothing asked for when the press ends) fails P10's after-the-press assertions; NC-P4 (TR3-D2 removed) fails P11; NC-P5 (the wait ends at the next frame, not at the release) fails P9. *Amended after observing (section 25.10, E-15): NC-P4 survived P11 as first written, and is caught by P11 as corrected* |
+| **TR3-AC7** (the matrix) | Before the implementation is completed: keyboard (Tab, Shift+Tab, Space, Enter), mouse (held, quick, double click, press and drag off) and emulated touch (tap) on the checkbox's box, its label, Cancel, a text field, `edit-summary` and the kind select, in three placements (clear; wholly above with the guidance under the bar; partly under the bar), at 390 × 844, 768 × 1024 and 844 × 390, at both versions, at `a520dda` and at the candidate. No activation delivered at `a520dda` or at `main` is lost at the candidate; every activation lost at `a520dda` for F-2 and F-3 is delivered; the guidance shown after a press at `a520dda` is shown at the candidate once the press is over; the keyboard rows are the same. Departures recorded, not hidden. *Observed (section 25.3): met but for 24 double-click rows a version, delivered at `main`, lost at `a520dda` and at the candidate (IR-RL-9)* |
 | **TR4-AC1** (F-4) | At 800 × 360 and 844 × 390, at both versions: from every whole-pixel panel position at which the control before the field can be tapped and the field's foot lies between 10 px above the bar's top and the panel's foot, one Tab: `edit-summary` and `state-description-input` end at or above the bar's top (no overlap at all), not under the tabs; Summary's hint ends at least 8 px above the bar wherever field and hint fit; and the focus indicator (the box with the computed outline width and offset) ends at or above the bar's top (P8) |
 | **TR4-AC2** (failing first, control) | P8 fails at `a520dda`'s artifact at both landscape sizes and both versions (F-4's positions). With step 3 as at `a520dda` in a rebuilt artifact (NC-F4), P8 fails again |
 | **TR4-AC3** (N-5 unchanged) | At 360 × 800 and 390 × 844, the whole-pixel positions at which the browser leaves `state-description-input` from half a pixel under the bar to 8 px above it are observed with the ring's geometry, at `a520dda` and at the revised head, and are the same (an evidence probe, not an assertion) |
@@ -1024,3 +1036,262 @@ the button up, nothing else between.
 | S3 | TR3-D1, TR3-D2 and TR4-D1 in source |
 | S4 | The interaction matrix (TR3-AC7) at `a520dda` and at the candidate, both versions, before the implementation is completed; P1 to P11 pass, once and five times over; the negative controls, both versions; N-5 observed (TR4-AC3) |
 | S5 | TR-5 in the record; regression (every suite), isolation against `a520dda` and `91315e9`, the evidence manifests, production read (GET only), the push, exact-head CI read into the pull request's description; the stop at targeted independent acceptance |
+
+## 25. Second targeted revisions: what was done and observed
+
+The code head is `efd4a2ff`, the last commit that changes code or tests; the commits after it change `docs/` only.
+Evidence in [interaction-readiness-evidence/revisions-2/](interaction-readiness-evidence/revisions-2/).
+
+### 25.1 What was built
+
+| Revision | Change | Where |
+|---|---|---|
+| **TR-3** | TR3-D1 and TR3-D2 as written (`81f3af7`). A `pointerdown` in the panel with the primary button (`button` 0, `isPrimary`) sets `pressing`; `frame()` makes no reveal while it is set, and the reveal stays due. `pointerup` and `pointercancel` on the window (capture), the window's `blur`, and a `keydown` other than Shift, Control, Alt or Meta alone clear it and ask for a frame. The listeners are removed with the others. The module's header gains a paragraph on the rule | `sticky-clearance.ts` |
+| **TR-4** | TR4-D1 as written (`81f3af7`): step 3 is `if (!overlaps && edge.bottom <= box.top + 0.5) return;`, its comment saying what it means | `sticky-clearance.ts` |
+| Tests | P8 to P11 (section 24.4) and their header lines (`c33ac44`, corrected at `85880fc` and `6650dbb` before any source change, and P11 at `efd4a2ff`: 25.2, 25.10) | `e2e/composer-interaction-readiness.spec.ts` |
+
+Against `a520dda`, the code and tests differ in those two files alone: `sticky-clearance.ts`, 40 lines added and 3
+removed, comments included, and the spec, 342 lines added. Nothing under `packages/`, no other file under `apps/`, no
+Playwright configuration, workflow or lockfile. No layout, style, markup, tab-order, bar or recovery change. The
+candidate (the artifacts that 25.2 to 25.6 ran against, built from `81f3af7`'s source) and the head's artifacts carry
+the same module chunk, by content hash (652 in the experimental artifact, 953 in the local-only one); the source has
+not changed since.
+
+### 25.2 Failing first
+
+The spec with P8 to P11, committed at code identical to `a520dda`, run against `a520dda`'s experimental artifact
+(`revisions-2/tools/build-one.sh a520`), at both A2UI versions (`revisions-2/failing-first/`; the run at `6650dbb`, the
+spec as it stood when the source changed, is `at-a520dda-*`):
+
+| | A2UI 0.9.1 | A2UI 1.0 | What failed |
+|---|---|---|---|
+| P8, two sizes (F-4) | **2 failed** of 2 | **2 failed** of 2 | At 800 × 360 from 490 px, Summary at 208.44 to 291.33 px against the bar from 291, its focus indicator to 295.33, its hint ending at 313.33; at 844 × 390 from 444 px, at 238.14 to 321.03 against 321, the indicator to 325.03, the hint at 343.03. The review's two positions; no other of 219 and 245 |
+| P9, three sizes (F-2, F-3) | **3 failed** of 3 | **3 failed** of 3 | Every case, both trials, every size: the checkbox pressed 3 px above the bar and 3 px below its top (F-2), and wholly shown with its hint under the bar (F-3), did not change; Cancel did not act. 24 of 24 presses lost a version |
+| P10, mouse and touch (preserved) | 4 passed | 4 passed | Controls, as expected |
+| P11 (the keyboard after an unseen press) | 1 passed | 1 passed | A control, as expected: at `a520dda` nothing waits on a press. P11 as corrected (25.10, E-15) also passes there, at both versions (`after-e15/p11-at-a520dda-*`) |
+
+Identical at the two versions. Two earlier runs are kept: `trial-1-*` (`c33ac44`), where P9 stopped at its first
+failing case and P10 failed on its own typing (End moves to the end of the wrapped line, so the letter landed inside
+the text), and `trial-2-*` (`85880fc`), with P9's assertions soft, case by case, and P10 moving the caret with
+Control+End. At `6650dbb` P10 asserts the reveal before anything is typed, since a key press would itself ask for one.
+No assertion of P8 or P9 changed between the runs.
+
+### 25.3 The interaction matrix (TR3-AC7)
+
+`revisions-2/tools/zz-ir-matrix.spec.ts`, copied into `e2e/` for the runs and removed after, read by
+`revisions-2/tools/matrix-compare.py` and `matrix-summary.py` (`revisions-2/matrix/`). Six controls (the checkbox's
+box, its label, Cancel, the example value field, the kind select, Summary), three placements (clear; wholly above the
+bar with the guidance under it; partly under it), keyboard (Tab and Shift+Tab, then Space, Enter or typing), mouse
+(held as a click is; quick; a double click; pressed and dragged 40 px off) and emulated touch (a tap), at 390 × 844,
+768 × 1024 and 844 × 390: 339 rows a build and version where the placement applies. Run at `a520dda` and at the
+candidate first, before the implementation was taken as complete (step S4), then at `143e516` and at `91315e9` (main's code;
+`revisions/tools/build-three.sh`'s artifacts):
+
+| Each A2UI version (0.9.1 · 1.0) | `main` | `143e516` | `a520dda` | Candidate |
+|---|---|---|---|---|
+| Rows whose input did what it is meant to | 339 · 339 | 319 · 320 | 300 · 301 | **315 · 315** |
+| Rows whose activation was lost | 0 · 0 | 20 · 19 | 39 · 38 | **24 · 24**, every one a double click |
+| Rows that left the control, or its guidance, under the bar after the input | 202 · 202 | 45 · 45 | 1 · 1 | **1 · 1** (Cancel's double click at 844 × 390, the same at every build: the first click closes the form, the second reopens it, the new Cancel under the bar) |
+
+- **At the candidate, no row is worse than at `a520dda`**, at either version: no activation delivered at `a520dda` is
+  lost, and nothing shown after an input at `a520dda` is under the bar at the candidate. Every keyboard row and every
+  touch row is the same at the two (`compare-*.txt`).
+- **Delivered at the candidate, lost at `a520dda`**: 15 rows at 0.9.1 and 14 at 1.0. The held press on the
+  checkbox's box, wholly above the bar and partly under it, and on Cancel partly under it, at every size; Cancel's
+  double click, whose first click now acts, at every size; and a quick press at some sizes (three rows at 0.9.1, two
+  at 1.0, not the same ones: a frame falls between the press and the release or does not).
+- **Lost at the candidate: 24 double clicks a version**, the same rows at both versions: the checkbox's box and its
+  label, wholly above and partly under the bar, at every size (12); the example value field partly under the bar at
+  every size and wholly above it at 390 × 844 and 844 × 390 (5); the kind select partly under the bar at every size
+  and wholly above it at 844 × 390 (4); Summary partly under the bar at every size (3). In 21 of them the first click
+  is delivered (the checkbox changes; the field or the select has focus); the reveal it called for is made on the
+  frame after the release, and the second press, 100 ms later, lands on what has come under the pointer: the checkbox
+  is changed once instead of twice, and a text field or the select loses focus to what the press lands on. In the
+  other 3, the kind select partly under the bar, the panel moves at the first press itself, at the candidate as at
+  `143e516` and `a520dda` (60 px), and neither click event reaches the select. TR-3 holds the module's moves while a
+  press lasts, so this is most likely the browser's own scroll of the focused select into view, which honours the
+  scroll padding (I4-D1); it was not probed. A single press on the select is as meant at every build, its list
+  opening at the press.
+- **All 24 are lost at `a520dda` too**, 18 of them losing the first click as well (all but the label's six). **At
+  `main` all 24 are delivered**: nothing moves there, and 202 rows leave a control or its guidance under the bar. At
+  `143e516`, 9 are delivered (Summary, the checkbox's box and the example value field partly under the bar, which
+  `143e516` left under it) and 15 lost. TR3-D5 left the double click undesigned; TR3-AC7's "no activation delivered at
+  `main` is lost" is **not met for these 24 rows**. It is recorded as **IR-RL-9** (25.10).
+- The probe was corrected three times before the runs recorded, each after reading its first output at `a520dda`, not
+  the candidate's: an Escape pressed after the select's rows when its list was not open reached the workspace's own
+  Escape (the inspector closed, and later rows had no bar); a row's typed text was looked for at the field's end,
+  where a click puts the caret where it lands; a tap typed nothing. The earlier versions' outputs are kept
+  (`matrix/probe-v1/` to `probe-v3/`). A Chromium tap's events arrive in the order TR3-D3 relies on: `pointerdown`,
+  `touchstart`, `pointerup`, `touchend`, `mousedown`, `focusin`, `mouseup`, `click` (`at-*-composer-experimental.jsonl`,
+  `tapOrder`).
+
+### 25.4 Passing, and repeated
+
+At the head's code, against the candidate's experimental artifact (built from it) and the head's
+(`revisions-2/candidate/`, `revisions-2/repeat/`, `revisions-2/after-e15/`):
+
+| | A2UI 0.9.1 | A2UI 1.0 |
+|---|---|---|
+| The spec, once (P1 to P11, K1 to K7, A1 to A3), at `6650dbb` with the source of `81f3af7` | **53 passed** | **53 passed** |
+| The spec, five times over (`--repeat-each=5`), at `81f3af7` | **265 passed** | **265 passed** |
+| P11 as corrected, five times over, at `efd4a2ff` | **5 passed** | **5 passed** |
+| The spec at `efd4a2ff` within the complete experimental suite (25.7) | **53 passed** | **53 passed** |
+
+- **P8** (TR4-AC1): 219 positions at 800 × 360 (Summary 127, the state's description 92) and 245 at 844 × 390 (127,
+  118), each version. Every field ends at least 8.48 px above the bar, its focus indicator at least 4.48 px, Summary's
+  hint at least 8.67 px. None under the tabs.
+- **P9** (TR3-AC1, AC2): 24 of 24 presses delivered a version. Once the press is over the checkbox is clear and its
+  hint ends 8.22 to 8.73 px above the bar.
+- **P10** (TR3-AC3, AC4): with the mouse, Summary has focus, is cleared before anything is typed (its hint at 766.95
+  against the bar at 775; 312.03 against 321) and takes the typed letter; a press during which focus was moved to
+  `new-field-name` leaves focus there, the panel at 965 px before and after the release (967 at 844 × 390). With
+  emulated touch, both checkbox placements change and are then cleared, Cancel acts, and Summary is focused and cleared.
+- **P11** (TR3-AC5), as corrected: Summary placed with its first line ending 2 px above the scroll padding (42 px of
+  it above the bar, 733 to 816 px against 775); after a `pointerdown` with no release, Tab reaches it and it is
+  cleared, its hint at 766.95.
+- **P1 to P7** pass unchanged.
+
+### 25.5 Negative controls
+
+Each one change to the head's source (`revisions-2/tools/controls-rev2.py`), the experimental artifact rebuilt, the
+tests named run at both A2UI versions, the source restored from git and the head's artifact rebuilt
+(`revisions-2/tools/nc-rev2.sh`; `revisions-2/controls/`):
+
+| Control | What it removes | Tests | Result (each A2UI version) |
+|---|---|---|---|
+| **NC-P1** | TR3-D1: no press tracked | P9 | **Caught**, 3 of 3 failed, on every F-2 and F-3 case |
+| **NC-P2** | TR3-D1 for the guidance step: only a control overlapping the bar waits | P9 | **Caught** as predicted, 3 of 3 failed, on the F-3 case alone (F-2's cases pass) |
+| **NC-P3** | Nothing asked for when the press ends | P9, P10 | **Caught** by P10's mouse case at both sizes (2 failed, 5 passed): Summary not cleared once the press is over. P9 passes: once the press is over the checkbox is cleared all the same, most likely because its change alters the panel and the module's mutation or size observer asks for a frame, in which the waiting reveal is made (not probed). Summary, pressed and released with nothing changed, has no such frame |
+| **NC-P4** | TR3-D2: neither the window's blur nor a key press ends a press | P11, P1, P2 | **Survived** P11 as first written (6 passed): the browser's own scroll cleared the field (E-15). With P11 corrected: **caught**, 1 failed, 5 passed (`controls/after-e15/`) |
+| **NC-P5** | The wait ends at the next frame, whether or not the press has | P9 | **Caught**, 3 of 3 failed, on every case |
+| **NC-F4** | TR4-D1: step 3 as at `a520dda` | P8, P6 | **Caught** by P8 at both sizes (2 failed, 5 passed): Summary at 490 and 444 px, as at `a520dda`. P6's 20-px positions do not fall on F-4's |
+
+### 25.6 N-5, unchanged (TR4-AC3)
+
+`revisions-2/tools/zz-ir-n5.spec.ts` (P8's method: every whole-pixel position, one Tab) at six sizes, at `a520dda` and
+at the candidate, both versions, compared by `revisions-2/tools/n5-compare.py` (`revisions-2/n5/`):
+
+| Size | The state's description: positions; the band (left from half a pixel under the bar to 8 px above it) | Its focus indicator's lower side under the bar | `a520dda` and the candidate |
+|---|---|---|---|
+| 320 × 568 | 150; 8 positions, gaps 0.05 to 7.05 px | 4 | **The same**, to the position and the hundredth |
+| 360 × 800 | 151; 9 positions, gaps −0.33 to 7.67 (the field 0.33 px under the bar at one) | 5 | **The same** |
+| 390 × 844 | 151; 9 positions, gaps −0.33 to 7.67, the reported 1.67 among them | 5 | **The same** |
+| 768 × 1024 | 150; 8 positions, gaps 0.3 to 7.3 | 4 | **The same** |
+| 800 × 360, 844 × 390 | 92 and 118; none | 0 | **The same** |
+
+Summary has no position in the band at a portrait size at either build. At the landscape sizes Summary's one position
+each at `a520dda` (490 and 444 px: F-4) is gone at the candidate. Identical at the two versions; the review's figures
+(its section 3.5), to the position.
+
+### 25.7 Regression
+
+Saved in [interaction-readiness-evidence/revisions-2/regression/](interaction-readiness-evidence/revisions-2/regression/),
+at `efd4a2ff`'s code and tests (the working tree differed from it only under `docs/`). Every browser suite ran through
+`tools/wrapper.config.ts`, one at a time, against the head's three artifacts that `revisions-2/tools/build-one.sh
+head` left in place (`revisions-2/tools/chain-s5.sh`, `regress-rev2.sh`); each log is headed with what it ran.
+Nothing was rerun to pass.
+
+| Suite | Result |
+|---|---|
+| `pnpm test`, every package (`pnpm-test-and-typecheck.txt`) | Every package passes, each with section 23.6's count: Composer **2,415**, composer-core 1,104, authority 421 and 3 skipped, block-bench 305, shadcn-renderers 107, agent 66, shadcn-form-renderers 37, composer-runner 35, replay 25, a2ui-ingest 24, worker-runtime 19, wireframe 11, agui-bridge 10, web 6, scenarios 5, contracts 2, a2ui-versions 2. The revisions add no unit test |
+| `pnpm -r typecheck` | 18 of 18 packages clean |
+| **The complete experimental suite**, A2UI 0.9.1 (`browser-experimental-full-part1.txt`) | **871 passed** (30.8 min): section 23.6's 861, and P8 at two sizes, P9 at three, P10 at two with the mouse and two with touch, and P11 |
+| **The complete experimental suite**, A2UI 1.0 (`browser-experimental-full-part2.txt`) | **352 passed, 5 skipped** (16.0 min): section 23.6's 342 and the same ten; the five skips are the 1.0 project's own, the same five tests as in section 23.6 |
+| Both versions | **1,223 passed, 5 skipped, none failed or flaky**; this spec 53 in each |
+| The local demonstration (`browser-composer-local.txt`) | 69 passed |
+| Smoke and product (`browser-composer-smoke.txt`) | 131 passed |
+| Agent mode (`browser-composer-agent.txt`) | 90 passed |
+| The experimental and local-only builds against the real local agent (`browser-composer-agent-experimental.txt`) | 10 passed |
+
+Against `a520dda`, the second revisions change two files of code and tests (25.1); no performance threshold is touched
+and nothing is recalibrated.
+
+### 25.8 Isolation
+
+The head's three artifacts built in the repository's own directory, the deployment checks run on them
+(`revisions-2/isolation/builds-head.txt`), and compared with `a520dda`'s (`revisions-2/tools/build-one.sh a520`) and
+`91315e9`'s (section 23.7's) by the tools in `isolation/` (`revisions-2/tools/iso-rev2.sh`; `revisions-2/isolation/`):
+
+| | Against `a520dda` | Against `91315e9` (main's code) |
+|---|---|---|
+| Default artifact | **Unchanged**: 30 files, 27 byte-identical; 404.html, index.html and index.txt equal once the build id and render key are placeholders; the same webpack runtime; 0 differences unexplained (`compare-default-a520dda.txt`) | **Unchanged**: 0 differences unexplained (`compare-default-91315e9.txt`) |
+| `check-default-artifact` | 30 files clean of 138 markers at the head | |
+| Experimental artifact | 58 files: **51 byte-identical, 7 differing, none alone, no renumbering** (`pair-experimental-a520dda.txt`). Chunk 652, module 52652 (`library.tsx` with `sticky-clearance.ts`): five runs, each TR-3's or TR-4's (the `pressing` flag declared; step 3's half-pixel; `!pressing` in `frame()`; the three handlers and their five listeners; their removal). 404.html, index.html, index.txt and chunks 373 and 822 equal once content hashes are placeholders. The webpack runtime: one consistent renaming, `{c↔d}` (`webpack-runtime-experimental-a520dda.txt`, exit 0). Chunks 113 (`projects-home.tsx`) and 271 byte-identical | **46 byte-identical, 12 differing, none alone**, with 337 renumbered 652 and 22337 52652: the same twelve files as section 23.7's (`pair-experimental-91315e9.txt`); the runtime re-ordered for 337 to 652, then one consistent renaming (`webpack-runtime-renumbered-experimental-91315e9.txt`, exit 0) |
+| Local-only artifact | The same: 51 byte-identical, 7 differing, none alone; module 24953 by the same five runs; the runtime one consistent renaming (`pair-local-a520dda.txt`; `webpack-runtime-local-a520dda.txt`, exit 0) | 46 byte-identical, 12 differing, none alone, with 972 renumbered 953 and 74972 24953, the same twelve files as section 23.7's (`pair-local-91315e9.txt`); the runtime equal once re-ordered (`webpack-runtime-renumbered-local-91315e9.txt`, exit 0) |
+| Deployment checks | At the head: `check-experimental-deploy` "configs and artifact pass"; with `--local-artifact`, "out-local carries all 4 runner markers; out-experimental carries none" | |
+| The sentence of RL1-D7 | In chunk 271 of the experimental and local-only artifacts, once, at the head (byte-identical to `a520dda`'s); nowhere at the base (`explain-*-91315e9.txt`) | |
+
+### 25.9 Production
+
+Read-only, GET requests only, through `tools/cf.sh` and the three endpoints (`revisions-2/production/`).
+
+| | At the start of the regression (01:26 UTC, `prod-revisions-2-start.txt`) | Before the push (02:30 UTC, `prod-revisions-2-end.txt`) |
+|---|---|---|
+| Deployment serving | `a24faa66`: version `fc49c96c` at 100% (Recovery UX's merge build), as at section 23.8 | The same |
+| `HOSTED_AI` | "off" | "off" |
+| `/api/models` | 200, `scripted` only | The same |
+| `/api/authority`, `/api/authority/health` | 404 | 404 |
+| Version uploads since section 23.8 | `3be18ce6` (15:07 UTC on 21 December) under this branch's alias, from the push of `a520dda`; `c7f892f4` (21:49 UTC) under the targeted review's branch's alias. Cloudflare's Git integration uploads a preview version for every branch's push; neither is deployed | None new: the same two |
+
+A reading after the push and exact-head CI is in the pull request's description. The second revisions deployed,
+merged and activated nothing.
+
+### 25.10 Departures, own errors, and what is added to the retained list
+
+| | What | Disposition |
+|---|---|---|
+| **E-15** | **NC-P4 was predicted to be caught by P11 and was not.** P11 placed Summary with 20 px above the bar: its first line lay under the scroll padding, so the browser's own scroll at the Tab moved the field clear whether the module's reveal waited or not. The test did not depend on what it was to test | Kept as run (`controls/nc-p4-*`). P11 corrected (`efd4a2ff`): Summary placed with its first line 2 px above the scroll padding and its box across the bar, both asserted, F-1's case, which only the module clears. Then NC-P4 caught at both versions; P11 passes at `a520dda` (a control) and five times over at the head. TR3-AC5 and TR3-AC6 marked where they stand |
+| E-16 | Corrections of the new tests before any source change, each after a failing-first run at `a520dda`: P9's assertions soft, case by case; P10's caret moved with Control+End; P10's reveal asserted before typing. And the matrix probe's three corrections (25.3) | Each run kept; none changes what P8 or P9 assert |
+| **TR3-AC7** | Double clicks: 24 rows a version lost at the candidate, delivered at `main` (25.3) | Not designed for, as TR3-D5 decided before the code; recorded as IR-RL-9, the owner's to direct |
+
+New in the retained list:
+
+- **IR-RL-9** (new): a double click on a control that is moved after the first click. Where the reveal moves it (21
+  rows a version), the first click is delivered and the panel then moves, as TR3-D1 decides; the second press lands
+  on what has come under the pointer: a checkbox is changed once instead of twice, and a text field or the select
+  loses focus. For the kind select partly under the bar (3 rows), the panel moves at the first press, most likely by
+  the browser's own scroll under the scroll padding, and neither click event reaches it, as at `143e516` and
+  `a520dda`. All 24 are delivered at `main`, where nothing moves and the control or its guidance stays under the bar;
+  15 are lost at `143e516` and all 24 at `a520dda`. A rule that also held the move for the platform's double-click
+  interval after a release would deliver the 21, at the cost of a reveal that comes about half a second after every
+  click near the bar; it is not built (TR3-D1 decided against a timer), and it would not reach the select's 3. On real
+  devices it belongs with A8's pointer checks.
+
+Every other decision is as written before the code: TR3-D1 to D5, TR4-D1 and TR-D6.
+
+### 25.11 Acceptance matrix for the second revisions, as observed
+
+| Criteria | Evidence | Observed |
+|---|---|---|
+| TR3-AC1 (F-2) | B, FF, NC (P9; NC-P1, NC-P5) | **Met** at 390 × 844, 768 × 1024 and 844 × 390, both versions: 18 of 18 F-2 presses delivered a version, the checkbox then clear with its hint above the bar; all lost at `a520dda` |
+| TR3-AC2 (F-3) | B, FF, NC (P9; NC-P2) | **Met**: 6 of 6 F-3 presses delivered a version, the hint then above the bar; NC-P2 caught on the F-3 case alone |
+| TR3-AC3 (touch) | B (P10 touch); the matrix | **Met**: taps unchanged, every touch row of the matrix the same as at `a520dda` |
+| TR3-AC4 (mouse elsewhere; deliberate focus) | B, NC (P10; NC-P3) | **Met**: Summary focused, cleared and typed into; focus moved during a press is followed, the panel not scrolled |
+| TR3-AC5 (keyboard) | B, KB, NC (P1 to P7, P11; NC-P4) | **Met as amended** (E-15): P1 to P7 unchanged, once and five times over; P11 as corrected passes five times over, and catches NC-P4 |
+| TR3-AC6 (failing first, controls) | FF, NC (25.2, 25.5) | **Met as amended**: P9 fails at `a520dda` on every F-2 and F-3 case; NC-P1, NC-P2 (as predicted, on F-3 alone), NC-P3 and NC-P5 caught; NC-P4 survived the first P11 and is caught by the corrected one (E-15) |
+| TR3-AC7 (the matrix) | The matrix (25.3) | **Met but for double clicks**: no row worse than at `a520dda`; every F-2 and F-3 loss of `a520dda` delivered; guidance after a press shown; keyboard and touch rows the same. **Not met** for 24 double-click rows a version delivered at `main` (IR-RL-9) |
+| TR4-AC1 (F-4) | B, KB, FF, NC (P8) | **Met** at 800 × 360 and 844 × 390, both versions: 464 positions a version; fields, focus indicators and Summary's hint clear by at least 8.48, 4.48 and 8.67 px |
+| TR4-AC2 | FF, NC (P8 at `a520dda`; NC-F4) | **Met**: P8 fails at `a520dda` at F-4's two positions, at both versions; NC-F4 caught by P8 |
+| TR4-AC3 (N-5 unchanged) | The N-5 probe (25.6) | **Met**: the same band, to the position, at `a520dda` and the candidate, at both versions |
+| TR5-AC1 | This record | **Met**: R-3 and R-4 beside section 23.3; R-4 beside section 23.10's I4-AC2 and I4-AC3; R-5 beside TR1-D2; IR-RL-8 beside section 22.6; F-2, F-3, F-4 and N-5 recorded with what was done about each (25.4 to 25.6); nothing removed |
+| TR-AC8 | 25.7 to 25.9; CI and production after it in the pull request | **Met locally**: in source `sticky-clearance.ts` alone (25.1); the default artifact unchanged, and the experimental and local-only artifacts differing from `a520dda`'s only in the module's chunk, every other differing file equal once content hashes and the runtime's renaming are accounted for (25.8); `pnpm test`, typecheck and every browser suite pass, the experimental suite 1,223 and 5 skipped, none failed or flaky (25.7); production unchanged (25.9); the two reviews' 144 and 158 verified (`63a2b52`); the performance thresholds untouched. The evidence manifests at the head and exact-head CI are read after this record is committed, and are in the pull request's description |
+
+### 25.12 Retained, at the head
+
+- **IR-RL-1** (A8): unchanged and mandatory, with the original review's three additions and the second review's three
+  (24.6), and IR-RL-9's double click on real devices; not begun.
+- **IR-RL-5**: designated by the owner a mandatory, separately authorized pre-Pilot accessibility correction. Not
+  corrected; TR-3 and TR-4 move nothing that was not moved before, only later.
+- **IR-RL-9**, new (25.10). **N-5**: unchanged (25.6), the owner's to choose.
+- IR-RL-2 to IR-RL-4, IR-RL-6 to IR-RL-8 as written and amended; the reviews' T-2, the 8 px (mutant t5) and
+  `example-json` as test obligations; every deferred obligation of sections 21, 22.6, 23.11 and 24.6 and of both
+  reviews' sections 11; RO-1 to RO-4 and the reliability checkpoint's six items; RU-RL-2 to RU-RL-4; the performance
+  thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), nothing recalibrated.
+
+### 25.13 The stop
+
+The work stops here, at **targeted independent acceptance**. The pull request stays in draft; it is not merged,
+deployed or activated, and the revisions are not accepted by their author. E-12, RU-RL-1, RU-RL-1a, RL1a-D3 and
+IR-RL-8 were not reopened. IR-RL-5 is not implemented and waits for its own authorization, a mandatory correction
+before Pilot. No other accessibility remediation and no subsequent increment is begun; A7 and A8 are not begun, and
+A8's real-device and screen-reader verification, with the second review's pointer checks, remains mandatory.

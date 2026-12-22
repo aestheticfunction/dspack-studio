@@ -1,0 +1,34 @@
+
+Running 6 tests using 3 workers
+
+  ✓  3 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:253:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.9s)
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:253:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (5.1s)
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:290:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.5s)
+  ✘  6 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (3.7s)
+  ✓  5 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:290:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (14.8s)
+  ✓  4 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:290:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.1s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it 
+
+    Error: Summary is wholly clear of the bar
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 775.5
+    Received:    815.953125
+
+      869 |     const s = (await control(page, "edit-summary"))!;
+      870 |     note({ p: "TR3-P11", v: versionOf(info), visible, room: { line: r2(room.line), pad: r2(room.pad), foot: r2(room.foot) }, before: { top: r2(g.top), bottom: r2(g.bottom), barTop: r2(g.barTop!) }, after: { top: r2(s.top), bottom: r2(s.bottom), hint: s.hint === null ? null : r2(s.hint), barTop: r2(s.barTop!) } });
+    > 871 |     expect(s.bottom, "Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+          |                                                            ^
+      872 |     expect(s.hint ?? Infinity, "its hint ends 8 px above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
+      873 |   });
+      874 | });
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:871:60
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr2-nc-p4-no-blur-or-key-composer-experimental-a2ui-1.0/composer-interaction-readi-d188b--under-sheet-next-clears-it-composer-experimental-a2ui-1-0/error-context.md
+
+  1 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it 
+  5 passed (24.9s)

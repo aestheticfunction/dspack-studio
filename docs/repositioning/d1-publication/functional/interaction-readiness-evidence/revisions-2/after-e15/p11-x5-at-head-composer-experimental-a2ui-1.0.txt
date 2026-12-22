@@ -1,0 +1,12 @@
+# P11 five times (--repeat-each=5) at efd4a2ff, against the head's experimental artifact (rebuilt by nc-rev2.sh), project composer-experimental-a2ui-1.0
+
+Running 5 tests using 3 workers
+
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (4.8s)
+  ✓  3 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (4.8s)
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (4.7s)
+  ✓  4 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (4.3s)
+  ✓  5 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (4.2s)
+
+  5 passed (18.2s)
+EXIT 0

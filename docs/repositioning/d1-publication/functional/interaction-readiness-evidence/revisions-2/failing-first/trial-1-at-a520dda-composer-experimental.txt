@@ -1,0 +1,194 @@
+# P8 to P11 at c33ac44 (code identical to a520dda), against a520dda's experimental artifact (/tmp/claude-0/s/888723837667/scratchpad/art-rev2/a520-experimental), project composer-experimental
+
+Running 10 tests using 3 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 390x844 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (4.3s)
+  ✘   4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 768x1024 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (3.9s)
+  ✘   5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 844x390 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (4.1s)
+  ✘   6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:761:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 390x844 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there (8.8s)
+  ✘   7 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:761:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 844x390 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there (9.0s)
+  ✓   8 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:803:7 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › emulated touch › P10 390x844 touch (TR3-AC3): tapped near sheet-next, the checkbox changes, Cancel acts, and Summary has focus and is then cleared with its hint (4.2s)
+  ✓   9 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:803:7 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › emulated touch › P10 844x390 touch (TR3-AC3): tapped near sheet-next, the checkbox changes, Cancel acts, and Summary has focus and is then cleared with its hint (4.3s)
+  ✓  10 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:837:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (3.7s)
+  ✘   2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:578:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 800x360 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it (1.2m)
+  ✘   3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:578:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 844x390 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it (1.3m)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:578:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 800x360 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "from 490 px: edit-summary [208.44..291.33], bar from 291: the field ends under the bar",
+    +   "from 490 px: edit-summary [208.44..291.33], bar from 291: its focus indicator (solid 2px offset 2px) ends at 295.33, under the bar",
+    +   "from 490 px: edit-summary [208.44..291.33], bar from 291: its hint ends at 313.33, not 8 px above the bar",
+    + ]
+
+      651 |       note({ p: "TR4-P8", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, top: r2(c.g.top), bottom: r2(c.g.bottom), ring: c.g.ring, hint: c.g.hint === null ? null : r2(c.g.hint), barTop: c.g.barTop === null ? null : r2(c.g.barTop), tabsBottom: r2(c.g.tabsBottom), faults: c.faults })), skipped });
+      652 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: positions with ${f.to} near or under the bar's line`).toBeGreaterThan(20);
+    > 653 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      654 |     });
+      655 |   }
+      656 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:653:82
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ff2/composer-interaction-readi-ca1c9-ummary-s-hint-8-px-above-it-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:578:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 844x390 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "from 444 px: edit-summary [238.14..321.03], bar from 321: the field ends under the bar",
+    +   "from 444 px: edit-summary [238.14..321.03], bar from 321: its focus indicator (solid 2px offset 2px) ends at 325.03, under the bar",
+    +   "from 444 px: edit-summary [238.14..321.03], bar from 321: its hint ends at 343.03, not 8 px above the bar",
+    + ]
+
+      651 |       note({ p: "TR4-P8", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, top: r2(c.g.top), bottom: r2(c.g.bottom), ring: c.g.ring, hint: c.g.hint === null ? null : r2(c.g.hint), barTop: c.g.barTop === null ? null : r2(c.g.barTop), tabsBottom: r2(c.g.tabsBottom), faults: c.faults })), skipped });
+      652 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: positions with ${f.to} near or under the bar's line`).toBeGreaterThan(20);
+    > 653 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      654 |     });
+      655 |   }
+      656 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:653:82
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ff2/composer-interaction-readi-bfcd0-ummary-s-hint-8-px-above-it-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 390x844 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar 
+
+    Error: F-2: the checkbox, 14 px above the bar, pressed 3 px above the bar (trial 1): the checkbox changes
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      749 |           const a = (await control(page, c.id))!;
+      750 |           seen.push({ case: c.name, trial, changed: a.checked !== g.checked, focused: a.focused, top: r2(a.top), bottom: r2(a.bottom), hint: a.hint === null ? null : r2(a.hint), barTop: a.barTop === null ? null : r2(a.barTop), moved: r2(a.scrollTop - g.scrollTop) });
+    > 751 |           expect(a.checked, `${c.name} (trial ${trial + 1}): the checkbox changes`).toBe(!g.checked);
+          |                                                                                     ^
+      752 |           expect(a.focused, `${c.name}: the checkbox keeps focus`).toBe(true);
+      753 |           expect(a.bottom, `${c.name}: once the press is over, the checkbox is wholly clear of the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+      754 |           expect(a.hint ?? 0, `${c.name}: once the press is over, its hint ends above the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:751:85
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ff2/composer-interaction-readi-00c05-s-hint-are-clear-of-the-bar-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 768x1024 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar 
+
+    Error: F-2: the checkbox, 14 px above the bar, pressed 3 px above the bar (trial 1): the checkbox changes
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      749 |           const a = (await control(page, c.id))!;
+      750 |           seen.push({ case: c.name, trial, changed: a.checked !== g.checked, focused: a.focused, top: r2(a.top), bottom: r2(a.bottom), hint: a.hint === null ? null : r2(a.hint), barTop: a.barTop === null ? null : r2(a.barTop), moved: r2(a.scrollTop - g.scrollTop) });
+    > 751 |           expect(a.checked, `${c.name} (trial ${trial + 1}): the checkbox changes`).toBe(!g.checked);
+          |                                                                                     ^
+      752 |           expect(a.focused, `${c.name}: the checkbox keeps focus`).toBe(true);
+      753 |           expect(a.bottom, `${c.name}: once the press is over, the checkbox is wholly clear of the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+      754 |           expect(a.hint ?? 0, `${c.name}: once the press is over, its hint ends above the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:751:85
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ff2/composer-interaction-readi-5c742-s-hint-are-clear-of-the-bar-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 844x390 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar 
+
+    Error: F-2: the checkbox, 14 px above the bar, pressed 3 px above the bar (trial 1): the checkbox changes
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      749 |           const a = (await control(page, c.id))!;
+      750 |           seen.push({ case: c.name, trial, changed: a.checked !== g.checked, focused: a.focused, top: r2(a.top), bottom: r2(a.bottom), hint: a.hint === null ? null : r2(a.hint), barTop: a.barTop === null ? null : r2(a.barTop), moved: r2(a.scrollTop - g.scrollTop) });
+    > 751 |           expect(a.checked, `${c.name} (trial ${trial + 1}): the checkbox changes`).toBe(!g.checked);
+          |                                                                                     ^
+      752 |           expect(a.focused, `${c.name}: the checkbox keeps focus`).toBe(true);
+      753 |           expect(a.bottom, `${c.name}: once the press is over, the checkbox is wholly clear of the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+      754 |           expect(a.hint ?? 0, `${c.name}: once the press is over, its hint ends above the bar`).toBeLessThanOrEqual(a.barTop! + 0.5);
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:751:85
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ff2/composer-interaction-readi-b41a3-s-hint-are-clear-of-the-bar-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:761:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 390x844 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+
+    Error: Summary takes what is typed
+
+    expect(locator).toHaveValue(expected) failed
+
+    Locator: getByTestId('inspector').getByTestId('edit-summary')
+    Expected pattern: /Q$/
+    Received string:  "A card stating the ask, two labeled fields, and one Qexplicit primary action — something to fill in and a way to send it, every field labeled."
+    Timeout: 5000ms
+
+    Call log:
+      - Summary takes what is typed with timeout 5000ms
+      - waiting for getByTestId('inspector').getByTestId('edit-summary')
+        14 × locator resolved to <textarea rows="3" id="«r1h»" maxlength="240" aria-invalid="false" class="af-input cl-input" data-testid="edit-summary" aria-describedby="«r1h»-hint">A card stating the ask, two labeled fields, and o…</textarea>
+           - unexpected value "A card stating the ask, two labeled fields, and one Qexplicit primary action — something to fill in and a way to send it, every field labeled."
+
+
+      774 |       await page.keyboard.press("End");
+      775 |       await page.keyboard.type("Q");
+    > 776 |       await expect(panel.getByTestId("edit-summary"), "Summary takes what is typed").toHaveValue(/Q$/);
+          |                                                                                      ^
+      777 |       await frames(page, 4);
+      778 |       const s = (await control(page, "edit-summary"))!;
+      779 |       expect(s.bottom, "once the press is over, Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:776:86
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ff2/composer-interaction-readi-986aa-lsewhere-leaves-focus-there-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:761:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 844x390 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+
+    Error: Summary takes what is typed
+
+    expect(locator).toHaveValue(expected) failed
+
+    Locator: getByTestId('inspector').getByTestId('edit-summary')
+    Expected pattern: /Q$/
+    Received string:  "A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every Qfield labeled."
+    Timeout: 5000ms
+
+    Call log:
+      - Summary takes what is typed with timeout 5000ms
+      - waiting for getByTestId('inspector').getByTestId('edit-summary')
+        14 × locator resolved to <textarea rows="3" id="«r23»" maxlength="240" aria-invalid="false" class="af-input cl-input" data-testid="edit-summary" aria-describedby="«r23»-hint">A card stating the ask, two labeled fields, and o…</textarea>
+           - unexpected value "A card stating the ask, two labeled fields, and one explicit primary action — something to fill in and a way to send it, every Qfield labeled."
+
+
+      774 |       await page.keyboard.press("End");
+      775 |       await page.keyboard.type("Q");
+    > 776 |       await expect(panel.getByTestId("edit-summary"), "Summary takes what is typed").toHaveValue(/Q$/);
+          |                                                                                      ^
+      777 |       await frames(page, 4);
+      778 |       const s = (await control(page, "edit-summary"))!;
+      779 |       expect(s.bottom, "once the press is over, Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:776:86
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ff2/composer-interaction-readi-2c984-lsewhere-leaves-focus-there-composer-experimental/error-context.md
+
+  7 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:578:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 800x360 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:578:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 844x390 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 390x844 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 768x1024 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 844x390 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:761:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 390x844 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:761:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 844x390 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+  3 passed (1.3m)
+EXIT 1

@@ -1,0 +1,56 @@
+
+Running 7 tests using 3 workers
+
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 390x844 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (7.1s)
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 768x1024 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (6.9s)
+  ✓  3 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:719:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 844x390 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (6.8s)
+  ✘  5 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 844x390 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there (4.5s)
+  ✘  4 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 390x844 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there (4.7s)
+  ✓  6 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:806:7 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › emulated touch › P10 390x844 touch (TR3-AC3): tapped near sheet-next, the checkbox changes, Cancel acts, and Summary has focus and is then cleared with its hint (5.1s)
+  ✓  7 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:806:7 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › emulated touch › P10 844x390 touch (TR3-AC3): tapped near sheet-next, the checkbox changes, Cancel acts, and Summary has focus and is then cleared with its hint (4.4s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 390x844 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+
+    Error: once the press is over, Summary is wholly clear of the bar
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 775.5
+    Received:    837.953125
+
+      776 |       await frames(page, 4);
+      777 |       const s = (await control(page, "edit-summary"))!;
+    > 778 |       expect(s.bottom, "once the press is over, Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+          |                                                                                      ^
+      779 |       expect(s.hint ?? Infinity, "and its hint ends above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
+      780 |       // To the end of the text (End alone goes to the end of the line the caret is on).
+      781 |       await page.keyboard.press("Control+End");
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:778:86
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr2-nc-p3-nothing-at-release-composer-experimental-a2ui-1.0/composer-interaction-readi-986aa-lsewhere-leaves-focus-there-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 844x390 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+
+    Error: once the press is over, Summary is wholly clear of the bar
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 321.5
+    Received:    384.03125
+
+      776 |       await frames(page, 4);
+      777 |       const s = (await control(page, "edit-summary"))!;
+    > 778 |       expect(s.bottom, "once the press is over, Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
+          |                                                                                      ^
+      779 |       expect(s.hint ?? Infinity, "and its hint ends above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
+      780 |       // To the end of the text (End alone goes to the end of the line the caret is on).
+      781 |       await page.keyboard.press("Control+End");
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:778:86
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-ncr2-nc-p3-nothing-at-release-composer-experimental-a2ui-1.0/composer-interaction-readi-2c984-lsewhere-leaves-focus-there-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 390x844 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:762:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 844x390 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there 
+  5 passed (24.6s)

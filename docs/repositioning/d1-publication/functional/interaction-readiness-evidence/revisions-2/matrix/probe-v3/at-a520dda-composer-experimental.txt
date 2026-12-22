@@ -1,0 +1,13 @@
+# The interaction matrix (tools/zz-ir-matrix.spec.ts) against a520dda's experimental artifact, project composer-experimental
+
+Running 6 tests using 6 workers
+
+  ✓  2 [composer-experimental] › e2e/zz-ir-matrix.spec.ts:257:7 › interaction matrix › touch › MT 844x390: emulated touch (11.3s)
+  ✓  4 [composer-experimental] › e2e/zz-ir-matrix.spec.ts:257:7 › interaction matrix › touch › MT 768x1024: emulated touch (11.1s)
+  ✓  3 [composer-experimental] › e2e/zz-ir-matrix.spec.ts:257:7 › interaction matrix › touch › MT 390x844: emulated touch (11.2s)
+  ✓  1 [composer-experimental] › e2e/zz-ir-matrix.spec.ts:245:5 › interaction matrix › MX 844x390: keyboard and mouse (42.9s)
+  ✓  5 [composer-experimental] › e2e/zz-ir-matrix.spec.ts:245:5 › interaction matrix › MX 390x844: keyboard and mouse (42.7s)
+  ✓  6 [composer-experimental] › e2e/zz-ir-matrix.spec.ts:245:5 › interaction matrix › MX 768x1024: keyboard and mouse (43.3s)
+
+  6 passed (44.8s)
+EXIT 0

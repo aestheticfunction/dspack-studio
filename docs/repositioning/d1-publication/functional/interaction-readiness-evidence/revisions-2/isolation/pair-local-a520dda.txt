@@ -1,0 +1,38 @@
+base /tmp/claude-0/s/888723837667/scratchpad/art-rev2/a520-local: 58 files; head /tmp/claude-0/s/888723837667/scratchpad/art-rev2/head-local: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.35e56db9464880e9.js -> _next/static/chunks/373.9fb91dfab913a8fa.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.04d2a5408bc73f89.js -> _next/static/chunks/822.3720ddac67c0e295.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/953.<h>.js (_next/static/chunks/953.891c63758605f3cf.js -> _next/static/chunks/953.f88786bff4f63336.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['24953']
+-- module 24953: 634570 -> 635109 chars; by statement (16954 -> 16962), short identifiers as placeholders: 5 differing runs
+   replace: base 'let _=null,_=null,_=[],_=!1,_=0,_=new ResizeObserver(_=>{'
+        head 'let _=null,_=null,_=[],_=!1,_=0,_=!1,_=new ResizeObserver(_=>{'
+   replace: base '_(!_&&_<_.bottom||_.top<_)return;'
+        head '_(!_&&_.bottom<=_.top+.5||_.top<_)return;'
+   replace: base '_=0,_(),_&&(_=!1,_())}'
+        head '_=0,_(),_&&!_&&(_=!1,_())}'
+   insert: base ''
+        head 'let _=_=>{0===_.button&&_.isPrimary&&(_=!0)},_=()=>{_&&(_=!1,_())},_=_=>{"Shift"!==_.key&&"Control"!==_.key&&"Alt"!==_.key&&"Meta"!==_.key&&_()};_.addEventListener("pointerdown",_,!0),_.addEventListener("pointerup",_,!0),_.addEventListener("pointercancel",_,!0),_.addEventListener("blur",_),_.addEventListener("keydown",_,!0);'
+   replace: base '_&&_.cancelAnimationFrame(_),_.disconnect(),_.disconnect(),_.removeEventListener("focusin",_,!0),_.style.scrollPaddingBottom=""}'
+        head '_&&_.cancelAnimationFrame(_),_.disconnect(),_.disconnect(),_.removeEventListener("focusin",_,!0),_.removeEventListener("pointerdown",_,!0),_.removeEventListener("pointerup",_,!0),_.removeEventListener("pointercancel",_,!0),_.removeEventListener("blur",_),_.removeEventListener("keydown",_,!0),_.style.scrollPaddingBottom=""}'
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-64c638bd655de19e.js -> _next/static/chunks/webpack-100f02ef87756e3e.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 103 differing regions: 95 renamings, 8 content
+   insert: base ''
+        head 'l<'
+   delete: base '<l'
+        head ''
+   insert: base ''
+        head 'f['
+   delete: base '[f'
+        head ''
+   insert: base ''
+        head 'i,'
+   delete: base ',i'
+        head ''
+   insert: base ''
+        head 'i,'
+   delete: base ',i'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 51; differing 7; alone after pairing 0
+EXIT 0

@@ -1,0 +1,4 @@
+base webpack-197135e0d3cb7ce2.js: 1 id-to-hash object(s) re-ordered with {'337': '652'}; changed: True
+base webpack-197135e0d3cb7ce2.js (5481 bytes, 3047 tokens); head webpack-3ef11cbb1c66760c.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 117; mapping (base -> head) where it differs: {'i': 'c', 'd': 'i', 'c': 'd', 'f': 'l', 'l': 'f'}
+EXIT 0

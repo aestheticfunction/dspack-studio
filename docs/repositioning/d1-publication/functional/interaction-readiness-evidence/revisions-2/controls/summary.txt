@@ -1,0 +1,13 @@
+nc-p1-no-press [P9 ] composer-experimental:  3 failed 
+nc-p1-no-press [P9 ] composer-experimental-a2ui-1.0:  3 failed 
+nc-p2-only-overlap-waits [P9 ] composer-experimental:  3 failed 
+nc-p2-only-overlap-waits [P9 ] composer-experimental-a2ui-1.0:  3 failed 
+nc-p3-nothing-at-release [P9 |P10 ] composer-experimental:  2 failed  5 passed (17.1s) 
+nc-p3-nothing-at-release [P9 |P10 ] composer-experimental-a2ui-1.0:  2 failed  5 passed (24.6s) 
+nc-p4-no-blur-or-key [P11 |P1 |P2 ] composer-experimental:  6 passed (21.9s) 
+nc-p4-no-blur-or-key [P11 |P1 |P2 ] composer-experimental-a2ui-1.0:  6 passed (25.1s) 
+nc-p5-one-frame [P9 ] composer-experimental:  3 failed 
+nc-p5-one-frame [P9 ] composer-experimental-a2ui-1.0:  3 failed 
+nc-f4-old-step-3 [P8 |P6 ] composer-experimental:  2 failed  5 passed (1.6m) 
+nc-f4-old-step-3 [P8 |P6 ] composer-experimental-a2ui-1.0:  2 failed  5 passed (1.6m) 
+head artifact rebuilt
