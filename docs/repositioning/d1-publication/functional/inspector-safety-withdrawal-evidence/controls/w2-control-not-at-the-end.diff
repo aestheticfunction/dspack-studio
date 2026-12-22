@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index 4644bb8..d9d296d 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -5358,7 +5358,6 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
+ .cl-states__confirm .cl-tool--danger { justify-self: start; }
+ /* The same for Withdraw approval…, which its confirmation replaces (IS-RL-1; INSPECTOR-SAFETY.md IW-D1): it stands at the
+    end of its own row, and the last column, "Keep it approved"'s, is wider than it (146 px at 13 px). */
+-.cl-withdraw { display: flex; width: fit-content; margin-inline-start: auto; }
+ .cl-withdraw__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12em, auto); gap: 8px; align-items: start; font-size: 13px; }
+ .cl-withdraw__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
+ .cl-withdraw__confirm .cl-tool--danger { justify-self: start; }

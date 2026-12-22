@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index 4644bb8..36d5e5c 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -4453,7 +4453,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
+           <li>{origin === "packaged" ? "It was approved in the sample: it is withdrawn on this device only, by a local record." : "It was approved on this device; the withdrawal is recorded here."}</li>
+           <li>Restoring it later needs your decision and checks that pass at that time.</li>
+         </ul>
+-        <div className="cl-withdraw__confirm">
++        <div className="cl-bar__actions">
+           <button className="cl-tool cl-tool--danger" onClick={withdraw} disabled={busy} data-testid="withdraw-confirm-button">
+             Withdraw approval of v{version}
+           </button>

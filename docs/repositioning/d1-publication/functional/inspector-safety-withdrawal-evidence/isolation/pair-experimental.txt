@@ -1,0 +1,21 @@
+base /tmp/claude-0/s/425343739498/scratchpad/art/head-experimental: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/art/w-experimental: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.4ad2eb5c8aca7748.js -> _next/static/chunks/373.d2689ad0680c3fc9.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/652.<h>.js (_next/static/chunks/652.f4171e1b4787e5f3.js -> _next/static/chunks/652.7c5b2ce50a447607.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['52652']
+-- module 52652: 538568 -> 539219 chars; by statement (14847 -> 14869), short identifiers as placeholders: 3 differing runs
+   replace: base 'className:"_-tool",onClick:()=>_("withdraw"),"data-testid":"withdraw",children:"Withdraw approval…"}'
+        head 'className:"_-tool _-withdraw",onClick:()=>_("withdraw"),"data-testid":"withdraw",children:"Withdraw approval…"}'
+   replace: base 'className:"_-bar__actions",children:[(0,_.jsxs)("button",{'
+        head 'className:"_-withdraw__confirm",children:[(0,_.jsxs)("button",{'
+   insert: base ''
+        head '\\_/* The same for Withdraw approval…, which its confirmation replaces (_-_-1; INSPECTOR-SAFETY.md _-_): _ stands _ the\\_   end _ its own row, and the last column, "Keep _ approved"\\\'_, _ wider than _ (146 _ _ 13 _). */\\_.cl-withdraw { display: flex; width: fit-content; margin-inline-start: auto; }\\_.cl-withdraw__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12em, auto); gap: 8px; align-items: start; font-size: 13px; }\\_.cl-withdraw__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }\\_.cl-withdraw__confirm .cl-tool--danger { justify-self: start; }'
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.64e5bafa18dbc63f.js -> _next/static/chunks/822.7274acb55dbc78bc.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-0398513500a9bace.js -> _next/static/chunks/webpack-bd556ab2490fd5f2.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 51 differing regions: 49 renamings, 2 content
+   insert: base ''
+        head 'i,'
+   delete: base ',i'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 51; differing 7; alone after pairing 0

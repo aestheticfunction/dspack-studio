@@ -381,3 +381,51 @@ At both A2UI versions.
 | **IS-RL-7** (new) | Restore approval…: section 18, IW-D4. For the owner |
 | **IS-RL-8** (new) | The Playground's withdrawal: section 18. For the owner |
 | Carried | IS-RL-2, IS-RL-3 and IS-RL-4 |
+
+## 22. Failing first
+
+The tests (W1 to W4) were added to `e2e/composer-inspector-safety.spec.ts`, after its last line and with no existing line
+changed, and committed (`8343228`) before any source change. At `5d15c3f`'s artifact **21 of 28 failed at each version, each on
+the assertion it was written for** ([failing-first/](inspector-safety-withdrawal-evidence/failing-first/)):
+
+| Test | Before, both versions |
+|---|---|
+| **W1** (IW-AC1), 8 sizes in the Sample, 3 in a project | Fails at all 11: 146 px of shared columns |
+| **W2** (IW-AC2), 5 sizes, mouse and tap | Fails at all 10: the first repeated press withdrew the approval |
+| **W3** (IW-AC3 to AC5), **W4** (IW-AC6) | Pass: controls |
+
+## 23. What was built
+
+**The correction** (`a336c93`, `library.tsx` alone). Two class names and their CSS: Withdraw approval… stands at the end of its own
+row, and the confirmation's buttons stand in two columns, whose last is at least 12 em (156 px) against the control's 146 px. At
+all 13 sizes measured the withdrawing button is **18 px or more** to the side of where the control was pressed
+([routes/summary.txt](inspector-safety-withdrawal-evidence/passing/routes/summary.txt)). No script changed, and nothing of the
+approval's own code.
+
+What a designer sees ([pictures](inspector-safety-withdrawal-evidence/passing/pictures/)): Withdraw approval… is at the right of the
+panel; in the confirmation "Keep it approved" is at the right. In a narrow panel "Withdraw approval of v4" wraps to two lines.
+Restore approval…, which appears once an approval is withdrawn, is still at the left.
+
+**Departures:**
+
+| | |
+|---|---|
+| **W2 was changed once, after the correction** | In the Sample at 320 × 568 and A2UI 0.9.1 the confirmation is now a little taller, and its button no longer comes to the pressed rows anywhere, so W2's own guard ("each case has such a place") failed there; nothing was withdrawn. The Sample at that size is now pressed at its nearest place without that guard, and **a project at 320 × 568, where the rows do still meet, is pressed as well**. W2 in this form was run before the correction too: 12 of 12 fail in each version |
+| **Five rules, not three** | IW-D3 says three CSS rules; the confirmation needed two more, the counterparts of F-5's |
+| **Escape** | With this confirmation open, Escape does not close it, now as before; on a phone it closes the inspector's sheet and the approval stands ([escape/](inspector-safety-withdrawal-evidence/passing/escape/)). It is unlike a state's Remove…, whose confirmation Escape closes. Not changed: IW-AC4 |
+| **My own test errors before the recorded run** | Two trial runs, not kept: the standing's name in the Sample ("sample", and "device" at 1.0), and a project set-up that waited for a button that never came |
+
+## 24. Negative controls
+
+Each is one change to the head's source, built, and run at both versions
+([controls/](inspector-safety-withdrawal-evidence/controls/)). **All three are caught, by the same tests at both versions.**
+
+| Control | Taken away | Caught by |
+|---|---|---|
+| w1 | The confirmation's two columns | W1 at 320 × 568 and 1440 × 900, Sample and project (25 and 6 px shared); W2 at 320 × 568 (project) and 1024 × 480, mouse and tap: withdrawn |
+| w2 | The control at the end of its row | W1 at the same sizes and 640 × 360; W2 at the same, mouse and tap: withdrawn |
+| w3 | The last column's least width | W1 at the sizes of w1 (15 and 6 px shared); W2 at the same, mouse and tap: withdrawn |
+
+## 25. Regression, isolation, production
+
+**Pending.** The complete regression is running; this section, the acceptance table and the checksums follow it.

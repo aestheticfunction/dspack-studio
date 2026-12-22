@@ -1,0 +1,25 @@
+base /tmp/claude-0/s/425343739498/scratchpad/art/head-local: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/art/w-local: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.29567431836d70d5.js -> _next/static/chunks/373.9fed9e27789804fc.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.833a42ddadf50c7e.js -> _next/static/chunks/822.b12dfebab6ce38f1.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/953.<h>.js (_next/static/chunks/953.1983b1b52aa5afec.js -> _next/static/chunks/953.76cd07004b0cf611.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['24953']
+-- module 24953: 636557 -> 637208 chars; by statement (16995 -> 17017), short identifiers as placeholders: 3 differing runs
+   replace: base 'className:"_-tool",onClick:()=>_("withdraw"),"data-testid":"withdraw",children:"Withdraw approval…"}'
+        head 'className:"_-tool _-withdraw",onClick:()=>_("withdraw"),"data-testid":"withdraw",children:"Withdraw approval…"}'
+   replace: base 'className:"_-bar__actions",children:[(0,_.jsxs)("button",{'
+        head 'className:"_-withdraw__confirm",children:[(0,_.jsxs)("button",{'
+   insert: base ''
+        head '\\_/* The same for Withdraw approval…, which its confirmation replaces (_-_-1; INSPECTOR-SAFETY.md _-_): _ stands _ the\\_   end _ its own row, and the last column, "Keep _ approved"\\\'_, _ wider than _ (146 _ _ 13 _). */\\_.cl-withdraw { display: flex; width: fit-content; margin-inline-start: auto; }\\_.cl-withdraw__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12em, auto); gap: 8px; align-items: start; font-size: 13px; }\\_.cl-withdraw__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }\\_.cl-withdraw__confirm .cl-tool--danger { justify-self: start; }'
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-90e0f881bba92278.js -> _next/static/chunks/webpack-adecc9ded088a8f5.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 82 differing regions: 78 renamings, 4 content
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 51; differing 7; alone after pairing 0
