@@ -772,14 +772,15 @@ test.describe("I4: a control reached by keyboard in the inspector is not hidden 
       expect((await control(page, "edit-summary", { x: g.x, y }))!.hitsIt, "the press lands on Summary").toBe(true);
       await heldClick(page, g.x, y);
       await expect(panel.getByTestId("edit-summary"), "Summary has focus").toBeFocused();
-      // To the end of the text (End alone goes to the end of the line the caret is on).
-      await page.keyboard.press("Control+End");
-      await page.keyboard.type("Q");
-      await expect(panel.getByTestId("edit-summary"), "Summary takes what is typed").toHaveValue(/Q$/);
+      // Cleared before anything is typed: a key press would itself ask for the reveal.
       await frames(page, 4);
       const s = (await control(page, "edit-summary"))!;
       expect(s.bottom, "once the press is over, Summary is wholly clear of the bar").toBeLessThanOrEqual(s.barTop! + 0.5);
       expect(s.hint ?? Infinity, "and its hint ends above the bar").toBeLessThanOrEqual(s.barTop! - 8 + 0.5);
+      // To the end of the text (End alone goes to the end of the line the caret is on).
+      await page.keyboard.press("Control+End");
+      await page.keyboard.type("Q");
+      await expect(panel.getByTestId("edit-summary"), "Summary takes what is typed").toHaveValue(/Q$/);
 
       // A press held on the checkbox, focus moved meanwhile by script to the new field's name (assistive technology):
       // when the press ends, focus is still on the name, and the panel is not scrolled for the checkbox.
