@@ -546,3 +546,238 @@ test.describe("IR-RL-5: a control reached by keyboard is not under the inspector
       expect(hidden).toEqual([]);
     });
 });
+
+/* ================================================================== IS-RL-1: Withdraw approval… and its confirmation */
+
+/**
+ * The extension the owner authorized at 5d15c3f (A6-DECISIONS.md section 28; INSPECTOR-SAFETY.md sections 17 onward), in
+ * the page and at both A2UI versions, written before its correction. F-5's rule, for Withdraw approval…:
+ *   - W1  (IW-AC1) Pressed at every place it can stand, in the Sample and in a project: the withdrawing button is never in
+ *         its columns.
+ *   - W2  (IW-AC2) Pressed twice for real where the rows meet, with the mouse and by emulated touch: nothing is withdrawn.
+ *   - W3  (IW-AC3 to AC5) Controls: aimed at, the button withdraws at once by mouse, tap, Enter and Space, and records what
+ *         it did; "Keep it approved" cancels; the consequences, targets, overflow and axe.
+ *   - W4  (IW-AC6) Control: Restore approval… and its confirmation stand where they did.
+ */
+const WITHDRAW = '[data-testid="withdraw"]';
+const WITHDRAWING = '[data-testid="withdraw-confirm-button"]';
+
+/** The Sample's inspector at `size`, at its Publish tab: a version approved in the sample. */
+async function sampleApproval(page: Page, size: string) {
+  await page.setViewportSize(sizeOf(size));
+  await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+  await page.addInitScript(() => localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } })));
+  await page.goto("/");
+  await openSample(page);
+  await expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+  await showInspector(page);
+  await page.getByTestId("tab-publish").click();
+  await expect(page.locator(WITHDRAW)).toBeVisible();
+}
+/** A finalized composition whose checks pass, as composer-a6-1.spec.ts seeds it. */
+const FINAL = {
+  id: "notification-settings",
+  version: 1,
+  status: "approved",
+  name: "Notification settings",
+  summary: "Choose how often to hear from us.",
+  parameters: [],
+  data: [],
+  inputs: [],
+  actions: [],
+  states: [{ id: "start", purpose: "preference-settings", guard: { always: true }, template: { component: "card", children: [{ component: "card-header", children: [{ component: "card-title", text: "Notification settings" }] }] } }],
+  scenarios: [{ id: "example", data: {}, expect: "ok" }],
+};
+/** A project's composition, approved here by a person on this device; its inspector at Checks, where its approval is. */
+async function projectApproval(page: Page, size: string) {
+  await page.setViewportSize(sizeOf(size));
+  await start(page);
+  const id = await newProject(page, `IS-RL-1 ${size}`, "shadcn");
+  await page.evaluate(([k, v]) => localStorage.setItem(k!, v!), [`composer.experimental.workspace.project.${id}.versions`, JSON.stringify({ schema: "composer.experimental.workspace/versions", version: 1, data: { approved: [FINAL], retired: [] } })]);
+  await page.reload();
+  await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+  await page.getByTestId("nav-compositions").click();
+  await page.getByTestId(`gallery-open-${FINAL.id}`).click();
+  await expect(page.getByTestId("version-status")).toBeVisible({ timeout: 30_000 });
+  await showInspector(page);
+  await page.getByTestId("tab-checks").click();
+  await page.getByTestId("approve-protocol").click();
+  await page.getByTestId("approve-confirm-button").click();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "device", { timeout: 30_000 });
+  await expect(page.locator(WITHDRAW)).toBeVisible();
+}
+
+/** The confirmation closed by its own "Keep it approved" (its last button). */
+async function keepApproved(page: Page) {
+  await page.evaluate(() => (document.querySelector('[data-testid="withdraw-confirm"] button:last-child') as HTMLElement | null)?.click());
+  await expect(page.getByTestId("withdraw-confirm")).toHaveCount(0);
+}
+/** Withdraw approval… pressed once at every place it can stand, `step` px apart; where the withdrawing button then is. */
+async function everyWithdrawal(page: Page, step = 12): Promise<Place[]> {
+  const out: Place[] = [];
+  const { max } = await scrollTo(page, 0);
+  for (let at = 0; at <= max; at += step) {
+    await scrollTo(page, at);
+    const o = (await boxOf(page, WITHDRAW))!;
+    if (!o.pressable) continue;
+    await page.mouse.click((o.left + o.right) / 2, (o.top + o.bottom) / 2);
+    await expect(page.locator(WITHDRAWING)).toHaveCount(1);
+    await frames(page, 2);
+    out.push({ at, pressed: o, danger: (await boxOf(page, WITHDRAWING))! });
+    await keepApproved(page);
+  }
+  return out;
+}
+/** How the version on screen stands: "sample", or "device" at A2UI 1.0, whose fixture approves it here first. */
+const standingOf = (page: Page) => page.getByTestId("version-status").getAttribute("data-standing");
+type Withdrawals = Array<Record<string, unknown>>;
+/** The withdrawals the approval authority of this device records (IndexedDB; null where it has written nothing yet). */
+const withdrawals = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<unknown>((resolve, reject) => {
+        const open = indexedDB.open("composer.experimental.workspace", 1);
+        open.onupgradeneeded = () => open.result.createObjectStore("authority");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const get = open.result.transaction("authority").objectStore("authority").get("authorization");
+          get.onsuccess = () => resolve((get.result as { withdrawn?: unknown } | undefined)?.withdrawn ?? []);
+          get.onerror = () => reject(get.error);
+        };
+      }),
+  ) as Promise<Withdrawals>;
+const RECORDED = { composition: "hotel-results", version: 4, compositionSha256: expect.stringMatching(/^[0-9a-f]{64}$/), origin: "packaged", generation: 1, withdrawnAt: expect.any(String) };
+
+test.describe("IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw", () => {
+  const everywhere = async (page: Page, size: string, where: string, v: string) => {
+    const places = await everyWithdrawal(page);
+    note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+    expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+  };
+  for (const size of [...SMALL, "390x844", "1440x900"])
+    test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await sampleApproval(page, size);
+      await everywhere(page, size, "Sample", versionOf(info));
+    });
+  for (const size of ["320x568", "844x390", "1440x900"])
+    test(`W1 ${size} project (IW-AC1): the same in a project, whose approval is at Checks`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await projectApproval(page, size);
+      await everywhere(page, size, "project", versionOf(info));
+    });
+
+  /** W2: at the place where the rows meet most, Withdraw approval… pressed twice at its left, middle and right. */
+  async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+    await sampleApproval(page, size);
+    const before = await withdrawals(page);
+    const stood = await standingOf(page);
+    const met = (await everyWithdrawal(page)).filter((p) => rowsMeet(p) > 2).sort((a, b) => rowsMeet(b) - rowsMeet(a));
+    expect(met.length, "at some place the withdrawing button comes to the rows Withdraw approval… was pressed in").toBeGreaterThan(0);
+    const place = met[0]!;
+    const y = (Math.max(place.pressed.top, place.danger.top) + Math.min(place.pressed.bottom, place.danger.bottom)) / 2;
+    const seen: Array<Record<string, unknown>> = [];
+    for (const [at, x] of [["left", place.pressed.left + 5], ["middle", (place.pressed.left + place.pressed.right) / 2], ["right", place.pressed.right - 5]] as const)
+      for (const gap of [100, 1000]) {
+        // A withdrawal at the failing-first head leaves nothing to press next: the first ends the case.
+        if (await page.getByTestId("approval-withdrawn").count()) break;
+        await keepApproved(page);
+        await scrollTo(page, place.at);
+        await frames(page, 2);
+        const press = () => (how === "tap" ? page.touchscreen.tap(x, y) : page.mouse.click(x, y, { delay: 80 }));
+        await press();
+        await page.waitForTimeout(gap);
+        const opened = (await page.getByTestId("withdraw-confirm").count()) === 1;
+        await press();
+        await page.waitForTimeout(500);
+        seen.push({ at, gap, opened, withdrawn: (await page.getByTestId("approval-withdrawn").count()) === 1, confirmation: (await page.getByTestId("withdraw-confirm").count()) ? "open" : "closed" });
+        expect(opened, `${at}, ${gap} ms: the first press opens the confirmation`).toBe(true);
+      }
+    note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+    expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+    expect(["sample", "device"]).toContain(stood);
+    expect(await standingOf(page), "it stands as it did").toBe(stood);
+  }
+  const MET = ["320x568", "375x548", "640x360", "844x390", "1024x480"];
+  for (const size of MET)
+    test(`W2 ${size} (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await withdrawTwice(page, size, "mouse", versionOf(info));
+    });
+  test.describe("emulated touch", () => {
+    test.use({ hasTouch: true });
+    for (const size of MET)
+      test(`W2 ${size} touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing`, async ({ page }, info) => {
+        test.setTimeout(120_000);
+        await withdrawTwice(page, size, "tap", versionOf(info));
+      });
+
+    test("W3 844x390 touch (IW-AC3, control): the withdrawing button tapped as soon as it is shown withdraws", async ({ page }) => {
+      await sampleApproval(page, "844x390");
+      await page.locator(WITHDRAW).tap();
+      await page.locator(WITHDRAWING).tap();
+      await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+      expect(await withdrawals(page)).toEqual([RECORDED]);
+    });
+  });
+
+  for (const [size, key] of [["320x568", "Enter"], ["390x844", "Space"], ["1440x900", "Enter"]] as const)
+    test(`W3 ${size} (IW-AC3 to AC5, control): "Keep it approved" cancels; Shift+Tab and ${key} withdraw at once; what is said, targets, overflow and axe`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await sampleApproval(page, size);
+      const before = await withdrawals(page);
+      const stood = await standingOf(page);
+      const keep = page.getByRole("button", { name: "Keep it approved", exact: true });
+      await page.locator(WITHDRAW).click();
+      await expect(keep, "focus opens on the safe button").toBeFocused();
+      await keep.click();
+      await expect(page.getByTestId("withdraw-confirm")).toHaveCount(0);
+      expect(await withdrawals(page), "cancelling records nothing").toEqual(before);
+      expect(await standingOf(page), "it stands as it did").toBe(stood);
+
+      // Opened by keyboard; the consequences as before.
+      await page.locator(WITHDRAW).focus();
+      await page.keyboard.press("Enter");
+      await expect(keep).toBeFocused();
+      await expect(page.locator(WITHDRAWING)).toHaveText("Withdraw approval of v4");
+      await expect(page.getByTestId("withdraw-confirm").locator("li")).toHaveText([/^v4 stays exactly as it is/, /^Nothing may use it until its approval is restored/, /^No other version is used/, /^It was approved in the sample/, /^Restoring it later needs your decision/]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      const target = size === "1440x900" ? 32 : 44;
+      for (const b of [page.locator(WITHDRAWING), keep]) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(target - 0.5);
+      const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="withdraw-confirm"]').analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+
+      await page.keyboard.press("Shift+Tab");
+      await expect(page.locator(WITHDRAWING)).toBeFocused();
+      await page.keyboard.press(key);
+      await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+      await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
+      expect(await withdrawals(page)).toEqual([RECORDED]);
+    });
+
+  test("W3 390x844 mouse (IW-AC3, control): the withdrawing button withdraws with no wait", async ({ page }) => {
+    await sampleApproval(page, "390x844");
+    await page.locator(WITHDRAW).click();
+    await page.locator(WITHDRAWING).click();
+    await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+    expect(await withdrawals(page)).toEqual([RECORDED]);
+  });
+
+  for (const size of ["390x844", "1440x900"])
+    test(`W4 ${size} (IW-AC6, control): Restore approval… and its confirmation stand at the panel's left, as they did`, async ({ page }, info) => {
+      await sampleApproval(page, size);
+      await page.locator(WITHDRAW).click();
+      await page.locator(WITHDRAWING).click();
+      await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+      const left = await page.getByTestId("inspector").evaluate((p) => p.getBoundingClientRect().left + p.clientLeft + parseFloat(getComputedStyle(p).paddingLeft));
+      const opener = (await boxOf(page, '[data-testid="restore"]'))!;
+      await page.getByTestId("restore").click();
+      const restoring = (await boxOf(page, '[data-testid="restore-confirm-button"]'))!;
+      const cancel = (await page.getByTestId("restore-confirm").getByRole("button", { name: "Cancel" }).boundingBox())!;
+      const at = [opener.left, restoring.left, cancel.x - restoring.right].map((n, i) => r2(i < 2 ? n - left : n));
+      note({ p: "W4", size, v: versionOf(info), at });
+      expect(at).toEqual([0, 0, 8]);
+    });
+});

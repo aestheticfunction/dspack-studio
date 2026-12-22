@@ -333,8 +333,8 @@ panel or the page decides whether their rows meet. This is F-5's cause exactly, 
 Publish tab and a project's Checks tab.
 
 **Measured again at this baseline** ([baseline/summary.txt](inspector-safety-withdrawal-evidence/baseline/summary.txt)): 146 px of
-shared columns at all 13 sizes; the rows meet at 320 × 568, 375 × 548, 640 × 360, 844 × 390, 1024 × 480 and 1280 × 480 (and at
-880 × 450 in the increment's finer sweep).
+shared columns at all 13 sizes; the rows meet at 320 × 568, 375 × 548, 640 × 360, 844 × 390, 880 × 450,
+1024 × 480 and 1280 × 480.
 
 **Three neighbours have the same fault, found while measuring the routes to a confirmation.** None is the control the
 authorization names, and none is changed here (section 21):
