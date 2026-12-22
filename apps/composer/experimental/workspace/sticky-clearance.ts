@@ -1,6 +1,7 @@
 /**
  * A control reached in the inspector is not hidden by a sticky bar at its foot (I4; INTERACTION-READINESS.md I4-D1 to
- * I4-D3 and TR1-D1; WCAG 2.2 SC 2.4.11).
+ * I4-D3 and TR1-D1; WCAG 2.2 SC 2.4.11), nor, when it is reached by keyboard, by the sticky tabs at its top (IR-RL-5;
+ * INSPECTOR-SAFETY.md IS-D4 to IS-D7).
  *
  * The inspector is a scrolling panel. On a phone or a narrow tablet it carries the toolbar's next step as a sticky bar
  * at its foot (`sheet-next`), and in every layout the approval section's confirmations (`withdraw-confirm`,
@@ -9,7 +10,7 @@
  * browser that the bar covers the panel's last pixels, so its own scroll to a focused control stopped at the panel's
  * edge, under the bar.
  *
- * Three things, while such a bar is shown, and nothing when none is:
+ * Three things, while such a bar is shown:
  *
  * - **The panel's scroll padding is the bar's height and 8 px** (I4-D1), as V6's Keep bar does for the stage and the app
  *   bar for the page (WCAG technique C43). The browser's own scroll to a focused control, by keyboard or by script, then
@@ -31,6 +32,17 @@
  *   partly under the bar. A frame after focus arrives, the panel is scrolled on just enough for the control, and its
  *   guidance, to end above the bar, never so far that its top passes under the panel's top or its sticky tabs; a
  *   control taller than that room keeps its top in view.
+ *
+ * One more, whether or not a bar is shown:
+ *
+ * - **A control reached by keyboard is brought clear of the panel's sticky tabs** (IS-D4). The browser brings a control
+ *   above what the panel shows to the panel's top edge, which the tabs cover, and leaves one that is already within the
+ *   panel, under the tabs, where it is. A frame after focus arrives by keyboard, the panel is scrolled back just enough
+ *   for the control to begin 8 px below the tabs, before the moves above, which then see where it stands. Not scroll
+ *   padding at the top: the tabs would lie within it, and focus on a tab would scroll the panel. Never for focus that a
+ *   pointer's press brought (IS-D6): the control was under the pointer, and stays there. A control taller than the room
+ *   below the tabs moves by no more than the tabs' height and 8 px, so what the browser had just shown of it stays shown
+ *   (IS-D7).
  *
  * None of these moves is made while a pointer's press is under way (TR3-D1, TR3-D2): with a mouse, focus arrives when the
  * button goes down, and a panel moved before it comes up takes the control from under the pointer, so the browser
@@ -54,11 +66,13 @@ function barOf(panel: HTMLElement): HTMLElement | null {
 }
 /** The panel's foot: the bottom of what it shows. */
 const footOf = (panel: HTMLElement) => panel.getBoundingClientRect().top + panel.clientTop + panel.clientHeight;
-/** Where the panel's room begins: below its sticky tabs, or its content's top edge. */
-function roomTop(panel: HTMLElement): number {
-  for (const el of Array.from(panel.querySelectorAll<HTMLElement>(".cl-tabs"))) if (shown(el) && sticky(el)) return el.getBoundingClientRect().bottom;
-  return panel.getBoundingClientRect().top + panel.clientTop;
+/** The panel's sticky tabs, if any. */
+function tabsOf(panel: HTMLElement): HTMLElement | null {
+  for (const el of Array.from(panel.querySelectorAll<HTMLElement>(".cl-tabs"))) if (shown(el) && sticky(el)) return el;
+  return null;
 }
+/** Where the panel's room begins: below its sticky tabs, or its content's top edge. */
+const roomTop = (panel: HTMLElement) => tabsOf(panel)?.getBoundingClientRect().bottom ?? panel.getBoundingClientRect().top + panel.clientTop;
 /** A control's guidance in the panel: what its `aria-describedby` names, shown. */
 function guidanceOf(panel: HTMLElement, el: Element): HTMLElement[] {
   const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
@@ -79,6 +93,9 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
   let queued = 0;
   /** TR3-D1: a primary press that began in the panel and has not ended. */
   let pressing = false;
+  /** IS-D6: the last input was not a pointer's press; and whether the focus now watched arrived so, its step not yet made. */
+  let keyed = true;
+  let arrived = false;
 
   const sizes = new ResizeObserver((entries) => {
     if (entries.some((e) => watchedGuidance.includes(e.target as HTMLElement))) revealDue = true;
@@ -98,6 +115,21 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     if (panel.style.scrollPaddingBottom !== value) panel.style.scrollPaddingBottom = value;
   };
 
+  /** IS-D4: a control under the panel's sticky tabs, or closer below them than the gap, brought to the gap below them. */
+  const clearTabs = (el: Element) => {
+    const tabs = tabsOf(panel);
+    if (!tabs || tabs.contains(el) || el.contains(tabs)) return;
+    const over = tabs.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    if (box.top >= over.bottom + GAP - 0.5 || box.bottom <= over.top) return;
+    const edge = bar?.getBoundingClientRect();
+    const foot = edge && edge.top > over.bottom ? Math.min(edge.top, footOf(panel)) : footOf(panel);
+    // To the gap below the tabs. A control the room does not hold (IS-D7): no further than its end keeps the gap above
+    // the room's foot, or, if it ends past that already, than the tabs' height and the gap.
+    const by = Math.min(over.bottom + GAP - box.top, Math.max(foot - GAP - box.bottom, over.height + GAP));
+    if (by > 0) panel.scrollTop -= Math.ceil(by);
+  };
+
   /**
    * I4-D2: the focused control clear of a bar standing in the flow, its guidance shown above the bar without moving the
    * control under the tabs, and a confirmation with focus in it kept off the tabs. TR1-D1: a control left under a bar at
@@ -105,7 +137,11 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
    */
   const reveal = () => {
     const el = panel.ownerDocument.activeElement;
-    if (!bar || !el || el !== watched || !panel.contains(el)) return;
+    const arriving = arrived;
+    arrived = false;
+    if (!el || el !== watched || !panel.contains(el)) return;
+    if (arriving && !bar?.contains(el)) clearTabs(el);
+    if (!bar) return;
     const edge = bar.getBoundingClientRect();
     const barTop = edge.top;
     // How far the bar can move down before it reaches the foot: scrolling the panel back moves a bar in the flow down by
@@ -169,6 +205,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     watchedGuidance = el ? guidanceOf(panel, el) : [];
     for (const h of watchedGuidance) sizes.observe(h);
     revealDue = true;
+    arrived = keyed;
     soon();
   };
   panel.addEventListener("focusin", onFocusIn, true);
@@ -188,13 +225,20 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     soon();
   };
   const onKey = (event: KeyboardEvent) => {
-    if (event.key !== "Shift" && event.key !== "Control" && event.key !== "Alt" && event.key !== "Meta") onPressEnd();
+    if (event.key === "Shift" || event.key === "Control" || event.key === "Alt" || event.key === "Meta") return;
+    keyed = true;
+    onPressEnd();
+  };
+  /** IS-D6: any pointer's press, wherever it lands: focus it brings, itself or through a script it runs, is not the keyboard's. */
+  const onPointer = () => {
+    keyed = false;
   };
   panel.addEventListener("pointerdown", onPress, true);
   view.addEventListener("pointerup", onPressEnd, true);
   view.addEventListener("pointercancel", onPressEnd, true);
   view.addEventListener("blur", onPressEnd);
   view.addEventListener("keydown", onKey, true);
+  view.addEventListener("pointerdown", onPointer, true);
   const changes = new MutationObserver(soon);
   changes.observe(panel, { childList: true, subtree: true });
   measure();
@@ -209,6 +253,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     view.removeEventListener("pointercancel", onPressEnd, true);
     view.removeEventListener("blur", onPressEnd);
     view.removeEventListener("keydown", onKey, true);
+    view.removeEventListener("pointerdown", onPointer, true);
     panel.style.scrollPaddingBottom = "";
   };
 }

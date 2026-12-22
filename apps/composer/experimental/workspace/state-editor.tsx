@@ -359,7 +359,7 @@ export function StatesEditor({
               <button className="cl-tool" onClick={() => setPanel(panel === "duplicate" ? null : "duplicate")} aria-expanded={panel === "duplicate"} data-testid="state-duplicate">
                 Duplicate…
               </button>
-              <button className="cl-tool" onClick={() => setPanel(panel === "remove" ? null : "remove")} aria-expanded={panel === "remove"} disabled={definition.states.length === 1} data-testid="state-remove">
+              <button className="cl-tool cl-states__remove" onClick={() => setPanel(panel === "remove" ? null : "remove")} aria-expanded={panel === "remove"} disabled={definition.states.length === 1} data-testid="state-remove">
                 Remove…
               </button>
             </div>
@@ -383,7 +383,7 @@ export function StatesEditor({
                 ) : (
                   <p className="cl-text">Nothing else depends on it.</p>
                 )}
-                <div className="cl-tt__actions">
+                <div className="cl-states__confirm">
                   <button className="cl-tool cl-tool--danger" onClick={() => void run((d) => removeState(d, current.id, depLines.length > 0), () => `The ${words(current.id).toLowerCase()} state is removed.`, select)} data-testid="state-remove-confirm">
                     {depLines.length ? `Remove it and update ${depLines.length} declaration${depLines.length > 1 ? "s" : ""}` : "Remove it"}
                   </button>

@@ -5349,6 +5349,13 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-tt__title { margin: 0; font-size: 14px; font-weight: 600; color: var(--fg); }
 .cl-tt__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .cl-tt__actions .cl-tool { white-space: normal; text-align: left; max-width: 100%; }
+/* A state's Remove… and the button that then removes never share columns (F-5; INSPECTOR-SAFETY.md IS-D1): the panel and
+   the page scroll the confirmation up or down only, so a second press where Remove… was meets "Keep it" or nothing.
+   Remove… stays at the end of its row, wrapped or not; the last column, "Keep it"'s, is at least as wide as Remove…. */
+.cl-states__remove { margin-inline-start: auto; }
+.cl-states__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5em, auto); gap: 8px; align-items: start; }
+.cl-states__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
+.cl-states__confirm .cl-tool--danger { justify-self: start; }
 .cl-parts { border: 1px solid var(--line-soft); border-radius: 6px; padding: 8px; margin: 0 0 10px; display: grid; gap: 6px; min-width: 0; }
 .cl-parts__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .cl-parts__row { display: flex; gap: 6px; align-items: center; min-width: 0; }
