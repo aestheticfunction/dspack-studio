@@ -1104,6 +1104,7 @@ test.describe("IS-RL-6: a second press where an approval item of the version men
       test.setTimeout(120_000);
       await ready(page, size, "withdraw", from);
       const out: Record<string, number[]> = {};
+      const aside: number[] = [];
       for (const which of ["withdraw", "restore"] as const) {
         if (which === "restore") {
           await showInspector(page);
@@ -1114,10 +1115,13 @@ test.describe("IS-RL-6: a second press where an approval item of the version men
         const places = await openedAt(page, fromMenu(page, which), PAGE);
         expect(places.length, "the item is pressed").toBeGreaterThan(0);
         out[which] = places.map(clear);
+        aside.push(...places.map(apart));
       }
       note({ p: "M1", size, v: versionOf(info), from, clear: out });
       expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      // On a phone held sideways a column is free, so it is clear to the side, and scrolling between the presses cannot undo that.
+      if (["640x360", "844x390", "880x450"].includes(size)) expect(Math.min(...aside), "and to the side of it").toBeGreaterThanOrEqual(8 - 0.5);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
     });
 
