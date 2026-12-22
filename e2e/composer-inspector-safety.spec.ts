@@ -27,7 +27,7 @@ import type { Page } from "@playwright/test";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
 import { newProject, screen, seed, start } from "./v5";
-import { openSample, showInspector } from "./workspace";
+import { openSample, openVersionMenu, showInspector } from "./workspace";
 
 test.describe.configure({ mode: "parallel" });
 test.use({ actionTimeout: 10_000 });
@@ -557,7 +557,7 @@ test.describe("IR-RL-5: a control reached by keyboard is not under the inspector
  *   - W2  (IW-AC2) Pressed twice for real where the rows meet, with the mouse and by emulated touch: nothing is withdrawn.
  *   - W3  (IW-AC3 to AC5) Controls: aimed at, the button withdraws at once by mouse, tap, Enter and Space, and records what
  *         it did; "Keep it approved" cancels; the consequences, targets, overflow and axe.
- *   - W4  (IW-AC6) Control: Restore approval… and its confirmation stand where they did.
+ *   - W4 held Restore approval… where it stood, which that authorization did not name. IS-RL-7's does: X1 and X2 replace it.
  */
 const WITHDRAW = '[data-testid="withdraw"]';
 const WITHDRAWING = '[data-testid="withdraw-confirm-button"]';
@@ -769,20 +769,440 @@ test.describe("IS-RL-1: a second press where Withdraw approval… was pressed do
     await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
     expect(await withdrawals(page)).toEqual([RECORDED]);
   });
+});
 
-  for (const size of ["390x844", "1440x900"])
-    test(`W4 ${size} (IW-AC6, control): Restore approval… and its confirmation stand at the panel's left, as they did`, async ({ page }, info) => {
-      await sampleApproval(page, size);
-      await page.locator(WITHDRAW).click();
-      await page.locator(WITHDRAWING).click();
+/* ================================================================== IS-RL-7, IS-RL-8, IS-RL-6: the last three confirmations */
+
+/**
+ * The final extension, authorized at 6a3ac10 (A6-DECISIONS.md section 29; INSPECTOR-SAFETY.md sections 29 onward), in the
+ * page and at both A2UI versions, written before its corrections.
+ *   - X1, X2  (IX-AC1; IS-RL-7) Restore approval… in the inspector: the restoring button is never in its columns; pressed
+ *             twice for real, mouse and touch, nothing is restored.
+ *   - P1, P2  (IX-AC2; IS-RL-8) The Playground's withdrawal: the same.
+ *   - M1, M2  (IX-AC3; IS-RL-6) The version menu's withdrawal and restoration: the acting button is clear of the pressed
+ *             item, sideways or vertically; pressed twice all over the item, nothing is withdrawn or restored.
+ *   - C1      (IX-AC4) Restore approval… on the canvas: both of these.
+ *   - X3, P3, M3  (IX-AC5 to AC7) Controls: aimed at, each acts at once, by mouse, tap, Enter and Space; the safe button
+ *             cancels; opened by keyboard, the buttons stand as they always did; targets, overflow and axe.
+ */
+const RESTORE = '[data-testid="restore"]';
+const RESTORING = '[data-testid="restore-confirm-button"]';
+const CANVAS_RESTORE = '[data-testid="refusal-restore"]';
+const PG_WITHDRAW = '[data-testid="pg-withdraw"]';
+const PG_WITHDRAWING = '[data-testid="pg-withdraw-confirm-button"]';
+
+type Opening = {
+  opener: string;
+  acting: string;
+  confirm: string;
+  /** The safe button, which closes the confirmation. */
+  safe: "first" | "last";
+  /** Puts the opener where it is to be pressed. */
+  put: (at: number) => Promise<unknown>;
+};
+/** How far apart in either direction; negative where they share a place. */
+const clear = (p: Place) => r2(Math.max(apart(p), -rowsMeet(p)));
+const cancelled = async (page: Page, o: Opening) => {
+  await page.evaluate(([c, which]) => (document.querySelector(`${c} button:${which}-child`) as HTMLElement | null)?.click(), [o.confirm, o.safe] as const);
+  await expect(page.locator(o.confirm)).toHaveCount(0);
+};
+/** The opener pressed once with the mouse at each of `ats`; where the acting button is once it has settled. */
+async function openedAt(page: Page, o: Opening, ats: number[]): Promise<Place[]> {
+  const out: Place[] = [];
+  for (const at of ats) {
+    await o.put(at);
+    const pressed = await boxOf(page, o.opener);
+    if (!pressed?.pressable) continue;
+    await page.mouse.click((pressed.left + pressed.right) / 2, (pressed.top + pressed.bottom) / 2);
+    await expect(page.locator(o.acting)).toHaveCount(1);
+    await frames(page, 8);
+    out.push({ at, pressed, danger: (await boxOf(page, o.acting))! });
+    await cancelled(page, o);
+  }
+  return out;
+}
+/** Every scroll position of what scrolls `sel`, 12 px apart (the page, or the nearest scrolling box). */
+const scrolled = (page: Page, sel: string, at: number) =>
+  page.evaluate(([q, y]) => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    let e = document.querySelector<HTMLElement>(q as string);
+    while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 4)) e = e.parentElement;
+    const s = e ?? (document.scrollingElement as HTMLElement);
+    s.scrollTop = y as number;
+    return s.scrollHeight - s.clientHeight;
+  }, [sel, at] as const);
+const steps = (max: number, step = 12) => Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step);
+
+/**
+ * The opener pressed twice at the same place, all over it: five places across its middle, 100 ms and 1,000 ms apart, and
+ * three across its top and its foot, 100 ms apart. `acted` says whether the second press did what the confirmation asks about; one that did ends it.
+ */
+async function pressedTwice(page: Page, o: Opening, at: number, how: "mouse" | "tap", acted: () => Promise<boolean>) {
+  const seen: Array<Record<string, unknown>> = [];
+  const across = [0, 0.25, 0.5, 0.75, 1];
+  const points = [
+    ...[100, 1000].flatMap((gap) => across.map((x) => ({ x, y: 0.5, gap }))),
+    ...[0, 1].flatMap((y) => [0, 0.5, 1].map((x) => ({ x, y, gap: 100 }))),
+  ];
+  for (const { x, y, gap } of points) {
+    await o.put(at);
+    await frames(page, 2);
+    const b = (await boxOf(page, o.opener))!;
+    const px = b.left + 5 + x * (b.right - b.left - 10);
+    const py = b.top + 4 + y * (b.bottom - b.top - 8);
+    const press = () => (how === "tap" ? page.touchscreen.tap(px, py) : page.mouse.click(px, py, { delay: 60 }));
+    await press();
+    await page.waitForTimeout(gap);
+    expect(await page.locator(o.confirm).count(), `the first press at ${x},${y} opens the confirmation`).toBe(1);
+    await press();
+    await page.waitForTimeout(350);
+    const did = await acted();
+    if (did) {
+      seen.push({ x, y, gap });
+      break;
+    }
+    if (await page.locator(o.confirm).count()) await cancelled(page, o);
+  }
+  return seen;
+}
+
+const onSheet = async (page: Page) => (await page.getByTestId("composition-library").getAttribute("data-layout")) === "narrow";
+/** On a phone, the inspector's sheet closed, so that the canvas and the toolbar can be pressed. */
+async function closeSheet(page: Page) {
+  if ((await onSheet(page)) && (await page.getByTestId("inspector").isVisible())) {
+    await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    await expect(page.getByTestId("inspector")).toBeHidden();
+  }
+}
+/** The approval withdrawn, aimed at; the page as it then stands. */
+async function withdrawn(page: Page, ready: (page: Page, size: string) => Promise<void>, size: string) {
+  await ready(page, size);
+  await page.locator(WITHDRAW).click();
+  await page.locator(WITHDRAWING).click();
+  await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+  await expect(page.getByTestId("version-status")).toHaveAttribute("data-standing", "withdrawn");
+}
+const inPanel = (page: Page): Opening => ({ opener: RESTORE, acting: RESTORING, confirm: '[data-testid="restore-confirm"]', safe: "last", put: (at) => scrollTo(page, at) });
+const fromMenu = (page: Page, which: "withdraw" | "restore"): Opening => ({
+  opener: `[data-testid="version-${which}"]`,
+  acting: which === "withdraw" ? WITHDRAWING : RESTORING,
+  confirm: `[data-testid="${which}-confirm"]`,
+  safe: "last",
+  put: async (at) => {
+    await closeSheet(page);
+    await page.evaluate((y) => window.scrollTo(0, y), at);
+    await openVersionMenu(page);
+    if (!(await boxOf(page, `[data-testid="version-${which}"]`))!.pressable) await page.getByTestId(`version-${which}`).scrollIntoViewIfNeeded();
+  },
+});
+const fromCanvas = (page: Page): Opening => ({
+  opener: CANVAS_RESTORE,
+  acting: RESTORING,
+  confirm: '[data-testid="restore-confirm"]',
+  safe: "last",
+  put: async (at) => {
+    await closeSheet(page);
+    await scrolled(page, CANVAS_RESTORE, at);
+  },
+});
+/** Nothing was restored: the version stands withdrawn, and the authority's record is what it was. */
+const restoredSince = async (page: Page) => (await page.getByTestId("version-status").getAttribute("data-standing")) !== "withdrawn" || (await page.locator(RESTORING).filter({ hasText: "Checking…" }).count()) > 0;
+
+test.describe("IS-RL-7: a second press where Restore approval… was pressed does not restore", () => {
+  for (const [size, where] of [...[...SMALL, "390x844", "1440x900"].map((s) => [s, "Sample"] as const), ["320x568", "project"], ["844x390", "project"]] as const)
+    test(`X1 ${size} ${where} (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await withdrawn(page, where === "project" ? projectApproval : sampleApproval, size);
+      const { max } = await scrollTo(page, 0);
+      const places = await openedAt(page, inPanel(page), steps(max));
+      note({ p: "X1", size, v: versionOf(info), where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      expect(places.length, "Restore approval… is pressed at several places").toBeGreaterThan(5);
+      expect(Math.min(...places.map(apart)), "the restoring button is at least 8 px to the side of where Restore approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    });
+
+  async function restoreTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+    await withdrawn(page, sampleApproval, size);
+    const before = await withdrawals(page);
+    const { max } = await scrollTo(page, 0);
+    const places = (await openedAt(page, inPanel(page), steps(max))).sort((a, b) => rowsMeet(b) - rowsMeet(a));
+    const seen = await pressedTwice(page, inPanel(page), places[0]!.at, how, () => restoredSince(page));
+    note({ p: "X2", size, v, how, meetBy: r2(rowsMeet(places[0]!)), apart: apart(places[0]!), seen });
+    expect(seen, `pressed twice (${how})`).toEqual([]);
+    expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+  }
+  for (const size of ["320x568", "375x548", "640x360", "844x390"])
+    test(`X2 ${size} (IX-AC1): Restore approval… pressed twice with the mouse at the same place restores nothing`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await restoreTwice(page, size, "mouse", versionOf(info));
+    });
+  test.describe("emulated touch", () => {
+    test.use({ hasTouch: true });
+    for (const size of ["320x568", "375x548", "640x360", "844x390"])
+      test(`X2 ${size} touch (IX-AC1): Restore approval… tapped twice at the same place restores nothing`, async ({ page }, info) => {
+        test.setTimeout(120_000);
+        await restoreTwice(page, size, "tap", versionOf(info));
+      });
+    test("X3 844x390 touch (IX-AC5, control): the restoring button tapped as soon as it is shown restores", async ({ page }) => {
+      await withdrawn(page, sampleApproval, "844x390");
+      await page.locator(RESTORE).tap();
+      await page.locator(RESTORING).tap();
+      await expect(page.locator(WITHDRAW)).toBeVisible({ timeout: 30_000 });
+      expect(await withdrawals(page)).toEqual([]);
+    });
+  });
+
+  for (const [size, key] of [["320x568", "Space"], ["390x844", "Enter"], ["1440x900", "mouse"]] as const)
+    test(`X3 ${size} (IX-AC5 to AC7, control): Cancel cancels; ${key} on the restoring button runs the checks and restores; what is said, targets, overflow and axe`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await withdrawn(page, sampleApproval, size);
+      const before = await withdrawals(page);
+      const cancel = page.getByTestId("restore-confirm").getByRole("button", { name: "Cancel", exact: true });
+      await page.locator(RESTORE).click();
+      await expect(cancel, "focus opens on the safe button").toBeFocused();
+      await cancel.click();
+      await expect(page.getByTestId("restore-confirm")).toHaveCount(0);
+      expect(await withdrawals(page), "cancelling records nothing").toEqual(before);
+
+      await page.locator(RESTORE).focus();
+      await page.keyboard.press("Enter");
+      await expect(cancel).toBeFocused();
+      await expect(page.locator(RESTORING)).toHaveText("Run checks and restore v4");
+      await expect(page.getByTestId("restore-confirm").locator("li")).toHaveText([/^Its checks run again now; it is restored only if every example behaves as expected\.$/, /^v4 itself does not change\. It is not published\.$/]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      const target = size === "1440x900" ? 32 : 44;
+      for (const b of [page.locator(RESTORING), cancel]) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(target - 0.5);
+      const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="restore-confirm"]').analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+
+      if (key === "mouse") await page.locator(RESTORING).click();
+      else {
+        await page.keyboard.press("Shift+Tab");
+        await expect(page.locator(RESTORING)).toBeFocused();
+        await page.keyboard.press(key);
+      }
+      await expect(page.locator(WITHDRAW)).toBeVisible({ timeout: 30_000 });
+      expect(await withdrawals(page), "the withdrawal is over").toEqual([]);
+    });
+});
+
+test.describe("IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw", () => {
+  const SIZES = ["320x568", "390x844", "640x360", "844x390", "1024x768", "1440x900"];
+  /** The Sample's Playground, a task started, its test conditions open: the one real change is at their foot. */
+  async function conditionsOpen(page: Page, size: string) {
+    await sampleApproval(page, size);
+    await closeSheet(page);
+    await page.getByTestId("seg-playground").click();
+    await expect(page.getByTestId("pg-canvas")).toBeVisible();
+    await page.getByTestId("pg-start-reserve-hotel").or(page.getByTestId("pg-restart")).first().click();
+    await expect(page.getByTestId("pg-frame")).toHaveAttribute("data-composition", "hotel-search");
+    await page.getByTestId("pg-mode-inspect").click();
+    const close = page.getByTestId("pg-inspector").getByRole("button", { name: "Close", exact: true });
+    if (await close.isVisible()) await close.click();
+    await page.getByTestId("pg-conditions-toggle").click();
+    await expect(page.locator(PG_WITHDRAW)).toBeVisible();
+    return page.locator(PG_WITHDRAW);
+  }
+  const opening = (page: Page): Opening => ({ opener: PG_WITHDRAW, acting: PG_WITHDRAWING, confirm: '[data-testid="pg-withdraw-confirm"]', safe: "first", put: (at) => scrolled(page, PG_WITHDRAW, at) });
+  /** Whether all four corners of a control can be pressed. */
+  const whole = (page: Page, sel: string) =>
+    page.evaluate((q) => {
+      const e = document.querySelector(q)!;
+      const b = e.getBoundingClientRect();
+      return [b.left + 5, b.right - 5].every((x) => [b.top + 3, b.bottom - 3].every((y) => e.contains(document.elementFromPoint(x, y))));
+    }, sel);
+  const gone = async (page: Page) => (await page.getByTestId("pg-withdrawn").count()) > 0;
+
+  for (const size of SIZES)
+    test(`P1 ${size} (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await conditionsOpen(page, size);
+      const places = await openedAt(page, opening(page), steps(await scrolled(page, PG_WITHDRAW, 0), 24));
+      note({ p: "P1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
+      expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+    });
+
+  async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+    await conditionsOpen(page, size);
+    const before = await withdrawals(page);
+    // Where all of it can be pressed, not only its middle.
+    const places: Place[] = [];
+    for (const at of steps(await scrolled(page, PG_WITHDRAW, 0), 24)) {
+      await scrolled(page, PG_WITHDRAW, at);
+      if (await whole(page, PG_WITHDRAW)) places.push(...(await openedAt(page, opening(page), [at])));
+      if (places.length) break;
+    }
+    const place = places[0];
+    expect(place, "it is wholly shown somewhere").toBeTruthy();
+    const seen = await pressedTwice(page, opening(page), place!.at, how, () => gone(page));
+    note({ p: "P2", size, v, how, meetBy: r2(rowsMeet(place!)), apart: apart(place!), seen });
+    expect(seen, `pressed twice (${how})`).toEqual([]);
+    expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+  }
+  for (const size of ["320x568", "844x390", "1440x900"])
+    test(`P2 ${size} (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await withdrawTwice(page, size, "mouse", versionOf(info));
+    });
+  test.describe("emulated touch", () => {
+    test.use({ hasTouch: true });
+    for (const size of ["320x568", "844x390"])
+      test(`P2 ${size} touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing`, async ({ page }, info) => {
+        test.setTimeout(120_000);
+        await withdrawTwice(page, size, "tap", versionOf(info));
+      });
+    test("P3 390x844 touch (IX-AC5, control): the withdrawing button tapped as soon as it is shown withdraws", async ({ page }) => {
+      await (await conditionsOpen(page, "390x844")).tap();
+      await page.locator(PG_WITHDRAWING).tap();
+      await expect(page.getByTestId("pg-withdrawn")).toBeVisible();
+      expect(await withdrawals(page)).toHaveLength(1);
+    });
+  });
+  for (const [size, key] of [["320x568", "Enter"], ["844x390", "Space"], ["1440x900", "mouse"]] as const)
+    test(`P3 ${size} (IX-AC5 to AC7, control): Cancel cancels; ${key} on the withdrawing button withdraws at once; order, targets and axe`, async ({ page }) => {
+      const open = await conditionsOpen(page, size);
+      const before = await withdrawals(page);
+      const confirm = page.getByTestId("pg-withdraw-confirm");
+      await open.click();
+      await expect(confirm.getByRole("button")).toHaveText(["Cancel", /^Withdraw approval of v\d+$/]);
+      const target = size === "1440x900" ? 32 : 44;
+      for (const b of await confirm.getByRole("button").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(target - 0.5);
+      const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="pg-real"]').analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      await confirm.getByRole("button", { name: "Cancel" }).click();
+      await expect(confirm).toHaveCount(0);
+      expect(await withdrawals(page), "cancelling records nothing").toEqual(before);
+      await open.click();
+      if (key === "mouse") await page.locator(PG_WITHDRAWING).click();
+      else {
+        await confirm.getByRole("button", { name: "Cancel" }).focus();
+        await page.keyboard.press("Tab");
+        await expect(page.locator(PG_WITHDRAWING)).toBeFocused();
+        await page.keyboard.press(key);
+      }
+      await expect(page.getByTestId("pg-withdrawn")).toBeVisible();
+      expect(await withdrawals(page)).toHaveLength(1);
+    });
+});
+
+test.describe("IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed", () => {
+  const PAGE = [0, 60, 120];
+  type From = "Sample" | "project";
+  const ready = async (page: Page, size: string, which: "withdraw" | "restore", from: From) => {
+    const go = from === "project" ? projectApproval : sampleApproval;
+    if (which === "restore") await withdrawn(page, go, size);
+    else await go(page, size);
+  };
+  for (const [size, from] of [["320x568", "Sample"], ["360x640", "project"], ["375x548", "Sample"], ["390x664", "Sample"], ["390x664", "project"], ["390x844", "Sample"], ["640x360", "Sample"], ["844x390", "Sample"], ["844x390", "project"], ["880x450", "Sample"], ["1440x900", "Sample"]] as const)
+    test(`M1 ${size} ${from} (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await ready(page, size, "withdraw", from);
+      const out: Record<string, number[]> = {};
+      for (const which of ["withdraw", "restore"] as const) {
+        if (which === "restore") {
+          await showInspector(page);
+          await page.locator(WITHDRAW).click();
+          await page.locator(WITHDRAWING).click();
+          await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+        }
+        const places = await openedAt(page, fromMenu(page, which), PAGE);
+        expect(places.length, "the item is pressed").toBeGreaterThan(0);
+        out[which] = places.map(clear);
+      }
+      note({ p: "M1", size, v: versionOf(info), from, clear: out });
+      expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+    });
+
+  async function twice(page: Page, size: string, which: "withdraw" | "restore", from: From, how: "mouse" | "tap", v: string) {
+    await ready(page, size, which, from);
+    const before = await withdrawals(page);
+    const stood = await standingOf(page);
+    const seen = await pressedTwice(page, fromMenu(page, which), 0, how, async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+    note({ p: "M2", size, v, which, from, how, seen });
+    expect(seen, `pressed twice (${how})`).toEqual([]);
+    expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+  }
+  const DOUBLE = [["640x360", "withdraw", "Sample"], ["844x390", "withdraw", "Sample"], ["320x568", "restore", "Sample"], ["390x664", "restore", "Sample"], ["360x640", "restore", "project"], ["880x450", "restore", "Sample"]] as const;
+  for (const [size, which, from] of DOUBLE)
+    test(`M2 ${size} ${from} (IX-AC3): the menu's item to ${which} pressed twice with the mouse does not ${which}`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await twice(page, size, which, from, "mouse", versionOf(info));
+    });
+  test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+    test.setTimeout(120_000);
+    await withdrawn(page, sampleApproval, "640x360");
+    await closeSheet(page);
+    const places = await openedAt(page, fromCanvas(page), steps(Math.min(400, await scrolled(page, CANVAS_RESTORE, 0))));
+    note({ p: "C1", v: versionOf(info), places: places.length, clear: places.map(clear) });
+    expect(places.length).toBeGreaterThan(3);
+    expect.soft(Math.min(...places.map(clear)), "the restoring button is at least 8 px from where it was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    const closest = [...places].sort((a, b) => rowsMeet(b) - rowsMeet(a))[0]!;
+    expect(await pressedTwice(page, fromCanvas(page), closest.at, "mouse", () => restoredSince(page)), "pressed twice").toEqual([]);
+  });
+  test.describe("emulated touch", () => {
+    test.use({ hasTouch: true });
+    for (const [size, which, from] of DOUBLE)
+      test(`M2 ${size} ${from} touch (IX-AC3): the menu's item to ${which} tapped twice does not ${which}`, async ({ page }, info) => {
+        test.setTimeout(120_000);
+        await twice(page, size, which, from, "tap", versionOf(info));
+      });
+    test("M3 844x390 touch (IX-AC5, control): opened from the menu, the withdrawing button tapped as soon as it is shown withdraws", async ({ page }) => {
+      await sampleApproval(page, "844x390");
+      await closeSheet(page);
+      await openVersionMenu(page);
+      await page.getByTestId("version-withdraw").tap();
+      await page.locator(WITHDRAWING).tap();
       await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
-      const left = await page.getByTestId("inspector").evaluate((p) => p.getBoundingClientRect().left + p.clientLeft + parseFloat(getComputedStyle(p).paddingLeft));
-      const opener = (await boxOf(page, '[data-testid="restore"]'))!;
-      await page.getByTestId("restore").click();
-      const restoring = (await boxOf(page, '[data-testid="restore-confirm-button"]'))!;
-      const cancel = (await page.getByTestId("restore-confirm").getByRole("button", { name: "Cancel" }).boundingBox())!;
-      const at = [opener.left, restoring.left, cancel.x - restoring.right].map((n, i) => r2(i < 2 ? n - left : n));
-      note({ p: "W4", size, v: versionOf(info), at });
-      expect(at).toEqual([0, 0, 8]);
+      expect(await withdrawals(page)).toEqual([RECORDED]);
+    });
+  });
+
+  for (const [size, key] of [["360x640", "Enter"], ["844x390", "Space"]] as const)
+    test(`M3 ${size} (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; ${key} acts`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await sampleApproval(page, size);
+      const keep = page.getByRole("button", { name: "Keep it approved", exact: true });
+      const stand = async () => {
+        await frames(page, 8);
+        const [act, safe] = [(await page.locator(WITHDRAWING).boundingBox())!, (await keep.boundingBox())!];
+        return [act.x, safe.x, act.width, act.height].map(r2);
+      };
+      await page.locator(WITHDRAW).click();
+      const own = await stand();
+      await keep.click();
+
+      // By keyboard, from the menu: as when the inspector's own control opens it.
+      await closeSheet(page);
+      await page.getByTestId("version-select").focus();
+      await page.keyboard.press("ArrowUp");
+      await expect(page.getByTestId("version-withdraw")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(keep, "focus opens on the safe button").toBeFocused();
+      expect(await stand()).toEqual(own);
+      await page.keyboard.press("Enter");
+      await expect(page.getByTestId("withdraw-confirm"), "a second Enter cancels").toHaveCount(0);
+
+      // By mouse: moved or not, the same buttons in the same order, whole, in view.
+      const o = fromMenu(page, "withdraw");
+      await o.put(0);
+      await page.locator(o.opener).click();
+      await expect(keep).toBeFocused();
+      await frames(page, 8);
+      await expect(page.getByTestId("withdraw-confirm").getByRole("button")).toHaveText(["Withdraw approval of v4", "Keep it approved"]);
+      for (const b of [page.locator(WITHDRAWING), keep]) {
+        await expect(b).toBeInViewport({ ratio: 1 });
+        expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+      }
+      const axe = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="withdraw-confirm"]').analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      await page.keyboard.press("Shift+Tab");
+      await expect(page.locator(WITHDRAWING)).toBeFocused();
+      await page.keyboard.press(key);
+      await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+      expect(await withdrawals(page)).toEqual([RECORDED]);
     });
 });
