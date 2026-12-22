@@ -4453,7 +4453,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
           <li>{origin === "packaged" ? "It was approved in the sample: it is withdrawn on this device only, by a local record." : "It was approved on this device; the withdrawal is recorded here."}</li>
           <li>Restoring it later needs your decision and checks that pass at that time.</li>
         </ul>
-        <div className="cl-bar__actions">
+        <div className="cl-withdraw__confirm">
           <button className="cl-tool cl-tool--danger" onClick={withdraw} disabled={busy} data-testid="withdraw-confirm-button">
             Withdraw approval of v{version}
           </button>
@@ -4492,7 +4492,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
       </button>
     </div>
   ) : (
-    <button className="cl-tool" onClick={() => setOpen("withdraw")} data-testid="withdraw">
+    <button className="cl-tool cl-withdraw" onClick={() => setOpen("withdraw")} data-testid="withdraw">
       Withdraw approval…
     </button>
   );
@@ -5356,6 +5356,12 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-states__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5em, auto); gap: 8px; align-items: start; }
 .cl-states__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
 .cl-states__confirm .cl-tool--danger { justify-self: start; }
+/* The same for Withdraw approval…, which its confirmation replaces (IS-RL-1; INSPECTOR-SAFETY.md IW-D1): it stands at the
+   end of its own row, and the last column, "Keep it approved"'s, is wider than it (146 px at 13 px). */
+.cl-withdraw { display: flex; width: fit-content; margin-inline-start: auto; }
+.cl-withdraw__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12em, auto); gap: 8px; align-items: start; font-size: 13px; }
+.cl-withdraw__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
+.cl-withdraw__confirm .cl-tool--danger { justify-self: start; }
 .cl-parts { border: 1px solid var(--line-soft); border-radius: 6px; padding: 8px; margin: 0 0 10px; display: grid; gap: 6px; min-width: 0; }
 .cl-parts__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .cl-parts__row { display: flex; gap: 6px; align-items: center; min-width: 0; }

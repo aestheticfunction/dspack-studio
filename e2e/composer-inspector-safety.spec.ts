@@ -668,15 +668,20 @@ test.describe("IS-RL-1: a second press where Withdraw approval… was pressed do
       await everywhere(page, size, "project", versionOf(info));
     });
 
-  /** W2: at the place where the rows meet most, Withdraw approval… pressed twice at its left, middle and right. */
-  async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
-    await sampleApproval(page, size);
+  /**
+   * W2: at the place where the rows meet most, Withdraw approval… pressed twice at its left, middle and right. In the
+   * Sample at 320x568 the corrected confirmation is taller, and at A2UI 0.9.1 its button no longer comes to those rows: there
+   * the nearest place is pressed, and a project at that size, where the rows still meet, is pressed as well.
+   */
+  async function withdrawTwice(page: Page, size: string, where: "Sample" | "project", how: "mouse" | "tap", v: string) {
+    await (where === "project" ? projectApproval : sampleApproval)(page, size);
     const before = await withdrawals(page);
     const stood = await standingOf(page);
-    const met = (await everyWithdrawal(page)).filter((p) => rowsMeet(p) > 2).sort((a, b) => rowsMeet(b) - rowsMeet(a));
-    expect(met.length, "at some place the withdrawing button comes to the rows Withdraw approval… was pressed in").toBeGreaterThan(0);
-    const place = met[0]!;
-    const y = (Math.max(place.pressed.top, place.danger.top) + Math.min(place.pressed.bottom, place.danger.bottom)) / 2;
+    const places = (await everyWithdrawal(page)).sort((a, b) => rowsMeet(b) - rowsMeet(a));
+    const met = places.filter((p) => rowsMeet(p) > 2);
+    if (where === "project" || size !== "320x568") expect(met.length, "at some place the withdrawing button comes to the rows Withdraw approval… was pressed in").toBeGreaterThan(0);
+    const place = places[0]!;
+    const y = met.length ? (Math.max(place.pressed.top, place.danger.top) + Math.min(place.pressed.bottom, place.danger.bottom)) / 2 : (place.pressed.top + place.pressed.bottom) / 2;
     const seen: Array<Record<string, unknown>> = [];
     for (const [at, x] of [["left", place.pressed.left + 5], ["middle", (place.pressed.left + place.pressed.right) / 2], ["right", place.pressed.right - 5]] as const)
       for (const gap of [100, 1000]) {
@@ -694,24 +699,24 @@ test.describe("IS-RL-1: a second press where Withdraw approval… was pressed do
         seen.push({ at, gap, opened, withdrawn: (await page.getByTestId("approval-withdrawn").count()) === 1, confirmation: (await page.getByTestId("withdraw-confirm").count()) ? "open" : "closed" });
         expect(opened, `${at}, ${gap} ms: the first press opens the confirmation`).toBe(true);
       }
-    note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    note({ p: "W2", size, v, where, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
     expect(["sample", "device"]).toContain(stood);
     expect(await standingOf(page), "it stands as it did").toBe(stood);
   }
-  const MET = ["320x568", "375x548", "640x360", "844x390", "1024x480"];
-  for (const size of MET)
-    test(`W2 ${size} (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing`, async ({ page }, info) => {
+  const MET = [["320x568", "Sample"], ["320x568", "project"], ["375x548", "Sample"], ["640x360", "Sample"], ["844x390", "Sample"], ["1024x480", "Sample"]] as const;
+  for (const [size, where] of MET)
+    test(`W2 ${size} ${where} (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing`, async ({ page }, info) => {
       test.setTimeout(120_000);
-      await withdrawTwice(page, size, "mouse", versionOf(info));
+      await withdrawTwice(page, size, where, "mouse", versionOf(info));
     });
   test.describe("emulated touch", () => {
     test.use({ hasTouch: true });
-    for (const size of MET)
-      test(`W2 ${size} touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing`, async ({ page }, info) => {
+    for (const [size, where] of MET)
+      test(`W2 ${size} ${where} touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing`, async ({ page }, info) => {
         test.setTimeout(120_000);
-        await withdrawTwice(page, size, "tap", versionOf(info));
+        await withdrawTwice(page, size, where, "tap", versionOf(info));
       });
 
     test("W3 844x390 touch (IW-AC3, control): the withdrawing button tapped as soon as it is shown withdraws", async ({ page }) => {
