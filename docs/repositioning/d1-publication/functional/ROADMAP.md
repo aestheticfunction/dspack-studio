@@ -1180,6 +1180,9 @@ cover a control reached by keyboard. E-17 is recorded with the preserved evidenc
 F-5's hazard on Withdraw approval… as well (IS-RL-1); it is outside the authorization and is recorded for the owner. The
 stop is a draft pull request at independent acceptance. The reliability checkpoint, A7 and A8 are not begun.
 
+The owner then extended it, in the same pull request, to resolve IS-RL-1 ([A6-DECISIONS.md](A6-DECISIONS.md), section 28;
+INSPECTOR-SAFETY.md, sections 17 onward). IS-RL-5 is retained under A8. The stop is the same.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

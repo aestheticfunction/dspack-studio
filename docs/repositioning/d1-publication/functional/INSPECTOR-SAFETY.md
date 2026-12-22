@@ -1,6 +1,7 @@
 # Inspector Interaction Safety · F-5 and IR-RL-5
 
-**Authorized; at the independent acceptance checkpoint.** Sections 1 to 8 were written before any code or test of the
+**Authorized; at the independent acceptance checkpoint.** Extended by the owner at `5d15c3f` to resolve IS-RL-1
+(sections 17 onward; [A6-DECISIONS.md](A6-DECISIONS.md), section 28). Sections 1 to 16 stand as written then. Sections 1 to 8 were written before any code or test of the
 increment: the baseline, the reconciliation of each finding with the records, the source and the independent review,
 the decisions, separate acceptance criteria, the retained limitations and the plan. The sections after them record what
 was done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 27.
@@ -304,3 +305,79 @@ was changed.
 
 A draft pull request, at **independent acceptance**. Nothing was merged, deployed or activated. The reliability
 checkpoint, A7 and A8 are not begun.
+
+---
+
+# Extension: IS-RL-1, Withdraw approval…
+
+Sections 17 to 21 were written before any code or test of the extension.
+
+## 17. Authorization and baseline
+
+The owner authorized a narrow extension of pull request 200, at `5d15c3fcce41951bae7d9da4c8a8938e46bdb097`, to resolve
+**IS-RL-1**: apply F-5's confirmation-placement principle to **Withdraw approval…**, so that a repeated press or tap at that
+control's position does not withdraw. Deliberate withdrawal, cancellation, keyboard operation and the approval semantics
+are preserved. IS-RL-5 is retained under A8 and its scope is not widened. A correction that needed a substantially
+different architecture, or a change of approval semantics, would stop for a decision.
+
+`main` is still `a7094c0`. The baseline of this extension is `5d15c3f`, whose application code is `677673b`'s; its exact-head
+CI passed (run 51123193621). Evidence is in
+[inspector-safety-withdrawal-evidence/](inspector-safety-withdrawal-evidence/); the increment's sealed evidence is not edited.
+
+## 18. Reconciliation
+
+**The source** (`library.tsx`, `ApprovalLifecycle`). Withdraw approval… is one button, at the panel's left. Pressing it puts
+the confirmation **in its place**: a sticky bar whose action row starts at the same left edge with "Withdraw approval of vN",
+then "Keep it approved", which takes focus. So the two share the whole width of the pressed button at every size, and the
+panel or the page decides whether their rows meet. This is F-5's cause exactly, and one component serves the Sample's
+Publish tab and a project's Checks tab.
+
+**Measured again at this baseline** ([baseline/summary.txt](inspector-safety-withdrawal-evidence/baseline/summary.txt)): 146 px of
+shared columns at all 13 sizes; the rows meet at 320 × 568, 375 × 548, 640 × 360, 844 × 390, 1024 × 480 and 1280 × 480 (and at
+880 × 450 in the increment's finer sweep).
+
+**Three neighbours have the same fault, found while measuring the routes to a confirmation.** None is the control the
+authorization names, and none is changed here (section 21):
+
+| Control | What a second press at its position does |
+|---|---|
+| **The version menu's "Withdraw approval of vN…"**, which opens this same confirmation in the inspector | On a phone held sideways (640 × 360, 844 × 390), pressed within the left 49 px of the item: **withdraws, 4 of 4** |
+| **Restore approval…**, beside this control in the source | At 320 × 568, 360 × 640, 375 × 548, 640 × 360 and 844 × 390 the rows meet. Pressed twice at two of them: **runs the checks and restores the approval, 4 of 4** |
+| **The Playground's "Withdraw approval of <name>…"** | Its confirmation takes its place in the row. Tried at 1440 × 900: **withdraws, 2 of 2** |
+
+## 19. Decisions
+
+| | Decision |
+|---|---|
+| **IW-D1** | **IS-D1, applied to this control.** Withdraw approval… stands at the end edge of its row. The confirmation's buttons become two columns: "Withdraw approval of vN" in the first; "Keep it approved" in a last column wider than Withdraw approval…, 8 px between. The panel and the page scroll vertically only, so the withdrawing button cannot meet the pressed place at any scroll position, window size or delay |
+| **IW-D2** | Layout alone, as IS-D2: no timer, no press ignored, no script. Names, order in the document, focus on "Keep it approved", the listed consequences and what withdrawing records are unchanged |
+| **IW-D3** | Scope in source: two class names and three CSS rules in `library.tsx`. The rules of F-5 and `sticky-clearance.ts` are not edited. No authority, host, journal, lock or recovery code is touched |
+| **IW-D4** | `restore-confirm` keeps its layout: it is a different decision by the designer (granting, not withdrawing), and it is not named |
+| **IW-D5** | The version menu's item is not reached by this principle: it stands in the toolbar, its columns are set by the name and the menu, and no place in the confirmation is outside both its columns and the tab's button at every size. A correction would be a different one, so it is not attempted |
+
+## 20. Acceptance criteria
+
+At both A2UI versions.
+
+| | Criterion |
+|---|---|
+| **IW-AC1** | In the Sample at 320 × 568, 360 × 640, 375 × 548, 640 × 360, 844 × 390, 1024 × 480, 390 × 844 and 1440 × 900, and in a project at 320 × 568, 844 × 390 and 1440 × 900: with Withdraw approval… pressed at every place it can stand (12 px apart), the withdrawing button is at least 8 px to the side of the pressed box |
+| **IW-AC2** | At 320 × 568, 375 × 548, 640 × 360, 844 × 390 and 1024 × 480, with the mouse and by emulated touch: where the rows meet, pressed twice at its left, middle and right, 100 ms and 1,000 ms apart, the approval stands, and the authority's record is unchanged. Each case has such a place |
+| **IW-AC3** | Deliberate withdrawal is unchanged: aimed at, the button withdraws at once by mouse, tap, Enter and Space; one withdrawal is recorded, of the same form as before |
+| **IW-AC4** | Cancelling is unchanged: focus opens on "Keep it approved"; it closes the confirmation and changes nothing; Shift+Tab from it reaches the withdrawing button. What Escape does is what it did |
+| **IW-AC5** | The consequences are listed as before; no horizontal overflow; both buttons keep their target height; no axe finding with the confirmation open |
+| **IW-AC6** | The approval specs (withdrawal, restoration, the version menu, the refinements, the Playground, authority) pass with no line changed; Restore approval… and its confirmation stand where they did |
+| **IW-AC7** | IW-AC1 and AC2 fail at the baseline's artifact on those assertions. Each half of IW-D1 removed, in a rebuilt artifact, is caught |
+| **IW-AC8** | F-5, IR-RL-5 and what was accepted before stay intact: the increment's 53 tests and `composer-interaction-readiness.spec.ts` pass with none of their lines changed |
+| **IW-AC9** | Regression, thresholds, isolation, checksums, production (GET only) and exact-head CI as IS-AC1 to IS-AC3 |
+
+## 21. Retained limitations
+
+| | |
+|---|---|
+| **IS-RL-1** | To be resolved here for the control it names |
+| **IS-RL-5** | Retained under A8, unchanged |
+| **IS-RL-6** (new) | The version menu's "Withdraw approval of vN…": section 18, IW-D5. For the owner |
+| **IS-RL-7** (new) | Restore approval…: section 18, IW-D4. For the owner |
+| **IS-RL-8** (new) | The Playground's withdrawal: section 18. For the owner |
+| Carried | IS-RL-2, IS-RL-3 and IS-RL-4 |

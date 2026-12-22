@@ -808,3 +808,23 @@ rewritten here.
 What the reconciliation found and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md). The corrections are built and
 await independent acceptance. One question is for the owner: Withdraw approval… has F-5's hazard too (IS-RL-1) and was
 left as it is.
+
+## 28. Inspector Interaction Safety extended to IS-RL-1
+
+The product owner answered the question section 27 left: a narrow extension of pull request 200, at `5d15c3f`, to resolve
+IS-RL-1. Section 27 stands as written.
+
+| | |
+|---|---|
+| Baseline | Pull request 200 at `5d15c3fcce41951bae7d9da4c8a8938e46bdb097` |
+| **IS-RL-1** | Apply the confirmation-placement principle established for F-5 to **Withdraw approval…**, preventing an unintended withdrawal from a repeated press or tap at the original control's position |
+| Before implementation | The authorization and the acceptance criteria recorded |
+| Preserved | Deliberate withdrawal, cancellation, keyboard operation and the existing approval semantics; F-5, IR-RL-5 and all previously accepted interaction behaviour |
+| Verification | Failing-first evidence and a meaningful negative control; regression, isolation, evidence verification and exact-head CI |
+| **IS-RL-5** | Retained under A8; its scope is not widened |
+| Stop for a decision | If the correction requires substantially different architecture or changes to approval semantics |
+| Review activity | May be monitored read-only; not acted on without authorization |
+| Not authorized | A merge, a deployment, an activation, or a subsequent increment |
+| Stop | Pull request 200 kept in draft, at **independent acceptance** |
+
+The criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 17 onward.
