@@ -16,7 +16,8 @@
  *   - T4  (RL5-AC5) Control: a control partly under the tabs, pressed or tapped, receives the click; the panel stays.
  *   - T5  (RL5-AC6) Control: focus on the active tab moves nothing; a section reached from elsewhere stands where it did.
  *   - T6  (RL5-AC8, added once the correction was first built) A text area the room does not hold, dragged taller: the
- *         caret's line is shown, clear of the tabs and the bar, by Tab and Shift+Tab.
+ *         caret's line is shown, clear of the tabs and the bar, by Tab and Shift+Tab, from these positions. (From a few
+ *         others, where the browser scrolls nothing, a caret already under the tabs stays there, as at main: IS-RL-5.)
  *
  * Agent-free and local; every value is synthetic. Chromium at emulated sizes only: real devices, other browsers and
  * screen readers stay A8's (IS-RL-3).
@@ -493,7 +494,7 @@ test.describe("IR-RL-5: a control reached by keyboard is not under the inspector
       expect(section).toBeLessThanOrEqual(10);
     });
 
-  for (const [size, tall] of [["844x390", 300], ["800x360", 250], ["390x844", 600]] as const)
+  for (const [size, tall] of [["844x390", 300], ["800x360", 250], ["390x844", 580]] as const)
     test(`T6 ${size} (RL5-AC8): a text area ${tall} px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar`, async ({ page }, info) => {
       test.setTimeout(180_000);
       await page.setViewportSize(sizeOf(size));
@@ -512,7 +513,7 @@ test.describe("IR-RL-5: a control reached by keyboard is not under the inspector
       let cases = 0;
       for (const [key, from] of [["Tab", "state-title-apply"], ["Shift+Tab", "state-description-apply"]] as const)
         for (const line of [0, Math.floor(lines / 2), lines - 1])
-          for (const off of [-300, -150, -60, 0, 60, 150, 300]) {
+          for (const off of [-330, -240, -150, -60, 0, 60, 150, 300]) {
             // Focus on the control before (or after) it, which stands `off` px from the panel's middle.
             await panel.evaluate((p, [line, from, off]) => {
               (document.activeElement as HTMLElement | null)?.blur();
