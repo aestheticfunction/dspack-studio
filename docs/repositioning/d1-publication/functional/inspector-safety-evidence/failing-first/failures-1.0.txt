@@ -1,0 +1,69 @@
+## S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its colu
+     Error: nothing depends on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -80.7
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -80.7
+## S1 360x640 (F5-AC1): wherever Remove… is pressed, the removing button is never in its colu
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -11.95
+## S1 375x548 (F5-AC1): wherever Remove… is pressed, the removing button is never in its colu
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -11.95
+## S1 640x360 (F5-AC1): wherever Remove… is pressed, the removing button is never in its colu
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -11.95
+## S1 844x390 (F5-AC1): wherever Remove… is pressed, the removing button is never in its colu
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -11.95
+## S1 1024x480 (F5-AC1): wherever Remove… is pressed, the removing button is never in its col
+     Error: nothing depends on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -80.7
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -80.7
+## S1 390x844 (F5-AC1): wherever Remove… is pressed, the removing button is never in its colu
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -11.95
+## S1 1440x900 (F5-AC1): wherever Remove… is pressed, the removing button is never in its col
+     Error: nothing depends on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -80.7
+     Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed | expect(received).toBeGreaterThanOrEqual(expected) | Expected: >= 7.5 | Received:    -80.7
+## S2 320x568 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothin
+     Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 360x640 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothin
+     Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 375x548 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothin
+     Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 640x360 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothin
+     Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 844x390 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothin
+     Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 1024x480 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothi
+     Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 320x568 touch (F5-AC2): Remove… tapped twice at the same place removes nothing
+     Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 360x640 touch (F5-AC2): Remove… tapped twice at the same place removes nothing
+     Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 375x548 touch (F5-AC2): Remove… tapped twice at the same place removes nothing
+     Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 640x360 touch (F5-AC2): Remove… tapped twice at the same place removes nothing
+     Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 844x390 touch (F5-AC2): Remove… tapped twice at the same place removes nothing
+     Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## S2 1024x480 touch (F5-AC2): Remove… tapped twice at the same place removes nothing
+     Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}] | expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 0 | Array [ | "second", | -   "data-collection", | ]
+## T1 320x568 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 10 | - Array [] | + Array [ | +   "state-purpose [126.45..170.45]: under the tabs, which end at 147.25", | +   "state-title-input [103.45..147.45]: under the tabs, which end at 147.25 (wholly)", | +   "new-field-maxLength [131.08..175.08]: under the tabs, which end at 147.25", | +   "state-title-input [10
+## T1 360x800 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 14 | - Array [] | + Array [ | +   "state-purpose [144.83..188.83]: under the tabs, which end at 189 (wholly)", | +   "state-rename-input [145.33..189.33]: under the tabs, which end at 189 (wholly)", | +   "new-field-cancel [144.95..188.95]: under the tabs, which end at 189 (wholly)", | +   "new-field-add 
+## T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 9 | - Array [] | + Array [ | +   "state-purpose [164.83..208.83]: under the tabs, which end at 209 (wholly)", | +   "state-rename-input [165.33..209.33]: under the tabs, which end at 209 (wholly)", | +   "new-field-cancel [164.95..208.95]: under the tabs, which end at 209 (wholly)", | +   "new-field-add [1
+## T1 768x1024 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 20 | - Array [] | + Array [ | +   "state-purpose [345.2..389.2]: under the tabs, which end at 389 (wholly)", | +   "state-rename-input [344.7..388.7]: under the tabs, which end at 389 (wholly)", | +   "new-field-cancel [374.52..418.52]: under the tabs, which end at 389", | +   "new-field-add [374.52..418.
+## T1 800x360 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 34 | - Array [] | + Array [ | +   "state-purpose [66.02..110.02]: under the tabs, which end at 109.81 (wholly)", | +   "state-preview [77.02..121.02]: under the tabs, which end at 109.81", | +   "new-field-cancel [65.33..109.33]: under the tabs, which end at 109.81 (wholly)", | +   "new-field-add [65.33..
+## T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 28 | - Array [] | + Array [ | +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)", | +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)", | +   "state-row-data-collection [71.03..124.22]: under the tabs, which end at 115.2", | +   "new-field-e
+## T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 4 | - Array [] | + Array [ | +   "state-preview [56.52..88.52]: under the tabs, which end at 89 (wholly)", | +   "new-field-maxLength [57.14..100.14]: under the tabs, which end at 89", | + ]
+## T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  - 1 | + Received  + 4 | - Array [] | + Array [ | +   "state-title-input [56.52..99.52]: under the tabs, which end at 89", | +   "new-field-example [56.64..99.64]: under the tabs, which end at 89", | + ]
+## T2 360x800 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 13 | - Array [] | + Array [ | +   "from 729 px: edit-name [184.56..228.56]: under the tabs, which end at 189", | +   "from 737 px: edit-name [176.56..220.56]: under the tabs, which end at 189", | +   "from 745 px: edit-name [168.56..212.56]: under the tabs, which end at 189", | +   "from 753 px: edit-name
+## T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 13 | - Array [] | + Array [ | +   "from 708 px: edit-name [204.56..248.56]: under the tabs, which end at 209", | +   "from 716 px: edit-name [196.56..240.56]: under the tabs, which end at 209", | +   "from 724 px: edit-name [188.56..232.56]: under the tabs, which end at 209", | +   "from 732 px: edit-name
+## T2 844x390 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 13 | - Array [] | + Array [ | +   "from 493 px: edit-name [111.64..155.64]: under the tabs, which end at 115.2", | +   "from 501 px: edit-name [103.64..147.64]: under the tabs, which end at 115.2", | +   "from 509 px: edit-name [95.64..139.64]: under the tabs, which end at 115.2", | +   "from 517 px: edit
+## T2 1440x900 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 11 | - Array [] | + Array [ | +   "from 738 px: edit-name [85.25..128.25]: under the tabs, which end at 89", | +   "from 746 px: edit-name [77.25..120.25]: under the tabs, which end at 89", | +   "from 754 px: edit-name [69.25..112.25]: under the tabs, which end at 89", | +   "from 762 px: edit-name [61.2
+## T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shif
+     Error: expect(received).toEqual(expected) // deep equality | - Expected  -  1 | + Received  + 12 | - Array [] | + Array [ | +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189", | +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189", | +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189", | +   "test-in-playground [171.55..215.55

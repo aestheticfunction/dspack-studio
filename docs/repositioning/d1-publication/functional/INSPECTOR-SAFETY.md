@@ -111,7 +111,7 @@ At both A2UI versions unless said. "Room": between the tabs and the bar, or the 
 | | Criterion |
 |---|---|
 | **RL5-AC1** | The review's walk (70 Tabs, 90 Shift+Tabs from the new field's name) at its eight sizes: no control is under the tabs, wholly or in part, and none is under `sheet-next`; a control's focus indicator is clear of the tabs wherever the room holds the control with 8 px on each side |
-| **RL5-AC2** | One Tab forwards from the active tab onto the first field, from panel positions 20 px apart, at 360 × 800, 390 × 844, 844 × 390 and 1440 × 900: the field is clear of the tabs |
+| **RL5-AC2** | One Tab forwards from the active tab onto the first field, from panel positions 8 px apart around the tabs, at 360 × 800, 390 × 844, 844 × 390 and 1440 × 900: the field is clear of the tabs |
 | **RL5-AC3** | With `withdraw-confirm` open in the Sample at 1440 × 900, 1024 × 768, 390 × 844 and 360 × 800: no control reached backwards is under the tabs |
 | **RL5-AC4** | **I4 and #199 preserved**: P1 to P11, K1 to K7 and A1 to A3 pass with no line of that spec changed |
 | **RL5-AC5** | Pointer preserved: a control partly under the tabs, pressed with the mouse (held as a click is) or tapped, receives the click and the panel does not move for it. Passes at `main` as at the head |
