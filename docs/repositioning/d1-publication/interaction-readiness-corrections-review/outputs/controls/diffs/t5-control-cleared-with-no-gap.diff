@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -134,5 +134,5 @@
+       .filter((r) => r.height > 0 && r.top >= box.top)
+       .map((r) => r.bottom);
+-    if (overlaps) ends.push(box.bottom);
++    if (overlaps) ends.push(box.bottom - GAP);
+     if (!ends.length) return;
+     const by = Math.min(Math.ceil(Math.max(...ends) - (barTop - GAP)), Math.floor(box.top - top));

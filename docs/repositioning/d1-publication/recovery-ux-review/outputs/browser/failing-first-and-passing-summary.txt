@@ -1,0 +1,23 @@
+The candidate's spec against the experimental artifact built from main 0f6dd7b (failing first), and at the head; from the JSON reports of the runs listed in progress.txt.
+candidate-spec-as-at-the-head-(F4-included)-at-the-base-artifact: 28 tests; expected 8, unexpected 20, flaky 0, skipped 0; stats 8/20/0/0 in 371s
+   unexpected F1 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F1 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F2 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F2 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F3 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F4 astryx      [0.9.1, 1.0] at spec line 192: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F4 shadcn      [0.9.1, 1.0] at spec line 192: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 100: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+candidate-spec-as-first-committed-(35e6319)-at-the-base-artifact: 24 tests; expected 8, unexpected 16, flaky 0, skipped 0; stats 8/16/0/0 in 299s
+   unexpected F1 astryx      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F1 shadcn      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F2 astryx      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F2 shadcn      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F3 astryx      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected F3 shadcn      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected R1 astryx      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+   unexpected R1 shadcn      [0.9.1, 1.0] at spec line 98: Error: expect(locator).toHaveText(expected) failed | Locator: getByTestId('import-error')
+candidate-spec-at-the-head-artifact-three-times: 84 tests; expected 84, unexpected 0, flaky 0, skipped 0; stats 84/0/0/0 in 118s
+this-review's-probe-at-the-head-artifact: 68 tests; expected 68, unexpected 0, flaky 0, skipped 0; stats 68/0/0/0 in 238s

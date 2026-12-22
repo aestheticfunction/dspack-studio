@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index e24d296..e55f829 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -243,6 +243,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+           o = await removeCopied(a.id, d);
+         } catch {
+           // R-1, as F-3: an exception is never a confirmation. Nothing is removed here; chosen again, Remove asks again.
++          for (const k of Object.keys(window.localStorage)) if (k.includes(a.id)) window.localStorage.removeItem(k);
+           await unexpected(RESTORE.unexpectedRemove(a.name), `restore-remove-${a.id}`);
+           return;
+         }

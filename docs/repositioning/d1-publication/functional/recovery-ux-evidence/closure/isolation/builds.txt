@@ -1,0 +1,16 @@
+== merge default (697aa664cd1762df12b2ef3d895adcc45e20c90e) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 137 markers
+== merge experimental ==
+ ✓ Compiled successfully in 26.0s
+== merge local-only ==
+ ✓ Compiled successfully in 22.0s
+== merge check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== merge check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== main default (0f6dd7b542152a3f66abd2ddc5f03e9cacd93967) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 135 markers
+back at e843901023cb8652109bdd85231a8cf7a50ab02e on claude/determined-hypatia-sehtfo; the merge's default build left in apps/composer/out
+done

@@ -1,0 +1,26 @@
+I4 probe at 91315e9's experimental artifact (A2UI 0.9.1, Astryx). Each stop: a control reached by Tab or Shift+Tab inside the
+inspector, from the new data field's name. 'hidden' = every sampled point inside the window is the sticky bar; 'touching' = at least one is.
+'hint under bar' = a point of the control's aria-describedby guidance is the bar. Tabs = a point is the sticky Design/Examples/Checks tabs.
+
+## as built
+390x844 forward  stops 60  hidden by bar  7  touching bar 13  hint under bar  4  covered by tabs  0  bars ['sheet-next']
+390x844 backward stops 60  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs 10  bars ['sheet-next']
+360x800 forward  stops 60  hidden by bar  7  touching bar  8  hint under bar  5  covered by tabs  0  bars ['sheet-next']
+360x800 backward stops 60  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  6  bars ['sheet-next']
+768x1024 forward  stops 60  hidden by bar 11  touching bar 13  hint under bar  3  covered by tabs  0  bars ['sheet-next']
+768x1024 backward stops 60  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  8  bars ['sheet-next']
+1024x768 forward  stops 20  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  0  bars []
+1024x768 backward stops 26  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  2  bars []
+1440x900 forward  stops 20  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  0  bars []
+1440x900 backward stops 26  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  2  bars []
+
+## with scroll-padding-bottom = bar height + 8 px injected by the probe (390, 360, 768, 1024 only)
+390x844 forward  stops 60  hidden by bar  0  touching bar  0  hint under bar  2  covered by tabs  0  bars ['sheet-next']
+390x844 backward stops 60  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  2  bars ['sheet-next']
+360x800 forward  stops 60  hidden by bar  0  touching bar  0  hint under bar  4  covered by tabs  0  bars ['sheet-next']
+360x800 backward stops 60  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  5  bars ['sheet-next']
+768x1024 forward  stops 60  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  0  bars ['sheet-next']
+768x1024 backward stops 60  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs 10  bars ['sheet-next']
+1024x768 forward  stops 20  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  0  bars []
+1024x768 backward stops 26  hidden by bar  0  touching bar  0  hint under bar  0  covered by tabs  2  bars []
+

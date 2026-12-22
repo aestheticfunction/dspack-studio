@@ -15,6 +15,7 @@ results. Every value in every test is synthetic. The Cloudflare account id is ne
 | [passing/](passing/) | At the head: the unit file (15 of 15); the spec (24 of 24), five times (120 of 120); F4 three times (12 of 12); the first run at the correction, before its commit, from the session's transcript (E-4, E-6) |
 | [negative-controls/](negative-controls/) | NC-1 to NC-6 (and NC-6 with F4), each with its diff and every result; `summary.txt`; the unit mutants MU-1 and MU-2 |
 | [isolation/](isolation/) | `build-both.sh` (the default, experimental and local-only artifacts at `4e6d683` and at the head) and its output; `compare-artifacts.py` (A6.2's, copied) for each; `explain-chunks.py`, `webpack-runtime.py` and `changed-chunks.py`, which account for every difference left in the experimental and local-only artifacts |
+| [closure/](closure/) | The increment's formal closure (RECOVERY-UX.md section 20): the pre-merge checks, the merge `697aa66`, the review's preservation, both CI runs, production after the merge and after main CI, isolation at the merge, the automatic post-merge review; with its own README and `SHA256SUMS` |
 | [regression/](regression/) | The Composer units at `4e6d683`; `pnpm test` and `pnpm -r typecheck` at the head; the complete experimental suite at both A2UI versions; local-only, smoke and product, agent mode and the real agent |
 
 Exact-head CI is in the pull request's description (RECOVERY-UX.md section 17).

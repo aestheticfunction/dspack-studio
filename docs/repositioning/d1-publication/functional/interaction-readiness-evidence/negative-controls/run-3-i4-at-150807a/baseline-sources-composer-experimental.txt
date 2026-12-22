@@ -1,0 +1,160 @@
+
+Running 5 tests using 3 workers
+
+  ✘  1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.2s)
+  ✘  2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.5s)
+  ✘  4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.6s)
+  ✘  5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.6s)
+  ✘  3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (19.0s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "withdraw-confirm-button [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    +   "tab-publish [145..189]: a sampled point is the bar (self,self,self,self,self,self,bar,bar,bar); bar at 169..507",
+    +   "BUTTON:Keep it approved [451..495]: inside the bar, which is drawn over the panel's tabs (145..189) at 169..507, above the foot at 800",
+    + ]
+
+      318 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      319 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 320 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      321 |     });
+      322 |   }
+      323 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:320:106
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-c46a8-ector-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [57..89]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 69..395",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-c3d8d-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [57..89]: a sampled point is the bar (self,self,self,bar,bar,bar,bar,bar,bar); bar at 69..395",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-5ce46-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [165..209]: overlaps the bar at 207..545",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-5c90e-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "tab-publish [145..189]: overlaps the bar at 188..526",
+    + ]
+
+      357 |       note({ p: "I4-P5", size, v: versionOf(info), steps, stop: reached });
+      358 |       expect(reached.bar?.id, "the confirmation is the sticky bar").toBe("withdraw-confirm");
+    > 359 |       expect(faults(reached, true)).toEqual([]);
+          |                                     ^
+      360 |     });
+      361 |   }
+      362 |
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:359:37
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-baseline-sources-composer-experimental/composer-interaction-readi-1858c-e-tab-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  5 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:309:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:325:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it 

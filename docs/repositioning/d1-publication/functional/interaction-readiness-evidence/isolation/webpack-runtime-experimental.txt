@@ -1,0 +1,4 @@
+base webpack-58e66ba9a74a1ec6.js (5481 bytes, 3047 tokens); head webpack-e6724e98e47bee5a.js (5481 bytes, 3047 tokens)
+differs at token 966 '",305:"<h>",337:"<h>",373:' -> '",305:"<h>",373:"<h>",441:'
+one consistent bijection over one-letter identifiers: False; tokens renamed: 22; mapping (base -> head) where it differs: {'i': 'c', 'c': 'i'}
+exit 1

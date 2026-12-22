@@ -1,0 +1,13 @@
+# The interaction matrix (tools/zz-ir-matrix.spec.ts) against 143e516's experimental artifact (revisions/tools/build-three.sh), project composer-experimental-a2ui-1.0
+
+Running 6 tests using 6 workers
+
+  ✓  3 [composer-experimental-a2ui-1.0] › e2e/zz-ir-matrix.spec.ts:258:7 › interaction matrix › touch › MT 768x1024: emulated touch (12.6s)
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/zz-ir-matrix.spec.ts:258:7 › interaction matrix › touch › MT 390x844: emulated touch (13.2s)
+  ✓  5 [composer-experimental-a2ui-1.0] › e2e/zz-ir-matrix.spec.ts:258:7 › interaction matrix › touch › MT 844x390: emulated touch (12.5s)
+  ✓  4 [composer-experimental-a2ui-1.0] › e2e/zz-ir-matrix.spec.ts:246:5 › interaction matrix › MX 768x1024: keyboard and mouse (45.4s)
+  ✓  6 [composer-experimental-a2ui-1.0] › e2e/zz-ir-matrix.spec.ts:246:5 › interaction matrix › MX 390x844: keyboard and mouse (46.0s)
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/zz-ir-matrix.spec.ts:246:5 › interaction matrix › MX 844x390: keyboard and mouse (46.1s)
+
+  6 passed (54.1s)
+EXIT 0

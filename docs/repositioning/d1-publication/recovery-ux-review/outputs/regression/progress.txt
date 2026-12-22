@@ -1,0 +1,10 @@
+== complete experimental suite at 95494f33f6deb5092ef6f37291c183e8db8c815f: 19:11:56 UTC
+   exit 1;  1 failed; 5 skipped; 1116 passed (32.5m);; done 19:44:28 UTC
+== v6a-r3-x60-at-head: 19:48:37 UTC
+   exit 0;  60 passed (1.3m); done 19:49:56 UTC
+== v6a-r3-x60-at-base-artifact: 19:49:56 UTC
+   exit 0;  60 passed (1.3m); done 19:51:15 UTC
+== v6a-whole-spec-x3-at-head: 19:51:15 UTC
+   exit 0;  57 passed (2.0m); done 19:53:18 UTC
+== v6a-whole-spec-x3-at-base-artifact: 19:53:18 UTC
+   exit 0;  57 passed (2.1m); done 19:55:24 UTC

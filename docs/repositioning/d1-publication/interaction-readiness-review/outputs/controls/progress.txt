@@ -1,0 +1,94 @@
+== m0-unchanged: 05:58:20 UTC
+   source restored: 0 changed files
+   exit 0;  72 passed (4.8m); failed: 
+== i1-no-padding: 06:03:47 UTC
+   source restored: 0 changed files
+   exit 1;  6 failed; 10 passed (1.2m); failed: P1 360x800,P1 390x844,P2 360x800,P2 390x844,P2 768x1024,P4 390x844,
+== i2-padding-without-gap: 06:05:48 UTC
+   source restored: 0 changed files
+   exit 1;  1 failed; 15 passed (1.2m); failed: P4 390x844,
+== i3-no-guidance-reveal: 06:07:39 UTC
+   source restored: 0 changed files
+   exit 1;  4 failed; 12 passed (1.1m); failed: P1 390x844,P2 360x800,P2 390x844,P2 768x1024,
+== i4-no-sticky-tab-rule: 06:09:28 UTC
+   source restored: 0 changed files
+   exit 1;  4 failed; 12 passed (1.1m); failed: P5 1024x768,P5 1440x900,P5 360x800,P5 390x844,
+== i5-no-in-bar-rule: 06:11:13 UTC
+   source restored: 0 changed files
+   exit 1;  4 failed; 12 passed (1.3m); failed: P3 1024x768,P3 1440x900,P3 360x800,P3 390x844,
+== i6-second-build: 06:13:12 UTC
+   source restored: 0 changed files
+   exit 1;  4 failed; 12 passed (1.3m); failed: P3 1024x768,P3 1440x900,P3 360x800,P3 390x844,
+== i7-content-box: 06:15:29 UTC
+   source restored: 0 changed files
+   exit 1;  1 failed; 15 passed (1.4m); failed: P4 390x844,
+== i8-no-reveal-when-guidance-grows: 06:17:45 UTC
+   source restored: 0 changed files
+   exit 1;  1 failed; 15 passed (1.1m); failed: P1 390x844,
+== i9-reveal-ignores-the-tabs: 06:19:48 UTC
+   source restored: 0 changed files
+   exit 0;  16 passed (1.1m); failed: 
+== i10-no-mutation-observer: 06:21:35 UTC
+   source restored: 0 changed files
+   exit 0;  16 passed (1.1m); failed: 
+== i11-first-bar-not-sticky-checked: 06:23:20 UTC
+   source restored: 0 changed files
+   exit 0;  16 passed (1.1m); failed: 
+== r1-check-uncaught: 06:25:11 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (57.4s); failed: K1 astryx,K1 shadcn,
+== r2-check-stays-busy: 06:26:57 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (59.2s); failed: K1 astryx,K1 shadcn,
+== r3-check-keeps-earlier-alert: 06:28:44 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (57.8s); failed: K1 astryx,K1 shadcn,
+== r4-check-drops-rows: 06:30:29 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (35.4s); failed: K1 astryx,K1 shadcn,
+== r5-settle-uncaught: 06:31:52 UTC
+   source restored: 0 changed files
+   exit 1;  6 failed; 8 passed (2.1m); failed: K2 astryx,K2 shadcn,K3 astryx,K3 shadcn,K7 astryx,K7 shadcn,
+== r6-settle-hides-outcome: 06:34:48 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (33.6s); failed: K2 astryx,K2 shadcn,
+== r7-settle-retries: 06:36:10 UTC
+   source restored: 0 changed files
+   exit 0;  14 passed (27.5s); failed: 
+== r8-first-showing-uncaught: 06:37:18 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (1.0m); failed: K4 astryx,K4 shadcn,
+== r9-refused-file-uncaught: 06:39:02 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (24.9s); failed: K5 astryx,K5 shadcn,
+== r10-refused-file-alert-replaced: 06:40:02 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (1.0m); failed: K5 astryx,K5 shadcn,
+== r11-unlist-keeps-alert: 06:41:39 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 12 passed (1.2m); failed: K7 astryx,K7 shadcn,
+== r12-check-says-checked: 06:43:27 UTC
+   source restored: 0 changed files
+   exit 0;  14 passed (29.3s); failed: 
+== a1-no-flushsync: 06:44:39 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 4 passed (58.6s); failed: A1 astryx,A1 shadcn,
+== a2-one-frame-no-enable: 06:46:20 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 4 passed (56.1s); failed: A1 astryx,A1 shadcn,
+== a3-one-frame-with-flushsync: 06:47:50 UTC
+   source restored: 0 changed files
+   exit 0;  6 passed (56.5s); failed: 
+== a4-no-from: 06:49:26 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 4 passed (55.6s); failed: A3 astryx,A3 shadcn,
+== a5-from-never-moves-lost-focus: 06:50:55 UTC
+   source restored: 0 changed files
+   exit 1;  6 failed; failed: A1 astryx,A1 shadcn,A2 astryx,A2 shadcn,A3 astryx,A3 shadcn,
+== a6-a-key-stops-the-move: 06:52:33 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 4 passed (56.2s); failed: A3 astryx,A3 shadcn,
+== a7-from-is-the-target-only: 06:54:04 UTC
+   source restored: 0 changed files
+   exit 0;  6 passed (56.0s); failed: 
+done 06:55:36 UTC; build worktree: 0 tracked files changed; run worktree: 0

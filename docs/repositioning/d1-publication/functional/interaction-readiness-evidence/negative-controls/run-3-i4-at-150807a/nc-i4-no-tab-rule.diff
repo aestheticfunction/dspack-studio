@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 167aa98d..37f900ea 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -112,7 +112,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+       // the flow cannot overlap one, so this is a control that stays put while the panel scrolls (a sticky tab) under a
+       // bar in the flow above the foot. Scrolled back until the bar clears it.
+       const by = Math.min(Math.ceil(box.bottom - barTop + GAP), travel);
+-      if (by > 0) panel.scrollTop -= by;
++      void by;
+       return;
+     }
+     // The bar stands above the control (the panel is scrolled past where it stands): nothing below the control is under it.

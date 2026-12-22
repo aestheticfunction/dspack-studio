@@ -1,0 +1,2 @@
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["focusin","b",182],["scroll",182]],182]

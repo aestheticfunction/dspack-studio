@@ -1,0 +1,219 @@
+# The automatic post-merge review of #198, read through the REST API at 21:28:46Z. Started automatically at the merge
+# (run 50677104987, "Running Copilot Code Review", event dynamic, on 95494f3). Not requested; not one of the accepted reviews. No reply was posted.
+
+## review 6432422232 by copilot-pull-request-reviewer[bot], COMMENTED, 2026-12-20T20:47:56Z, on commit 95494f33f6deb5092ef6f37291c183e8db8c815f
+
+<!-- ccr-overview-v2 -->
+
+### 🟡 Changes recommended
+
+The recovery flow can steal focus back to the retry button after the user has navigated elsewhere, because it does not track interactions from before recovery began.
+
+<details open>
+<summary><strong>1 open issue</strong></summary>
+
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Recovery steals focus after the user navigates away](https://github.com/aestheticfunction/dspack-studio/pull/198#discussion_r4994942037) · New
+</details>
+
+<details>
+<summary><strong>What changed in this PR</strong></summary>
+
+This PR improves experimental Composer recovery when **Finish restoring** or **Remove what was copied** throws, while preserving existing storage rules and keeping the changes out of default builds.
+
+**Changes:**
+- Adds recovery alerts, clears busy state, refreshes project rows, and restores keyboard focus.
+- Adds action-specific messages and default-build isolation markers.
+- Records recovery verification evidence and preserves prior L-2 review and closure records.
+
+| File | Description |
+| ---- | ----------- |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​zz-review-race.test.ts` | Preserves withdrawal concurrency probe. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​v6d-timing-summary.py` | Summarizes busy-state timing. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​revision-evidence-spot-checks.py` | Cross-checks revision evidence. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​production-read-only.py` | Captures production observations. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​ci-extract.py` | Extracts CI results. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​build-revision.sh` | Reproduces revision builds. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​browser-l13.sh` | Runs lifecycle controls. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​attribution-summary.py` | Summarizes operation attribution. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​artifact-compare.py` | Compares revision artifacts. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​unit/​revised-file-at-base-code.txt` | Records baseline test failures. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​ro/​ro-2-v6d-timing-alone.txt` | Records isolated timing observations. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​regression/​full-experimental-at-revision.txt` | Preserves experimental regression results. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​production/​production-read-only-start.txt` | Records initial production state. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​production/​production-read-only-end.txt` | Records final production state. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​preservation/​revision-evidence-spot-checks.txt` | Records evidence cross-checks. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​identity/​test-diff-facts.txt` | Documents test changes. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​identity/​pr-state.txt` | Preserves reviewed PR identity. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​artifacts/​build-revision.txt` | Summarizes artifact checks. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​artifacts/​build-rev-local.txt` | Preserves local-build output. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​artifacts/​build-rev-experimental.txt` | Preserves experimental-build output. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​artifacts/​build-rev-default.txt` | Preserves default-build output. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​tools/​wrapper.config.ts` | Configures local browser verification. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​tools/​package.json` | Enables wrapper module loading. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​tools/​nc-browser.py` | Runs browser negative controls. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​tools/​mutate-unit.py` | Runs storage-safety mutations. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​tools/​manifests.sh` | Checks evidence manifests. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​tools/​cf.sh` | Captures read-only production snapshots. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​pnpm-test-and-typecheck.txt` | Records unit and typecheck results. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​composer-unit-at-4e6d683.txt` | Records baseline unit results. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​browser-composer-agent-experimental.txt` | Records real-agent regression results. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​README.md` | Indexes recovery evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​production/​cf-start.txt` | Records starting production state. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​production/​cf-end.txt` | Records unchanged production deployment. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​passing/​unit-at-head.txt` | Records passing recovery units. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​passing/​browser-spec-repeat-5.txt` | Records repeated browser passes. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​passing/​browser-F4-at-head-repeat-3.txt` | Records repeated post-commit recovery passes. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​unit-mutants.txt` | Records detected unsafe cleanup mutations. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​summary.txt` | Summarizes negative-control results. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​NC-6.txt` | Records initial sweep-coverage gap. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​NC-6-with-F4.txt` | Records added sweep-control detection. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​NC-5.txt` | Records repeated-alert control. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​NC-4.txt` | Records focus-restoration control. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​NC-3.txt` | Records unsafe-cleanup control. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​NC-2.txt` | Records missing-alert control. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​negative-controls/​NC-1.txt` | Records persistent-busy-state control. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​webpack-runtime.py` | Compares normalized webpack runtimes. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​webpack-runtime-local.txt` | Records local runtime comparison. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​webpack-runtime-experimental.txt` | Records experimental runtime comparison. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​explain-local.txt` | Lists local artifact differences. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​explain-experimental.txt` | Lists experimental artifact differences. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​explain-default.txt` | Lists default artifact differences. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​explain-chunks.py` | Classifies artifact differences. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​compare-local.txt` | Records local artifact comparison. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​compare-experimental.txt` | Records experimental artifact comparison. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​compare-default.txt` | Records default artifact isolation. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​changed-chunks.py` | Reports changed webpack modules. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​changed-chunks-local.txt` | Attributes local bundle changes. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​changed-chunks-experimental.txt` | Attributes experimental bundle changes. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​builds.txt` | Records builds and isolation checks. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​build-both.sh` | Builds baseline and candidate artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​identity/​scope-at-code-head.txt` | Documents bounded source changes. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​identity/​identities.txt` | Records baseline identities. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​failing-first/​test-corrections.diff` | Preserves test corrections. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​failing-first/​page-at-failure-summary.txt` | Records baseline recovery failures. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​failing-first/​artifact.txt` | Identifies failing-first artifact. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​README.md` | Links failure and closure evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​prod-closure.config.ts` | Preserves production test configuration. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​prod_served.py` | Compares served and local artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​probe-404.cjs` | Diagnoses production request failures. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​mirror.py` | Mirrors served production files. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​masked.py` | Compares normalized build output. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​main-ci.sh` | Collects merge CI evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​ci_row.py` | Summarizes CI logs. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​cf.sh` | Captures production configuration. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​build-merge-main.sh` | Builds merge and baseline artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​authority.sh` | Checks authority resource state. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​workers-build.txt` | Records automatic deployment build. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-spot-checks.txt` | Records production isolation checks. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-specs-block-rerun.txt` | Records artifact-dependent smoke rerun. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-mirror-log.txt` | Records mirrored production files. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-hosted-ai.txt` | Records hosted generation disabled. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-hosted-ai-final.txt` | Records repeated hosted-generation check. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-check-default.txt` | Records production marker exclusion. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-404-probe.txt` | Preserves request-failure diagnostics. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​mirror-vs-c5ba85c6.txt` | Compares production versions. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​masked-comparison.txt` | Records normalized production comparisons. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​cf-postmerge.txt` | Records post-merge deployment state. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​cf-final.txt` | Records final deployment snapshot. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​authority.txt` | Records authority resource checks. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​preserved/​final-review-preserved.txt` | Verifies prior review preservation. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​ready-response.json` | Preserves ready-state response. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​merge.txt` | Records L-2 merge identity. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​merge-response.json` | Preserves merge response. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​manifests-premerge.txt` | Records pre-merge checksum verification. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​identities-premerge.txt` | Records pre-merge source identities. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​cf-premerge.txt` | Records pre-merge production state. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​authority-premerge.txt` | Records pre-merge authority state. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​isolation/​builds.txt` | Preserves merge isolation results. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​identities.txt` | Identifies initial CI failure evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​pr-runs-read.txt` | Preserves PR CI readings. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main/​steps.txt` | Records failed attempt’s steps. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main/​run.txt` | Records failed CI run identity. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main/​jobs.tsv` | Records initial job results. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main/​check-runs.txt` | Records initial check conclusions. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​ci-history.txt` | Preserves pre-rerun CI history. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​SHA256SUMS` | Checksums closure evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​README.md` | Explains L-2 closure evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​production/​production.txt` | Summarizes production verification. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​production/​prod-mirror-final-log.txt` | Records final production mirror. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​production/​prod-hosted-ai-final.txt` | Confirms hosted generation remains disabled. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​production/​cf-final.txt` | Records closure deployment state. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​production/​authority-final.txt` | Records closure authority state. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​identities.txt` | Records final closure identities. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​run.txt` | Records successful rerun conclusion. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​rerun-request.txt` | Preserves authorized rerun record. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​jobs-both-attempts.tsv` | Compares both attempts’ jobs. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​ci-history.txt` | Records complete L-2 CI history. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​check-runs.txt` | Records final successful checks. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​attempt2-test-steps.tsv` | Records successful rerun steps. |
+| `apps/​composer/​scripts/​check-default-artifact.mjs` | Adds recovery-message exclusion markers. |
+| `apps/​composer/​experimental/​shell/​projects-home.tsx` | Handles unexpected recovery failures. |
+| `apps/​composer/​experimental/​portability/​words.ts` | Adds action-specific recovery messages. |
+| `playwright.composer-experimental.config.ts` | This file's changes may not have been reviewed. |
+| `e2e/​composer-recovery-ux.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​REVIEW.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​zz-review-v6d.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​zz-review-attribution.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​probes/​mutation-unit-r2.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​regression/​pnpm-test-and-typecheck.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​preservation/​records-unchanged.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​preservation/​manifests.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​mutation/​unit-mutants-revised-file.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​identity/​scope-and-preservation.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​controls/​browser-l13-controls.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​ci/​ci-run-50561990795.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​browser/​lifecycle-and-l2-at-revision.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​browser/​attribution-diagnostic.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​artifacts/​build-rev-install.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​artifacts/​build-rev-contracts.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​outputs/​artifacts/​artifact-comparison.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​l-2-corrections-review/​LIMITATIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​ROADMAP.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​RECOVERY-UX.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​browser-experimental-full-part2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​browser-experimental-full-part1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​browser-composer-smoke.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​browser-composer-local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​regression/​browser-composer-agent.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​passing/​first-head-run-from-session-log.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​passing/​browser-spec-at-head.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​isolation/​compare-artifacts.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​identity/​manifests-at-85616ec.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​identity/​manifests-at-4e6d683.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​failing-first/​unit-corrected-S1-at-4e6d683-code.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​failing-first/​unit-at-4e6d683.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​failing-first/​browser-F4-at-4e6d683.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​recovery-ux-evidence/​failing-first/​browser-at-4e6d683.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​L-2.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​tools/​premerge.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-specs.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-served-raw.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​production/​prod-mirror-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​post-merge/​automatic-review.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​merge/​premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​pr/​run-50561990795-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​pr/​run-50561837254-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​pr/​run-50532291157-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main/​run-50604274911-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main/​run-50604274911-protocol-p0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main/​run-50604274911-production-hosted-ai-off.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​main-ci-failure/​ci/​main-ci.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​production/​served-final.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​run-50604274911-attempt2-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​l-2-evidence/​closure/​ci/​main-ci.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​A6-DECISIONS.md` | This file's changes may not have been reviewed. |
+| `apps/​composer/​experimental/​portability/​recovery-ux.test.ts` | This file's changes may not have been reviewed. |
+</details>
+
+<sub>Review effort: Balanced</sub>
+
+## its inline comment
+apps/composer/experimental/shell/projects-home.tsx, line 194, commit 95494f33f6deb5092ef6f37291c183e8db8c815f, 2026-12-20T20:47:56Z, by Copilot, id 4994942037
+
+If the user tabs to another enabled control while the recovery call or sweep is pending, this late focus request moves them back to the retry button. `focusLater` only detects interactions after it is scheduled (focus-later.ts:85–96), so it does not protect that earlier navigation. Capture the interaction/focus state before starting recovery and skip the recovery focus move when the user has moved on.

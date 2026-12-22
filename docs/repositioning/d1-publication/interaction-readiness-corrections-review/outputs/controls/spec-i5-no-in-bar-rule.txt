@@ -1,0 +1,401 @@
+
+Running 46 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.3s)
+  ✓   2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.5s)
+  ✓   3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.0s)
+  ✓   4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.0s)
+  ✘   6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.9s)
+  ✘   7 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.9s)
+  ✓   5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.0s)
+  ✘   8 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.8s)
+  ✓  10 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.6s)
+  ✘   9 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.3s)
+  ✓  11 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.6s)
+  ✓  13 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.4s)
+  ✓  12 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.9s)
+  ✓  14 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.4s)
+  ✓  15 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.2s)
+  ✓  16 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:385:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (3.8s)
+  ✓  17 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.4s)
+  ✓  18 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.3s)
+  ✓  19 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.3s)
+  ✓  20 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.4s)
+  ✓  21 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.9s)
+  ✓  22 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (18.6s)
+  ✓  23 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (18.4s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.7s)
+  ✓  25 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.5s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.9s)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.1s)
+  ✘  29 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (3.2s)
+  ✘  30 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (2.8s)
+  ✓  28 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.0s)
+  ✘  32 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.2s)
+  ✘  31 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.6s)
+  ✓  33 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.1s)
+  ✓  34 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.1s)
+  ✓  35 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.1s)
+  ✓  36 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:329:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (4.3s)
+  ✓  37 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (7.9s)
+  ✓  38 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:368:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.1s)
+  ✓  39 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:385:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (4.0s)
+  ✓  40 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.5s)
+  ✓  41 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.8s)
+  ✓  43 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.7s)
+  ✓  42 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.4s)
+  ✓  44 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.0s)
+  ✓  45 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (18.9s)
+  ✓  46 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (19.0s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [296..328]: inside the bar, which is drawn over the panel's tabs (57..89) at 14..340, above the foot at 900",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-234e1-ector-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [230..262]: inside the bar, which is drawn over the panel's tabs (57..89) at -52..274, above the foot at 768",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-a54f7-ector-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 42
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-3df14-ector-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 42
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "withdraw-confirm-button [303..347]: inside the bar, which is drawn over the panel's tabs (145..189) at 21..359, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-c46a8-ector-is-wholly-clear-of-it-composer-experimental/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [296..328]: inside the bar, which is drawn over the panel's tabs (57..89) at 14..340, above the foot at 900",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-234e1-ector-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [230..262]: inside the bar, which is drawn over the panel's tabs (57..89) at -52..274, above the foot at 768",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-a54f7-ector-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 42
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "withdraw-confirm-button [353..397]: inside the bar, which is drawn over the panel's tabs (165..209) at 71..409, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "withdraw-confirm-button [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    +   "BUTTON:Keep it approved [310..354]: inside the bar, which is drawn over the panel's tabs (165..209) at 28..366, above the foot at 844",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-3df14-ector-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 42
+
+    - Array []
+    + Array [
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "withdraw-confirm-button [345..389]: inside the bar, which is drawn over the panel's tabs (145..189) at 63..401, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "withdraw-confirm-button [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    +   "BUTTON:Keep it approved [278..322]: inside the bar, which is drawn over the panel's tabs (145..189) at -4..334, above the foot at 800",
+    + ]
+
+      322 |       note({ p: "I4-P3", size, v: versionOf(info), forward, backward });
+      323 |       expect(forward.some((s) => s.inBar), "the confirmation's own controls are reached").toBe(true);
+    > 324 |       expect([...forward.flatMap((s) => faults(s, true)), ...backward.flatMap((s) => faults(s, false))]).toEqual([]);
+          |                                                                                                          ^
+      325 |     });
+      326 |   }
+      327 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:324:106
+
+    Error Context: ../pw2/results-i5-no-in-bar-rule/composer-interaction-readi-c46a8-ector-is-wholly-clear-of-it-composer-experimental-a2ui-1-0/error-context.md
+
+  8 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:313:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it 
+  38 passed (3.7m)

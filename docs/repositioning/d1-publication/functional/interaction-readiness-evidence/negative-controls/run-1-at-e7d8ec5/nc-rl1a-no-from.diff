@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..9efc2c1a 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -161,7 +161,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+    */
+   const settleFocus = (find: () => HTMLElement | null | undefined) => {
+     flushSync(() => setRestoring(false));
+-    focusLater(find, { frames: 2, from: chosenFrom.current });
++    focusLater(find, { frames: 2 });
+   };
+ 
+   const onRestoreFile = async (file: File | null) => {

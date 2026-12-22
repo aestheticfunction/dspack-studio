@@ -1,0 +1,19 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..c3659f0b 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -227,13 +227,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+       // starts (RU-RD-4), so one raised again is announced again. Check again is never disabled: focus stays on it.
+       setFailure(null);
+       setStatus({ text: "Checking…", busy: true });
+-      try {
+-        await sweep(true);
+-      } catch {
+-        setStatus(null);
+-        setFailure(RESTORE.checkStopped);
+-        return;
+-      }
++      await sweep(true);
+       setStatus({ text: "Checked again.", busy: false, quiet: true });
+       return;
+     }

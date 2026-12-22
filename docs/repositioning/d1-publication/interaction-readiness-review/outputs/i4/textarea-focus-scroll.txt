@@ -1,0 +1,35 @@
+Chromium 158.0.8127.88
+The panel is 600 px high; the bar's top is at 561 and the line kept clear at 523 (padding 77 px). The target is 83 px high
+(an input 47 px). 'above' is how far the target's top is above that line when Tab is pressed.
+
+kind      caret    above | after Tab: top..bottom | px of the target under the bar | scrolled by
+input     default     60 |  463..510  |   0 | 0
+input     default     30 |  493..540  |   0 | 0
+input     default     10 |  506..553  |   0 | 7
+input     default    -10 |  506..553  |   0 | 27
+input     default    -30 |  253..300  |   0 | 300
+input     default    -60 |  253..300  |   0 | 330
+button    default     60 |  463..546  |   0 | 0
+button    default     30 |  470..553  |   0 | 23
+button    default     10 |  470..553  |   0 | 43
+button    default    -10 |  470..553  |   0 | 63
+button    default    -30 |  235..318  |   0 | 318
+button    default    -60 |  235..318  |   0 | 348
+textarea  default     60 |  463..546  |   0 | 0
+textarea  default     30 |  493..576  |  15 | 0
+textarea  default     10 |  513..596  |  35 | 0
+textarea  default    -10 |  522..605  |  44 | 11
+textarea  default    -30 |  254..337  |   0 | 299
+textarea  default    -60 |  254..337  |   0 | 329
+textarea  start       60 |  463..546  |   0 | 0
+textarea  start       30 |  493..576  |  15 | 0
+textarea  start       10 |  513..596  |  35 | 0
+textarea  start      -10 |  522..605  |  44 | 11
+textarea  start      -30 |  254..337  |   0 | 299
+textarea  start      -60 |  254..337  |   0 | 329
+textarea  end         60 |  463..546  |   0 | 0
+textarea  end         30 |  477..560  |   0 | 16
+textarea  end         10 |  209..292  |   0 | 304
+textarea  end        -10 |  209..292  |   0 | 324
+textarea  end        -30 |  209..292  |   0 | 344
+textarea  end        -60 |  209..292  |   0 | 374

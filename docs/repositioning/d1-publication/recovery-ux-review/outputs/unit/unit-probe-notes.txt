@@ -1,0 +1,50 @@
+
+== Finish restoring, astryx: calls made with no fault: lock.ifAvailable(restore) before its work x1; getItem x27; digest x7; now x1; lock.exclusive(registry) before its work x1; add x1; setItem x1; lock.exclusive(registry) after its work x1; wait x1; removeItem x1; lock.ifAvailable(restore) after its work x1
+86 fault cases (each call once, and persisting). Per kind of call: cases; how many rejected (the handler's catch); the returned outcomes; in how many the project was listed although the action did not answer "restored".
+  lock.ifAvailable(restore) before its work: 2 cases; rejected 2; outcomes none; listed without "restored" 0
+  getItem: 54 cases; rejected 0; outcomes refused:journal-unreadable x2, refused:registry-unreadable x2, refused:content-unreadable x26, not-added x1, restored x3, unconfirmed x20; listed without "restored" 19
+  digest: 14 cases; rejected 14; outcomes none; listed without "restored" 0
+  now: 2 cases; rejected 2; outcomes none; listed without "restored" 0
+  lock.exclusive(registry) before its work: 2 cases; rejected 2; outcomes none; listed without "restored" 0
+  add: 2 cases; rejected 0; outcomes did-not-finish x2; listed without "restored" 0
+  setItem: 2 cases; rejected 0; outcomes not-added x2; listed without "restored" 0
+  lock.exclusive(registry) after its work: 2 cases; rejected 2; outcomes none; listed without "restored" 2
+  wait: 2 cases; rejected 2; outcomes none; listed without "restored" 2
+  removeItem: 2 cases; rejected 0; outcomes restored x2; listed without "restored" 0
+  lock.ifAvailable(restore) after its work: 2 cases; rejected 2; outcomes none; listed without "restored" 2
+In every case: A's copied keys identical after the action, after the handler's sweep and after the retry; B and the listed project untouched; A listed at most once; the retry "restored" or, when already listed, refused as listed.
+
+== Remove what was copied, astryx: calls made with no fault: lock.ifAvailable(restore) before its work x1; getItem x11; length x34; key x30; removeItem x10; lock.ifAvailable(restore) after its work x1
+174 fault cases. Per kind of call: cases; rejected with nothing removed / everything removed / part removed; the returned outcomes.
+  lock.ifAvailable(restore) before its work: 2 cases; rejected: nothing removed 2, everything removed 0, part removed 0; outcomes none
+  getItem: 22 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes refused:registry-unreadable (8 of 8 keys left; 8 after the sweep) x2, removed, leftover true (1 of 8 keys left; 1 after the sweep) x18, removed, leftover true (0 of 8 keys left; 0 after the sweep) x2
+  length: 68 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes removed, leftover false (0 of 8 keys left; 0 after the sweep) x47, removed, leftover false (5 of 8 keys left; 5 after the sweep) x21
+  key: 60 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes removed, leftover false (0 of 8 keys left; 0 after the sweep) x41, removed, leftover false (5 of 8 keys left; 5 after the sweep) x19
+  removeItem: 20 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes removed, leftover true (2 of 8 keys left; 2 after the sweep) x8, removed, leftover true (1 of 8 keys left; 1 after the sweep) x4, removed, leftover true (8 of 8 keys left; 8 after the sweep) x1, removed, leftover true (7 of 8 keys left; 7 after the sweep) x2, removed, leftover true (6 of 8 keys left; 6 after the sweep) x2, removed, leftover true (5 of 8 keys left; 5 after the sweep) x1, removed, leftover true (4 of 8 keys left; 4 after the sweep) x1, removed, leftover true (3 of 8 keys left; 3 after the sweep) x1
+  lock.ifAvailable(restore) after its work: 2 cases; rejected: nothing removed 0, everything removed 2, part removed 0; outcomes none
+In every case: the project list's text unchanged; B and the listed project untouched, also after the handler's sweep; the designer's action again removes what is left.
+
+== Finish restoring, shadcn: calls made with no fault: lock.ifAvailable(restore) before its work x1; getItem x27; digest x7; now x1; lock.exclusive(registry) before its work x1; add x1; setItem x1; lock.exclusive(registry) after its work x1; wait x1; removeItem x1; lock.ifAvailable(restore) after its work x1
+86 fault cases (each call once, and persisting). Per kind of call: cases; how many rejected (the handler's catch); the returned outcomes; in how many the project was listed although the action did not answer "restored".
+  lock.ifAvailable(restore) before its work: 2 cases; rejected 2; outcomes none; listed without "restored" 0
+  getItem: 54 cases; rejected 0; outcomes refused:journal-unreadable x2, refused:registry-unreadable x2, refused:content-unreadable x26, not-added x1, restored x3, unconfirmed x20; listed without "restored" 19
+  digest: 14 cases; rejected 14; outcomes none; listed without "restored" 0
+  now: 2 cases; rejected 2; outcomes none; listed without "restored" 0
+  lock.exclusive(registry) before its work: 2 cases; rejected 2; outcomes none; listed without "restored" 0
+  add: 2 cases; rejected 0; outcomes did-not-finish x2; listed without "restored" 0
+  setItem: 2 cases; rejected 0; outcomes not-added x2; listed without "restored" 0
+  lock.exclusive(registry) after its work: 2 cases; rejected 2; outcomes none; listed without "restored" 2
+  wait: 2 cases; rejected 2; outcomes none; listed without "restored" 2
+  removeItem: 2 cases; rejected 0; outcomes restored x2; listed without "restored" 0
+  lock.ifAvailable(restore) after its work: 2 cases; rejected 2; outcomes none; listed without "restored" 2
+In every case: A's copied keys identical after the action, after the handler's sweep and after the retry; B and the listed project untouched; A listed at most once; the retry "restored" or, when already listed, refused as listed.
+
+== Remove what was copied, shadcn: calls made with no fault: lock.ifAvailable(restore) before its work x1; getItem x11; length x34; key x30; removeItem x10; lock.ifAvailable(restore) after its work x1
+174 fault cases. Per kind of call: cases; rejected with nothing removed / everything removed / part removed; the returned outcomes.
+  lock.ifAvailable(restore) before its work: 2 cases; rejected: nothing removed 2, everything removed 0, part removed 0; outcomes none
+  getItem: 22 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes refused:registry-unreadable (8 of 8 keys left; 8 after the sweep) x2, removed, leftover true (1 of 8 keys left; 1 after the sweep) x18, removed, leftover true (0 of 8 keys left; 0 after the sweep) x2
+  length: 68 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes removed, leftover false (0 of 8 keys left; 0 after the sweep) x47, removed, leftover false (5 of 8 keys left; 5 after the sweep) x21
+  key: 60 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes removed, leftover false (0 of 8 keys left; 0 after the sweep) x41, removed, leftover false (5 of 8 keys left; 5 after the sweep) x19
+  removeItem: 20 cases; rejected: nothing removed 0, everything removed 0, part removed 0; outcomes removed, leftover true (2 of 8 keys left; 2 after the sweep) x8, removed, leftover true (1 of 8 keys left; 1 after the sweep) x4, removed, leftover true (8 of 8 keys left; 8 after the sweep) x1, removed, leftover true (7 of 8 keys left; 7 after the sweep) x2, removed, leftover true (6 of 8 keys left; 6 after the sweep) x2, removed, leftover true (5 of 8 keys left; 5 after the sweep) x1, removed, leftover true (4 of 8 keys left; 4 after the sweep) x1, removed, leftover true (3 of 8 keys left; 3 after the sweep) x1
+  lock.ifAvailable(restore) after its work: 2 cases; rejected: nothing removed 0, everything removed 2, part removed 0; outcomes none
+In every case: the project list's text unchanged; B and the listed project untouched, also after the handler's sweep; the designer's action again removes what is left.

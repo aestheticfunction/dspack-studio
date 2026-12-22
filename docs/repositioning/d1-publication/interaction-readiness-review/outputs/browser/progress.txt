@@ -1,0 +1,9 @@
+== candidate-spec-at-base-artifact: 05:12:26 UTC
+   exit 1;  56 failed; 16 passed (10.4m);
+== candidate-spec-e593fc7-at-base-artifact: 05:22:52 UTC
+   exit 1;  42 failed; 16 passed (8.6m);
+== candidate-spec-at-head: 05:31:26 UTC
+   exit 0;  72 passed (4.6m);
+== candidate-spec-at-head-x3: 05:36:03 UTC
+   exit 0;  216 passed (13.7m);
+done 05:49:44 UTC

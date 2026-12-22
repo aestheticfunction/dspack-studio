@@ -1,0 +1,8 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -231,5 +231,4 @@
+         await sweep(true);
+       } catch {
+-        setStatus(null);
+         setFailure(RESTORE.checkStopped);
+         return;

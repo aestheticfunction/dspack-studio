@@ -1,0 +1,18 @@
+# playwright.composer-agent-experimental.config.ts, at 0a74521's code and tests, through tools/wrapper.config.ts (CFG=playwright.composer-agent-experimental.config.ts), against the revised head's artifacts from revisions/tools/build-three.sh
+
+Running 10 tests using 1 worker
+
+  ✓   1 [composer-agent-experimental] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (10.4s)
+  ✓   2 [composer-agent-experimental] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (10.0s)
+  ✓   3 [composer-agent-experimental] › e2e/composer-a1-warning-experimental.spec.ts:134:1 › C-A1-2: a compatible agent keeps the record: the ordinary toast, and no warning (3.6s)
+  ✓   4 [composer-agent-experimental] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed (3.4s)
+  ✓   5 [composer-agent-experimental] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it (2.7s)
+  ✓   6 [composer-agent-local] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, desktop: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (10.0s)
+  ✓   7 [composer-agent-local] › e2e/composer-a1-warning-experimental.spec.ts:93:3 › C-A1-2, phone: an agent that drops the record: the save is a toast, the whole warning stays in view until dismissed (9.7s)
+  ✓   8 [composer-agent-local] › e2e/composer-a1-warning-experimental.spec.ts:134:1 › C-A1-2: a compatible agent keeps the record: the ordinary toast, and no warning (3.0s)
+  ✓   9 [composer-agent-local] › e2e/composer-a1-warning-experimental.spec.ts:147:1 › C-A1-2: each save that genuinely loses the record is said again, also after the first warning was dismissed (2.9s)
+  ✓  10 [composer-agent-local] › e2e/composer-a1-warning-experimental.spec.ts:165:1 › C-A1-2: Check what was saved confirms the save, and the warning stays beside it (2.6s)
+
+  10 passed (1.0m)
+EXIT 0
+Mon Dec 21 15:03:11 UTC 2026

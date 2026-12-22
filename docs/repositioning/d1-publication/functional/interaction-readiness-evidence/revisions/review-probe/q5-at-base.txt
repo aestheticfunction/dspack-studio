@@ -1,0 +1,7 @@
+
+Running 2 tests using 2 workers
+
+  ✓  1 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 390x844: from every wheel position, and from every control shown clear there, one Tab: where the next control lands (11.9m)
+  ✓  2 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 360x800: from every wheel position, and from every control shown clear there, one Tab: where the next control lands (12.4m)
+
+  2 passed (12.4m)

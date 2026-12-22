@@ -17,6 +17,12 @@
  *
  * When any of these fails, the move is simply not made: nothing else is changed, and whatever the person did stands.
  *
+ * A move asked for when an action settles, after the person chose it and waited (`from`, RU-RL-1a), measures "focus has
+ * moved on" from where they chose it instead: they, or their assistive technology, may have moved focus while it ran,
+ * before the move was asked for. Focus still on the control they chose it with, or lost, is moved; focus on any other
+ * element is left where it is. A key or press while it ran does not by itself stop the move: only focus put somewhere
+ * else does. The two rules after the first still hold from the moment the move is asked for.
+ *
  * The same count of presses tells other code whether the person has done anything since a moment it marked (`mark`
  * and `actedSince`): a Try again that settles is shown only to a designer who has not (A2). A turn of the wheel counts
  * too: scrolling is doing something.
@@ -46,6 +52,12 @@ export interface FocusLaterOptions {
    * fallback finds focus moved) and gives way to any asked for after it. For "if focus is nowhere, put it here".
    */
   fallback?: boolean;
+  /**
+   * RU-RL-1a (INTERACTION-READINESS.md RL1a-D2): the elements focus was on when the action that asks for this move began
+   * (the control it was chosen with). With it, focus has moved on when it is on any other element, wherever it was when
+   * the move was asked for; still on one of these, or lost, it is moved. Without it, measured from when it is asked for.
+   */
+  from?: readonly unknown[];
 }
 
 export type FocusLater = ((find: () => HTMLElement | null | undefined, options?: FocusLaterOptions) => void) & {
@@ -89,7 +101,8 @@ export function makeFocusLater(doc: () => FocusDocument | null, frame: (run: () 
       if (pressed !== pressesWhenAsked) return;
       const now = d.activeElement as Partial<Focusable> | null;
       const lost = !now || now === d.body || now.isConnected === false;
-      if (!lost && now !== focusWhenAsked) return;
+      const stayed = options.from ? options.from.includes(now) : now === focusWhenAsked;
+      if (!lost && !stayed) return;
       const target = find();
       if (!target) return;
       options.before?.(target);

@@ -1,0 +1,30 @@
+worktree at 95494f33f6deb5092ef6f37291c183e8db8c815f; tracked changes under apps/composer before: none; projects-home.tsx sha256 cda09ff3ffe7ec805d26de5ff7040df92d4fc2262946668a521149714ca345a1
+m1-finish-rethrows: Finish restoring's catch throws again (the correction undone for Finish restoring only)
+   diff: 1 file changed, 1 insertion(+), 2 deletions(-); built: yes in 45s; file put back and equal to the head: True
+m2-remove-rethrows: Remove what was copied's catch throws again (the correction undone for Remove only)
+   diff: 1 file changed, 1 insertion(+), 2 deletions(-); built: yes in 36s; file put back and equal to the head: True
+m3-sentences-swapped: Each action says the other action's sentences
+   diff: 1 file changed, 2 insertions(+), 2 deletions(-); built: yes in 35s; file put back and equal to the head: True
+m4-focus-restore-a-copy: Focus always to Restore a copy, never the row's own button
+   diff: 1 file changed, 1 insertion(+), 1 deletion(-); built: yes in 33s; file put back and equal to the head: True
+m5-no-clear-at-finish: setFailure(null) removed at the start of Finish restoring only
+   diff: 1 file changed, 1 deletion(-); built: yes in 34s; file put back and equal to the head: True
+m6-no-clear-at-remove: setFailure(null) removed at the start of Remove what was copied only
+   diff: 1 file changed, 1 deletion(-); built: yes in 34s; file put back and equal to the head: True
+m7-remove-catch-deletes: Remove's catch deletes the restore's keys itself (an exception taken as a confirmation)
+   diff: 1 file changed, 1 insertion(+); built: yes in 34s; file put back and equal to the head: True
+m8-finish-catch-deletes: Finish restoring's catch deletes the restore's keys itself (uncertain cleanup)
+   diff: 1 file changed, 1 insertion(+); built: yes in 34s; file put back and equal to the head: True
+m9-sweep-uncaught: The handler's sweep no longer catches its own exception
+   diff: 1 file changed, 1 insertion(+), 1 deletion(-); built: yes in 34s; file put back and equal to the head: True
+m10-e6-original-order: E-6's first order: no setRestoring(false) before the focus move, and one frame
+   diff: 1 file changed, 1 insertion(+), 2 deletions(-); built: yes in 35s; file put back and equal to the head: True
+m11-sweep-without-list: The handler's sweep called as sweep(false)
+   diff: 1 file changed, 1 insertion(+), 1 deletion(-); built: yes in 35s; file put back and equal to the head: True
+m12-finish-catch-retries: Finish restoring's catch runs the recovery action again by itself
+   diff: 1 file changed, 1 insertion(+); built: yes in 35s; file put back and equal to the head: True
+done
+worktree at 95494f33f6deb5092ef6f37291c183e8db8c815f; tracked changes under apps/composer before: none; projects-home.tsx sha256 cda09ff3ffe7ec805d26de5ff7040df92d4fc2262946668a521149714ca345a1
+m0-unchanged: No change: the head as it is, built the same way in the same worktree (the positive control of these builds)
+   diff: no difference; built: yes in 35s; file put back and equal to the head: True
+done

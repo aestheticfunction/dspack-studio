@@ -1,0 +1,49 @@
+== m0-unchanged: 19:31:29 UTC
+   source restored: 0 changed files
+   exit 0;  86 passed (5.9m); failed: 
+== t1-module-as-at-143e516: 19:38:08 UTC
+   source restored: 0 changed files
+   exit 1;  14 failed; 10 passed (2.4m); failed:  1 P6 360x800@0.9.1, 1 P6 360x800@1.0, 1 P6 390x844@0.9.1, 1 P6 390x844@1.0, 1 P6 768x1024@0.9.1, 1 P6 768x1024@1.0, 1 P6 800x360@0.9.1, 1 P6 800x360@1.0, 1 P6 844x390@0.9.1, 1 P6 844x390@1.0, 1 P7 800x360@0.9.1, 1 P7 800x360@1.0, 1 P7 844x390@0.9.1, 1 P7 844x390@1.0,
+== t2-control-only-when-overlapping: 19:41:15 UTC
+   source restored: 0 changed files
+   exit 0;  24 passed (2.2m); failed: 
+== t2a-no-reveal-on-guidance-resize: 19:44:02 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 22 passed (2.2m); failed:  1 P1 390x844@0.9.1, 1 P1 390x844@1.0,
+== t2b-t2-and-t2a-together: 19:46:54 UTC
+   source restored: 0 changed files
+   exit 1;  16 failed; 8 passed (2.4m); failed:  1 P1 390x844@0.9.1, 1 P1 390x844@1.0, 1 P6 360x800@0.9.1, 1 P6 360x800@1.0, 1 P6 390x844@0.9.1, 1 P6 390x844@1.0, 1 P6 768x1024@0.9.1, 1 P6 768x1024@1.0, 1 P6 800x360@0.9.1, 1 P6 800x360@1.0, 1 P6 844x390@0.9.1, 1 P6 844x390@1.0, 1 P7 800x360@0.9.1, 1 P7 800x360@1.0, 1 P7 844x390@0.9.1, 1 P7 844x390@1.0,
+== t3-no-guidance-revealed: 19:49:52 UTC
+   source restored: 0 changed files
+   exit 1;  22 failed; 2 passed (2.6m); failed:  1 P1 390x844@0.9.1, 1 P1 390x844@1.0, 1 P2 360x800@0.9.1, 1 P2 360x800@1.0, 1 P2 390x844@0.9.1, 1 P2 390x844@1.0, 1 P2 768x1024@0.9.1, 1 P2 768x1024@1.0, 1 P6 360x800@0.9.1, 1 P6 360x800@1.0, 1 P6 390x844@0.9.1, 1 P6 390x844@1.0, 1 P6 768x1024@0.9.1, 1 P6 768x1024@1.0, 1 P6 800x360@0.9.1, 1 P6 800x360@1.0, 1 P6 844x390@0.9.1, 1 P6 844x390@1.0, 1 P7 800x360@0.9.1, 1 P7 800x360@1.0, 1 P7 844x390@0.9.1, 1 P7 844x390@1.0,
+== t4-reveal-ignores-the-tabs: 19:53:07 UTC
+   source restored: 0 changed files
+   exit 0;  24 passed (2.2m); failed: 
+== t5-control-cleared-with-no-gap: 19:56:01 UTC
+   source restored: 0 changed files
+   exit 0;  24 passed (2.2m); failed: 
+== t6-control-not-moved-guidance-only: 19:58:47 UTC
+   source restored: 0 changed files
+   exit 1;  10 failed; 14 passed (2.4m); failed:  1 P6 360x800@0.9.1, 1 P6 360x800@1.0, 1 P6 390x844@0.9.1, 1 P6 390x844@1.0, 1 P6 768x1024@0.9.1, 1 P6 768x1024@1.0, 1 P6 800x360@0.9.1, 1 P6 800x360@1.0, 1 P6 844x390@0.9.1, 1 P6 844x390@1.0,
+== t7-overlap-needs-4px: 20:01:51 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 22 passed (2.3m); failed:  1 P6 360x800@0.9.1, 1 P6 360x800@1.0,
+== t8-no-reveal-at-all-a-frame-after-focus: 20:04:51 UTC
+   source restored: 0 changed files
+   exit 1;  10 failed; 14 passed (2.5m); failed:  1 P6 360x800@0.9.1, 1 P6 360x800@1.0, 1 P6 390x844@0.9.1, 1 P6 390x844@1.0, 1 P6 768x1024@0.9.1, 1 P6 768x1024@1.0, 1 P6 800x360@0.9.1, 1 P6 800x360@1.0, 1 P6 844x390@0.9.1, 1 P6 844x390@1.0,
+== i1-no-padding: 20:08:01 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 44 passed (3.5m); failed:  1 P4 390x844@0.9.1, 1 P4 390x844@1.0,
+== i3-no-guidance-reveal: 20:12:12 UTC
+   source restored: 0 changed files
+   exit 1;  22 failed; 24 passed (3.8m); failed:  1 P1 390x844@0.9.1, 1 P1 390x844@1.0, 1 P2 360x800@0.9.1, 1 P2 360x800@1.0, 1 P2 390x844@0.9.1, 1 P2 390x844@1.0, 1 P2 768x1024@0.9.1, 1 P2 768x1024@1.0, 1 P6 360x800@0.9.1, 1 P6 360x800@1.0, 1 P6 390x844@0.9.1, 1 P6 390x844@1.0, 1 P6 768x1024@0.9.1, 1 P6 768x1024@1.0, 1 P6 800x360@0.9.1, 1 P6 800x360@1.0, 1 P6 844x390@0.9.1, 1 P6 844x390@1.0, 1 P7 800x360@0.9.1, 1 P7 800x360@1.0, 1 P7 844x390@0.9.1, 1 P7 844x390@1.0,
+== i4-no-sticky-tab-rule: 20:16:40 UTC
+   source restored: 0 changed files
+   exit 1;  8 failed; 38 passed (3.7m); failed:  1 P5 1024x768@0.9.1, 1 P5 1024x768@1.0, 1 P5 1440x900@0.9.1, 1 P5 1440x900@1.0, 1 P5 360x800@0.9.1, 1 P5 360x800@1.0, 1 P5 390x844@0.9.1, 1 P5 390x844@1.0,
+== i5-no-in-bar-rule: 20:21:07 UTC
+   source restored: 0 changed files
+   exit 1;  8 failed; 38 passed (3.7m); failed:  1 P3 1024x768@0.9.1, 1 P3 1024x768@1.0, 1 P3 1440x900@0.9.1, 1 P3 1440x900@1.0, 1 P3 360x800@0.9.1, 1 P3 360x800@1.0, 1 P3 390x844@0.9.1, 1 P3 390x844@1.0,
+== i7-content-box: 20:25:29 UTC
+   source restored: 0 changed files
+   exit 1;  2 failed; 44 passed (3.6m); failed:  1 P4 390x844@0.9.1, 1 P4 390x844@1.0,
+done 20:29:48 UTC; build worktree: 0 tracked files changed; run worktree: 0

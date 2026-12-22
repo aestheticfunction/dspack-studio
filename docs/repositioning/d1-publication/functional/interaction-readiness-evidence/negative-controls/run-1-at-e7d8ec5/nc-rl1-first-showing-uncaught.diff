@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..94cc230f 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -120,7 +120,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+   };
+   useEffect(() => {
+     // RU-RL-1 (RL1-D6): a check that stops on something no outcome names is said; what is shown may be out of date.
+-    sweep().catch(() => setFailure(RESTORE.checkStopped));
++    void sweep();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, []);
+   const opened = (id: string, sentence: string) => {

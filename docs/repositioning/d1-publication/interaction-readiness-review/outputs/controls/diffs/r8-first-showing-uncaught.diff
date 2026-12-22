@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -121,5 +121,5 @@
+   useEffect(() => {
+     // RU-RL-1 (RL1-D6): a check that stops on something no outcome names is said; what is shown may be out of date.
+-    sweep().catch(() => setFailure(RESTORE.checkStopped));
++    void sweep();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, []);

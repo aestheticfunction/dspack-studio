@@ -1,0 +1,22 @@
+nc-t1-no-tr1 [P6 |P7 ] composer-experimental:  7 failed 
+nc-t1-no-tr1 [P6 |P7 ] composer-experimental-a2ui-1.0:  7 failed 
+nc-t2-no-guidance-when-overlapping [P6 ] composer-experimental:  5 passed (16.9s) 
+nc-t2-no-guidance-when-overlapping [P6 ] composer-experimental-a2ui-1.0:  5 passed (21.0s) 
+nc-i4-no-padding [P1 |P2 |P4 390x844] composer-experimental:  1 failed  5 passed (25.6s) 
+nc-i4-no-padding [P1 |P2 |P4 390x844] composer-experimental-a2ui-1.0:  1 failed  5 passed (29.3s) 
+nc-i4-content-box [P4 390x844] composer-experimental:  1 failed 
+nc-i4-content-box [P4 390x844] composer-experimental-a2ui-1.0:  1 failed 
+nc-i4-no-guidance [P1 |P2 ] composer-experimental:  4 failed  1 passed (21.7s) 
+nc-i4-no-guidance [P1 |P2 ] composer-experimental-a2ui-1.0:  4 failed  1 passed (27.7s) 
+nc-i4-no-tab-rule [P3 |P5 ] composer-experimental:  4 failed  4 passed (21.8s) 
+nc-i4-no-tab-rule [P3 |P5 ] composer-experimental-a2ui-1.0:  4 failed  4 passed (28.2s) 
+nc-i4-no-inbar-rule [P3 |P5 ] composer-experimental:  4 failed  4 passed (21.3s) 
+nc-i4-no-inbar-rule [P3 |P5 ] composer-experimental-a2ui-1.0:  4 failed  4 passed (29.3s) 
+head artifact rebuilt
+nc-t3-no-guidance-at-all [P6 |P1 ] composer-experimental:  6 failed  1 passed (22.1s) 
+nc-t3-no-guidance-at-all [P6 |P1 ] composer-experimental-a2ui-1.0:  6 failed  1 passed (29.6s) 
+nc-t2-probe-a-fix-without-size-reveal [P6 ] composer-experimental:  5 passed (16.6s) 
+nc-t2-probe-a-fix-without-size-reveal [P6 ] composer-experimental-a2ui-1.0:  5 passed (20.8s) 
+nc-t2-probe-b-t2-without-size-reveal [P6 ] composer-experimental:  5 failed 
+nc-t2-probe-b-t2-without-size-reveal [P6 ] composer-experimental-a2ui-1.0:  5 failed 
+head artifact rebuilt

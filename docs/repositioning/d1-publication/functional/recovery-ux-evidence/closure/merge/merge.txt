@@ -1,0 +1,11 @@
+checked (UTC): 2026-12-20T20:39:27Z
+merge commit 697aa664cd1762df12b2ef3d895adcc45e20c90e
+date 2026-12-20T15:39:18-05:00
+subject Merge pull request #198: Recovery UX (R-1), Finish restoring and Remove what was copied when they throw (experimental)
+parents 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 95494f33f6deb5092ef6f37291c183e8db8c815f
+tree 2fed69f33921d2b96d9039a8b5da5d997dfa7812
+origin/main: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+accepted head tree: 2fed69f33921d2b96d9039a8b5da5d997dfa7812
+tree equal to the accepted head's
+git diff 95494f33f6deb5092ef6f37291c183e8db8c815f 697aa664cd1762df12b2ef3d895adcc45e20c90e: 0 lines
+PR #198 state closed merged true merged_at 2026-12-20T20:39:19Z merge_commit_sha 697aa664cd1762df12b2ef3d895adcc45e20c90e

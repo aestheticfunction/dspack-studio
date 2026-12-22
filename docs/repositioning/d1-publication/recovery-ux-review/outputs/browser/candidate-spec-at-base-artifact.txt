@@ -1,0 +1,571 @@
+
+Running 28 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.2s)
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.0s)
+  ✘   3 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.3s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.1s)
+  ✘   5 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.1s)
+  ✘   6 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.2s)
+  ✘   7 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.3s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.1s)
+  ✘   9 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.4s)
+  ✘  10 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.5s)
+  ✘  11 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.6s)
+  ✘  12 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed (32.5s)
+  ✘  13 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.3s)
+  ✘  14 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.3s)
+  ✘  15 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.3s)
+  ✘  16 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once (32.6s)
+  ✘  17 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (32.2s)
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (32.5s)
+  ✘  19 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (32.6s)
+  ✓  21 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 astryx: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (2.5s)
+  ✓  22 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 astryx: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.4s)
+  ✓  23 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 shadcn: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (2.7s)
+  ✓  24 [composer-experimental] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 shadcn: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.5s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed (32.7s)
+  ✓  25 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 astryx: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (2.9s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 astryx: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.4s)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:262:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C1 shadcn: Finish restoring lists the project, What arrived opens, every copied key as it was, and nothing is alerted (3.0s)
+  ✓  28 [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:278:5 › C1, C2: without a fault, Finish restoring and Remove what was copied do what they did › C2 shadcn: Remove what was copied asks, removes only that restore, says so, and returns focus to Restore a copy (2.6s)
+
+
+  1) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-55ec6-new-again-without-it-listed-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-a1cb7-new-again-without-it-listed-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-a51a5-new-again-without-it-listed-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-5d8e1-new-again-without-it-listed-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-207eb-new-again-without-it-listed-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-06752-new-again-without-it-listed-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F4-R--b80a5-ts-content-kept-listed-once-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F4-R--ee486-ts-content-kept-listed-once-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Removing what was copied from “Pilot copy” stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-R1-R--9846a-nly-that-restore-is-removed-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Removing what was copied from “Pilot copy” stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-R1-R--04821-nly-that-restore-is-removed-composer-experimental/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-55ec6-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-a1cb7-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-a51a5-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-5d8e1-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  15) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-207eb-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  16) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:136:15
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F1-to-06752-new-again-without-it-listed-composer-experimental-a2ui-1-0/error-context.md
+
+  17) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F4-R--b80a5-ts-content-kept-listed-once-composer-experimental-a2ui-1-0/error-context.md
+
+  18) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Finishing the restore of “Pilot copy” stopped because of a problem Composer didn’t expect. Nothing that was copied was removed."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      190 |       await page.getByTestId(`restore-finish-${id}`).click();
+      191 |       const alert = page.getByTestId("import-error");
+    > 192 |       await expect(alert).toHaveText(FINISH, { timeout: 30_000 });
+          |                           ^
+      193 |       await expect(alert).toHaveAttribute("role", "alert");
+      194 |       await expect(page.locator(".ph__next")).toHaveText(FINISH_NEXT);
+      195 |       await notBusy(page);
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:192:27
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-F4-R--ee486-ts-content-kept-listed-once-composer-experimental-a2ui-1-0/error-context.md
+
+  19) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Removing what was copied from “Pilot copy” stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-R1-R--9846a-nly-that-restore-is-removed-composer-experimental-a2ui-1-0/error-context.md
+
+  20) [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Removing what was copied from “Pilot copy” stopped because of a problem Composer didn’t expect. The file you chose is not affected."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+       98 | async function said(page: Page, id: string, text: string, next: string, focused: string) {
+       99 |   const alert = page.getByTestId("import-error");
+    > 100 |   await expect(alert).toHaveText(text, { timeout: 30_000 });
+          |                       ^
+      101 |   await expect(alert).toHaveAttribute("role", "alert");
+      102 |   await expect(page.locator(".ph__next")).toHaveText(next);
+      103 |   await notBusy(page);
+        at said (/tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:100:23)
+        at /tmp/claude-0/s/075118957531/scratchpad/wt/e2e/composer-recovery-ux.spec.ts:231:13
+
+    Error Context: ../pw/results-candidate-spec-at-base-artifact/composer-recovery-ux-R1-R--04821-nly-that-restore-is-removed-composer-experimental-a2ui-1-0/error-context.md
+
+  20 failed
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+    [composer-experimental] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 astryx: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 astryx: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 astryx: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F1 shadcn: Finish restoring, fault "digest", by keyboard alone: an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F2 shadcn: Finish restoring, fault "registry-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:121:7 › F1 to F3 (R-1): Finish restoring that throws says so, stops being busy, keeps everything, and can be pressed again › F3 shadcn: Finish restoring, fault "restore-lock": an alert and what to do; not busy; focus on Finish restoring; nothing removed or listed; again with the fault, alerted anew; again without it, listed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 astryx: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:175:5 › F4 (R-1): Finish restoring that throws after the project was listed shows the project, not the stale row › F4 shadcn: the settling wait fails after the add: an alert; not busy; the project's card shown and the row gone; focus on Restore a copy; all its content kept; listed once 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 astryx: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+    [composer-experimental-a2ui-1.0] › e2e/composer-recovery-ux.spec.ts:212:5 › R1 (R-1): Remove what was copied that throws says so and removes nothing; confirmed again, it removes only that restore › R1 shadcn: the restore's own lock cannot be requested, by keyboard alone: an alert and what to do; not busy; focus on Remove what was copied; nothing removed; confirmed again without the fault, only that restore is removed 
+  8 passed (6.2m)

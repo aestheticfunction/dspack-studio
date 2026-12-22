@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..511f3600 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -200,7 +200,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         setStatus(null);
+         setFailure(said);
+         // RU-RL-1 (RL1-D5): these leave no row to show; a check that stops after them leaves their alert as it is.
+-        await sweep(true).catch(() => []);
++        await sweep(true);
+       } else await settle(said.text, outcome.id);
+     } finally {
+       setRestoring(false);

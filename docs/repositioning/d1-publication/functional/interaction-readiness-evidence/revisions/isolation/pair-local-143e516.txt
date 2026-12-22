@@ -1,0 +1,16 @@
+base /tmp/claude-0/s/888723837667/scratchpad/art-rev/r143-local: 58 files; head /tmp/claude-0/s/888723837667/scratchpad/art-rev/head-local: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.b01e5d054ceb89c6.js -> _next/static/chunks/373.c6e2b3b7136fbc11.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.ca1a0bd4ee41b2ca.js -> _next/static/chunks/822.b33b9520cfcc9981.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/953.<h>.js (_next/static/chunks/953.db0e59cad604cb56.js -> _next/static/chunks/953.891c63758605f3cf.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['24953']
+-- module 24953: 634537 -> 634570 chars; by statement (16954 -> 16954), short identifiers as placeholders: 3 differing runs
+   replace: base 'let _=_.getBoundingClientRect();_(_<_.bottom-.5&&_.bottom>_.top+.5){'
+        head 'let _=_.getBoundingClientRect(),_=_<_.bottom-.5&&_.bottom>_.top+.5;_(_&&_>0){'
+   replace: base '_(_<_.bottom||_.top<_)return;'
+        head '_(!_&&_<_.bottom||_.top<_)return;'
+   replace: base '_(!_.length)return;'
+        head '_(_&&_.push(_.bottom),!_.length)return;'
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-f5a95bac69266f7d.js -> _next/static/chunks/webpack-fba86dc99db88de7.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 51; differing 7; alone after pairing 0

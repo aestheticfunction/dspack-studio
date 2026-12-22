@@ -1,0 +1,13 @@
+# N-5 observed (tools/zz-ir-n5.spec.ts) against the a520 experimental artifact, project composer-experimental-a2ui-1.0
+
+Running 6 tests using 6 workers
+
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/zz-ir-n5.spec.ts:252:5 › N-5 observed › N5 800x360 (1.2m)
+  ✓  5 [composer-experimental-a2ui-1.0] › e2e/zz-ir-n5.spec.ts:252:5 › N-5 observed › N5 844x390 (1.4m)
+  ✓  3 [composer-experimental-a2ui-1.0] › e2e/zz-ir-n5.spec.ts:252:5 › N-5 observed › N5 768x1024 (1.4m)
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/zz-ir-n5.spec.ts:252:5 › N-5 observed › N5 320x568 (1.5m)
+  ✓  4 [composer-experimental-a2ui-1.0] › e2e/zz-ir-n5.spec.ts:252:5 › N-5 observed › N5 360x800 (1.5m)
+  ✓  6 [composer-experimental-a2ui-1.0] › e2e/zz-ir-n5.spec.ts:252:5 › N-5 observed › N5 390x844 (1.5m)
+
+  6 passed (1.6m)
+EXIT 0

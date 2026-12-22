@@ -1,0 +1,34 @@
+== base at 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 ==
+-- base default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 15.0s
+check-default-artifact: 30 files clean of 135 markers
+-- base experimental
+ ✓ Compiled successfully in 18.0s
+-- base local-only
+ ✓ Compiled successfully in 16.0s
+-- base check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+-- base check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+-- base check-default-artifact (again, alone)
+check-default-artifact: 30 files clean of 135 markers
+== head at 95494f33f6deb5092ef6f37291c183e8db8c815f ==
+-- head default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 16.0s
+check-default-artifact: 30 files clean of 137 markers
+-- head experimental
+ ✓ Compiled successfully in 19.0s
+-- head local-only
+ ✓ Compiled successfully in 16.0s
+-- head check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+-- head check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+-- head check-default-artifact (again, alone)
+check-default-artifact: 30 files clean of 137 markers
+back at 95494f33f6deb5092ef6f37291c183e8db8c815f
+build script exit 0

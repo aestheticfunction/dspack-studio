@@ -1,0 +1,262 @@
+
+Running 74 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 320x568: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.4s)
+  ✓   2 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 360x800: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.5s)
+  ✓   3 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 390x844: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.2s)
+  ✓   4 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 768x1024: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.2s)
+  ✘   5 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (18.7s)
+  ✘   6 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (18.9s)
+  ✓   7 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1024x768: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (8.1s)
+  ✓   8 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1440x900: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (7.8s)
+  ✓   9 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (10.7s)
+  ✓  10 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (11.8s)
+  ✓  11 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (22.9s)
+  ✓  12 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.1s)
+  ✓  13 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (27.0s)
+  ✓  14 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.1s)
+  ✓  15 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (9.5s)
+  ✓  16 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (11.3s)
+  ✓  17 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (23.2s)
+  ✓  18 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (25.4s)
+  ✓  19 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.6s)
+  ✓  20 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.2s)
+  -  22 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 360x800: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  23 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 390x844: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  24 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 768x1024: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  25 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 844x390: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  ✓  21 [composer-experimental] › e2e/zz-review-ir.spec.ts:347:3 › review I4 › Q3 promote-confirm: where it is and how it is positioned; its controls by Tab (7.8s)
+  ✓  26 [composer-experimental] › e2e/zz-review-ir.spec.ts:468:3 › review I4 › Q4 the clearance across layout changes in one page: wide, narrow, wide, narrow (6.9s)
+  ✓  27 [composer-experimental] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 astryx: Check again under five faults (17.4s)
+  ✓  28 [composer-experimental] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 astryx: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file (18.7s)
+  ✓  29 [composer-experimental] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 astryx: Projects' first showing under a fault; what a reload then shows (9.1s)
+  ✓  30 [composer-experimental] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 shadcn: Check again under five faults (17.6s)
+  ✓  31 [composer-experimental] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 shadcn: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file (20.0s)
+  -  33 [composer-experimental] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 astryx: Finish restoring after a returned refusal, 25 presses of Enter and 25 clicks, in four timings
+  ✓  32 [composer-experimental] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 shadcn: Projects' first showing under a fault; what a reload then shows (9.4s)
+  -  35 [composer-experimental] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 shadcn: Finish restoring after a returned refusal, 25 presses of Enter and 25 clicks, in four timings
+  ✓  34 [composer-experimental] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 astryx: what a designer does while a recovery action is pending, and where focus is when it settles (1.3m)
+  ✓  36 [composer-experimental] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 shadcn: what a designer does while a recovery action is pending, and where focus is when it settles (1.4m)
+  ✓  37 [composer-experimental] › e2e/zz-review-ir.spec.ts:991:3 › review RU-RL-1a › A3: Remove from the list while its check is slow, and Finish restoring on another row pressed meanwhile (9.7s)
+  ✓  38 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 320x568: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.3s)
+  ✓  39 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 360x800: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.5s)
+  ✓  40 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 390x844: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.1s)
+  ✓  41 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 768x1024: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (18.9s)
+  ✘  42 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.0s)
+  ✘  43 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (19.2s)
+  ✓  44 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1024x768: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (8.7s)
+  ✓  45 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1440x900: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path (8.9s)
+  ✓  46 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (11.7s)
+  ✓  47 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (13.2s)
+  ✓  48 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (23.7s)
+  ✓  49 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.6s)
+  ✓  50 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (27.7s)
+  ✓  51 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.0s)
+  ✓  52 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (9.6s)
+  ✓  53 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (11.9s)
+  ✓  54 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (22.8s)
+  ✓  55 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (25.0s)
+  ✓  56 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.6s)
+  ✓  58 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:347:3 › review I4 › Q3 promote-confirm: where it is and how it is positioned; its controls by Tab (8.1s)
+  -  59 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 360x800: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  60 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 390x844: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  61 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 768x1024: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  62 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 844x390: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  ✓  57 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.7s)
+  ✓  63 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:468:3 › review I4 › Q4 the clearance across layout changes in one page: wide, narrow, wide, narrow (7.2s)
+  ✓  64 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 astryx: Check again under five faults (18.2s)
+  ✓  65 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 astryx: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file (19.4s)
+  ✓  66 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 astryx: Projects' first showing under a fault; what a reload then shows (9.3s)
+  ✓  67 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 shadcn: Check again under five faults (18.5s)
+  ✓  68 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 shadcn: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file (20.0s)
+  -  70 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 astryx: Finish restoring after a returned refusal, 25 presses of Enter and 25 clicks, in four timings
+  ✓  69 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 shadcn: Projects' first showing under a fault; what a reload then shows (9.4s)
+  -  72 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 shadcn: Finish restoring after a returned refusal, 25 presses of Enter and 25 clicks, in four timings
+  ✓  71 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 astryx: what a designer does while a recovery action is pending, and where focus is when it settles (1.3m)
+  ✓  73 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 shadcn: what a designer does while a recovery action is pending, and where focus is when it settles (1.4m)
+  ✓  74 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:991:3 › review RU-RL-1a › A3: Remove from the list while its check is slow, and Finish restoring on another row pressed meanwhile (9.9s)
+
+
+  1) [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+
+    Error: 800x360 forwards: no stop under a sticky bar
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "box": Array [
+    +       229,
+    +       312,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.74,
+    +     "verdict": "bar:partly",
+    +   },
+    +   Object {
+    +     "box": Array [
+    +       229,
+    +       312,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.74,
+    +     "verdict": "bar:partly",
+    +   },
+    + ]
+
+      268 |       note({ p: "Q1", size, v: versionOf(info), bars: [...new Set([...forward, ...backward].flatMap((s) => s.bars.map((b) => b.id)))], forward: summarize(forward), backward: summarize(backward), overflow, layout: await page.locator(".cl").first().getAttribute("data-layout") });
+      269 |       if (ASSERT) {
+    > 270 |         expect(summarize(forward).not.filter((x) => x.verdict.includes("bar")), `${size} forwards: no stop under a sticky bar`).toEqual([]);
+          |                                                                                                                                 ^
+      271 |         expect(summarize(backward).not.filter((x) => x.verdict.includes("bar")), `${size} backwards: no stop under a sticky bar`).toEqual([]);
+      272 |       }
+      273 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-ir.spec.ts:270:129
+
+    Error Context: ../pw/results-probe-as-published-at-head/zz-review-ir-review-I4-Q1--78048-ft-Tab-the-A4-review-s-path-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+
+    Error: 844x390 forwards: no stop under a sticky bar
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "box": Array [
+    +       247,
+    +       330,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.89,
+    +     "verdict": "bar:partly",
+    +   },
+    +   Object {
+    +     "box": Array [
+    +       247,
+    +       330,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.89,
+    +     "verdict": "bar:partly",
+    +   },
+    + ]
+
+      268 |       note({ p: "Q1", size, v: versionOf(info), bars: [...new Set([...forward, ...backward].flatMap((s) => s.bars.map((b) => b.id)))], forward: summarize(forward), backward: summarize(backward), overflow, layout: await page.locator(".cl").first().getAttribute("data-layout") });
+      269 |       if (ASSERT) {
+    > 270 |         expect(summarize(forward).not.filter((x) => x.verdict.includes("bar")), `${size} forwards: no stop under a sticky bar`).toEqual([]);
+          |                                                                                                                                 ^
+      271 |         expect(summarize(backward).not.filter((x) => x.verdict.includes("bar")), `${size} backwards: no stop under a sticky bar`).toEqual([]);
+      272 |       }
+      273 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-ir.spec.ts:270:129
+
+    Error Context: ../pw/results-probe-as-published-at-head/zz-review-ir-review-I4-Q1--c6dda-ft-Tab-the-A4-review-s-path-composer-experimental/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+
+    Error: 800x360 forwards: no stop under a sticky bar
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "box": Array [
+    +       229,
+    +       312,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.74,
+    +     "verdict": "bar:partly",
+    +   },
+    +   Object {
+    +     "box": Array [
+    +       229,
+    +       312,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.74,
+    +     "verdict": "bar:partly",
+    +   },
+    + ]
+
+      268 |       note({ p: "Q1", size, v: versionOf(info), bars: [...new Set([...forward, ...backward].flatMap((s) => s.bars.map((b) => b.id)))], forward: summarize(forward), backward: summarize(backward), overflow, layout: await page.locator(".cl").first().getAttribute("data-layout") });
+      269 |       if (ASSERT) {
+    > 270 |         expect(summarize(forward).not.filter((x) => x.verdict.includes("bar")), `${size} forwards: no stop under a sticky bar`).toEqual([]);
+          |                                                                                                                                 ^
+      271 |         expect(summarize(backward).not.filter((x) => x.verdict.includes("bar")), `${size} backwards: no stop under a sticky bar`).toEqual([]);
+      272 |       }
+      273 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-ir.spec.ts:270:129
+
+    Error Context: ../pw/results-probe-as-published-at-head/zz-review-ir-review-I4-Q1--78048-ft-Tab-the-A4-review-s-path-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+
+    Error: 844x390 forwards: no stop under a sticky bar
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "box": Array [
+    +       247,
+    +       330,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.89,
+    +     "verdict": "bar:partly",
+    +   },
+    +   Object {
+    +     "box": Array [
+    +       247,
+    +       330,
+    +     ],
+    +     "id": "edit-summary",
+    +     "points": "self,self,self,self,self,self,bar,bar,bar",
+    +     "shown": 0.89,
+    +     "verdict": "bar:partly",
+    +   },
+    + ]
+
+      268 |       note({ p: "Q1", size, v: versionOf(info), bars: [...new Set([...forward, ...backward].flatMap((s) => s.bars.map((b) => b.id)))], forward: summarize(forward), backward: summarize(backward), overflow, layout: await page.locator(".cl").first().getAttribute("data-layout") });
+      269 |       if (ASSERT) {
+    > 270 |         expect(summarize(forward).not.filter((x) => x.verdict.includes("bar")), `${size} forwards: no stop under a sticky bar`).toEqual([]);
+          |                                                                                                                                 ^
+      271 |         expect(summarize(backward).not.filter((x) => x.verdict.includes("bar")), `${size} backwards: no stop under a sticky bar`).toEqual([]);
+      272 |       }
+      273 |     });
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/zz-review-ir.spec.ts:270:129
+
+    Error Context: ../pw/results-probe-as-published-at-head/zz-review-ir-review-I4-Q1--c6dda-ft-Tab-the-A4-review-s-path-composer-experimental-a2ui-1-0/error-context.md
+
+  4 failed
+    [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+    [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+    [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+    [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path 
+  12 skipped
+  58 passed (11.2m)

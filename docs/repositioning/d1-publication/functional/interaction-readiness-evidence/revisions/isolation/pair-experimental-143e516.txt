@@ -1,0 +1,25 @@
+base /tmp/claude-0/s/888723837667/scratchpad/art-rev/r143-experimental: 58 files; head /tmp/claude-0/s/888723837667/scratchpad/art-rev/head-experimental: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.dc04c82994ffbbf1.js -> _next/static/chunks/373.bac9eecd7e7c6d11.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/652.<h>.js (_next/static/chunks/652.493f0297e2826cf8.js -> _next/static/chunks/652.930c5ca984d997b3.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['52652']
+-- module 52652: 536549 -> 536582 chars; by statement (14806 -> 14806), short identifiers as placeholders: 3 differing runs
+   replace: base 'let _=_.getBoundingClientRect();_(_<_.bottom-.5&&_.bottom>_.top+.5){'
+        head 'let _=_.getBoundingClientRect(),_=_<_.bottom-.5&&_.bottom>_.top+.5;_(_&&_>0){'
+   replace: base '_(_<_.bottom||_.top<_)return;'
+        head '_(!_&&_<_.bottom||_.top<_)return;'
+   replace: base '_(!_.length)return;'
+        head '_(_&&_.push(_.bottom),!_.length)return;'
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.b77b96b1f9602566.js -> _next/static/chunks/822.fc202394ff737ab7.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-afbc1c64be94e0e2.js -> _next/static/chunks/webpack-0d95baad6934e393.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 59 differing regions: 55 renamings, 4 content
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+   insert: base ''
+        head 'd,'
+   delete: base ',d'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 51; differing 7; alone after pairing 0

@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -75,5 +75,5 @@
+ 
+   const sizes = new ResizeObserver((entries) => {
+-    if (entries.some((e) => watchedGuidance.includes(e.target as HTMLElement))) revealDue = true;
++    void entries;
+     soon();
+   });

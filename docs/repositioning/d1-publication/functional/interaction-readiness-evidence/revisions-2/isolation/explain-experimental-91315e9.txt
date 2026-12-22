@@ -1,0 +1,26 @@
+404.html: differs in content; 10065 -> 10065 bytes; new sentence base 0 head 0
+_next/static/chunks/113.<hash>.js: differs in content; 326235 -> 326652 bytes; new sentence base 0 head 0
+_next/static/chunks/14.<hash>.js: differs in content; 1517 -> 1517 bytes; new sentence base 0 head 0
+_next/static/chunks/176.<hash>.js: differs in content; 710497 -> 710497 bytes; new sentence base 0 head 0
+_next/static/chunks/271.<hash>.js: differs in content; 72197 -> 72390 bytes; new sentence base 0 head 1
+_next/static/chunks/373.<hash>.js: differs in content; 62479 -> 62479 bytes; new sentence base 0 head 0
+_next/static/chunks/547.<hash>.js: differs in content; 37681 -> 37714 bytes; new sentence base 0 head 0
+_next/static/chunks/822.<hash>.js: differs in content; 270280 -> 270280 bytes; new sentence base 0 head 0
+_next/static/chunks/webpack.<hash>.js: differs in content; 5481 -> 5481 bytes; new sentence base 0 head 0
+index.html: differs in content; 7891 -> 7891 bytes; new sentence base 0 head 0
+index.txt: differs in content; 4507 -> 4507 bytes; new sentence base 0 head 0
+only in base: _next/static/3LheVa9L08teVt-2sTKZd/_buildManifest.js (505 bytes); new sentence 0
+only in base: _next/static/3LheVa9L08teVt-2sTKZd/_ssgManifest.js (80 bytes); new sentence 0
+only in base: _next/static/chunks/306-ea26ab7bed123e72.js (175654 bytes); new sentence 0
+only in base: _next/static/chunks/337.<hash>.js (538374 bytes); new sentence 0
+only in base: _next/static/chunks/app/page-3cab6b31e8d3a86f.js (3559 bytes); new sentence 0
+only in base: _next/static/chunks/fa638812-3ce7b9fa6c9c95c6.js (168418 bytes); new sentence 0
+only in head: _next/static/chunks/306-7c60e70206ebc56c.js (175654 bytes); new sentence 0
+only in head: _next/static/chunks/652.<hash>.js (540985 bytes); new sentence 0
+only in head: _next/static/chunks/app/page-a08eea0c5a4e1edf.js (3559 bytes); new sentence 0
+only in head: _next/static/chunks/fa638812-11ea60f7d26df845.js (168418 bytes); new sentence 0
+only in head: _next/static/m4qJZidT_hfY7jfxKbXd-/_buildManifest.js (505 bytes); new sentence 0
+only in head: _next/static/m4qJZidT_hfY7jfxKbXd-/_ssgManifest.js (80 bytes); new sentence 0
+base: 58 files; files carrying the new sentence: 0 {}
+head: 58 files; files carrying the new sentence: 1 {'_next/static/chunks/271.aaa96dff21c7bb79.js': 1}
+EXIT 0

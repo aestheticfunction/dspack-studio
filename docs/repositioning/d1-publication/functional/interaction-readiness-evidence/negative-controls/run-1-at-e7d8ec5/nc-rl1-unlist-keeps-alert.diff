@@ -1,0 +1,20 @@
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..c29dcfe4 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -267,14 +267,13 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     if (a) chose(document.activeElement, byTestId(`restore-${a.kind}-${a.id}`));
+     setConfirming(null);
+     if (!a) return;
+-    // RU-RL-1 (RL1-D4): an earlier alert is cleared when either removal starts, so one raised after it is announced anew.
+-    setFailure(null);
+     if (a.kind === "unlist") {
+       deleteProject(a.id);
+       await settle(`Removed “${a.name}” from your projects.`);
+     } else {
+       const d = depsNow();
+       if (!d) return;
++      setFailure(null);
+       setRestoring(true);
+       try {
+         let o: Awaited<ReturnType<typeof removeCopied>>;

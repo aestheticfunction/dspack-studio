@@ -1,0 +1,113 @@
+RU-RL-1a and E-6, measured: every P5 run of this review. P5 presses Finish restoring again and again and records where focus is 300 ms after the busy line cleared.
+Artifacts: head = built from 95494f3; base = built from main 0f6dd7b (the existing path alone); m10 = the head with E-6's first order on the exception path (its returned-refusal path is the head's code).
+
+run | artifact | path | key | presses | focus not on Finish restoring | where it was | focus left the button during the action
+first pass, 25 each | head | returned refusal | click | 100 | 0 | - | 100
+first pass, 25 each | head | returned refusal | enter | 100 | 2 | {'BODY': 2} | 100
+first pass, 25 each | head | exception | click | 100 | 0 | - | 100
+first pass, 25 each | head | exception | enter | 100 | 0 | - | 100
+100 each | head | returned refusal | click | 400 | 0 | - | 400
+100 each | head | returned refusal | enter | 400 | 4 | {'BODY': 4} | 400
+100 each | head | exception | click | 400 | 0 | - | 400
+100 each | head | exception | enter | 400 | 0 | - | 400
+100 each, Enter series first | head | returned refusal | click | 400 | 0 | - | 400
+100 each, Enter series first | head | returned refusal | enter | 400 | 5 | {'BODY': 5}; at presses [[], [87], [21, 47, 100], [42]] | 400
+100 each, Enter series first | head | exception | click | 400 | 0 | - | 400
+100 each, Enter series first | head | exception | enter | 400 | 0 | - | 400
+100 each, click series first | head | returned refusal | click | 400 | 0 | - | 400
+100 each, click series first | head | returned refusal | enter | 400 | 11 | {'BODY': 11}; at presses [[40, 54, 69, 75, 98], [35], [2, 31, 50, 61], [71]] | 400
+100 each, click series first | head | exception | click | 400 | 0 | - | 400
+100 each, click series first | head | exception | enter | 400 | 0 | - | 400
+100 each | base | returned refusal | click | 400 | 0 | - | 400
+100 each | base | returned refusal | enter | 400 | 5 | {'BODY': 5} | 400
+100 each | m10 | returned refusal | click | 400 | 0 | - | 400
+100 each | m10 | returned refusal | enter | 400 | 9 | {'BODY': 9}; at presses [[5, 12, 92], [20, 30, 85], [67, 100], [70]] | 400
+100 each | m10 | exception | click | 400 | 0 | - | 400
+100 each | m10 | exception | enter | 400 | 14 | {'BODY': 14}; at presses [[6], [10, 53, 87], [24, 38, 64, 74], [8, 16, 18, 53, 62, 88]] | 400
+
+Sums
+the returned-refusal path (the existing one-frame move), the head's code (artifacts head and m10: M10 changes the exception path only), Enter: 31 of 1700 (1.8%)
+the same, the head's artifact alone, Enter: 22 of 1300 (1.7%)
+the same, main's artifact, Enter: 5 of 400 (1.2%)
+the returned-refusal path, every artifact, click: 0 of 2100 (0.0%)
+the exception path as committed (the head's artifact), Enter: 0 of 1300 (0.0%)
+the exception path as committed, click: 0 of 1300 (0.0%)
+the exception path with E-6's first order (M10), Enter: 14 of 400 (3.5%)
+the exception path with E-6's first order (M10), click: 0 of 400 (0.0%)
+every click, every path and artifact: 0 of 3800 (0.0%)
+every press in which focus was lost was made with: ['enter'] ; where focus was: ['BODY']
+
+Per test (A2UI version, design system):
+== head, first pass (25 each): 4 tests
+   A2UI 0.9.1, astryx, 25 presses each: returned refusal, click: lost 0 of 25; returned refusal, enter: lost 1 of 25 ({'BODY': 1}); exception, click: lost 0 of 25; exception, enter: lost 0 of 25; page errors 0
+   A2UI 0.9.1, shadcn, 25 presses each: returned refusal, click: lost 0 of 25; returned refusal, enter: lost 1 of 25 ({'BODY': 1}); exception, click: lost 0 of 25; exception, enter: lost 0 of 25; page errors 0
+   A2UI 1.0, astryx, 25 presses each: returned refusal, click: lost 0 of 25; returned refusal, enter: lost 0 of 25; exception, click: lost 0 of 25; exception, enter: lost 0 of 25; page errors 0
+   A2UI 1.0, shadcn, 25 presses each: returned refusal, click: lost 0 of 25; returned refusal, enter: lost 0 of 25; exception, click: lost 0 of 25; exception, enter: lost 0 of 25; page errors 0
+   total, returned refusal, by click: focus not on Finish restoring in 0 of 100 presses (focus left the button during the action in 100)
+   total, returned refusal, by enter: focus not on Finish restoring in 2 of 100 presses (focus left the button during the action in 100)
+   total, exception, by click: focus not on Finish restoring in 0 of 100 presses (focus left the button during the action in 100)
+   total, exception, by enter: focus not on Finish restoring in 0 of 100 presses (focus left the button during the action in 100)
+   total, returned refusal: 2 of 200
+   total, exception: 0 of 200
+   the returned refusal said: What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.
+== head, 100 each: 4 tests
+   A2UI 0.9.1, astryx, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 0.9.1, shadcn, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 1.0, astryx, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 1.0, shadcn, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   total, returned refusal, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal, by enter: focus not on Finish restoring in 4 of 400 presses (focus left the button during the action in 400)
+   total, exception, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, exception, by enter: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal: 4 of 800
+   total, exception: 0 of 800
+   the returned refusal said: What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.
+== head, 100 each, Enter series first: 4 tests
+   A2UI 0.9.1, astryx, 100 presses each, enter then click: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 0 of 100; exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 0.9.1, shadcn, 100 presses each, enter then click: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 3 of 100 ({'BODY': 3}, at press [21, 47, 100]); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 1.0, astryx, 100 presses each, enter then click: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}, at press [87]); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 1.0, shadcn, 100 presses each, enter then click: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}, at press [42]); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   total, returned refusal, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal, by enter: focus not on Finish restoring in 5 of 400 presses (focus left the button during the action in 400)
+   total, exception, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, exception, by enter: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal: 5 of 800
+   total, exception: 0 of 800
+   the returned refusal said: What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.
+== head, 100 each, click series first: 4 tests
+   A2UI 0.9.1, astryx, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 5 of 100 ({'BODY': 5}, at press [40, 54, 69, 75, 98]); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 0.9.1, shadcn, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 4 of 100 ({'BODY': 4}, at press [2, 31, 50, 61]); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 1.0, astryx, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}, at press [35]); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   A2UI 1.0, shadcn, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}, at press [71]); exception, click: lost 0 of 100; exception, enter: lost 0 of 100; page errors 0
+   total, returned refusal, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal, by enter: focus not on Finish restoring in 11 of 400 presses (focus left the button during the action in 400)
+   total, exception, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, exception, by enter: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal: 11 of 800
+   total, exception: 0 of 800
+   the returned refusal said: What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.
+== main's artifact, 100 each, the existing path alone: 4 tests
+   A2UI 0.9.1, astryx, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}); page errors 0
+   A2UI 0.9.1, shadcn, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}); page errors 0
+   A2UI 1.0, astryx, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 2 of 100 ({'BODY': 2}); page errors 0
+   A2UI 1.0, shadcn, 100 presses each: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}); page errors 0
+   total, returned refusal, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal, by enter: focus not on Finish restoring in 5 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal: 5 of 800
+   the returned refusal said: What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.
+== M10, 100 each: 4 tests
+   A2UI 0.9.1, astryx, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 3 of 100 ({'BODY': 3}, at press [5, 12, 92]); exception, click: lost 0 of 100; exception, enter: lost 1 of 100 ({'BODY': 1}, at press [6]); page errors 0
+   A2UI 0.9.1, shadcn, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 2 of 100 ({'BODY': 2}, at press [67, 100]); exception, click: lost 0 of 100; exception, enter: lost 4 of 100 ({'BODY': 4}, at press [24, 38, 64, 74]); page errors 0
+   A2UI 1.0, astryx, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 3 of 100 ({'BODY': 3}, at press [20, 30, 85]); exception, click: lost 0 of 100; exception, enter: lost 3 of 100 ({'BODY': 3}, at press [10, 53, 87]); page errors 0
+   A2UI 1.0, shadcn, 100 presses each, click then enter: returned refusal, click: lost 0 of 100; returned refusal, enter: lost 1 of 100 ({'BODY': 1}, at press [70]); exception, click: lost 0 of 100; exception, enter: lost 6 of 100 ({'BODY': 6}, at press [8, 16, 18, 53, 62, 88]); page errors 0
+   total, returned refusal, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal, by enter: focus not on Finish restoring in 9 of 400 presses (focus left the button during the action in 400)
+   total, exception, by click: focus not on Finish restoring in 0 of 400 presses (focus left the button during the action in 400)
+   total, exception, by enter: focus not on Finish restoring in 14 of 400 presses (focus left the button during the action in 400)
+   total, returned refusal: 9 of 800
+   total, exception: 14 of 800
+   the returned refusal said: What was copied from “Pilot copy” is no longer as it was copied, so Composer did not add it. Nothing was removed; restore the file again.
+
+Not in the sums above: the P5 of the probe as published, run whole once more at the head after these tallies were made
+(outputs/browser/probe-as-published-observations-summary.txt), 25 presses each: returned refusal, Enter 1 of 100, click 0 of 100;
+exception, Enter 0 of 100, click 0 of 100.

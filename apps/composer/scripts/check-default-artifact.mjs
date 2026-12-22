@@ -204,6 +204,9 @@ const markers = new Set([
   // what was copied says (their ASCII parts).
   "use Finish restoring again",
   "use Remove what was copied again",
+  // The interaction-readiness increment (INTERACTION-READINESS.md RL1-D7): what a check for unfinished restores that
+  // stopped says (its ASCII part).
+  "check for unfinished restores",
 ]);
 for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

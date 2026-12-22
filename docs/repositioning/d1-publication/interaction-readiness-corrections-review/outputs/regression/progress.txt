@@ -1,0 +1,10 @@
+worktree at a520dda3ef6d36356957ceef598244bb2eb64807; spec blob ac103479d90515955c2736f0dc4be3c795ca995c (at the revised head: ac103479d90515955c2736f0dc4be3c795ca995c)
+== candidate-spec-at-143e516-artifact: 19:01:38 UTC
+   exit 1;  14 failed; 72 passed (6.3m); failed:  1 P6 360x800@0.9.1, 1 P6 360x800@1.0, 1 P6 390x844@0.9.1, 1 P6 390x844@1.0, 1 P6 768x1024@0.9.1, 1 P6 768x1024@1.0, 1 P6 800x360@0.9.1, 1 P6 800x360@1.0, 1 P6 844x390@0.9.1, 1 P6 844x390@1.0, 1 P7 800x360@0.9.1, 1 P7 800x360@1.0, 1 P7 844x390@0.9.1, 1 P7 844x390@1.0,
+== candidate-spec-at-revised-head: 19:07:56 UTC
+   exit 0;  86 passed (6.1m); failed: 
+== candidate-spec-at-revised-head-x3: 19:14:00 UTC
+   exit 0;  258 passed (17.5m); failed: 
+done 19:31:29 UTC
+== complete experimental suite at a520dda3ef6d36356957ceef598244bb2eb64807: 20:49:32 UTC
+   exit 0;  5 skipped; 1203 passed (44.5m);; done 21:34:05 UTC

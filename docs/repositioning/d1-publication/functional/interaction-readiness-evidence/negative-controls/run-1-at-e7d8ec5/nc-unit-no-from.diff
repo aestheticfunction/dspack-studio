@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/focus-later.ts b/apps/composer/experimental/shell/focus-later.ts
+index d214bec9..aabc6d0d 100644
+--- a/apps/composer/experimental/shell/focus-later.ts
++++ b/apps/composer/experimental/shell/focus-later.ts
+@@ -101,7 +101,7 @@ export function makeFocusLater(doc: () => FocusDocument | null, frame: (run: ()
+       if (pressed !== pressesWhenAsked) return;
+       const now = d.activeElement as Partial<Focusable> | null;
+       const lost = !now || now === d.body || now.isConnected === false;
+-      const stayed = options.from ? options.from.includes(now) : now === focusWhenAsked;
++      const stayed = now === focusWhenAsked;
+       if (!lost && !stayed) return;
+       const target = find();
+       if (!target) return;

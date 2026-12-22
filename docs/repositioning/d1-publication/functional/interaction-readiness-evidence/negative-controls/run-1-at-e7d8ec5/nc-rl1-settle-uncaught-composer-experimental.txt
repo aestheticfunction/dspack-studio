@@ -1,0 +1,118 @@
+
+Running 4 tests using 3 workers
+
+  ✘  1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:541:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (33.1s)
+  ✘  2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:541:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (33.5s)
+  ✘  3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:561:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (33.5s)
+  ✘  4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:561:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (33.3s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:541:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      473 | const alert = (page: Page) => page.getByTestId("import-error");
+      474 | async function checkStopped(page: Page) {
+    > 475 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      476 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      477 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      478 | }
+        at checkStopped (/home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:475:29)
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:552:13
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1-settle-uncaught-composer-experimental/composer-interaction-readi-17070-restoring-storage-unchanged-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:561:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      473 | const alert = (page: Page) => page.getByTestId("import-error");
+      474 | async function checkStopped(page: Page) {
+    > 475 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      476 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      477 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      478 | }
+        at checkStopped (/home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:475:29)
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:569:13
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1-settle-uncaught-composer-experimental/composer-interaction-readi-138ac-ly-that-restore-s-keys-gone-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:541:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      473 | const alert = (page: Page) => page.getByTestId("import-error");
+      474 | async function checkStopped(page: Page) {
+    > 475 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      476 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      477 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      478 | }
+        at checkStopped (/home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:475:29)
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:552:13
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1-settle-uncaught-composer-experimental/composer-interaction-readi-5ae37-restoring-storage-unchanged-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:561:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('import-error')
+    Expected: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for getByTestId('import-error')
+
+
+      473 | const alert = (page: Page) => page.getByTestId("import-error");
+      474 | async function checkStopped(page: Page) {
+    > 475 |   await expect(alert(page)).toHaveText(CHECK, { timeout: 30_000 });
+          |                             ^
+      476 |   await expect(alert(page)).toHaveAttribute("role", "alert");
+      477 |   await expect(page.locator(".ph__next")).toHaveText(CHECK_NEXT);
+      478 | }
+        at checkStopped (/home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:475:29)
+        at /home/user/dspack-studio/e2e/composer-interaction-readiness.spec.ts:569:13
+
+    Error Context: ../../../tmp/claude-0/s/888723837667/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-nc-rl1-settle-uncaught-composer-experimental/composer-interaction-readi-3e264-ly-that-restore-s-keys-gone-composer-experimental/error-context.md
+
+  4 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:541:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:561:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:541:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:561:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone 

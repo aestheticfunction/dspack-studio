@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/portability/words.ts b/apps/composer/experimental/portability/words.ts
+index 30658642..25e5b348 100644
+--- a/apps/composer/experimental/portability/words.ts
++++ b/apps/composer/experimental/portability/words.ts
+@@ -204,7 +204,7 @@ export const RESTORE = {
+    * shown may be out of date, and a reload checks again.
+    */
+   checkStopped: {
+-    text: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date.",
++    text: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. Nothing was removed.",
+     next: "Reload the page to check again.",
+   },
+ } as const;

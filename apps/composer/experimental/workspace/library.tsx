@@ -33,6 +33,7 @@ import "@dspack-studio/shadcn-form-renderers/styles.css";
 import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
 import { ProtocolCanvas } from "./protocol-canvas";
 import { useHeaderHeight, useLayout, useMinWidth, useModalSheet, useSheetEscape, useTallEnough, type Layout } from "./frame";
+import { useStickyClearance } from "./sticky-clearance";
 import { CorpusView } from "./corpus";
 import {
   createHost,
@@ -1744,6 +1745,8 @@ export function LibraryWorkspace({
   // On a phone an open panel is a modal sheet (R3): everything behind it is inert, and Tab stays inside it.
   // Wider screens keep side panels non-modal.
   useModalSheet(layout === "narrow", open.library ? "library" : open.inspector ? "inspector" : null, (p) => panels.current[p as Panel] ?? null, "cl-scrim");
+  // I4 (INTERACTION-READINESS.md): a control reached in the inspector is not hidden by a sticky bar at its foot.
+  useStickyClearance(() => panels.current.inspector);
 
   // Escape closes a sheet on a phone; not when it closes a dialog opened from the sheet (V4: New composition), whose
   // opener must still be there to take focus back.

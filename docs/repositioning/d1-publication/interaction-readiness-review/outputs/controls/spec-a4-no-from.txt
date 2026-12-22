@@ -1,0 +1,71 @@
+
+Running 6 tests using 2 workers
+
+  ✓  1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (4.1s)
+  ✓  2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (11.3s)
+  ✓  4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:773:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (4.8s)
+  ✓  5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:804:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.1s)
+  ✘  3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (25.7s)
+  ✘  6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.5s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-74be2d29-bb53-4632-b708-b0cfdb42cd31, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-74be2d29-bb53-4632-b708-b0cfdb42cd31, expected project-open-81399e83-3d19-456b-8520-538a9524b1dd",
+    +   "exception:script: focus on restore-finish-74be2d29-bb53-4632-b708-b0cfdb42cd31, expected nav-library",
+    +   "exception:tab: focus on restore-finish-74be2d29-bb53-4632-b708-b0cfdb42cd31, expected project-open-81399e83-3d19-456b-8520-538a9524b1dd",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-a4-no-from/composer-interaction-readi-ccff4-ng-focus-goes-to-the-target-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "refusal:script: focus on restore-finish-ba18cffb-de82-4629-b6ee-bf44eae0894c, expected nav-library",
+    +   "refusal:tab: focus on restore-finish-ba18cffb-de82-4629-b6ee-bf44eae0894c, expected project-open-ba11e15b-1acd-4988-a94c-628b647658e0",
+    +   "exception:script: focus on restore-finish-ba18cffb-de82-4629-b6ee-bf44eae0894c, expected nav-library",
+    +   "exception:tab: focus on restore-finish-ba18cffb-de82-4629-b6ee-bf44eae0894c, expected project-open-ba11e15b-1acd-4988-a94c-628b647658e0",
+    +   "remove:script: focus on import-project, expected nav-library",
+    +   "remove:tab: focus on import-project, expected skip-link",
+    + ]
+
+      877 |       }
+      878 |       note({ p: "RL1a-A3", ref, v: versionOf(info), seen });
+    > 879 |       expect(fails).toEqual([]);
+          |                     ^
+      880 |       expect(errors).toEqual([]);
+      881 |     });
+      882 |   }
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:879:21
+
+    Error Context: ../pw/results-a4-no-from/composer-interaction-readi-a09b1-ng-focus-goes-to-the-target-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:820:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target 
+  4 passed (55.6s)

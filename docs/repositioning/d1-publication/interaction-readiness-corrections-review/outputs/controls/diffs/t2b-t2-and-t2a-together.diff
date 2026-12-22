@@ -1,0 +1,16 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -75,5 +75,5 @@
+ 
+   const sizes = new ResizeObserver((entries) => {
+-    if (entries.some((e) => watchedGuidance.includes(e.target as HTMLElement))) revealDue = true;
++    void entries;
+     soon();
+   });
+@@ -132,5 +132,5 @@
+     const ends = guidanceOf(panel, el)
+       .map((h) => h.getBoundingClientRect())
+-      .filter((r) => r.height > 0 && r.top >= box.top)
++      .filter((r) => r.height > 0 && r.top >= box.top && !overlaps)
+       .map((r) => r.bottom);
+     if (overlaps) ends.push(box.bottom);

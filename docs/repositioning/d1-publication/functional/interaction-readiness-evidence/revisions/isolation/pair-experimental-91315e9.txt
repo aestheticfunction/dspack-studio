@@ -1,0 +1,91 @@
+base /tmp/claude-0/s/888723837667/scratchpad/art-rev/base-experimental: 58 files; head /tmp/claude-0/s/888723837667/scratchpad/art-rev/head-experimental: 58 files; chunk ids renumbered (base=head): [('337', '652'), ('22337', '52652')]
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/113.<h>.js (_next/static/chunks/113.1f036f57cbd19155.js -> _next/static/chunks/113.6982a512d7432b8d.js; renumbered ids base 0, head 0): differs; modules base 4, head 4; only in base []; only in head []; differing ['57113']
+-- module 57113: 320743 -> 321160 chars; by statement (10003 -> 10016), short identifiers as placeholders: 14 differing runs
+   replace: base '_()}'
+        head '_().catch(()=>_(_.zN.checkStopped))}'
+   replace: base 'let _=await _(!0);'
+        head 'let _=null;try{_=await _(!0)}catch(_){_(_.zN.checkStopped)}'
+   replace: base 'text:_,busy:!1,quiet:!!_&&_.some(_=>"_"_ _&&_.id===_)}'
+        head 'text:_,busy:!1,quiet:!!_&&!!_&&_.some(_=>"_"_ _&&_.id===_)})},_=(0,_.useRef)([]),_=function(){for(var _=arguments.length,_=Array(_),_=0;_<_;_++)_[_]=arguments[_];_.current=_.filter(_=>!!_)},_=_=>document.querySelector(\'[data-testid="\'.concat(_,\'"]\')),_=_=>{(0,_.flushSync)(()=>_(!1)),(0,_.$)(_,{frames:2,from:_.current}'
+   replace: base '"refused-file"===_.kind||"not-restored"===_.kind?(_(null),_(_),await _(!0)):await _(_.text,_.id)}'
+        head '"refused-file"===_.kind||"not-restored"===_.kind?(_(null),_(_),await _(!0).catch(()=>[])):await _(_.text,_.id)}'
+   replace: base '_(null),_(_),await _(!0).catch(()=>[]),_(!1),(0,_.$)(()=>{'
+        head '_(null),_(_),await _(!0).catch(()=>[]),_(()=>{'
+   replace: base 'return null!=(_=document.querySelector(\'[data-testid="\'.concat(_,\'"]\')))?_:_.current},{frames:2}'
+        head 'return null!=(_=_(_))?_:_.current}'
+   insert: base ''
+        head '_(null),_({text:"Checking…",busy:!0});try{await _(!0)}catch(_){_(null),_(_.zN.checkStopped);return}'
+   delete: base 'text:"Checking…",busy:!0}),await _(!0),_({'
+        head ''
+   replace: base '_(null),_(!0),_({'
+        head '_(document.activeElement,_("restore-finish-".concat(_.id))),_(null),_(!0),_({'
+   replace: base 'await _((0,_.XQ)(_,_.name)),(0,_.$)(()=>{'
+        head 'await _((0,_.XQ)(_,_.name)),_(()=>{'
+   replace: base 'return null!=(_=document.querySelector(\'[data-testid="restore-finish-\'.concat(_.id,\'"]\')))?_:_.current},{frames:1}'
+        head 'return null!=(_=_("restore-finish-".concat(_.id)))?_:_.current}'
+   replace: base '_(_(null),_){_("unlist"===_.kind)_(_.id),await _("Removed “".concat(_.name,"” from your projects."));'
+        head '_(_&&_(document.activeElement,_("restore-".concat(_.kind,"-").concat(_.id))),_(null),_){_(_(null),"unlist"===_.kind)_(_.id),await _("Removed “".concat(_.name,"” from your projects."));'
+   replace: base '_(null),_(!0);'
+        head '_(!0);'
+   replace: base '(0,_.$)(()=>_.current,{frames:1})}'
+        head '_(()=>_.current)}'
+_next/static/chunks/14.<h>.js (_next/static/chunks/14.5fae432f91eb22bd.js -> _next/static/chunks/14.e9bfd24fa42ee064.js; renumbered ids base 1, head 1): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/176.<h>.js (_next/static/chunks/176.3ff0af52d93e7e3a.js -> _next/static/chunks/176.bc86c9f86c01ea50.js; renumbered ids base 4, head 4): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/271.<h>.js (_next/static/chunks/271.313e1f122830098e.js -> _next/static/chunks/271.aaa96dff21c7bb79.js; renumbered ids base 0, head 0): differs; modules base 9, head 9; only in base []; only in head []; differing ['22454']
+-- module 22454: 19178 -> 19367 chars; 1 differing regions: 0 renamings, 1 content
+   insert: base ''
+        head ',checkStopped:{text:"Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date.",next:"Reload the page to check again."}'
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.d3dc4f1ca3593138.js -> _next/static/chunks/373.bac9eecd7e7c6d11.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/547.<h>.js (_next/static/chunks/547.87f56efad079d21c.js -> _next/static/chunks/547.bfbca0e11a21bb03.js; renumbered ids base 0, head 0): differs; modules base 9, head 9; only in base []; only in head []; differing ['19605']
+-- module 19605: 850 -> 883 chars; 9 differing regions: 4 renamings, 5 content
+   replace: base ';if(!('
+        head ',r='
+   insert: base ''
+        head ',i=a.from?a.from.includes(t'
+   replace: base '&&'
+        head ':'
+   replace: base '!'
+        head '='
+   insert: base ''
+        head ';if(!r&&!i'
+_next/static/chunks/652.<h>.js (_next/static/chunks/337.e52c8174b0b9a10d.js -> _next/static/chunks/652.930c5ca984d997b3.js; renumbered ids base 2, head 2): differs; modules base 3, head 3; only in base []; only in head []; differing ['52652', '23626']
+-- module 52652: 534507 -> 536582 chars; by statement (14730 -> 14806), short identifiers as placeholders: 4 differing runs
+   replace: base 'var _=_(84e3),_=_(76640),_=_(11126);'
+        head 'var _=_(84e3),_=_(76640);let _=_=>_.getClientRects().length>0,_=_=>"sticky"===getComputedStyle(_).position,_=_=>_.getBoundingClientRect().top+_.clientTop+_.clientHeight;function _(_,_){var _;return(null!=(_=_.getAttribute("aria-describedby"))?_:"").split(/\\_+/).filter(Boolean).map(_=>_.ownerDocument.getElementById(_)).filter(_=>!!_&&_.contains(_)&&_(_))}var _=_(11126);'
+   delete: base 'var _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_;'
+        head ''
+   insert: base ''
+        head 'var _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_=()=>_.current.inspector;let _=(0,_.useRef)(null);(0,_.useEffect)(()=>{var _,_,_;let _=null!=(_=_())?_:null;(null==(_=_.current)?void 0:_.el)!==_&&(null==(_=_.current)||_.stop(),_.current=_?{_:_,stop:function(_){let _=_.ownerDocument.defaultView;_(!_||"undefined"==typeof ResizeObserver||"undefined"==typeof MutationObserver)return()=>{};let _=null,_=null,_=[],_=!1,_=0,_=new ResizeObserver(_=>{_.some(_=>_.includes(_.target))&&(_=!0),_()});_.observe(_);let _=()=>{let _=function(_){for(let _ _ Array.from(_.querySelectorAll(".cl-bar")))_(_(_)&&_(_))return _;return null}(_);_!==_&&(_&&_.unobserve(_),(_=_)&&_.observe(_,{box:"border-box"}));let _=_?"".concat(Math.ceil(_.getBoundingClientRect().height)+8,"_"):"";_.style.scrollPaddingBottom!==_&&(_.style.scrollPaddingBottom=_)},_=()=>{let _=_.ownerDocument.activeElement;_(!_||!_||_!==_||!_.contains(_))return;let _=_.getBoundingClientRect(),_=_.top,_=Math.floor(_(_)-_.bottom),_=function(_){for(let _ _ Array.from(_.querySelectorAll(".cl-tabs")))_(_(_)&&_(_))return _.getBoundingClientRect().bottom;return _.getBoundingClientRect().top+_.clientTop}(_);_(_.contains(_)){_(_<_-.5){let _=Math.min(Math.ceil(_+8-_),_);_>0&&(_.scrollTop-=_)}return}let _=_.getBoundingClientRect(),_=_<_.bottom-.5&&_.bottom>_.top+.5;_(_&&_>0){let _=Math.min(Math.ceil(_.bottom-_+8),_);_>0&&(_.scrollTop-=_);return}_(!_&&_<_.bottom||_.top<_)return;let _=_(_,_).map(_=>_.getBoundingClientRect()).filter(_=>_.height>0&&_.top>=_.top).map(_=>_.bottom);_(_&&_.push(_.bottom),!_.length)return;let _=Math.min(Math.ceil(Math.max(..._)-(_-8)),Math.floor(_.top-_));_>0&&(_.scrollTop+=_)},_=()=>{_=0,_(),_&&(_=!1,_())},_=()=>{_||(_=_.requestAnimationFrame(_))},_=_=>{_();let _=_.target instanceof Element?_.target:null;for(let _ _ _)_.unobserve(_);for(let _ _(_=_,_=_?_(_,_):[]))_.observe(_);_=!0,_()};_.addEventListener("focusin",_,!0);let _=new MutationObserver(_);return _.observe(_,{childList:!0,subtree:!0}),_(),()=>{_&&_.cancelAnimationFrame(_),_.disconnect(),_.disconnect(),_.removeEventListener("focusin",_,!0),_.style.scrollPaddingBottom=""}}(_)}:null)}),(0,_.useEffect)(()=>()=>{var _;null==(_=_.current)||_.stop(),_.current=null},[]);'
+   replace: base ','
+        head '}]);'
+-- module 23626: 2891 -> 2888 chars; 35 differing regions: 32 renamings, 3 content
+   insert: base ''
+        head 'a='
+   delete: base '=a'
+        head ''
+   replace: base '}]);'
+        head ','
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.ebe23f2a32d6cca3.js -> _next/static/chunks/822.fc202394ff737ab7.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-197135e0d3cb7ce2.js -> _next/static/chunks/webpack-0d95baad6934e393.js; renumbered ids base 1, head 1): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 74 differing regions: 66 renamings, 8 content
+   delete: base '652:"<h>",'
+        head ''
+   insert: base ''
+        head ':"<h>",652'
+   insert: base ''
+        head 'f<'
+   delete: base '<f'
+        head ''
+   insert: base ''
+        head 'l['
+   delete: base '[l'
+        head ''
+   insert: base ''
+        head 'c,'
+   delete: base ',c'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 46; differing 12; alone after pairing 0
+exp exit 0

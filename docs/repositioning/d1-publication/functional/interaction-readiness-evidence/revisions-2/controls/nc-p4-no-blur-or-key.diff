@@ -1,0 +1,18 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 044f0bd9..44595593 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -188,12 +188,11 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     soon();
+   };
+   const onKey = (event: KeyboardEvent) => {
+-    if (event.key !== "Shift" && event.key !== "Control" && event.key !== "Alt" && event.key !== "Meta") onPressEnd();
++    void event;
+   };
+   panel.addEventListener("pointerdown", onPress, true);
+   view.addEventListener("pointerup", onPressEnd, true);
+   view.addEventListener("pointercancel", onPressEnd, true);
+-  view.addEventListener("blur", onPressEnd);
+   view.addEventListener("keydown", onKey, true);
+   const changes = new MutationObserver(soon);
+   changes.observe(panel, { childList: true, subtree: true });

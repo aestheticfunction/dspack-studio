@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -121,6 +121,4 @@
+       // the flow, so this is a control that stays put while the panel scrolls (a sticky tab) under it. Scrolled back until
+       // the bar clears it, as far as the bar can go before it reaches the foot.
+-      const by = Math.min(Math.ceil(box.bottom - barTop + GAP), travel);
+-      if (by > 0) panel.scrollTop -= by;
+       return;
+     }

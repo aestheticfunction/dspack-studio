@@ -1,0 +1,16 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -240,5 +240,5 @@
+     if (a.kind === "remove" || a.kind === "unlist") return setConfirming(a);
+     if (!d) return;
+-    chose(document.activeElement, byTestId(`restore-finish-${a.id}`));
++    chose(byTestId(`restore-finish-${a.id}`));
+     setFailure(null);
+     setRestoring(true);
+@@ -265,5 +265,5 @@
+   const confirmRemove = async () => {
+     const a = confirming;
+-    if (a) chose(document.activeElement, byTestId(`restore-${a.kind}-${a.id}`));
++    if (a) chose(byTestId(`restore-${a.kind}-${a.id}`));
+     setConfirming(null);
+     if (!a) return;

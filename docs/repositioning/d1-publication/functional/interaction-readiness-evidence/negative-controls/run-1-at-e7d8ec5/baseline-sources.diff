@@ -1,0 +1,429 @@
+diff --git a/apps/composer/experimental/portability/words.ts b/apps/composer/experimental/portability/words.ts
+index 30658642..e99bf9c4 100644
+--- a/apps/composer/experimental/portability/words.ts
++++ b/apps/composer/experimental/portability/words.ts
+@@ -197,16 +197,6 @@ export const RESTORE = {
+     text: `${name ? `Removing what was copied from ${quoted(name)}` : "Removing what this restore copied"} stopped because of a problem Composer didn’t expect. The file you chose is not affected.`,
+     next: "If the restore is still shown below, use Remove what was copied again.",
+   }),
+-  /**
+-   * RU-RL-1 (INTERACTION-READINESS.md RL1-D1): the check for unfinished restores (Check again, the check after an outcome,
+-   * and the check when Projects is shown) stopped on something no outcome names. Nothing is removed, finished or retried
+-   * in its place, and what the check may already have done is not known here, so this claims nothing about it: the rows
+-   * shown may be out of date, and a reload checks again.
+-   */
+-  checkStopped: {
+-    text: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date.",
+-    next: "Reload the page to check again.",
+-  },
+ } as const;
+ 
+ function notRestored(name: string, reason: Extract<RestoreOutcome, { kind: "not-restored" }>["reason"], leftover: boolean): { text: string; next: string | null } {
+diff --git a/apps/composer/experimental/shell/focus-later.ts b/apps/composer/experimental/shell/focus-later.ts
+index d214bec9..af58e2b6 100644
+--- a/apps/composer/experimental/shell/focus-later.ts
++++ b/apps/composer/experimental/shell/focus-later.ts
+@@ -17,12 +17,6 @@
+  *
+  * When any of these fails, the move is simply not made: nothing else is changed, and whatever the person did stands.
+  *
+- * A move asked for when an action settles, after the person chose it and waited (`from`, RU-RL-1a), measures "focus has
+- * moved on" from where they chose it instead: they, or their assistive technology, may have moved focus while it ran,
+- * before the move was asked for. Focus still on the control they chose it with, or lost, is moved; focus on any other
+- * element is left where it is. A key or press while it ran does not by itself stop the move: only focus put somewhere
+- * else does. The two rules after the first still hold from the moment the move is asked for.
+- *
+  * The same count of presses tells other code whether the person has done anything since a moment it marked (`mark`
+  * and `actedSince`): a Try again that settles is shown only to a designer who has not (A2). A turn of the wheel counts
+  * too: scrolling is doing something.
+@@ -52,12 +46,6 @@ export interface FocusLaterOptions {
+    * fallback finds focus moved) and gives way to any asked for after it. For "if focus is nowhere, put it here".
+    */
+   fallback?: boolean;
+-  /**
+-   * RU-RL-1a (INTERACTION-READINESS.md RL1a-D2): the elements focus was on when the action that asks for this move began
+-   * (the control it was chosen with). With it, focus has moved on when it is on any other element, wherever it was when
+-   * the move was asked for; still on one of these, or lost, it is moved. Without it, measured from when it is asked for.
+-   */
+-  from?: readonly unknown[];
+ }
+ 
+ export type FocusLater = ((find: () => HTMLElement | null | undefined, options?: FocusLaterOptions) => void) & {
+@@ -101,8 +89,7 @@ export function makeFocusLater(doc: () => FocusDocument | null, frame: (run: ()
+       if (pressed !== pressesWhenAsked) return;
+       const now = d.activeElement as Partial<Focusable> | null;
+       const lost = !now || now === d.body || now.isConnected === false;
+-      const stayed = options.from ? options.from.includes(now) : now === focusWhenAsked;
+-      if (!lost && !stayed) return;
++      if (!lost && now !== focusWhenAsked) return;
+       const target = find();
+       if (!target) return;
+       options.before?.(target);
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index bdb2d000..e24d296c 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -29,7 +29,6 @@
+  * Export was; a repository project keeps Export. A project made by a restore is labelled "Restored copy".
+  */
+ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+-import { flushSync } from "react-dom";
+ import { useComposer } from "../../app/state";
+ import { relativeTime } from "../../app/ui";
+ import { listProjects, type StoredProject } from "../../app/projects";
+@@ -119,8 +118,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+     return found;
+   };
+   useEffect(() => {
+-    // RU-RL-1 (RL1-D6): a check that stops on something no outcome names is said; what is shown may be out of date.
+-    sweep().catch(() => setFailure(RESTORE.checkStopped));
++    void sweep();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, []);
+   const opened = (id: string, sentence: string) => {
+@@ -134,34 +132,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+    * thing for this restore, the status line only announces it; otherwise it is shown.
+    */
+   const settle = async (sentence: string, id?: string) => {
+-    // RU-RL-1 (RL1-D3): if the check after the outcome stops, the outcome is still said, shown (no row is known to say
+-    // it), and the designer is told that what is shown may be out of date. Nothing else is done in its place.
+-    let found: RecoveryRow[] | null = null;
+-    try {
+-      found = await sweep(true);
+-    } catch {
+-      setFailure(RESTORE.checkStopped);
+-    }
+-    setStatus({ text: sentence, busy: false, quiet: !!found && !!id && found.some((r) => "id" in r && r.id === id) });
+-  };
+-  /**
+-   * Where focus was when the designer chose the recovery action that is running (RU-RL-1a, RL1a-D2): the control they
+-   * chose it with, and for a removal the confirmation's button too.
+-   */
+-  const chosenFrom = useRef<Element[]>([]);
+-  const chose = (...els: Array<Element | null | undefined>) => {
+-    chosenFrom.current = els.filter((el): el is Element => !!el);
+-  };
+-  const byTestId = (id: string) => document.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+-  /**
+-   * RU-RL-1a (RL1a-D1, D2): every focus move made when a recovery action settles. The controls are enabled again and
+-   * drawn at once, so the target is enabled in the page before the move is asked for (focus on a button still disabled
+-   * would be lost on the page body); the move waits two frames; and it is measured from where the designer chose the
+-   * action, so focus they, or their assistive technology, moved to another control while it ran stays there.
+-   */
+-  const settleFocus = (find: () => HTMLElement | null | undefined) => {
+-    flushSync(() => setRestoring(false));
+-    focusLater(find, { frames: 2, from: chosenFrom.current });
++    const found = await sweep(true);
++    setStatus({ text: sentence, busy: false, quiet: !!id && found.some((r) => "id" in r && r.id === id) });
+   };
+ 
+   const onRestoreFile = async (file: File | null) => {
+@@ -199,8 +171,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+       if (outcome.kind === "refused-file" || outcome.kind === "not-restored") {
+         setStatus(null);
+         setFailure(said);
+-        // RU-RL-1 (RL1-D5): these leave no row to show; a check that stops after them leaves their alert as it is.
+-        await sweep(true).catch(() => []);
++        await sweep(true);
+       } else await settle(said.text, outcome.id);
+     } finally {
+       setRestoring(false);
+@@ -211,35 +182,27 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+    * R-1 (RECOVERY-UX.md RU-RD-2, RU-RD-3), F-3's steps for Finish restoring and Remove what was copied: the status line
+    * stops being busy, the alert says what happened and what to do, the sweep derives the rows and the list again under its
+    * own rules (it is the only thing here that may change storage), and focus goes to the row's own button for the action,
+-   * where the designer can press it again, or to Restore a copy if the row is gone, as every move when a recovery action
+-   * settles is made (`settleFocus`). The caller's `finally` clears `restoring` as before.
++   * where the designer can press it again, or to Restore a copy if the row is gone. The controls are enabled again before
++   * the move is asked for, and it waits two frames (the target's enabled state is drawn by that change): focus on a button
++   * still disabled would be lost. The caller's `finally` clears `restoring` as before.
+    */
+   const unexpected = async (said: { text: string; next: string }, retry: string) => {
+     setStatus(null);
+     setFailure(said);
+     await sweep(true).catch(() => []);
+-    settleFocus(() => byTestId(retry) ?? restoreRef.current);
++    setRestoring(false);
++    focusLater(() => document.querySelector<HTMLElement>(`[data-testid="${retry}"]`) ?? restoreRef.current, { frames: 2 });
+   };
+   const act = async (a: RowAction) => {
+     const d = depsNow();
+     if (a.kind === "check") {
+-      // RU-RL-1 (RL1-D2), F-3's steps: a check that stops is said, never left busy. An earlier alert is cleared when it
+-      // starts (RU-RD-4), so one raised again is announced again. Check again is never disabled: focus stays on it.
+-      setFailure(null);
+       setStatus({ text: "Checking…", busy: true });
+-      try {
+-        await sweep(true);
+-      } catch {
+-        setStatus(null);
+-        setFailure(RESTORE.checkStopped);
+-        return;
+-      }
++      await sweep(true);
+       setStatus({ text: "Checked again.", busy: false, quiet: true });
+       return;
+     }
+     if (a.kind === "remove" || a.kind === "unlist") return setConfirming(a);
+     if (!d) return;
+-    chose(document.activeElement, byTestId(`restore-finish-${a.id}`));
+     setFailure(null);
+     setRestoring(true);
+     setStatus({ text: RESTORE.progress(a.name || "the copy"), busy: true });
+@@ -256,7 +219,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+       }
+       if (o.kind === "restored") return opened(a.id, finishSentence(o, a.name));
+       await settle(finishSentence(o, a.name));
+-      settleFocus(() => byTestId(`restore-finish-${a.id}`) ?? restoreRef.current);
++      focusLater(() => document.querySelector<HTMLElement>(`[data-testid="restore-finish-${a.id}"]`) ?? restoreRef.current, { frames: 1 });
+     } finally {
+       setRestoring(false);
+     }
+@@ -264,17 +227,15 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+   /** The designer's confirmed removal (RD-8): what was copied, or an empty entry from the list (X15). */
+   const confirmRemove = async () => {
+     const a = confirming;
+-    if (a) chose(document.activeElement, byTestId(`restore-${a.kind}-${a.id}`));
+     setConfirming(null);
+     if (!a) return;
+-    // RU-RL-1 (RL1-D4): an earlier alert is cleared when either removal starts, so one raised after it is announced anew.
+-    setFailure(null);
+     if (a.kind === "unlist") {
+       deleteProject(a.id);
+       await settle(`Removed “${a.name}” from your projects.`);
+     } else {
+       const d = depsNow();
+       if (!d) return;
++      setFailure(null);
+       setRestoring(true);
+       try {
+         let o: Awaited<ReturnType<typeof removeCopied>>;
+@@ -290,7 +251,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+         setRestoring(false);
+       }
+     }
+-    settleFocus(() => restoreRef.current);
++    focusLater(() => restoreRef.current, { frames: 1 });
+   };
+ 
+   const open = (id: string) => {
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index b8e473e6..d6ffdf59 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -33,7 +33,6 @@ import "@dspack-studio/shadcn-form-renderers/styles.css";
+ import { type A2uiClientAction, type OutboundActionMessage } from "@dspack-studio/a2ui-ingest";
+ import { ProtocolCanvas } from "./protocol-canvas";
+ import { useHeaderHeight, useLayout, useMinWidth, useModalSheet, useSheetEscape, useTallEnough, type Layout } from "./frame";
+-import { useStickyClearance } from "./sticky-clearance";
+ import { CorpusView } from "./corpus";
+ import {
+   createHost,
+@@ -1745,8 +1744,6 @@ export function LibraryWorkspace({
+   // On a phone an open panel is a modal sheet (R3): everything behind it is inert, and Tab stays inside it.
+   // Wider screens keep side panels non-modal.
+   useModalSheet(layout === "narrow", open.library ? "library" : open.inspector ? "inspector" : null, (p) => panels.current[p as Panel] ?? null, "cl-scrim");
+-  // I4 (INTERACTION-READINESS.md): a control reached in the inspector is not hidden by a sticky bar at its foot.
+-  useStickyClearance(() => panels.current.inspector);
+ 
+   // Escape closes a sheet on a phone; not when it closes a dialog opened from the sheet (V4: New composition), whose
+   // opener must still be there to take focus back.
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+deleted file mode 100644
+index 466ec4ee..00000000
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ /dev/null
+@@ -1,179 +0,0 @@
+-/**
+- * A control reached in the inspector is not hidden by a sticky bar at its foot (I4; INTERACTION-READINESS.md I4-D1 to
+- * I4-D3; WCAG 2.2 SC 2.4.11).
+- *
+- * The inspector is a scrolling panel. On a phone or a narrow tablet it carries the toolbar's next step as a sticky bar
+- * at its foot (`sheet-next`), and in every layout an approval confirmation (`withdraw-confirm`, `restore-confirm`,
+- * `promote-confirm`) is the same kind of bar while it is open. Nothing told the browser that the bar covers the panel's
+- * last pixels, so its own scroll to a focused control stopped at the panel's edge, under the bar.
+- *
+- * Two things, while such a bar is shown, and nothing when none is:
+- *
+- * - **The panel's scroll padding is the bar's height and 8 px** (I4-D1), as V6's Keep bar does for the stage and the app
+- *   bar for the page (WCAG technique C43). The browser's own scroll to a focused control, by keyboard or by script, then
+- *   stops clear of the bar. A bar at the foot covers only what comes before it, so while focus is in the bar, or on what
+- *   follows a confirmation in the panel's flow, there is none: the browser's scroll there is its own, as before, and does
+- *   not lift the confirmation over the panel's tabs. Measured when the bar (border box included) or the panel changes
+- *   size, when bars come or go (one measure a frame), and at once when focus arrives in the panel, before the browser
+- *   scrolls to it.
+- * - **The guidance that follows a control is shown with it, and a bar in the panel's flow is kept off a control that
+- *   stays put** (I4-D2). A control's guidance (what its `aria-describedby` names, below it, in the panel) can still end
+- *   under the bar once the browser has scrolled the control itself into view. A frame after focus arrives, and again when
+- *   that guidance changes size while the control keeps focus (its text changes), the panel is scrolled on just enough for
+- *   the guidance to end above the bar, and never so far that the control passes under the panel's top or its sticky
+- *   tabs. Guidance taller than that room is shown as far as the control allows (IR-RL-4). And a confirmation that stands
+- *   in the panel's flow, above its foot (the panel scrolled with what precedes it), can be drawn over a control that does
+- *   not scroll, a sticky tab, wholly or in part: the panel is then scrolled back just enough for the bar to clear it, as
+- *   far as the bar can go before it reaches the foot.
+- *
+- * No bar, layout, style or tab order changes; the bar's markup is not touched.
+- */
+-import { useEffect, useRef } from "react";
+-
+-/** The space kept between a focused control (or its guidance) and the bar, as V6's Keep bar keeps. */
+-const GAP = 8;
+-
+-const shown = (el: Element) => el.getClientRects().length > 0;
+-const sticky = (el: Element) => getComputedStyle(el).position === "sticky";
+-
+-/** The sticky bar shown at the panel's foot, if any. */
+-function barOf(panel: HTMLElement): HTMLElement | null {
+-  for (const el of Array.from(panel.querySelectorAll<HTMLElement>(".cl-bar"))) if (shown(el) && sticky(el)) return el;
+-  return null;
+-}
+-/** The panel's foot: the bottom of what it shows. */
+-const footOf = (panel: HTMLElement) => panel.getBoundingClientRect().top + panel.clientTop + panel.clientHeight;
+-/** Where the panel's room begins: below its sticky tabs, or its content's top edge. */
+-function roomTop(panel: HTMLElement): number {
+-  for (const el of Array.from(panel.querySelectorAll<HTMLElement>(".cl-tabs"))) if (shown(el) && sticky(el)) return el.getBoundingClientRect().bottom;
+-  return panel.getBoundingClientRect().top + panel.clientTop;
+-}
+-/** Whether `el` is in `bar` or follows it in the document: nothing a bar at the foot covers. */
+-const atOrAfter = (bar: Element, el: Element) => bar.contains(el) || (bar.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+-/** A control's guidance in the panel: what its `aria-describedby` names, shown. */
+-function guidanceOf(panel: HTMLElement, el: Element): HTMLElement[] {
+-  const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+-  return ids.map((id) => el.ownerDocument.getElementById(id)).filter((h): h is HTMLElement => !!h && panel.contains(h) && shown(h));
+-}
+-
+-/**
+- * Keep `panel`'s focused controls clear of its sticky bar, until the returned function is called. Exported for the
+- * hook below; the application uses the hook.
+- */
+-export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+-  const view = panel.ownerDocument.defaultView;
+-  if (!view || typeof ResizeObserver === "undefined" || typeof MutationObserver === "undefined") return () => {};
+-  let bar: HTMLElement | null = null;
+-  let watched: Element | null = null;
+-  let watchedGuidance: HTMLElement[] = [];
+-  let revealDue = false;
+-  let queued = 0;
+-
+-  const sizes = new ResizeObserver((entries) => {
+-    if (entries.some((e) => watchedGuidance.includes(e.target as HTMLElement))) revealDue = true;
+-    soon();
+-  });
+-  sizes.observe(panel);
+-
+-  /** I4-D1: the scroll padding, from the bar shown now and where focus is (`focus`, or the document's). */
+-  const measure = (focus: Element | null = panel.ownerDocument.activeElement) => {
+-    const next = barOf(panel);
+-    if (next !== bar) {
+-      if (bar) sizes.unobserve(bar);
+-      bar = next;
+-      if (bar) sizes.observe(bar, { box: "border-box" });
+-    }
+-    const past = !!bar && !!focus && panel.contains(focus) && atOrAfter(bar, focus);
+-    const value = bar && !past ? `${Math.ceil(bar.getBoundingClientRect().height) + GAP}px` : "";
+-    if (panel.style.scrollPaddingBottom !== value) panel.style.scrollPaddingBottom = value;
+-  };
+-
+-  /**
+-   * I4-D2: the focused control clear of a bar standing in the flow, and its guidance shown above the bar, without moving
+-   * the control under the tabs.
+-   */
+-  const reveal = () => {
+-    const el = panel.ownerDocument.activeElement;
+-    if (!bar || !el || el !== watched || !panel.contains(el) || bar.contains(el)) return;
+-    const box = el.getBoundingClientRect();
+-    const edge = bar.getBoundingClientRect();
+-    const barTop = edge.top;
+-    if (barTop < box.bottom - 0.5 && edge.bottom > box.top + 0.5) {
+-      // They overlap. A control in the panel's flow is kept clear of a bar at the foot by the scroll padding, and a bar in
+-      // the flow cannot overlap one, so this is a control that stays put while the panel scrolls (a sticky tab) under a
+-      // bar in the flow above the foot. Scrolling back moves the bar down, clear of it, as far as the bar can go before it
+-      // reaches the foot (a bar at the foot has no way to go: nothing is done).
+-      const by = Math.min(Math.ceil(box.bottom - barTop + GAP), Math.floor(footOf(panel) - edge.bottom));
+-      if (by > 0) panel.scrollTop -= by;
+-      return;
+-    }
+-    // The bar stands above the control (the panel is scrolled past where it stands): nothing below the control is under it.
+-    if (barTop < box.bottom) return;
+-    const top = roomTop(panel);
+-    if (box.top < top) return;
+-    const ends = guidanceOf(panel, el)
+-      .map((h) => h.getBoundingClientRect())
+-      .filter((r) => r.height > 0 && r.top >= box.top)
+-      .map((r) => r.bottom);
+-    if (!ends.length) return;
+-    const by = Math.min(Math.ceil(Math.max(...ends) - (barTop - GAP)), Math.floor(box.top - top));
+-    if (by > 0) panel.scrollTop += by;
+-  };
+-
+-  const frame = () => {
+-    queued = 0;
+-    measure();
+-    if (revealDue) {
+-      revealDue = false;
+-      reveal();
+-    }
+-  };
+-  const soon = () => {
+-    if (!queued) queued = view.requestAnimationFrame(frame);
+-  };
+-
+-  /** Focus arrives in the panel: the padding is made current before the browser scrolls to it; its guidance is watched. */
+-  const onFocusIn = (event: FocusEvent) => {
+-    const el = event.target instanceof Element ? event.target : null;
+-    measure(el);
+-    for (const h of watchedGuidance) sizes.unobserve(h);
+-    watched = el;
+-    watchedGuidance = el ? guidanceOf(panel, el) : [];
+-    for (const h of watchedGuidance) sizes.observe(h);
+-    revealDue = true;
+-    soon();
+-  };
+-  panel.addEventListener("focusin", onFocusIn, true);
+-  const changes = new MutationObserver(soon);
+-  changes.observe(panel, { childList: true, subtree: true });
+-  measure();
+-
+-  return () => {
+-    if (queued) view.cancelAnimationFrame(queued);
+-    sizes.disconnect();
+-    changes.disconnect();
+-    panel.removeEventListener("focusin", onFocusIn, true);
+-    panel.style.scrollPaddingBottom = "";
+-  };
+-}
+-
+-/**
+- * The inspector's clearance, kept on whichever element `panel()` names after each render (the panel is drawn again in
+- * each layout); stopped when it names another, or none, and when the component goes.
+- */
+-export function useStickyClearance(panel: () => HTMLElement | null | undefined) {
+-  const kept = useRef<{ el: HTMLElement; stop: () => void } | null>(null);
+-  useEffect(() => {
+-    const el = panel() ?? null;
+-    if (kept.current?.el === el) return;
+-    kept.current?.stop();
+-    kept.current = el ? { el, stop: keepClearOfStickyBar(el) } : null;
+-  });
+-  useEffect(
+-    () => () => {
+-      kept.current?.stop();
+-      kept.current = null;
+-    },
+-    [],
+-  );
+-}
+diff --git a/apps/composer/scripts/check-default-artifact.mjs b/apps/composer/scripts/check-default-artifact.mjs
+index 38e48edc..58513e09 100644
+--- a/apps/composer/scripts/check-default-artifact.mjs
++++ b/apps/composer/scripts/check-default-artifact.mjs
+@@ -204,9 +204,6 @@ const markers = new Set([
+   // what was copied says (their ASCII parts).
+   "use Finish restoring again",
+   "use Remove what was copied again",
+-  // The interaction-readiness increment (INTERACTION-READINESS.md RL1-D7): what a check for unfinished restores that
+-  // stopped says (its ASCII part).
+-  "check for unfinished restores",
+ ]);
+ for (const file of readdirSync(sidecars).filter((f) => f.endsWith(".blocks.json"))) {
+   const doc = JSON.parse(readFileSync(join(sidecars, file), "utf8"));

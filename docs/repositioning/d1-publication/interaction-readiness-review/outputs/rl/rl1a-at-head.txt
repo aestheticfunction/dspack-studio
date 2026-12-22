@@ -1,0 +1,80 @@
+
+Running 74 tests using 2 workers
+
+  -   1 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 360x800: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   2 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 320x568: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   3 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 390x844: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   4 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 768x1024: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   5 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   6 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   7 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1024x768: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   8 [composer-experimental] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1440x900: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -   9 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  10 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  11 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  13 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  12 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  14 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  15 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  16 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  17 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  18 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  19 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  20 [composer-experimental] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  21 [composer-experimental] › e2e/zz-review-ir.spec.ts:347:3 › review I4 › Q3 promote-confirm: where it is and how it is positioned; its controls by Tab
+  -  22 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 360x800: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  23 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 390x844: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  24 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 768x1024: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  25 [composer-experimental] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 844x390: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  26 [composer-experimental] › e2e/zz-review-ir.spec.ts:468:3 › review I4 › Q4 the clearance across layout changes in one page: wide, narrow, wide, narrow
+  -  27 [composer-experimental] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 astryx: Check again under five faults
+  -  28 [composer-experimental] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 astryx: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file
+  -  29 [composer-experimental] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 astryx: Projects' first showing under a fault; what a reload then shows
+  -  30 [composer-experimental] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 shadcn: Check again under five faults
+  -  31 [composer-experimental] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 shadcn: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file
+  -  32 [composer-experimental] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 shadcn: Projects' first showing under a fault; what a reload then shows
+  -  34 [composer-experimental] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 astryx: what a designer does while a recovery action is pending, and where focus is when it settles
+  ✓  33 [composer-experimental] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 astryx: Finish restoring after a returned refusal, 200 presses of Enter and 200 clicks, in four timings (2.1m)
+  -  36 [composer-experimental] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 shadcn: what a designer does while a recovery action is pending, and where focus is when it settles
+  -  37 [composer-experimental] › e2e/zz-review-ir.spec.ts:991:3 › review RU-RL-1a › A3: Remove from the list while its check is slow, and Finish restoring on another row pressed meanwhile
+  -  38 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 320x568: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  39 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 360x800: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  40 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 390x844: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  41 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 768x1024: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  42 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 800x360: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  43 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 844x390: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  44 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1024x768: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  45 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:245:5 › review I4 › Q1 1440x900: the inspector with sheet-next, every control by Tab and by Shift+Tab; the A4 review's path
+  -  46 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  47 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  48 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  49 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  50 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  51 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  52 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  53 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  54 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  55 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  56 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  57 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position
+  -  58 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:347:3 › review I4 › Q3 promote-confirm: where it is and how it is positioned; its controls by Tab
+  -  59 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 360x800: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  60 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 390x844: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  61 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 768x1024: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  62 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:412:5 › review I4 › Q5 844x390: from every wheel position, and from every control shown clear there, one Tab: where the next control lands
+  -  63 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:468:3 › review I4 › Q4 the clearance across layout changes in one page: wide, narrow, wide, narrow
+  -  64 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 astryx: Check again under five faults
+  -  65 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 astryx: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file
+  -  66 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 astryx: Projects' first showing under a fault; what a reload then shows
+  -  67 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:627:5 › review RU-RL-1 › R1 shadcn: Check again under five faults
+  -  68 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:680:5 › review RU-RL-1 › R2 shadcn: the sweep fails after Finish restoring's refusal, Remove what was copied, Remove from the list and a refused file
+  -  69 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:751:5 › review RU-RL-1 › R3 shadcn: Projects' first showing under a fault; what a reload then shows
+  ✓  35 [composer-experimental] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 shadcn: Finish restoring after a returned refusal, 200 presses of Enter and 200 clicks, in four timings (2.3m)
+  -  71 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 astryx: what a designer does while a recovery action is pending, and where focus is when it settles
+  ✓  70 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 astryx: Finish restoring after a returned refusal, 200 presses of Enter and 200 clicks, in four timings (2.1m)
+  -  73 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:868:5 › review RU-RL-1a › A2 shadcn: what a designer does while a recovery action is pending, and where focus is when it settles
+  -  74 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:991:3 › review RU-RL-1a › A3: Remove from the list while its check is slow, and Finish restoring on another row pressed meanwhile
+  ✓  72 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:819:5 › review RU-RL-1a › A1 shadcn: Finish restoring after a returned refusal, 200 presses of Enter and 200 clicks, in four timings (2.3m)
+
+  70 skipped
+  4 passed (4.7m)

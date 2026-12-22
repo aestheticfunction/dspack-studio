@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 466ec4ee..5f5f5416 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -104,7 +104,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+       // bar in the flow above the foot. Scrolling back moves the bar down, clear of it, as far as the bar can go before it
+       // reaches the foot (a bar at the foot has no way to go: nothing is done).
+       const by = Math.min(Math.ceil(box.bottom - barTop + GAP), Math.floor(footOf(panel) - edge.bottom));
+-      if (by > 0) panel.scrollTop -= by;
++      void by;
+       return;
+     }
+     // The bar stands above the control (the panel is scrolled past where it stands): nothing below the control is under it.

@@ -1,0 +1,69 @@
+== run 50829525288
+{"conclusion":"success","created_at":"2026-12-21T15:05:12Z","event":"pull_request","head_branch":"claude/brave-ramanujan-9dup9k","head_sha":"a520dda3ef6d36356957ceef598244bb2eb64807","id":50829525288,"name":"ci","path":".github/workflows/ci.yml","pull_requests":[{"base":"697aa664cd1762df12b2ef3d895adcc45e20c90e","head":"a520dda3ef6d36356957ceef598244bb2eb64807","number":199}],"run_attempt":1,"run_number":640,"run_started_at":"2026-12-21T15:05:12Z","status":"completed","updated_at":"2026-12-21T15:59:31Z"}
+head_sha equals the reviewed head: yes
+
+== attempts (a rerun would add one)
+run_attempt: 1
+
+== jobs and steps
+protocol-p0  id 156872838348  attempt 1  completed/success  2026-12-21T15:05:20Z .. 2026-12-21T15:10:14Z
+      1. Set up job: success
+      2. Run actions/checkout@v4: success
+      3. Run pnpm/action-setup@v4: success
+      4. Run actions/setup-node@v4: success
+      5. Run actions/setup-python@v5: success
+      6. Frozen-lockfile install: success
+      7. Pinned upstream A2UI and validators (outside the workspace): success
+      8. Conformance against the recorded baseline (reports, never fails the build): success
+      9. S3 transcripts through the official validators (fails on a failed result or control): success
+      15. Post Run actions/setup-python@v5: success
+      16. Post Run actions/setup-node@v4: success
+      17. Post Run pnpm/action-setup@v4: success
+      18. Post Run actions/checkout@v4: success
+      19. Complete job: success
+test  id 156872838761  attempt 1  completed/success  2026-12-21T15:05:30Z .. 2026-12-21T15:59:31Z
+      1. Set up job: success
+      2. Run actions/checkout@v4: success
+      3. Run pnpm/action-setup@v4: success
+      4. Run actions/setup-node@v4: success
+      5. Frozen-lockfile install: success
+      6. Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces: success
+      7. Contract copies match the authoritative dspack main (sync check): success
+      8. Astryx vocabulary drift check (report-only, local CLI): success
+      9. Unit tests: success
+      10. Type checks: success
+      11. Static export (the deploy artifact): success
+      12. Cache Playwright browsers: success
+      13. Install Playwright chromium: success
+      14. S3 interop (the independent agent against the local authority): success
+      15. Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export): success
+      16. Composer static export (the agent-mode suite's artifact): success
+      17. Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene): success
+      18. Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility): success
+      19. Composer experimental export (interface blocks; the beta's artifact, never production's): success
+      20. Playwright (composer experimental — interface blocks behind the build flag): success
+      21. Composer local-only export (the local demonstration's artifact, never deployed): success
+      22. Isolation (the local-only artifact carries the connected workspace; the deployable one does not): success
+      23. Playwright (the local demonstration — the connected workspace against the local runner): success
+      24. Playwright (composer experimental and local-only builds against the real local agent): success
+      25. Upload Playwright report on failure: skipped
+      47. Post Cache Playwright browsers: success
+      48. Post Run actions/setup-node@v4: success
+      49. Post Run pnpm/action-setup@v4: success
+      50. Post Run actions/checkout@v4: success
+      51. Complete job: success
+production-hosted-ai-off  id 156872841809  attempt 1  completed/skipped  2026-12-21T15:05:13Z .. 2026-12-21T15:05:13Z
+
+== every workflow run for this head sha
+50829525288 ci pull_request attempt 1 completed/success 2026-12-21T15:05:12Z
+
+== check runs on the head
+Workers Builds: dspack-studio-composer  app cloudflare-workers-and-pages  completed/success  2026-12-21T15:05:14Z .. 2026-12-21T15:07:05Z
+production-hosted-ai-off  app github-actions  completed/skipped  2026-12-21T15:05:13Z .. 2026-12-21T15:05:13Z
+test  app github-actions  completed/success  2026-12-21T15:05:30Z .. 2026-12-21T15:59:31Z
+protocol-p0  app github-actions  completed/success  2026-12-21T15:05:20Z .. 2026-12-21T15:10:14Z
+
+== the pull request's merge commit, as GitHub has it now, and its tree against the head's
+merge_commit_sha: 1cf6f22b3c6db81b7400c573263703e9f4604edf
+tree 4480c3645c3c9e3eb0e8e96cefd7383eebb3de30  parents 697aa664cd1762df12b2ef3d895adcc45e20c90e a520dda3ef6d36356957ceef598244bb2eb64807
+head's tree: 4480c3645c3c9e3eb0e8e96cefd7383eebb3de30   (the base is an ancestor of the head, so a merge of the head into the base has the head's tree)

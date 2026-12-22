@@ -197,6 +197,16 @@ export const RESTORE = {
     text: `${name ? `Removing what was copied from ${quoted(name)}` : "Removing what this restore copied"} stopped because of a problem Composer didn’t expect. The file you chose is not affected.`,
     next: "If the restore is still shown below, use Remove what was copied again.",
   }),
+  /**
+   * RU-RL-1 (INTERACTION-READINESS.md RL1-D1): the check for unfinished restores (Check again, the check after an outcome,
+   * and the check when Projects is shown) stopped on something no outcome names. Nothing is removed, finished or retried
+   * in its place, and what the check may already have done is not known here, so this claims nothing about it: the rows
+   * shown may be out of date, and a reload checks again.
+   */
+  checkStopped: {
+    text: "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date.",
+    next: "Reload the page to check again.",
+  },
 } as const;
 
 function notRestored(name: string, reason: Extract<RestoreOutcome, { kind: "not-restored" }>["reason"], leftover: boolean): { text: string; next: string | null } {

@@ -1,0 +1,25 @@
+== head default (150807a9187820bc838f0b44b60ce373872b6f42) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+== head experimental ==
+ ✓ Compiled successfully in 24.0s
+== head local-only ==
+ ✓ Compiled successfully in 18.0s
+== head check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== head check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== base default (91315e99de55ebb7f9e41d52851c60dcfe800858) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 137 markers
+== base experimental ==
+ ✓ Compiled successfully in 22.0s
+== base local-only ==
+ ✓ Compiled successfully in 18.0s
+== base check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== base check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+back at 150807a9187820bc838f0b44b60ce373872b6f42 on claude/brave-ramanujan-9dup9k
+done
+EXIT 0

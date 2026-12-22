@@ -1,0 +1,114 @@
+== commits 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967..95494f33f6deb5092ef6f37291c183e8db8c815f, oldest first: paths changed outside docs/, and counts
+9ba5de8 08:53:41 docs(l-2): preserve the final independent review (ACCEPT), unedited, from 90d25b0 | paths 40, outside docs 0
+04d9d3c 09:51:31 docs(l-2): preserve main CI failure evidence after the merge; closure not performed | paths 54, outside docs 0
+4e6d683 11:05:38 docs(l-2): formal closure after main CI's authorized rerun; RO-1 to RO-3 recorded | paths 22, outside docs 0
+626a9ea 12:01:32 docs(recovery-ux): authorization, baseline, reconciliation and plan, before any code | paths 9, outside docs 0
+35e6319 12:10:02 test(recovery-ux): R-1 failing first at 4e6d683's code | paths 9, outside docs 3
+      187	0	apps/composer/experimental/portability/recovery-ux.test.ts
+      251	0	e2e/composer-recovery-ux.spec.ts
+      2	2	playwright.composer-experimental.config.ts
+49ae668 12:19:43 test(recovery-ux): two own test errors corrected before the correction is committed | paths 4, outside docs 2
+      4	2	apps/composer/experimental/portability/recovery-ux.test.ts
+      3	1	e2e/composer-recovery-ux.spec.ts
+4e5eeb3 12:19:46 fix(recovery-ux): Finish restoring and Remove what was copied say when they stop unexpectedly (R-1) | paths 6, outside docs 3
+      13	0	apps/composer/experimental/portability/words.ts
+      36	2	apps/composer/experimental/shell/projects-home.tsx
+      4	0	apps/composer/scripts/check-default-artifact.mjs
+1663f13 12:45:15 test(recovery-ux): F4 for the handler's sweep; bounded negative controls | paths 14, outside docs 1
+      43	0	e2e/composer-recovery-ux.spec.ts
+c3abdf5 13:12:07 docs(recovery-ux): what was built, failing first, passing and controls; isolation evidence | paths 21, outside docs 0
+86b6846 13:47:18 docs(recovery-ux): the complete experimental suite at both A2UI versions; production read at the end | paths 3, outside docs 0
+85616ec 13:58:58 docs(recovery-ux): regression, isolation, departures, limitations and the acceptance matrix; SHA256SUMS | paths 7, outside docs 0
+95494f3 13:59:17 docs(recovery-ux): every checksum manifest from a clean extract of 85616ec | paths 4, outside docs 0
+
+== base..head outside docs/
+189	0	apps/composer/experimental/portability/recovery-ux.test.ts
+13	0	apps/composer/experimental/portability/words.ts
+36	2	apps/composer/experimental/shell/projects-home.tsx
+4	0	apps/composer/scripts/check-default-artifact.mjs
+296	0	e2e/composer-recovery-ux.spec.ts
+2	2	playwright.composer-experimental.config.ts
+
+== unchanged between base and head (blob ids equal)
+same   f957bd8f apps/composer/experimental/portability/restore.ts
+same   5b941d5f apps/composer/experimental/portability/locks.ts
+same   c76e832b apps/composer/experimental/shell/restore-rows.tsx
+same   af58e2b6 apps/composer/experimental/shell/focus-later.ts
+same   9beb1a9c apps/composer/experimental/portability/report.ts
+same   d61f9361 apps/composer/experimental/portability/save-copy.ts
+same   588ece20 apps/composer/experimental/workspace/runtime.ts
+same   dd3fae89 apps/composer/experimental/workspace/storage.ts
+same   a11a5ca2 apps/composer/app/project-registry.ts
+same   ef60fb0a apps/composer/app/projects.ts
+same   d9a22c16 pnpm-lock.yaml
+same   3f79967d package.json
+same   2be758a2 apps/composer/package.json
+same   9c7d3c82 e2e/a6-3b.ts
+same   126bc6f5 e2e/a2ui-version.ts
+same   6ca9c0bd e2e/composer-a6-3b-corrections.spec.ts
+same   5aa2ee07 e2e/composer-a6-3b-recovery.spec.ts
+same   208ccbba e2e/composer-a6-3b-a11y.spec.ts
+same   cbb3eb0e wrangler.jsonc
+same   c35e01f4 wrangler.composer-experimental.jsonc
+same tree b1fe09b2 apps/composer/app/
+same tree ca1f7a68 packages/
+same tree 92bb660c .github/
+same tree ae1692ff apps/authority/
+same tree 03c00035 apps/agent/
+same tree 5999defa apps/web/
+same tree 5efe7da4 apps/composer-runner/
+same tree dda4c04e apps/composer/experimental/workspace/
+same tree e8968743 apps/composer/lib/
+
+== tests and helpers: every path under e2e/ and every *.test.* / *.spec.* changed base..head
+A	apps/composer/experimental/portability/recovery-ux.test.ts
+A	e2e/composer-recovery-ux.spec.ts
+M	playwright.composer-experimental.config.ts
+
+== the experimental configuration: the only change is the new spec's name, twice
+the head's file with the new spec's name taken out == the base's file, byte for byte
+
+== governing records
+A6-DECISIONS.md: +50 -0
+ROADMAP.md: +27 -0
+A6.3b.md: +0 -0
+L-2.md: +282 -3
+A6.3-ARCHITECTURE.md: +0 -0
+A6.3a.md: +0 -0
+A6.2.md: +0 -0
+A6.1.md: +0 -0
+A5.md: +0 -0
+A6-DECISIONS.md: first 615 lines of head equal base: yes
+A6-DECISIONS.md at 4e6d683 vs head: first 646 lines equal: yes
+-- ROADMAP.md, lines removed or changed base..head:
+-- ROADMAP.md, lines removed or changed 4e6d683..head:
+-- L-2.md, lines removed or changed base..head:
+-**Implemented; independently reviewed (TARGETED REVISIONS REQUIRED, `04505a9`); F-1 and F-2 corrected in tests and
+-documentation under the owner's authorization (section 20); a draft pull request, stopped at the targeted independent
+-acceptance checkpoint. Not accepted, merged, deployed or activated. Experimental only; not activated.** The authorization is
+
+== docs paths modified or deleted (not added) base..head
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/L-2.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	docs/repositioning/d1-publication/functional/l-2-evidence/README.md
+M	docs/repositioning/d1-publication/functional/l-2-evidence/SHA256SUMS
+
+== docs paths modified or deleted 4e6d683..head (this increment's own commits)
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+
+== preserved reviews: tree ids at head
+a6-3b-review d98d288806e4386b752c02790e823c48f253f30a (base: d98d288806e4386b752c02790e823c48f253f30a)
+a6-3b-corrections-review 494254614f9a2a411519ade2f5d20319bf62c7c6 (base: 494254614f9a2a411519ade2f5d20319bf62c7c6)
+l-2-review e72570564c29ce839e5f1d53272160dbdd4a0ff4 (base: e72570564c29ce839e5f1d53272160dbdd4a0ff4)
+l-2-corrections-review 3d8e21dd8e391e9cd1b8e358e8ea247e513999ba (base: absent)
+RECOVERY-UX.md at 626a9ea: 174 lines; sections 1 to 8 at head equal 626a9ea's: see below
+  sections 1 to 8 DIFFER:
+152a153
+> 
+  header (before section 1), 626a9ea against head:
+3c3
+< **In progress: authorized, reconciled and planned (sections 1 to 8, written before any code).** The authorization is
+---
+> **Draft, at the independent acceptance checkpoint: authorized, reconciled and planned before any code (sections 1 to 8), then built, tested and recorded (sections 9 to 19).** The authorization is

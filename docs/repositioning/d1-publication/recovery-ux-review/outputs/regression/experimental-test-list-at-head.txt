@@ -1,0 +1,8 @@
+The experimental configuration's test list at the head 95494f3 (npx playwright test --list, through the wrapper; nothing is run):
+Total: 1122 tests in 63 files
+tests in composer-recovery-ux.spec.ts: 28, by project:
+     14    [composer-experimental-a2ui-1.0]
+     14    [composer-experimental]
+by test:
+      2    C1 astryx;      2    C1 shadcn;      2    C2 astryx;      2    C2 shadcn;      2    F1 astryx;      2    F1 shadcn;      2    F2 astryx;      2    F2 shadcn;      2    F3 astryx;      2    F3 shadcn;      2    F4 astryx;      2    F4 shadcn;      2    R1 astryx;      2    R1 shadcn;
+all other tests: 1122 - 28 = 1094

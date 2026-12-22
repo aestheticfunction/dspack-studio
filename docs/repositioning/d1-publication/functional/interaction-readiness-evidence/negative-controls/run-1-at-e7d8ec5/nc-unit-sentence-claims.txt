@@ -1,0 +1,72 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ experimental/portability/interaction-readiness.test.ts (16 tests | 2 failed) 719ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F1 focus moved to another element while the action ran, before the move was asked for: left there 1ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F2 focus lost on the body while the action ran (the pressed button was disabled): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F3 focus lost with an element that left the page: moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F4 focus still on one of `from` (the confirmation's button, the row's button): moved 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F5 a key pressed during the action, before the move is asked for, does not by itself stop it (RL1a-D3); one in its frames still does 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F6 focus moved elsewhere in the frames after the move was asked for: left there, with `from` as without 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F7 without `from`, unchanged: focus where it was when the move was asked for is moved, wherever that is 0ms
+   ✓ F (RL1a-AC5, RL1a-D2): a recovery move measured from where the action began > F8 a newer move still wins with `from` 0ms
+   × S1 (RL1-D1): what a check for unfinished restores that stopped says > what happened, that what is shown may be out of date, and what to do 7ms
+     → expected { …(2) } to deeply equal { …(2) }
+   × S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know 1ms
+     → expected 'Composer couldn’t check for unfinishe…' not to match /\b(removed|restored|finished|was add…/i
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 224ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 121ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 107ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 113ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 71ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text 71ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/portability/interaction-readiness.test.ts > S1 (RL1-D1): what a check for unfinished restores that stopped says > what happened, that what is shown may be out of date, and what to do
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "next": "Reload the page to check again.",[22m
+[32m-   "text": "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. What is shown below may be out of date.",[39m
+[31m+   "text": "Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. Nothing was removed.",[39m
+[2m  }[22m
+
+ ❯ experimental/portability/interaction-readiness.test.ts:192:23
+    190|   const stopped = () => (RESTORE as unknown as { checkStopped?: { text…
+    191|   it("what happened, that what is shown may be out of date, and what t…
+    192|     expect(stopped()).toEqual({
+       |                       ^
+    193|       text: "Composer couldn’t check for unfinished restores, because …
+    194|       next: "Reload the page to check again.",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  experimental/portability/interaction-readiness.test.ts > S1 (RL1-D1): what a check for unfinished restores that stopped says > claims nothing about what was or was not removed, finished or restored, which it cannot know
+AssertionError: expected 'Composer couldn’t check for unfinishe…' not to match /\b(removed|restored|finished|was add…/i
+
+[32m- Expected:[39m 
+/\b(removed|restored|finished|was added|nothing)\b/i
+
+[31m+ Received:[39m 
+"Composer couldn’t check for unfinished restores, because of a problem it didn’t expect. Nothing was removed. Reload the page to check again."
+
+ ❯ experimental/portability/interaction-readiness.test.ts:201:41
+    199|     expect(s).toBeDefined();
+    200|     // Whole words: "unfinished restores" names what is checked, not a…
+    201|     expect(`${s?.text} ${s?.next}`).not.toMatch(/\b(removed|restored|f…
+       |                                         ^
+    202|     expect(s?.text).toContain("didn’t expect");
+    203|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  01:13:02
+   Duration  1.94s (transform 666ms, setup 0ms, collect 998ms, tests 719ms, environment 0ms, prepare 52ms)
+

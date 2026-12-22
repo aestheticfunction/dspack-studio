@@ -1,0 +1,8 @@
+checked (UTC): 2026-12-20T20:39:44Z
+preserve commit e843901023cb8652109bdd85231a8cf7a50ab02e, parent 697aa664cd1762df12b2ef3d895adcc45e20c90e (the merge)
+paths it changes outside recovery-ux-review/: 0; total 105
+recovery-ux-review tree at the preserve commit: b08de4ef646326b210c7aabebc0d087037529768; at 66092bda1dab50b1fd30621001c51bf04cdd50cb: b08de4ef646326b210c7aabebc0d087037529768
+tracked files: 105
+clean extracts byte-identical: yes
+checksums from a clean extract of the preserve commit: 104/104; unlisted: 0
+present on main (697aa664cd1762df12b2ef3d895adcc45e20c90e): 0 entries

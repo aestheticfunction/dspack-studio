@@ -1,0 +1,14 @@
+== probe-at-head: 05:56:36 UTC
+   exit 1;  10 failed; 12 skipped; 52 passed (11.4m);
+== probe-pairs-at-head: 06:08:02 UTC
+   exit 0;  33 skipped; 4 passed (24.1m);
+== probe-at-base: 06:32:11 UTC
+   exit 0;  12 skipped; 62 passed (20.2m);
+== probe-pairs-at-base: 06:52:26 UTC
+   exit 0;  2 passed (12.1m);
+done 07:04:35 UTC
+== probe-as-published-at-head: 07:23:12 UTC
+   exit 1;  4 failed; 12 skipped; 58 passed (11.2m);
+== probe-as-published-at-base: 07:34:26 UTC
+   exit 0;  12 skipped; 62 passed (20.1m);
+done 07:54:32 UTC

@@ -1,0 +1,11 @@
+checked (UTC): 2026-12-20T21:28:14Z
+origin/main: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+merge: 697aa664cd1762df12b2ef3d895adcc45e20c90e, parents 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 95494f33f6deb5092ef6f37291c183e8db8c815f, tree 2fed69f33921d2b96d9039a8b5da5d997dfa7812
+accepted head: 95494f33f6deb5092ef6f37291c183e8db8c815f, tree 2fed69f33921d2b96d9039a8b5da5d997dfa7812
+review: 66092bda1dab50b1fd30621001c51bf04cdd50cb on origin/claude/beautiful-franklin-94w8ou (66092bda1dab50b1fd30621001c51bf04cdd50cb), parent 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+review preserved: e843901023cb8652109bdd85231a8cf7a50ab02e (parent the merge); recovery-ux-review tree b08de4ef646326b210c7aabebc0d087037529768
+closure readings: 19bd31c3 (parent e843901)
+implementation branch origin/claude/determined-hypatia-sehtfo: 19bd31c3880a3f16166a27bf54aa3fd203226889
+main CI: run 50677108627, attempt 1, success; exact-head CI: run 50634464804, attempt 1, success
+production: deployment a24faa66-eb40-4561-86cc-65a1232af676 serving fc49c96c-882b-4292-995d-39f5db2fb482 at 100% since 2026-12-20T20:41:42Z (Workers Build 4c8f3dac); before: deployment 20694888 serving 40cab3b9
+PR #198: closed merged true at 2026-12-20T20:39:19Z merge_commit 697aa664cd1762df12b2ef3d895adcc45e20c90e

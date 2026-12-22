@@ -1,0 +1,8 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -232,4 +232,5 @@
+       } catch {
+         setStatus(null);
++        setRows([]);
+         setFailure(RESTORE.checkStopped);
+         return;

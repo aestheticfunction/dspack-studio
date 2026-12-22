@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 044f0bd9..7f038229 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -133,7 +133,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     }
+     // The bar stands wholly above the control (the panel is scrolled past where it stands): nothing below the control is
+     // under it. A control that ends inside the bar by no more than the overlap's half pixel is not one of these (TR4-D1).
+-    if (!overlaps && edge.bottom <= box.top + 0.5) return;
++    if (!overlaps && barTop < box.bottom) return;
+     if (box.top < top) return;
+     // What is to end above the bar: the guidance below the control; and, if the control overlaps the bar at the foot (the
+     // scroll padding did not clear it: the browser scrolled a text area's caret into view, not its box), the control.

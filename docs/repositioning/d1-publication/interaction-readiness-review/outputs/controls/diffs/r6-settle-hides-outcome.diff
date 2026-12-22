@@ -1,0 +1,9 @@
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -143,5 +143,5 @@
+       setFailure(RESTORE.checkStopped);
+     }
+-    setStatus({ text: sentence, busy: false, quiet: !!found && !!id && found.some((r) => "id" in r && r.id === id) });
++    setStatus({ text: sentence, busy: false, quiet: !found || (!!id && found.some((r) => "id" in r && r.id === id)) });
+   };
+   /**

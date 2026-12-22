@@ -1,0 +1,15 @@
+baseline-sources [P3 ] composer-experimental:  1 failed  2 passed (18.6s) 
+baseline-sources [P3 ] composer-experimental-a2ui-1.0:  1 failed  2 passed (22.1s) 
+nc-i4-second-design [P3 ] composer-experimental:  4 failed 
+nc-i4-second-design [P3 ] composer-experimental-a2ui-1.0:  4 failed 
+nc-i4-no-padding [P1 |P2 |P4 390x844] composer-experimental:  6 failed 
+nc-i4-no-padding [P1 |P2 |P4 390x844] composer-experimental-a2ui-1.0:  6 failed 
+nc-i4-content-box [P4 390x844] composer-experimental:  1 failed 
+nc-i4-content-box [P4 390x844] composer-experimental-a2ui-1.0:  1 failed 
+nc-i4-no-guidance [P1 |P2 ] composer-experimental:  4 failed  1 passed (22.6s) 
+nc-i4-no-guidance [P1 |P2 ] composer-experimental-a2ui-1.0:  4 failed  1 passed (28.5s) 
+nc-i4-no-tab-rule [P3 ] composer-experimental:  4 passed (22.3s) 
+nc-i4-no-tab-rule [P3 ] composer-experimental-a2ui-1.0:  4 passed (26.1s) 
+nc-i4-no-inbar-rule [P3 ] composer-experimental:  4 failed 
+nc-i4-no-inbar-rule [P3 ] composer-experimental-a2ui-1.0:  4 failed 
+head artifact rebuilt

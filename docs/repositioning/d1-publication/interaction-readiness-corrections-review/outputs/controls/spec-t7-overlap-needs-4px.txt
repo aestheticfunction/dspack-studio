@@ -1,0 +1,79 @@
+
+Running 24 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.9s)
+  ✓   2 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.8s)
+  ✓   4 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.9s)
+  ✓   3 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (16.4s)
+  ✘   6 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.7s)
+  ✓   5 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (14.8s)
+  ✓   7 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.4s)
+  ✓   8 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.4s)
+  ✓   9 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.6s)
+  ✓  10 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.9s)
+  ✓  11 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (18.9s)
+  ✓  12 [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (18.9s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.6s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:243:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.5s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.5s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.6s)
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.2s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:280:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.3s)
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (8.0s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (8.2s)
+  ✓  21 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.8s)
+  ✓  22 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.3s)
+  ✓  23 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (19.2s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:518:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (19.3s)
+
+
+  1) [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "from 340 px: edit-summary [651..734]: overlaps the bar at 731..800",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-t7-overlap-needs-4px/composer-interaction-readi-2e2aa-ummary-s-hint-ends-above-it-composer-experimental/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "from 340 px: edit-summary [651..734]: overlaps the bar at 731..800",
+    + ]
+
+      511 |       note({ p: "TR1-P6", size, v: versionOf(info), cases: cases.map((c) => ({ field: c.field, at: c.at, before: c.before, box: c.stop.box, bar: c.stop.bar, tabsBottom: c.stop.tabsBottom, hints: c.stop.hints, points: c.stop.points, scrollTop: c.stop.scrollTop, faults: c.faults })), skipped });
+      512 |       for (const f of FIELDS) expect(cases.filter((c) => c.field === f.to).length, `${size}: at least one position with ${f.to} across the bar's line`).toBeGreaterThan(0);
+    > 513 |       expect(cases.flatMap((c) => c.faults.map((x) => `from ${c.at} px: ${x}`))).toEqual([]);
+          |                                                                                  ^
+      514 |     });
+      515 |   }
+      516 |
+        at /tmp/claude-0/s/035372631021/scratchpad/wt/e2e/composer-interaction-readiness.spec.ts:513:82
+
+    Error Context: ../pw2/results-t7-overlap-needs-4px/composer-interaction-readi-2e2aa-ummary-s-hint-ends-above-it-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-interaction-readiness.spec.ts:439:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+  22 passed (2.3m)

@@ -663,3 +663,97 @@ Sections 1 to 20 stand as written; no accepted decision is rewritten here.
 | Stop | A draft pull request, at the **independent acceptance checkpoint** |
 
 What the reconciliation found and what was done are in [RECOVERY-UX.md](RECOVERY-UX.md).
+
+## 22. Recovery UX accepted and closed
+
+The product owner accepted the independent acceptance review of the pre-Pilot recovery UX correction
+([../recovery-ux-review/REVIEW.md](../recovery-ux-review/REVIEW.md), `66092bd`, ACCEPT, no material finding) and
+authorized:
+- the merge of pull request 198 at its exact accepted head `95494f33f6deb5092ef6f37291c183e8db8c815f`, following the
+  established merge and closure procedure;
+- its verification on `main`, in production and in artifact isolation;
+- the increment's formal closure, stopping before closure, with no rerun, if main CI failed.
+
+The correction merged as `697aa66`, its tree the accepted head's. Main CI passed every job on its first attempt (run
+50677108627). Production serves the merge, with the default artifact unchanged in content and the correction absent.
+The increment is closed ([RECOVERY-UX.md](RECOVERY-UX.md), section 20). Section 21 stands as written: no accepted
+decision is rewritten, and the accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| The correction | Implemented and accepted: an unexpected exception during Finish restoring or Remove what was copied is presented by the F-3 pattern (RU-RD-1 to RD-7, with E-6's refinement and F4). **The required pre-Pilot recovery UX obligation (section 17; the final A6.3b review's R-1) is satisfied** |
+| **RU-RL-1** | Check again, and the sweep after a returned outcome (and at Projects' first showing), are not guarded against a Web Locks rejection: **a required pre-Pilot correction**. The review's measurements are retained: Check again leaves "Checking…" busy with no alert under the same single condition as R-1's cases, needing no timing; after a returned outcome the busy line stays or nothing is said and a row is stale, with focus on the page body, when the fault begins in the short interval before the sweep. Data and recovery rules hold. Not begun; separately authorized |
+| **RU-RL-1a** | After a returned refusal of Finish restoring, the one-frame focus move: **a required pre-Pilot correction**, an accessibility item (A6.3b's R27, N28, P-7). The review's measurements are retained: focus left on the page body after 22 of 1,300 presses of Enter at the head and 5 of 400 at `main`, none of 3,800 clicks; the corrected exception path 0 of 2,600. Not begun; separately authorized |
+| **RO-4** | The V6a R3 intermittent failure (`composer-v6a.spec.ts:611`, A2UI 0.9.1; the review's G-1): recorded as a **distinct, unresolved pre-Pilot reliability observation**, alongside RO-1 to RO-3. Once in 64 runs at the head, none in 63 at `main`'s artifact; passed in both CI runs. Cause not established; not attributed |
+| The reliability checkpoint | **RO-1 to RO-4 are recorded separately from it** and are not among its items. The pre-Pilot A reliability checkpoint stays recorded, not authorized, with its **six** items unchanged |
+| **Optional test hardening** | The surviving mutation-coverage observations, M12 (T-1: a `catch` that runs Finish restoring again) and M10 (T-2: E-6's first focus order), with T-3 to T-5: **retained as optional test hardening**. Not implemented |
+| **Performance excursion** | Overview **1.7270** at `95494f3`, above the 1.40 to 1.70 watch range and below the 2.1 limit, not reported before: **recorded**. `main` 1.6909. Nothing recalibrated |
+| The automatic post-merge review | One unrequested comment on #198: the new focus move can take focus back if the designer moved elsewhere while the action was pending. The mechanism holds in the source; not exercised. **Recorded for the owner beside RU-RL-1a.** Not implemented |
+| Carried | RU-RL-2 to RU-RL-4; L-2's RL-1 to RL-5; L-1 and L-3 to L-8; the mutation-script concern; the one-showing recovery visibility limitation, accepted and not revisited; I4; the typed-input assessment; the catalog assessment; A7; A8's real-device and assistive-technology obligations, R28 and N29 among them, not executed; U-1, U-2 and the optional wording refinements; A6.3b's O-1 to O-7 and L-2's final review's O-1 deferred; the review's I-1 to I-3; the existing performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), with the excursions recorded and nothing recalibrated |
+| Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication; **the next increment**, which requires its own authorization |
+
+## 23. The pre-Pilot interaction-readiness increment authorized: I4, RU-RL-1 and RU-RL-1a
+
+The product owner accepted the formal closure of Recovery UX (section 22) and **authorized a bounded pre-Pilot
+accessibility and interaction-readiness increment** covering **I4**, **RU-RL-1** and **RU-RL-1a**. Sections 1 to 22
+stand as written; no accepted decision is rewritten here.
+
+| | |
+|---|---|
+| Code baseline | Merged `main` at `697aa664cd1762df12b2ef3d895adcc45e20c90e` |
+| Closure-record reference | `91315e9` (Recovery UX's closure), with its outstanding closure records preserved and incorporated |
+| Reconciliation | The three findings reconciled with the source before implementation, **each with its own acceptance criteria** |
+| I4 | Correct the sticky approval bar's obstruction of keyboard focus; verify the affected interactions at 360 and 390 px and across the relevant desktop and mobile layouts |
+| RU-RL-1 | Accurate, actionable exception handling for Check again and for the recovery sweep after returned outcomes, preserving every data, journal, registry confirmation and lock invariant |
+| RU-RL-1a | Correct the intermittent loss of keyboard focus after a refused recovery action; verify the separately reported focus-stealing concern; recovery must not override a designer who has deliberately moved focus elsewhere |
+| Mechanisms | The established accessibility and error-presentation mechanisms reused where applicable |
+| Procedure | Failing-first evidence, positive and negative controls, keyboard-only verification and repeated timing-sensitive tests; the relevant unit, browser, regression, artifact-isolation and exact-head CI checks repeated |
+| Preserved | The mandatory real-device and screen-reader verification under **A8**, not begun |
+| Not authorized | A workspace redesign; a change of recovery architecture; the reliability checkpoint; remediation of historical evidence; catalog expansion; A7; A8. Any merge, deployment or activation. Self-acceptance |
+| Stop | A draft pull request, at the **independent acceptance checkpoint** |
+
+What the reconciliation found and what was done are in [INTERACTION-READINESS.md](INTERACTION-READINESS.md).
+
+## 24. Targeted revisions of the interaction-readiness increment directed
+
+The product owner directed targeted revisions of pull request 199 at `143e516`, on the independent acceptance review
+([../interaction-readiness-review/REVIEW.md](../interaction-readiness-review/REVIEW.md), `fad47fb`: TARGETED
+REVISIONS REQUIRED; one material finding, F-1). Sections 1 to 23 stand as written; no accepted decision is rewritten
+here.
+
+| | Decision |
+|---|---|
+| The review | Preserved unedited, its 144 checksums verified |
+| **TR-1** | Directed: both multi-line fields (`edit-summary`, `state-description-input`) and their guidance kept clear of the sticky bar at the reported portrait and landscape sizes, with failing-first evidence and a negative control |
+| **TR-2** | Directed: the acceptance record and the identified code commentary corrected accurately |
+| RU-RL-1, RU-RL-1a, RL1a-D3 | **The review's conclusions accepted.** Those corrections are not reopened |
+| **IR-RL-5** | The inspector's sticky tabs over a focused control: designated **a mandatory pre-Pilot accessibility correction, separately authorized**. **Not implemented in this pull request** |
+| Preserved | Every other deferred finding (the review's N-1 to N-4, D3-1, T-1 to T-6, P-1, G-1 among them), every reliability observation (RO-1 to RO-4) and the reliability checkpoint's six items, A8's obligations (real-device, other-browser and screen-reader verification, R28 and N29 among them, with the review's three additions), and the performance thresholds (strip 1.35; Overview 2.1 with its 1.40 to 1.70 watch range), nothing recalibrated |
+| Procedure | Regression, artifact isolation, evidence verification and exact-head CI, completed again |
+| Not authorized | A merge, a deployment or an activation; any subsequent increment; IR-RL-5's correction until separately authorized |
+| Stop | Pull request 199 kept in draft, at **targeted independent acceptance** |
+
+What the revision found and did is in [INTERACTION-READINESS.md](INTERACTION-READINESS.md), sections 22 onwards.
+
+## 25. Second targeted revisions of the interaction-readiness increment directed
+
+The product owner accepted the targeted independent review's verdict on pull request 199 at `a520dda`
+([../interaction-readiness-corrections-review/REVIEW.md](../interaction-readiness-corrections-review/REVIEW.md),
+published at `6b04c37`: TARGETED REVISIONS REQUIRED; F-2 the condition, F-3 disclosed, F-4 required) and directed a
+second set of targeted revisions. Sections 1 to 24 stand as written; no accepted decision is rewritten here.
+
+| | Decision |
+|---|---|
+| The reviews | The second review preserved unedited, its 158 checksums verified, together with the original review's preservation (144) |
+| **TR-3** | Directed, **explicitly extended to F-3**, which shares F-2's interaction mechanism: automatic panel scrolling does not interrupt ordinary pointer activation. Failing-first tests for F-2 and for F-3, and meaningful negative controls. Keyboard navigation, guidance visibility, touch behaviour and deliberate user focus changes preserved |
+| **TR-4** | Directed: F-4's subpixel overlap corrected at the reported landscape sizes, with the actual geometry of the field, its guidance and its focus indicator verified |
+| The interaction matrix | Keyboard, mouse and emulated touch exercised together before the implementation is completed. No input modality's correctness traded for another's |
+| **TR-5** | Directed: the acceptance record corrected by addition, the inaccurate explanation of the 1.7 px case included |
+| E-12, RU-RL-1, RU-RL-1a, RL1a-D3, IR-RL-8 | **The review's conclusions accepted.** Not reopened |
+| **IR-RL-5** | Kept as designated (section 24): a mandatory pre-Pilot accessibility correction, separately authorized; not implemented in this pull request |
+| A8 | Every obligation retained, the review's newly identified real-device pointer checks included (its section 11, additions 4 to 6) |
+| Procedure | Regression, artifact isolation, evidence verification, production verification and exact-head CI, completed again |
+| Not authorized | A merge, a deployment or an activation; unrelated accessibility remediation; any subsequent roadmap increment; IR-RL-5's correction until separately authorized |
+| Stop | Pull request 199 kept in draft, at **targeted independent acceptance** |
+
+What the revision found and did is in [INTERACTION-READINESS.md](INTERACTION-READINESS.md), sections 24 onwards.

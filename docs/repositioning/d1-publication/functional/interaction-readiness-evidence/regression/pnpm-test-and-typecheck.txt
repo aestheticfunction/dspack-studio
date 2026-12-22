@@ -1,0 +1,92 @@
+# pnpm test at 150807a9 (every package), then pnpm -r typecheck
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:    ✓ createGovernor compile option (S1a) > a validator that cannot compile fails where it is first used, with the same refusal, eager or lazy  851ms
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/block-bench test:    ✓ the positional auth-form cell that stopped the c154548 smoke > is an arm result through the Option B Worker: logged as an output failure, and the run goes on to the next cell  313ms
+packages/block-bench test:    ✓ add and remove refinements are checked for the operation they ask for (live/operation.ts) > checks only add and remove refinements that passed: a content or structural change, and a failed refinement, carry no check  377ms
+packages/worker-runtime test:    ✓ the build-time preparation's integrity, in the Worker > refuses to start with an altered artifact (a catalog-gate failure added), and never compiles in its place  517ms
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:    ✓ F2-BB1: why the cross-version comparison was wrong (the emitter's own verdicts) > each version's messages pass that version's catalog, and fail the other's instance gate  584ms
+apps/authority test:    ✓ the directory only routes: a delayed, failed or inconsistent locator delays, never grants > a credential whose locator has not been written cannot be used until it is; its revocation needs no locator at all  1417ms
+apps/authority test:    ✓ B3: one row's failure is that row's > rows that keep failing never hold the batch: a row that has waited longer is taken first  397ms
+apps/authority test:    ✓ B3: one row's failure is that row's > the batch stays five: the sixth due row waits for the next run, which is armed at once  315ms
+packages/block-bench test:    ✓ dry run > with faults, provider failures are re-run on request and the log stays one record per cell  1179ms
+packages/block-bench test:    ✓ a run directory stays whole across resumes > re-running a failed fresh cell re-runs the refinements skipped for want of it, and keeps what the failed attempt spent  1726ms
+packages/block-bench test:  Test Files  20 passed (20)
+packages/block-bench test:       Tests  305 passed (305)
+apps/authority test:    ✓ the record itself, and failing closed > no toolchain epoch, or one naming another build, refuses every project operation and every tenant-level write that raises standing (S1c)  1437ms
+apps/authority test:    ✓ the directory follows the object > a directory write that fails after the object's change delays only the index; the object still decides  1265ms
+apps/authority test:    ✓ a hotel reservation: one operation per server-owned booking intent > a failure with proven no effect permits a fresh, explicitly confirmed attempt of the same operation: a new key, attempt 2  2569ms
+apps/authority test:    ✓ dispatch, reconciliation and recovery > an answer later than the timeout is not evidence of failure: unknown, then reconciled  1605ms
+apps/authority test:    ✓ a person's settlement needs the adapter's evidence > failed, with the fence's proof of no effect: the lock is released and a fresh attempt is accepted  1383ms
+apps/authority test:    ✓ the role index > through the authority: grant, revoke, grant again, with the directory failing in between, ends as the object has it  1461ms
+apps/authority test:    ✓ B3 in the Worker runtime: the project recovers on its own > p5 R4: an invalid execution setting with a row queued fails closed: nothing is sent and the runtime stays idle; a corrected setting resumes  5612ms
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails-then-retries  486ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails  620ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails-then-retries  760ms
+apps/composer test:    ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails  824ms
+apps/composer test:    ✓ Convert an estimate to a project, through the governed host > failed, pending and unknown outcomes: failed allows a new confirmation; pending and unknown wait; each reads as such  1114ms
+apps/composer test:    ✓ consequential actions, synthetic outcomes only > a failed outcome: you can try again, on a new screen with a new key  320ms
+apps/composer test:    ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 7. the authority cannot be read while showing: the showing ends, the earlier surface is not left as if its standing were known, and retrying recovers  305ms
+apps/composer test:    ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 8. an older showing's failure delivered during a newer, successful showing changes nothing  443ms
+apps/composer test:    ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 9. an older showing delivered while a newer one is pending leaves the newer one pending  307ms
+apps/composer test:    ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing  342ms
+apps/composer test:    ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown  349ms
+apps/composer test:    ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 3. a stale showing's failure, delivered while a newer evaluation is pending, does not set that evaluation aside  385ms
+apps/composer test:    ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path  780ms
+apps/composer test:    ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 5. control: the governed host's ordinary expansion refusal is not an authorization refusal; a pending evaluation still applies  445ms
+apps/composer test:    ✓ S1: an action's line goes only when the draft's own declaration attaches > one button given an id and not declared: it is named as undeclared, and the checks line stays, as the check fails  537ms
+apps/composer test:    ✓ the race, failing-first > the old write lost a withdrawal: two tabs each wrote the localStorage record from their own copy  385ms
+apps/composer test:    ✓ restore > a failing check restores nothing; a restoration that cannot be recorded restores nothing  344ms
+apps/composer test:    ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  423ms
+apps/composer test:    ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written  387ms
+apps/composer test:  Test Files  120 passed (120)
+apps/composer test:       Tests  2415 passed (2415)
+EXIT 0
+## typecheck
+packages/a2ui-versions typecheck: Done
+packages/contracts typecheck: Done
+packages/agui-bridge typecheck: Done
+packages/a2ui-ingest typecheck: Done
+packages/composer-core typecheck: Done
+packages/replay typecheck: Done
+packages/astryx-renderers typecheck: Done
+packages/wireframe-renderers typecheck: Done
+packages/shadcn-renderers typecheck: Done
+packages/block-bench typecheck: Done
+apps/authority typecheck: Done
+packages/worker-runtime typecheck: Done
+packages/scenarios typecheck: Done
+packages/shadcn-form-renderers typecheck: Done
+apps/composer-runner typecheck: Done
+apps/agent typecheck: Done
+apps/composer typecheck: Done
+apps/web typecheck: Done
+EXIT 0

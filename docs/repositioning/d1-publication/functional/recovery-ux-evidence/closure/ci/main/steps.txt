@@ -1,0 +1,54 @@
+job test: success (2026-12-20T20:39:27Z to 2026-12-20T21:24:52Z)
+  step 1 Set up job: success
+  step 2 Run actions/checkout@v4: success
+  step 3 Run pnpm/action-setup@v4: success
+  step 4 Run actions/setup-node@v4: success
+  step 5 Frozen-lockfile install: success
+  step 6 Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces: success
+  step 7 Contract copies match the authoritative dspack main (sync check): success
+  step 8 Astryx vocabulary drift check (report-only, local CLI): success
+  step 9 Unit tests: success
+  step 10 Type checks: success
+  step 11 Static export (the deploy artifact): success
+  step 12 Cache Playwright browsers: success
+  step 13 Install Playwright chromium: success
+  step 14 S3 interop (the independent agent against the local authority): success
+  step 15 Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export): success
+  step 16 Composer static export (the agent-mode suite's artifact): success
+  step 17 Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene): success
+  step 18 Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility): success
+  step 19 Composer experimental export (interface blocks; the beta's artifact, never production's): success
+  step 20 Playwright (composer experimental — interface blocks behind the build flag): success
+  step 21 Composer local-only export (the local demonstration's artifact, never deployed): success
+  step 22 Isolation (the local-only artifact carries the connected workspace; the deployable one does not): success
+  step 23 Playwright (the local demonstration — the connected workspace against the local runner): success
+  step 24 Playwright (composer experimental and local-only builds against the real local agent): success
+  step 25 Upload Playwright report on failure: skipped
+  step 47 Post Cache Playwright browsers: success
+  step 48 Post Run actions/setup-node@v4: success
+  step 49 Post Run pnpm/action-setup@v4: success
+  step 50 Post Run actions/checkout@v4: success
+  step 51 Complete job: success
+job production-hosted-ai-off: success (2026-12-20T20:39:29Z to 2026-12-20T20:49:20Z)
+  step 1 Set up job: success
+  step 2 Run actions/checkout@v4: success
+  step 3 Run actions/setup-node@v4: success
+  step 4 Hosted generation stays off while Workers Builds deploys this merge (public API, 10 minutes): success
+  step 7 Post Run actions/setup-node@v4: success
+  step 8 Post Run actions/checkout@v4: success
+  step 9 Complete job: success
+job protocol-p0: success (2026-12-20T20:39:41Z to 2026-12-20T20:43:51Z)
+  step 1 Set up job: success
+  step 2 Run actions/checkout@v4: success
+  step 3 Run pnpm/action-setup@v4: success
+  step 4 Run actions/setup-node@v4: success
+  step 5 Run actions/setup-python@v5: success
+  step 6 Frozen-lockfile install: success
+  step 7 Pinned upstream A2UI and validators (outside the workspace): success
+  step 8 Conformance against the recorded baseline (reports, never fails the build): success
+  step 9 S3 transcripts through the official validators (fails on a failed result or control): success
+  step 15 Post Run actions/setup-python@v5: success
+  step 16 Post Run actions/setup-node@v4: success
+  step 17 Post Run pnpm/action-setup@v4: success
+  step 18 Post Run actions/checkout@v4: success
+  step 19 Complete job: success

@@ -1,0 +1,37 @@
+== during the review: read 2026-12-20T18:23:03Z
+state open | draft true | merged false | head claude/determined-hypatia-sehtfo 95494f33f6deb5092ef6f37291c183e8db8c815f | base main 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 | commits 12 | changed files 182 | +24003 -8 | mergeable_state clean | updated 2026-12-20T14:53:21Z | review comments 0 | comments 1
+branch head on the remote: 95494f33f6deb5092ef6f37291c183e8db8c815f
+main on the remote: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+reviews on the pull request: 0; issue comments: 1
+commits, oldest first:
+   9ba5de8 2026-12-20T08:53:41Z docs(l-2): preserve the final independent review (ACCEPT), unedited, from 90d25b0
+   04d9d3c 2026-12-20T09:51:31Z docs(l-2): preserve main CI failure evidence after the merge; closure not performed
+   4e6d683 2026-12-20T11:05:38Z docs(l-2): formal closure after main CI's authorized rerun; RO-1 to RO-3 recorded
+   626a9ea 2026-12-20T12:01:32Z docs(recovery-ux): authorization, baseline, reconciliation and plan, before any code
+   35e6319 2026-12-20T12:10:02Z test(recovery-ux): R-1 failing first at 4e6d683's code
+   49ae668 2026-12-20T12:19:43Z test(recovery-ux): two own test errors corrected before the correction is committed
+   4e5eeb3 2026-12-20T12:19:46Z fix(recovery-ux): Finish restoring and Remove what was copied say when they stop unexpectedly (R-1)
+   1663f13 2026-12-20T12:45:15Z test(recovery-ux): F4 for the handler's sweep; bounded negative controls
+   c3abdf5 2026-12-20T13:12:07Z docs(recovery-ux): what was built, failing first, passing and controls; isolation evidence
+   86b6846 2026-12-20T13:47:18Z docs(recovery-ux): the complete experimental suite at both A2UI versions; production read at the end
+   85616ec 2026-12-20T13:58:58Z docs(recovery-ux): regression, isolation, departures, limitations and the acceptance matrix; SHA256SUMS
+   95494f3 2026-12-20T13:59:17Z docs(recovery-ux): every checksum manifest from a clean extract of 85616ec
+
+== at the end of the review: read 2026-12-20T19:56:09Z
+state open | draft true | merged false | head claude/determined-hypatia-sehtfo 95494f33f6deb5092ef6f37291c183e8db8c815f | base main 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967 | commits 12 | changed files 182 | +24003 -8 | mergeable_state clean | updated 2026-12-20T14:53:21Z | review comments 0 | comments 1
+branch head on the remote: 95494f33f6deb5092ef6f37291c183e8db8c815f
+main on the remote: 0f6dd7b542152a3f66abd2ddc5f03e9cacd93967
+reviews on the pull request: 0; issue comments: 1
+commits, oldest first:
+   9ba5de8 2026-12-20T08:53:41Z docs(l-2): preserve the final independent review (ACCEPT), unedited, from 90d25b0
+   04d9d3c 2026-12-20T09:51:31Z docs(l-2): preserve main CI failure evidence after the merge; closure not performed
+   4e6d683 2026-12-20T11:05:38Z docs(l-2): formal closure after main CI's authorized rerun; RO-1 to RO-3 recorded
+   626a9ea 2026-12-20T12:01:32Z docs(recovery-ux): authorization, baseline, reconciliation and plan, before any code
+   35e6319 2026-12-20T12:10:02Z test(recovery-ux): R-1 failing first at 4e6d683's code
+   49ae668 2026-12-20T12:19:43Z test(recovery-ux): two own test errors corrected before the correction is committed
+   4e5eeb3 2026-12-20T12:19:46Z fix(recovery-ux): Finish restoring and Remove what was copied say when they stop unexpectedly (R-1)
+   1663f13 2026-12-20T12:45:15Z test(recovery-ux): F4 for the handler's sweep; bounded negative controls
+   c3abdf5 2026-12-20T13:12:07Z docs(recovery-ux): what was built, failing first, passing and controls; isolation evidence
+   86b6846 2026-12-20T13:47:18Z docs(recovery-ux): the complete experimental suite at both A2UI versions; production read at the end
+   85616ec 2026-12-20T13:58:58Z docs(recovery-ux): regression, isolation, departures, limitations and the acceptance matrix; SHA256SUMS
+   95494f3 2026-12-20T13:59:17Z docs(recovery-ux): every checksum manifest from a clean extract of 85616ec
