@@ -83,7 +83,8 @@ import { TemplateTools, type TemplateToolsHandle } from "./template-tools";
 import { ActionFlow, StatesEditor } from "./state-editor";
 import { Icon } from "./icons";
 import { checksClauseOf, standingOf as standingFor, versionStatus, type DraftFacts, type VersionFacts } from "./version-status";
-import { MoreTools, VersionMenu, type VersionAction } from "./version-menu";
+import { usePlacedClear, type Box } from "./confirm-place";
+import { MoreTools, VersionMenu, pressedBox, type VersionAction } from "./version-menu";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
 import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, optionalNote, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
@@ -438,6 +439,8 @@ export function LibraryWorkspace({
   // Approval lifecycle on an approved version (decision 34): an open confirmation, and an operation in progress.
   const [lifecycle, setLifecycle] = useState<"withdraw" | "restore" | null>(null);
   const [lifecycleBusy, setLifecycleBusy] = useState(false);
+  // IS-RL-6: the box of the control elsewhere (the version menu, the canvas) whose press opened the confirmation.
+  const [lifecyclePressed, setLifecyclePressed] = useState<Box | null>(null);
   // D1.1b: one connection per page, in the local-only artifact; null (and nothing asked) in every other build.
   const connection = useMemo(() => (isSample ? createConnection() : null), []);
   const cstate = useConnectionState(connection);
@@ -1565,10 +1568,11 @@ export function LibraryWorkspace({
 
   /**
    * Open the withdrawal or restoration confirmation from the version menu, whatever element is selected (J4): in the
-   * Sample's Publish panel, or in a project's Approval section (V3.4).
+   * Sample's Publish panel, or in a project's Approval section (V3.4). `pressed` is where a pointer pressed to open it.
    */
-  const openLifecycle = (which: "withdraw" | "restore") => {
+  const openLifecycle = (which: "withdraw" | "restore", pressed: Box | null = null) => {
     setLifecycle(which);
+    setLifecyclePressed(pressed);
     setTab(publishTab ? "publish" : "checks");
     showInspector();
     setTimeout(() => document.querySelector<HTMLElement>(which === "withdraw" ? '[data-testid="withdraw-confirm"] button:last-child' : '[data-testid="restore-confirm"] button:last-child')?.focus(), 0);
@@ -2522,8 +2526,8 @@ export function LibraryWorkspace({
             ...(connectedOn || (!isSample && (approvalsUnread || finalOnly(definition)))
               ? []
               : isWithdrawn(definition)
-                ? [{ id: "version-restore", label: `Restore approval of v${definition.version}…`, run: () => openLifecycle("restore") }]
-                : [{ id: "version-withdraw", label: `Withdraw approval of v${definition.version}…`, run: () => openLifecycle("withdraw") }]),
+                ? [{ id: "version-restore", label: `Restore approval of v${definition.version}…`, run: (pressed: Box | null) => openLifecycle("restore", pressed) }]
+                : [{ id: "version-withdraw", label: `Withdraw approval of v${definition.version}…`, run: (pressed: Box | null) => openLifecycle("withdraw", pressed) }]),
           ];
   /** The version menu's rows, newest first, each with its standing ("Approved in the sample", "Draft"): W1 notes 3 and 4. */
   const versionRows = entry ? [...entry.versions].reverse().map((v) => ({ version: v.version, standing: shortStanding(v) })) : [];
@@ -2768,8 +2772,9 @@ export function LibraryWorkspace({
             editExample={definition.status === "draft" && governed && scenario ? () => editExample(scenario.id) : undefined}
             previewing={previewing && preview}
             restoredElsewhere={ready.restoredElsewhere.has(key) ? () => void restoreNow() : undefined}
-            openRestore={() => {
+            openRestore={(pressed) => {
               setLifecycle("restore");
+              setLifecyclePressed(pressed);
               setTab(publishTab ? "publish" : "checks");
               showInspector();
             }}
@@ -2970,7 +2975,11 @@ export function LibraryWorkspace({
                   withdrawn={isWithdrawn(definition)}
                   origin={originOf(definition)}
                   open={lifecycle}
-                  setOpen={setLifecycle}
+                  setOpen={(o) => {
+                    setLifecycle(o);
+                    setLifecyclePressed(null);
+                  }}
+                  pressed={lifecyclePressed}
                   busy={lifecycleBusy}
                   withdraw={withdrawNow}
                   restore={restoreNow}
@@ -4111,7 +4120,7 @@ function CanvasBody({
   /** D1.3a: the design system the context is bound to; its registry and canvas scope draw the instance. */
   reference: "astryx" | "shadcn";
   /** For a version whose approval is withdrawn: open its restore confirmation in the inspector. */
-  openRestore?: () => void;
+  openRestore?: (pressed: Box | null) => void;
   /** For a version another tab restored: run this tab's own checks to use it here. */
   restoredElsewhere?: () => void;
   /** Canvas selection (advanced authoring): the selected element's components, the picked one, and Select mode. */
@@ -4198,7 +4207,7 @@ function CanvasBody({
         </button>
       </div>
     ) : openRestore ? (
-      <button className="cl-tool" onClick={openRestore} data-testid="refusal-restore">
+      <button className="cl-tool" onClick={(e) => openRestore(pressedBox(e))} data-testid="refusal-restore">
         Restore approval…
       </button>
     ) : null;
@@ -4439,7 +4448,9 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
  * Withdraw or restore an approved version's approval on this device (decision 34), with the consequences written
  * out before anything happens. Withdrawal changes authorization only; the definition stays exactly as it is.
  */
-function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, withdraw, restore }: { version: number; withdrawn: boolean; origin: "packaged" | "device"; open: "withdraw" | "restore" | null; setOpen: (o: "withdraw" | "restore" | null) => void; busy: boolean; withdraw: () => void; restore: () => void }) {
+function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, pressed, busy, withdraw, restore }: { version: number; withdrawn: boolean; origin: "packaged" | "device"; open: "withdraw" | "restore" | null; setOpen: (o: "withdraw" | "restore" | null) => void; pressed: Box | null; busy: boolean; withdraw: () => void; restore: () => void }) {
+  const row = useRef<HTMLDivElement>(null);
+  usePlacedClear(row, open ? pressed : null);
   if (open === "withdraw" && !withdrawn) {
     return (
       <div className="cl-bar cl-bar--confirm" role="group" aria-labelledby="cl-withdraw-title" data-testid="withdraw-confirm">
@@ -4453,7 +4464,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
           <li>{origin === "packaged" ? "It was approved in the sample: it is withdrawn on this device only, by a local record." : "It was approved on this device; the withdrawal is recorded here."}</li>
           <li>Restoring it later needs your decision and checks that pass at that time.</li>
         </ul>
-        <div className="cl-withdraw__confirm">
+        <div className="cl-withdraw__confirm" ref={row}>
           <button className="cl-tool cl-tool--danger" onClick={withdraw} disabled={busy} data-testid="withdraw-confirm-button">
             Withdraw approval of v{version}
           </button>
@@ -4474,7 +4485,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
           <li>Its checks run again now; it is restored only if every example behaves as expected.</li>
           <li>v{version} itself does not change. It is not published.</li>
         </ul>
-        <div className="cl-bar__actions">
+        <div className="cl-withdraw__confirm" ref={row}>
           <button className="cl-tool cl-tool--primary" onClick={restore} disabled={busy} data-testid="restore-confirm-button">
             {busy ? "Checking…" : `Run checks and restore v${version}`}
           </button>
@@ -4487,7 +4498,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, busy, wi
   }
   return withdrawn ? (
     <div data-testid="approval-withdrawn">
-      <button className="cl-tool" onClick={() => setOpen("restore")} data-testid="restore">
+      <button className="cl-tool cl-withdraw" onClick={() => setOpen("restore")} data-testid="restore">
         Restore approval…
       </button>
     </div>
@@ -5356,12 +5367,17 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
 .cl-states__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5em, auto); gap: 8px; align-items: start; }
 .cl-states__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
 .cl-states__confirm .cl-tool--danger { justify-self: start; }
-/* The same for Withdraw approval…, which its confirmation replaces (IS-RL-1; INSPECTOR-SAFETY.md IW-D1): it stands at the
-   end of its own row, and the last column, "Keep it approved"'s, is wider than it (146 px at 13 px). */
+/* The same for Withdraw approval… and Restore approval…, which their confirmations replace (IS-RL-1, IS-RL-7;
+   INSPECTOR-SAFETY.md IW-D1, IX-D1): each stands at the end of its own row, and the last column, the safe button's, is
+   wider than it (146 and 134 px at 13 px). Opened from elsewhere, the two buttons may change over (confirm-place.ts). */
 .cl-withdraw { display: flex; width: fit-content; margin-inline-start: auto; }
 .cl-withdraw__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12em, auto); gap: 8px; align-items: start; font-size: 13px; }
 .cl-withdraw__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
 .cl-withdraw__confirm .cl-tool--danger { justify-self: start; }
+.cl-withdraw__confirm .cl-tool--primary { justify-self: start; }
+.cl-withdraw__confirm[data-swapped] { grid-template-columns: minmax(12em, auto) minmax(0, 1fr); }
+.cl-withdraw__confirm[data-swapped] .cl-tool:first-child { order: 1; justify-self: end; }
+.cl-withdraw__confirm[data-swapped] .cl-tool:last-child { justify-self: start; }
 .cl-parts { border: 1px solid var(--line-soft); border-radius: 6px; padding: 8px; margin: 0 0 10px; display: grid; gap: 6px; min-width: 0; }
 .cl-parts__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .cl-parts__row { display: flex; gap: 6px; align-items: center; min-width: 0; }

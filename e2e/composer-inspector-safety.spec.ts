@@ -1021,7 +1021,11 @@ test.describe("IS-RL-8: a second press where the Playground's withdrawal was pre
       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
       expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
       expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      // Its own box, not the page's: at 320 px the Playground's toolbar is 6 px too wide, as before (INSPECTOR-SAFETY.md IS-RL-9).
+      const fits = () => page.getByTestId("pg-real").evaluate((e) => e.scrollWidth <= e.clientWidth);
+      expect(await fits(), "the control fits its section").toBe(true);
+      await page.locator(PG_WITHDRAW).click();
+      expect(await fits(), "and so does the confirmation").toBe(true);
     });
 
   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
