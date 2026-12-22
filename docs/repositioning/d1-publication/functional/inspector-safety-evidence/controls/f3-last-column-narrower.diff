@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index cd73b9f..534bd98 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -5353,7 +5353,7 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
+    the page scroll the confirmation up or down only, so a second press where Remove… was meets "Keep it" or nothing.
+    Remove… stays at the end of its row, wrapped or not; the last column, "Keep it"'s, is at least as wide as Remove…. */
+ .cl-states__remove { margin-inline-start: auto; }
+-.cl-states__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5em, auto); gap: 8px; align-items: start; }
++.cl-states__confirm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+ .cl-states__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
+ .cl-states__confirm .cl-tool--danger { justify-self: start; }
+ .cl-parts { border: 1px solid var(--line-soft); border-radius: 6px; padding: 8px; margin: 0 0 10px; display: grid; gap: 6px; min-width: 0; }

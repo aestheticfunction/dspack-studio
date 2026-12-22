@@ -1,0 +1,293 @@
+
+Running 14 tests using 1 worker
+
+  ✘   1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (17.4s)
+  ✘   2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.9s)
+  ✘   3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (7.5s)
+  ✘   4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (7.6s)
+  ✘   5 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:361:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs (6.8s)
+  ✘   6 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:396:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs (9.3s)
+  ✓   7 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 390x844 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.6s)
+  ✓   8 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 1440x900 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.3s)
+  ✓   9 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:463:7 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › emulated touch › T4 390x844 touch (RL5-AC5, control): the same, tapped (4.5s)
+  ✓  10 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:470:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 390x844 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (3.4s)
+  ✓  11 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:470:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 844x390 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (3.5s)
+  ✘  12 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 844x390 (RL5-AC8): a text area 300 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (11.5s)
+  ✘  13 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 800x360 (RL5-AC8): a text area 250 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (12.4s)
+  ✘  14 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 600 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (11.6s)
+
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   "state-purpose [164.83..208.83]: under the tabs, which end at 209 (wholly)",
+    +   "state-rename-input [165.33..209.33]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-cancel [164.95..208.95]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-add [164.95..208.95]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-kind [210.95..254.95]: its focus indicator, 4 px, is under the tabs, which end at 209",
+    +   "new-field-required [167.7..185.7]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-required [167.7..185.7]: under the tabs, which end at 209 (wholly)",
+    + ]
+
+      355 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      356 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 357 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      358 |     });
+      359 |
+      360 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:357:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--be59d-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-row-data-collection [71.03..124.22]: under the tabs, which end at 115.2",
+    +   "new-field-example [90.03..134.03]: under the tabs, which end at 115.2",
+    +   "new-field-name [71.53..115.53]: under the tabs, which end at 115.2 (wholly)",
+    +   "edit-name [93.64..137.64]: under the tabs, which end at 115.2",
+    +   "action-leads-submit-data-collection [100.22..118.22]: under the tabs, which end at 115.2",
+    +   "state-duplicate [116.22..160.22]: its focus indicator, 4 px, is under the tabs, which end at 115.2",
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-row-data-collection [71.03..124.22]: under the tabs, which end at 115.2",
+    +   "new-field-example [90.03..134.03]: under the tabs, which end at 115.2",
+    +   "new-field-name [71.53..115.53]: under the tabs, which end at 115.2 (wholly)",
+    +   "edit-name [93.64..137.64]: under the tabs, which end at 115.2",
+    +   "action-leads-submit-data-collection [100.22..118.22]: under the tabs, which end at 115.2",
+    +   "state-duplicate [116.22..160.22]: its focus indicator, 4 px, is under the tabs, which end at 115.2",
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-row-data-collection [71.03..124.22]: under the tabs, which end at 115.2",
+    +   "new-field-example [90.03..134.03]: under the tabs, which end at 115.2",
+    +   "new-field-name [71.53..115.53]: under the tabs, which end at 115.2 (wholly)",
+    +   "edit-name [93.64..137.64]: under the tabs, which end at 115.2",
+    +   "action-leads-submit-data-collection [100.22..118.22]: under the tabs, which end at 115.2",
+    +   "state-duplicate [116.22..160.22]: its focus indicator, 4 px, is under the tabs, which end at 115.2",
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    + ]
+
+      355 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      356 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 357 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      358 |     });
+      359 |
+      360 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:357:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--e003f-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "state-preview [56.52..88.52]: under the tabs, which end at 89 (wholly)",
+    +   "new-field-maxLength [57.14..100.14]: under the tabs, which end at 89",
+    + ]
+
+      355 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      356 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 357 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      358 |     });
+      359 |
+      360 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:357:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--4d136-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "state-title-input [56.52..99.52]: under the tabs, which end at 89",
+    +   "new-field-example [56.64..99.64]: under the tabs, which end at 89",
+    + ]
+
+      355 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      356 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 357 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      358 |     });
+      359 |
+      360 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:357:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--3e5ff-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:361:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "from 708 px: edit-name [204.56..248.56]: under the tabs, which end at 209",
+    +   "from 716 px: edit-name [196.56..240.56]: under the tabs, which end at 209",
+    +   "from 724 px: edit-name [188.56..232.56]: under the tabs, which end at 209",
+    +   "from 732 px: edit-name [180.56..224.56]: under the tabs, which end at 209",
+    +   "from 740 px: edit-name [172.56..216.56]: under the tabs, which end at 209",
+    +   "from 748 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 756 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 764 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 772 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 780 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 788 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    + ]
+
+      390 |       note({ p: "T2", size, v: versionOf(info), across, under });
+      391 |       expect(across, "from some positions the first field is under the tabs before the Tab").toBeGreaterThan(0);
+    > 392 |       expect(under).toEqual([]);
+          |                     ^
+      393 |     });
+      394 |
+      395 |   for (const size of ["1440x900", "1024x768", "390x844", "360x800"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:392:21
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--2267e--field-is-clear-of-the-tabs-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:396:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    + ]
+
+      410 |       // On a desktop the walk leaves the inspector after two stops; on a phone the sheet keeps it.
+      411 |       expect(backward.length).toBeGreaterThan(1);
+    > 412 |       expect(backward.flatMap(faults)).toEqual([]);
+          |                                        ^
+      413 |     });
+      414 |
+      415 |   /** T4: a control with 14 px of it showing below the tabs, pressed 5 px below them (tapped 10 px: nearer, Chromium gives the tap to the tab). */
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:412:40
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--6e6ce-Shift-Tab-is-under-the-tabs-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 844x390 (RL5-AC8): a text area 300 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "Shift+Tab, line 7 of 13, from -150 px: the caret's line [97.02..117.32] is under the tabs, which end at 115.2",
+    +   "Shift+Tab, line 7 of 13, from -60 px: the caret's line [97.02..117.32] is under the tabs, which end at 115.2",
+    +   "Shift+Tab, line 7 of 13, from 0 px: the caret's line [70.02..90.32] is under the tabs, which end at 115.2",
+    + ]
+
+      543 |       note({ p: "T6", size, tall, v: versionOf(info), cases, taller, hidden });
+      544 |       expect(taller, "the text area is taller than the room").toBe(cases);
+    > 545 |       expect(hidden).toEqual([]);
+          |                      ^
+      546 |     });
+      547 | });
+      548 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:545:22
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--3cda9-ear-of-the-tabs-and-the-bar-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 800x360 (RL5-AC8): a text area 250 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Shift+Tab, line 6 of 11, from -60 px: the caret's line [97.02..117.32] is under the tabs, which end at 109.81",
+    +   "Shift+Tab, line 6 of 11, from 0 px: the caret's line [70.02..90.32] is under the tabs, which end at 109.81",
+    + ]
+
+      543 |       note({ p: "T6", size, tall, v: versionOf(info), cases, taller, hidden });
+      544 |       expect(taller, "the text area is taller than the room").toBe(cases);
+    > 545 |       expect(hidden).toEqual([]);
+          |                      ^
+      546 |     });
+      547 | });
+      548 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:545:22
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--75598-ear-of-the-tabs-and-the-bar-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 600 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Shift+Tab, line 15 of 28, from 0 px: the caret's line [194.53..214.83] is under the tabs, which end at 209",
+    +   "Shift+Tab, line 28 of 28, from 300 px: the caret's line [164.43..184.73] is under the tabs, which end at 209",
+    + ]
+
+      543 |       note({ p: "T6", size, tall, v: versionOf(info), cases, taller, hidden });
+      544 |       expect(taller, "the text area is taller than the room").toBe(cases);
+    > 545 |       expect(hidden).toEqual([]);
+          |                      ^
+      546 |     });
+      547 | });
+      548 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:545:22
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r1-no-step-experimental-3540-composer-experimental/composer-inspector-safety--e2398-ear-of-the-tabs-and-the-bar-composer-experimental/error-context.md
+
+  9 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:361:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:396:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 844x390 (RL5-AC8): a text area 300 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 800x360 (RL5-AC8): a text area 250 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 600 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+  5 passed (2.2m)

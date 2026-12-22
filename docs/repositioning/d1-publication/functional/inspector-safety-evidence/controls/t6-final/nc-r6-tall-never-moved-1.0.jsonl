@@ -1,0 +1,3 @@
+{"p":"T6","size":"844x390","tall":300,"v":"1.0","cases":48,"taller":48,"hidden":[]}
+{"p":"T6","size":"800x360","tall":250,"v":"1.0","cases":48,"taller":48,"hidden":[]}
+{"p":"T6","size":"390x844","tall":580,"v":"1.0","cases":48,"taller":48,"hidden":["Shift+Tab, line 1 of 27, from -330 px: the caret's line [205.33..225.63] is under the tabs, which end at 209","Shift+Tab, line 1 of 27, from -240 px: the caret's line [205.33..225.63] is under the tabs, which end at 209"]}

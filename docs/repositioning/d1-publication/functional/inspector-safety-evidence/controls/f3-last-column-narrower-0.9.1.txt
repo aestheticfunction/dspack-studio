@@ -1,0 +1,113 @@
+
+Running 10 tests using 1 worker
+
+  ✘   1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:147:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (15.6s)
+  ✓   2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:147:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 360x640 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (15.5s)
+  ✘   3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:147:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1440x900 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (19.4s)
+  ✘   4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:191:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 320x568 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (11.1s)
+  ✓   5 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:191:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 360x640 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (17.8s)
+  ✘   6 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:199:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 320x568 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (9.6s)
+  ✓   7 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:199:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 360x640 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (15.6s)
+  ✓   8 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:214:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 390x844 (F5-AC3 to AC5, control): aimed at, the confirmation removes at once; "Keep it", Escape and Remove… again cancel (5.0s)
+  ✓   9 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:257:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 390x844 mouse (F5-AC3, control): the removing button removes with no wait (3.6s)
+  ✓  10 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:257:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 390x844 Space (F5-AC3, control): the removing button removes with no wait (3.6s)
+
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:147:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -9.06
+
+      154 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      155 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 156 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      157 |       }
+      158 |     });
+      159 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:156:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-f3-last-column-narrower-experimental-3530-composer-experimental/composer-inspector-safety--642ce-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:147:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1440x900 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -9.06
+
+      154 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      155 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 156 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      157 |       }
+      158 |     });
+      159 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:156:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-f3-last-column-narrower-experimental-3530-composer-experimental/composer-inspector-safety--ea445-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:191:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 320x568 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      186 |       }
+      187 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 188 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      189 |   }
+      190 |   for (const size of SMALL)
+      191 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:188:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:193:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-f3-last-column-narrower-experimental-3530-composer-experimental/composer-inspector-safety--a66f2--same-place-removes-nothing-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:199:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 320x568 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      186 |       }
+      187 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 188 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      189 |   }
+      190 |   for (const size of SMALL)
+      191 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:188:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:201:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-f3-last-column-narrower-experimental-3530-composer-experimental/composer-inspector-safety--01d1a--same-place-removes-nothing-composer-experimental/error-context.md
+
+  4 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:147:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:147:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1440x900 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:191:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 320x568 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:199:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 320x568 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+  6 passed (2.0m)

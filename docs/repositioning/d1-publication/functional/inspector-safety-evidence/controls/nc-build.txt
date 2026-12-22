@@ -1,0 +1,10 @@
+f1-buttons-in-a-row:  ✓ Compiled successfully in 22.0s
+f2-remove-not-at-the-end:  ✓ Compiled successfully in 21.0s
+f3-last-column-narrower:  ✓ Compiled successfully in 23.0s
+r1-no-step:  ✓ Compiled successfully in 22.0s
+r2-only-with-a-bar:  ✓ Compiled successfully in 24.0s
+r3-pointer-too:  ✓ Compiled successfully in 21.0s
+r4-scroll-padding-instead:  ✓ Compiled successfully in 21.0s
+r5-tall-always-moved:  ✓ Compiled successfully in 21.0s
+r6-tall-never-moved:  ✓ Compiled successfully in 20.0s
+done

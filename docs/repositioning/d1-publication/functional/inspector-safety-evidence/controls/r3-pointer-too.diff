@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 61bad28..02405db 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -210,7 +210,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     watchedGuidance = el ? guidanceOf(panel, el) : [];
+     for (const h of watchedGuidance) sizes.observe(h);
+     revealDue = true;
+-    arrived = keyed;
++    arrived = true;
+     // Chromium has already scrolled the panel to the control when `focusin` is dispatched.
+     lifted = panel.scrollTop < scrolled;
+     soon();

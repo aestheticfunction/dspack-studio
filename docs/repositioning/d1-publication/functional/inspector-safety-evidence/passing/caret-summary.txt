@@ -1,0 +1,15 @@
+head-experimental 800x360 250 181.19 Tab 11/11 caret under the bar or foot 1 of 7
+head-experimental 844x390 300 205.8 Tab 13/13 caret under the bar or foot 1 of 7
+tall-head.jsonl cases 252 faults 2
+tall-head2.jsonl cases 252 faults 0
+main-experimental 1440x900 900 811 Shift+Tab 22/43 caret under the tabs 1 of 7
+main-experimental 390x844 400 566 Shift+Tab 1/18 caret under the tabs 1 of 7
+main-experimental 390x844 400 566 Shift+Tab 18/18 caret under the tabs 1 of 7
+main-experimental 390x844 600 566 Shift+Tab 15/28 caret under the tabs 1 of 7
+main-experimental 390x844 600 566 Shift+Tab 28/28 caret under the tabs 1 of 7
+main-experimental 800x360 250 181.19 Shift+Tab 6/11 caret under the tabs 2 of 7
+main-experimental 844x390 160 205.8 Shift+Tab 1/6 caret under the tabs 1 of 7
+main-experimental 844x390 160 205.8 Shift+Tab 4/6 caret under the tabs 1 of 7
+main-experimental 844x390 160 205.8 Tab 4/6 caret under the tabs 1 of 7
+main-experimental 844x390 300 205.8 Shift+Tab 7/13 caret under the tabs 3 of 7
+tall-main.jsonl cases 252 faults 13

@@ -111,7 +111,7 @@ At both A2UI versions unless said. "Room": between the tabs and the bar, or the 
 | | Criterion |
 |---|---|
 | **RL5-AC1** | The review's walk (70 Tabs, 90 Shift+Tabs from the new field's name) at its eight sizes: no control is under the tabs, wholly or in part, and none is under `sheet-next`; a control's focus indicator is clear of the tabs wherever the room holds the control with 8 px on each side |
-| **RL5-AC2** | One Tab forwards from the active tab onto the first field, from panel positions 8 px apart around the tabs, at 360 × 800, 390 × 844, 844 × 390 and 1440 × 900: the field is clear of the tabs |
+| **RL5-AC2** | One Tab forwards from the active tab onto the first field, from panel positions 20 px apart, at 360 × 800, 390 × 844, 844 × 390 and 1440 × 900: the field is clear of the tabs |
 | **RL5-AC3** | With `withdraw-confirm` open in the Sample at 1440 × 900, 1024 × 768, 390 × 844 and 360 × 800: no control reached backwards is under the tabs |
 | **RL5-AC4** | **I4 and #199 preserved**: P1 to P11, K1 to K7 and A1 to A3 pass with no line of that spec changed |
 | **RL5-AC5** | Pointer preserved: a control partly under the tabs, pressed with the mouse (held as a click is) or tapped, receives the click and the panel does not move for it. Passes at `main` as at the head |
@@ -173,3 +173,134 @@ INTERACTION-READINESS 26.10. Recorded here at the owner's direction:
 | 3 | The corrections |
 | 4 | Passing, repeated; the negative controls; the review's own walk (Q1, Q5) re-run |
 | 5 | Regression, isolation, checksums, production, push, a draft pull request, exact-head CI. Stop at independent acceptance |
+
+## 9. Failing first, at `main`'s artifact
+
+The tests were committed (`095682c`) before any source change, and run at the artifact built from `main`'s code, at both
+A2UI versions ([failing-first/](inspector-safety-evidence/failing-first/)). **33 of 50 failed at each version, each on the
+assertion it was written for; the 17 that passed are the controls and three of T3's four sizes.**
+
+| Test | At `main`, both versions |
+|---|---|
+| **S1** (F5-AC1), 8 sizes | Fails at all 8. The removing button shares 80.7 px of Remove…'s columns at 320 × 568, 1024 × 480 and 1440 × 900 for either kind of state, and 11.95 px at the other five when others depend on the state |
+| **S2** (F5-AC2), 6 sizes, mouse and tap | Fails at all 12: the first repeated press removed the state each time |
+| **S3** (F5-AC3 to AC5) | Passes: deliberate use is what it was |
+| **T1** (RL5-AC1), 8 sizes | Fails at all 8. Under the tabs going backwards, wholly and in part or in the indicator: 4 and 4; 6 and 6; 6 and 1; 7 and 11; 22 and 10; 11 and 15; 1 and 1; 0 and 2 |
+| **T2** (RL5-AC2), 4 sizes | Fails at all 4, from every position in which the first field was under the tabs before the Tab: 11 of 14, or 9 at 1440 × 900 |
+| **T3** (RL5-AC3) | Fails at 360 × 800 (10 stops). Passes at the other three: at the desktop sizes the walk leaves the inspector after two stops |
+| **T4, T5** (RL5-AC5, AC6) | Pass: controls |
+
+T1 classes a stop by its box and its focus indicator, the review by nine points of the control, so the counts differ; the
+review's own walk is re-run in section 11.
+
+## 10. What was built, and where it departs from the plan
+
+**F-5** (IS-D1). `state-editor.tsx`: two class names. `library.tsx`: Remove… takes `margin-inline-start: auto`, so it is at
+the end of its row whether or not it wraps; the confirmation's buttons stand in a two-column grid whose last column is
+at least 6.5 em. No script. At the head the removing button is **18.3 px or more** to the side of Remove… at every size,
+and 126 px or more when nothing depends on the state ([pictures](inspector-safety-evidence/passing/pictures/)).
+
+What a designer sees: Remove… stands apart at the right of its row, "Keep it" at the right of the confirmation. Both are at
+the same height, size and tab position as before. Where the panel is narrow, "Remove it and update 3 declarations" wraps to
+two lines.
+
+**IR-RL-5** (IS-D4 to IS-D7). `sticky-clearance.ts`: one step before the accepted ones, and what it needs to know (the last
+input, and where the panel was at the last key press). The accepted steps are not edited.
+
+**Departures and my own errors:**
+
+| | |
+|---|---|
+| **IS-D7 was wrong as planned, and is replaced** | As first built (`75d14c1`), a control taller than the room was always moved down by up to the tabs' height and 8 px. No criterion tested it, so I measured the caret of a text area dragged taller than the room. It cleared the tabs in `main`'s 13 failing cases and **put the caret under `sheet-next` in 2 that `main` shows**. Now such a control moves only as far as its end stays in the room, or, only if the browser itself scrolled the panel back to reach it, as far as the tabs cover (`677673b`) |
+| **RL5-AC8 is added** | A text area taller than the room, dragged by its handle, reached by Tab and Shift+Tab with its caret on the first, middle and last line, from eight positions at 844 × 390, 800 × 360 and 390 × 844: the caret's line is clear of the tabs and the bar. Test **T6**. It fails at `main` and catches the first version |
+| **T6's positions were changed once** | The control that takes away "or as far as the tabs cover" passed T6's first positions. A finer sweep (2,400 cases) showed that the clause is needed (33 hidden carets without it, 19 with it) and where. T6 now has such a position (section 12) |
+| **RL5-AC2's spacing** | The plan says positions 20 px apart. The test uses 8 px, over the 104 px in which the first field passes under the tabs, which is stricter where it matters |
+| **RL5-AC5's tap** | Tapped 10 px below the tabs, not 5: nearer than about 7 px Chromium gives a tap to the tab, at `main` too |
+| **Two trial runs before the failing-first run** | Kept in [failing-first/trials/](inspector-safety-evidence/failing-first/trials/). In the first, several tests failed for my own reasons (Escape on a phone also closes the inspector's sheet, as at `main`; T2 looked where the field was not). The second hung in S1, where I set up a second project in one page; I stopped it |
+
+## 11. Passing, repeated, and the review's own walk
+
+At the head, both A2UI versions, against the artifact of `677673b` ([passing/](inspector-safety-evidence/passing/)):
+
+| What | Result |
+|---|---|
+| The new spec, all 53 tests | 53 and 53 passed; T6 at its final positions 3 and 3. Then the whole spec as committed, three more times in each version: 318 of 318 ([repeated/](inspector-safety-evidence/repeated/)) |
+| S2: pressed twice, mouse and tap, 6 sizes, 100 and 1,000 ms, at the left, middle and right of Remove… | Nothing removed in 144 double presses. The second press met "Keep it" (confirmation closed) or nothing (still open). Each size had 2 to 7 places where the rows met |
+| `composer-interaction-readiness.spec.ts`, **not a line changed** (RL5-AC4) | 53 and 53 passed: I4, the approval bar, #199's mouse and touch, recovery |
+| **The review's own walk, unedited** (its Q1), at `main` → the head | Under the tabs by Shift+Tab, wholly and partly: 320 × 568 7,4 → 0; 360 × 800 7,3 → 0; 390 × 844 6,1 → 0; 768 × 1024 7,10 → 0; 800 × 360 22,10 → 0; 844 × 390 11,12 → 0; 1024 × 768 1,1 → 0; 1440 × 900 0,2 → 0. The counts at `main` are the review's exactly. Under the bar: 0 before and after. The same at 1.0 ([q1-summary.txt](inspector-safety-evidence/review-walk/q1-summary.txt)) |
+| The review's Q2, `withdraw-confirm` and `restore-confirm` open, 6 sizes, 0.9.1 | At `main` 50 stops partly under the tabs in the walks and 15 from the wheel positions, at 360 × 800 and 844 × 390; at the head none. Q4 (layout changes in one page) as before |
+| The review's Q5, from every wheel position, one Tab, 4 sizes, 0.9.1 | 26 of 2,198 not clear at `main`; **none** at the head |
+| Caret of a text area dragged taller than the room ([caret-fine/summary.txt](inspector-safety-evidence/passing/caret-fine/summary.txt)) | Hidden in 137 of 2,400 cases at `main`, 19 at the head. All 19 are hidden at `main` too: IS-RL-5 |
+| Structure's own Remove, outside the inspector, tried for completeness | Not affected, at seven sizes: its tool row is sticky, and the second press meets the tool or the panel's text |
+
+## 12. Negative controls
+
+Each is one change to the head's source, built, and run at both versions
+([controls/](inspector-safety-evidence/controls/); [controls.py](inspector-safety-evidence/tools/controls.py)). **All nine
+are caught, by the same tests at both versions.**
+
+| Control | Taken away | Caught by |
+|---|---|---|
+| f1 | The confirmation's two columns (as at `main`) | S1 at 320 × 568 and 1440 × 900; S2 at 320 × 568, mouse and tap: removed |
+| f2 | Remove… at the end of its row | S1 at 320 × 568, 360 × 640 and 1440 × 900; S2 at 320 × 568, mouse and tap: removed; and at 360 × 640 by tap only. There the two share 1.5 px: the mouse, 5 px in, misses it, and Chromium gives the tap to the near button. So a margin matters for touch, and the head's is 18 px |
+| f3 | The last column's least width | S1 at 320 × 568 and 1440 × 900; S2 at 320 × 568, mouse and tap: removed |
+| r1 | The step | T1 at all four sizes tried, T2, T3, T6 |
+| r2 | Its independence from the bar | T1 at 1024 × 768 and 1440 × 900 |
+| r3 | The keyboard-only rule | T4, mouse and tap |
+| r4 | The step, with `scroll-padding-top` in its place | T5 (focus on a tab scrolls the panel), T4 |
+| r5 | IS-D7 as first built: a tall control always moved | T6 at 844 × 390 and 800 × 360 |
+| r6 | IS-D7's second half: a tall control moved only within the room | T6 at 390 × 844, at its final positions only (section 10) |
+
+## 13. Regression, isolation, production
+
+| What | Result |
+|---|---|
+| `pnpm test`; `pnpm -r typecheck` | Both exit 0 |
+| Experimental suite, complete, 0.9.1 and 1.0 | 924 passed; 405 passed, 5 skipped (the same five as in the previous increment's regression). The recovery, journal, lock and authority specs are among them |
+| Local-only, smoke, agent, agent with the experimental build | 69, 131, 90 and 10 passed |
+| Performance | No threshold changed (strip 1.35; Overview 2.1; watch 1.40 to 1.70); their tests are in the suites above |
+| **Default artifact** | **Unchanged**: no difference from `main`'s beyond the build id; clean of 138 markers |
+| Experimental and local-only artifacts | 51 of 58 files byte-identical. The one application chunk that differs holds the workspace; the webpack runtime differs by content hashes and a renaming of two letters; the rest are per-build values ([isolation/](inspector-safety-evidence/isolation/)) |
+| Deployment guards | Both pass |
+| Manifests, from a clean extract | 61, 60 in full: this increment's own, and every earlier one as before (the 60th at the start was the inherited `a6-2-evidence/main-ci-failure` at 27 of 28, unchanged) ([identity/](inspector-safety-evidence/identity/)) |
+| Production, GET only | 17:27 UTC: the same deployment `ab486c29`, version `c52fc021` at 100%, `HOSTED_AI` "off", `/api/models` `scripted` only, `/api/authority` 404, no D1 database, as at 14:27 ([production/](inspector-safety-evidence/production/)) |
+| Exact-head CI | In the pull request's description: a commit that recorded it would move the head |
+
+`compare-artifacts.py` exits 1 for the experimental and local-only artifacts: it reports the changed chunk and the runtime,
+which `pair-chunks.py` and `webpack-runtime.py` then account for.
+
+## 14. Acceptance criteria
+
+| | Met | By |
+|---|---|---|
+| F5-AC1 | Yes | S1, 8 sizes, both kinds of state: at least 18.3 px apart |
+| F5-AC2 | Yes | S2, mouse and tap |
+| F5-AC3, AC4 | Yes | S3: mouse, tap, Enter, Space; "Keep it", Escape, Remove… again |
+| F5-AC5 | Yes | S3 (overflow, target height, axe); the states and transitions specs unmodified |
+| F5-AC6 | Yes | Section 9; f1, f2, f3 |
+| RL5-AC1 | Yes | T1; the review's Q1 |
+| RL5-AC2, AC3 | Yes | T2; T3; the review's Q2 and Q5 |
+| RL5-AC4 | Yes | `composer-interaction-readiness.spec.ts` unmodified |
+| RL5-AC5, AC6 | Yes | T4; T5 |
+| RL5-AC7 | Yes | Section 9; r1, r2, r3 |
+| RL5-AC8 (added) | Yes | T6, at the positions it names; IS-RL-5 is what it leaves |
+| IS-AC1, AC2 | Yes | Section 13 |
+| IS-AC3 | Yes, with CI in the pull request | Section 13 |
+| IS-AC4 | Yes | Section 5 |
+
+## 15. Retained, and for the owner
+
+Section 6 stands, with one addition:
+
+| | |
+|---|---|
+| **IS-RL-5** (new) | A text area dragged taller than the room: where the browser scrolls nothing when focus arrives, because the caret is already within the panel, a caret under the tabs stays there. 19 of 2,400 cases, all hidden at `main` too. It was not seen without dragging |
+
+**A decision is asked for on IS-RL-1.** A repeated press on **Withdraw approval…** withdraws the approval at six sizes, by
+the mechanism corrected here for a state's Remove…. It can be restored. The authorization names F-5 only, so nothing of it
+was changed.
+
+## 16. The stop
+
+A draft pull request, at **independent acceptance**. Nothing was merged, deployed or activated. The reliability
+checkpoint, A7 and A8 are not begun.

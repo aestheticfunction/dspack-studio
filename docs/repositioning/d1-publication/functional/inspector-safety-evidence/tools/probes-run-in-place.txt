@@ -1,0 +1,4 @@
+probes/zz-is-look.spec.ts:  2 passed (10.0s) 
+probes/zz-is-tall.spec.ts:  2 passed (24.4s) 
+baseline/probes/zz-is-real.spec.ts:  6 passed (55.3s) 
+baseline/probes/zz-is-baseline.spec.ts:  5 passed (1.4m) 

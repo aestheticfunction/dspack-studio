@@ -1,0 +1,96 @@
+head-experimental 390x844 750 566 Shift+Tab 4/35 caret under the tabs 1 of 25
+head-experimental 844x390 230 205.8 Tab 1/10 caret under the tabs 2 of 25
+head-experimental 844x390 260 205.8 Tab 1/11 caret under the tabs 2 of 25
+head-experimental 844x390 260 205.8 Tab 2/11 caret under the tabs 1 of 25
+head-experimental 844x390 300 205.8 Tab 1/13 caret under the tabs 2 of 25
+head-experimental 844x390 300 205.8 Tab 2/13 caret under the tabs 1 of 25
+head-experimental 844x390 300 205.8 Tab 4/13 caret under the tabs 2 of 25
+head-experimental 844x390 500 205.8 Shift+Tab 1/23 caret under the tabs 1 of 25
+head-experimental 844x390 500 205.8 Shift+Tab 2/23 caret under the tabs 1 of 25
+head-experimental 844x390 500 205.8 Shift+Tab 4/23 caret under the tabs 1 of 25
+head-experimental 844x390 500 205.8 Tab 1/23 caret under the tabs 2 of 25
+head-experimental 844x390 500 205.8 Tab 2/23 caret under the tabs 1 of 25
+head-experimental 844x390 500 205.8 Tab 4/23 caret under the tabs 2 of 25
+fine-head.jsonl cases 2400 faults 19
+main-experimental 390x844 580 566 Shift+Tab 1/27 caret under the tabs 4 of 25
+main-experimental 390x844 580 566 Shift+Tab 14/27 caret under the tabs 2 of 25
+main-experimental 390x844 580 566 Shift+Tab 2/27 caret under the tabs 5 of 25
+main-experimental 390x844 580 566 Shift+Tab 26/27 caret under the tabs 2 of 25
+main-experimental 390x844 580 566 Shift+Tab 27/27 caret under the tabs 2 of 25
+main-experimental 390x844 580 566 Shift+Tab 4/27 caret under the tabs 2 of 25
+main-experimental 390x844 640 566 Shift+Tab 16/30 caret under the tabs 2 of 25
+main-experimental 390x844 640 566 Shift+Tab 29/30 caret under the tabs 2 of 25
+main-experimental 390x844 640 566 Shift+Tab 30/30 caret under the tabs 2 of 25
+main-experimental 390x844 640 566 Shift+Tab 4/30 caret under the tabs 4 of 25
+main-experimental 390x844 750 566 Shift+Tab 18/35 caret under the tabs 2 of 25
+main-experimental 390x844 750 566 Shift+Tab 34/35 caret under the tabs 2 of 25
+main-experimental 390x844 750 566 Shift+Tab 35/35 caret under the tabs 2 of 25
+main-experimental 390x844 750 566 Shift+Tab 4/35 caret under the tabs 1 of 25
+main-experimental 844x390 200 205.8 Shift+Tab 1/8 caret under the tabs 5 of 25
+main-experimental 844x390 200 205.8 Shift+Tab 2/8 caret under the tabs 6 of 25
+main-experimental 844x390 200 205.8 Shift+Tab 4/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Shift+Tab 5/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Shift+Tab 7/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Shift+Tab 8/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Tab 1/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Tab 2/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Tab 4/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Tab 5/8 caret under the tabs 2 of 25
+main-experimental 844x390 200 205.8 Tab 7/8 caret under the tabs 1 of 25
+main-experimental 844x390 230 205.8 Shift+Tab 10/10 caret under the tabs 2 of 25
+main-experimental 844x390 230 205.8 Shift+Tab 2/10 caret under the tabs 5 of 25
+main-experimental 844x390 230 205.8 Shift+Tab 4/10 caret under the tabs 6 of 25
+main-experimental 844x390 230 205.8 Shift+Tab 6/10 caret under the tabs 2 of 25
+main-experimental 844x390 230 205.8 Shift+Tab 9/10 caret under the tabs 2 of 25
+main-experimental 844x390 230 205.8 Tab 1/10 caret under the tabs 2 of 25
+main-experimental 844x390 230 205.8 Tab 2/10 caret under the tabs 2 of 25
+main-experimental 844x390 230 205.8 Tab 4/10 caret under the tabs 2 of 25
+main-experimental 844x390 230 205.8 Tab 6/10 caret under the tabs 1 of 25
+main-experimental 844x390 260 205.8 Shift+Tab 10/11 caret under the tabs 2 of 25
+main-experimental 844x390 260 205.8 Shift+Tab 11/11 caret under the tabs 2 of 25
+main-experimental 844x390 260 205.8 Shift+Tab 4/11 caret under the tabs 5 of 25
+main-experimental 844x390 260 205.8 Shift+Tab 6/11 caret under the tabs 2 of 25
+main-experimental 844x390 260 205.8 Tab 1/11 caret under the tabs 2 of 25
+main-experimental 844x390 260 205.8 Tab 2/11 caret under the tabs 2 of 25
+main-experimental 844x390 260 205.8 Tab 4/11 caret under the tabs 2 of 25
+main-experimental 844x390 260 205.8 Tab 6/11 caret under the tabs 1 of 25
+main-experimental 844x390 300 205.8 Shift+Tab 12/13 caret under the tabs 2 of 25
+main-experimental 844x390 300 205.8 Shift+Tab 13/13 caret under the tabs 2 of 25
+main-experimental 844x390 300 205.8 Shift+Tab 7/13 caret under the tabs 6 of 25
+main-experimental 844x390 300 205.8 Tab 1/13 caret under the tabs 2 of 25
+main-experimental 844x390 300 205.8 Tab 2/13 caret under the tabs 2 of 25
+main-experimental 844x390 300 205.8 Tab 4/13 caret under the tabs 2 of 25
+main-experimental 844x390 300 205.8 Tab 7/13 caret under the tabs 1 of 25
+main-experimental 844x390 500 205.8 Shift+Tab 1/23 caret under the tabs 2 of 25
+main-experimental 844x390 500 205.8 Shift+Tab 2/23 caret under the tabs 2 of 25
+main-experimental 844x390 500 205.8 Shift+Tab 22/23 caret under the tabs 2 of 25
+main-experimental 844x390 500 205.8 Shift+Tab 23/23 caret under the tabs 2 of 25
+main-experimental 844x390 500 205.8 Shift+Tab 4/23 caret under the tabs 2 of 25
+main-experimental 844x390 500 205.8 Tab 1/23 caret under the tabs 2 of 25
+main-experimental 844x390 500 205.8 Tab 2/23 caret under the tabs 2 of 25
+main-experimental 844x390 500 205.8 Tab 4/23 caret under the tabs 2 of 25
+fine-main.jsonl cases 2400 faults 137
+nc-r5-tall-always-moved-experimental 844x390 230 205.8 Tab 10/10 caret under the bar or foot 2 of 25
+nc-r5-tall-always-moved-experimental 844x390 260 205.8 Tab 10/11 caret under the bar or foot 2 of 25
+nc-r5-tall-always-moved-experimental 844x390 260 205.8 Tab 11/11 caret under the bar or foot 3 of 25
+nc-r5-tall-always-moved-experimental 844x390 300 205.8 Tab 12/13 caret under the bar or foot 2 of 25
+nc-r5-tall-always-moved-experimental 844x390 300 205.8 Tab 13/13 caret under the bar or foot 2 of 25
+nc-r5-tall-always-moved-experimental 844x390 500 205.8 Shift+Tab 12/23 caret under the bar or foot 2 of 25
+nc-r5-tall-always-moved-experimental 844x390 500 205.8 Tab 12/23 caret under the bar or foot 2 of 25
+fine-nc-r5-tall-always-moved.jsonl cases 2400 faults 15
+nc-r6-tall-never-moved-experimental 390x844 580 566 Shift+Tab 1/27 caret under the tabs 4 of 25
+nc-r6-tall-never-moved-experimental 390x844 640 566 Shift+Tab 4/30 caret under the tabs 4 of 25
+nc-r6-tall-never-moved-experimental 390x844 750 566 Shift+Tab 4/35 caret under the tabs 1 of 25
+nc-r6-tall-never-moved-experimental 844x390 230 205.8 Tab 1/10 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 260 205.8 Tab 1/11 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 260 205.8 Tab 2/11 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 300 205.8 Tab 1/13 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 300 205.8 Tab 2/13 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 300 205.8 Tab 4/13 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 500 205.8 Shift+Tab 1/23 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 500 205.8 Shift+Tab 2/23 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 500 205.8 Shift+Tab 4/23 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 500 205.8 Tab 1/23 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 500 205.8 Tab 2/23 caret under the tabs 2 of 25
+nc-r6-tall-never-moved-experimental 844x390 500 205.8 Tab 4/23 caret under the tabs 2 of 25
+fine-nc-r6-tall-never-moved.jsonl cases 2400 faults 33

@@ -805,4 +805,6 @@ rewritten here.
 | Not authorized | A merge, a deployment or an activation; unrelated accessibility remediation; the reliability checkpoint; any subsequent roadmap increment |
 | Stop | A draft pull request, at **independent acceptance** |
 
-What the reconciliation found and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md).
+What the reconciliation found and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md). The corrections are built and
+await independent acceptance. One question is for the owner: Withdraw approval… has F-5's hazard too (IS-RL-1) and was
+left as it is.
