@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/version-menu.tsx b/apps/composer/experimental/workspace/version-menu.tsx
+index fa5d532..4ce14e4 100644
+--- a/apps/composer/experimental/workspace/version-menu.tsx
++++ b/apps/composer/experimental/workspace/version-menu.tsx
+@@ -188,7 +188,7 @@ export function VersionMenu({
+               onClick={(e) => {
+                 const pressed = pressedBox(e);
+                 setOpen(false);
+-                a.run(pressed);
++                a.run(null);
+               }}
+               data-testid={a.id}
+             >

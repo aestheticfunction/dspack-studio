@@ -1,0 +1,23 @@
+[experimental, 6a3ac10 -> 55e6d8c]
+main: 58 files, build id f1ldXTE8rTu9LDAxBavlp
+candidate: 58 files, build id f0t4nPwLmi5jgNJ5pgVQl
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: False
+  renamed: _next/static/chunks/14.e9bfd24fa42ee064.js -> _next/static/chunks/14.3ab2e26ef388ed0b.js
+  renamed: _next/static/chunks/176.bc86c9f86c01ea50.js -> _next/static/chunks/176.87d69552e3ea70b0.js
+  renamed: _next/static/chunks/373.d2689ad0680c3fc9.js -> _next/static/chunks/373.e745b3944cc55429.js
+  renamed: _next/static/chunks/822.7274acb55dbc78bc.js -> _next/static/chunks/822.e28c8860d3125e84.js
+  renamed: _next/static/chunks/webpack-bd556ab2490fd5f2.js -> _next/static/chunks/webpack-998b1dcc7d2dd151.js
+  only in main: ['_next/static/chunks/652.<hash>.js']
+  only in candidate: ['_next/static/chunks/725.<hash>.js']
+byte-identical: 49; differing: 8
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/14.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/176.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-bd556ab2490fd5f2.js']; candidate ['_next/static/chunks/webpack-998b1dcc7d2dd151.js']
+differences not explained by these per-build values: 3

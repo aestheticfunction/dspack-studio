@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index 2ba0ff1..54773de 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -4207,7 +4207,7 @@ function CanvasBody({
+         </button>
+       </div>
+     ) : openRestore ? (
+-      <button className="cl-tool" onClick={(e) => openRestore(pressedBox(e))} data-testid="refusal-restore">
++      <button className="cl-tool" onClick={(e) => openRestore(null)} data-testid="refusal-restore">
+         Restore approval…
+       </button>
+     ) : null;

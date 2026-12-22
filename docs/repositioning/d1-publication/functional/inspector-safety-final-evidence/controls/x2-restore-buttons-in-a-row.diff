@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index 2ba0ff1..64032f8 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -4485,7 +4485,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, pressed,
+           <li>Its checks run again now; it is restored only if every example behaves as expected.</li>
+           <li>v{version} itself does not change. It is not published.</li>
+         </ul>
+-        <div className="cl-withdraw__confirm" ref={row}>
++        <div className="cl-bar__actions" ref={row}>
+           <button className="cl-tool cl-tool--primary" onClick={restore} disabled={busy} data-testid="restore-confirm-button">
+             {busy ? "Checking…" : `Run checks and restore v${version}`}
+           </button>

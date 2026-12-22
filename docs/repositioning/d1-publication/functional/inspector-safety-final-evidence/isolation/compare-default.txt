@@ -1,0 +1,10 @@
+[default, 6a3ac10 -> 55e6d8c]
+main: 30 files, build id jkHgPlqtZPh_pen2L6RE5
+candidate: 30 files, build id 5tl8kX8-yxOyopzBet-Ej
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']; candidate ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+differences not explained by these per-build values: 0
