@@ -883,6 +883,26 @@ async function tapped(page: Page, x: number, y: number, radius: number) {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await cdp.detach();
 }
+/** The opener pressed once at each of `ats`, as openedAt, and whether both of the confirmation's buttons then rest wholly in view. */
+async function restingAt(page: Page, o: Opening, ats: number[]): Promise<Array<Place & { inView: boolean }>> {
+  const out: Array<Place & { inView: boolean }> = [];
+  for (const at of ats) {
+    await o.put(at);
+    const pressed = await boxOf(page, o.opener);
+    if (!pressed?.pressable) continue;
+    await page.mouse.click((pressed.left + pressed.right) / 2, (pressed.top + pressed.bottom) / 2);
+    await expect(page.locator(o.acting)).toHaveCount(1);
+    await frames(page, 8);
+    const danger = (await boxOf(page, o.acting))!;
+    const inView = await page.evaluate((q) => [...document.querySelectorAll<HTMLElement>(`${q} button`)].every((e) => {
+      const b = e.getBoundingClientRect();
+      return [b.left + 4, b.right - 4].every((x) => [b.top + 4, b.bottom - 4].every((y) => e.contains(document.elementFromPoint(x, y))));
+    }), o.confirm);
+    out.push({ at, pressed, danger, inView });
+    await cancelled(page, o);
+  }
+  return out;
+}
 /** Of `ats`, the place at which the acting button comes to rest nearest the opener. */
 async function nearest(page: Page, o: Opening, ats: number[]): Promise<Place> {
   const places = await openedAt(page, o, ats);
@@ -1236,28 +1256,30 @@ test.describe("IS-RL-6: a second press where an approval item of the version men
       await twice(page, size, which, from, "mouse", versionOf(info));
     });
   const EDGE = [["320x568", "restore", "Sample"], ["390x844", "restore", "Sample"], ["360x640", "restore", "project"], ["640x360", "restore", "project"], ["640x360", "withdraw", "project"], ["844x390", "withdraw", "Sample"]] as const;
-  for (const [size, from] of [["320x568", "Sample"], ["320x568", "project"], ["360x640", "Sample"], ["360x640", "project"], ["375x548", "Sample"], ["390x664", "project"], ["390x844", "Sample"], ["640x360", "Sample"], ["640x360", "project"], ["844x390", "Sample"], ["844x390", "project"], ["1440x900", "Sample"]] as const)
-    test(`E3 ${size} ${from} (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches`, async ({ page }, info) => {
+  for (const [size, from] of [["280x653", "Sample"], ["320x568", "Sample"], ["320x568", "project"], ["360x640", "Sample"], ["360x640", "project"], ["375x548", "Sample"], ["390x664", "project"], ["390x844", "Sample"], ["640x360", "Sample"], ["640x360", "project"], ["844x390", "Sample"], ["844x390", "project"], ["1440x900", "Sample"]] as const)
+    test(`E3 ${size} ${from} (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view`, async ({ page }, info) => {
       test.setTimeout(120_000);
       await ready(page, size, "withdraw", from);
-      const withdrawal = await openedAt(page, fromMenu(page, "withdraw"), PAGE);
-      const out: Record<string, number[]> = { withdraw: withdrawal.map(clear) };
+      const out: Record<string, Awaited<ReturnType<typeof restingAt>>> = { withdraw: await restingAt(page, fromMenu(page, "withdraw"), PAGE) };
       await showInspector(page);
       await page.locator(WITHDRAW).click();
       await page.locator(WITHDRAWING).click();
       await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
-      out.restore = (await openedAt(page, fromMenu(page, "restore"), PAGE)).map(clear);
+      out.restore = await restingAt(page, fromMenu(page, "restore"), PAGE);
       if (from === "Sample") {
         await closeSheet(page);
-        out.canvas = (await openedAt(page, fromCanvas(page), steps(Math.min(400, await scrolled(page, CANVAS_RESTORE, 0)), 24))).map(clear);
+        out.canvas = await restingAt(page, fromCanvas(page), steps(Math.min(400, await scrolled(page, CANVAS_RESTORE, 0)), 24));
       }
-      note({ p: "E3", size, v: versionOf(info), from, clear: out });
+      note({ p: "E3", size, v: versionOf(info), from, clear: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.map(clear)])), aside: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.map(apart)])), hidden: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.filter((b) => !b.inView).length])) });
       for (const [which, by] of Object.entries(out)) {
         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
-        expect.soft(Math.min(...by), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+        expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+        expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+        // On a phone held sideways, to the side, so that scrolling between the two presses cannot undo it (section 34's limit).
+        if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+        // As it was: on the canvas the two never share a column.
+        if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
       }
-      // As before (TR1-AC5): on a phone held sideways the withdrawal shares no column with the item, so no scrolling joins them.
-      if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...withdrawal.map(apart)), "and in no column of it").toBeGreaterThan(0);
     });
   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
     test.setTimeout(120_000);

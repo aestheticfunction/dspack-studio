@@ -1,19 +1,22 @@
 /**
- * An approval confirmation opened from somewhere else (the version menu, or the canvas) does not put its acting button
- * where the pointer has just pressed, so a second press there never confirms (IS-RL-6; INSPECTOR-SAFETY.md IX-D3 to
- * IX-D5). The inspector's own controls need none of this: they and their confirmations keep to separate columns.
+ * Where an approval confirmation's buttons stand when a control elsewhere opened it (IS-RL-6; INSPECTOR-SAFETY.md IX-D3 to
+ * IX-D5, TR-D1 and TR-D3).
  *
- * Those controls stand in columns that the composition's name, the menu and the page decide, and on a narrow screen the
- * inspector's sheet is drawn over them, so no one layout clears them all. The row of buttons is placed against the box
+ * The version menu's items and Restore approval… on the canvas open a confirmation in the inspector, which on a phone is
+ * drawn over the place just pressed. A second press there must not reach the button that acts. The place moves with the
+ * composition's name and the page, so no one layout clears it: the row of buttons is placed against the box of the control
  * that was pressed, by the first of these that serves:
  *
- * 1. As it is, if the acting button's columns are clear of the box.
- * 2. With its two buttons changed over, if that clears the columns. Nothing that scrolls can then bring them together.
+ * 1. As it is, or with its two buttons changed over, if the acting button's columns are then clear of the box. Nothing that
+ *    scrolls can bring them together.
+ * 2. The same, with the acting button made narrower, so that its words take two or three lines, if they still read well;
+ *    the panel is then scrolled on by whatever of the taller button it does not show.
  * 3. In the order whose columns are at least not shared, if there is one, else as it is: if the acting button is clear of
  *    the box above or below it.
  * 4. Moved up or down within the confirmation, by space added under or over the row: the least that clears it, or, where
  *    the confirmation's own place takes up part of that, the whole height of both and the gaps. The row can then stand at
- *    either end of a span that long, and the box cannot reach both ends.
+ *    either end of a span that long, and the box cannot reach both ends. Only where both buttons stay in view.
+ * 5. Raised, by scrolling the panel. Only where the confirmation then stays below the panel's sticky tabs.
  *
  * Clear means further than one tap, repeated, can reach (F-6; TR-D1). A browser gives a tap that lands on nothing
  * pressable to a control near it, so a tap just outside the box can press it, and the same tap again can press a button
@@ -34,6 +37,8 @@ export interface Box {
 const TAP_REACH = 16;
 /** The space kept between the pressed box and the acting button: more than that, twice. */
 export const GAP = 2 * TAP_REACH + 4;
+/** The narrowest the acting button is made: its words in three lines at most. */
+const NARROWEST = 96;
 /** The frames over which the browser, and sticky-clearance.ts, bring the focused button into view. */
 const SETTLES = 6;
 
@@ -57,26 +62,68 @@ export function spaces(acting: Box, pressed: Box): Array<{ over: number; under: 
   ];
 }
 
+/** What scrolls the confirmation, and as much of it as is seen: below its sticky tabs, within the window. */
+function roomOf(row: HTMLElement) {
+  let panel = row.parentElement;
+  while (panel && !(/(auto|scroll)/.test(getComputedStyle(panel).overflowY) && panel.scrollHeight > panel.clientHeight)) panel = panel.parentElement;
+  const box = panel?.getBoundingClientRect();
+  const tabs = panel?.querySelector(".cl-tabs")?.getBoundingClientRect();
+  return { panel, top: Math.max(0, box?.top ?? 0, tabs?.bottom ?? 0), foot: Math.min(window.innerHeight, box?.bottom ?? window.innerHeight) };
+}
+
 /** Place `row`, whose first button acts, clear of `pressed`. Measured and set at once, before anything is painted. */
 export function placeClear(row: HTMLElement, pressed: Box) {
-  const acting = row.querySelector("button");
+  const buttons = [...row.querySelectorAll("button")];
+  const acting = buttons[0];
   if (!acting) return;
+  const px = (n: number) => (n ? `${Math.ceil(n)}px` : "");
   const at = () => acting.getBoundingClientRect();
-  const set = (swapped: boolean, over = 0, under = 0) => {
+  const set = (swapped: boolean, { over = 0, under = 0, width = 0 } = {}) => {
     row.toggleAttribute("data-swapped", swapped);
-    row.style.paddingTop = over ? `${Math.ceil(over)}px` : "";
-    row.style.paddingBottom = under ? `${Math.ceil(under)}px` : "";
+    row.style.paddingTop = px(over);
+    row.style.paddingBottom = px(under);
+    acting.style.maxWidth = px(width);
   };
+  for (const swapped of [false, true]) {
+    set(swapped);
+    if (beside(at(), pressed)) return;
+  }
+  for (const swapped of [false, true]) {
+    set(swapped);
+    const width = Math.floor(at().width - GAP + aside(at(), pressed));
+    if (width < NARROWEST) continue;
+    set(swapped, { width });
+    if (!beside(at(), pressed) || acting.scrollWidth > acting.clientWidth) continue;
+    const { panel, foot } = roomOf(row);
+    if (panel && at().bottom > foot) panel.scrollTop += Math.ceil(at().bottom - foot);
+    return;
+  }
   set(false);
-  if (beside(at(), pressed)) return;
-  const asIs = aside(at(), pressed);
+  const shared = aside(at(), pressed) < 0;
   set(true);
-  if (beside(at(), pressed)) return;
-  const swapped = asIs < 0 && aside(at(), pressed) >= 0;
-  set(swapped);
+  const order = shared && aside(at(), pressed) >= 0;
+  set(order);
   if (aboveOrBelow(at(), pressed)) return;
-  for (const { over, under } of spaces(at(), pressed)) {
-    set(swapped, over, under);
+  const inView = () => {
+    const { top, foot } = roomOf(row);
+    return buttons.every((b) => b.getBoundingClientRect().top >= top && b.getBoundingClientRect().bottom <= foot);
+  };
+  const tried = spaces(at(), pressed);
+  for (const space of tried) {
+    set(order, space);
+    if (aboveOrBelow(at(), pressed) && inView()) return;
+  }
+  const { panel } = roomOf(row);
+  const was = panel?.scrollTop ?? 0;
+  for (const under of [0, tried[0]!.under]) {
+    set(order, { under });
+    if (panel) panel.scrollTop += Math.ceil(at().bottom - pressed.top + GAP);
+    if (aboveOrBelow(at(), pressed) && inView() && row.parentElement!.getBoundingClientRect().top >= roomOf(row).top) return;
+    if (panel) panel.scrollTop = was;
+  }
+  // Nowhere both clear and in view (no size tried): clear comes first.
+  for (const space of tried) {
+    set(order, space);
     if (aboveOrBelow(at(), pressed)) return;
   }
 }
