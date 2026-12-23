@@ -1,0 +1,343 @@
+
+Running 24 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 320x568 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.7s)
+  ✘   2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 360x640 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (6.4s)
+  ✘   3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 375x548 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.6s)
+  ✘   4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.8s)
+  ✘   6 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x844 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.9s)
+  ✘   5 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (6.7s)
+  ✓   7 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 640x360 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.1s)
+  ✓   8 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.8s)
+  ✓  10 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 880x450 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.7s)
+  ✓   9 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (6.3s)
+  ✓  11 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 1440x900 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.6s)
+  ✓  12 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 640x360 Sample (IX-AC3): the menu's item to withdraw pressed twice with the mouse does not withdraw (20.0s)
+  ✓  13 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 844x390 Sample (IX-AC3): the menu's item to withdraw pressed twice with the mouse does not withdraw (19.2s)
+  ✘  14 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 320x568 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (2.7s)
+  ✘  15 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 390x664 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (2.8s)
+  ✘  16 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 360x640 project (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (18.9s)
+  ✓  17 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 880x450 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore (19.3s)
+  ✓  19 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 640x360 Sample touch (IX-AC3): the menu's item to withdraw tapped twice does not withdraw (18.1s)
+  ✓  18 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1139:3 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored (21.7s)
+  ✘  21 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 320x568 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore (2.7s)
+  ✘  22 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 390x664 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore (2.9s)
+  ✓  20 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 844x390 Sample touch (IX-AC3): the menu's item to withdraw tapped twice does not withdraw (17.1s)
+  ✘  23 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 360x640 project touch (IX-AC3): the menu's item to restore tapped twice does not restore (17.9s)
+  ✓  24 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 880x450 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore (17.4s)
+
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 320x568 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: the restoring button is at least 8 px from where the item was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -22.14
+
+      1118 |       note({ p: "M1", size, v: versionOf(info), from, clear: out });
+      1119 |       expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    > 1120 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                  ^
+      1121 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1122 |     });
+      1123 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1120:114
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--7ce8a-hdrawal-and-the-restoration-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 360x640 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: the restoring button is at least 8 px from where the item was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -6.84
+
+      1118 |       note({ p: "M1", size, v: versionOf(info), from, clear: out });
+      1119 |       expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    > 1120 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                  ^
+      1121 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1122 |     });
+      1123 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1120:114
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--b779e-hdrawal-and-the-restoration-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 375x548 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: the restoring button is at least 8 px from where the item was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -10.62
+
+      1118 |       note({ p: "M1", size, v: versionOf(info), from, clear: out });
+      1119 |       expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    > 1120 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                  ^
+      1121 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1122 |     });
+      1123 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1120:114
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--ff060-hdrawal-and-the-restoration-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: the restoring button is at least 8 px from where the item was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -30.27
+
+      1118 |       note({ p: "M1", size, v: versionOf(info), from, clear: out });
+      1119 |       expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    > 1120 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                  ^
+      1121 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1122 |     });
+      1123 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1120:114
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--f0e4c-hdrawal-and-the-restoration-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: the restoring button is at least 8 px from where the item was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -2.52
+
+      1118 |       note({ p: "M1", size, v: versionOf(info), from, clear: out });
+      1119 |       expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    > 1120 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                  ^
+      1121 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1122 |     });
+      1123 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1120:114
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--06a8e-hdrawal-and-the-restoration-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x844 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+
+    Error: the restoring button is at least 8 px from where the item was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    5.73
+
+      1118 |       note({ p: "M1", size, v: versionOf(info), from, clear: out });
+      1119 |       expect(Math.min(...out.withdraw!), "the withdrawing button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+    > 1120 |       expect(Math.min(...out.restore!), "the restoring button is at least 8 px from where the item was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+           |                                                                                                                  ^
+      1121 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow").toBe(true);
+      1122 |     });
+      1123 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1120:114
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--c43c6-hdrawal-and-the-restoration-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 320x568 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore 
+
+    Error: pressed twice (mouse)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1128 |     const seen = await pressedTwice(page, fromMenu(page, which), 0, how, async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1129 |     note({ p: "M2", size, v, which, from, how, seen });
+    > 1130 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1131 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1132 |   }
+      1133 |   const DOUBLE = [["640x360", "withdraw", "Sample"], ["844x390", "withdraw", "Sample"], ["320x568", "restore", "Sample"], ["390x664", "restore", "Sample"], ["360x640", "restore", "project"], ["880x450", "restore", "Sample"]] as const;
+        at twice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1130:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1137:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--bf1b8--the-mouse-does-not-restore-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 390x664 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore 
+
+    Error: pressed twice (mouse)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1128 |     const seen = await pressedTwice(page, fromMenu(page, which), 0, how, async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1129 |     note({ p: "M2", size, v, which, from, how, seen });
+    > 1130 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1131 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1132 |   }
+      1133 |   const DOUBLE = [["640x360", "withdraw", "Sample"], ["844x390", "withdraw", "Sample"], ["320x568", "restore", "Sample"], ["390x664", "restore", "Sample"], ["360x640", "restore", "project"], ["880x450", "restore", "Sample"]] as const;
+        at twice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1130:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1137:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--41944--the-mouse-does-not-restore-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 360x640 project (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore 
+
+    Error: pressed twice (mouse)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 1,
+    +   },
+    + ]
+
+      1128 |     const seen = await pressedTwice(page, fromMenu(page, which), 0, how, async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1129 |     note({ p: "M2", size, v, which, from, how, seen });
+    > 1130 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1131 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1132 |   }
+      1133 |   const DOUBLE = [["640x360", "withdraw", "Sample"], ["844x390", "withdraw", "Sample"], ["320x568", "restore", "Sample"], ["390x664", "restore", "Sample"], ["360x640", "restore", "project"], ["880x450", "restore", "Sample"]] as const;
+        at twice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1130:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1137:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--80cb2--the-mouse-does-not-restore-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 320x568 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore 
+
+    Error: pressed twice (tap)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1128 |     const seen = await pressedTwice(page, fromMenu(page, which), 0, how, async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1129 |     note({ p: "M2", size, v, which, from, how, seen });
+    > 1130 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1131 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1132 |   }
+      1133 |   const DOUBLE = [["640x360", "withdraw", "Sample"], ["844x390", "withdraw", "Sample"], ["320x568", "restore", "Sample"], ["390x664", "restore", "Sample"], ["360x640", "restore", "project"], ["880x450", "restore", "Sample"]] as const;
+        at twice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1130:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1155:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--2b986-pped-twice-does-not-restore-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 390x664 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore 
+
+    Error: pressed twice (tap)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1128 |     const seen = await pressedTwice(page, fromMenu(page, which), 0, how, async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1129 |     note({ p: "M2", size, v, which, from, how, seen });
+    > 1130 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1131 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1132 |   }
+      1133 |   const DOUBLE = [["640x360", "withdraw", "Sample"], ["844x390", "withdraw", "Sample"], ["320x568", "restore", "Sample"], ["390x664", "restore", "Sample"], ["360x640", "restore", "project"], ["880x450", "restore", "Sample"]] as const;
+        at twice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1130:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1155:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--d18c2-pped-twice-does-not-restore-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 360x640 project touch (IX-AC3): the menu's item to restore tapped twice does not restore 
+
+    Error: pressed twice (tap)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0,
+    +     "y": 1,
+    +   },
+    + ]
+
+      1128 |     const seen = await pressedTwice(page, fromMenu(page, which), 0, how, async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1129 |     note({ p: "M2", size, v, which, from, how, seen });
+    > 1130 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1131 |     expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1132 |   }
+      1133 |   const DOUBLE = [["640x360", "withdraw", "Sample"], ["844x390", "withdraw", "Sample"], ["320x568", "restore", "Sample"], ["390x664", "restore", "Sample"], ["360x640", "restore", "project"], ["880x450", "restore", "Sample"]] as const;
+        at twice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1130:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1155:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-m4-no-space-added-experimental-3814-composer-experimental/composer-inspector-safety--a9584-pped-twice-does-not-restore-composer-experimental/error-context.md
+
+  12 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 320x568 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 360x640 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 375x548 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x844 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 320x568 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 390x664 Sample (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1135:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M2 360x640 project (IX-AC3): the menu's item to restore pressed twice with the mouse does not restore 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 320x568 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 390x664 Sample touch (IX-AC3): the menu's item to restore tapped twice does not restore 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M2 360x640 project touch (IX-AC3): the menu's item to restore tapped twice does not restore 
+  12 passed (2.1m)

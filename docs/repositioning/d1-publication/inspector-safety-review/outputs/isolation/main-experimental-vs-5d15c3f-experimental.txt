@@ -1,0 +1,21 @@
+a: main-experimental (build id plEnF-knRKXfSO9OiOPEI, 58 files)
+b: 5d15c3f-experimental (build id jSeblXt1Qc5YOccg-HAb2, 58 files)
+same name: 54; identical after the build id: 52; differing: 2; only in a: 4; only in b: 4
+  differs: 404.html: 10031 -> 10031 bytes; markers a {} b {}
+  differs: index.html: 7857 -> 7857 bytes; markers a {} b {}
+  only in a: _next/static/chunks/373.012318e9ef90cba8.js: 62479 bytes; markers {}
+  only in a: _next/static/chunks/652.dec414e28c46fcc3.js: 540985 bytes; markers {'cl-withdraw': 2}
+  only in a: _next/static/chunks/822.eb770624b598888f.js: 270280 bytes; markers {}
+  only in a: _next/static/chunks/webpack-a029aaa79b69a37a.js: 5481 bytes; markers {}
+  only in b: _next/static/chunks/373.4d75d15cdf001890.js: 62479 bytes; markers {}
+  only in b: _next/static/chunks/652.f4171e1b4787e5f3.js: 542440 bytes; markers {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw': 2}
+  only in b: _next/static/chunks/822.d13e2c88dfb9752f.js: 270280 bytes; markers {}
+  only in b: _next/static/chunks/webpack-628f9368a12ac694.js: 5481 bytes; markers {}
+  renamed by content: _next/static/chunks/373.012318e9ef90cba8.js -> _next/static/chunks/373.4d75d15cdf001890.js: 62479 -> 62479 bytes; first difference at byte 20267; differing span 9 -> 9 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/652.dec414e28c46fcc3.js -> _next/static/chunks/652.f4171e1b4787e5f3.js: 540985 -> 542440 bytes; first difference at byte 3016; differing span 536461 -> 537916 bytes; markers a {'cl-withdraw': 2} b {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw': 2}
+  renamed by content: _next/static/chunks/822.eb770624b598888f.js -> _next/static/chunks/822.d13e2c88dfb9752f.js: 270280 -> 270280 bytes; first difference at byte 44693; differing span 9 -> 9 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/webpack-a029aaa79b69a37a.js -> _next/static/chunks/webpack-628f9368a12ac694.js: 5481 -> 5481 bytes; first difference at byte 1640; differing span 245 -> 245 bytes; markers a {} b {}
+markers in all of a: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'cl-withdraw': 2, 'pg-halves': 0, 'data-swapped': 0, 'IS-RL': 0, 'confirm-place': 0}
+markers in all of b: {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 0, 'cl-withdraw': 2, 'pg-halves': 0, 'data-swapped': 0, 'IS-RL': 0, 'confirm-place': 0}
+per-build keys replaced in both: 6
+DIFFERENT

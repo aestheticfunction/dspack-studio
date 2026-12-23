@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/confirm-place.ts b/apps/composer/experimental/workspace/confirm-place.ts
+index c4d1b00..cc9ce83 100644
+--- a/apps/composer/experimental/workspace/confirm-place.ts
++++ b/apps/composer/experimental/workspace/confirm-place.ts
+@@ -60,8 +60,6 @@ export function placeClear(row: HTMLElement, pressed: Box) {
+   };
+   set(false);
+   if (beside(at(), pressed)) return;
+-  set(true);
+-  if (beside(at(), pressed)) return;
+   set(false);
+   if (aboveOrBelow(at(), pressed)) return;
+   for (const { over, under } of spaces(at(), pressed)) {

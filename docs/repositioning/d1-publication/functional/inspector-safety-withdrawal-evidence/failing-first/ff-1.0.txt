@@ -1,0 +1,607 @@
+
+Running 28 tests using 2 workers
+
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 360x640 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (6.3s)
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 320x568 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (7.0s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 640x360 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (6.1s)
+  ✘   3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 375x548 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (7.6s)
+  ✘   5 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 844x390 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (5.9s)
+  ✘   6 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1024x480 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (8.0s)
+  ✘   7 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 390x844 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (6.7s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1440x900 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns (6.6s)
+  ✘   9 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 320x568 project (IW-AC1): the same in a project, whose approval is at Checks (9.7s)
+  ✘  10 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 844x390 project (IW-AC1): the same in a project, whose approval is at Checks (7.9s)
+  ✘  12 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 320x568 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing (7.5s)
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1440x900 project (IW-AC1): the same in a project, whose approval is at Checks (10.1s)
+  ✘  13 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 375x548 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing (8.4s)
+  ✘  14 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 640x360 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing (6.9s)
+  ✘  15 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 844x390 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing (7.5s)
+  ✘  16 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 1024x480 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing (9.2s)
+  ✘  17 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 320x568 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing (6.6s)
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 375x548 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing (6.3s)
+  ✘  19 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 640x360 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing (5.8s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 844x390 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing (5.4s)
+  ✓  22 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:717:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W3 844x390 touch (IW-AC3, control): the withdrawing button tapped as soon as it is shown withdraws (2.3s)
+  ✓  23 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:727:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W3 320x568 (IW-AC3 to AC5, control): "Keep it approved" cancels; Shift+Tab and Enter withdraw at once; what is said, targets, overflow and axe (2.9s)
+  ✘  21 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 1024x480 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing (7.0s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:727:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W3 390x844 (IW-AC3 to AC5, control): "Keep it approved" cancels; Shift+Tab and Space withdraw at once; what is said, targets, overflow and axe (3.0s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:760:3 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W3 390x844 mouse (IW-AC3, control): the withdrawing button withdraws with no wait (2.4s)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:769:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W4 390x844 (IW-AC6, control): Restore approval… and its confirmation stand at the panel's left, as they did (2.5s)
+  ✓  25 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:727:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W3 1440x900 (IW-AC3 to AC5, control): "Keep it approved" cancels; Shift+Tab and Enter withdraw at once; what is said, targets, overflow and axe (3.2s)
+  ✓  28 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:769:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W4 1440x900 (IW-AC6, control): Restore approval… and its confirmation stand at the panel's left, as they did (2.3s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 320x568 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--5ec14-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 360x640 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--4bacf-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 375x548 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--c9912-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 640x360 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--4ff7c-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 844x390 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--ba60b-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1024x480 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--594a9-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 390x844 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--73ae4-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1440x900 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:662:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--f7952-ton-is-never-in-its-columns-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 320x568 project (IW-AC1): the same in a project, whose approval is at Checks 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:668:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--fbf0e-whose-approval-is-at-Checks-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 844x390 project (IW-AC1): the same in a project, whose approval is at Checks 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:668:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--6d2be-whose-approval-is-at-Checks-composer-experimental-a2ui-1-0/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1440x900 project (IW-AC1): the same in a project, whose approval is at Checks 
+
+    Error: the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -146
+
+      654 |     note({ p: "W1", size, v, where, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      655 |     expect(places.length, "Withdraw approval… is pressed at several places").toBeGreaterThan(5);
+    > 656 |     expect(Math.min(...places.map(apart)), "the withdrawing button is at least 8 px to the side of where Withdraw approval… was pressed").toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                           ^
+      657 |   };
+      658 |   for (const size of [...SMALL, "390x844", "1440x900"])
+      659 |     test(`W1 ${size} (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns`, async ({ page }, info) => {
+        at everywhere (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:656:139)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:668:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--89ea2-whose-approval-is-at-Checks-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 320x568 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:707:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--aa67c-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 375x548 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:707:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--870ba-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 640x360 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:707:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--7bc9b-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  15) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 844x390 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:707:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--51bad-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  16) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 1024x480 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:707:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--2e6dd-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  17) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 320x568 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:714:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--3120c-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  18) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 375x548 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:714:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--fe199-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  19) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 640x360 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:714:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--0df4b-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  20) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 844x390 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:714:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--0b4a9-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  21) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 1024x480 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": "left",
+    +     "confirmation": "closed",
+    +     "gap": 100,
+    +     "opened": true,
+    +     "withdrawn": true,
+    +   },
+    + ]
+
+      696 |       }
+      697 |     note({ p: "W2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 698 |     expect(seen.filter((s) => s.withdrawn), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual([]);
+          |                                                                                                ^
+      699 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      700 |     expect(["sample", "device"]).toContain(stood);
+      701 |     expect(await standingOf(page), "it stands as it did").toBe(stood);
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:698:96)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:714:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-head-experimental-3731-composer-experimental-a2ui-1.0/composer-inspector-safety--f3020-ame-place-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  21 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 320x568 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 360x640 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 375x548 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 640x360 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 844x390 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1024x480 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 390x844 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:659:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1440x900 (IW-AC1): in the Sample, wherever Withdraw approval… is pressed, the withdrawing button is never in its columns 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 320x568 project (IW-AC1): the same in a project, whose approval is at Checks 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 844x390 project (IW-AC1): the same in a project, whose approval is at Checks 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1440x900 project (IW-AC1): the same in a project, whose approval is at Checks 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 320x568 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 375x548 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 640x360 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 844x390 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:705:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 1024x480 (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 320x568 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 375x548 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 640x360 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 844x390 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:712:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 1024x480 touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing 
+  7 passed (2.4m)

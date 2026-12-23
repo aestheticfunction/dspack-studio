@@ -1,0 +1,7 @@
+== composer-experimental: 27 tests: {'passed': 26, 'failed': 1}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:  11 passed,   0 failed
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   2 passed,   1 failed
+          1 x line 1195: Error: expect(received).toEqual(expected) // deep equality |  | 
+

@@ -1,0 +1,9 @@
+== composer-experimental: 27 tests: {'failed': 5, 'passed': 22}
+  T1    8 tests:   8 passed,   0 failed
+  T2    4 tests:   4 passed,   0 failed
+  T3    4 tests:   4 passed,   0 failed
+  T4    5 tests:   0 passed,   5 failed
+          5 x line 452: Error: new-field-required: the panel is not moved for it | Expected: N | Received: -N
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   3 passed,   0 failed
+

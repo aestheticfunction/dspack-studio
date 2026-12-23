@@ -1,0 +1,139 @@
+run 51218457374  pull_request  claude/friendly-volta-7nuhht  head_sha 8124f74414e6f1785f62c032a2ad893577c98c55  attempt 1  completed/success  2026-12-23T01:27:03Z to 2026-12-23T03:02:09Z
+  job protocol-p0: success  2026-12-23T01:27:26Z to 2026-12-23T01:31:55Z
+  job test: success  2026-12-23T01:27:11Z to 2026-12-23T03:02:08Z
+  job production-hosted-ai-off: skipped  2026-12-23T01:27:04Z to 2026-12-23T01:27:03Z
+  checked out: HEAD is now at 80093c1 Merge 8124f74414e6f1785f62c032a2ad893577c98c55 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/contracts 2 passed (2);packages/agui-bridge 10 passed (10);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.6m);131 passed (2.1m);90 passed (3.1m);5 skipped;1513 passed (1.2h);69 passed (4.7m);10 passed (1.0m);
+  performance: "ratio":{"strip":1.0782543265641822,"overview":1.6906063302392518}
+
+run 51210997457  pull_request  claude/friendly-volta-7nuhht  head_sha ef6173419d9a23cf4a664d9255f993df7ba21033  attempt 1  completed/success  2026-12-23T00:42:52Z to 2026-12-23T02:15:28Z
+  job protocol-p0: success  2026-12-23T00:42:59Z to 2026-12-23T00:47:06Z
+  job test: success  2026-12-23T00:43:00Z to 2026-12-23T02:15:27Z
+  job production-hosted-ai-off: skipped  2026-12-23T00:42:53Z to 2026-12-23T00:42:53Z
+  checked out: HEAD is now at 88356b8 Merge ef6173419d9a23cf4a664d9255f993df7ba21033 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/agui-bridge 10 passed (10);packages/contracts 2 passed (2);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.6m);131 passed (2.0m);90 passed (3.0m);5 skipped;1513 passed (1.1h);69 passed (4.4m);10 passed (59.8s);
+  performance: "ratio":{"strip":1.0828897338357613,"overview":1.5903133191850098}
+
+run 51209050642  pull_request  claude/friendly-volta-7nuhht  head_sha afc040121310a7e62afb566c56d810a8e562b557  attempt 1  completed/failure  2026-12-23T00:31:41Z to 2026-12-23T01:45:10Z
+  job test: failure  2026-12-23T00:32:05Z to 2026-12-23T01:45:09Z
+  job protocol-p0: success  2026-12-23T00:31:49Z to 2026-12-23T00:36:52Z
+  job production-hosted-ai-off: skipped  2026-12-23T00:31:42Z to 2026-12-23T00:31:42Z
+  checked out: HEAD is now at 9d3e795 Merge afc040121310a7e62afb566c56d810a8e562b557 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/agui-bridge 10 passed (10);packages/contracts 2 passed (2);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.3m);131 passed (1.6m);90 passed (2.5m);1 failed;5 skipped;1512 passed (59.6m);
+  failed: 1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1173:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 t
+  performance: "ratio":{"strip":1.0603351955348885,"overview":1.6498123642096638}
+
+run 51200660625  pull_request  claude/friendly-volta-7nuhht  head_sha 41964a8bc371464f5301fc68d5dd3933c81f64fd  attempt 1  completed/failure  2026-12-22T23:44:15Z to 2026-12-23T01:05:28Z
+  job protocol-p0: success  2026-12-22T23:44:23Z to 2026-12-22T23:49:56Z
+  job test: failure  2026-12-22T23:44:22Z to 2026-12-23T01:05:27Z
+  job production-hosted-ai-off: skipped  2026-12-22T23:44:16Z to 2026-12-22T23:44:15Z
+  checked out: HEAD is now at 3acc520 Merge 41964a8bc371464f5301fc68d5dd3933c81f64fd into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/contracts 2 passed (2);packages/agui-bridge 10 passed (10);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.5m);131 passed (1.8m);90 passed (2.7m);1 failed;5 skipped;1512 passed (1.1h);
+  failed: 1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1143:3 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › C1 640x360 (IX-AC4):
+  performance: "ratio":{"strip":1.0198487712719446,"overview":1.5674201091192517}
+
+run 51200610543  pull_request  claude/friendly-volta-7nuhht  head_sha 9d269c5eb13bffb27b873fc8d0aeaa0f3a015237  attempt 1  completed/failure  2026-12-22T23:43:57Z to 2026-12-23T01:06:30Z
+  job test: failure  2026-12-22T23:44:05Z to 2026-12-23T01:06:29Z
+  job protocol-p0: success  2026-12-22T23:44:05Z to 2026-12-22T23:49:04Z
+  job production-hosted-ai-off: skipped  2026-12-22T23:43:58Z to 2026-12-22T23:43:58Z
+  checked out: HEAD is now at b015382 Merge 9d269c5eb13bffb27b873fc8d0aeaa0f3a015237 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/agui-bridge 10 passed (10);packages/contracts 2 passed (2);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.5m);131 passed (1.9m);90 passed (2.9m);1 failed;5 skipped;1512 passed (1.1h);
+  failed: 1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1173:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 t
+  performance: "ratio":{"strip":1.0254716981105718,"overview":1.5570907986636122}
+
+run 51197322360  pull_request  claude/friendly-volta-7nuhht  head_sha a54e8d6f7d4c7f827e4247c5c0247686b317eb1f  attempt 1  completed/failure  2026-12-22T23:25:35Z to 2026-12-23T00:54:11Z
+  job protocol-p0: success  2026-12-22T23:25:54Z to 2026-12-22T23:30:07Z
+  job test: failure  2026-12-22T23:25:43Z to 2026-12-23T00:54:10Z
+  job production-hosted-ai-off: skipped  2026-12-22T23:25:36Z to 2026-12-22T23:25:35Z
+  checked out: HEAD is now at b755ccd Merge a54e8d6f7d4c7f827e4247c5c0247686b317eb1f into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/agui-bridge 10 passed (10);packages/contracts 2 passed (2);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.7m);131 passed (2.1m);90 passed (3.2m);1 failed;5 skipped;1512 passed (1.2h);
+  failed: 1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1169:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, co
+  performance: "ratio":{"strip":1.0346020761212333,"overview":1.5799803729157718}
+
+run 51195812260  pull_request  claude/friendly-volta-7nuhht  head_sha e994782ed1b82315907624fb75263cd907358561  attempt 1  completed/failure  2026-12-22T23:17:28Z to 2026-12-23T00:40:57Z
+  job protocol-p0: success  2026-12-22T23:17:34Z to 2026-12-22T23:21:34Z
+  job test: failure  2026-12-22T23:17:35Z to 2026-12-23T00:40:56Z
+  job production-hosted-ai-off: skipped  2026-12-22T23:17:28Z to 2026-12-22T23:17:28Z
+  checked out: HEAD is now at a24c8a2 Merge e994782ed1b82315907624fb75263cd907358561 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/contracts 2 passed (2);packages/agui-bridge 10 passed (10);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.5m);131 passed (1.9m);90 passed (2.9m);1 failed;5 skipped;1512 passed (1.1h);
+  failed: 1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1169:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, co
+  performance: "ratio":{"strip":1.101102941176211,"overview":1.7336940186345766}
+
+run 51192912256  pull_request  claude/friendly-volta-7nuhht  head_sha 55e6d8c273c47e1e42f665c19b61ea2efc474aab  attempt 1  completed/success  2026-12-22T23:02:00Z to 2026-12-23T00:38:19Z
+  job protocol-p0: success  2026-12-22T23:02:06Z to 2026-12-22T23:05:54Z
+  job test: success  2026-12-22T23:02:08Z to 2026-12-23T00:38:18Z
+  job production-hosted-ai-off: skipped  2026-12-22T23:02:00Z to 2026-12-22T23:02:00Z
+  checked out: HEAD is now at 6716f89 Merge 55e6d8c273c47e1e42f665c19b61ea2efc474aab into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/contracts 2 passed (2);packages/agui-bridge 10 passed (10);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2418 passed (2418);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.7m);131 passed (2.1m);90 passed (3.2m);5 skipped;1513 passed (1.2h);69 passed (4.4m);10 passed (1.0m);
+  performance: "ratio":{"strip":1.0685840707984735,"overview":1.5987404942958476}
+
+run 51191939687  pull_request  claude/friendly-volta-7nuhht  head_sha 3b45afc15d4aa5f699dbe6494fc8b20211b43cbe  attempt 1  completed/failure  2026-12-22T22:56:43Z to 2026-12-23T00:09:08Z
+  job test: failure  2026-12-22T22:56:51Z to 2026-12-23T00:09:08Z
+  job protocol-p0: success  2026-12-22T22:56:50Z to 2026-12-22T23:00:43Z
+  job production-hosted-ai-off: skipped  2026-12-22T22:56:44Z to 2026-12-22T22:56:44Z
+  checked out: HEAD is now at b93f29a Merge 3b45afc15d4aa5f699dbe6494fc8b20211b43cbe into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/contracts 2 passed (2);packages/agui-bridge 10 passed (10);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2415 passed (2415);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.4m);131 passed (1.7m);90 passed (2.6m);100 failed;5 skipped;1413 passed (58.6m);
+  failed: 1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 Sample (IX-AC1): wherever Restore approval… is pressed,
+  failed: 10) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:913:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 844x390 project (IX-AC1): wherever Restore approval… is presse
+  failed: 100) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1149:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch ›
+  failed: 11) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 320x568 (IX-AC1): Restore approval… pressed twice with the mou
+  failed: 12) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 375x548 (IX-AC1): Restore approval… pressed twice with the mou
+  failed: 13) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 640x360 (IX-AC1): Restore approval… pressed twice with the mou
+  failed: 14) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:934:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X2 844x390 (IX-AC1): Restore approval… pressed twice with the mou
+  failed: 15) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:941:7 › IS-RL-7: a second press where Restore approval… was pressed does not restore › emulated touch › X2 320x568 touch (IX-AC1): Restore approval… t
+  (more failures than listed: 100 distinct lines)
+  performance: "ratio":{"strip":1.0596491228053837,"overview":1.6542183247648576}
+
+run 51172879890  pull_request  claude/friendly-volta-7nuhht  head_sha 6a3ac1084ffd6c21f86a2995732aeb3a5a6f0898  attempt 1  completed/success  2026-12-22T21:20:42Z to 2026-12-22T22:43:55Z
+  job protocol-p0: success  2026-12-22T21:20:50Z to 2026-12-22T21:26:01Z
+  job test: success  2026-12-22T21:20:50Z to 2026-12-22T22:43:54Z
+  job production-hosted-ai-off: skipped  2026-12-22T21:20:43Z to 2026-12-22T21:20:42Z
+  checked out: HEAD is now at 5c7f147 Merge 6a3ac1084ffd6c21f86a2995732aeb3a5a6f0898 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/agui-bridge 10 passed (10);packages/contracts 2 passed (2);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2415 passed (2415);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.6m);131 passed (2.1m);90 passed (3.3m);5 skipped;1389 passed (58.8m);69 passed (4.5m);10 passed (1.0m);
+  performance: "ratio":{"strip":0.9614643545249937,"overview":1.6001798965603788}
+
+run 51156185778  pull_request  claude/friendly-volta-7nuhht  head_sha 76f18e86b93baa70c7af31f34b24ba2cfce40605  attempt 1  completed/success  2026-12-22T20:01:26Z to 2026-12-22T21:09:11Z
+  job test: success  2026-12-22T20:01:44Z to 2026-12-22T21:09:10Z
+  job protocol-p0: success  2026-12-22T20:01:32Z to 2026-12-22T20:05:13Z
+  job production-hosted-ai-off: skipped  2026-12-22T20:01:27Z to 2026-12-22T20:01:26Z
+  checked out: HEAD is now at e254479 Merge 76f18e86b93baa70c7af31f34b24ba2cfce40605 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/contracts 2 passed (2);packages/agui-bridge 10 passed (10);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2415 passed (2415);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.3m);131 passed (1.6m);90 passed (2.5m);5 skipped;1389 passed (49.0m);69 passed (3.7m);10 passed (54.1s);
+  performance: "ratio":{"strip":1.0293193717306743,"overview":1.6002904338359814}
+
+run 51156057319  pull_request  claude/friendly-volta-7nuhht  head_sha 1a94b73a617182fb6f06983a03b8886f200f7c8c  attempt 1  completed/success  2026-12-22T20:00:50Z to 2026-12-22T21:07:04Z
+  job test: success  2026-12-22T20:00:57Z to 2026-12-22T21:07:04Z
+  job protocol-p0: success  2026-12-22T20:00:59Z to 2026-12-22T20:06:14Z
+  job production-hosted-ai-off: skipped  2026-12-22T20:00:51Z to 2026-12-22T20:00:50Z
+  checked out: HEAD is now at b49c173 Merge 1a94b73a617182fb6f06983a03b8886f200f7c8c into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/agui-bridge 10 passed (10);packages/contracts 2 passed (2);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2415 passed (2415);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.4m);131 passed (1.6m);90 passed (2.4m);5 skipped;1389 passed (48.2m);69 passed (3.6m);10 passed (53.6s);
+  performance: "ratio":{"strip":1.0887465690820535,"overview":1.7373834779815849}
+
+run 51123193621  pull_request  claude/friendly-volta-7nuhht  head_sha 5d15c3fcce41951bae7d9da4c8a8938e46bdb097  attempt 1  completed/success  2026-12-22T17:28:22Z to 2026-12-22T18:37:40Z
+  job protocol-p0: success  2026-12-22T17:28:29Z to 2026-12-22T17:32:56Z
+  job test: success  2026-12-22T17:28:29Z to 2026-12-22T18:37:39Z
+  job production-hosted-ai-off: skipped  2026-12-22T17:28:23Z to 2026-12-22T17:28:23Z
+  checked out: HEAD is now at cf8f7c2 Merge 5d15c3fcce41951bae7d9da4c8a8938e46bdb097 into a7094c0eb4ffc991405323888fcb8ed7720509d0
+  unit: packages/a2ui-versions 2 passed (2);packages/agui-bridge 10 passed (10);packages/contracts 2 passed (2);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2415 passed (2415);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.4m);131 passed (1.6m);90 passed (2.5m);5 skipped;1329 passed (44.9m);69 passed (3.6m);10 passed (53.4s);
+  performance: "ratio":{"strip":0.9951969260326652,"overview":1.6639303065845892}
+
+run 51058990333  push  main  head_sha a7094c0eb4ffc991405323888fcb8ed7720509d0  attempt 1  completed/success  2026-12-22T12:36:01Z to 2026-12-22T13:32:41Z
+  job production-hosted-ai-off: success  2026-12-22T12:36:09Z to 2026-12-22T12:46:00Z
+  job test: success  2026-12-22T12:36:08Z to 2026-12-22T13:32:41Z
+  job protocol-p0: success  2026-12-22T12:36:08Z to 2026-12-22T12:40:43Z
+  unit: packages/a2ui-versions 2 passed (2);packages/contracts 2 passed (2);packages/agui-bridge 10 passed (10);packages/a2ui-ingest 24 passed (24);packages/composer-core 1104 passed (1104);packages/replay 25 passed (25);packages/wireframe-renderers 11 passed (11);packages/shadcn-renderers 107 passed (107);packages/worker-runtime 19 passed (19);packages/block-bench 305 passed (305);apps/authority 421 passed | 3 skipped (424);packages/scenarios 5 passed (5);packages/shadcn-form-renderers 37 passed (37);apps/composer-runner 35 passed (35);apps/web 6 passed (6);apps/agent 66 passed (66);apps/composer 2415 passed (2415);
+  browser suites, in the workflow's order: 4 skipped;109 passed (1.3m);131 passed (1.6m);90 passed (2.4m);5 skipped;1223 passed (38.4m);69 passed (4.0m);10 passed (53.7s);
+  performance: "ratio":{"strip":1.0678913738018159,"overview":1.618558059839415}
+

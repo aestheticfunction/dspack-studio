@@ -1,0 +1,16 @@
+== merge default (a7094c0eb4ffc991405323888fcb8ed7720509d0) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+== merge experimental ==
+ ✓ Compiled successfully in 25.0s
+== merge local-only ==
+ ✓ Compiled successfully in 20.0s
+== merge check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== merge check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+== main default (697aa664cd1762df12b2ef3d895adcc45e20c90e) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 137 markers
+back at 1173c20f7a580ba22030725323d44b920b63b36c on claude/brave-ramanujan-9dup9k; the merge's default build left in apps/composer/out
+done

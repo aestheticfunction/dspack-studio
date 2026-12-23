@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index 2ba0ff1..0869a4a 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -4498,7 +4498,7 @@ function ApprovalLifecycle({ version, withdrawn, origin, open, setOpen, pressed,
+   }
+   return withdrawn ? (
+     <div data-testid="approval-withdrawn">
+-      <button className="cl-tool cl-withdraw" onClick={() => setOpen("restore")} data-testid="restore">
++      <button className="cl-tool" onClick={() => setOpen("restore")} data-testid="restore">
+         Restore approval…
+       </button>
+     </div>

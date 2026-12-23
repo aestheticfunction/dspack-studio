@@ -1,0 +1,9 @@
+
+Running 4 tests using 2 workers
+
+  ✓  1 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F playground-withdraw 844x390: tapped again at the point nearest the acting button, with a wider contact (56.3s)
+  ✓  2 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F playground-withdraw 320x568: tapped again at the point nearest the acting button, with a wider contact (56.2s)
+  ✓  3 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-restore-sample 320x568: tapped again at the point nearest the acting button, with a wider contact (1.0m)
+  ✓  4 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-restore-sample 844x390: tapped again at the point nearest the acting button, with a wider contact (1.0m)
+
+  4 passed (2.0m)

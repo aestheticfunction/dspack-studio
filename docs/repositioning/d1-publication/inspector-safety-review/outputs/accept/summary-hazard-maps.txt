@@ -1,0 +1,120 @@
+== hazard-map-at-head-0.9.1: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+canvas-restore-sample         25    181             0                   0           11.8        11.8  {'beside, buttons changed over': 115, 'beside': 66}
+menu-restore-project           8     18             6                   3            -91           8  {'above or below': 7, 'above or below, space added': 6, 'beside, buttons changed over': 4, 'beside': 1}
+                           with a hazard: 280x653, 390x664, 360x640
+menu-restore-sample           25     59             9                   5            -91         8.3  {'above or below, space added': 10, 'above or below': 6, 'beside': 25, 'beside, buttons changed over': 18}
+                           with a hazard: 320x568, 360x640, 375x667, 375x548, 390x664
+menu-withdraw-project          8      8             0                   0            -91        12.3  {'above or below': 4, 'beside': 4}
+menu-withdraw-sample          25     88            24                   6            -91        25.8  {'above or below': 36, 'beside': 28, 'beside, buttons changed over': 24}
+                           with a hazard: 344x882, 360x640, 375x667, 390x664, 390x844, 412x915
+playground-withdraw           10    338             0                   0              6           6  {'above or below': 338}
+restore-project                8    273             0                   0           29.8        29.8  {'beside': 273}
+restore-sample                25    747             0                   0           29.8        29.8  {'beside': 747}
+state-remove-alone             6    187             0                   0          126.1       126.1  {'beside': 187}
+state-remove-dependents       25    854             0                   0           18.3        18.3  {'beside': 854}
+withdraw-project               8    272             0                   0             18          18  {'beside': 272}
+withdraw-sample               25    627             0                   0             18          18  {'beside': 627}
+total                        198   3652            39
+   clear above or below only (no free column), by route: size (places of all, least vertical clearance px)
+   menu-restore-project: 280x653 (3 of 3, 61.4); 320x568 (3 of 3, 46.1); 390x664 (1 of 1, 8.5); 360x640 (2 of 2, 8.2); 640x360 (4 of 4, 8)
+   menu-restore-sample: 320x568 (3 of 3, 8.9); 280x653 (4 of 4, 29.2); 360x640 (1 of 1, 8.9); 344x882 (1 of 1, 43.7); 375x667 (1 of 1, 8.8); 375x548 (3 of 3, 8.4); 390x664 (1 of 1, 8.3); 390x844 (1 of 1, 8.7); 412x915 (1 of 1, 76.7)
+   menu-withdraw-project: 280x653 (1 of 1, 243.9); 320x568 (1 of 1, 185.2); 360x640 (1 of 1, 154); 390x664 (1 of 1, 158.3)
+   menu-withdraw-sample: 280x653 (4 of 4, 133.3); 320x568 (4 of 4, 118.7); 344x882 (4 of 4, 152.5); 360x640 (4 of 4, 65.8); 375x548 (4 of 4, 49.2); 375x667 (4 of 4, 70.6); 390x664 (4 of 4, 70.1); 390x844 (4 of 4, 114.5); 412x915 (4 of 4, 185.5)
+   playground-withdraw: 280x653 (53 of 53, -48.5); 320x568 (40 of 40, -44); 390x844 (51 of 51, -44); 540x720 (51 of 51, -44); 568x320 (27 of 27, -44); 640x360 (30 of 30, -44); 844x390 (28 of 28, -44); 1024x768 (3 of 3, -33); 1440x900 (4 of 4, -32); 899x700 (51 of 51, -44)
+   where the acting button was under the pressed box at some moment: frames it was seen at (of 45), the first of them, most points (of 21), ticks of the 250 ms loop, and where it came to rest
+   menu-restore-project: 6 places at 3 sizes (280x653, 360x640, 390x664); frames seen 1 to 1, first at frame 1 to 2; most points 6; ticks 0 to 33 of about 2606; at rest beside by -91 to -77.5 px, above or below by 8.2 to 61.4 px
+   menu-restore-sample: 9 places at 5 sizes (320x568, 360x640, 375x548, 375x667, 390x664); frames seen 1 to 1, first at frame 1 to 2; most points 6; ticks 0 to 93 of about 2333; at rest beside by -91 to -77.5 px, above or below by 8.3 to 8.9 px
+   menu-withdraw-sample: 24 places at 6 sizes (344x882, 360x640, 375x667, 390x664, 390x844, 412x915); frames seen 1 to 1, first at frame 1 to 2; most points 9; ticks 0 to 131 of about 2454; at rest beside by -91 to -42.2 px, above or below by 65.8 to 185.5 px
+
+== hazard-map-at-head-1.0: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+canvas-restore-sample         10     88             0                   0           11.8        11.8  {'beside, buttons changed over': 68, 'beside': 20}
+menu-restore-project          10     27             4                   2            -91           8  {'above or below': 7, 'above or below, space added': 7, 'beside': 9, 'beside, buttons changed over': 4}
+                           with a hazard: 280x653, 390x664
+menu-restore-sample           10     28             1                   1            -91         8.3  {'above or below': 10, 'above or below, space added': 1, 'beside, buttons changed over': 8, 'beside': 9}
+                           with a hazard: 390x664
+menu-withdraw-project         10     15             0                   0            -91        12.3  {'above or below': 4, 'beside': 11}
+menu-withdraw-sample          10     37             4                   1            -91        49.2  {'above or below': 16, 'beside': 9, 'beside, buttons changed over': 12}
+                           with a hazard: 390x664
+playground-withdraw           10    319             0                   0              6           6  {'above or below': 319}
+restore-project               10    333             0                   0           29.8        29.8  {'beside': 333}
+restore-sample                10    305             0                   0           29.8        29.8  {'beside': 305}
+state-remove-alone            10    309             0                   0           86.1        86.1  {'beside': 309}
+state-remove-dependents       10    309             0                   0           18.3        18.3  {'beside': 309}
+withdraw-project              10    332             0                   0             18          18  {'beside': 332}
+withdraw-sample               10    273             0                   0             18          18  {'beside': 273}
+total                        120   2375             9
+   clear above or below only (no free column), by route: size (places of all, least vertical clearance px)
+   menu-restore-project: 280x653 (3 of 3, 61.4); 320x568 (3 of 3, 46.1); 390x664 (1 of 1, 8.5); 375x548 (3 of 3, 8.6); 640x360 (4 of 4, 8)
+   menu-restore-sample: 320x568 (3 of 3, 19.9); 280x653 (4 of 4, 29.2); 390x664 (1 of 1, 8.3); 375x548 (3 of 3, 31.4)
+   menu-withdraw-project: 280x653 (1 of 1, 243.9); 320x568 (1 of 1, 185.2); 375x548 (1 of 1, 137.4); 390x664 (1 of 1, 158.3)
+   menu-withdraw-sample: 280x653 (4 of 4, 133.3); 320x568 (4 of 4, 118.7); 375x548 (4 of 4, 49.2); 390x664 (4 of 4, 70.1)
+   playground-withdraw: 280x653 (53 of 53, -48.5); 320x568 (40 of 40, -44); 375x548 (38 of 38, -44); 390x664 (48 of 48, -44); 568x320 (27 of 27, -44); 844x390 (28 of 28, -44); 640x360 (30 of 30, -44); 1440x900 (4 of 4, -32); 899x700 (51 of 51, -44)
+   where the acting button was under the pressed box at some moment: frames it was seen at (of 45), the first of them, most points (of 21), ticks of the 250 ms loop, and where it came to rest
+   menu-restore-project: 4 places at 2 sizes (280x653, 390x664); frames seen 1 to 1, first at frame 2 to 3; most points 6; ticks 0 to 12 of about 505; at rest beside by -79 to -77.5 px, above or below by 8.5 to 61.4 px
+   menu-restore-sample: 1 places at 1 sizes (390x664); frames seen 1 to 1, first at frame 2 to 2; most points 2; ticks 1 to 1 of about 384; at rest beside by -77.5 to -77.5 px, above or below by 8.3 to 8.3 px
+   menu-withdraw-sample: 4 places at 1 sizes (390x664); frames seen 1 to 1, first at frame 2 to 2; most points 2; ticks 0 to 17 of about 1285; at rest beside by -64.2 to -64.2 px, above or below by 70.1 to 70.1 px
+
+== hazard-map-at-main-0.9.1: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+state-remove-alone             6    187             0                   0          -80.7          42  {'above or below': 128, 'beside': 59}
+state-remove-dependents       25    854            75                  16          -80.7       -43.4  {'above or below': 854}
+                           with a hazard: 320x568, 280x653, 360x640, 375x548, 375x667, 390x664, 480x320, 568x320, 640x360, 667x375, 800x360, 844x390, 880x450, 932x430, 1024x480, 1280x480
+total                         31   1041            75
+   clear above or below only (no free column), by route: size (places of all, least vertical clearance px)
+   state-remove-alone: 320x568 (29 of 29, 42); 1024x480 (35 of 35, 52); 1440x900 (64 of 64, 52)
+   state-remove-dependents: 320x568 (29 of 29, -40.9); 280x653 (35 of 35, -43.4); 360x640 (34 of 34, -16.1); 344x882 (47 of 47, 56.9); 375x548 (27 of 27, -42.1); 375x667 (36 of 36, -7.1); 390x664 (36 of 36, -14.1); 390x844 (47 of 47, 61.9); 412x915 (47 of 47, 52.9); 540x720 (39 of 39, 15.9); 480x320 (12 of 12, -42.9); 568x320 (13 of 13, -42.1); 640x360 (15 of 15, -41.1); 667x375 (16 of 16, -39.9); 800x360 (15 of 15, -43.9); 844x390 (17 of 17, -39.1); 880x450 (21 of 21, -39.1); 932x430 (31 of 31, -28.1); 899x700 (38 of 38, 25.9); 900x700 (51 of 51, 92.9); 1024x480 (35 of 35, -17.1); 1280x480 (35 of 35, -17.1); 1024x768 (57 of 57, 130.9); 1366x768 (57 of 57, 130.9); 1440x900 (64 of 64, 156.1)
+   where the acting button was under the pressed box at some moment: frames it was seen at (of 45), the first of them, most points (of 21), ticks of the 250 ms loop, and where it came to rest
+   state-remove-dependents: 75 places at 16 sizes (280x653, 320x568, 360x640, 375x548, 375x667, 390x664, 480x320, 568x320, 640x360, 667x375, 800x360, 844x390, 880x450, 932x430, 1024x480, 1280x480); frames seen 45 to 48, first at frame 0 to 0; most points 21; ticks 470 to 1160 of about 879; at rest beside by -80.7 to -12 px, above or below by -43.9 to -3.9 px
+
+== hazard-map-at-5d15c3f-0.9.1: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+withdraw-project               8    272            54                   6           -146       -43.6  {'above or below': 272}
+                           with a hazard: 280x653, 320x568, 375x548, 640x360, 844x390, 1024x480
+withdraw-sample               25    627            54                  13           -146       -43.7  {'above or below': 627}
+                           with a hazard: 320x568, 280x653, 375x548, 480x320, 568x320, 640x360, 667x375, 800x360, 844x390, 880x450, 932x430, 1024x480, 1280x480
+total                         33    899           108
+   clear above or below only (no free column), by route: size (places of all, least vertical clearance px)
+   withdraw-project: 280x653 (40 of 40, -40.1); 320x568 (35 of 35, -38.6); 375x548 (34 of 34, -41.4); 640x360 (20 of 20, -43.6); 844x390 (23 of 23, -38.1); 899x700 (37 of 37, 25.5); 1024x480 (36 of 36, -29.4); 1440x900 (47 of 47, 192.6)
+   withdraw-sample: 320x568 (28 of 28, -43.7); 280x653 (32 of 32, -15.7); 344x882 (28 of 28, 222.8); 360x640 (27 of 27, 88.6); 375x548 (25 of 25, -2.6); 375x667 (25 of 25, 131.8); 390x664 (25 of 25, 129.3); 390x844 (25 of 25, 245.4); 412x915 (25 of 25, 245.4); 540x720 (25 of 25, 175.2); 480x320 (18 of 18, -43.2); 568x320 (18 of 18, -43.2); 640x360 (21 of 21, -35.5); 667x375 (22 of 22, -35.5); 800x360 (21 of 21, -39); 844x390 (23 of 23, -38.2); 880x450 (23 of 23, -13.2); 932x430 (29 of 29, -26.4); 899x700 (23 of 23, 136.9); 900x700 (26 of 26, 242.8); 1024x480 (29 of 29, -27.4); 1024x768 (26 of 26, 257.4); 1366x768 (27 of 27, 257.4); 1280x480 (30 of 30, -31.4); 1440x900 (26 of 26, 257.4)
+   where the acting button was under the pressed box at some moment: frames it was seen at (of 45), the first of them, most points (of 21), ticks of the 250 ms loop, and where it came to rest
+   withdraw-project: 54 places at 6 sizes (280x653, 320x568, 375x548, 640x360, 844x390, 1024x480); frames seen 1 to 49, first at frame 0 to 1; most points 21; ticks 0 to 2252 of about 1559; at rest beside by -146 to -146 px, above or below by -43.6 to 79.9 px
+   withdraw-sample: 54 places at 13 sizes (280x653, 320x568, 375x548, 480x320, 568x320, 640x360, 667x375, 800x360, 844x390, 880x450, 932x430, 1024x480, 1280x480); frames seen 46 to 50, first at frame 0 to 0; most points 21; ticks 273 to 3263 of about 1859; at rest beside by -146 to -146 px, above or below by -43.7 to -2.5 px
+
+== hazard-map-at-6a3ac10-0.9.1: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+canvas-restore-sample         25    181            28                   6         -156.2       -42.4  {'above or below': 115, 'beside': 66}
+                           with a hazard: 280x653, 480x320, 568x320, 640x360, 667x375, 800x360
+menu-restore-project           8     18             3                   2         -175.5        -6.8  {'above or below': 17, 'beside': 1}
+                           with a hazard: 360x640, 390x664
+menu-restore-sample           25     59            28                  12         -175.5         -38  {'above or below': 34, 'beside': 25}
+                           with a hazard: 280x653, 320x568, 360x640, 375x667, 375x548, 390x664, 640x360, 667x375, 800x360, 844x390, 880x450, 899x700
+menu-withdraw-project          8      8             0                   0            -91        12.3  {'above or below': 4, 'beside': 4}
+menu-withdraw-sample          25     88            46                  12            -91       -41.4  {'above or below': 60, 'beside': 28}
+                           with a hazard: 344x882, 360x640, 375x667, 390x664, 390x844, 412x915, 640x360, 667x375, 800x360, 844x390, 880x450, 899x700
+playground-withdraw           10    336           336                  10         -235.5         -44  {'above or below': 336}
+                           with a hazard: 280x653, 320x568, 390x844, 540x720, 568x320, 640x360, 844x390, 1024x768, 1440x900, 899x700
+restore-project                8    273            21                   4         -134.2       -43.2  {'above or below': 273}
+                           with a hazard: 280x653, 375x548, 640x360, 844x390
+restore-sample                25    747            63                  11         -134.2       -43.8  {'above or below': 747}
+                           with a hazard: 320x568, 280x653, 360x640, 375x548, 480x320, 568x320, 640x360, 667x375, 800x360, 844x390, 880x450
+total                        134   1710           525
+   clear above or below only (no free column), by route: size (places of all, least vertical clearance px)
+   canvas-restore-sample: 280x653 (12 of 12, -42.4); 320x568 (9 of 9, 11.3); 344x882 (1 of 1, 258); 360x640 (1 of 1, 104); 375x667 (1 of 1, 131); 390x664 (1 of 1, 128); 375x548 (8 of 8, 12); 390x844 (1 of 1, 220.7); 412x915 (1 of 1, 291.7); 540x720 (1 of 1, 187); 480x320 (15 of 15, -38.3); 568x320 (15 of 15, -38.3); 640x360 (13 of 13, -40.6); 667x375 (11 of 11, -21.6); 800x360 (11 of 11, -27.6); 844x390 (9 of 9, 2.4); 880x450 (4 of 4, 69.3); 899x700 (1 of 1, 246.4)
+   menu-restore-project: 280x653 (3 of 3, 61.4); 320x568 (3 of 3, 46.1); 360x640 (2 of 2, -6.8); 390x664 (1 of 1, -2.5); 640x360 (4 of 4, -18.9); 844x390 (3 of 3, -34.5); 899x700 (1 of 1, 102.3)
+   menu-restore-sample: 280x653 (4 of 4, -30.8); 320x568 (3 of 3, -22.1); 344x882 (1 of 1, 43.7); 360x640 (1 of 1, -31.1); 375x667 (1 of 1, -37.2); 375x548 (3 of 3, -10.6); 390x664 (1 of 1, -30.3); 390x844 (1 of 1, 5.7); 412x915 (1 of 1, 76.7); 640x360 (4 of 4, -20.5); 667x375 (4 of 4, -23.5); 800x360 (4 of 4, 40.1); 844x390 (3 of 3, 34.8); 880x450 (2 of 2, -38); 899x700 (1 of 1, -35)
+   menu-withdraw-project: 280x653 (1 of 1, 243.9); 320x568 (1 of 1, 185.2); 360x640 (1 of 1, 154); 390x664 (1 of 1, 158.3)
+   menu-withdraw-sample: 280x653 (4 of 4, 133.3); 320x568 (4 of 4, 118.7); 344x882 (4 of 4, 152.5); 360x640 (4 of 4, 65.8); 375x548 (4 of 4, 49.2); 375x667 (4 of 4, 70.6); 390x664 (4 of 4, 70.1); 390x844 (4 of 4, 114.5); 412x915 (4 of 4, 185.5); 640x360 (4 of 4, -31.6); 667x375 (4 of 4, -28.3); 800x360 (4 of 4, -41.4); 844x390 (4 of 4, -39.3); 880x450 (4 of 4, -37.9); 899x700 (4 of 4, 7.1)
+   playground-withdraw: 280x653 (53 of 53, -44); 320x568 (39 of 39, -44); 390x844 (51 of 51, -44); 540x720 (51 of 51, -44); 568x320 (27 of 27, -44); 640x360 (30 of 30, -44); 844x390 (28 of 28, -44); 1024x768 (3 of 3, -32); 1440x900 (3 of 3, -32); 899x700 (51 of 51, -44)
+   restore-project: 280x653 (41 of 41, -26); 320x568 (35 of 35, -2); 375x548 (33 of 33, -43.2); 640x360 (21 of 21, -40.5); 844x390 (23 of 23, -42.5); 899x700 (37 of 37, 13.6); 1024x480 (36 of 36, 66.4); 1440x900 (47 of 47, 96.6)
+   restore-sample: 320x568 (34 of 34, -39.7); 280x653 (40 of 40, -39.3); 344x882 (34 of 34, 84.6); 360x640 (34 of 34, -4.4); 375x548 (33 of 33, -43.8); 375x667 (34 of 34, 17.8); 390x664 (33 of 33, 36.3); 390x844 (33 of 33, 84.6); 412x915 (33 of 33, 84.6); 540x720 (31 of 31, 84.6); 480x320 (18 of 18, -43.2); 568x320 (18 of 18, -43.2); 640x360 (21 of 21, -40); 667x375 (22 of 22, -40.3); 800x360 (21 of 21, -39); 844x390 (23 of 23, -38.4); 880x450 (27 of 27, -40.2); 932x430 (31 of 31, 45.4); 899x700 (27 of 27, 62.9); 900x700 (32 of 32, 96.6); 1024x480 (35 of 35, 68.4); 1024x768 (32 of 32, 96.6); 1280x480 (36 of 36, 64.4); 1366x768 (33 of 33, 96.6); 1440x900 (32 of 32, 96.6)
+   where the acting button was under the pressed box at some moment: frames it was seen at (of 45), the first of them, most points (of 21), ticks of the 250 ms loop, and where it came to rest
+   canvas-restore-sample: 28 places at 6 sizes (280x653, 480x320, 568x320, 640x360, 667x375, 800x360); frames seen 47 to 51, first at frame 0 to 0; most points 21; ticks 407 to 2414 of about 1291; at rest beside by -156.2 to -152.2 px, above or below by -42.4 to -3.6 px
+   menu-restore-project: 3 places at 2 sizes (360x640, 390x664); frames seen 1 to 47, first at frame 2 to 2; most points 6; ticks 0 to 1261 of about 886; at rest beside by -107.5 to -77.5 px, above or below by -6.8 to -2.5 px
+   menu-restore-sample: 28 places at 12 sizes (280x653, 320x568, 360x640, 375x548, 375x667, 390x664, 640x360, 667x375, 800x360, 844x390, 880x450, 899x700); frames seen 1 to 48, first at frame 0 to 4; most points 10; ticks 0 to 2351 of about 1323; at rest beside by -175.5 to -62.8 px, above or below by -38 to 67.5 px
+   menu-withdraw-sample: 46 places at 12 sizes (344x882, 360x640, 375x667, 390x664, 390x844, 412x915, 640x360, 667x375, 800x360, 844x390, 880x450, 899x700); frames seen 1 to 50, first at frame 0 to 3; most points 9; ticks 0 to 2252 of about 1314; at rest beside by -91 to -42.2 px, above or below by -41.4 to 185.5 px
+   playground-withdraw: 336 places at 10 sizes (280x653, 320x568, 390x844, 540x720, 568x320, 640x360, 844x390, 899x700, 1024x768, 1440x900); frames seen 45 to 51, first at frame 0 to 0; most points 12; ticks 168 to 2085 of about 650; at rest beside by -235.5 to -185.9 px, above or below by -44 to -32 px
+   restore-project: 21 places at 4 sizes (280x653, 375x548, 640x360, 844x390); frames seen 46 to 53, first at frame 0 to 0; most points 21; ticks 349 to 1703 of about 869; at rest beside by -134.2 to -134.2 px, above or below by -43.2 to -4.2 px
+   restore-sample: 63 places at 11 sizes (280x653, 320x568, 360x640, 375x548, 480x320, 568x320, 640x360, 667x375, 800x360, 844x390, 880x450); frames seen 46 to 50, first at frame 0 to 0; most points 21; ticks 285 to 2316 of about 1124; at rest beside by -134.2 to -134.2 px, above or below by -43.8 to -3 px
+

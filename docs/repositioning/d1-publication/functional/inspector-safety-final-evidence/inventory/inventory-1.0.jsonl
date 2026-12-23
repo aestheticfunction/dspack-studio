@@ -1,0 +1,18 @@
+{"case":"Discard draft vN… (version menu) > dialog","size":"390x844","v":"1.0","places":1,"share":0,"columns":33.58,"rows":-200,"pressed":[119,369,208,252],"acting":[36,153,452,496]}
+{"case":"Discard draft vN… (version menu) > dialog","size":"844x390","v":"1.0","places":1,"share":0,"columns":116.58,"rows":-1.5,"pressed":[89,339,169,213],"acting":[211,328,215,259]}
+{"case":"Approve on this device… (Checks tab) > dialog","size":"844x390","v":"1.0","places":11,"share":0,"columns":-18.73,"rows":8.97,"pressed":[16,192,299,343],"acting":[211,446,264,308]}
+{"case":"Approve on this device… (toolbar) > dialog","size":"390x844","v":"1.0","places":1,"share":0,"columns":57.55,"rows":-298.56,"pressed":[214,374,148,192],"acting":[36,271,491,535]}
+{"case":"Approve on this device… (Checks tab) > dialog","size":"390x844","v":"1.0","places":26,"share":4,"columns":156.27,"rows":37.17,"pressed":[16,192,497,541],"acting":[36,271,491,535],"at100ms":true}
+{"case":"Approve on this device… (toolbar) > dialog","size":"844x390","v":"1.0","places":1,"share":0,"columns":-61.94,"rows":-158.56,"pressed":[508,668,61,105],"acting":[211,446,264,308]}
+{"case":"Remove, a data field (inspector)","size":"844x390","v":"1.0","places":8,"share":0,"columns":-526.33,"rows":-15.5,"pressed":[747,817,230,274],"acting":[99,221,171,215]}
+{"case":"Remove, a data field (inspector)","size":"390x844","v":"1.0","places":24,"share":0,"columns":-72.33,"rows":-73,"pressed":[293,363,606,650],"acting":[99,221,723,767]}
+{"case":"Remove, an element (Structure's toolbar)","size":"390x844","v":"1.0","places":1,"share":0,"columns":-7.34,"rows":-257.69,"pressed":[256,300,122,166],"acting":[16,249,424,468]}
+{"case":"Remove…, a kept screen (Build)","size":"390x844","v":"1.0","places":1,"share":0,"columns":81.67,"rows":-80,"pressed":[16,183,634,678],"acting":[29,111,758,802]}
+{"case":"Remove, an element (Structure's toolbar)","size":"844x390","v":"1.0","places":5,"share":0,"columns":-7.34,"rows":-6.69,"pressed":[256,300,122,166],"acting":[16,249,173,217]}
+{"case":"Remove…, a kept screen (Build)","size":"844x390","v":"1.0","places":4,"share":0,"columns":81.67,"rows":-5,"pressed":[16,183,305,345],"acting":[29,111,350,390]}
+{"case":"Remove step…, a journey's step (Build)","size":"390x844","v":"1.0","places":7,"share":1,"columns":111.45,"rows":3,"pressed":[16,140,759,803],"acting":[29,142,800,844],"at100ms":true}
+{"case":"Remove…, a project (its card's menu) > dialog","size":"390x844","v":"1.0","places":1,"share":0,"columns":170,"rows":-146.34,"pressed":[186,356,636,672],"acting":[171,356,446,490]}
+{"case":"Remove step…, a journey's step (Build)","size":"844x390","v":"1.0","places":7,"share":2,"columns":111.45,"rows":27,"pressed":[16,140,329,373],"acting":[29,142,346,390],"at100ms":true}
+{"case":"Remove…, a project (its card's menu) > dialog","size":"844x390","v":"1.0","places":1,"share":0,"columns":-106.86,"rows":-56.59,"pressed":[230,400,317,353],"acting":[507,637,221,261]}
+{"case":"Remove what was copied (an unfinished restore) > dialog","size":"844x390","v":"1.0","places":14,"share":3,"columns":40.44,"rows":37.02,"pressed":[597,789,205,245],"acting":[445,637,208,248],"at100ms":true}
+{"case":"Remove what was copied (an unfinished restore) > dialog","size":"390x844","v":"1.0","places":32,"share":4,"columns":215.7,"rows":33.92,"pressed":[35,357,435,479],"acting":[140,356,445,489],"at100ms":true}

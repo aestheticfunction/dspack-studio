@@ -1,0 +1,237 @@
+
+Running 11 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 320x568 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (7.3s)
+  ✘   2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 390x844 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (8.5s)
+  ✘   3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 640x360 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (5.7s)
+  ✘   4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 844x390 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (5.8s)
+  ✘   5 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1024x768 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (3.8s)
+  ✘   6 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1440x900 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (3.2s)
+  ✘   7 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1049:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 320x568 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing (6.5s)
+  ✓   8 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1049:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 844x390 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing (19.1s)
+  ✘  10 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1056:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 320x568 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing (4.3s)
+  ✓   9 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1049:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 1440x900 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing (18.4s)
+  ✘  11 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1056:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 844x390 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing (5.5s)
+
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 320x568 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 6 px to the side of where it was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 5.5
+    Received:    -126.11
+
+      1021 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      1022 |       expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
+    > 1023 |       expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
+           |                                                                                                                             ^
+      1024 |       // Its own box, not the page's: at 320 px the Playground's toolbar is 6 px too wide, as before (INSPECTOR-SAFETY.md IS-RL-9).
+      1025 |       const fits = () => page.getByTestId("pg-real").evaluate((e) => e.scrollWidth <= e.clientWidth);
+      1026 |       expect(await fits(), "the control fits its section").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1023:125
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--37dd1-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 390x844 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 6 px to the side of where it was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 5.5
+    Received:    -102.27
+
+      1021 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      1022 |       expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
+    > 1023 |       expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
+           |                                                                                                                             ^
+      1024 |       // Its own box, not the page's: at 320 px the Playground's toolbar is 6 px too wide, as before (INSPECTOR-SAFETY.md IS-RL-9).
+      1025 |       const fits = () => page.getByTestId("pg-real").evaluate((e) => e.scrollWidth <= e.clientWidth);
+      1026 |       expect(await fits(), "the control fits its section").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1023:125
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--8ea34-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 640x360 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 6 px to the side of where it was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 5.5
+    Received:    -1.27
+
+      1021 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      1022 |       expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
+    > 1023 |       expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
+           |                                                                                                                             ^
+      1024 |       // Its own box, not the page's: at 320 px the Playground's toolbar is 6 px too wide, as before (INSPECTOR-SAFETY.md IS-RL-9).
+      1025 |       const fits = () => page.getByTestId("pg-real").evaluate((e) => e.scrollWidth <= e.clientWidth);
+      1026 |       expect(await fits(), "the control fits its section").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1023:125
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--1f4b8-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 844x390 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 6 px to the side of where it was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 5.5
+    Received:    -1.27
+
+      1021 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      1022 |       expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
+    > 1023 |       expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
+           |                                                                                                                             ^
+      1024 |       // Its own box, not the page's: at 320 px the Playground's toolbar is 6 px too wide, as before (INSPECTOR-SAFETY.md IS-RL-9).
+      1025 |       const fits = () => page.getByTestId("pg-real").evaluate((e) => e.scrollWidth <= e.clientWidth);
+      1026 |       expect(await fits(), "the control fits its section").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1023:125
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--0d6b7-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1024x768 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 6 px to the side of where it was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 5.5
+    Received:    -1.27
+
+      1021 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      1022 |       expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
+    > 1023 |       expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
+           |                                                                                                                             ^
+      1024 |       // Its own box, not the page's: at 320 px the Playground's toolbar is 6 px too wide, as before (INSPECTOR-SAFETY.md IS-RL-9).
+      1025 |       const fits = () => page.getByTestId("pg-real").evaluate((e) => e.scrollWidth <= e.clientWidth);
+      1026 |       expect(await fits(), "the control fits its section").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1023:125
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--24d9b-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1440x900 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+
+    Error: the withdrawing button is at least 6 px to the side of where it was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 5.5
+    Received:    -1.27
+
+      1021 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      1022 |       expect(places.filter((p) => rowsMeet(p) > 1).length, "the confirmation takes its place, in its rows").toBeGreaterThan(0);
+    > 1023 |       expect(Math.min(...places.map(apart)), "the withdrawing button is at least 6 px to the side of where it was pressed").toBeGreaterThanOrEqual(6 - 0.5);
+           |                                                                                                                             ^
+      1024 |       // Its own box, not the page's: at 320 px the Playground's toolbar is 6 px too wide, as before (INSPECTOR-SAFETY.md IS-RL-9).
+      1025 |       const fits = () => page.getByTestId("pg-real").evaluate((e) => e.scrollWidth <= e.clientWidth);
+      1026 |       expect(await fits(), "the control fits its section").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1023:125
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--ce386-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1049:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 320x568 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing 
+
+    Error: pressed twice (mouse)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0.75,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1043 |     const seen = await pressedTwice(page, opening(page), place!.at, how, () => gone(page));
+      1044 |     note({ p: "P2", size, v, how, meetBy: r2(rowsMeet(place!)), apart: apart(place!), seen });
+    > 1045 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1046 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1047 |   }
+      1048 |   for (const size of ["320x568", "844x390", "1440x900"])
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1045:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1051:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--bfe8c-ame-place-withdraws-nothing-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1056:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 320x568 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing 
+
+    Error: pressed twice (tap)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 0.5,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1043 |     const seen = await pressedTwice(page, opening(page), place!.at, how, () => gone(page));
+      1044 |     note({ p: "P2", size, v, how, meetBy: r2(rowsMeet(place!)), apart: apart(place!), seen });
+    > 1045 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1046 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1047 |   }
+      1048 |   for (const size of ["320x568", "844x390", "1440x900"])
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1045:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1058:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--93ff3-ame-place-withdraws-nothing-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1056:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 844x390 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing 
+
+    Error: pressed twice (tap)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "gap": 100,
+    +     "x": 1,
+    +     "y": 0.5,
+    +   },
+    + ]
+
+      1043 |     const seen = await pressedTwice(page, opening(page), place!.at, how, () => gone(page));
+      1044 |     note({ p: "P2", size, v, how, meetBy: r2(rowsMeet(place!)), apart: apart(place!), seen });
+    > 1045 |     expect(seen, `pressed twice (${how})`).toEqual([]);
+           |                                            ^
+      1046 |     expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1047 |   }
+      1048 |   for (const size of ["320x568", "844x390", "1440x900"])
+        at withdrawTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1045:44)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1058:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-p2-playground-control-full-width-experimental-3806-composer-experimental/composer-inspector-safety--3466b-ame-place-withdraws-nothing-composer-experimental/error-context.md
+
+  9 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 320x568 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 390x844 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 640x360 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 844x390 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1024x768 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1016:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1440x900 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1049:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 320x568 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1056:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 320x568 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1056:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 844x390 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing 
+  2 passed (51.8s)

@@ -1,0 +1,12 @@
+04:21:50 UTC: first-pass-under-load (label then "smoke") [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3371 REVIEW_WORKERS=1 ACCEPT_ROUTES=menu-withdraw ACCEPT_SIZES=360x640] zz-accept-window.spec.ts sha256 0abda51c46201841
+   04:23:12 UTC: first-pass-under-load (label then "smoke") exit 0;  1 passed (1.3m);
+04:24:14 UTC: moment-after-the-press-at-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3371 REVIEW_WORKERS=2] zz-accept-window.spec.ts sha256 0abda51c46201841
+   04:29:40 UTC: moment-after-the-press-at-head-0.9.1 exit 0;  8 passed (5.4m);
+04:30:33 UTC: moment-after-the-press-at-head-0.9.1-processor-slowed-4 [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3371 REVIEW_WORKERS=2 ACCEPT_THROTTLE=4 ACCEPT_SIZES=360x640] zz-accept-window.spec.ts sha256 0abda51c46201841
+   04:42:15 UTC: moment-after-the-press-at-head-0.9.1-processor-slowed-4 exit 0;  6 passed (11.7m);
+04:42:15 UTC: moment-after-the-press-at-head-0.9.1-processor-slowed-6 [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3371 REVIEW_WORKERS=2 ACCEPT_THROTTLE=6 ACCEPT_SIZES=320x568 ACCEPT_ROUTES=menu-restore-sample,menu-withdraw-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   04:53:39 UTC: moment-after-the-press-at-head-0.9.1-processor-slowed-6 exit 0;  4 passed (11.4m);
+04:53:39 UTC: moment-after-the-press-at-head-1.0 [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_PORT=3371 REVIEW_WORKERS=2 ACCEPT_SIZES=360x640 ACCEPT_ROUTES=menu-withdraw-sample,menu-restore-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   04:55:16 UTC: moment-after-the-press-at-head-1.0 exit 0;  2 passed (1.6m);
+04:55:16 UTC: moment-after-the-press-at-6a3ac10-0.9.1 [REVIEW_OUT_DIR=out-6a3a REVIEW_PROJECT=composer-experimental REVIEW_PORT=3371 REVIEW_WORKERS=2 ACCEPT_SIZES=360x640 ACCEPT_ROUTES=menu-withdraw-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   04:56:50 UTC: moment-after-the-press-at-6a3ac10-0.9.1 exit 0;  1 passed (1.5m);

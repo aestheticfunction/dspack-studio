@@ -640,7 +640,7 @@ export function PlaygroundView(props: PlaygroundProps) {
               <strong>Withdraw approval on this device.</strong> This is real, not simulated. It withdraws {display.title} in Compositions too, and every later run is refused until it is restored there, which needs its checks to pass and your decision. This run will not use it again.
             </p>
             {confirmWithdraw ? (
-              <div className="pg-cactions" data-testid="pg-withdraw-confirm">
+              <div className="pg-halves" data-testid="pg-withdraw-confirm">
                 <button className="cl-tool" onClick={() => setConfirmWithdraw(false)}>Cancel</button>
                 <button
                   className="cl-tool pg-danger"
@@ -658,9 +658,11 @@ export function PlaygroundView(props: PlaygroundProps) {
                 </button>
               </div>
             ) : (
-              <button className="cl-tool" disabled={display.kind === "withdrawn"} onClick={() => setConfirmWithdraw(true)} data-testid="pg-withdraw">
-                Withdraw approval of {display.title}…
-              </button>
+              <div className="pg-halves">
+                <button className="cl-tool" disabled={display.kind === "withdrawn"} onClick={() => setConfirmWithdraw(true)} data-testid="pg-withdraw">
+                  Withdraw approval of {display.title}…
+                </button>
+              </div>
             )}
             {withdrawNote && <p className="pg-bad">{withdrawNote}</p>}
           </section>
@@ -1370,6 +1372,11 @@ const PG_CSS = `
 .pg-radio { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; color: var(--fg-body); cursor: pointer; }
 .cl[data-layout="narrow"] .pg-radio { min-height: 44px; }
 .pg-cactions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* A second press where the withdrawal was pressed never confirms it (IS-RL-8; INSPECTOR-SAFETY.md IX-D2): the control, and
+   Cancel after it, keep to the row's first half, whatever the composition is called; the withdrawing button is in the second.
+   36 px apart, so that no one tap, repeated, reaches both (F-6; TR-D2; confirm-place.ts says why). */
+.pg-halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
+.pg-halves .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: start; }
 .pg-real { border: 1px solid var(--err, #d9826b); border-radius: 6px; padding: 10px 12px; }
 .pg-danger { border-color: var(--err, #d9826b); }
 .pg-start { max-width: 640px; margin: 24px auto; display: grid; gap: 16px; }

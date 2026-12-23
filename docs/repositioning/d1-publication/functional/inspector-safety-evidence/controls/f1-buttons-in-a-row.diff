@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/state-editor.tsx b/apps/composer/experimental/workspace/state-editor.tsx
+index 5d03d8b..ad35ae3 100644
+--- a/apps/composer/experimental/workspace/state-editor.tsx
++++ b/apps/composer/experimental/workspace/state-editor.tsx
+@@ -383,7 +383,7 @@ export function StatesEditor({
+                 ) : (
+                   <p className="cl-text">Nothing else depends on it.</p>
+                 )}
+-                <div className="cl-states__confirm">
++                <div className="cl-tt__actions">
+                   <button className="cl-tool cl-tool--danger" onClick={() => void run((d) => removeState(d, current.id, depLines.length > 0), () => `The ${words(current.id).toLowerCase()} state is removed.`, select)} data-testid="state-remove-confirm">
+                     {depLines.length ? `Remove it and update ${depLines.length} declaration${depLines.length > 1 ? "s" : ""}` : "Remove it"}
+                   </button>

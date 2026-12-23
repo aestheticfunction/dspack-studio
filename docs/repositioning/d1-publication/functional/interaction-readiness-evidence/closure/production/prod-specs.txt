@@ -1,0 +1,156 @@
+# The repository's specs as merged, against the live site (tools/prod-closure.config.ts): smoke, the production rendering specs and A6a's default-build spec; the merge's default build in apps/composer/out for the test that reads it
+
+Running 97 tests using 2 workers
+
+  ✘   2 [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean (1.2s)
+  ✓   1 [production] › e2e/composer-badge-rendering.spec.ts:104:3 › shipped examples, canvas light: 'Needs attention' is destructive, 'Delivered' is secondary, and both read (2.5s)
+  ✘   3 [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean (retry #1) (946ms)
+  ✓   4 [production] › e2e/composer-badge-rendering.spec.ts:127:3 › all four declared variants, canvas light: four different badges, each the theme's own, each readable (1.6s)
+  ✓   5 [smoke] › e2e/composer-prod-smoke.spec.ts:70:1 › create a named project from shadcn, then goal-first BUILD renders a governed surface (1.8s)
+  ✓   6 [production] › e2e/composer-badge-rendering.spec.ts:104:3 › shipped examples, canvas dark: 'Needs attention' is destructive, 'Delivered' is secondary, and both read (2.3s)
+  ✓   7 [smoke] › e2e/composer-prod-smoke.spec.ts:86:1 › every turn states what it cost: scripted makes no model call; a failed hosted turn still shows its tokens (1.7s)
+  ✓   9 [smoke] › e2e/composer-prod-smoke.spec.ts:135:1 › a hosted flow plan that falls back to the deterministic outline says so, and never claims no model call (1.3s)
+  ✓   8 [production] › e2e/composer-badge-rendering.spec.ts:127:3 › all four declared variants, canvas dark: four different badges, each the theme's own, each readable (2.1s)
+  ✓  10 [smoke] › e2e/composer-prod-smoke.spec.ts:165:1 › the saved project appears on the hub and reopens (1.9s)
+  ✓  11 [production] › e2e/composer-canvas-containment.spec.ts:77:1 › at a phone's width a wide shadcn/ui surface scrolls inside its canvas, and the page never scrolls sideways (1.7s)
+  ✓  13 [production] › e2e/composer-canvas-containment.spec.ts:89:1 › all of a wide surface stays reachable: scrolled to its end, the canvas shows the content's right edge (1.6s)
+  ✓  12 [smoke] › e2e/composer-prod-smoke.spec.ts:176:1 › a project exports to a portable file and imports back, ready to keep building (1.9s)
+  ✓  14 [production] › e2e/composer-canvas-containment.spec.ts:104:1 › tabbing to a control that reaches past the canvas's edge shows all of it, by scrolling the canvas alone (1.7s)
+  ✓  16 [production] › e2e/composer-canvas-containment.spec.ts:132:1 › a canvas that scrolls can be reached and scrolled with the keyboard, and says what it is; one that does not adds no tab stop (1.5s)
+  ✓  15 [smoke] › e2e/composer-prod-smoke.spec.ts:204:1 › a built surface becomes first-class project content: accept → Preview default → Surfaces → reload → export (3.2s)
+  ✓  17 [production] › e2e/composer-canvas-containment.spec.ts:150:1 › Build's result canvas contains a wide result the same way (1.7s)
+  ✓  18 [smoke] › e2e/composer-prod-smoke.spec.ts:255:1 › a fresh project's Preview is honest: no project surfaces yet, references labeled as references (1.9s)
+  ✓  19 [production] › e2e/composer-canvas-containment.spec.ts:170:3 › where nothing overflows, nothing changes: shadcn at 1440 px (2.3s)
+  ✓  20 [smoke] › e2e/composer-prod-smoke.spec.ts:271:1 › first run: the project previews as ITSELF, the user's work leads with a human label, and Flows is one click away (2.2s)
+  ✓  21 [production] › e2e/composer-canvas-containment.spec.ts:170:3 › where nothing overflows, nothing changes: astryx at 1440 px (1.8s)
+  ✓  22 [smoke] › e2e/composer-prod-smoke.spec.ts:328:1 › a demo replay names what it replays, adds no duplicate, and a scripted edit of it is saved under that sample (1.9s)
+  ✓  24 [smoke] › e2e/composer-prod-smoke.spec.ts:401:1 › a model's refinement of a demo replay keeps the replay ancestry, is not called a replay, and never records the typed request (2.0s)
+  ✓  23 [production] › e2e/composer-canvas-containment.spec.ts:170:3 › where nothing overflows, nothing changes: shadcn at 390 px (2.7s)
+  ✓  25 [smoke] › e2e/composer-prod-smoke.spec.ts:437:1 › a generated build is titled and saved under the request that produced it (1.7s)
+  ✓  26 [production] › e2e/composer-canvas-containment.spec.ts:170:3 › where nothing overflows, nothing changes: astryx at 390 px (2.0s)
+  ✓  27 [smoke] › e2e/composer-prod-smoke.spec.ts:461:1 › with only the scripted twin, the hub and Build say generation is unavailable before anyone types (1.6s)
+  ✓  28 [production] › e2e/composer-canvas-containment.spec.ts:189:1 › the frame follows the window: contained at a phone's width, as it was at a desktop's, and back (1.4s)
+  ✓  29 [smoke] › e2e/composer-prod-smoke.spec.ts:495:1 › a passing hosted build separates rule checks from doing what was asked, and no availability warning shows (1.4s)
+  ✓  30 [production] › e2e/composer-dialog-rendering.spec.ts:45:1 › the invitation dialog draws its trigger, description, close control and action, each named (2.1s)
+  ✓  32 [production] › e2e/composer-dialog-rendering.spec.ts:61:1 › the dialog's action is its own: Send invitations dispatches send_invitations; the close control dispatches nothing (1.5s)
+  ✓  31 [smoke] › e2e/composer-prod-smoke.spec.ts:530:1 › every working view has one h1, the navigation marks the current view, and a skip link reaches the content (2.5s)
+  ✓  34 [smoke] › e2e/composer-prod-smoke.spec.ts:573:1 › Checks does not scroll the page sideways at 390 px (1.3s)
+  ✓  33 [production] › e2e/composer-dialog-rendering.spec.ts:71:1 › keyboard and dismissal: Cancel and Escape close the dialog and return focus to the trigger, which opens it again (1.5s)
+  ✓  36 [production] › e2e/composer-dialog-rendering.spec.ts:116:1 › a journey moves on through the dialog's own action (2.0s)
+  ✓  35 [smoke] › e2e/composer-prod-smoke.spec.ts:588:1 › Checks: distinct region names, a tab stop only where it scrolls, and no axe violations (3.5s)
+  ✓  37 [production] › e2e/composer-dialog-rendering.spec.ts:151:1 › emphasis: a button the catalog calls default is not drawn as the primary one (1.6s)
+  ✓  38 [smoke] › e2e/composer-prod-smoke.spec.ts:615:1 › Examples are teaching material: separate section, ephemeral read-only workspace, duplicate to keep (2.6s)
+  ✓  40 [smoke] › e2e/composer-prod-smoke.spec.ts:643:1 › project lifecycle: rename, duplicate, switch, and remove — as first-class objects (1.8s)
+  ✓  39 [production] › e2e/composer-dialog-rendering.spec.ts:183:1 › every button drawn differently keeps its text legible where it is drawn (axe color-contrast) (4.3s)
+  ✓  41 [smoke] › e2e/composer-prod-smoke.spec.ts:680:1 › design-system neutrality: Astryx traverses the SAME product with its own vocabulary (1.5s)
+  ✓  42 [production] › e2e/composer-dialog-rendering.spec.ts:195:1 › the confirmation is unchanged: its trigger, cancel and confirm, and the confirm's action (2.1s)
+  ✓  43 [smoke] › e2e/composer-prod-smoke.spec.ts:694:1 › Settings states provider options honestly and the appearance control applies (1.4s)
+  ✓  45 [smoke] › e2e/composer-prod-smoke.spec.ts:719:1 › with no agent running, Local AI is honestly unavailable rather than a dead-looking form (850ms)
+  ✓  44 [production] › e2e/composer-f2-buttons.spec.ts:209:5 › the six variants on a page, canvas light: six different buttons, each label 4.5:1 on what is painted behind it (1.8s)
+  ✓  47 [production] › e2e/composer-f2-buttons.spec.ts:259:5 › keyboard focus on a page, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface (2.8s)
+  ✓  48 [production] › e2e/composer-f2-buttons.spec.ts:209:5 › the six variants on a card, canvas light: six different buttons, each label 4.5:1 on what is painted behind it (1.9s)
+  ✓  46 [smoke] › e2e/composer-prod-smoke.spec.ts:744:1 › flows: create, walk, advance, persist, and round-trip through export/import (6.5s)
+  ✓  49 [production] › e2e/composer-f2-buttons.spec.ts:259:5 › keyboard focus on a card, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface (2.5s)
+  ✓  51 [production] › e2e/composer-f2-buttons.spec.ts:209:5 › the six variants on a dialog, canvas light: six different buttons, each label 4.5:1 on what is painted behind it (2.1s)
+  ✓  50 [smoke] › e2e/composer-prod-smoke.spec.ts:854:1 › build a flow: plan deterministically, edit the plan, create the pending flow, build steps, walk it (P4 Phase C) (3.0s)
+  ✓  52 [production] › e2e/composer-f2-buttons.spec.ts:259:5 › keyboard focus on a dialog, canvas light: a 2px ring, 2px off the button, 3:1 against the gap and the surface (2.5s)
+  ✓  53 [smoke] › e2e/composer-prod-smoke.spec.ts:920:1 › client traffic carries no private hosts, local paths, or key material (2.7s)
+  ✓  55 [smoke] › e2e/composer-prod-smoke.spec.ts:943:1 › a seeded experimental preference changes nothing in the default build: no block row, no Settings section, today's plan request (2.2s)
+  ✓  54 [production] › e2e/composer-f2-buttons.spec.ts:278:3 › hover, canvas light: each of the six answers the pointer, and its label still reads (2.7s)
+  ✓  56 [smoke] › e2e/composer-prod-smoke.spec.ts:982:1 › the Catalog export is today's: the catalog and each surface's messages, and no action manifest, even with the experimental preference seeded (2.2s)
+  ✓  57 [production] › e2e/composer-f2-buttons.spec.ts:293:3 › shipped confirmations, canvas light: the delete triggers and confirms are destructive, Cancel is outlined, and all read (2.3s)
+  ✓  58 [smoke] › e2e/composer-prod-smoke.spec.ts:1007:1 › a default build ignores and drops block provenance: an imported file's provenance is never stored, and no Blocks catalog or provenance line appears (1.6s)
+  ✓  59 [production] › e2e/composer-f2-buttons.spec.ts:321:3 › shipped triggers and buttons, canvas light: Invite people is the primary; Download invoice is outlined and Start a return secondary (2.3s)
+  ✓  60 [smoke] › e2e/composer-prod-smoke.spec.ts:1039:1 › the default build has no beta receipt and no diagnostics export, and its hosted requests name no operation (1.7s)
+  ✓  62 [smoke] › e2e/composer-prod-smoke.spec.ts:1073:1 › the default build ships no interface-block code (docs/BLOCKS.md: blocks stay out of default builds) (131ms)
+  ✓  61 [production] › e2e/composer-f2-buttons.spec.ts:209:5 › the six variants on a page, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it (1.8s)
+  ✓  63 [smoke] › e2e/composer-prod-smoke.spec.ts:1107:3 › an unbound astryx text field keeps what is typed and dispatches nothing (1.3s)
+  ✓  65 [smoke] › e2e/composer-prod-smoke.spec.ts:1107:3 › an unbound shadcn text field keeps what is typed and dispatches nothing (1.7s)
+  ✓  64 [production] › e2e/composer-f2-buttons.spec.ts:259:5 › keyboard focus on a page, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface (2.6s)
+  ✓  67 [production] › e2e/composer-f2-buttons.spec.ts:209:5 › the six variants on a card, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it (1.7s)
+  ✓  66 [a6a] › e2e/composer-a6a-default.spec.ts:72:3 › A6a: the default build's reader › a 0.1 file with no compositions imports as before, through the browser's own file chooser (2.0s)
+  ✓  69 [a6a] › e2e/composer-a6a-default.spec.ts:88:3 › A6a: the default build's reader › an empty compositions section is no compositions: the notice is the ordinary one (2.1s)
+  ✓  68 [production] › e2e/composer-f2-buttons.spec.ts:259:5 › keyboard focus on a card, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface (2.5s)
+  ✓  71 [production] › e2e/composer-f2-buttons.spec.ts:209:5 › the six variants on a dialog, canvas dark: six different buttons, each label 4.5:1 on what is painted behind it (2.2s)
+  ✓  70 [a6a] › e2e/composer-a6a-default.spec.ts:98:3 › A6a: the default build's reader › a file with compositions says this build does not keep them; the rest arrives, under a new identity, and nothing else changes (3.9s)
+  ✓  72 [production] › e2e/composer-f2-buttons.spec.ts:259:5 › keyboard focus on a dialog, canvas dark: a 2px ring, 2px off the button, 3:1 against the gap and the surface (2.7s)
+  ✓  73 [a6a] › e2e/composer-a6a-default.spec.ts:144:3 › A6a: the default build's reader › refused and cancelled imports write nothing and say nothing about compositions (1.3s)
+  ✓  75 [a6a] › e2e/composer-a6a-default.spec.ts:173:3 › A6a: the default build's reader › by keyboard alone, at desktop and phone widths, the notice is read as a status and fits (1.8s)
+  ✓  74 [production] › e2e/composer-f2-buttons.spec.ts:278:3 › hover, canvas dark: each of the six answers the pointer, and its label still reads (2.8s)
+  ✓  76 [a6a] › e2e/composer-a6a-default.spec.ts:198:3 › A6a: the default build's reader › at a phone's width, where Import sits below the fold, the notice is on screen once Build opens (2.6s)
+  ✓  77 [production] › e2e/composer-f2-buttons.spec.ts:293:3 › shipped confirmations, canvas dark: the delete triggers and confirms are destructive, Cancel is outlined, and all read (2.2s)
+  ✓  79 [production] › e2e/composer-f2-buttons.spec.ts:321:3 › shipped triggers and buttons, canvas dark: Invite people is the primary; Download invoice is outlined and Start a return secondary (2.3s)
+  ✓  80 [production] › e2e/composer-f2-buttons.spec.ts:344:1 › a press does what it did: the destructive confirm dispatches the dialog's own action, by the keyboard too; the trigger and Cancel dispatch nothing (1.5s)
+  ✓  78 [a6a] › e2e/composer-a6a-default.spec.ts:267:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › the same file imported twice: each import is a new project, and each opens Build with its disclosure on screen (5.7s)
+  ✓  81 [production] › e2e/composer-f2-buttons.spec.ts:357:1 › a link-styled button is pressed like any other, by pointer and by keyboard, and underlines under the pointer (1.6s)
+  ✓  83 [production] › e2e/composer-f2-buttons.spec.ts:379:3 › disabled, canvas light: a disabled button is dimmed to half, keeps its own treatment, and takes no pointer, no keyboard focus and no press (2.2s)
+  ✓  82 [a6a] › e2e/composer-a6a-default.spec.ts:297:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › two different files with compositions under the same project name: each says so, on screen, as its own project (4.5s)
+  ✓  84 [production] › e2e/composer-f2-buttons.spec.ts:404:3 › pressed, canvas light: a button held down is drawn as it is under the pointer (shadcn/ui states no pressed style), and a pointer press draws no ring (2.6s)
+  ✓  86 [production] › e2e/composer-f2-buttons.spec.ts:379:3 › disabled, canvas dark: a disabled button is dimmed to half, keeps its own treatment, and takes no pointer, no keyboard focus and no press (1.9s)
+  ✓  85 [a6a] › e2e/composer-a6a-default.spec.ts:326:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › an ordinary import, and opening a project, after one with compositions: the page is left where an ordinary import leaves it (4.0s)
+  ✓  87 [production] › e2e/composer-f2-buttons.spec.ts:404:3 › pressed, canvas dark: a button held down is drawn as it is under the pointer (shadcn/ui states no pressed style), and a pointer press draws no ring (2.6s)
+  ✓  88 [a6a] › e2e/composer-a6a-default.spec.ts:355:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › an ordinary file whose project name contains the P4 sentence is an ordinary import: nothing is brought into view (2.6s)
+  ✓  89 [production] › e2e/composer-f2-buttons.spec.ts:423:1 › at 390px the six still read and still show their ring (3.0s)
+  ✓  91 [production] › e2e/composer-f2-buttons.spec.ts:438:1 › where colours are forced the ring is not drawn, so each button shows an outline instead; otherwise the ring is the only indicator (2.0s)
+  ✓  90 [a6a] › e2e/composer-a6a-default.spec.ts:371:3 › A6a, S1: each import whose compositions are not kept brings its disclosure into view › a refused or cancelled import after one with compositions moves nothing and writes nothing (3.4s)
+  ✓  92 [production] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 360px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (1.5s)
+  ✓  93 [production] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 390px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (1.7s)
+  ✓  94 [production] › e2e/composer-f2-buttons.spec.ts:474:3 › S1, 768px: each shipped confirmation and the invitation dialog fit Preview's canvas, with every word, both actions and their rings in view (1.6s)
+  ✓  95 [production] › e2e/composer-f2-buttons.spec.ts:507:1 › S1, 1440px: the desktop dialog is unchanged, its two actions side by side at the right of one row (1.5s)
+  ✓  96 [production] › e2e/composer-f2-buttons.spec.ts:523:1 › S1: in a wide window, a narrow drawing still fits: the footer follows the dialog's own width, not the window's (1.3s)
+  ✓  97 [production] › e2e/composer-f2-buttons.spec.ts:564:1 › S1: longer action labels at 390px take a line each rather than widening the dialog (1.3s)
+  ✓  98 [production] › e2e/composer-f2-buttons.spec.ts:574:1 › S1: a label longer than the phone-width dialog can hold widens it to that label only, never to the row (1.2s)
+
+
+  1) [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    +   "Failed to load resource: the server responded with a status of 404 ()",
+    + ]
+
+      64 |   await expect(page.getByTestId("projects-empty")).toBeVisible();
+      65 |
+    > 66 |   expect(consoleErrors.filter((e) => !expected(e))).toEqual([]);
+         |                                                     ^
+      67 |   expect(failed.filter((f) => !expected(f))).toEqual([]);
+      68 | });
+      69 |
+        at /home/user/dspack-studio/e2e/composer-prod-smoke.spec.ts:66:53
+
+    Error Context: ../../..pw/results-prod-closure-ir/composer-prod-smoke-first--4d671-ects-hub-and-it-loads-clean-smoke/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    +   "Failed to load resource: the server responded with a status of 404 ()",
+    + ]
+
+      64 |   await expect(page.getByTestId("projects-empty")).toBeVisible();
+      65 |
+    > 66 |   expect(consoleErrors.filter((e) => !expected(e))).toEqual([]);
+         |                                                     ^
+      67 |   expect(failed.filter((f) => !expected(f))).toEqual([]);
+      68 | });
+      69 |
+        at /home/user/dspack-studio/e2e/composer-prod-smoke.spec.ts:66:53
+
+    Error Context: ../../..pw/results-prod-closure-ir/composer-prod-smoke-first--4d671-ects-hub-and-it-loads-clean-smoke-retry1/error-context.md
+
+  1 failed
+    [smoke] › e2e/composer-prod-smoke.spec.ts:51:1 › first run is the Projects hub, and it loads clean 
+  96 passed (1.9m)
+exit 1

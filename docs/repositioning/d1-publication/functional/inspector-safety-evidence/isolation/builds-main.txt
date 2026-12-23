@@ -1,0 +1,16 @@
+== main default (HEAD 76876aaf712f20c0d14b725784ea92f414f8fc7e; source changes: 0) ==
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+== main experimental ==
+ ✓ Compiled successfully in 21.0s
+== main local-only ==
+ ✓ Compiled successfully in 18.0s
+== main check-experimental-deploy --local-artifact ==
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+== main check-experimental-deploy ==
+check-experimental-deploy: configs and artifact pass
+built main at 14:21:30 UTC
+
+real	2m26.205s
+user	3m37.036s
+sys	0m17.978s

@@ -1,0 +1,138 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.2s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.3s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (7.3s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (7.0s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:361:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs (6.0s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:396:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs (8.7s)
+  ✘   7 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 390x844 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.6s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 1440x900 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.3s)
+  ✘   9 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:463:7 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › emulated touch › T4 390x844 touch (RL5-AC5, control): the same, tapped (4.9s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:470:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 390x844 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (3.5s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:470:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 844x390 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (3.8s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 844x390 (RL5-AC8): a text area 300 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (11.0s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 800x360 (RL5-AC8): a text area 250 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (11.3s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 600 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (10.4s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 390x844 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it 
+
+    Error: new-field-required: the panel is not moved for it
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: -14
+
+      449 |       expect.soft(acted, `${id}: the press acts`).toBe(true);
+      450 |       // Cancel takes its form away and focus goes to "Add a data field…": the panel's height changes with it.
+    > 451 |       if (id !== "new-field-cancel") expect.soft(moved, `${id}: the panel is not moved for it`).toBe(0);
+          |                                                                                                 ^
+      452 |     }
+      453 |     note({ p: "T4", size, v, how, seen });
+      454 |   }
+        at pressedUnderTabs (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:451:97)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:458:7
+
+    Error: new-field-name: the panel is not moved for it
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: -38
+
+      449 |       expect.soft(acted, `${id}: the press acts`).toBe(true);
+      450 |       // Cancel takes its form away and focus goes to "Add a data field…": the panel's height changes with it.
+    > 451 |       if (id !== "new-field-cancel") expect.soft(moved, `${id}: the panel is not moved for it`).toBe(0);
+          |                                                                                                 ^
+      452 |     }
+      453 |     note({ p: "T4", size, v, how, seen });
+      454 |   }
+        at pressedUnderTabs (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:451:97)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:458:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r3-pointer-too-experimental-3561-composer-experimental-a2ui-1.0/composer-inspector-safety--575c6-e-panel-is-not-moved-for-it-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 1440x900 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it 
+
+    Error: new-field-required: the panel is not moved for it
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: -13
+
+      449 |       expect.soft(acted, `${id}: the press acts`).toBe(true);
+      450 |       // Cancel takes its form away and focus goes to "Add a data field…": the panel's height changes with it.
+    > 451 |       if (id !== "new-field-cancel") expect.soft(moved, `${id}: the panel is not moved for it`).toBe(0);
+          |                                                                                                 ^
+      452 |     }
+      453 |     note({ p: "T4", size, v, how, seen });
+      454 |   }
+        at pressedUnderTabs (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:451:97)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:458:7
+
+    Error: new-field-name: the panel is not moved for it
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: -37
+
+      449 |       expect.soft(acted, `${id}: the press acts`).toBe(true);
+      450 |       // Cancel takes its form away and focus goes to "Add a data field…": the panel's height changes with it.
+    > 451 |       if (id !== "new-field-cancel") expect.soft(moved, `${id}: the panel is not moved for it`).toBe(0);
+          |                                                                                                 ^
+      452 |     }
+      453 |     note({ p: "T4", size, v, how, seen });
+      454 |   }
+        at pressedUnderTabs (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:451:97)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:458:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r3-pointer-too-experimental-3561-composer-experimental-a2ui-1.0/composer-inspector-safety--88f7a-e-panel-is-not-moved-for-it-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:463:7 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › emulated touch › T4 390x844 touch (RL5-AC5, control): the same, tapped 
+
+    Error: new-field-required: the panel is not moved for it
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: -14
+
+      449 |       expect.soft(acted, `${id}: the press acts`).toBe(true);
+      450 |       // Cancel takes its form away and focus goes to "Add a data field…": the panel's height changes with it.
+    > 451 |       if (id !== "new-field-cancel") expect.soft(moved, `${id}: the panel is not moved for it`).toBe(0);
+          |                                                                                                 ^
+      452 |     }
+      453 |     note({ p: "T4", size, v, how, seen });
+      454 |   }
+        at pressedUnderTabs (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:451:97)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:465:9
+
+    Error: new-field-name: the panel is not moved for it
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: -38
+
+      449 |       expect.soft(acted, `${id}: the press acts`).toBe(true);
+      450 |       // Cancel takes its form away and focus goes to "Add a data field…": the panel's height changes with it.
+    > 451 |       if (id !== "new-field-cancel") expect.soft(moved, `${id}: the panel is not moved for it`).toBe(0);
+          |                                                                                                 ^
+      452 |     }
+      453 |     note({ p: "T4", size, v, how, seen });
+      454 |   }
+        at pressedUnderTabs (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:451:97)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:465:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r3-pointer-too-experimental-3561-composer-experimental-a2ui-1.0/composer-inspector-safety--b2810-AC5-control-the-same-tapped-composer-experimental-a2ui-1-0/error-context.md
+
+  3 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 390x844 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 1440x900 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:463:7 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › emulated touch › T4 390x844 touch (RL5-AC5, control): the same, tapped 
+  11 passed (2.2m)

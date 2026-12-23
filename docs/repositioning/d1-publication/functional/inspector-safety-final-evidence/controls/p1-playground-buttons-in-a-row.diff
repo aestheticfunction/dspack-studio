@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/playground.tsx b/apps/composer/experimental/workspace/playground.tsx
+index 2bab2e5..638307b 100644
+--- a/apps/composer/experimental/workspace/playground.tsx
++++ b/apps/composer/experimental/workspace/playground.tsx
+@@ -640,7 +640,7 @@ export function PlaygroundView(props: PlaygroundProps) {
+               <strong>Withdraw approval on this device.</strong> This is real, not simulated. It withdraws {display.title} in Compositions too, and every later run is refused until it is restored there, which needs its checks to pass and your decision. This run will not use it again.
+             </p>
+             {confirmWithdraw ? (
+-              <div className="pg-halves" data-testid="pg-withdraw-confirm">
++              <div className="pg-cactions" data-testid="pg-withdraw-confirm">
+                 <button className="cl-tool" onClick={() => setConfirmWithdraw(false)}>Cancel</button>
+                 <button
+                   className="cl-tool pg-danger"

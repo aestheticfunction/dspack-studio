@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 844x390 (RL5-AC8): a text area 300 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (13.1s)
+  ✓  2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 800x360 (RL5-AC8): a text area 250 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (12.8s)
+  ✓  3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 580 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (12.2s)
+
+  3 passed (39.6s)

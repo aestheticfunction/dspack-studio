@@ -1,0 +1,65 @@
+base /tmp/claude-0/s/425343739498/scratchpad/art/w-local: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/art/x-local: 58 files; chunk ids renumbered (base=head): [('953', '971'), ('24953', '68971')]
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/14.<h>.js (_next/static/chunks/14.30044102cd70ff72.js -> _next/static/chunks/14.b90481f43a68da03.js; renumbered ids base 1, head 1): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/176.<h>.js (_next/static/chunks/176.9bc4a367d1668f78.js -> _next/static/chunks/176.4a20576bedf583b2.js; renumbered ids base 4, head 4): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.9fed9e27789804fc.js -> _next/static/chunks/373.e1b7725cd440ae4f.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.b12dfebab6ce38f1.js -> _next/static/chunks/822.81a798988857630e.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/971.<h>.js (_next/static/chunks/953.76cd07004b0cf611.js -> _next/static/chunks/971.9594d5df7b5a6664.js; renumbered ids base 2, head 2): differs; modules base 3, head 3; only in base []; only in head []; differing ['68971']
+-- module 68971: 637208 -> 639444 chars; by statement (17017 -> 17083), short identifiers as placeholders: 20 differing runs
+   insert: base ''
+        head 'let _=(_,_)=>_.left>=_.right+8||_.right<=_.left-8,_=(_,_)=>_.top>=_.bottom+8||_.bottom<=_.top-8,_=_=>_.detail>0?_.currentTarget.getBoundingClientRect():null;'
+   replace: base 'role:"menuitem",tabIndex:-1,className:"_-vmenu__item _-vmenu__item--action",onClick:()=>{_(!1),_.run()}'
+        head 'role:"menuitem",tabIndex:-1,className:"_-vmenu__item _-vmenu__item--action",onClick:_=>{let _=_(_);_(!1),_.run(_)}'
+   replace: base 'className:"_-cactions","data-testid":"_-withdraw-confirm",children:[(0,_.jsx)("button",{'
+        head 'className:"_-halves","data-testid":"_-withdraw-confirm",children:[(0,_.jsx)("button",{'
+   replace: base '):(0,_.jsxs)("button",{'
+        head '):(0,_.jsx)("div",{className:"_-halves",children:(0,_.jsxs)("button",{'
+   insert: base ''
+        head ')}'
+   insert: base ''
+        head " }\\_/* _ second press where the withdrawal was pressed never confirms _ (_-_-8; INSPECTOR-SAFETY.md _-_): the control, and\\_   Cancel after _, keep _ the row\\'_ first half, whatever the composition _ called; the withdrawing button _ _ the second. */\\_.pg-halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: start; }\\_.pg-halves .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: start;"
+   replace: base 'let _=(0,_.useRef)(null),_=(0,_.useRef)(null),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(!1),_=(0,_.useRef)(null),_=(0,_.useRef)(null),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(!1),_=(0,_.useMemo)(()=>_?null!=_?_:_=new _:null,[]),_=(0,_.useSyncExternalStore)(_?_.subscribe:_,_?_.snapshot:_,_),_=!!_&&!!_,_=_||_,[_,_]=(0,_.useState)(null),_=(0,_.useRef)(null),[_,_]=(0,_.useState)(!1),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)("compositions"),[_,_]=(0,_.useState)(_?_:"agents"===_?"agents":"library");'
+        head 'let _=(0,_.useRef)(null),_=(0,_.useRef)(null),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(!1),_=(0,_.useRef)(null),_=(0,_.useRef)(null),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(!1),[_,_]=(0,_.useState)(null),_=(0,_.useMemo)(()=>_?null!=_?_:_=new _:null,[]),_=(0,_.useSyncExternalStore)(_?_.subscribe:_,_?_.snapshot:_,_),_=!!_&&!!_,_=_||_,[_,_]=(0,_.useState)(null),_=(0,_.useRef)(null),[_,_]=(0,_.useState)(!1),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)("compositions"),[_,_]=(0,_.useState)(_?_:"agents"===_?"agents":"library");'
+   replace: base ',_=_=>{_(_),_(_?"publish":"checks"),_(),setTimeout(()=>{'
+        head ',_=function(_){let _=arguments.length>1&&void 0!==arguments[1]?arguments[1]:null;_(_),_(_),_(_?"publish":"checks"),_(),setTimeout(()=>{'
+   replace: base '_:"version-restore",label:"Restore approval _ _".concat(_.version,"…"),run:()=>_("restore")}'
+        head '_:"version-restore",label:"Restore approval _ _".concat(_.version,"…"),run:_=>_("restore",_)}'
+   replace: base '_:"version-withdraw",label:"Withdraw approval _ _".concat(_.version,"…"),run:()=>_("withdraw")}'
+        head '_:"version-withdraw",label:"Withdraw approval _ _".concat(_.version,"…"),run:_=>_("withdraw",_)}'
+   replace: base '),editExample:"draft"===_.status&&_&&_?()=>_(_.id):void 0,previewing:_&&_,restoredElsewhere:_.restoredElsewhere.has(_)?()=>void _():void 0,openRestore:()=>{_("restore"),_(_?"publish":"checks"),_()}'
+        head '),editExample:"draft"===_.status&&_&&_?()=>_(_.id):void 0,previewing:_&&_,restoredElsewhere:_.restoredElsewhere.has(_)?()=>void _():void 0,openRestore:_=>{_("restore"),_(_),_(_?"publish":"checks"),_()}'
+   replace: base 'version:_.version,withdrawn:_(_),origin:_(_),open:_,setOpen:_,busy:_,withdraw:_,restore:_}'
+        head 'version:_.version,withdrawn:_(_),origin:_(_),open:_,setOpen:_=>{_(_),_(null)},pressed:_,busy:_,withdraw:_,restore:_}'
+   replace: base 'className:"_-tool",onClick:_,"data-testid":"refusal-restore",children:"Restore approval…"}'
+        head 'className:"_-tool",onClick:_=>_(_(_)),"data-testid":"refusal-restore",children:"Restore approval…"}'
+   insert: base ''
+        head 'var _;'
+   replace: base 'version:_,withdrawn:_,origin:_,open:_,setOpen:_,busy:_,withdraw:_,restore:_}=_;return"withdraw"!==_||_?"restore"===_&&_?(0,_.jsxs)("div",{'
+        head 'version:_,withdrawn:_,origin:_,open:_,setOpen:_,pressed:_,busy:_,withdraw:_,restore:_}=_,_=(0,_.useRef)(null);return(_=_?_:null,(0,_.useLayoutEffect)(()=>{_(!_)return;let _=6,_=0,_=()=>{_.current&&function(_,_){let _=_.querySelector("button");_(!_)return;let _=()=>_.getBoundingClientRect(),_=function(_){let _=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,_=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0;_.toggleAttribute("data-swapped",_),_.style.paddingTop=_?"".concat(Math.ceil(_),"_"):"",_.style.paddingBottom=_?"".concat(Math.ceil(_),"_"):""};_(_(!1),!_(_(),_)){_((_(!0),!_(_(),_))&&(_(!1),!_(_(),_))){for(let{over:_,under:_}_ function(_,_){let _=_.bottom-_.top+8,_=_.bottom-_.top+8,_=_.bottom-_.top+(_.bottom-_.top)+16;return[{over:0,under:_},{over:_,under:0},{over:0,under:_},{over:_,under:0}]}(_(),_))_(_(!1,_,_),_(_(),_))return}}}(_.current,_),_-- >0&&(_=requestAnimationFrame(_))};return _(),()=>cancelAnimationFrame(_)},[_,_]),"withdraw"!==_||_)?"restore"===_&&_?(0,_.jsxs)("div",{'
+   replace: base 'className:"_-bar__actions",children:[(0,_.jsx)("button",{'
+        head 'className:"_-withdraw__confirm",ref:_,children:[(0,_.jsx)("button",{'
+   replace: base 'className:"_-tool",onClick:()=>_("restore"),"data-testid":"restore",children:"Restore approval…"}'
+        head 'className:"_-tool _-withdraw",onClick:()=>_("restore"),"data-testid":"restore",children:"Restore approval…"}'
+   replace: base 'className:"_-withdraw__confirm",children:[(0,_.jsxs)("button",{'
+        head 'className:"_-withdraw__confirm",ref:_,children:[(0,_.jsxs)("button",{'
+   replace: base '\\_/* The same for Withdraw approval…, which its confirmation replaces (_-_-1; INSPECTOR-SAFETY.md _-_): _ stands _ the\\_   end _ its own row, and the last column, "Keep _ approved"\\\'_, _ wider than _ (146 _ _ 13 _). */\\_.cl-withdraw {'
+        head "\\_/* The same for Withdraw approval… and Restore approval…, which their confirmations replace (_-_-1, _-_-7;\\_   INSPECTOR-SAFETY.md _-_, _-_): each stands _ the end _ its own row, and the last column, the safe button\\'_, _\\_   wider than _ (146 and 134 _ _ 13 _). Opened from elsewhere, the two buttons may change over (confirm-place.ts). */\\_.cl-withdraw {"
+   insert: base ''
+        head ' justify-self: start; }\\_.cl-withdraw__confirm .cl-tool--primary { justify-self: start; }\\_.cl-withdraw__confirm[data-swapped] { grid-template-columns: minmax(12em, auto) minmax(0, 1fr); }\\_.cl-withdraw__confirm[data-swapped] .cl-tool:first-child { order: 1; justify-self: end; }\\_.cl-withdraw__confirm[data-swapped] .cl-tool:last-child {'
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-adecc9ded088a8f5.js -> _next/static/chunks/webpack-6d6d6e6c31bf911b.js; renumbered ids base 1, head 1): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 95 differing regions: 89 renamings, 6 content
+   insert: base ''
+        head 'd,'
+   delete: base ',c'
+        head ''
+   insert: base ''
+        head 'c,'
+   delete: base ',i'
+        head ''
+   insert: base ''
+        head 'c,'
+   delete: base ',c'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 49; differing 9; alone after pairing 0

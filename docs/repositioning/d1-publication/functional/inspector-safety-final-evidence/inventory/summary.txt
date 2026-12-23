@@ -1,0 +1,90 @@
+## inventory-0.9.1.jsonl
+Approve on this device… (Checks tab) > dialog              320x568   places  18 share   3  across    167.8 down    42.45  second press: acted
+Approve on this device… (Checks tab) > dialog              390x844   places  26 share   4  across    167.8 down    37.17  second press: acted
+Approve on this device… (Checks tab) > dialog              640x360   places  11 share   4  across     94.8 down    35.36  second press: acted
+Approve on this device… (Checks tab) > dialog              844x390   places  11 share   0  across     -7.2 down     8.97  second press: -
+Approve on this device… (Checks tab) > dialog              1440x900  places  31 share   0  across  -361.23 down    22.17  second press: -
+Approve on this device… (toolbar) > dialog                 320x568   places   1 share   0  across   152.16 down  -131.09  second press: -
+Approve on this device… (toolbar) > dialog                 390x844   places   1 share   0  across    80.92 down  -298.56  second press: -
+Approve on this device… (toolbar) > dialog                 640x360   places   1 share   0  across   -96.08 down  -104.56  second press: -
+Approve on this device… (toolbar) > dialog                 844x390   places   1 share   0  across   -48.08 down  -158.56  second press: -
+Approve on this device… (toolbar) > dialog                 1440x900  places   1 share   0  across   -22.89 down  -427.56  second press: -
+Discard draft vN… (version menu) > dialog                  320x568   places   1 share   0  across   103.58 down    -72.5  second press: -
+Discard draft vN… (version menu) > dialog                  390x844   places   1 share   0  across    33.58 down     -200  second press: -
+Discard draft vN… (version menu) > dialog                  640x360   places   1 share   1  across   116.58 down     35.5  second press: acted
+Discard draft vN… (version menu) > dialog                  844x390   places   1 share   0  across   116.58 down     -1.5  second press: -
+Discard draft vN… (version menu) > dialog                  1440x900  places   1 share   0  across     -147 down   -294.5  second press: -
+Remove step…, a journey's step (Build)                     320x568   places   7 share   1  across   111.45 down       23  second press: acted
+Remove step…, a journey's step (Build)                     390x844   places   7 share   1  across   111.45 down        3  second press: acted
+Remove step…, a journey's step (Build)                     640x360   places   7 share   2  across   111.45 down       27  second press: acted
+Remove step…, a journey's step (Build)                     844x390   places   7 share   2  across   111.45 down       27  second press: acted
+Remove step…, a journey's step (Build)                     1440x900  places   6 share   0  across   111.45 down       -8  second press: -
+Remove what was copied (an unfinished restore) > dialog    320x568   places  20 share   4  across      251 down    33.59  second press: acted
+Remove what was copied (an unfinished restore) > dialog    390x844   places  33 share   4  across    215.7 down    33.92  second press: acted
+Remove what was copied (an unfinished restore) > dialog    640x360   places  16 share   3  across    35.44 down    37.66  second press: acted
+Remove what was copied (an unfinished restore) > dialog    844x390   places  15 share   3  across    40.44 down    37.02  second press: acted
+Remove what was copied (an unfinished restore) > dialog    1440x900  places  25 share   0  across  -105.75 down    16.97  second press: -
+Remove, a data field (inspector)                           320x568   places  14 share   0  across    -4.44 down      4.5  second press: -
+Remove, a data field (inspector)                           390x844   places  24 share   0  across   -72.33 down      -73  second press: -
+Remove, a data field (inspector)                           640x360   places   8 share   0  across  -322.33 down      1.5  second press: -
+Remove, a data field (inspector)                           844x390   places   8 share   0  across  -526.33 down    -15.5  second press: -
+Remove, a data field (inspector)                           1440x900  places  34 share   0  across   -21.33 down    -83.5  second press: -
+Remove, an element (Structure's toolbar)                   320x568   places  10 share   0  across       44 down  -249.69  second press: -
+Remove, an element (Structure's toolbar)                   390x844   places   1 share   0  across    -7.34 down  -257.69  second press: -
+Remove, an element (Structure's toolbar)                   640x360   places   7 share   0  across    -7.34 down     8.31  second press: -
+Remove, an element (Structure's toolbar)                   844x390   places   5 share   0  across    -7.34 down    -6.69  second press: -
+Remove, an element (Structure's toolbar)                   1440x900  places   1 share   0  across    28.66 down  -249.69  second press: -
+Remove…, a kept screen (Build)                             320x568   places   5 share   2  across    81.67 down       32  second press: acted
+Remove…, a kept screen (Build)                             390x844   places   1 share   0  across    81.67 down      -80  second press: -
+Remove…, a kept screen (Build)                             640x360   places   4 share   0  across    81.67 down       -4  second press: -
+Remove…, a kept screen (Build)                             844x390   places   4 share   0  across    81.67 down       -5  second press: -
+Remove…, a kept screen (Build)                             1440x900  places   1 share   0  across    81.67 down     -105  second press: -
+Remove…, a project (its card's menu) > dialog              320x568   not pressable at the opening position (see project-0.9.1)
+Remove…, a project (its card's menu) > dialog              390x844   places   1 share   0  across      170 down  -146.34  second press: -
+Remove…, a project (its card's menu) > dialog              640x360   places   1 share   0  across  -106.86 down   -71.69  second press: -
+Remove…, a project (its card's menu) > dialog              844x390   places   1 share   0  across  -106.86 down   -56.59  second press: -
+Remove…, a project (its card's menu) > dialog              1440x900  places   1 share   0  across  -284.86 down      -37  second press: -
+## project-0.9.1.jsonl
+Remove…, a project (its card's menu) > dialog              320x568   places  41 share   3  across   149.66 down       36  second press: acted
+Remove…, a project (its card's menu) > dialog              390x844   places  32 share   3  across      170 down    34.34  second press: acted
+Remove…, a project (its card's menu) > dialog              640x360   places  36 share   0  across  -106.86 down     3.31  second press: -
+Remove…, a project (its card's menu) > dialog              844x390   places  29 share   0  across  -106.86 down     3.41  second press: -
+Remove…, a project (its card's menu) > dialog              1440x900  places  16 share   0  across  -284.86 down       11  second press: -
+## inventory-1.0.jsonl
+Approve on this device… (Checks tab) > dialog              390x844   places  26 share   4  across   156.27 down    37.17  second press: acted
+Approve on this device… (Checks tab) > dialog              844x390   places  11 share   0  across   -18.73 down     8.97  second press: -
+Approve on this device… (toolbar) > dialog                 390x844   places   1 share   0  across    57.55 down  -298.56  second press: -
+Approve on this device… (toolbar) > dialog                 844x390   places   1 share   0  across   -61.94 down  -158.56  second press: -
+Discard draft vN… (version menu) > dialog                  390x844   places   1 share   0  across    33.58 down     -200  second press: -
+Discard draft vN… (version menu) > dialog                  844x390   places   1 share   0  across   116.58 down     -1.5  second press: -
+Remove step…, a journey's step (Build)                     390x844   places   7 share   1  across   111.45 down        3  second press: acted
+Remove step…, a journey's step (Build)                     844x390   places   7 share   2  across   111.45 down       27  second press: acted
+Remove what was copied (an unfinished restore) > dialog    390x844   places  32 share   4  across    215.7 down    33.92  second press: acted
+Remove what was copied (an unfinished restore) > dialog    844x390   places  14 share   3  across    40.44 down    37.02  second press: acted
+Remove, a data field (inspector)                           390x844   places  24 share   0  across   -72.33 down      -73  second press: -
+Remove, a data field (inspector)                           844x390   places   8 share   0  across  -526.33 down    -15.5  second press: -
+Remove, an element (Structure's toolbar)                   390x844   places   1 share   0  across    -7.34 down  -257.69  second press: -
+Remove, an element (Structure's toolbar)                   844x390   places   5 share   0  across    -7.34 down    -6.69  second press: -
+Remove…, a kept screen (Build)                             390x844   places   1 share   0  across    81.67 down      -80  second press: -
+Remove…, a kept screen (Build)                             844x390   places   4 share   0  across    81.67 down       -5  second press: -
+Remove…, a project (its card's menu) > dialog              390x844   places   1 share   0  across      170 down  -146.34  second press: -
+Remove…, a project (its card's menu) > dialog              844x390   places   1 share   0  across  -106.86 down   -56.59  second press: -
+## default.jsonl
+Remove, a project (the default build's Projects page)      320x568   places  24 share  24  across    72.09 down       32  second press: acted
+Remove, a project (the default build's Projects page)      390x844   places  25 share  25  across    72.09 down       32  second press: acted
+Remove, a project (the default build's Projects page)      640x360   places  15 share  15  across    72.09 down       32  second press: acted
+Remove, a project (the default build's Projects page)      844x390   places  16 share  16  across    72.09 down       32  second press: acted
+Remove, a project (the default build's Projects page)      1440x900  places  18 share  18  across    72.09 down       32  second press: acted
+## local.jsonl
+authority-approve-1.0 > dialog                             390x844   places  20 share   3  across      139 down       33  second press: acted
+authority-approve-1.0 > dialog                             844x390   places   8 share   0  across      -36 down        4  second press: not pressed: they never meet
+authority-approve-1.0 > dialog                             1440x900  places  21 share   0  across     -459 down       16  second press: not pressed: they never meet
+authority-publish > dialog                                 390x844   places  20 share   3  across      172 down       36  second press: acted
+authority-publish > dialog                                 844x390   places   8 share   3  across       77 down       43  second press: acted
+authority-publish > dialog                                 1440x900  places  25 share   0  across     -436 down       17  second press: not pressed: they never meet
+authority-withdraw > dialog                                390x844   places  20 share   0  across      -12 down       29  second press: not pressed: they never meet
+authority-withdraw > dialog                                844x390   places   8 share   2  across      118 down       29  second press: did not act (the button is disabled)
+authority-withdraw > dialog                                1440x900  places  22 share   0  across     -473 down       25  second press: not pressed: they never meet
+stop-concierge-test-0.9.1 > dialog                         390x844   places  20 share   3  across      109 down       37  second press: acted
+stop-concierge-test-0.9.1 > dialog                         844x390   places   8 share   0  across      -44 down       27  second press: not pressed: they never meet
+stop-concierge-test-0.9.1 > dialog                         1440x900  places  25 share   0  across     -588 down       12  second press: not pressed: they never meet

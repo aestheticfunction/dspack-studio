@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 61bad28..52b3146 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -131,7 +131,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     // IS-D7: a control the room does not hold moves only as far as its end stays in the room. But if the browser scrolled the
+     // panel back to it, what it showed (a text area's caret) is at the panel's top, under the tabs: that far, then.
+     const room = Math.floor(foot - box.bottom);
+-    const move = by <= room ? by : Math.max(room, lifted ? Math.min(by, Math.ceil(over.height) + GAP) : 0);
++    const move = by <= room ? by : Math.max(room, lifted && false ? Math.min(by, Math.ceil(over.height) + GAP) : 0);
+     if (move > 0) panel.scrollTop -= move;
+   };
+ 

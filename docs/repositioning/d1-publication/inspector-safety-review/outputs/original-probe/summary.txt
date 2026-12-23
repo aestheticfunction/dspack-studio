@@ -1,0 +1,259 @@
+== f5-confirmations-at-head
+  0.9.1 mouse 360x640   Remove… for the state third                  pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  0.9.1 mouse 360x640   Remove… for the state second                 pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  0.9.1 mouse 360x640   Remove… for the state data-collection        pressed  74, opened  37, sharing area   0, least sideways 18.3; under the pressed point: {'nothing that acts': 20, 'another control': 1, 'the same control': 16}
+  0.9.1 mouse 360x640   Remove for the data field Caption            pressed  74, opened  74, sharing area   0, least sideways 42.33; under the pressed point: {'another control': 19, 'nothing that acts': 8, 'the same control': 47}
+  0.9.1 mouse 390x844   Remove… for the state third                  pressed 100, opened  50, sharing area   0, least sideways 196.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 mouse 390x844   Remove… for the state second                 pressed 100, opened  50, sharing area   0, least sideways 196.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 mouse 390x844   Remove… for the state data-collection        pressed 100, opened  50, sharing area   0, least sideways 37.88; under the pressed point: {'nothing that acts': 21, 'the same control': 29}
+  0.9.1 mouse 390x844   Remove for the data field Caption            pressed 100, opened 100, sharing area   0, least sideways 72.33; under the pressed point: {'another control': 23, 'nothing that acts': 4, 'the same control': 73}
+  0.9.1 mouse 640x360   Remove… for the state third                  pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 mouse 640x360   Remove… for the state second                 pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 mouse 640x360   Remove… for the state data-collection        pressed  35, opened  18, sharing area   0, least sideways 287.88; under the pressed point: {'nothing that acts': 14, 'another control': 4}
+  0.9.1 mouse 640x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 322.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  0.9.1 mouse 667x375   Remove… for the state third                  pressed  38, opened  19, sharing area   0, least sideways 473.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 7}
+  0.9.1 mouse 667x375   Remove… for the state second                 pressed  38, opened  19, sharing area   0, least sideways 473.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 7}
+  0.9.1 mouse 667x375   Remove… for the state data-collection        pressed  38, opened  19, sharing area   0, least sideways 314.88; under the pressed point: {'nothing that acts': 16, 'another control': 3}
+  0.9.1 mouse 667x375   Remove for the data field Caption            pressed  38, opened  38, sharing area   0, least sideways 349.33; under the pressed point: {'nothing that acts': 13, 'another control': 8, 'the same control': 17}
+  0.9.1 mouse 768x1024  Remove… for the state third                  pressed 100, opened  50, sharing area   0, least sideways 574.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 mouse 768x1024  Remove… for the state second                 pressed 100, opened  50, sharing area   0, least sideways 574.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 mouse 768x1024  Remove… for the state data-collection        pressed 100, opened  50, sharing area   0, least sideways 415.88; under the pressed point: {'nothing that acts': 19, 'the same control': 31}
+  0.9.1 mouse 768x1024  Remove for the data field Caption            pressed 100, opened 100, sharing area   0, least sideways 450.33; under the pressed point: {'nothing that acts': 9, 'another control': 12, 'the same control': 79}
+  0.9.1 mouse 800x360   Remove… for the state third                  pressed  35, opened  18, sharing area   0, least sideways 606.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 mouse 800x360   Remove… for the state second                 pressed  35, opened  18, sharing area   0, least sideways 606.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 mouse 800x360   Remove… for the state data-collection        pressed  35, opened  18, sharing area   0, least sideways 447.88; under the pressed point: {'nothing that acts': 14, 'another control': 4}
+  0.9.1 mouse 800x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 482.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  0.9.1 mouse 844x390   Remove… for the state third                  pressed  40, opened  20, sharing area   0, least sideways 650.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 8}
+  0.9.1 mouse 844x390   Remove… for the state second                 pressed  40, opened  20, sharing area   0, least sideways 650.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 8}
+  0.9.1 mouse 844x390   Remove… for the state data-collection        pressed  40, opened  20, sharing area   0, least sideways 491.88; under the pressed point: {'nothing that acts': 16, 'another control': 4}
+  0.9.1 mouse 844x390   Remove for the data field Caption            pressed  40, opened  40, sharing area   0, least sideways 526.33; under the pressed point: {'another control': 8, 'nothing that acts': 13, 'the same control': 19}
+  0.9.1 mouse 880x450   Remove… for the state third                  pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  0.9.1 mouse 880x450   Remove… for the state second                 pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  0.9.1 mouse 880x450   Remove… for the state data-collection        pressed  48, opened  24, sharing area   0, least sideways 527.88; under the pressed point: {'nothing that acts': 15, 'another control': 4, 'the same control': 5}
+  0.9.1 mouse 880x450   Remove for the data field Caption            pressed  48, opened  48, sharing area   0, least sideways 562.33; under the pressed point: {'another control': 11, 'nothing that acts': 10, 'the same control': 27}
+  1.0   mouse 360x640   Remove… for the state third                  pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  1.0   mouse 360x640   Remove… for the state second                 pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  1.0   mouse 360x640   Remove… for the state data-collection        pressed  74, opened  37, sharing area   0, least sideways 18.3; under the pressed point: {'nothing that acts': 20, 'another control': 1, 'the same control': 16}
+  1.0   mouse 360x640   Remove for the data field Caption            pressed  74, opened  74, sharing area   0, least sideways 42.33; under the pressed point: {'another control': 19, 'nothing that acts': 8, 'the same control': 47}
+  1.0   mouse 390x844   Remove… for the state third                  pressed 100, opened  50, sharing area   0, least sideways 196.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  1.0   mouse 390x844   Remove… for the state second                 pressed 100, opened  50, sharing area   0, least sideways 196.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  1.0   mouse 390x844   Remove… for the state data-collection        pressed 100, opened  50, sharing area   0, least sideways 37.88; under the pressed point: {'nothing that acts': 21, 'the same control': 29}
+  1.0   mouse 390x844   Remove for the data field Caption            pressed 100, opened 100, sharing area   0, least sideways 72.33; under the pressed point: {'another control': 23, 'nothing that acts': 4, 'the same control': 73}
+  1.0   mouse 640x360   Remove… for the state third                  pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  1.0   mouse 640x360   Remove… for the state second                 pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  1.0   mouse 640x360   Remove… for the state data-collection        pressed  35, opened  18, sharing area   0, least sideways 287.88; under the pressed point: {'nothing that acts': 14, 'another control': 4}
+  1.0   mouse 640x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 322.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  1.0   mouse 667x375   Remove… for the state third                  pressed  38, opened  19, sharing area   0, least sideways 473.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 7}
+  1.0   mouse 667x375   Remove… for the state second                 pressed  38, opened  19, sharing area   0, least sideways 473.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 7}
+  1.0   mouse 667x375   Remove… for the state data-collection        pressed  38, opened  19, sharing area   0, least sideways 314.88; under the pressed point: {'nothing that acts': 16, 'another control': 3}
+  1.0   mouse 667x375   Remove for the data field Caption            pressed  38, opened  38, sharing area   0, least sideways 349.33; under the pressed point: {'nothing that acts': 13, 'another control': 8, 'the same control': 17}
+  1.0   mouse 768x1024  Remove… for the state third                  pressed 100, opened  50, sharing area   0, least sideways 574.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  1.0   mouse 768x1024  Remove… for the state second                 pressed 100, opened  50, sharing area   0, least sideways 574.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  1.0   mouse 768x1024  Remove… for the state data-collection        pressed 100, opened  50, sharing area   0, least sideways 415.88; under the pressed point: {'nothing that acts': 19, 'the same control': 31}
+  1.0   mouse 768x1024  Remove for the data field Caption            pressed 100, opened 100, sharing area   0, least sideways 450.33; under the pressed point: {'nothing that acts': 9, 'another control': 12, 'the same control': 79}
+  1.0   mouse 800x360   Remove… for the state third                  pressed  35, opened  18, sharing area   0, least sideways 606.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  1.0   mouse 800x360   Remove… for the state second                 pressed  35, opened  18, sharing area   0, least sideways 606.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  1.0   mouse 800x360   Remove… for the state data-collection        pressed  35, opened  18, sharing area   0, least sideways 447.88; under the pressed point: {'nothing that acts': 14, 'another control': 4}
+  1.0   mouse 800x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 482.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  1.0   mouse 844x390   Remove… for the state third                  pressed  40, opened  20, sharing area   0, least sideways 650.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 8}
+  1.0   mouse 844x390   Remove… for the state second                 pressed  40, opened  20, sharing area   0, least sideways 650.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 8}
+  1.0   mouse 844x390   Remove… for the state data-collection        pressed  40, opened  20, sharing area   0, least sideways 491.88; under the pressed point: {'nothing that acts': 16, 'another control': 4}
+  1.0   mouse 844x390   Remove for the data field Caption            pressed  40, opened  40, sharing area   0, least sideways 526.33; under the pressed point: {'another control': 8, 'nothing that acts': 13, 'the same control': 19}
+  1.0   mouse 880x450   Remove… for the state third                  pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  1.0   mouse 880x450   Remove… for the state second                 pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  1.0   mouse 880x450   Remove… for the state data-collection        pressed  48, opened  24, sharing area   0, least sideways 527.88; under the pressed point: {'nothing that acts': 15, 'another control': 4, 'the same control': 5}
+  1.0   mouse 880x450   Remove for the data field Caption            pressed  48, opened  48, sharing area   0, least sideways 562.33; under the pressed point: {'another control': 11, 'nothing that acts': 10, 'the same control': 27}
+
+== f5-confirmation-taps-at-head
+  0.9.1 tap   360x640   Remove… for the state third                  pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  0.9.1 tap   360x640   Remove… for the state second                 pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  0.9.1 tap   360x640   Remove… for the state data-collection        pressed  74, opened  37, sharing area   0, least sideways 18.3; under the pressed point: {'nothing that acts': 20, 'another control': 1, 'the same control': 16}
+  0.9.1 tap   360x640   Remove for the data field Caption            pressed  74, opened  74, sharing area   0, least sideways 42.33; under the pressed point: {'another control': 19, 'nothing that acts': 8, 'the same control': 47}
+  0.9.1 tap   360x640   Remove… for the state third                  pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  0.9.1 tap   360x640   Remove… for the state second                 pressed  74, opened  37, sharing area   0, least sideways 166.06; under the pressed point: {'nothing that acts': 12, 'the same control': 25}
+  0.9.1 tap   360x640   Remove… for the state data-collection        pressed  74, opened  37, sharing area   0, least sideways 18.3; under the pressed point: {'nothing that acts': 20, 'another control': 1, 'the same control': 16}
+  0.9.1 tap   360x640   Remove for the data field Caption            pressed  74, opened  74, sharing area   0, least sideways 42.33; under the pressed point: {'another control': 19, 'nothing that acts': 8, 'the same control': 47}
+  0.9.1 tap   390x844   Remove… for the state third                  pressed 100, opened  50, sharing area   0, least sideways 196.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 tap   390x844   Remove… for the state second                 pressed 100, opened  50, sharing area   0, least sideways 196.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 tap   390x844   Remove… for the state data-collection        pressed 100, opened  50, sharing area   0, least sideways 37.88; under the pressed point: {'nothing that acts': 21, 'the same control': 29}
+  0.9.1 tap   390x844   Remove for the data field Caption            pressed 100, opened 100, sharing area   0, least sideways 72.33; under the pressed point: {'another control': 23, 'nothing that acts': 4, 'the same control': 73}
+  0.9.1 tap   640x360   Remove… for the state third                  pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 tap   640x360   Remove… for the state second                 pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 tap   640x360   Remove… for the state data-collection        pressed  35, opened  18, sharing area   0, least sideways 287.88; under the pressed point: {'nothing that acts': 14, 'another control': 4}
+  0.9.1 tap   640x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 322.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  0.9.1 tap   640x360   Remove… for the state third                  pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 tap   640x360   Remove… for the state second                 pressed  35, opened  18, sharing area   0, least sideways 446.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 tap   640x360   Remove… for the state data-collection        pressed  35, opened  18, sharing area   0, least sideways 287.88; under the pressed point: {'nothing that acts': 14, 'another control': 4}
+  0.9.1 tap   640x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 322.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  0.9.1 tap   667x375   Remove… for the state third                  pressed  38, opened  19, sharing area   0, least sideways 473.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 7}
+  0.9.1 tap   667x375   Remove… for the state second                 pressed  38, opened  19, sharing area   0, least sideways 473.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 7}
+  0.9.1 tap   667x375   Remove… for the state data-collection        pressed  38, opened  19, sharing area   0, least sideways 314.88; under the pressed point: {'nothing that acts': 16, 'another control': 3}
+  0.9.1 tap   667x375   Remove for the data field Caption            pressed  38, opened  38, sharing area   0, least sideways 349.33; under the pressed point: {'nothing that acts': 13, 'another control': 8, 'the same control': 17}
+  0.9.1 tap   768x1024  Remove… for the state third                  pressed 100, opened  50, sharing area   0, least sideways 574.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 tap   768x1024  Remove… for the state second                 pressed 100, opened  50, sharing area   0, least sideways 574.06; under the pressed point: {'nothing that acts': 12, 'the same control': 38}
+  0.9.1 tap   768x1024  Remove… for the state data-collection        pressed 100, opened  50, sharing area   0, least sideways 415.88; under the pressed point: {'nothing that acts': 19, 'the same control': 31}
+  0.9.1 tap   768x1024  Remove for the data field Caption            pressed 100, opened 100, sharing area   0, least sideways 450.33; under the pressed point: {'nothing that acts': 9, 'another control': 12, 'the same control': 79}
+  0.9.1 tap   800x360   Remove… for the state third                  pressed  35, opened  18, sharing area   0, least sideways 606.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 tap   800x360   Remove… for the state second                 pressed  35, opened  18, sharing area   0, least sideways 606.06; under the pressed point: {'nothing that acts': 10, 'another control': 2, 'the same control': 6}
+  0.9.1 tap   800x360   Remove… for the state data-collection        pressed  35, opened  18, sharing area   0, least sideways 447.88; under the pressed point: {'nothing that acts': 14, 'another control': 4}
+  0.9.1 tap   800x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 482.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  0.9.1 tap   844x390   Remove… for the state third                  pressed  40, opened  20, sharing area   0, least sideways 650.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 8}
+  0.9.1 tap   844x390   Remove… for the state second                 pressed  40, opened  20, sharing area   0, least sideways 650.06; under the pressed point: {'nothing that acts': 11, 'another control': 1, 'the same control': 8}
+  0.9.1 tap   844x390   Remove… for the state data-collection        pressed  40, opened  20, sharing area   0, least sideways 491.88; under the pressed point: {'nothing that acts': 16, 'another control': 4}
+  0.9.1 tap   844x390   Remove for the data field Caption            pressed  40, opened  39, sharing area   0, least sideways 526.33; under the pressed point: {'another control': 8, 'nothing that acts': 13, 'the same control': 18}
+  0.9.1 tap   880x450   Remove… for the state third                  pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  0.9.1 tap   880x450   Remove… for the state second                 pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  0.9.1 tap   880x450   Remove… for the state data-collection        pressed  48, opened  24, sharing area   0, least sideways 527.88; under the pressed point: {'nothing that acts': 15, 'another control': 4, 'the same control': 5}
+  0.9.1 tap   880x450   Remove for the data field Caption            pressed  48, opened  48, sharing area   0, least sideways 562.33; under the pressed point: {'another control': 11, 'nothing that acts': 10, 'the same control': 27}
+  0.9.1 tap   880x450   Remove… for the state third                  pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  0.9.1 tap   880x450   Remove… for the state second                 pressed  48, opened  24, sharing area   0, least sideways 686.06; under the pressed point: {'nothing that acts': 12, 'the same control': 12}
+  0.9.1 tap   880x450   Remove… for the state data-collection        pressed  48, opened  24, sharing area   0, least sideways 527.88; under the pressed point: {'nothing that acts': 15, 'another control': 4, 'the same control': 5}
+  0.9.1 tap   880x450   Remove for the data field Caption            pressed  48, opened  48, sharing area   0, least sideways 562.33; under the pressed point: {'another control': 11, 'nothing that acts': 10, 'the same control': 27}
+
+== f5-confirmations-more-sizes-at-head
+  0.9.1 mouse 360x740   Remove… for the state data-collection        pressed 169, opened  85, sharing area   0, least sideways 18.3; under the pressed point: {'nothing that acts': 39, 'the same control': 46}
+  0.9.1 mouse 360x800   Remove… for the state data-collection        pressed 186, opened  93, sharing area   0, least sideways 18.3; under the pressed point: {'nothing that acts': 39, 'the same control': 54}
+  0.9.1 mouse 375x548   Remove… for the state data-collection        pressed 117, opened  59, sharing area   0, least sideways 22.88; under the pressed point: {'nothing that acts': 32, 'another control': 7, 'the same control': 20}
+  0.9.1 mouse 375x667   Remove… for the state data-collection        pressed 149, opened  75, sharing area   0, least sideways 22.88; under the pressed point: {'nothing that acts': 39, 'the same control': 36}
+  0.9.1 mouse 390x664   Remove… for the state data-collection        pressed 149, opened  75, sharing area   0, least sideways 37.88; under the pressed point: {'nothing that acts': 39, 'the same control': 36}
+  0.9.1 mouse 412x732   Remove… for the state data-collection        pressed 167, opened  84, sharing area   0, least sideways 59.88; under the pressed point: {'nothing that acts': 39, 'the same control': 45}
+  0.9.1 mouse 414x896   Remove… for the state data-collection        pressed 194, opened  97, sharing area   0, least sideways 61.88; under the pressed point: {'nothing that acts': 39, 'the same control': 58}
+  0.9.1 mouse 820x1180  Remove… for the state data-collection        pressed 194, opened  97, sharing area   0, least sideways 467.88; under the pressed point: {'nothing that acts': 35, 'the same control': 62}
+
+== f5-confirmations-at-main
+  0.9.1 mouse 360x640   Remove… for the state third                  pressed  74, opened  74, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 50}
+  0.9.1 mouse 360x640   Remove… for the state second                 pressed  74, opened  74, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 50}
+  0.9.1 mouse 360x640   Remove… for the state data-collection        pressed  74, opened  74, sharing area   4, least sideways 0; under the pressed point: {'nothing that acts': 40, 'another control': 1, 'the same control': 33}
+  0.9.1 mouse 360x640   Remove for the data field Caption            pressed  74, opened  74, sharing area   0, least sideways 42.33; under the pressed point: {'another control': 19, 'nothing that acts': 8, 'the same control': 47}
+  0.9.1 mouse 640x360   Remove… for the state third                  pressed  35, opened  35, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 11}
+  0.9.1 mouse 640x360   Remove… for the state second                 pressed  35, opened  35, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 11}
+  0.9.1 mouse 640x360   Remove… for the state data-collection        pressed  35, opened  35, sharing area  14, least sideways 0; under the pressed point: {'nothing that acts': 27, 'another control': 8}
+  0.9.1 mouse 640x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 322.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  0.9.1 mouse 844x390   Remove… for the state third                  pressed  40, opened  40, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 16}
+  0.9.1 mouse 844x390   Remove… for the state second                 pressed  40, opened  40, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 16}
+  0.9.1 mouse 844x390   Remove… for the state data-collection        pressed  40, opened  40, sharing area  14, least sideways 0; under the pressed point: {'nothing that acts': 33, 'another control': 7}
+  0.9.1 mouse 844x390   Remove for the data field Caption            pressed  40, opened  40, sharing area   0, least sideways 526.33; under the pressed point: {'another control': 8, 'nothing that acts': 13, 'the same control': 19}
+  0.9.1 tap   360x640   Remove… for the state third                  pressed  74, opened  74, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 50}
+  0.9.1 tap   360x640   Remove… for the state second                 pressed  74, opened  74, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 50}
+  0.9.1 tap   360x640   Remove… for the state data-collection        pressed  74, opened  74, sharing area   4, least sideways 0; under the pressed point: {'nothing that acts': 40, 'another control': 1, 'the same control': 33}
+  0.9.1 tap   360x640   Remove for the data field Caption            pressed  74, opened  74, sharing area   0, least sideways 42.33; under the pressed point: {'another control': 19, 'nothing that acts': 8, 'the same control': 47}
+  0.9.1 tap   640x360   Remove… for the state third                  pressed  35, opened  35, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 11}
+  0.9.1 tap   640x360   Remove… for the state second                 pressed  35, opened  35, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 11}
+  0.9.1 tap   640x360   Remove… for the state data-collection        pressed  35, opened  35, sharing area  14, least sideways 0; under the pressed point: {'nothing that acts': 27, 'another control': 8}
+  0.9.1 tap   640x360   Remove for the data field Caption            pressed  35, opened  35, sharing area   0, least sideways 322.33; under the pressed point: {'nothing that acts': 14, 'another control': 7, 'the same control': 14}
+  0.9.1 tap   844x390   Remove… for the state third                  pressed  40, opened  40, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 16}
+  0.9.1 tap   844x390   Remove… for the state second                 pressed  40, opened  40, sharing area   0, least sideways 146.23; under the pressed point: {'nothing that acts': 24, 'the same control': 16}
+  0.9.1 tap   844x390   Remove… for the state data-collection        pressed  40, opened  40, sharing area  14, least sideways 0; under the pressed point: {'nothing that acts': 33, 'another control': 7}
+  0.9.1 tap   844x390   Remove for the data field Caption            pressed  40, opened  39, sharing area   0, least sideways 526.33; under the pressed point: {'another control': 8, 'nothing that acts': 13, 'the same control': 18}
+
+== f5-double-press-at-head
+  {"p": "CX", "size": "844x390", "gap": 100, "how": "mouse", "v": "0.9.1", "found": false} ""
+  {"p": "CX", "size": "844x390", "gap": 400, "how": "mouse", "v": "0.9.1", "found": false} ""
+  {"p": "CX", "size": "844x390", "gap": 1000, "how": "mouse", "v": "0.9.1", "found": false} ""
+  {"p": "CX", "size": "360x640", "gap": 100, "how": "mouse", "v": "0.9.1", "found": false} ""
+  {"p": "CX", "size": "360x640", "gap": 400, "how": "mouse", "v": "0.9.1", "found": false} ""
+  {"p": "CX", "size": "360x640", "gap": 1000, "how": "mouse", "v": "0.9.1", "found": false} ""
+  {"p": "CXT", "size": "844x390", "gap": 100, "how": "tap", "v": "0.9.1", "found": false} ""
+  {"p": "CXT", "size": "844x390", "gap": 400, "how": "tap", "v": "0.9.1", "found": false} ""
+  {"p": "CXT", "size": "844x390", "gap": 1000, "how": "tap", "v": "0.9.1", "found": false} ""
+  {"p": "CXT", "size": "360x640", "gap": 100, "how": "tap", "v": "0.9.1", "found": false} ""
+  {"p": "CXT", "size": "360x640", "gap": 400, "how": "tap", "v": "0.9.1", "found": false} ""
+  {"p": "CX", "size": "844x390", "gap": 100, "how": "mouse", "v": "1.0", "found": false} ""
+  {"p": "CXT", "size": "360x640", "gap": 1000, "how": "tap", "v": "0.9.1", "found": false} ""
+  {"p": "CX", "size": "844x390", "gap": 400, "how": "mouse", "v": "1.0", "found": false} ""
+  {"p": "CX", "size": "844x390", "gap": 1000, "how": "mouse", "v": "1.0", "found": false} ""
+  {"p": "CX", "size": "360x640", "gap": 100, "how": "mouse", "v": "1.0", "found": false} ""
+  {"p": "CX", "size": "360x640", "gap": 400, "how": "mouse", "v": "1.0", "found": false} ""
+  {"p": "CXT", "size": "844x390", "gap": 100, "how": "tap", "v": "1.0", "found": false} ""
+  {"p": "CX", "size": "360x640", "gap": 1000, "how": "mouse", "v": "1.0", "found": false} ""
+  {"p": "CXT", "size": "844x390", "gap": 400, "how": "tap", "v": "1.0", "found": false} ""
+  {"p": "CXT", "size": "844x390", "gap": 1000, "how": "tap", "v": "1.0", "found": false} ""
+  {"p": "CXT", "size": "360x640", "gap": 100, "how": "tap", "v": "1.0", "found": false} ""
+  {"p": "CXT", "size": "360x640", "gap": 400, "how": "tap", "v": "1.0", "found": false} ""
+  {"p": "CXT", "size": "360x640", "gap": 1000, "how": "tap", "v": "1.0", "found": false} ""
+
+== f5-double-press-at-main
+  {"p": "CX", "size": "844x390", "gap": 100, "how": "mouse", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CX", "size": "844x390", "gap": 400, "how": "mouse", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CX", "size": "844x390", "gap": 1000, "how": "mouse", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CX", "size": "360x640", "gap": 100, "how": "mouse", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CX", "size": "360x640", "gap": 400, "how": "mouse", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CX", "size": "360x640", "gap": 1000, "how": "mouse", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CXT", "size": "844x390", "gap": 100, "how": "tap", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CXT", "size": "844x390", "gap": 400, "how": "tap", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CXT", "size": "844x390", "gap": 1000, "how": "tap", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CXT", "size": "360x640", "gap": 100, "how": "tap", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CXT", "size": "360x640", "gap": 400, "how": "tap", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+  {"p": "CXT", "size": "360x640", "gap": 1000, "how": "tap", "v": "0.9.1", "found": true, "state": "data-collection", "removingButton": "Remove it and update 3 declarations", "statesBefore": "third,second,data-collection", "statesAfter": "third,second", "removed": true, "said": "The data collection state is removed. The checks need to run again."} ""
+
+== rl5-walk-at-head: 56 records
+  Q1 0.9.1 1024x768  forward 20 stops {'clear': 20}; backward 26 stops {'clear': 26}; not clear: []
+  Q1 0.9.1 1440x900  forward 20 stops {'clear': 20}; backward 26 stops {'clear': 26}; not clear: []
+  Q1 0.9.1 320x568   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 0.9.1 360x800   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 0.9.1 390x844   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 0.9.1 768x1024  forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 0.9.1 800x360   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 0.9.1 844x390   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 1.0   1024x768  forward 20 stops {'clear': 20}; backward 26 stops {'clear': 26}; not clear: []
+  Q1 1.0   1440x900  forward 20 stops {'clear': 20}; backward 26 stops {'clear': 26}; not clear: []
+  Q1 1.0   320x568   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 1.0   360x800   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 1.0   390x844   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 1.0   768x1024  forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 1.0   800x360   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q1 1.0   844x390   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 90}; not clear: []
+  Q2 0.9.1 restore   1024x768  opened on BUTTON:Cancel: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 52 stops from 13 positions, not clear 0
+  Q2 0.9.1 restore   1440x900  opened on BUTTON:Cancel: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 44 stops from 11 positions, not clear 0
+  Q2 0.9.1 restore   360x800   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 60 stops from 15 positions, not clear 0
+  Q2 0.9.1 restore   390x844   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 52 stops from 13 positions, not clear 0
+  Q2 0.9.1 restore   768x1024  opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 40 stops from 10 positions, not clear 0
+  Q2 0.9.1 restore   844x390   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 60 stops from 15 positions, not clear 0
+  Q2 0.9.1 withdraw  1024x768  opened on BUTTON:Keep it approved: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 56 stops from 14 positions, not clear 0
+  Q2 0.9.1 withdraw  1440x900  opened on BUTTON:Keep it approved: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 48 stops from 12 positions, not clear 0
+  Q2 0.9.1 withdraw  360x800   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 64 stops from 16 positions, not clear 0
+  Q2 0.9.1 withdraw  390x844   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 60 stops from 15 positions, not clear 0
+  Q2 0.9.1 withdraw  768x1024  opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 40 stops from 10 positions, not clear 0
+  Q2 0.9.1 withdraw  844x390   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 60 stops from 15 positions, not clear 0
+  Q2 1.0   restore   1024x768  opened on BUTTON:Cancel: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 56 stops from 14 positions, not clear 0
+  Q2 1.0   restore   1440x900  opened on BUTTON:Cancel: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 48 stops from 12 positions, not clear 0
+  Q2 1.0   restore   360x800   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 60 stops from 15 positions, not clear 0
+  Q2 1.0   restore   390x844   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 56 stops from 14 positions, not clear 0
+  Q2 1.0   restore   768x1024  opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 40 stops from 10 positions, not clear 0
+  Q2 1.0   restore   844x390   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 60 stops from 15 positions, not clear 0
+  Q2 1.0   withdraw  1024x768  opened on BUTTON:Keep it approved: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 60 stops from 15 positions, not clear 0
+  Q2 1.0   withdraw  1440x900  opened on BUTTON:Keep it approved: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 52 stops from 13 positions, not clear 0
+  Q2 1.0   withdraw  360x800   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 68 stops from 17 positions, not clear 0
+  Q2 1.0   withdraw  390x844   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 64 stops from 16 positions, not clear 0
+  Q2 1.0   withdraw  768x1024  opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 40 stops from 10 positions, not clear 0
+  Q2 1.0   withdraw  844x390   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 60 stops from 15 positions, not clear 0
+
+== rl5-walk-at-main: 28 records
+  Q1 0.9.1 1024x768  forward 20 stops {'clear': 20}; backward 26 stops {'clear': 24, 'tabs:wholly+outside-port:partly': 1, 'tabs:partly': 1}; not clear: [{'id': 'state-preview', 'verdict': 'tabs:wholly+outside-port:partly', 'box': [57, 89], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'new-field-maxLength', 'verdict': 'tabs:partly', 'box': [57, 100], 'shown': 0.26, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,self,self,self'}]
+  Q1 0.9.1 1440x900  forward 20 stops {'clear': 20}; backward 26 stops {'clear': 24, 'tabs:partly+outside-port:partly': 2}; not clear: [{'id': 'state-title-input', 'verdict': 'tabs:partly+outside-port:partly', 'box': [57, 100], 'shown': 0.24, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,self,self,self'}, {'id': 'new-field-example', 'verdict': 'tabs:partly+outside-port:partly', 'box': [57, 100], 'shown': 0.25, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,self,self,self'}]
+  Q1 0.9.1 320x568   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 79, 'tabs:partly': 4, 'tabs:wholly': 7}; not clear: [{'id': 'state-purpose', 'verdict': 'tabs:partly', 'box': [126, 170], 'shown': 0.53, 'points': 'tabs,tabs,tabs,self,self,self,self,self,self'}, {'id': 'state-title-input', 'verdict': 'tabs:wholly', 'box': [103, 147], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'new-field-example', 'verdict': 'tabs:wholly', 'box': [104, 148], 'shown': 0.01, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}]
+  Q1 0.9.1 360x800   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 80, 'tabs:wholly': 7, 'tabs:partly': 3}; not clear: [{'id': 'state-purpose', 'verdict': 'tabs:wholly', 'box': [145, 189], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'state-rename-input', 'verdict': 'tabs:wholly', 'box': [145, 189], 'shown': 0.01, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'new-field-cancel', 'verdict': 'tabs:wholly', 'box': [145, 189], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}]
+  Q1 0.9.1 390x844   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 83, 'tabs:wholly': 6, 'tabs:partly': 1}; not clear: [{'id': 'state-purpose', 'verdict': 'tabs:wholly', 'box': [165, 209], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'state-rename-input', 'verdict': 'tabs:wholly', 'box': [165, 209], 'shown': 0.01, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'new-field-cancel', 'verdict': 'tabs:wholly', 'box': [165, 209], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}]
+  Q1 0.9.1 768x1024  forward 70 stops {'clear': 70}; backward 90 stops {'clear': 73, 'tabs:wholly': 3, 'tabs:wholly+outside-port:partly': 4, 'tabs:partly': 10}; not clear: [{'id': 'state-purpose', 'verdict': 'tabs:wholly', 'box': [345, 389], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'state-rename-input', 'verdict': 'tabs:wholly+outside-port:partly', 'box': [345, 389], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'new-field-cancel', 'verdict': 'tabs:partly', 'box': [375, 419], 'shown': 0.67, 'points': 'tabs,tabs,tabs,self,self,self,self,self,self'}]
+  Q1 0.9.1 800x360   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 58, 'tabs:wholly': 16, 'tabs:partly': 10, 'tabs:wholly+outside-port:partly': 6}; not clear: [{'id': 'state-purpose', 'verdict': 'tabs:wholly', 'box': [66, 110], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'state-preview', 'verdict': 'tabs:partly', 'box': [77, 121], 'shown': 0.25, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,self,self,self'}, {'id': 'new-field-cancel', 'verdict': 'tabs:wholly+outside-port:partly', 'box': [65, 109], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}]
+  Q1 0.9.1 844x390   forward 70 stops {'clear': 70}; backward 90 stops {'clear': 67, 'tabs:wholly+outside-port:partly': 4, 'tabs:wholly': 7, 'tabs:partly': 12}; not clear: [{'id': 'state-purpose', 'verdict': 'tabs:wholly+outside-port:partly', 'box': [71, 115], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'state-rename-input', 'verdict': 'tabs:wholly', 'box': [71, 115], 'shown': 0, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs,tabs'}, {'id': 'state-row-data-collection', 'verdict': 'tabs:partly', 'box': [71, 124], 'shown': 0.17, 'points': 'tabs,tabs,tabs,tabs,tabs,tabs,self,self,self'}]
+  Q2 0.9.1 restore   1024x768  opened on BUTTON:Cancel: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 52 stops from 13 positions, not clear 0
+  Q2 0.9.1 restore   1440x900  opened on BUTTON:Cancel: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 44 stops from 11 positions, not clear 0
+  Q2 0.9.1 restore   360x800   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 60 stops from 15 positions, not clear 0
+  Q2 0.9.1 restore   390x844   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 52 stops from 13 positions, not clear 0
+  Q2 0.9.1 restore   768x1024  opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 40 stops from 10 positions, not clear 0
+  Q2 0.9.1 restore   844x390   opened on BUTTON:Cancel: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 24; wheel: 60 stops from 15 positions, not clear 0
+  Q2 0.9.1 withdraw  1024x768  opened on BUTTON:Keep it approved: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 56 stops from 14 positions, not clear 0
+  Q2 0.9.1 withdraw  1440x900  opened on BUTTON:Keep it approved: clear; Tab {'clear': 5}; Shift+Tab {'clear': 2}; its own buttons not clear: 0 of 2; wheel: 48 stops from 12 positions, not clear 0
+  Q2 0.9.1 withdraw  360x800   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 70, 'tabs:partly': 10}; its own buttons not clear: 0 of 20; wheel: 64 stops from 16 positions, not clear 0; e.g. [{"id": "test-in-playground", "verdict": "tabs:partly", "box": [172, 216], "shown": 0.6, "points": "tabs,tabs,tabs,self,self,self,self,self,self"}, {"id": "test-in-playground", "verdict": "tabs:partly", "box": [172, 216], "shown": 0.6, "points": "tabs,tabs,tab
+  Q2 0.9.1 withdraw  390x844   opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 60 stops from 15 positions, not clear 0
+  Q2 0.9.1 withdraw  768x1024  opened on BUTTON:Keep it approved: clear; Tab {'clear': 80}; Shift+Tab {'clear': 80}; its own buttons not clear: 0 of 20; wheel: 40 stops from 10 positions, not clear 0
+  Q2 0.9.1 withdraw  844x390   opened on BUTTON:Keep it approved: clear; Tab {'clear': 60, 'tabs:partly': 20}; Shift+Tab {'clear': 60, 'tabs:partly': 20}; its own buttons not clear: 0 of 20; wheel: 60 stops from 15 positions, not clear 15; e.g. [{"id": "test-in-playground", "verdict": "tabs:partly", "box": [90, 134], "shown": 0.43, "points": "tabs,tabs,tabs,tabs,tabs,tabs,self,self,self"}, {"id": "SUMMARY:Technical details", "verdict": "tabs:partly", "box": [90, 134], "shown": 0.43, "points": "tabs,t
+
+
+== rl5-pairs-at-head: Q5, from every wheel position of the panel and from every control shown clear there, one Tab: where the next control lands
+  Q5 0.9.1 390x844   606 single Tabs; not clear 0; by verdict {}
+  Q5 0.9.1 360x800   611 single Tabs; not clear 0; by verdict {}
+  Q5 0.9.1 768x1024  565 single Tabs; not clear 0; by verdict {}
+  Q5 0.9.1 844x390   416 single Tabs; not clear 0; by verdict {}
+  total 2198 single Tabs

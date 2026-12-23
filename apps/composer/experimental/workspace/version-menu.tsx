@@ -11,8 +11,12 @@
  * closes it and moves on. A pointer press outside closes it. The button keeps the test id of the picker it replaces,
  * `version-select`, and carries the version shown as `data-version`.
  */
-import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import type { Box } from "./confirm-place";
 import { Icon } from "./icons";
+
+/** The box of a control a pointer pressed; null for a keyboard's or an assistive technology's click (`detail` 0). */
+export const pressedBox = (e: ReactMouseEvent<HTMLElement>): Box | null => (e.detail > 0 ? e.currentTarget.getBoundingClientRect() : null);
 
 export interface VersionRow {
   version: number;
@@ -22,7 +26,8 @@ export interface VersionRow {
 export interface VersionAction {
   id: string;
   label: string;
-  run: () => void;
+  /** `pressed`: where the item stood, if a pointer pressed it (IS-RL-6). */
+  run: (pressed: Box | null) => void;
 }
 
 export function VersionMenu({
@@ -180,9 +185,10 @@ export function VersionMenu({
               role="menuitem"
               tabIndex={-1}
               className="cl-vmenu__item cl-vmenu__item--action"
-              onClick={() => {
+              onClick={(e) => {
+                const pressed = pressedBox(e);
                 setOpen(false);
-                a.run();
+                a.run(pressed);
               }}
               data-testid={a.id}
             >

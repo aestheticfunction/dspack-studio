@@ -1,0 +1,25 @@
+
+Running 20 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.9s)
+  ✓   1 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (8.1s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.7s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.7s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (10.0s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.2s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.1s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (11.0s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (8.1s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.0s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.4s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.8s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.6s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (11.6s)
+  ✓  15 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.7s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (9.6s)
+  ✓  18 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.3s)
+  ✓  17 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.5s)
+  ✓  20 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.8s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-is-c.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.1s)
+
+  20 passed (1.5m)

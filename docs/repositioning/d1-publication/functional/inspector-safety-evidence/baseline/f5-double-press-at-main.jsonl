@@ -1,0 +1,24 @@
+{"case":"Withdraw approval…","size":"320x568","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":28,"shared":4,"pressed":true,"area":[146,43.75],"result":"WITHDRAWN"}
+{"case":"Remove… for a state nothing depends on","size":"320x568","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":29,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Remove… for a state others depend on","size":"320x568","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":29,"shared":4,"pressed":true,"area":[80.7,40.94],"result":"REMOVED"}
+{"case":"Remove… for a state others depend on","size":"320x568","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":29,"shared":4,"pressed":true,"area":[80.7,40.94],"result":"REMOVED"}
+{"case":"Remove… for a state nothing depends on","size":"320x568","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":29,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Withdraw approval…","size":"320x568","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":28,"shared":4,"pressed":true,"area":[146,43.75],"result":"WITHDRAWN"}
+{"case":"Remove… for a state nothing depends on","size":"360x640","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":34,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Remove… for a state others depend on","size":"360x640","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":34,"shared":2,"pressed":true,"area":[11.95,16.06],"result":"REMOVED"}
+{"case":"Withdraw approval…","size":"360x640","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":27,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Withdraw approval…","size":"360x640","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":27,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Remove… for a state others depend on","size":"360x640","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":34,"shared":2,"pressed":true,"area":[11.95,16.06],"result":"REMOVED"}
+{"case":"Remove… for a state others depend on","size":"844x390","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":17,"shared":7,"pressed":true,"area":[11.95,39.06],"result":"REMOVED"}
+{"case":"Remove… for a state nothing depends on","size":"360x640","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":34,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Remove… for a state nothing depends on","size":"844x390","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":17,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Withdraw approval…","size":"844x390","v":"0.9.1","how":"mouse","gap":100,"scroller":"panel","places":23,"shared":6,"pressed":true,"area":[146,38.23],"result":"WITHDRAWN"}
+{"case":"Remove… for a state nothing depends on","size":"844x390","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":17,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Remove… for a state others depend on","size":"844x390","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":17,"shared":7,"pressed":true,"area":[11.95,39.06],"result":"REMOVED"}
+{"case":"Withdraw approval…","size":"844x390","v":"0.9.1","how":"tap","gap":1000,"scroller":"panel","places":23,"shared":6,"pressed":true,"area":[146,38.23],"result":"WITHDRAWN"}
+{"case":"Remove… for a state others depend on","size":"1024x480","v":"0.9.1","how":"mouse","gap":100,"scroller":"page","places":35,"shared":2,"pressed":true,"area":[80.7,17.06],"result":"REMOVED"}
+{"case":"Withdraw approval…","size":"1024x480","v":"0.9.1","how":"mouse","gap":100,"scroller":"page","places":29,"shared":5,"pressed":true,"area":[146,27.38],"result":"WITHDRAWN"}
+{"case":"Remove… for a state nothing depends on","size":"1024x480","v":"0.9.1","how":"mouse","gap":100,"scroller":"page","places":35,"shared":0,"pressed":false,"result":"no shared place"}
+{"case":"Remove… for a state others depend on","size":"1024x480","v":"0.9.1","how":"tap","gap":1000,"scroller":"page","places":35,"shared":2,"pressed":true,"area":[80.7,17.06],"result":"REMOVED"}
+{"case":"Withdraw approval…","size":"1024x480","v":"0.9.1","how":"tap","gap":1000,"scroller":"page","places":29,"shared":5,"pressed":true,"area":[146,27.38],"result":"WITHDRAWN"}
+{"case":"Remove… for a state nothing depends on","size":"1024x480","v":"0.9.1","how":"tap","gap":1000,"scroller":"page","places":35,"shared":0,"pressed":false,"result":"no shared place"}

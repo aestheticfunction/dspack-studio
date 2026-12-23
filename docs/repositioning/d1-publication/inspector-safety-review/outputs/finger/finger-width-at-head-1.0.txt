@@ -1,0 +1,85 @@
+
+Running 15 tests using 2 workers
+
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 320x568: tapped again at the point nearest the acting button, with a wider contact (14.9s)
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 360x640: tapped again at the point nearest the acting button, with a wider contact (16.4s)
+  ✘   3 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 640x360: tapped again at the point nearest the acting button, with a wider contact (13.8s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F playground-withdraw 320x568: tapped again at the point nearest the acting button, with a wider contact (36.6s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F playground-withdraw 360x640: tapped again at the point nearest the acting button, with a wider contact (40.2s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F playground-withdraw 640x360: tapped again at the point nearest the acting button, with a wider contact (41.1s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-withdraw-sample 320x568: tapped again at the point nearest the acting button, with a wider contact (46.5s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-withdraw-sample 360x640: tapped again at the point nearest the acting button, with a wider contact (46.4s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-withdraw-sample 640x360: tapped again at the point nearest the acting button, with a wider contact (44.0s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-restore-sample 320x568: tapped again at the point nearest the acting button, with a wider contact (42.5s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-restore-sample 360x640: tapped again at the point nearest the acting button, with a wider contact (44.6s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F menu-restore-sample 640x360: tapped again at the point nearest the acting button, with a wider contact (42.9s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F canvas-restore-sample 320x568: tapped again at the point nearest the acting button, with a wider contact (37.2s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F canvas-restore-sample 360x640: tapped again at the point nearest the acting button, with a wider contact (33.9s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F canvas-restore-sample 640x360: tapped again at the point nearest the acting button, with a wider contact (33.6s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 320x568: tapped again at the point nearest the acting button, with a wider contact 
+
+    Error: the control is tapped somewhere
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      316 |           await cancel(page, r);
+      317 |         }
+    > 318 |         expect(cands.length, "the control is tapped somewhere").toBeGreaterThan(0);
+          |                                                                 ^
+      319 |         const at = [...cands].sort((x, y) => x.gap - y.gap)[0]!.at;
+      320 |         // The recorder, at the window, before the application's listeners.
+      321 |         await page.evaluate((acting) => {
+        at /home/user/pr200/e2e/zz-accept-finger.spec.ts:318:65
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/fin/results-finger-width-at-head-1.0/zz-accept-finger-F-a-conta-42867-button-with-a-wider-contact-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 360x640: tapped again at the point nearest the acting button, with a wider contact 
+
+    Error: the control is tapped somewhere
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      316 |           await cancel(page, r);
+      317 |         }
+    > 318 |         expect(cands.length, "the control is tapped somewhere").toBeGreaterThan(0);
+          |                                                                 ^
+      319 |         const at = [...cands].sort((x, y) => x.gap - y.gap)[0]!.at;
+      320 |         // The recorder, at the window, before the application's listeners.
+      321 |         await page.evaluate((acting) => {
+        at /home/user/pr200/e2e/zz-accept-finger.spec.ts:318:65
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/fin/results-finger-width-at-head-1.0/zz-accept-finger-F-a-conta-07119-button-with-a-wider-contact-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 640x360: tapped again at the point nearest the acting button, with a wider contact 
+
+    Error: the control is tapped somewhere
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      316 |           await cancel(page, r);
+      317 |         }
+    > 318 |         expect(cands.length, "the control is tapped somewhere").toBeGreaterThan(0);
+          |                                                                 ^
+      319 |         const at = [...cands].sort((x, y) => x.gap - y.gap)[0]!.at;
+      320 |         // The recorder, at the window, before the application's listeners.
+      321 |         await page.evaluate((acting) => {
+        at /home/user/pr200/e2e/zz-accept-finger.spec.ts:318:65
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/fin/results-finger-width-at-head-1.0/zz-accept-finger-F-a-conta-5602e-button-with-a-wider-contact-composer-experimental-a2ui-1-0/error-context.md
+
+  3 failed
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 320x568: tapped again at the point nearest the acting button, with a wider contact 
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 360x640: tapped again at the point nearest the acting button, with a wider contact 
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 640x360: tapped again at the point nearest the acting button, with a wider contact 
+  12 passed (5.3m)

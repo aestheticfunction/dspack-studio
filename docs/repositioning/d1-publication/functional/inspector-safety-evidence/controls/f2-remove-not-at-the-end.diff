@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+index cd73b9f..ad7cc45 100644
+--- a/apps/composer/experimental/workspace/library.tsx
++++ b/apps/composer/experimental/workspace/library.tsx
+@@ -5352,7 +5352,6 @@ p.cl-ok, p.cl-bad, p.cl-warn { font-size: 14px; line-height: 1.5; margin: 0 0 8p
+ /* A state's Remove… and the button that then removes never share columns (F-5; INSPECTOR-SAFETY.md IS-D1): the panel and
+    the page scroll the confirmation up or down only, so a second press where Remove… was meets "Keep it" or nothing.
+    Remove… stays at the end of its row, wrapped or not; the last column, "Keep it"'s, is at least as wide as Remove…. */
+-.cl-states__remove { margin-inline-start: auto; }
+ .cl-states__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5em, auto); gap: 8px; align-items: start; }
+ .cl-states__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }
+ .cl-states__confirm .cl-tool--danger { justify-self: start; }

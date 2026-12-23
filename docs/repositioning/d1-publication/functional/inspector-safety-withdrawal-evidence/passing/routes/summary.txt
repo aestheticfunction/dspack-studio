@@ -1,0 +1,53 @@
+# The routes of ../../baseline/summary.txt, measured again at the head (a336c93). apart: px sideways, negative = shared; meet: places where the rows met too; rows: px the rows overlap by at the closest place that shares columns (negative: the gap).
+restore  menu 1024x480   before apart [339, 323.17] meet 0 rows None | after apart [339, 323.17] meet 0 rows None  (unchanged)
+restore  menu 1024x768   before apart [339, 323.17] meet 0 rows None | after apart [339, 323.17] meet 0 rows None  (unchanged)
+restore  menu 1280x480   before apart [579.17] meet 0 rows None | after apart [579.17] meet 0 rows None  (unchanged)
+restore  menu 1440x900   before apart [459.17] meet 0 rows None | after apart [459.17] meet 0 rows None  (unchanged)
+restore  menu 320x568    before apart [-147.53] meet 1 rows 42.14 | after apart [-147.53] meet 1 rows 42.14  (unchanged)
+restore  menu 360x640    before apart [-107.53] meet 1 rows 28.06 | after apart [-107.53] meet 1 rows 28.06  (unchanged)
+restore  menu 375x548    before apart [-92.53] meet 1 rows 5.38 | after apart [-92.53] meet 1 rows 5.38  (unchanged)
+restore  menu 390x664    before apart [-77.53] meet 1 rows 13.73 | after apart [-77.53] meet 1 rows 13.73  (unchanged)
+restore  menu 390x844    before apart [-77.53] meet 0 rows -98.73 | after apart [-77.53] meet 0 rows -98.73  (unchanged)
+restore  menu 640x360    before apart [-62.77] meet 0 rows -55.52 | after apart [-62.77] meet 0 rows -55.52  (unchanged)
+restore  menu 768x1024   before apart [-62.77] meet 0 rows -151.05 | after apart [-62.77] meet 0 rows -151.05  (unchanged)
+restore  menu 844x390    before apart [-62.77] meet 0 rows -34.75 | after apart [-62.77] meet 0 rows -34.75  (unchanged)
+restore  menu 880x450    before apart [-62.77] meet 0 rows -13.95 | after apart [-62.77] meet 0 rows -13.95  (unchanged)
+restore  tab  1024x480   before apart [-134.17] meet 0 rows -68.44 | after apart [-134.17] meet 0 rows -68.44  (unchanged)
+restore  tab  1024x768   before apart [-134.17] meet 0 rows -96.56 | after apart [-134.17] meet 0 rows -96.56  (unchanged)
+restore  tab  1280x480   before apart [-134.17] meet 0 rows -64.44 | after apart [-134.17] meet 0 rows -64.44  (unchanged)
+restore  tab  1440x900   before apart [-134.17] meet 0 rows -96.56 | after apart [-134.17] meet 0 rows -96.56  (unchanged)
+restore  tab  320x568    before apart [-134.17] meet 6 rows 39.73 | after apart [-134.17] meet 6 rows 39.73  (unchanged)
+restore  tab  360x640    before apart [-134.17] meet 1 rows 4.38 | after apart [-134.17] meet 1 rows 4.38  (unchanged)
+restore  tab  375x548    before apart [-134.17] meet 6 rows 43.81 | after apart [-134.17] meet 6 rows 43.81  (unchanged)
+restore  tab  390x664    before apart [-134.17] meet 0 rows -36.3 | after apart [-134.17] meet 0 rows -36.3  (unchanged)
+restore  tab  390x844    before apart [-134.17] meet 0 rows -84.56 | after apart [-134.17] meet 0 rows -84.56  (unchanged)
+restore  tab  640x360    before apart [-134.17] meet 6 rows 40.02 | after apart [-134.17] meet 6 rows 40.02  (unchanged)
+restore  tab  768x1024   before apart [-134.17] meet 0 rows -62.87 | after apart [-134.17] meet 0 rows -62.87  (unchanged)
+restore  tab  844x390    before apart [-134.17] meet 7 rows 38.38 | after apart [-134.17] meet 7 rows 38.38  (unchanged)
+restore  tab  880x450    before apart [-134.17] meet 7 rows 40.17 | after apart [-134.17] meet 7 rows 40.17  (unchanged)
+withdraw menu 1024x480   before apart [323.17] meet 0 rows None | after apart [323.17] meet 0 rows None  (unchanged)
+withdraw menu 1024x768   before apart [323.17] meet 0 rows None | after apart [323.17] meet 0 rows None  (unchanged)
+withdraw menu 1280x480   before apart [579.17] meet 0 rows None | after apart [579.17] meet 0 rows None  (unchanged)
+withdraw menu 1440x900   before apart [459.17] meet 0 rows None | after apart [459.17] meet 0 rows None  (unchanged)
+withdraw menu 320x568    before apart [-134.16] meet 0 rows -75.67 | after apart [-91] meet 0 rows -118.67
+withdraw menu 360x640    before apart [-94.16] meet 0 rows -65.75 | after apart [-91] meet 0 rows -65.75
+withdraw menu 375x548    before apart [-79.16] meet 0 rows -49.19 | after apart [-79.16] meet 0 rows -49.19  (unchanged)
+withdraw menu 390x664    before apart [-64.16] meet 0 rows -70.08 | after apart [-64.16] meet 0 rows -70.08  (unchanged)
+withdraw menu 390x844    before apart [-64.16] meet 0 rows -114.55 | after apart [-64.16] meet 0 rows -114.55  (unchanged)
+withdraw menu 640x360    before apart [-49.39] meet 1 rows 31.61 | after apart [-49.39] meet 1 rows 31.61  (unchanged)
+withdraw menu 768x1024   before apart [-49.39] meet 0 rows -246.8 | after apart [-49.39] meet 0 rows -246.8  (unchanged)
+withdraw menu 844x390    before apart [-49.39] meet 1 rows 39.31 | after apart [-49.39] meet 1 rows 39.31  (unchanged)
+withdraw menu 880x450    before apart [-49.39] meet 1 rows 37.89 | after apart [-49.39] meet 1 rows 37.89  (unchanged)
+withdraw tab  1024x480   before apart [-146] meet 5 rows 27.38 | after apart [18] meet 0 rows None
+withdraw tab  1024x768   before apart [-146] meet 0 rows -257.37 | after apart [18] meet 0 rows None
+withdraw tab  1280x480   before apart [-146] meet 5 rows 31.38 | after apart [18] meet 0 rows None
+withdraw tab  1440x900   before apart [-146] meet 0 rows -257.37 | after apart [18] meet 0 rows None
+withdraw tab  320x568    before apart [-146] meet 4 rows 43.75 | after apart [18] meet 0 rows None
+withdraw tab  360x640    before apart [-146] meet 0 rows -88.62 | after apart [18] meet 0 rows None
+withdraw tab  375x548    before apart [-146] meet 1 rows 2.63 | after apart [29.84] meet 0 rows None
+withdraw tab  390x664    before apart [-146] meet 0 rows -129.3 | after apart [44.84] meet 0 rows None
+withdraw tab  390x844    before apart [-146] meet 0 rows -245.37 | after apart [44.84] meet 0 rows None
+withdraw tab  640x360    before apart [-146] meet 5 rows 35.55 | after apart [294.84] meet 0 rows None
+withdraw tab  768x1024   before apart [-146] meet 0 rows -158.62 | after apart [422.84] meet 0 rows None
+withdraw tab  844x390    before apart [-146] meet 6 rows 38.23 | after apart [498.84] meet 0 rows None
+withdraw tab  880x450    before apart [-146] meet 2 rows 13.23 | after apart [534.84] meet 0 rows None

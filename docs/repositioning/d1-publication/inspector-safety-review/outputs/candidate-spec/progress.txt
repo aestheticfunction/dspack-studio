@@ -1,0 +1,38 @@
+04:16:41 UTC: failing-first-at-main-0.9.1 [artifact out-base; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  [ST][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   04:22:36 UTC: failing-first-at-main-0.9.1 exit 1;  36 failed; 17 passed (5.9m);
+04:22:36 UTC: failing-first-at-5d15c3f-0.9.1 [artifact out-5d15; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  W[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   04:24:44 UTC: failing-first-at-5d15c3f-0.9.1 exit 1;  23 failed; 5 passed (2.1m);
+04:24:44 UTC: failing-first-at-6a3ac10 [artifact out-6a3a; both; ; -g  [XPMC][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   04:37:37 UTC: failing-first-at-6a3ac10 exit 1;  100 failed; 28 passed (12.9m);
+04:37:37 UTC: head-run-1 [artifact out-experimental; both; ; ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:19:58 UTC: head-run-1 exit 0;  290 passed (42.3m);
+05:19:58 UTC: control-f2 [artifact out-c-f2; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  S[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:25:24 UTC: control-f2 exit 1;  19 failed; 7 passed (5.4m);
+05:25:24 UTC: control-f3 [artifact out-c-f3; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  S[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:29:45 UTC: control-f3 exit 1;  7 failed; 19 passed (4.3m);
+05:29:45 UTC: control-w3 [artifact out-c-w3; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  [WX][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:34:42 UTC: control-w3 exit 1;  15 failed; 35 passed (4.9m);
+05:34:42 UTC: control-x1 [artifact out-c-x1; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  X[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:36:42 UTC: control-x1 exit 1;  18 failed; 4 passed (2.0m);
+05:36:42 UTC: control-p1 [artifact out-c-p1; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  P[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:37:32 UTC: control-p1 exit 1;  11 failed; 4 passed (48.7s);
+05:37:32 UTC: control-noswap [artifact out-c-noswap; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  [MC][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:40:26 UTC: control-noswap exit 1;  4 failed; 23 passed (2.9m);
+05:40:26 UTC: control-settle0 [artifact out-c-settle0; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  [MC][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:42:43 UTC: control-settle0 exit 1;  12 failed; 15 passed (2.3m);
+05:42:43 UTC: control-gap0 [artifact out-c-gap0; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  [MC][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:45:35 UTC: control-gap0 exit 1;  9 failed; 18 passed (2.8m);
+05:45:35 UTC: control-nopad [artifact out-c-nopad; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  [MC][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:47:45 UTC: control-nopad exit 1;  12 failed; 15 passed (2.2m);
+05:47:45 UTC: control-kbd [artifact out-c-kbd; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  [MC][0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:50:18 UTC: control-kbd exit 1;  1 failed; 26 passed (2.5m);
+05:50:18 UTC: control-r3 [artifact out-c-r3; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  T[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:52:26 UTC: control-r3 exit 1;  5 failed; 22 passed (2.1m);
+05:52:26 UTC: control-r1 [artifact out-c-r1; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  T[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:54:40 UTC: control-r1 exit 1;  16 failed; 11 passed (2.2m);
+05:54:40 UTC: control-tabgap0 [artifact out-c-tabgap0; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  T[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:56:58 UTC: control-tabgap0 exit 1;  13 failed; 14 passed (2.3m);
+05:56:58 UTC: control-lifted [artifact out-c-lifted; composer-experimental; REVIEW_PROJECT=composer-experimental; -g  T[0-9] ] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   05:59:03 UTC: control-lifted exit 1;  1 failed; 26 passed (2.1m);
+05:59:04 UTC: repeats-playground-at-1.0-x8 [artifact out-experimental; composer-experimental-a2ui-1.0; REVIEW_PROJECT=composer-experimental-a2ui-1.0; -g  P[0-9]  --repeat-each 8] spec sha256 c78ed888b6df0dc2, in git: 0 changes
+   06:08:22 UTC: repeats-playground-at-1.0-x8 exit 0;  120 passed (9.3m);

@@ -1,0 +1,66 @@
+# Read from the two .jsonl files beside this one. A2UI 0.9.1, the experimental artifact of 5d15c3f's code (677673b), before this extension.
+# apart: px sideways between the pressed control and the button that then acts; negative = columns shared. meet: places where the rows met too.
+restore  menu 1024x480  places   5  apart [339, 323.17]      meet  0
+restore  menu 1024x768  places   5  apart [339, 323.17]      meet  0
+restore  menu 1280x480  places   5  apart [579.17]           meet  0
+restore  menu 1440x900  places   5  apart [459.17]           meet  0
+restore  menu 320x568   places   1  apart [-147.53]          meet  1  closest: pressed 49..299 x 340..384, acting 16..197 x 342..386
+restore  menu 360x640   places   1  apart [-107.53]          meet  1  closest: pressed 89..339 x 340..384, acting 16..197 x 356..400
+restore  menu 375x548   places   1  apart [-92.53]           meet  1  closest: pressed 104..354 x 340..384, acting 16..197 x 301..345
+restore  menu 390x664   places   1  apart [-77.53]           meet  1  closest: pressed 119..369 x 340..384, acting 16..197 x 370..414
+restore  menu 390x844   places   1  apart [-77.53]           meet  0  closest: pressed 119..369 x 340..384, acting 16..197 x 483..527
+restore  menu 640x360   places   1  apart [-62.77]           meet  0  closest: pressed 134..384 x 316..360, acting 16..197 x 217..261
+restore  menu 768x1024  places   1  apart [-62.77]           meet  0  closest: pressed 134..384 x 301..345, acting 16..197 x 496..540
+restore  menu 844x390   places   1  apart [-62.77]           meet  0  closest: pressed 134..384 x 301..345, acting 16..197 x 222..266
+restore  menu 880x450   places   1  apart [-62.77]           meet  0  closest: pressed 134..384 x 301..345, acting 16..197 x 243..287
+restore  tab  1024x480  places  35  apart [-134.17]          meet  0  closest: pressed 701..835 x 357..389, acting 701..882 x 257..289
+restore  tab  1024x768  places  32  apart [-134.17]          meet  0  closest: pressed 701..835 x 453..485, acting 701..882 x 582..614
+restore  tab  1280x480  places  36  apart [-134.17]          meet  0  closest: pressed 957..1091 x 353..385, acting 957..1138 x 257..289
+restore  tab  1440x900  places  32  apart [-134.17]          meet  0  closest: pressed 1117..1251 x 453..485, acting 1117..1298 x 582..614
+restore  tab  320x568   places  34  apart [-134.17]          meet  6  closest: pressed 16..150 x 519..563, acting 16..197 x 524..568
+restore  tab  360x640   places  34  apart [-134.17]          meet  1  closest: pressed 16..150 x 544..588, acting 16..197 x 584..628
+restore  tab  375x548   places  33  apart [-134.17]          meet  6  closest: pressed 16..150 x 492..536, acting 16..197 x 492..536
+restore  tab  390x664   places  33  apart [-134.17]          meet  0  closest: pressed 16..150 x 528..572, acting 16..197 x 608..652
+restore  tab  390x844   places  33  apart [-134.17]          meet  0  closest: pressed 16..150 x 572..616, acting 16..197 x 701..745
+restore  tab  640x360   places  21  apart [-134.17]          meet  6  closest: pressed 16..150 x 308..352, acting 16..197 x 304..348
+restore  tab  768x1024  places  29  apart [-134.17]          meet  0  closest: pressed 16..150 x 710..754, acting 16..197 x 817..861
+restore  tab  844x390   places  23  apart [-134.17]          meet  7  closest: pressed 16..150 x 328..372, acting 16..197 x 334..378
+restore  tab  880x450   places  27  apart [-134.17]          meet  7  closest: pressed 16..150 x 390..434, acting 16..197 x 394..438
+withdraw menu 1024x480  places   5  apart [323.17]           meet  0
+withdraw menu 1024x768  places   5  apart [323.17]           meet  0
+withdraw menu 1280x480  places   5  apart [579.17]           meet  0
+withdraw menu 1440x900  places   5  apart [459.17]           meet  0
+withdraw menu 320x568   places   1  apart [-134.16]          meet  0  closest: pressed 49..299 x 340..384, acting 16..183 x 460..504
+withdraw menu 360x640   places   1  apart [-94.16]           meet  0  closest: pressed 89..339 x 340..384, acting 16..183 x 450..494
+withdraw menu 375x548   places   1  apart [-79.16]           meet  0  closest: pressed 104..354 x 340..384, acting 16..183 x 433..477
+withdraw menu 390x664   places   1  apart [-64.16]           meet  0  closest: pressed 119..369 x 340..384, acting 16..183 x 454..498
+withdraw menu 390x844   places   1  apart [-64.16]           meet  0  closest: pressed 119..369 x 340..384, acting 16..183 x 499..543
+withdraw menu 640x360   places   1  apart [-49.39]           meet  1  closest: pressed 134..384 x 316..360, acting 16..183 x 304..348
+withdraw menu 768x1024  places   1  apart [-49.39]           meet  0  closest: pressed 134..384 x 301..345, acting 16..183 x 592..636
+withdraw menu 844x390   places   1  apart [-49.39]           meet  1  closest: pressed 134..384 x 301..345, acting 16..183 x 296..340
+withdraw menu 880x450   places   1  apart [-49.39]           meet  1  closest: pressed 134..384 x 301..345, acting 16..183 x 307..351
+withdraw tab  1024x480  places  29  apart [-146]             meet  5  closest: pressed 701..847 x 261..293, acting 701..868 x 257..289
+withdraw tab  1024x768  places  26  apart [-146]             meet  0  closest: pressed 701..847 x 381..413, acting 701..868 x 671..703
+withdraw tab  1280x480  places  30  apart [-146]             meet  5  closest: pressed 957..1103 x 257..289, acting 957..1124 x 257..289
+withdraw tab  1440x900  places  26  apart [-146]             meet  0  closest: pressed 1117..1263 x 381..413, acting 1117..1284 x 671..703
+withdraw tab  320x568   places  28  apart [-146]             meet  4  closest: pressed 16..162 x 459..503, acting 16..183 x 460..504
+withdraw tab  360x640   places  27  apart [-146]             meet  0  closest: pressed 16..162 x 451..495, acting 16..183 x 584..628
+withdraw tab  375x548   places  25  apart [-146]             meet  1  closest: pressed 16..162 x 414..458, acting 16..183 x 455..499
+withdraw tab  390x664   places  25  apart [-146]             meet  0  closest: pressed 16..162 x 435..479, acting 16..183 x 608..652
+withdraw tab  390x844   places  25  apart [-146]             meet  0  closest: pressed 16..162 x 479..523, acting 16..183 x 769..813
+withdraw tab  640x360   places  21  apart [-146]             meet  5  closest: pressed 16..162 x 308..352, acting 16..183 x 316..360
+withdraw tab  768x1024  places  23  apart [-146]             meet  0  closest: pressed 16..162 x 638..682, acting 16..183 x 841..885
+withdraw tab  844x390   places  23  apart [-146]             meet  6  closest: pressed 16..162 x 340..384, acting 16..183 x 346..390
+withdraw tab  880x450   places  23  apart [-146]             meet  2  closest: pressed 16..162 x 375..419, acting 16..183 x 406..450
+
+## Pressed twice for real where they met
+Playground: Withdraw approval of <name>…      1440x900  mouse   100 ms  shared [167.16, 32]  after: withdrawn
+Playground: Withdraw approval of <name>…      1440x900  tap    1000 ms  shared [167.16, 32]  after: withdrawn
+Restore approval…                             320x568   mouse   100 ms  shared [134.17, 39.73]  after: device
+Restore approval…                             320x568   tap    1000 ms  shared [134.17, 39.73]  after: device
+Restore approval…                             844x390   mouse   100 ms  shared [134.17, 38.38]  after: device
+Restore approval…                             844x390   tap    1000 ms  shared [134.17, 38.38]  after: device
+version menu: Withdraw approval of vN…        640x360   mouse   100 ms  shared [49.39, 31.61]  after: withdrawn
+version menu: Withdraw approval of vN…        640x360   tap    1000 ms  shared [49.39, 31.61]  after: withdrawn
+version menu: Withdraw approval of vN…        844x390   mouse   100 ms  shared [49.39, 39.31]  after: withdrawn
+version menu: Withdraw approval of vN…        844x390   tap    1000 ms  shared [49.39, 39.31]  after: withdrawn

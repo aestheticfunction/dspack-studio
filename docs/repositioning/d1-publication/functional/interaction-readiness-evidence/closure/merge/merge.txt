@@ -1,0 +1,11 @@
+checked (UTC): 2026-12-22T12:36:04Z
+merge commit a7094c0eb4ffc991405323888fcb8ed7720509d0
+date 2026-12-22T07:35:56-05:00
+subject Merge pull request #199: interaction readiness (I4, RU-RL-1, RU-RL-1a), with its targeted revisions (experimental)
+parents 697aa664cd1762df12b2ef3d895adcc45e20c90e eebbb07c33efd8340815a93e02909aa4c717c7cd 
+tree 3d20f6bc598311275e0320a5796506e62d0acf81
+origin/main: a7094c0eb4ffc991405323888fcb8ed7720509d0
+accepted head tree: 3d20f6bc598311275e0320a5796506e62d0acf81
+tree equal to the accepted head's
+git diff eebbb07c33efd8340815a93e02909aa4c717c7cd a7094c0eb4ffc991405323888fcb8ed7720509d0: 0 lines
+PR #199 state closed merged true merged_at 2026-12-22T12:35:57Z merge_commit_sha a7094c0eb4ffc991405323888fcb8ed7720509d0

@@ -1,0 +1,10 @@
+{"case":"Restore approval…","size":"844x390","v":"0.9.1","how":"mouse","gap":100,"shared":[134.17,38.38],"standing":"device"}
+{"case":"Restore approval…","size":"320x568","v":"0.9.1","how":"mouse","gap":100,"shared":[134.17,39.73],"standing":"device"}
+{"case":"Restore approval…","size":"844x390","v":"0.9.1","how":"tap","gap":1000,"shared":[134.17,38.38],"standing":"device"}
+{"case":"Restore approval…","size":"320x568","v":"0.9.1","how":"tap","gap":1000,"shared":[134.17,39.73],"standing":"device"}
+{"case":"version menu: Withdraw approval of vN…","size":"640x360","v":"0.9.1","how":"mouse","gap":100,"shared":[49.39,31.61],"standing":"withdrawn"}
+{"case":"version menu: Withdraw approval of vN…","size":"844x390","v":"0.9.1","how":"mouse","gap":100,"shared":[49.39,39.31],"standing":"withdrawn"}
+{"case":"version menu: Withdraw approval of vN…","size":"640x360","v":"0.9.1","how":"tap","gap":1000,"shared":[49.39,31.61],"standing":"withdrawn"}
+{"case":"version menu: Withdraw approval of vN…","size":"844x390","v":"0.9.1","how":"tap","gap":1000,"shared":[49.39,39.31],"standing":"withdrawn"}
+{"case":"Playground: Withdraw approval of <name>…","size":"1440x900","v":"0.9.1","how":"mouse","gap":100,"shared":[167.16,32],"withdrawn":1}
+{"case":"Playground: Withdraw approval of <name>…","size":"1440x900","v":"0.9.1","how":"tap","gap":1000,"shared":[167.16,32],"withdrawn":1}

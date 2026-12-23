@@ -1,0 +1,307 @@
+This review's probe at main's artifact (697aa66): the confirmations (parts C, the mouse, and CT, taps), A2UI 0.9.1, eight window sizes
+======================================================================================================================================
+
+C. The confirmations: Remove pressed once with the mouse at every place it can stand against the bar; where the removing button then stands
+----------------------------------------------------------------------------------------------------
+   'apart' is the distance between the box that was pressed (as it stood, the part a pointer can reach) and the removing button's
+   box once the panel has settled; the two SHARE area only where both distances are 0, and only there can a second press at the
+   same point reach the removing button. No second press is made in this part.
+
+A2UI 0.9.1, 640x360   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state second: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state data-collection: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 301 px (0 px in 7)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 23 of 35; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x18; the same control x10; another control (button[submit] "Keep it") x7
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 14 of 35 places: Remove standing 13 to 91 px clear above the bar; the shared area 12 to 12 px wide, 1 to 43 px high; the panel moved 172 to 250 px
+  Remove for the data field Caption: pressed at 35 places; the confirmation opened in 35; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 199 px (0 px in 24)
+       the removing button ['Remove the field']: in reach of a pointer in 23 of 35; apart sideways 322.33 to 322.33 px, apart up-and-down 25.08 to 61.5 px
+       under the middle of the pressed box, afterwards: the same control x27; another control (add-data-field) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 35
+
+A2UI 0.9.1, 800x360   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state second: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state data-collection: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 301 px (0 px in 7)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 23 of 35; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x18; the same control x10; another control (button[submit] "Keep it") x7
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 14 of 35 places: Remove standing 13 to 91 px clear above the bar; the shared area 12 to 12 px wide, 1 to 43 px high; the panel moved 172 to 250 px
+  Remove for the data field Caption: pressed at 35 places; the confirmation opened in 35; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 199 px (0 px in 24)
+       the removing button ['Remove the field']: in reach of a pointer in 23 of 35; apart sideways 482.33 to 482.33 px, apart up-and-down 25.08 to 61.5 px
+       under the middle of the pressed box, afterwards: the same control x27; another control (add-data-field) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 35
+
+A2UI 0.9.1, 667x375   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 38 places; the confirmation opened in 38; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 229 px (0 px in 23)
+       the removing button ['Remove it']: in reach of a pointer in 27 of 38; apart sideways 146.23 to 146.23 px, apart up-and-down 6 to 84 px
+       under the middle of the pressed box, afterwards: the same control x26; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 38
+  Remove… for the state second: pressed at 38 places; the confirmation opened in 38; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 229 px (0 px in 23)
+       the removing button ['Remove it']: in reach of a pointer in 27 of 38; apart sideways 146.23 to 146.23 px, apart up-and-down 6 to 84 px
+       under the middle of the pressed box, afterwards: the same control x26; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 38
+  Remove… for the state data-collection: pressed at 38 places; the confirmation opened in 38; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 308 px (0 px in 10)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 26 of 38; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x17; the same control x13; another control (button[submit] "Keep it") x8
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 12 of 38 places: Remove standing 25 to 91 px clear above the bar; the shared area 12 to 12 px wide, 6 to 42 px high; the panel moved 179 to 245 px
+  Remove for the data field Caption: pressed at 38 places; the confirmation opened in 38; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 206 px (0 px in 27)
+       the removing button ['Remove the field']: in reach of a pointer in 26 of 38; apart sideways 349.33 to 349.33 px, apart up-and-down 24.77 to 61.5 px
+       under the middle of the pressed box, afterwards: the same control x30; another control (add-data-field) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 38
+
+A2UI 0.9.1, 844x390   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 40 places; the confirmation opened in 40; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 234 px (0 px in 25)
+       the removing button ['Remove it']: in reach of a pointer in 29 of 40; apart sideways 146.23 to 146.23 px, apart up-and-down 11 to 84 px
+       under the middle of the pressed box, afterwards: the same control x28; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 40
+  Remove… for the state second: pressed at 40 places; the confirmation opened in 40; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 234 px (0 px in 25)
+       the removing button ['Remove it']: in reach of a pointer in 29 of 40; apart sideways 146.23 to 146.23 px, apart up-and-down 11 to 84 px
+       under the middle of the pressed box, afterwards: the same control x28; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 40
+  Remove… for the state data-collection: pressed at 40 places; the confirmation opened in 40; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 313 px (0 px in 12)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 28 of 40; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x18; the same control x15; another control (button[submit] "Keep it") x7
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 12 of 40 places: Remove standing 25 to 91 px clear above the bar; the shared area 12 to 12 px wide, 1 to 43 px high; the panel moved 184 to 250 px
+  Remove for the data field Caption: pressed at 40 places; the confirmation opened in 40; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 212 px (0 px in 29)
+       the removing button ['Remove the field']: in reach of a pointer in 28 of 40; apart sideways 526.33 to 526.33 px, apart up-and-down 25.47 to 62.5 px
+       under the middle of the pressed box, afterwards: the same control x32; nothing that acts x5; another control (add-data-field) x3
+       places where the removing button shares area with the pressed box: 0 of 40
+
+A2UI 0.9.1, 880x450   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 48 places; the confirmation opened in 48; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 259 px (0 px in 33)
+       the removing button ['Remove it']: in reach of a pointer in 37 of 48; apart sideways 146.23 to 146.23 px, apart up-and-down 36 to 87 px
+       under the middle of the pressed box, afterwards: the same control x36; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 48
+  Remove… for the state second: pressed at 48 places; the confirmation opened in 48; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 259 px (0 px in 33)
+       the removing button ['Remove it']: in reach of a pointer in 37 of 48; apart sideways 146.23 to 146.23 px, apart up-and-down 36 to 87 px
+       under the middle of the pressed box, afterwards: the same control x36; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 48
+  Remove… for the state data-collection: pressed at 48 places; the confirmation opened in 48; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 338 px (0 px in 20)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 36 of 48; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x21; another control (button[submit] "Keep it") x4
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 7 of 48 places: Remove standing 55 to 91 px clear above the bar; the shared area 12 to 12 px wide, 6 to 42 px high; the panel moved 209 to 245 px
+  Remove for the data field Caption: pressed at 48 places; the confirmation opened in 48; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 236 px (0 px in 37)
+       the removing button ['Remove the field']: in reach of a pointer in 36 of 48; apart sideways 562.33 to 562.33 px, apart up-and-down 25.27 to 86.5 px
+       under the middle of the pressed box, afterwards: the same control x40; nothing that acts x8
+       places where the removing button shares area with the pressed box: 0 of 48
+
+A2UI 0.9.1, 360x640   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 74 places; the confirmation opened in 74; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 337 px (0 px in 59)
+       the removing button ['Remove it']: in reach of a pointer in 63 of 74; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 165 px
+       under the middle of the pressed box, afterwards: the same control x62; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 74
+  Remove… for the state second: pressed at 74 places; the confirmation opened in 74; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 337 px (0 px in 59)
+       the removing button ['Remove it']: in reach of a pointer in 63 of 74; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 165 px
+       under the middle of the pressed box, afterwards: the same control x62; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 74
+  Remove… for the state data-collection: pressed at 74 places; the confirmation opened in 74; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 437 px (0 px in 42)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 62 of 74; apart sideways 0 to 0 px, apart up-and-down 17.94 to 184.06 px
+       under the middle of the pressed box, afterwards: the same control x46; nothing that acts x28
+       places where the removing button shares area with the pressed box: 0 of 74
+  Remove for the data field Caption: pressed at 74 places; the confirmation opened in 74; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 355 px (0 px in 56)
+       the removing button ['Remove the field']: in reach of a pointer in 63 of 74; apart sideways 42.33 to 42.33 px, apart up-and-down 62 to 165 px
+       under the middle of the pressed box, afterwards: the same control x59; another control (state-row-third) x11; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 74
+
+A2UI 0.9.1, 390x844   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state second: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state data-collection: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 514 px (0 px in 68)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 88 of 100; apart sideways 0 to 0 px, apart up-and-down 94.94 to 241.94 px
+       under the middle of the pressed box, afterwards: the same control x72; nothing that acts x28
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove for the data field Caption: pressed at 100 places; the confirmation opened in 100; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 433 px (0 px in 82)
+       the removing button ['Remove the field']: in reach of a pointer in 89 of 100; apart sideways 72.33 to 72.33 px, apart up-and-down 62 to 243 px
+       under the middle of the pressed box, afterwards: the same control x85; another control (state-row-second) x11; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 100
+
+A2UI 0.9.1, 768x1024   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state second: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state data-collection: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 493 px (0 px in 72)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 88 of 100; apart sideways 0 to 0 px, apart up-and-down 112.94 to 241.94 px
+       under the middle of the pressed box, afterwards: the same control x75; nothing that acts x25
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove for the data field Caption: pressed at 100 places; the confirmation opened in 100; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 392 px (0 px in 89)
+       the removing button ['Remove the field']: in reach of a pointer in 88 of 100; apart sideways 450.33 to 450.33 px, apart up-and-down 25.27 to 242.5 px
+       under the middle of the pressed box, afterwards: the same control x92; another control (state-row-data-collection) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 100
+
+in all: 1880 presses that opened a confirmation; the removing button shared area with the pressed box in 59
+
+CT. The confirmations: Remove pressed once with a tap at every place it can stand against the bar; where the removing button then stands
+----------------------------------------------------------------------------------------------------
+   'apart' is the distance between the box that was pressed (as it stood, the part a pointer can reach) and the removing button's
+   box once the panel has settled; the two SHARE area only where both distances are 0, and only there can a second press at the
+   same point reach the removing button. No second press is made in this part.
+
+A2UI 0.9.1, 640x360   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state second: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state data-collection: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 301 px (0 px in 7)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 23 of 35; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x18; the same control x10; another control (button[submit] "Keep it") x7
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 14 of 35 places: Remove standing 13 to 91 px clear above the bar; the shared area 12 to 12 px wide, 1 to 43 px high; the panel moved 172 to 250 px
+  Remove for the data field Caption: pressed at 35 places; the confirmation opened in 35; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 199 px (0 px in 24)
+       the removing button ['Remove the field']: in reach of a pointer in 23 of 35; apart sideways 322.33 to 322.33 px, apart up-and-down 25.08 to 61.5 px
+       under the middle of the pressed box, afterwards: the same control x27; another control (add-data-field) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 35
+
+A2UI 0.9.1, 800x360   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state second: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 222 px (0 px in 20)
+       the removing button ['Remove it']: in reach of a pointer in 24 of 35; apart sideways 146.23 to 146.23 px, apart up-and-down 0 to 84 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 35
+  Remove… for the state data-collection: pressed at 35 places; the confirmation opened in 35; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 301 px (0 px in 7)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 23 of 35; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x18; the same control x10; another control (button[submit] "Keep it") x7
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 14 of 35 places: Remove standing 13 to 91 px clear above the bar; the shared area 12 to 12 px wide, 1 to 43 px high; the panel moved 172 to 250 px
+  Remove for the data field Caption: pressed at 35 places; the confirmation opened in 35; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 199 px (0 px in 24)
+       the removing button ['Remove the field']: in reach of a pointer in 23 of 35; apart sideways 482.33 to 482.33 px, apart up-and-down 25.08 to 61.5 px
+       under the middle of the pressed box, afterwards: the same control x27; another control (add-data-field) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 35
+
+A2UI 0.9.1, 667x375   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 38 places; the confirmation opened in 38; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 229 px (0 px in 23)
+       the removing button ['Remove it']: in reach of a pointer in 27 of 38; apart sideways 146.23 to 146.23 px, apart up-and-down 6 to 84 px
+       under the middle of the pressed box, afterwards: the same control x26; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 38
+  Remove… for the state second: pressed at 38 places; the confirmation opened in 38; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 229 px (0 px in 23)
+       the removing button ['Remove it']: in reach of a pointer in 27 of 38; apart sideways 146.23 to 146.23 px, apart up-and-down 6 to 84 px
+       under the middle of the pressed box, afterwards: the same control x26; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 38
+  Remove… for the state data-collection: pressed at 38 places; the confirmation opened in 38; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 308 px (0 px in 10)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 26 of 38; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x17; the same control x13; another control (button[submit] "Keep it") x8
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 12 of 38 places: Remove standing 25 to 91 px clear above the bar; the shared area 12 to 12 px wide, 6 to 42 px high; the panel moved 179 to 245 px
+  Remove for the data field Caption: pressed at 38 places; the confirmation opened in 38; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 206 px (0 px in 27)
+       the removing button ['Remove the field']: in reach of a pointer in 26 of 38; apart sideways 349.33 to 349.33 px, apart up-and-down 24.77 to 61.5 px
+       under the middle of the pressed box, afterwards: the same control x30; another control (add-data-field) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 38
+
+A2UI 0.9.1, 844x390   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 40 places; the confirmation opened in 40; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 234 px (0 px in 25)
+       the removing button ['Remove it']: in reach of a pointer in 29 of 40; apart sideways 146.23 to 146.23 px, apart up-and-down 11 to 84 px
+       under the middle of the pressed box, afterwards: the same control x28; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 40
+  Remove… for the state second: pressed at 40 places; the confirmation opened in 40; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 234 px (0 px in 25)
+       the removing button ['Remove it']: in reach of a pointer in 29 of 40; apart sideways 146.23 to 146.23 px, apart up-and-down 11 to 84 px
+       under the middle of the pressed box, afterwards: the same control x28; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 40
+  Remove… for the state data-collection: pressed at 40 places; the confirmation opened in 40; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 313 px (0 px in 12)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 28 of 40; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: nothing that acts x18; the same control x15; another control (button[submit] "Keep it") x7
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 12 of 40 places: Remove standing 25 to 91 px clear above the bar; the shared area 12 to 12 px wide, 1 to 43 px high; the panel moved 184 to 250 px
+  Remove for the data field Caption: pressed at 40 places; the confirmation opened in 39; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 212 px (0 px in 28)
+       the removing button ['Remove the field']: in reach of a pointer in 27 of 39; apart sideways 526.33 to 526.33 px, apart up-and-down 25.47 to 62.5 px
+       under the middle of the pressed box, afterwards: the same control x31; nothing that acts x5; another control (add-data-field) x3
+       places where the removing button shares area with the pressed box: 0 of 39
+
+A2UI 0.9.1, 880x450   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 48 places; the confirmation opened in 48; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 259 px (0 px in 33)
+       the removing button ['Remove it']: in reach of a pointer in 37 of 48; apart sideways 146.23 to 146.23 px, apart up-and-down 36 to 87 px
+       under the middle of the pressed box, afterwards: the same control x36; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 48
+  Remove… for the state second: pressed at 48 places; the confirmation opened in 48; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 259 px (0 px in 33)
+       the removing button ['Remove it']: in reach of a pointer in 37 of 48; apart sideways 146.23 to 146.23 px, apart up-and-down 36 to 87 px
+       under the middle of the pressed box, afterwards: the same control x36; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 48
+  Remove… for the state data-collection: pressed at 48 places; the confirmation opened in 48; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 338 px (0 px in 20)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 36 of 48; apart sideways 0 to 0 px, apart up-and-down 0 to 163.06 px
+       under the middle of the pressed box, afterwards: the same control x23; nothing that acts x21; another control (button[submit] "Keep it") x4
+       THE REMOVING BUTTON SHARES AREA with the pressed box at 7 of 48 places: Remove standing 55 to 91 px clear above the bar; the shared area 12 to 12 px wide, 6 to 42 px high; the panel moved 209 to 245 px
+  Remove for the data field Caption: pressed at 48 places; the confirmation opened in 48; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 236 px (0 px in 37)
+       the removing button ['Remove the field']: in reach of a pointer in 36 of 48; apart sideways 562.33 to 562.33 px, apart up-and-down 25.27 to 86.5 px
+       under the middle of the pressed box, afterwards: the same control x40; nothing that acts x8
+       places where the removing button shares area with the pressed box: 0 of 48
+
+A2UI 0.9.1, 360x640   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 74 places; the confirmation opened in 74; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 337 px (0 px in 59)
+       the removing button ['Remove it']: in reach of a pointer in 63 of 74; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 165 px
+       under the middle of the pressed box, afterwards: the same control x62; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 74
+  Remove… for the state second: pressed at 74 places; the confirmation opened in 74; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 337 px (0 px in 59)
+       the removing button ['Remove it']: in reach of a pointer in 63 of 74; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 165 px
+       under the middle of the pressed box, afterwards: the same control x62; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 74
+  Remove… for the state data-collection: pressed at 74 places; the confirmation opened in 74; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 437 px (0 px in 42)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 62 of 74; apart sideways 0 to 0 px, apart up-and-down 17.94 to 184.06 px
+       under the middle of the pressed box, afterwards: the same control x46; nothing that acts x28
+       places where the removing button shares area with the pressed box: 0 of 74
+  Remove for the data field Caption: pressed at 74 places; the confirmation opened in 74; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 355 px (0 px in 56)
+       the removing button ['Remove the field']: in reach of a pointer in 63 of 74; apart sideways 42.33 to 42.33 px, apart up-and-down 62 to 165 px
+       under the middle of the pressed box, afterwards: the same control x59; another control (state-row-third) x11; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 74
+
+A2UI 0.9.1, 390x844   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state second: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state data-collection: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 514 px (0 px in 68)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 88 of 100; apart sideways 0 to 0 px, apart up-and-down 94.94 to 241.94 px
+       under the middle of the pressed box, afterwards: the same control x72; nothing that acts x28
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove for the data field Caption: pressed at 100 places; the confirmation opened in 100; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 433 px (0 px in 82)
+       the removing button ['Remove the field']: in reach of a pointer in 89 of 100; apart sideways 72.33 to 72.33 px, apart up-and-down 62 to 243 px
+       under the middle of the pressed box, afterwards: the same control x85; another control (state-row-second) x11; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 100
+
+A2UI 0.9.1, 768x1024   (states at the end third,second,data-collection; data fields 1)
+  Remove… for the state third: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state second: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 414 px (0 px in 85)
+       the removing button ['Remove it']: in reach of a pointer in 89 of 100; apart sideways 146.23 to 146.23 px, apart up-and-down 44 to 242 px
+       under the middle of the pressed box, afterwards: the same control x88; nothing that acts x12
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove… for the state data-collection: pressed at 100 places; the confirmation opened in 100; focus then on ['Keep it']; scroll padding ['auto']; the panel then moved 0 to 493 px (0 px in 72)
+       the removing button ['Remove it and update 3 declarations']: in reach of a pointer in 88 of 100; apart sideways 0 to 0 px, apart up-and-down 112.94 to 241.94 px
+       under the middle of the pressed box, afterwards: the same control x75; nothing that acts x25
+       places where the removing button shares area with the pressed box: 0 of 100
+  Remove for the data field Caption: pressed at 100 places; the confirmation opened in 100; focus then on ['data-field-caption-keep']; scroll padding ['auto']; the panel then moved 0 to 392 px (0 px in 89)
+       the removing button ['Remove the field']: in reach of a pointer in 88 of 100; apart sideways 450.33 to 450.33 px, apart up-and-down 25.27 to 242.5 px
+       under the middle of the pressed box, afterwards: the same control x92; another control (state-row-data-collection) x4; nothing that acts x4
+       places where the removing button shares area with the pressed box: 0 of 100
+
+in all: 1879 presses that opened a confirmation; the removing button shared area with the pressed box in 59
+

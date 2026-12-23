@@ -1,0 +1,9 @@
+
+Running 4 tests using 2 workers
+
+  ✓  1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 640x360 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.2s)
+  ✓  2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.1s)
+  ✓  4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 880x450 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (6.4s)
+  ✓  3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (9.2s)
+
+  4 passed (16.1s)

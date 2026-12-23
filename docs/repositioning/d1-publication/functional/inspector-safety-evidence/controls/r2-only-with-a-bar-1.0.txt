@@ -1,0 +1,71 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.3s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.4s)
+  ✘   3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (7.0s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (6.9s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:361:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs (5.8s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:396:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs (8.7s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 390x844 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.4s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:456:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 1440x900 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.1s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:463:7 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › emulated touch › T4 390x844 touch (RL5-AC5, control): the same, tapped (4.0s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:470:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 390x844 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (3.8s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:470:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 844x390 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (4.2s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 844x390 (RL5-AC8): a text area 300 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (11.9s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 800x360 (RL5-AC8): a text area 250 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (11.9s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:497:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 600 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (11.3s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "state-preview [56.52..88.52]: under the tabs, which end at 89 (wholly)",
+    +   "new-field-maxLength [57.14..100.14]: under the tabs, which end at 89",
+    + ]
+
+      355 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      356 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 357 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      358 |     });
+      359 |
+      360 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:357:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r2-only-with-a-bar-experimental-3551-composer-experimental-a2ui-1.0/composer-inspector-safety--4d136-s-under-the-tabs-or-the-bar-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "state-title-input [56.52..99.52]: under the tabs, which end at 89",
+    +   "new-field-example [56.64..99.64]: under the tabs, which end at 89",
+    + ]
+
+      355 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      356 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 357 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      358 |     });
+      359 |
+      360 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:357:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r2-only-with-a-bar-experimental-3551-composer-experimental-a2ui-1.0/composer-inspector-safety--3e5ff-s-under-the-tabs-or-the-bar-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:344:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+  12 passed (2.1m)

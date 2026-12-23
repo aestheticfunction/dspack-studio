@@ -1,0 +1,16 @@
+22,24c22
+<       edit-summary: positions 127 (374 to 500 px); moved by the correction 126; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap -0.33 px; gap under 8 px at 1 positions; guidance not wholly shown at 1
+<          gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 490: -0.33 -> -0.33; 0; 0
+<          GUIDANCE NOT SHOWN (position: gap; fraction shown; fits between the tabs and the bar): 490: -0.33 px; 0; True
+---
+>       edit-summary: positions 127 (374 to 500 px); moved by the correction 127; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 30.67 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+27,29c25
+<       edit-summary: positions 127 (328 to 454 px); moved by the correction 126; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap -0.03 px; gap under 8 px at 1 positions; guidance not wholly shown at 1
+<          gap under 8 px (position: gap before the Tab -> after; moved; guidance shown): 444: -0.03 -> -0.03; 0; 0
+<          GUIDANCE NOT SHOWN (position: gap; fraction shown; fits between the tabs and the bar): 444: -0.03 px; 0; True
+---
+>       edit-summary: positions 127 (328 to 454 px); moved by the correction 127; not clear by this review's measure (more than 0.5 px or a sampled point covered) 0; under the tabs 0; smallest gap 30.97 px; gap under 8 px at 0 positions; guidance not wholly shown at 0
+41c37
+<       edit-summary: 4 positions: 443: -1.03 -> 30.97; 32; 1; 444: -0.03 -> -0.03; 0; 0; 445: 0.97 -> 30.97; 30; 1; 446: 1.97 -> 30.97; 29; 1
+---
+>       edit-summary: 4 positions: 443: -1.03 -> 30.97; 32; 1; 444: -0.03 -> 30.97; 31; 1; 445: 0.97 -> 30.97; 30; 1; 446: 1.97 -> 30.97; 29; 1

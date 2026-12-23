@@ -1,0 +1,35 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 844x390 (RL5-AC8): a text area 300 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (12.3s)
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 800x360 (RL5-AC8): a text area 250 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (12.5s)
+  ✘  3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 580 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar (12.2s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 580 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Shift+Tab, line 1 of 27, from -330 px: the caret's line [205.33..225.63] is under the tabs, which end at 209",
+    +   "Shift+Tab, line 1 of 27, from -240 px: the caret's line [205.33..225.63] is under the tabs, which end at 209",
+    + ]
+
+      544 |       note({ p: "T6", size, tall, v: versionOf(info), cases, taller, hidden });
+      545 |       expect(taller, "the text area is taller than the room").toBe(cases);
+    > 546 |       expect(hidden).toEqual([]);
+          |                      ^
+      547 |     });
+      548 | });
+      549 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:546:22
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-r6-tall-never-moved-experimental-3803-composer-experimental-a2ui-1.0/composer-inspector-safety--7dd2d-ear-of-the-tabs-and-the-bar-composer-experimental-a2ui-1-0/error-context.md
+
+  1 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:498:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T6 390x844 (RL5-AC8): a text area 580 px tall, reached by Tab and by Shift+Tab: the caret's line is clear of the tabs and the bar 
+  2 passed (42.0s)

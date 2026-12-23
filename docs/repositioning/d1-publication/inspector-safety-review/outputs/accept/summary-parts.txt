@@ -1,0 +1,285 @@
+== repeated-presses-at-head-0.9.1: 46 cases recorded
+  D: the control pressed again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    canvas-restore-sample      2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 11.8 px
+    menu-restore-project       2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-project      2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    playground-withdraw        2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 6 px
+    restore-project            2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    restore-sample             2 sizes (320x568, 844x390): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    state-remove-alone         2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 126.1 px
+    state-remove-dependents    2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18.3 px
+    withdraw-project           2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+    withdraw-sample            2 sizes (320x568, 844x390): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+  DT: the control tapped again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    canvas-restore-sample      2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 11.8 px
+    menu-restore-project       2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-project      2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    playground-withdraw        2 sizes (320x568, 844x390): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 6 px
+    restore-project            2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    restore-sample             2 sizes (320x568, 844x390): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    state-remove-alone         2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 126.1 px
+    state-remove-dependents    2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18.3 px
+    withdraw-project           2 sizes (320x568, 844x390): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+    withdraw-sample            1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+  did not pass (2):
+     DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act (20.2s)
+     DT withdraw-sample 844x390: the control tapped twice and many times at one place does not act (40.1s)
+
+== keyboard-and-aimed-at-head-0.9.1: 75 cases recorded
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    playground-withdraw        4 cases: focus opens on {'Cancel': 4}; order {'Cancel | Withdraw approval of v2': 4}; Escape leaves it {'open': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    restore-project            4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v1 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    restore-sample             4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    state-remove-alone         4 cases: focus opens on {'Keep it': 4}; order {'Remove it | Keep it': 4}; Escape leaves it {'closed': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    state-remove-dependents    4 cases: focus opens on {'Keep it': 4}; order {'Remove it and update 3 declarations | Keep it': 4}; Escape leaves it {'closed': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    withdraw-project           4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v1 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    withdraw-sample            4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v4 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-project      2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  AT: the acting button tapped as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-project      1 sizes (320x568): acted 1 of 1; record {'-': 1}; standing {'withdrawn': 1}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  did not pass (21):
+     AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (36.2s)
+     K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (8.8s)
+     K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.7s)
+     K canvas-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.1s)
+     K canvas-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (11.2s)
+     K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (13.1s)
+     K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (12.9s)
+     K menu-restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (15.8s)
+     K menu-restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (14.1s)
+     K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.0s)
+     K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.5s)
+     K menu-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.6s)
+     K menu-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (9.5s)
+     K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (13.1s)
+     K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (12.6s)
+     K menu-withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (15.0s)
+     K menu-withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (15.2s)
+     K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.4s)
+     K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.9s)
+     K menu-withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (14.6s)
+     K menu-withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (14.8s)
+
+== keyboard-menu-and-canvas-at-head-0.9.1: 20 cases recorded
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    canvas-restore-sample      4 cases: focus opens on {'outside the confirmation (inspector)': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-project       4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v1 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-sample        4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-withdraw-project      4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v1 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 2; both buttons in view 4
+    menu-withdraw-sample       4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v4 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 3; both buttons in view 4
+
+== aimed-at-main-0.9.1: 45 cases recorded
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    menu-restore-sample        1 sizes (320x568): acted 1 of 1; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 1}; standing {'device': 1}
+    menu-withdraw-project      1 sizes (640x360): acted 1 of 1; record {'-': 1}; standing {'withdrawn': 1}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  AT: the acting button tapped as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-project      2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    menu-withdraw-sample       1 sizes (640x360): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'withdrawn': 1}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  did not pass (3):
+     A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (33.0s)
+     A menu-withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (35.8s)
+     AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (35.0s)
+
+== scroll-between-presses-at-head-0.9.1: 30 cases recorded
+  SC (IS-RL-6): after one press, the scroll positions of what holds the confirmation at which the acting button comes under the pressed box; window heights; then a real wheel or drag and a second press
+    canvas-restore-sample  280x653   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1216 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  320x568   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1102 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  360x640   placed: buttons changed over  under the box by scrolling: inspector (scrolls 913 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  390x844   placed: buttons changed over  under the box by scrolling: inspector (scrolls 716 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 933 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 803 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-project   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +64 to +180 px from where it rests (most points 6 of 21; the least scroll that does it 64 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-project   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +50 to +130 px from where it rests (most points 9 of 21; the least scroll that does it 50 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-project   360x640   placed: space added           under the box by scrolling: inspector scrolled +12 to +92 px from where it rests (most points 9 of 21; the least scroll that does it 12 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-project   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +168 to +248 px from where it rests (most points 6 of 21; the least scroll that does it 168 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-project   640x360   placed: space added           under the box by scrolling: inspector (scrolls 1362 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-project   844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1145 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-sample    280x653   placed: as it stood           under the box by scrolling: inspector scrolled +33 to +149 px from where it rests (most points 6 of 21; the least scroll that does it 33 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-sample    320x568   placed: space added           under the box by scrolling: inspector scrolled +12 to +92 px from where it rests (most points 9 of 21; the least scroll that does it 12 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-sample    360x640   placed: space added           under the box by scrolling: inspector scrolled +12 to +92 px from where it rests (most points 9 of 21; the least scroll that does it 12 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-sample    390x844   placed: space added           under the box by scrolling: inspector scrolled +13 to +93 px from where it rests (most points 6 of 21; the least scroll that does it 13 px); by the page's scroll: 0 positions; by a change of height (px: points): -56: 2, -40: 2; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-restore-sample    640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 933 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-sample    844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 803 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-project  280x653   placed: as it stood           under the box by scrolling: inspector scrolled +247 to +343 px from where it rests (most points 6 of 21; the least scroll that does it 247 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-project  320x568   placed: as it stood           under the box by scrolling: inspector scrolled +189 to +269 px from where it rests (most points 9 of 21; the least scroll that does it 189 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-project  360x640   placed: as it stood           under the box by scrolling: inspector scrolled +158 to +238 px from where it rests (most points 9 of 21; the least scroll that does it 158 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-project  390x844   placed: as it stood           under the box by scrolling: inspector scrolled +206 to +286 px from where it rests (most points 6 of 21; the least scroll that does it 206 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-project  640x360   placed: as it stood           under the box by scrolling: inspector (scrolls 1343 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-project  844x390   placed: as it stood           under the box by scrolling: inspector (scrolls 1170 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-sample   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +136 to +234 px from where it rests (most points 6 of 21; the least scroll that does it 136 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-sample   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +122 to +202 px from where it rests (most points 9 of 21; the least scroll that does it 122 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-sample   360x640   placed: as it stood           under the box by scrolling: inspector scrolled +69 to +149 px from where it rests (most points 9 of 21; the least scroll that does it 69 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-sample   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +118 to +198 px from where it rests (most points 6 of 21; the least scroll that does it 118 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by ? px and the place pressed again: nothing acted
+    menu-withdraw-sample   640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1000 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-sample   844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 827 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+
+== scroll-between-presses-for-real-at-head-0.9.1: 16 cases recorded
+  SC (IS-RL-6): after one press, the scroll positions of what holds the confirmation at which the acting button comes under the pressed box; window heights; then a real wheel or drag and a second press
+    menu-restore-project   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +64 to +180 px from where it rests (most points 6 of 21; the least scroll that does it 64 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 122 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +50 to +130 px from where it rests (most points 9 of 21; the least scroll that does it 50 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 90 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   360x640   placed: space added           under the box by scrolling: inspector scrolled +12 to +92 px from where it rests (most points 9 of 21; the least scroll that does it 12 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 52 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +168 to +248 px from where it rests (most points 6 of 21; the least scroll that does it 168 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 208 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    280x653   placed: as it stood           under the box by scrolling: inspector scrolled +33 to +149 px from where it rests (most points 6 of 21; the least scroll that does it 33 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 91 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    320x568   placed: space added           under the box by scrolling: inspector scrolled +12 to +92 px from where it rests (most points 9 of 21; the least scroll that does it 12 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 52 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    360x640   placed: space added           under the box by scrolling: inspector scrolled +12 to +92 px from where it rests (most points 9 of 21; the least scroll that does it 12 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 52 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    390x844   placed: space added           under the box by scrolling: inspector scrolled +13 to +93 px from where it rests (most points 6 of 21; the least scroll that does it 13 px); by the page's scroll: 0 positions; by a change of height (px: points): -56: 2, -40: 2; the wheel turned by 53 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  280x653   placed: as it stood           under the box by scrolling: inspector scrolled +247 to +343 px from where it rests (most points 6 of 21; the least scroll that does it 247 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 295 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  320x568   placed: as it stood           under the box by scrolling: inspector scrolled +189 to +269 px from where it rests (most points 9 of 21; the least scroll that does it 189 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 229 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  360x640   placed: as it stood           under the box by scrolling: inspector scrolled +158 to +238 px from where it rests (most points 9 of 21; the least scroll that does it 158 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 198 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  390x844   placed: as it stood           under the box by scrolling: inspector scrolled +206 to +286 px from where it rests (most points 6 of 21; the least scroll that does it 206 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 246 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +136 to +234 px from where it rests (most points 6 of 21; the least scroll that does it 136 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 185 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +122 to +202 px from where it rests (most points 9 of 21; the least scroll that does it 122 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 162 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   360x640   placed: as it stood           under the box by scrolling: inspector scrolled +69 to +149 px from where it rests (most points 9 of 21; the least scroll that does it 69 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 109 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +118 to +198 px from where it rests (most points 6 of 21; the least scroll that does it 118 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 158 px and the place pressed again: ACTED (the acting button was under the press)
+
+== walk-and-pointer-at-head-0.9.1: 24 cases recorded
+  T (IR-RL-5): Tab and Shift+Tab through each tab of the inspector; stops by what covers them
+    draft  280x653   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  412x915   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  600x400   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  720x540   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  899x700   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  1366x768  tabs 3: {'clear': 294, 'n/a': 576}
+    sample 280x653   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 412x915   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 600x400   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 720x540   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 899x700   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 1366x768  tabs 3: {'clear': 157, 'n/a': 713}
+  TP (IR-RL-5, IS-D6): controls put partly under the tabs and pressed; what moved; reached again by keyboard
+    280x653   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    280x653   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    412x915   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    412x915   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    600x400   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    600x400   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    720x540   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    720x540   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    899x700   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    899x700   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    1366x768  mouse 13 controls pressed; the panel moved for [('state-guard-when', 38)]; then by keyboard: {'clear': 11, 'None': 1, 'focus went elsewhere': 1}
+    1366x768  tap   13 controls pressed; the panel moved for [('state-guard-when', 38)]; then by keyboard: {'clear': 11, 'None': 1, 'focus went elsewhere': 1}
+
+== walk-and-pointer-at-main-0.9.1: 8 cases recorded
+  T (IR-RL-5): Tab and Shift+Tab through each tab of the inspector; stops by what covers them
+    draft  412x915   tabs 3: {'clear': 774, 'n/a': 71, 'wholly under the tabs': 17, 'partly under the tabs': 2, 'nearer than 8 px': 6}; e.g. ['tab-design Shift+Tab state-new: wholly under the tabs [236.5..280.5] tabs end 280', 'tab-design Shift+Tab state-purpose: wholly under the tabs [236..280] tabs end 280']
+    draft  720x540   tabs 3: {'clear': 762, 'n/a': 71, 'nearer than 8 px': 7, 'wholly under the tabs': 27, 'partly under the tabs': 3}; e.g. ['tab-design Shift+Tab state-title-input: wholly under the tabs [102.4..146.4] tabs end 142.2', 'tab-design Shift+Tab state-title-input: wholly under the tabs [102.4..146.4] tabs end 142.2']
+    sample 412x915   tabs 3: {'clear': 723, 'n/a': 122, 'wholly under the tabs': 13, 'partly under the tabs': 12}; e.g. ['tab-design Shift+Tab inspect-action-search_again: wholly under the tabs [252.7..273.7] tabs end 280', 'tab-design Shift+Tab state-row-confirm: partly under the tabs [245.4..298.6] tabs end 280']
+    sample 720x540   tabs 3: {'clear': 674, 'n/a': 122, 'wholly under the tabs': 50, 'partly under the tabs': 24}; e.g. ['tab-design Shift+Tab inspect-action-reserve: wholly under the tabs [97.7..118.7] tabs end 142.2', 'tab-design Shift+Tab state-preview: wholly under the tabs [97.7..141.7] tabs end 142.2']
+  TP (IR-RL-5, IS-D6): controls put partly under the tabs and pressed; what moved; reached again by keyboard
+    412x915   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 2, 'partly under the tabs': 7, 'None': 2, 'focus went elsewhere': 1, 'wholly under the tabs': 1}
+    412x915   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 2, 'partly under the tabs': 7, 'None': 2, 'focus went elsewhere': 1, 'wholly under the tabs': 1}
+    720x540   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 3, 'None': 2, 'partly under the tabs': 6, 'focus went elsewhere': 1, 'wholly under the tabs': 1}
+    720x540   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 3, 'None': 2, 'partly under the tabs': 6, 'focus went elsewhere': 1, 'wholly under the tabs': 1}
+  did not pass (8):
+     T draft 412x915: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (51.9s)
+     T draft 720x540: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (53.6s)
+     T sample 412x915: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (50.8s)
+     T sample 720x540: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (51.0s)
+     TP 412x915 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab (17.8s)
+     TP 412x915 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab (15.7s)
+     TP 720x540 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab (19.2s)
+     TP 720x540 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab (18.4s)
+
+== keyboard-aimed-repeated-at-head-1.0: 37 cases recorded
+  D: the control pressed again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    canvas-restore-sample      1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 11.8 px
+    menu-restore-project       1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-project      1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    playground-withdraw        1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 6 px
+    restore-project            1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    restore-sample             1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    state-remove-alone         1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 126.1 px
+    state-remove-dependents    1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18.3 px
+    withdraw-project           1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    playground-withdraw        2 cases: focus opens on {'Cancel': 2}; order {'Cancel | Withdraw approval of v2': 2}; Escape leaves it {'open': 2}; the safe button by key: {'closes, nothing recorded': 2}; Tabs to the acting button {1: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    restore-project            2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v1 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    restore-sample             2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v4 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    state-remove-alone         2 cases: focus opens on {'Keep it': 2}; order {'Remove it | Keep it': 2}; Escape leaves it {'closed': 2}; the safe button by key: {'closes, nothing recorded': 2}; Tabs to the acting button {1: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    state-remove-dependents    2 cases: focus opens on {'Keep it': 2}; order {'Remove it and update 3 declarations | Keep it': 2}; Escape leaves it {'closed': 2}; the safe button by key: {'closes, nothing recorded': 2}; Tabs to the acting button {1: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    withdraw-project           2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v1 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    withdraw-sample            2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v4 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      1 sizes (320x568): acted 1 of 1; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 1}; standing {'device': 1}
+    menu-restore-project       1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'device': 1}
+    menu-restore-sample        1 sizes (320x568): acted 1 of 1; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 1}; standing {'device': 1}
+    menu-withdraw-project      1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'withdrawn': 1}
+    menu-withdraw-sample       1 sizes (320x568): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'withdrawn': 1}
+    playground-withdraw        1 sizes (320x568): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'None': 1}
+    restore-project            1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'device': 1}
+    restore-sample             1 sizes (320x568): acted 1 of 1; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 1}; standing {'device': 1}
+    state-remove-alone         1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'None': 1}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 1}
+    state-remove-dependents    1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'None': 1}; states before and after {'[["second", "data-collection"], ["second"]]': 1}
+    withdraw-project           1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'withdrawn': 1}
+    withdraw-sample            1 sizes (320x568): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'withdrawn': 1}
+  did not pass (11):
+     D withdraw-sample 320x568: the control pressed twice and many times at one place does not act (30.7s)
+     K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (8.7s)
+     K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.4s)
+     K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (10.4s)
+     K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.1s)
+     K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.3s)
+     K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.8s)
+     K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.4s)
+     K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (12.3s)
+     K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (8.2s)
+     K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.4s)
+
+== keyboard-menu-and-canvas-at-head-1.0: 10 cases recorded
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    canvas-restore-sample      2 cases: focus opens on {'outside the confirmation (inspector)': 2}; order {'Run checks and restore v4 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-restore-project       2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v1 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-restore-sample        2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v4 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-withdraw-project      2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v1 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-withdraw-sample       2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v4 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+

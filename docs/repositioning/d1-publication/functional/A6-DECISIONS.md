@@ -757,3 +757,119 @@ second set of targeted revisions. Sections 1 to 24 stand as written; no accepted
 | Stop | Pull request 199 kept in draft, at **targeted independent acceptance** |
 
 What the revision found and did is in [INTERACTION-READINESS.md](INTERACTION-READINESS.md), sections 24 onwards.
+
+## 26. Interaction readiness accepted and closed
+
+The product owner accepted the final independent review of the pre-Pilot interaction-readiness increment
+([../interaction-readiness-second-corrections-review/REVIEW.md](../interaction-readiness-second-corrections-review/REVIEW.md),
+`e09306d`, ACCEPT) and authorized:
+- the merge of pull request 199 at its exact accepted head `eebbb07c33efd8340815a93e02909aa4c717c7cd`, following the
+  established merge and closure procedure;
+- its verification on `main`, in production and in artifact isolation, with hosted AI still off and no authority
+  deployed;
+- the increment's formal closure, stopping before closure, with no rerun, if main CI failed.
+
+The increment merged as `a7094c0`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51058990333). Production serves the merge, with the
+default artifact unchanged in content and the increment absent. The increment is closed
+([INTERACTION-READINESS.md](INTERACTION-READINESS.md), section 26). Sections 23 to 25 stand as written: no accepted
+decision is rewritten, and the accepted architecture is not widened.
+
+| | Decision |
+|---|---|
+| The increment | Implemented and accepted, after two rounds of targeted revisions (TR-1 to TR-5): **I4 is corrected**, and **RU-RL-1 and RU-RL-1a, the required pre-Pilot corrections of section 22, are satisfied**, with the separately reported focus-stealing concern. RL1a-D3, E-12 and IR-RL-8 as accepted |
+| **F-5** | A second press where a state's Remove… was pressed can land on the confirmation's removing button: **designated, beside IR-RL-5, a separate mandatory pre-Pilot correction**, each separately authorized. **The hazard**: the confirmation focuses "Keep it", the browser scrolls, and "Remove it and update 3 declarations" comes to rest with its right end on the leftmost 12 px of where Remove… was pressed; a second press there, mouse or tap, at 100 ms or 1,000 ms, removes. **Inherited** from `main` at landscape phone sizes (640 × 360, 800 × 360, 667 × 375, 844 × 390, 880 × 450) and at 375 × 548. **Widened by this pull request since `143e516`**, unchanged by TR-3 to TR-5: more positions at those sizes (to 14; 21 at 375 × 548), and new at 360 × 640, 390 × 664 and 375 × 667, where `main` has none; likely, not shown, by I4-D1's scroll padding. **The consequence is destructive**: the state is removed and the declarations depending on it are rewritten. **There is no Undo**: state edits are not in the Undo history. Not implemented |
+| **IR-RL-5** | Unchanged: a mandatory pre-Pilot accessibility correction, separately authorized (section 24). Not implemented |
+| **IR-RL-9** | **Not material to Pilot; retained under A8**, without further implementation. **Supplemented by addition** with the final review's findings: a lost second press is the common case; another control is activated only 1 to 5 px above the bar's edge (the next state's row selected; a pending description applied by its own Apply, not restorable by Undo; focus moved to the next field), never destructively; a double or triple click near the bar does not select what was pointed at, once, and a dragged selection is unaffected; ordinary repeated use works; the kind select's first move is the browser's own scroll |
+| **Performance excursion** | Overview **1.7257** at `eebbb07` (run 50954818539), above the 1.40 to 1.70 watch range and below the 2.1 limit: **recorded as a watch-range excursion**, not a threshold failure. `main` 1.6186. The thresholds and the watch range unchanged; nothing recalibrated |
+| N-5, N-6, N-7 | N-5 unchanged, the owner's to choose; N-6 (three untested lines of TR3-D2 and TR3-D3) recorded, the blur path an A8 item; N-7 resolved by recording the excursion |
+| **A8** | **Retained in full, mandatory before Pilot, not begun**, with the nine additions of the three reviews, the final review's three among them: a double tap and a double click near the bar on real devices; the window losing focus during a press; F-5 on real devices, before and after its correction |
+| The automatic post-merge review | One unrequested comment on #199: an evidence probe (`step-3/probe-focus-order/run.js`) cannot run where it is committed, beneath `"type": "module"`. The claim holds; the probe reproduces when run as CommonJS. Recorded as the candidate's own error (E-17); the preserved evidence is not changed |
+| Carried | IR-RL-1 to IR-RL-4 and IR-RL-6 to IR-RL-8; the reviews' test obligations (T-2, the 8 px, `example-json`); RU-RL-2 to RU-RL-4; **RO-1, RO-2 (recurring; targeted investigation required), RO-3 and RO-4**, separate from the checkpoint; the mutation-script concern; the pre-Pilot A reliability checkpoint's **six** items, recorded, not authorized; Recovery UX's optional test hardening (T-1 to T-5) and I-1 to I-3; the typed-input assessment; the catalog assessment; A7; L-2's RL-1 to RL-5; L-1 and L-3 to L-8; the one-showing recovery visibility limitation, accepted; U-1, U-2, A6.3b's O-1 to O-7 and L-2's final review's O-1 deferred; the strip limit 1.35 and the Overview limit 2.1 with its 1.40 to 1.70 watch, its excursions recorded and nothing recalibrated |
+| Not authorized | F-5's and IR-RL-5's corrections until separately authorized; experimental activation, hosted AI, authority provisioning, package publication, paid inference; **the next increment**, which requires its own authorization |
+
+## 27. Inspector Interaction Safety authorized (F-5 and IR-RL-5)
+
+The product owner authorized a bounded pre-Pilot increment, provisionally titled Inspector Interaction Safety, for the
+two corrections designated mandatory in sections 24 and 26. Sections 1 to 26 stand as written; no accepted decision is
+rewritten here.
+
+| | |
+|---|---|
+| Code baseline | `main` at `a7094c0eb4ffc991405323888fcb8ed7720509d0` |
+| Closure-record reference | The documentation-only closure records through `76876aa`, incorporated by the established procedure |
+| Reconciliation | Both findings reconciled with the governing records, the source and the independent review at `e09306d` before implementation; the plan and separate acceptance criteria recorded |
+| **F-5** | Prevent an ordinary repeated mouse press or tap on a state's Remove… control from confirming the removal because the confirmation appears beneath the original pointer position. Deliberate confirmation, cancellation, keyboard operation and the state and dependency semantics preserved. No arbitrary global delay; no redesign of Undo |
+| **IR-RL-5** | Correct the inspector's sticky tabs obscuring keyboard-focused controls, backward navigation at narrow sizes included. The accepted I4 approval-bar correction and the keyboard, mouse and touch behaviour of pull request 199 preserved |
+| Verification | Failing-first evidence for both; the reported viewport sizes, both A2UI versions, keyboard, mouse and emulated touch; meaningful negative controls; recovery behaviour, artifact isolation, performance thresholds and historical records preserved; regression, evidence checksums, read-only production verification and exact-head CI |
+| **E-17** | To be recorded without editing the preserved historical evidence |
+| Not authorized | A merge, a deployment or an activation; unrelated accessibility remediation; the reliability checkpoint; any subsequent roadmap increment |
+| Stop | A draft pull request, at **independent acceptance** |
+
+What the reconciliation found and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md). The corrections are built and
+await independent acceptance. One question is for the owner: Withdraw approval… has F-5's hazard too (IS-RL-1) and was
+left as it is.
+
+## 28. Inspector Interaction Safety extended to IS-RL-1
+
+The product owner answered the question section 27 left: a narrow extension of pull request 200, at `5d15c3f`, to resolve
+IS-RL-1. Section 27 stands as written.
+
+| | |
+|---|---|
+| Baseline | Pull request 200 at `5d15c3fcce41951bae7d9da4c8a8938e46bdb097` |
+| **IS-RL-1** | Apply the confirmation-placement principle established for F-5 to **Withdraw approval…**, preventing an unintended withdrawal from a repeated press or tap at the original control's position |
+| Before implementation | The authorization and the acceptance criteria recorded |
+| Preserved | Deliberate withdrawal, cancellation, keyboard operation and the existing approval semantics; F-5, IR-RL-5 and all previously accepted interaction behaviour |
+| Verification | Failing-first evidence and a meaningful negative control; regression, isolation, evidence verification and exact-head CI |
+| **IS-RL-5** | Retained under A8; its scope is not widened |
+| Stop for a decision | If the correction requires substantially different architecture or changes to approval semantics |
+| Review activity | May be monitored read-only; not acted on without authorization |
+| Not authorized | A merge, a deployment, an activation, or a subsequent increment |
+| Stop | Pull request 200 kept in draft, at **independent acceptance** |
+
+The criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 17 onward. Withdraw approval… is corrected and awaits
+independent acceptance. The same fault was found on three neighbours, which this authorization does not name and which are left as
+they were, for the owner: the version menu's withdrawal (IS-RL-6), Restore approval… (IS-RL-7) and the Playground's withdrawal (IS-RL-8).
+
+## 29. Inspector Interaction Safety: one final extension (IS-RL-7, IS-RL-8, IS-RL-6)
+
+The product owner answered the question section 28 left, after exact-head CI passed at `6a3ac10` (run 51172879890): one final bounded
+extension of pull request 200. Sections 27 and 28 stand as written.
+
+| | |
+|---|---|
+| Baseline | Pull request 200 at `6a3ac1084ffd6c21f86a2995732aeb3a5a6f0898` |
+| **IS-RL-7, IS-RL-8** | The established confirmation-placement principle applied to **Restore approval…** and **the Playground's withdrawal**, wherever appropriate |
+| **IS-RL-6** | **The version menu's withdrawal** reconciled separately: a narrowly scoped correction that prevents accidental confirmation, with no arbitrary delay and no change of approval semantics. Substantial architectural change would stop for a decision |
+| Before implementation | The plan and the acceptance criteria recorded |
+| Verification | Failing-first evidence and meaningful negative controls for all three; deliberate confirmation, cancellation, keyboard, mouse and touch; regression, isolation, evidence verification and exact-head CI |
+| Inventory | One bounded inventory of the remaining approval and destructive confirmation controls: findings reported, not implemented |
+| Preserved | All previously accepted behaviour, the deferred obligations and A8's requirements |
+| Not authorized | A merge, a deployment, an activation, or a subsequent increment |
+| Stop | Pull request 200 kept in draft, at **independent acceptance** |
+
+The plan, the criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 29 onward.
+
+**Done.** All three are corrected, by placement only; IS-RL-6 needed one small module (`confirm-place.ts`) and no architectural change. Its limit, a
+scroll between the two presses where no column is free, is recorded. The inventory found the same fault in other controls that were
+there before (**IS-RL-10 to IS-RL-14**); IS-RL-9 is a toolbar 6 px too wide at 320 px, and IS-RL-15 a rare loss in the test tooling. None is changed.
+They ask for the owner's decision, **IS-RL-10 first**: on the default build's Projects page, which production serves, a second press removes a project for good.
+Pull request 200 is a draft at independent acceptance. Nothing was merged, deployed or activated.
+
+## 30. Inspector Interaction Safety: the independent review accepted; IS-TR-1 and IS-TR-2 authorized
+
+The product owner accepted the targeted independent review of pull request 200 at `8124f74`, published at `5b393a0`: **TARGETED REVISIONS REQUIRED**. It is
+preserved unedited in [../inspector-safety-review/](../inspector-safety-review/), the same git tree, its 207 checksums verified. Sections 27 to 29 stand as written.
+
+| | |
+|---|---|
+| Baseline | Pull request 200 at `8124f74414e6f1785f62c032a2ad893577c98c55` |
+| **IS-TR-1** | **F-6 corrected for IS-RL-8 and IS-RL-6**, accounting for how a browser moves a tap near a control's edge; tests that fail first at the reviewed head; meaningful negative controls. Deliberate confirmation, cancellation, keyboard, mouse and approval semantics preserved; no arbitrary delay, no unrelated architectural change |
+| **IS-TR-2** | **The acceptance record corrected by addition**: IX-AC2 and IX-AC3; the five unintended CI failures; the scroll between presses; the inventory's inaccuracies; the two Overview readings above the watch range |
+| **Accepted, not reopened** | The review's conclusions on F-5, IR-RL-5, IS-RL-1, IS-RL-7 and the test synchronization at `ef61734` |
+| Retained | **IS-RL-15 as an unconfirmed reliability observation.** Every A8 obligation, with the review's three new real-device checks (its section 14, items 10 to 12) |
+| Verification | Regression, isolation, evidence verification and exact-head CI |
+| Not authorized | IS-RL-10 to IS-RL-14; a merge, a deployment, an activation, or another increment |
+| Stop | Pull request 200 kept in draft, at **targeted independent acceptance** |
+
+The plan, the criteria, what was done and the corrections are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 41 onward.

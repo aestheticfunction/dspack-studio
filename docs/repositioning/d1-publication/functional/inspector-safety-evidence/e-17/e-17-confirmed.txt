@@ -1,0 +1,19 @@
+# E-17 confirmed again for this increment (2026-12-22T14:27:55Z), nothing in the preserved evidence changed
+## 1. The committed probe, run where it is committed (blob 32e739d7f0b4)
+ReferenceError: require is not defined in ES module scope, you can use import instead
+## 2. The same bytes as run.cjs in a scratch directory outside the repository
+identical
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["scroll",0],["focusin","b",182],["scroll",182]],182]
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["scroll",0],["focusin","b",182],["scroll",182]],182]
+## 3. The recorded output (output.txt)
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["focusin","b",182],["scroll",182]],182]
+
+## 4. The three files against their manifest
+step-3/probe-focus-order/focus-order.html: OK
+step-3/probe-focus-order/output.txt: OK
+step-3/probe-focus-order/run.js: OK
+## 5. git status of the preserved directory
+0

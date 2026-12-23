@@ -1,0 +1,42 @@
+base /tmp/claude-0/s/425343739498/scratchpad/art/main-experimental: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/art/head-experimental: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.ab0b269e997a8b65.js -> _next/static/chunks/373.4ad2eb5c8aca7748.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/652.<h>.js (_next/static/chunks/652.dec414e28c46fcc3.js -> _next/static/chunks/652.f4171e1b4787e5f3.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['52652']
+-- module 52652: 537121 -> 538568 chars; by statement (14814 -> 14847), short identifiers as placeholders: 11 differing runs
+   insert: base ''
+        head 'function _(_){for(let _ _ Array.from(_.querySelectorAll(".cl-tabs")))_(_(_)&&_(_))return _;return null}let _=_=>{var _,_;return null!=(_=null==(_=_(_))?void 0:_.getBoundingClientRect().bottom)?_:_.getBoundingClientRect().top+_.clientTop};'
+   replace: base 'className:"_-tool",onClick:()=>_("remove"===_?null:"remove"),"aria-expanded":"remove"===_,disabled:1===_.states.length,"data-testid":"state-remove",children:"Remove…"}'
+        head 'className:"_-tool _-states__remove",onClick:()=>_("remove"===_?null:"remove"),"aria-expanded":"remove"===_,disabled:1===_.states.length,"data-testid":"state-remove",children:"Remove…"}'
+   replace: base 'className:"_-tt__actions",children:[(0,_.jsx)("button",{'
+        head 'className:"_-states__confirm",children:[(0,_.jsx)("button",{'
+   replace: base 'let _=null,_=null,_=[],_=!1,_=0,_=!1,_=new ResizeObserver(_=>{'
+        head 'let _=null,_=null,_=[],_=!1,_=0,_=!1,_=!0,_=!1,_=_.scrollTop,_=!1,_=new ResizeObserver(_=>{'
+   insert: base ''
+        head ',_=_=>{let _=_(_);_(!_||_.contains(_)||_.contains(_))return;let _=_.getBoundingClientRect(),_=_.getBoundingClientRect();_(_.top>=_.bottom+8-.5||_.bottom<=_.top)return;let _=null==_?void 0:_.getBoundingClientRect(),_=_&&_.top>_.bottom?Math.min(_.top,_(_)):_(_),_=Math.ceil(_.bottom+8-_.top),_=Math.floor(_-_.bottom),_=_<=_?_:Math.max(_,_?Math.min(_,Math.ceil(_.height)+8):0);_>0&&(_.scrollTop-=_)}'
+   replace: base 'let _=_.ownerDocument.activeElement;_(!_||!_||_!==_||!_.contains(_))return;let _=_.getBoundingClientRect(),_=_.top,_=Math.floor(_(_)-_.bottom),_=function(_){for(let _ _ Array.from(_.querySelectorAll(".cl-tabs")))_(_(_)&&_(_))return _.getBoundingClientRect().bottom;return _.getBoundingClientRect().top+_.clientTop}(_);'
+        head 'let _=_.ownerDocument.activeElement,_=_;_(_=!1,!_||_!==_||!_.contains(_)||(!_||(null==_?void 0:_.contains(_))||_(_),!_))return;let _=_.getBoundingClientRect(),_=_.top,_=Math.floor(_(_)-_.bottom),_=_(_);'
+   replace: base '_=!0,_()}'
+        head '_=!0,_=_,_=_.scrollTop<_,_()}'
+   replace: base '"Shift"!==_.key&&"Control"!==_.key&&"Alt"!==_.key&&"Meta"!==_.key&&_()}'
+        head '"Shift"!==_.key&&"Control"!==_.key&&"Alt"!==_.key&&"Meta"!==_.key&&(_=!0,_=_.scrollTop,_())},_=()=>{_=!1}'
+   replace: base '_.addEventListener("pointerdown",_,!0),_.addEventListener("pointerup",_,!0),_.addEventListener("pointercancel",_,!0),_.addEventListener("blur",_),_.addEventListener("keydown",_,!0);'
+        head '_.addEventListener("pointerdown",_,!0),_.addEventListener("pointerup",_,!0),_.addEventListener("pointercancel",_,!0),_.addEventListener("blur",_),_.addEventListener("keydown",_,!0),_.addEventListener("pointerdown",_,!0);'
+   replace: base '_&&_.cancelAnimationFrame(_),_.disconnect(),_.disconnect(),_.removeEventListener("focusin",_,!0),_.removeEventListener("pointerdown",_,!0),_.removeEventListener("pointerup",_,!0),_.removeEventListener("pointercancel",_,!0),_.removeEventListener("blur",_),_.removeEventListener("keydown",_,!0),_.style.scrollPaddingBottom=""}'
+        head '_&&_.cancelAnimationFrame(_),_.disconnect(),_.disconnect(),_.removeEventListener("focusin",_,!0),_.removeEventListener("pointerdown",_,!0),_.removeEventListener("pointerup",_,!0),_.removeEventListener("pointercancel",_,!0),_.removeEventListener("blur",_),_.removeEventListener("keydown",_,!0),_.removeEventListener("pointerdown",_,!0),_.style.scrollPaddingBottom=""}'
+   insert: base ''
+        head '\\_/* _ state\\\'_ Remove… and the button that then removes never share columns (_-5; INSPECTOR-SAFETY.md _-_): the panel and\\_   the page scroll the confirmation _ _ down only, _ _ second press where Remove… was meets "Keep _" _ nothing.\\_   Remove… stays _ the end _ its row, wrapped _ not; the last column, "Keep _"\\\'_, _ _ least _ wide _ Remove…. */\\_.cl-states__remove { margin-inline-start: auto; }\\_.cl-states__confirm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5em, auto); gap: 8px; align-items: start; }\\_.cl-states__confirm .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: end; }\\_.cl-states__confirm .cl-tool--danger { justify-self: start; }'
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.b592f4abff091f7c.js -> _next/static/chunks/822.64e5bafa18dbc63f.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-5f10b08c01621dbf.js -> _next/static/chunks/webpack-0398513500a9bace.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 82 differing regions: 78 renamings, 4 content
+   insert: base ''
+        head 'c,'
+   delete: base ',c'
+        head ''
+   insert: base ''
+        head 'c,'
+   delete: base ',c'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 51; differing 7; alone after pairing 0
+EXIT 0

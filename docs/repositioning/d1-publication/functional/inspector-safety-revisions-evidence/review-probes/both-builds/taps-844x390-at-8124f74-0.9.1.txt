@@ -1,0 +1,78 @@
+
+Running 4 tests using 2 workers
+
+  ✘  2 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act (3.8s)
+  ✘  1 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act (4.0s)
+  ✘  4 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act (3.7s)
+  ✘  3 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act (7.0s)
+
+
+  1) [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+
+    Error: a second press took the page out of the editor: {"at":0,"fx":0.04,"gap":0,"acted":false,"leftTheEditor":true,"now":"Hotel results"}
+
+      447 |           seen.push({ at, fx, gap, acted: false, leftTheEditor: true, under, now });
+      448 |           note({ p: tap ? "DT" : "D", route: r.id, size, v, ats, presses: seen.length, acted: [], leftTheEditor: seen.filter((q) => q.leftTheEditor), trace: seen, recordUnchanged: JSON.stringify(shape(await authority(page))) === JSON.stringify(before) });
+    > 449 |           throw new Error(`a second press took the page out of the editor: ${JSON.stringify(seen[seen.length - 1])}`);
+          |                 ^
+      450 |         }
+      451 |         try {
+      452 |           acted = await r.acted(page);
+        at pressTwice (/tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:449:17)
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:520:13
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-x-experimental-4080-composer-experimental/zz-accept-is-DT-pressed-ag-5bee4-s-at-one-place-does-not-act-composer-experimental/error-context.md
+
+  2) [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+
+    Error: a second press took the page out of the editor: {"at":0,"fx":0.04,"gap":0,"acted":false,"leftTheEditor":true,"now":"Hotel results"}
+
+      447 |           seen.push({ at, fx, gap, acted: false, leftTheEditor: true, under, now });
+      448 |           note({ p: tap ? "DT" : "D", route: r.id, size, v, ats, presses: seen.length, acted: [], leftTheEditor: seen.filter((q) => q.leftTheEditor), trace: seen, recordUnchanged: JSON.stringify(shape(await authority(page))) === JSON.stringify(before) });
+    > 449 |           throw new Error(`a second press took the page out of the editor: ${JSON.stringify(seen[seen.length - 1])}`);
+          |                 ^
+      450 |         }
+      451 |         try {
+      452 |           acted = await r.acted(page);
+        at pressTwice (/tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:449:17)
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:520:13
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-x-experimental-4080-composer-experimental/zz-accept-is-DT-pressed-ag-5bee4-s-at-one-place-does-not-act-composer-experimental-repeat1/error-context.md
+
+  3) [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+
+    Error: a second press took the page out of the editor: {"at":0,"fx":0.5,"gap":0,"acted":false,"leftTheEditor":true,"now":"Hotel results"}
+
+      447 |           seen.push({ at, fx, gap, acted: false, leftTheEditor: true, under, now });
+      448 |           note({ p: tap ? "DT" : "D", route: r.id, size, v, ats, presses: seen.length, acted: [], leftTheEditor: seen.filter((q) => q.leftTheEditor), trace: seen, recordUnchanged: JSON.stringify(shape(await authority(page))) === JSON.stringify(before) });
+    > 449 |           throw new Error(`a second press took the page out of the editor: ${JSON.stringify(seen[seen.length - 1])}`);
+          |                 ^
+      450 |         }
+      451 |         try {
+      452 |           acted = await r.acted(page);
+        at pressTwice (/tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:449:17)
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:520:13
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-x-experimental-4080-composer-experimental/zz-accept-is-DT-pressed-ag-5bee4-s-at-one-place-does-not-act-composer-experimental-repeat2/error-context.md
+
+  4) [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+
+    Error: a second press took the page out of the editor: {"at":0,"fx":0.04,"gap":0,"acted":false,"leftTheEditor":true,"now":"Hotel results"}
+
+      447 |           seen.push({ at, fx, gap, acted: false, leftTheEditor: true, under, now });
+      448 |           note({ p: tap ? "DT" : "D", route: r.id, size, v, ats, presses: seen.length, acted: [], leftTheEditor: seen.filter((q) => q.leftTheEditor), trace: seen, recordUnchanged: JSON.stringify(shape(await authority(page))) === JSON.stringify(before) });
+    > 449 |           throw new Error(`a second press took the page out of the editor: ${JSON.stringify(seen[seen.length - 1])}`);
+          |                 ^
+      450 |         }
+      451 |         try {
+      452 |           acted = await r.acted(page);
+        at pressTwice (/tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:449:17)
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:520:13
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-x-experimental-4080-composer-experimental/zz-accept-is-DT-pressed-ag-5bee4-s-at-one-place-does-not-act-composer-experimental-repeat3/error-context.md
+
+  4 failed
+    [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+    [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+    [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+    [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 

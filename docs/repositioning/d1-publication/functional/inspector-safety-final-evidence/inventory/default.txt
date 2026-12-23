@@ -1,0 +1,10 @@
+
+Running 5 tests using 2 workers
+
+  ✓  1 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, a project (the default build's Projects page) 320x568 (9.9s)
+  ✓  2 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, a project (the default build's Projects page) 390x844 (10.0s)
+  ✓  3 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, a project (the default build's Projects page) 640x360 (6.4s)
+  ✓  4 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, a project (the default build's Projects page) 844x390 (6.8s)
+  ✓  5 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/probes/zz-x-inventory.spec.ts:50:5 › Remove, a project (the default build's Projects page) 1440x900 (6.9s)
+
+  5 passed (24.3s)

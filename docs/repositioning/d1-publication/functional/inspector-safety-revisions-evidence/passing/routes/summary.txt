@@ -1,0 +1,18 @@
+A2UI 0.9.1
+  canvas               restore   13 sizes,   87 places; places shared: 0; least distance   36.83 px at 320x568
+  menu                 restore   13 sizes,   52 places; places shared: 0; least distance   36.27 px at 390x664
+  menu                 withdraw  13 sizes,   52 places; places shared: 0; least distance   43.17 px at 1024x480
+  menu in a project    restore   13 sizes,   52 places; places shared: 0; least distance   36.16 px at 360x640
+  menu in a project    withdraw  13 sizes,   52 places; places shared: 0; least distance   36.47 px at 640x360
+  playground           withdraw  13 sizes,  373 places; places shared: 0; least distance   36.00 px at 1024x480
+  tab                  restore   13 sizes,  402 places; places shared: 0; least distance   29.83 px at 320x568
+  toolbar              restore   13 sizes,   43 places; places shared: 0; least distance  134.27 px at 390x664
+A2UI 1.0
+  canvas               restore   13 sizes,   87 places; places shared: 0; least distance   36.83 px at 320x568
+  menu                 restore   13 sizes,   52 places; places shared: 0; least distance   36.27 px at 390x664
+  menu                 withdraw  13 sizes,   52 places; places shared: 0; least distance   43.17 px at 1024x480
+  menu in a project    restore   13 sizes,   52 places; places shared: 0; least distance   36.16 px at 360x640
+  menu in a project    withdraw  13 sizes,   52 places; places shared: 0; least distance   36.47 px at 640x360
+  playground           withdraw  13 sizes,  373 places; places shared: 0; least distance   36.00 px at 1024x480
+  tab                  restore   13 sizes,  421 places; places shared: 0; least distance   29.83 px at 320x568
+  toolbar              restore   13 sizes,   43 places; places shared: 0; least distance  141.55 px at 640x360

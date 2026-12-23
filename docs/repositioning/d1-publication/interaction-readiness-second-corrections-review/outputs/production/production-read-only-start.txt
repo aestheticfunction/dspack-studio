@@ -1,0 +1,37 @@
+Production, read only, through the Cloudflare REST API (GET requests only) on 2026-12-22T07:30:46Z
+No account identifier, token or other account value is recorded here. Only the Composer Worker is listed.
+
+Worker dspack-studio-composer: deployments, newest first (id prefix, created, source, versions with percentage):
+   a24faa66 2026-12-20T20:41:42.290728Z wrangler [('fc49c96c', 100)]
+   20694888 2026-12-20T08:55:53.546002Z wrangler [('40cab3b9', 100)]
+   48470200 2026-12-19T14:31:40.042049Z wrangler [('c5ba85c6', 100)]
+   cd6501a0 2026-12-18T10:40:50.245144Z wrangler [('7907a785', 100)]
+
+Worker dspack-studio-composer: versions, newest first (id prefix, number, created, alias / trigger / message):
+   867439b1 739 2026-12-22T02:33:47.036389Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   c7f892f4 738 2026-12-21T21:49:44.079095Z {'alias': 'claude-gallant-ramanujan-ysz280', 'triggered_by': 'version_upload'}
+   3be18ce6 737 2026-12-21T15:07:02.674479Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   6ba44e9d 736 2026-12-21T08:42:17.423968Z {'alias': 'claude-gallant-ramanujan-ysz280', 'triggered_by': 'version_upload'}
+   857e3d02 735 2026-12-21T03:56:32.571308Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   dc731aa3 734 2026-12-21T03:05:16.072411Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   a5bec558 733 2026-12-20T21:34:57.104949Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   21d5cdd3 732 2026-12-20T20:52:00.233824Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   c6f20409 731 2026-12-20T20:44:01.526991Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   fc49c96c 730 2026-12-20T20:41:41.451816Z {'triggered_by': 'version_upload'}
+   d7634f04 729 2026-12-20T20:00:21.814449Z {'alias': 'claude-beautiful-franklin-94w8ou', 'triggered_by': 'version_upload'}
+   0f7bbf6e 728 2026-12-20T14:01:40.84215Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+
+The serving version fc49c96c: created 2026-12-20T20:41:41.451816Z; annotations {'triggered_by': 'version_upload'}
+   bindings (name, type, text for plain text): [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')]
+   compatibility date 2026-08-08; handlers ['fetch']
+
+D1 databases in the account: 0
+custom domains bound to dspack-studio-composer: [('composer.aesthetic-function.com', 'production')]
+
+Public GET requests to the production hostname (no credentials):
+  GET / -> 200 text/html
+  GET /api/authority -> 404 {"error":"not-found","message":"No such endpoint."}
+  GET /api/authority/health -> 404 {"error":"not-found","message":"No such endpoint."}
+  GET /api/models -> 200 {"models":["scripted"]}
+  scripts referenced by the served page: 6 fetched; how many carry each phrase: {'check for unfinished restores': 0, 'scrollPaddingBottom': 0, 'What is shown below may be out of date': 0, 'Finish restoring': 0, 'Restore a copy': 0}
+  (only the scripts the page references directly were fetched; lazily loaded chunks were not)

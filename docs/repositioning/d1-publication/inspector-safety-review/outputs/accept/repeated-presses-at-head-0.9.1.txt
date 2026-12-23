@@ -1,0 +1,99 @@
+
+Running 48 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D state-remove-dependents 844x390: the control pressed twice and many times at one place does not act (42.4s)
+  ✓   1 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D state-remove-dependents 320x568: the control pressed twice and many times at one place does not act (44.5s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D state-remove-alone 320x568: the control pressed twice and many times at one place does not act (38.7s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D state-remove-alone 844x390: the control pressed twice and many times at one place does not act (36.9s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D withdraw-sample 320x568: the control pressed twice and many times at one place does not act (21.1s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D withdraw-sample 844x390: the control pressed twice and many times at one place does not act (32.3s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D withdraw-project 320x568: the control pressed twice and many times at one place does not act (39.1s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D withdraw-project 844x390: the control pressed twice and many times at one place does not act (36.2s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D restore-sample 320x568: the control pressed twice and many times at one place does not act (21.9s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D restore-sample 844x390: the control pressed twice and many times at one place does not act (31.3s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D restore-project 320x568: the control pressed twice and many times at one place does not act (36.5s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D restore-project 844x390: the control pressed twice and many times at one place does not act (35.0s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D playground-withdraw 320x568: the control pressed twice and many times at one place does not act (23.0s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D playground-withdraw 844x390: the control pressed twice and many times at one place does not act (22.4s)
+  ✓  15 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-withdraw-sample 320x568: the control pressed twice and many times at one place does not act (20.6s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-withdraw-sample 844x390: the control pressed twice and many times at one place does not act (21.9s)
+  ✓  17 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-withdraw-project 320x568: the control pressed twice and many times at one place does not act (23.2s)
+  ✓  18 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-withdraw-project 844x390: the control pressed twice and many times at one place does not act (22.0s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-restore-sample 320x568: the control pressed twice and many times at one place does not act (19.6s)
+  ✓  20 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-restore-sample 844x390: the control pressed twice and many times at one place does not act (20.0s)
+  ✓  21 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-restore-project 320x568: the control pressed twice and many times at one place does not act (24.2s)
+  ✓  22 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D menu-restore-project 844x390: the control pressed twice and many times at one place does not act (20.1s)
+  ✓  23 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D canvas-restore-sample 320x568: the control pressed twice and many times at one place does not act (17.9s)
+  ✓  24 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › D: pressed again for real › D canvas-restore-sample 844x390: the control pressed twice and many times at one place does not act (17.9s)
+  ✓  25 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT state-remove-dependents 320x568: the control tapped twice and many times at one place does not act (38.4s)
+  ✓  26 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT state-remove-dependents 844x390: the control tapped twice and many times at one place does not act (35.9s)
+  ✓  27 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT state-remove-alone 320x568: the control tapped twice and many times at one place does not act (37.6s)
+  ✓  28 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT state-remove-alone 844x390: the control tapped twice and many times at one place does not act (35.4s)
+  ✓  29 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT withdraw-sample 320x568: the control tapped twice and many times at one place does not act (19.5s)
+  ✘  30 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT withdraw-sample 844x390: the control tapped twice and many times at one place does not act (40.1s)
+  ✓  31 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT withdraw-project 320x568: the control tapped twice and many times at one place does not act (35.9s)
+  ✓  33 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT restore-sample 320x568: the control tapped twice and many times at one place does not act (21.8s)
+  ✓  32 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT withdraw-project 844x390: the control tapped twice and many times at one place does not act (35.2s)
+  ✓  34 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT restore-sample 844x390: the control tapped twice and many times at one place does not act (31.1s)
+  ✓  35 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT restore-project 320x568: the control tapped twice and many times at one place does not act (36.7s)
+  ✓  36 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT restore-project 844x390: the control tapped twice and many times at one place does not act (34.7s)
+  ✓  37 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT playground-withdraw 320x568: the control tapped twice and many times at one place does not act (22.3s)
+  ✓  39 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-withdraw-sample 320x568: the control tapped twice and many times at one place does not act (20.8s)
+  ✓  38 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT playground-withdraw 844x390: the control tapped twice and many times at one place does not act (21.9s)
+  ✘  40 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act (20.2s)
+  ✓  41 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-withdraw-project 320x568: the control tapped twice and many times at one place does not act (22.5s)
+  ✓  43 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act (19.9s)
+  ✓  42 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-withdraw-project 844x390: the control tapped twice and many times at one place does not act (22.3s)
+  ✓  44 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-restore-sample 844x390: the control tapped twice and many times at one place does not act (18.6s)
+  ✓  45 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-restore-project 320x568: the control tapped twice and many times at one place does not act (20.7s)
+  ✓  47 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT canvas-restore-sample 320x568: the control tapped twice and many times at one place does not act (20.1s)
+  ✓  46 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-restore-project 844x390: the control tapped twice and many times at one place does not act (23.6s)
+  ✓  48 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT canvas-restore-sample 844x390: the control tapped twice and many times at one place does not act (18.4s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+
+    TimeoutError: locator.getAttribute: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-status')
+
+
+      177 |       ? Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, /At$|^at$|time|Time/.test(k) && typeof x === "string" ? "<time>" : shape(x)]))
+      178 |       : v;
+    > 179 | const standing = (page: Page) => page.getByTestId("version-status").getAttribute("data-standing");
+          |                                                                     ^
+      180 |
+      181 | type Box = { left: number; top: number; right: number; bottom: number };
+      182 | type Route = {
+        at standing (/home/user/pr200/e2e/zz-accept-is-b.spec.ts:179:69)
+        at Object.withdrawnNow (/home/user/pr200/e2e/zz-accept-is-b.spec.ts:220:113)
+        at pressTwice (/home/user/pr200/e2e/zz-accept-is-b.spec.ts:454:15)
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:490:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-repeated-presses-at-head-0.9.1/zz-accept-is-b-DT-pressed--d01ea-s-at-one-place-does-not-act-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+
+    TimeoutError: locator.getAttribute: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-status')
+
+
+      177 |       ? Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, /At$|^at$|time|Time/.test(k) && typeof x === "string" ? "<time>" : shape(x)]))
+      178 |       : v;
+    > 179 | const standing = (page: Page) => page.getByTestId("version-status").getAttribute("data-standing");
+          |                                                                     ^
+      180 |
+      181 | type Box = { left: number; top: number; right: number; bottom: number };
+      182 | type Route = {
+        at standing (/home/user/pr200/e2e/zz-accept-is-b.spec.ts:179:69)
+        at Object.withdrawnNow (/home/user/pr200/e2e/zz-accept-is-b.spec.ts:220:113)
+        at pressTwice (/home/user/pr200/e2e/zz-accept-is-b.spec.ts:436:17)
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:490:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-repeated-presses-at-head-0.9.1/zz-accept-is-b-DT-pressed--fc176-s-at-one-place-does-not-act-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:488:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+  46 passed (11.2m)

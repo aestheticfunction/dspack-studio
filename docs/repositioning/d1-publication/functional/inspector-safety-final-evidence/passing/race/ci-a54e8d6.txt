@@ -1,0 +1,47 @@
+packages/a2ui-versions test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+packages/a2ui-versions test: [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+packages/agui-bridge test: [2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+packages/agui-bridge test: [2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+packages/contracts test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+packages/contracts test: [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+packages/a2ui-ingest test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+packages/a2ui-ingest test: [2m      Tests [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+packages/composer-core test: [2m Test Files [22m [1m[32m54 passed[39m[22m[90m (54)[39m
+packages/composer-core test: [2m      Tests [22m [1m[32m1104 passed[39m[22m[90m (1104)[39m
+packages/replay test: [2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+packages/replay test: [2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+packages/wireframe-renderers test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+packages/wireframe-renderers test: [2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+packages/shadcn-renderers test: [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+packages/shadcn-renderers test: [2m      Tests [22m [1m[32m107 passed[39m[22m[90m (107)[39m
+packages/worker-runtime test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+packages/worker-runtime test: [2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+packages/block-bench test: [2m Test Files [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+packages/block-bench test: [2m      Tests [22m [1m[32m305 passed[39m[22m[90m (305)[39m
+apps/authority test:  [32m✓[39m test/s3-interop.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[33m 301[2mms[22m[39m
+apps/authority test: [2m Test Files [22m [1m[32m41 passed[39m[22m[90m (41)[39m
+apps/authority test: [2m      Tests [22m [1m[32m421 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (424)[39m
+packages/scenarios test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+packages/scenarios test: [2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+packages/shadcn-form-renderers test: [2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+packages/shadcn-form-renderers test: [2m      Tests [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+apps/composer-runner test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+apps/composer-runner test: [2m      Tests [22m [1m[32m35 passed[39m[22m[90m (35)[39m
+apps/web test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+apps/web test: [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+apps/agent test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+apps/agent test: [2m      Tests [22m [1m[32m66 passed[39m[22m[90m (66)[39m
+apps/composer test: [2m Test Files [22m [1m[32m121 passed[39m[22m[90m (121)[39m
+apps/composer test: [2m      Tests [22m [1m[32m2418 passed[39m[22m[90m (2418)[39m
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+  4 skipped
+  109 passed (1.7m)
+  131 passed (2.1m)
+  90 passed (3.2m)
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1169:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard t
+    Error: expect(locator).toBeFocused() failed
+    > 1186 |       await expect(page.getByTestId("version-withdraw")).toBeFocused();
+  1 failed
+  5 skipped
+  1512 passed (1.2h)

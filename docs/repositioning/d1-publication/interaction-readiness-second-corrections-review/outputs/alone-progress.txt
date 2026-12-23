@@ -1,0 +1,77 @@
+steps 1; worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr3.spec.ts sha256 634cedf2734f7b7dc9a9ad2073cdecc93da1577dccc7e7e6d0e7a1f1271eb8e3
+08:13:36 UTC: repeat/inventory-at-head
+   exit 0;  16 skipped; 40 passed (6.7m);
+08:20:16 UTC: repeat/presses-at-head
+   exit 0;  50 skipped; 6 passed (6.7m);
+08:27:01 UTC: repeat/taps-at-head
+   exit 0;  52 skipped; 4 passed (3.1m);
+08:30:07 UTC: repeat/selection-at-head
+   exit 0;  50 skipped; 6 passed (1.7m);
+08:31:47 UTC: steps 1 done
+steps 6,7; worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr3.spec.ts sha256 411eab3654e4f8e426dab0dca1df32e6827cf00b7b99664599e0e6a41265e4a8
+08:44:05 UTC: repeat/confirmations-at-head
+   exit 0;  174 skipped; 16 passed (26.4m);
+09:10:32 UTC: repeat/confirmation-taps-at-head
+   exit 0;  87 skipped; 8 passed (11.4m);
+09:21:58 UTC: repeat/confirmations-at-main
+   exit 0;  79 skipped; 16 passed (23.6m);
+09:45:37 UTC: repeat/confirmations-at-143e516
+steps 10,9,2; worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr3.spec.ts sha256 411eab3654e4f8e426dab0dca1df32e6827cf00b7b99664599e0e6a41265e4a8
+09:49:14 UTC: repeat/presses-at-a520dda
+   (the second stream, steps 10,9,2 from 09:49:14 UTC, ran the probe's later copy, sha256 024f91f14bcd77528d7431ab6cb22a3a737d3a5b67b8c26a099d187bffe3c45e, which adds only REVIEW_CSIZES and REVIEW_CCASES to the copy named above; the sha256 printed in its header line is of the copy the first stream was still running)
+   exit 0;  14 skipped; 7 passed (2.0m);
+09:51:13 UTC: repeat/selection-at-a520dda
+   exit 0;  20 skipped; 1 passed (30.7s);
+09:51:44 UTC: repeat/presses-at-143e516
+   exit 0;  14 skipped; 7 passed (1.9m);
+09:53:41 UTC: repeat/selection-at-143e516
+   exit 0;  20 skipped; 1 passed (30.3s);
+09:54:12 UTC: repeat/presses-at-main
+   exit 0;  14 skipped; 7 passed (1.9m);
+09:56:10 UTC: repeat/selection-at-main
+   exit 0;  20 skipped; 1 passed (29.8s);
+09:56:41 UTC: repeat/confirmations-more-sizes-at-head
+   exit 0;  87 skipped; 8 passed (13.6m);
+09:59:13 UTC: repeat/confirmations-at-a520dda
+   exit 0;  87 skipped; 8 passed (9.6m);
+10:06:15 UTC: repeat/confirmations-more-sizes-at-main
+   exit 0;  87 skipped; 8 passed (13.9m);
+10:13:06 UTC: steps 6,7 done
+steps 8; worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr3.spec.ts sha256 411eab3654e4f8e426dab0dca1df32e6827cf00b7b99664599e0e6a41265e4a8
+10:13:16 UTC: repeat/double-press-at-head
+   exit 0;  87 skipped; 8 passed (9.8m);
+10:16:03 UTC: repeat/confirmations-more-sizes-at-143e516
+   exit 0;  16 passed (6.8m);
+10:20:02 UTC: repeat/double-press-at-main
+   exit 0;  87 skipped; 8 passed (9.6m);
+10:25:42 UTC: repeat/confirmations-more-sizes-at-a520dda
+   exit 0;  8 passed (6.8m);
+10:26:53 UTC: repeat/double-press-at-143e516
+   exit 0;  8 passed (3.3m);
+10:30:09 UTC: repeat/double-press-at-a520dda
+   exit 0;  8 passed (3.3m);
+10:33:26 UTC: steps 8 done
+   exit 0;  87 skipped; 8 passed (9.5m);
+10:35:11 UTC: repeat/repeated-use-at-head
+   exit 0;  184 skipped; 6 passed (2.8m);
+10:38:01 UTC: repeat/presses-later-at-head
+   exit 0;  184 skipped; 6 passed (1.1m);
+10:39:09 UTC: steps 10,9,2 done
+steps 3,4,5; worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr3.spec.ts sha256 411eab3654e4f8e426dab0dca1df32e6827cf00b7b99664599e0e6a41265e4a8
+11:03:07 UTC: pointer/pointer-at-head
+   exit 0;  14 passed (3.5m);
+11:06:35 UTC: pointer/label-at-head
+   exit 0;  12 passed (1.8m);
+11:08:25 UTC: pointer/tr-pointer-at-head
+   exit 0;  44 skipped; 6 passed (30.6s);
+11:08:57 UTC: rl/rl1a-at-head
+   exit 0;  70 skipped; 4 passed (2.5m);
+11:11:27 UTC: V5 budget
+11:21:15 UTC: steps 3,4,5 done
+steps 11; worktree at eebbb07c33efd8340815a93e02909aa4c717c7cd; zz-review-tr3.spec.ts sha256 411eab3654e4f8e426dab0dca1df32e6827cf00b7b99664599e0e6a41265e4a8
+11:21:36 UTC: repeat/drag-selection-at-head
+   exit 0;  190 skipped; 6 passed (1.6m);
+11:23:13 UTC: repeat/drag-selection-at-main
+   exit 0;  95 skipped; 3 passed (51.7s);
+11:24:06 UTC: steps 11 done
+   (step 11 ran the probe's final copy, sha256 dd075cff42bda35ca237c2bc695949fe764204f25b0540b71de5ce684d79c846, published as probes/zz-review-tr3.spec.ts)

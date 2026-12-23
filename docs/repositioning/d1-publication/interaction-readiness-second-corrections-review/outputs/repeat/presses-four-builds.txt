@@ -1,0 +1,309 @@
+Repeated presses (part D), run 0.9.1 390x844: what the second press did, by build
+====================================================================================================
+
+new-field-required | c: wholly shown, well clear of the bar
+    100 ms: every build: same control
+    400 ms: every build: same control
+   1000 ms: every build: same control
+
+new-field-required | a: wholly above the bar, 9 px clear, its guidance under it
+    100 ms:
+        main     same control
+        143e516  FIRST NOT DELIVERED
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+    400 ms:
+        main     same control
+        143e516  FIRST NOT DELIVERED
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+   1000 ms:
+        main     same control
+        143e516  FIRST NOT DELIVERED
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+
+new-field-required | b: 14 px, 3 px above
+    100 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second on ANOTHER CONTROL'S LABEL (new-field-example): focus to inspector
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second on ANOTHER CONTROL'S LABEL (new-field-example): focus to inspector
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second on ANOTHER CONTROL'S LABEL (new-field-example): focus to new-field-example
+
+new-field-required | b: 14 px, 3 px below its top
+    100 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+
+new-field-cancel | c: wholly shown, well clear of the bar
+    100 ms: every build: first took the control away
+    400 ms: every build: first took the control away
+   1000 ms: every build: first took the control away
+
+new-field-cancel | b: 14 px, 3 px above
+    100 ms:
+        main     first took the control away
+        143e516  first took the control away
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  first took the control away
+    400 ms:
+        main     first took the control away
+        143e516  first took the control away
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  first took the control away
+   1000 ms:
+        main     first took the control away
+        143e516  first took the control away
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  first took the control away
+
+new-field-cancel | b: 14 px, 3 px below its top
+    100 ms: every build: first took the control away
+    400 ms: every build: first took the control away
+   1000 ms: every build: first took the control away
+
+state-row-second | c: wholly shown, well clear of the bar
+    100 ms: every build: same control
+    400 ms: every build: same control
+   1000 ms: every build: same control
+
+state-row-second | b: 14 px, 3 px above
+    100 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection
+
+state-row-second | b: 36 px, 3 px above
+    100 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-row-data-collection); state shown second -> data-collection
+
+state-row-second | b: 36 px, 18 px above
+    100 ms: every build: same control
+    400 ms: every build: same control
+   1000 ms: every build: same control
+
+inspect-input-nameInput | c: wholly shown, well clear of the bar
+    100 ms: every build: first opened the element's inspector
+    400 ms: every build: first opened the element's inspector
+   1000 ms: every build: first opened the element's inspector
+
+inspect-input-nameInput | b: 14 px, 3 px above
+    100 ms:
+        main     first opened the element's inspector
+        143e516  first opened the element's inspector
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  first opened the element's inspector
+    400 ms:
+        main     first opened the element's inspector
+        143e516  first opened the element's inspector
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  first opened the element's inspector
+   1000 ms:
+        main     first opened the element's inspector
+        143e516  first opened the element's inspector
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  first opened the element's inspector
+
+state-later | b: 14 px, 3 px above
+    100 ms:
+        main     second on the same control but delivered to
+        143e516  second on the same control but delivered to
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  not a trial: Later was disabled (an earlier trial had already moved the state to the last place)
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  not a trial: Later was disabled (an earlier trial had already moved the state to the last place)
+
+state-later | b: 14 px, 3 px below its top
+    100 ms:
+        main     same control
+        143e516  same control
+        a520dda  second on the same control but delivered to
+        eebbb07  not a trial: Later was disabled (an earlier trial had already moved the state to the last place)
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  same control
+        eebbb07  not a trial: Later was disabled (an earlier trial had already moved the state to the last place)
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  same control
+        eebbb07  not a trial: Later was disabled (an earlier trial had already moved the state to the last place)
+
+state-remove | c: wholly shown, well clear of the bar
+    100 ms: every build: lost (state-remove-panel stays open)
+    400 ms: every build: lost (state-remove-panel stays open)
+   1000 ms: every build: lost (state-remove-panel stays open)
+
+state-remove | n: wholly above the bar, 9 px clear
+    100 ms: every build: lost (state-remove-panel stays open)
+    400 ms: every build: lost (state-remove-panel stays open)
+   1000 ms: every build: lost (state-remove-panel stays open)
+
+state-remove | b: 14 px, 3 px above
+    100 ms:
+        main     lost (state-remove-panel stays open)
+        143e516  lost (state-remove-panel stays open)
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost (state-remove-panel stays open)
+    400 ms:
+        main     lost (state-remove-panel stays open)
+        143e516  lost (state-remove-panel stays open)
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost (state-remove-panel stays open)
+   1000 ms:
+        main     lost (state-remove-panel stays open)
+        143e516  lost (state-remove-panel stays open)
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost (state-remove-panel stays open)
+
+state-remove | b: 14 px, 3 px below its top
+    100 ms: every build: lost (state-remove-panel stays open)
+    400 ms: every build: lost (state-remove-panel stays open)
+   1000 ms: every build: lost (state-remove-panel stays open)
+
+data-field-caption-remove | c: wholly shown, well clear of the bar
+    100 ms:
+        main     same control
+        143e516  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+        a520dda  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+        eebbb07  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+    400 ms:
+        main     same control
+        143e516  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+        a520dda  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+        eebbb07  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+   1000 ms:
+        main     same control
+        143e516  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+        a520dda  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+        eebbb07  the first click opened data-field-caption-confirm, which took focus and the panel moved 343 px; second on another control (new-field-kind): focus to new-field-kind
+
+data-field-caption-remove | n: wholly above the bar, 9 px clear
+    100 ms:
+        main     the first click opened data-field-caption-confirm, which took focus and the panel moved 386 px; second on another control (new-field-kind): focus to new-field-kind
+        143e516  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector
+        a520dda  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector
+        eebbb07  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector
+    400 ms:
+        main     the first click opened data-field-caption-confirm, which took focus and the panel moved 386 px; second on another control (new-field-kind): focus to new-field-kind
+        143e516  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector
+        a520dda  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector
+        eebbb07  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to inspector
+   1000 ms:
+        main     the first click opened data-field-caption-confirm, which took focus and the panel moved 386 px; second on another control (new-field-kind): focus to new-field-kind
+        143e516  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to new-field-maxLength
+        a520dda  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to new-field-maxLength
+        eebbb07  the first click opened data-field-caption-confirm, which took focus and the panel moved 424 px; second on another control's label (new-field-maxLength): focus to new-field-maxLength
+
+data-field-caption-remove | b: 14 px, 3 px above
+    100 ms:
+        main     lost (data-field-caption-confirm stays open)
+        143e516  lost (data-field-caption-confirm stays open)
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost (data-field-caption-confirm stays open)
+    400 ms:
+        main     lost (data-field-caption-confirm stays open)
+        143e516  lost (data-field-caption-confirm stays open)
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost (data-field-caption-confirm stays open)
+   1000 ms:
+        main     lost (data-field-caption-confirm stays open)
+        143e516  lost (data-field-caption-confirm stays open)
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost (data-field-caption-confirm stays open)
+
+data-field-caption-remove | b: 14 px, 3 px below its top
+    100 ms: every build: lost (data-field-caption-confirm stays open)
+    400 ms: every build: lost (data-field-caption-confirm stays open)
+   1000 ms: every build: lost (data-field-caption-confirm stays open)
+
+state-description-input | b: 36 px, 3 px above
+    100 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-description-apply); pending edit applied: True; said: 'Description saved. The checks need to run again.'
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-description-apply); pending edit applied: True; said: 'Description saved. The checks need to run again.'
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  second ACTIVATES ANOTHER CONTROL (state-description-apply); pending edit applied: True; said: 'Description saved. The checks need to run again.'
+
+edit-summary | b: 20 px, 8 px above
+    100 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+    400 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+   1000 ms:
+        main     same control
+        143e516  same control
+        a520dda  FIRST NOT DELIVERED
+        eebbb07  lost
+
+placements and gaps pressed at every build: 75; the same outcome at every build: 30; differing: 45

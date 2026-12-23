@@ -1,0 +1,46 @@
+The pointer probe at several builds: presses delivered to the pressed control, of presses placed
+====================================================================================================
+  main     runs: A2UI 0.9.1 390x844; A2UI 0.9.1 768x1024; A2UI 0.9.1 844x390
+  143e516  runs: A2UI 0.9.1 390x844; A2UI 0.9.1 768x1024; A2UI 0.9.1 844x390
+  a520dda  runs: A2UI 0.9.1 390x844; A2UI 0.9.1 768x1024; A2UI 0.9.1 844x390; A2UI 1.0 390x844; A2UI 1.0 768x1024; A2UI 1.0 844x390
+  eebbb07  runs: A2UI 0.9.1 390x844; A2UI 0.9.1 768x1024; A2UI 0.9.1 844x390; A2UI 1.0 390x844; A2UI 1.0 768x1024; A2UI 1.0 844x390
+
+mouse  new-field-required
+   held  c: wholly shown, well clear of the bar; pressed at its centre (control)         main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+   quick c: wholly shown, well clear of the bar; pressed at its centre (control)         main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+   held  a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre  main 15 of 15  143e516 0 of 15  a520dda 0 of 30  eebbb07 30 of 30
+   quick a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre  main 15 of 15  143e516 15 of 15  a520dda 29 of 30  eebbb07 30 of 30
+   held  b: 14 px of it above the bar; pressed 3 px above the bar                        main 15 of 15  143e516 15 of 15  a520dda 0 of 30  eebbb07 30 of 30
+   quick b: 14 px of it above the bar; pressed 3 px above the bar                        main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+   held  b: 14 px of it above the bar; pressed 3 px below its top                        main 15 of 15  143e516 15 of 15  a520dda 0 of 30  eebbb07 30 of 30
+   quick b: 14 px of it above the bar; pressed 3 px below its top                        main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+
+mouse  new-field-cancel
+   held  c: wholly shown, well clear of the bar; pressed at its centre (control)         main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+   quick c: wholly shown, well clear of the bar; pressed at its centre (control)         main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+   held  b: 14 px of it above the bar; pressed 3 px above the bar                        main 15 of 15  143e516 15 of 15  a520dda 0 of 30  eebbb07 30 of 30
+   quick b: 14 px of it above the bar; pressed 3 px above the bar                        main 15 of 15  143e516 15 of 15  a520dda 29 of 30  eebbb07 30 of 30
+   held  b: 14 px of it above the bar; pressed 3 px below its top                        main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+   quick b: 14 px of it above the bar; pressed 3 px below its top                        main 15 of 15  143e516 15 of 15  a520dda 30 of 30  eebbb07 30 of 30
+
+tap    new-field-required
+   tap   c: wholly shown, well clear of the bar; pressed at its centre (control)         main 5 of 5  143e516 5 of 5  a520dda 10 of 10  eebbb07 10 of 10
+   tap   a: wholly shown, 9 px clear, its guidance under the bar; pressed at its centre  main 5 of 5  143e516 5 of 5  a520dda 10 of 10  eebbb07 10 of 10
+   tap   b: 14 px of it above the bar; pressed 3 px above the bar                        main 5 of 5  143e516 5 of 5  a520dda 10 of 10  eebbb07 10 of 10
+   tap   b: 14 px of it above the bar; pressed 3 px below its top                        main 5 of 5  143e516 5 of 5  a520dda 10 of 10  eebbb07 10 of 10
+
+tap    new-field-cancel
+   tap   c: wholly shown, well clear of the bar; pressed at its centre (control)         main 5 of 5  143e516 5 of 5  a520dda 10 of 10  eebbb07 10 of 10
+   tap   b: 14 px of it above the bar; pressed 3 px above the bar                        main 5 of 5  143e516 5 of 5  a520dda 10 of 10  eebbb07 10 of 10
+   tap   b: 14 px of it above the bar; pressed 3 px below its top                        main 5 of 5  143e516 5 of 5  a520dda 10 of 10  eebbb07 10 of 10
+
+Totals
+   held  F-2's case                   main 60 of 60   143e516 60 of 60   a520dda 30 of 120   eebbb07 120 of 120
+   held  F-3's case                   main 15 of 15   143e516 0 of 15   a520dda 0 of 30   eebbb07 30 of 30
+   held  clear of the bar (control)   main 30 of 30   143e516 30 of 30   a520dda 60 of 60   eebbb07 60 of 60
+   quick F-2's case                   main 60 of 60   143e516 60 of 60   a520dda 119 of 120   eebbb07 120 of 120
+   quick F-3's case                   main 15 of 15   143e516 15 of 15   a520dda 29 of 30   eebbb07 30 of 30
+   quick clear of the bar (control)   main 30 of 30   143e516 30 of 30   a520dda 60 of 60   eebbb07 60 of 60
+   tap   F-2's case                   main 20 of 20   143e516 20 of 20   a520dda 40 of 40   eebbb07 40 of 40
+   tap   F-3's case                   main 5 of 5   143e516 5 of 5   a520dda 10 of 10   eebbb07 10 of 10
+   tap   clear of the bar (control)   main 10 of 10   143e516 10 of 10   a520dda 20 of 20   eebbb07 20 of 20

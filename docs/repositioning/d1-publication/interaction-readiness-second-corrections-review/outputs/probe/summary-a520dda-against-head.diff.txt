@@ -1,0 +1,6 @@
+50a51
+>     1.0 1440x900 forward:  | guidance not wholly shown: new-field-example's «r2l»-example-hint shown 0 x1
+153c154
+<     exception         wheel              BODY -> restore-finish-<id> scrollY [0, 120]
+---
+>     exception         wheel              BODY -> restore-finish-<id> scrollY [0, 120] || BODY -> restore-finish-<id> scrollY [120, 120]

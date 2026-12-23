@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/confirm-place.ts b/apps/composer/experimental/workspace/confirm-place.ts
+index c4d1b00..de3602b 100644
+--- a/apps/composer/experimental/workspace/confirm-place.ts
++++ b/apps/composer/experimental/workspace/confirm-place.ts
+@@ -28,7 +28,7 @@ export interface Box {
+ /** The space kept between the pressed box and the acting button. */
+ export const GAP = 8;
+ /** The frames over which the browser, and sticky-clearance.ts, bring the focused button into view. */
+-const SETTLES = 6;
++const SETTLES = 0;
+ 
+ /** Clear sideways: no column within the gap of the box's. */
+ export const beside = (a: Box, b: Box) => a.left >= b.right + GAP || a.right <= b.left - GAP;

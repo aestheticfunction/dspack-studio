@@ -1,0 +1,93 @@
+Mutants of the head's sticky-clearance.ts, each built and run against the candidate's tests at both A2UI versions
+==============================================================================================================
+
+m0-unchanged
+   removes: nothing (control)
+   expected: none
+   the head's tests run (P8 |P9 |P10 |P11): 20 passed (3.4m)
+   P11 as first written (the spec at 81f3af7): 2 passed (9.7s); passes
+   => control: passes, as it must
+
+p1-no-press-tracked
+   removes: the record's NC-P1: TR3-D1, no press is tracked
+   expected: P9, on every F-2 and F-3 case
+   the head's tests run (P9 |P10 |P11): 6 failed; 10 passed (1.2m)
+   FAILED: P9 390x844 (0.9.1 and 1.0); P9 768x1024 (0.9.1 and 1.0); P9 844x390 (0.9.1 and 1.0)
+         12 x  F-2: Cancel, 14 px above the bar, pressed 3 px above the bar: Cancel acts, the form closes
+         12 x  F-2: the checkbox, 14 px above the bar, pressed 3 px above the bar: the checkbox changes
+         12 x  F-2: the checkbox, 14 px above the bar, pressed 3 px below its top: the checkbox changes
+         12 x  F-3: the checkbox wholly shown 9 px above the bar, its hint under the bar, pressed at its centre: the checkbox changes
+   => CAUGHT
+
+p2-only-the-overlap-step-waits
+   removes: the record's NC-P2: only the step for a control overlapping the bar waits for the press to end; the guidance of a control wholly above the bar is still shown at once
+   expected: P9 on the F-3 case alone
+   the head's tests run (P9 |P10): 6 failed; 8 passed (1.0m)
+   FAILED: P9 390x844 (0.9.1 and 1.0); P9 768x1024 (0.9.1 and 1.0); P9 844x390 (0.9.1 and 1.0)
+         12 x  F-3: the checkbox wholly shown 9 px above the bar, its hint under the bar, pressed at its centre: the checkbox changes
+   => CAUGHT
+
+p3-nothing-asked-when-the-press-ends
+   removes: the record's NC-P3: no frame is asked for when the press ends
+   expected: P10's after-the-press assertions (the record: P9 passes)
+   the head's tests run (P9 |P10 |P11): 4 failed; 12 passed (1.1m)
+   FAILED: P10 390x844 (0.9.1 and 1.0); P10 844x390 (0.9.1 and 1.0)
+          4 x  once the press is over, Summary is wholly clear of the bar
+   => CAUGHT
+
+p4-no-blur-no-key
+   removes: the record's NC-P4: TR3-D2, neither the window's blur nor a key press ends a press
+   expected: P11 as corrected (the record: survived P11 as first written)
+   the head's tests run (P11 |P1 |P2 |P9 |P10): 2 failed; 24 passed (2.0m)
+   FAILED: P11 390x844 (0.9.1 and 1.0)
+          2 x  Summary is wholly clear of the bar
+   P11 as first written (the spec at 81f3af7): 2 passed (9.7s); passes
+   => CAUGHT
+
+p4a-no-key
+   removes: this review's: a key press does not end a press (the window's blur still does)
+   expected: P11
+   the head's tests run (P11 |P9 |P10): 2 failed; 14 passed (54.6s)
+   FAILED: P11 390x844 (0.9.1 and 1.0)
+          2 x  Summary is wholly clear of the bar
+   P11 as first written (the spec at 81f3af7): 2 passed (9.1s); passes
+   => CAUGHT
+
+p4b-no-blur
+   removes: this review's: the window's blur does not end a press (a key press still does)
+   expected: nothing: no test loses the window during a press
+   the head's tests run (P11 |P9 |P10): 16 passed (57.5s)
+   => SURVIVES
+
+p5-wait-ends-at-the-next-frame
+   removes: the record's NC-P5: the wait ends a frame later, whether or not the press has
+   expected: P9, on every case
+   the head's tests run (P9 |P10 |P11): 6 failed; 10 passed (58.2s)
+   FAILED: P9 390x844 (0.9.1 and 1.0); P9 768x1024 (0.9.1 and 1.0); P9 844x390 (0.9.1 and 1.0)
+         12 x  F-2: Cancel, 14 px above the bar, pressed 3 px above the bar: Cancel acts, the form closes
+         12 x  F-2: the checkbox, 14 px above the bar, pressed 3 px above the bar: the checkbox changes
+         12 x  F-2: the checkbox, 14 px above the bar, pressed 3 px below its top: the checkbox changes
+         12 x  F-3: the checkbox wholly shown 9 px above the bar, its hint under the bar, pressed at its centre: the checkbox changes
+   => CAUGHT
+
+f4-step-3-as-at-a520dda
+   removes: the record's NC-F4: TR4-D1, step 3 as at a520dda
+   expected: P8 at both sizes
+   the head's tests run (P8 |P6 |P7): 4 failed; 14 passed (4.1m)
+   FAILED: P8 800x360 (0.9.1 and 1.0); P8 844x390 (0.9.1 and 1.0)
+          4 x  expect(received).toEqual(expected) // deep equality
+   => CAUGHT
+
+x1-no-pointercancel
+   removes: this review's: a cancelled press (a finger that goes on to scroll) does not end the press
+   expected: nothing: no test pans the panel
+   the head's tests run (P9 |P10 |P11): 16 passed (56.1s)
+   => SURVIVES
+
+x2-touch-and-pen-not-tracked
+   removes: this review's: only a mouse's press is tracked
+   expected: nothing in Chromium, where a tap focuses after its release (TR3-D3)
+   the head's tests run (P9 |P10 |P11): 16 passed (56.4s)
+   => SURVIVES
+
+caught 7; survived 3; of 10 (m0 apart)

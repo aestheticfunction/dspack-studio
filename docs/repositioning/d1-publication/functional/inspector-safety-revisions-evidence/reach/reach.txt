@@ -1,0 +1,12 @@
+chromium 159.0.8154.112 - furthest whole px at which the button is still clicked
+playwright  {"right":12,"left":12,"below":12,"above":12,"diagonal (both axes)":12}
+1           {"right":12,"left":12,"below":12,"above":12,"diagonal (both axes)":12}
+5           {"right":12,"left":12,"below":12,"above":12,"diagonal (both axes)":12}
+8           {"right":12,"left":12,"below":12,"above":12,"diagonal (both axes)":12}
+10          {"right":12,"left":12,"below":12,"above":12,"diagonal (both axes)":12}
+12          {"right":12,"left":12,"below":12,"above":12,"diagonal (both axes)":12}
+16          {"right":15,"left":15,"below":15,"above":15,"diagonal (both axes)":15}
+20          {"right":15,"left":15,"below":15,"above":15,"diagonal (both axes)":15}
+24          {"right":15,"left":15,"below":15,"above":15,"diagonal (both axes)":15}
+32          {"right":15,"left":15,"below":15,"above":15,"diagonal (both axes)":15}
+48          {"right":15,"left":15,"below":15,"above":15,"diagonal (both axes)":15}

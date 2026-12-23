@@ -1,0 +1,9 @@
+
+Running 50 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:141:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (3.0m)
+  ✘   2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:141:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 360x640 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (3.0m)
+  ✘   3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:141:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 375x548 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (3.0m)
+  ✘   4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:141:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 640x360 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (3.0m)
+  ✘   5 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:141:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 844x390 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (3.0m)
+  ✘   6 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:141:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1024x480 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (3.0m)

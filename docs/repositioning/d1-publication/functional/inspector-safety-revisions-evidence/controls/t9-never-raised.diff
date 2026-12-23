@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/confirm-place.ts b/apps/composer/experimental/workspace/confirm-place.ts
+index ec08b024..d8a00408 100644
+--- a/apps/composer/experimental/workspace/confirm-place.ts
++++ b/apps/composer/experimental/workspace/confirm-place.ts
+@@ -125,7 +125,7 @@ export function placeClear(row: HTMLElement, pressed: Box, settled = true) {
+   const was = roomOf(row).panel?.scrollTop ?? 0;
+   const tried = spaces(at(), pressed);
+   const moved = [() => {}, ...tried.map((space) => () => set(order, space))];
+-  const raised = [0, tried[0]!.under].map((space) => () => {
++  const raised = ([] as number[]).map((space) => () => {
+     set(order, { under: space });
+     scroll(at().bottom - pressed.top + GAP);
+   });

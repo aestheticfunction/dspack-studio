@@ -1,0 +1,1055 @@
+
+Running 50 tests using 2 workers
+
+  ✘   2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (15.9s)
+  ✘   1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 360x640 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (16.8s)
+  ✘   4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 640x360 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (10.9s)
+  ✘   3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 375x548 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (13.5s)
+  ✘   5 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 844x390 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (12.8s)
+  ✘   6 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1024x480 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (16.9s)
+  ✘   7 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 390x844 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (19.3s)
+  ✘   8 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1440x900 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns (21.3s)
+  ✘   9 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 320x568 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (10.3s)
+  ✘  10 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 360x640 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (10.1s)
+  ✘  11 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 375x548 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (9.4s)
+  ✘  12 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 640x360 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (8.7s)
+  ✘  13 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 844x390 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (9.1s)
+  ✘  14 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 1024x480 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing (11.1s)
+  ✘  15 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 320x568 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (10.5s)
+  ✘  16 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 360x640 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (10.6s)
+  ✘  17 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 375x548 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (10.4s)
+  ✘  18 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 640x360 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (9.0s)
+  ✘  19 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 844x390 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (8.7s)
+  ✓  21 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:202:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S3 360x640 touch (F5-AC3, control): the removing button tapped as soon as it is shown removes (3.8s)
+  ✘  20 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 1024x480 touch (F5-AC2): Remove… tapped twice at the same place removes nothing (10.0s)
+  ✓  22 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:212:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 320x568 (F5-AC3 to AC5, control): aimed at, the confirmation removes at once; "Keep it", Escape and Remove… again cancel (4.7s)
+  ✓  24 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:212:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 1440x900 (F5-AC3 to AC5, control): aimed at, the confirmation removes at once; "Keep it", Escape and Remove… again cancel (4.9s)
+  ✓  23 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:212:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 390x844 (F5-AC3 to AC5, control): aimed at, the confirmation removes at once; "Keep it", Escape and Remove… again cancel (5.4s)
+  ✓  25 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:255:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 390x844 mouse (F5-AC3, control): the removing button removes with no wait (3.9s)
+  ✓  26 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:255:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S3 390x844 Space (F5-AC3, control): the removing button removes with no wait (3.9s)
+  ✘  27 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 320x568 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.9s)
+  ✘  28 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 360x800 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.8s)
+  ✘  29 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (17.3s)
+  ✘  30 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 768x1024 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (17.2s)
+  ✘  31 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 800x360 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.3s)
+  ✘  32 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (16.7s)
+  ✘  33 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (7.9s)
+  ✘  34 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar (7.8s)
+  ✘  35 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 360x800 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs (5.7s)
+  ✘  36 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs (5.6s)
+  ✘  37 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 844x390 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs (5.9s)
+  ✘  38 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 1440x900 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs (5.7s)
+  ✓  39 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:394:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 1440x900 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs (2.3s)
+  ✓  40 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:394:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 1024x768 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs (2.3s)
+  ✓  41 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:394:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 390x844 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs (8.6s)
+  ✘  42 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:394:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs (8.4s)
+  ✓  43 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:454:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 390x844 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.0s)
+  ✓  44 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:454:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 844x390 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (4.3s)
+  ✓  45 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:454:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T4 1440x900 (RL5-AC5, control): a control partly under the tabs, pressed with the mouse, receives the click; the panel is not moved for it (3.9s)
+  ✓  46 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:461:7 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › emulated touch › T4 390x844 touch (RL5-AC5, control): the same, tapped (3.9s)
+  ✓  47 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:461:7 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › emulated touch › T4 844x390 touch (RL5-AC5, control): the same, tapped (4.3s)
+  ✓  48 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:468:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 390x844 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (4.0s)
+  ✓  49 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:468:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 844x390 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (3.8s)
+  ✓  50 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:468:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T5 1440x900 (RL5-AC6, control): Shift+Tab onto the active tab moves the panel by nothing; the States section reached from elsewhere stands just below the tabs (3.5s)
+
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: nothing depends on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -80.7
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -80.7
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--642ce-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 360x640 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -11.95
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--01115-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 375x548 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -11.95
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--6cc27-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 640x360 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -11.95
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--06882-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 844x390 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -11.95
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--b3d40-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1024x480 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: nothing depends on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -80.7
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -80.7
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--c6891-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 390x844 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -11.95
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--227ca-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1440x900 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+
+    Error: nothing depends on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -80.7
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error: others depend on it: the removing button is at least 8 px to the side of where Remove… was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 7.5
+    Received:    -80.7
+
+      152 |         note({ p: "S1", size, v: versionOf(info), which, places: places.length, apart: [...new Set(places.map(apart))], rowsMeet: places.filter((p) => rowsMeet(p) > 1).length });
+      153 |         expect(places.length, `${which}: Remove… is pressed at several places`).toBeGreaterThan(5);
+    > 154 |         expect.soft(Math.min(...places.map(apart)), `${which}: the removing button is at least 8 px to the side of where Remove… was pressed`).toBeGreaterThanOrEqual(8 - 0.5);
+          |                                                                                                                                                ^
+      155 |       }
+      156 |     });
+      157 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:154:144
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--ea445-ton-is-never-in-its-columns-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 320x568 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:191:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--a66f2--same-place-removes-nothing-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 360x640 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:191:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--9309c--same-place-removes-nothing-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 375x548 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:191:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--4b75a--same-place-removes-nothing-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 640x360 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:191:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--c442a--same-place-removes-nothing-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 844x390 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:191:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--4b0c0--same-place-removes-nothing-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 1024x480 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+
+    Error: pressed twice (mouse): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:191:7
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--f5647--same-place-removes-nothing-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 320x568 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:199:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--01d1a--same-place-removes-nothing-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 360x640 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:199:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--57b6f--same-place-removes-nothing-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 375x548 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:199:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--10a53--same-place-removes-nothing-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 640x360 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:199:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--c0425--same-place-removes-nothing-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 844x390 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:199:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--75848--same-place-removes-nothing-composer-experimental/error-context.md
+
+  20) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 1024x480 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+
+    Error: pressed twice (tap): [{"at":"left","gap":100,"opened":true,"removed":true,"confirmation":"closed"}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "second",
+    -   "data-collection",
+      ]
+
+      184 |       }
+      185 |     note({ p: "S2", size, v, how, places: met.length, meetBy: r2(rowsMeet(place)), apart: apart(place), seen });
+    > 186 |     expect(await stateIds(page), `pressed twice (${how}): ${JSON.stringify(seen)}`).toEqual(before);
+          |                                                                                     ^
+      187 |   }
+      188 |   for (const size of SMALL)
+      189 |     test(`S2 ${size} (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing`, async ({ page }, info) => {
+        at pressedTwice (/home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:186:85)
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:199:9
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--7e970--same-place-removes-nothing-composer-experimental/error-context.md
+
+  21) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 320x568 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "state-purpose [126.45..170.45]: under the tabs, which end at 147.25",
+    +   "state-title-input [103.45..147.45]: under the tabs, which end at 147.25 (wholly)",
+    +   "new-field-maxLength [131.08..175.08]: under the tabs, which end at 147.25",
+    +   "state-title-input [103.45..147.45]: under the tabs, which end at 147.25 (wholly)",
+    +   "new-field-maxLength [131.08..175.08]: under the tabs, which end at 147.25",
+    +   "state-title-input [103.45..147.45]: under the tabs, which end at 147.25 (wholly)",
+    +   "new-field-maxLength [131.08..175.08]: under the tabs, which end at 147.25",
+    +   "state-title-input [103.45..147.45]: under the tabs, which end at 147.25 (wholly)",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--2d8af-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  22) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 360x800 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   "state-purpose [144.83..188.83]: under the tabs, which end at 189 (wholly)",
+    +   "state-rename-input [145.33..189.33]: under the tabs, which end at 189 (wholly)",
+    +   "new-field-cancel [144.95..188.95]: under the tabs, which end at 189 (wholly)",
+    +   "new-field-add [144.95..188.95]: under the tabs, which end at 189 (wholly)",
+    +   "new-field-kind [178.95..222.95]: under the tabs, which end at 189",
+    +   "state-guard-always [183.33..201.33]: under the tabs, which end at 189",
+    +   "new-field-required [144.7..162.7]: under the tabs, which end at 189 (wholly)",
+    +   "new-field-name [187.45..231.45]: under the tabs, which end at 189",
+    +   "state-guard-always [183.33..201.33]: under the tabs, which end at 189",
+    +   "new-field-required [144.7..162.7]: under the tabs, which end at 189 (wholly)",
+    +   "new-field-name [187.45..231.45]: under the tabs, which end at 189",
+    +   "state-guard-always [183.33..201.33]: under the tabs, which end at 189",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--22e83-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  23) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   "state-purpose [164.83..208.83]: under the tabs, which end at 209 (wholly)",
+    +   "state-rename-input [165.33..209.33]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-cancel [164.95..208.95]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-add [164.95..208.95]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-kind [210.95..254.95]: its focus indicator, 4 px, is under the tabs, which end at 209",
+    +   "new-field-required [167.7..185.7]: under the tabs, which end at 209 (wholly)",
+    +   "new-field-required [167.7..185.7]: under the tabs, which end at 209 (wholly)",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--be59d-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  24) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 768x1024 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 20
+
+    - Array []
+    + Array [
+    +   "state-purpose [345.2..389.2]: under the tabs, which end at 389 (wholly)",
+    +   "state-rename-input [344.7..388.7]: under the tabs, which end at 389 (wholly)",
+    +   "new-field-cancel [374.52..418.52]: under the tabs, which end at 389",
+    +   "new-field-add [374.52..418.52]: under the tabs, which end at 389",
+    +   "new-field-kind [390.52..434.52]: its focus indicator, 4 px, is under the tabs, which end at 389",
+    +   "state-new [378.7..422.7]: under the tabs, which end at 389",
+    +   "state-duplicate [344.7..388.7]: under the tabs, which end at 389 (wholly)",
+    +   "state-description-input [350.7..422.7]: under the tabs, which end at 389",
+    +   "new-field-required [375.27..393.27]: under the tabs, which end at 389",
+    +   "new-field-maxLength [345.02..389.02]: under the tabs, which end at 389 (wholly)",
+    +   "state-new [378.7..422.7]: under the tabs, which end at 389",
+    +   "state-duplicate [344.7..388.7]: under the tabs, which end at 389 (wholly)",
+    +   "state-description-input [350.7..422.7]: under the tabs, which end at 389",
+    +   "new-field-required [375.27..393.27]: under the tabs, which end at 389",
+    +   "new-field-maxLength [345.02..389.02]: under the tabs, which end at 389 (wholly)",
+    +   "state-new [378.7..422.7]: under the tabs, which end at 389",
+    +   "state-duplicate [344.7..388.7]: under the tabs, which end at 389 (wholly)",
+    +   "state-description-input [350.7..422.7]: under the tabs, which end at 389",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--7fa73-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  25) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 800x360 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 34
+
+    - Array []
+    + Array [
+    +   "state-purpose [66.02..110.02]: under the tabs, which end at 109.81 (wholly)",
+    +   "state-preview [77.02..121.02]: under the tabs, which end at 109.81",
+    +   "new-field-cancel [65.33..109.33]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-add [65.33..109.33]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-required [83.08..101.08]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-maxLength [65.83..109.83]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-name [65.83..109.83]: under the tabs, which end at 109.81 (wholly)",
+    +   "edit-name [75.94..119.94]: under the tabs, which end at 109.81",
+    +   "action-leads-submit-data-collection [69.52..87.52]: under the tabs, which end at 109.81 (wholly)",
+    +   "state-duplicate [98.52..142.52]: under the tabs, which end at 109.81",
+    +   "state-purpose [66.02..110.02]: under the tabs, which end at 109.81 (wholly)",
+    +   "state-preview [77.02..121.02]: under the tabs, which end at 109.81",
+    +   "new-field-cancel [65.33..109.33]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-add [65.33..109.33]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-required [83.08..101.08]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-maxLength [65.83..109.83]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-name [65.83..109.83]: under the tabs, which end at 109.81 (wholly)",
+    +   "edit-name [75.94..119.94]: under the tabs, which end at 109.81",
+    +   "action-leads-submit-data-collection [69.52..87.52]: under the tabs, which end at 109.81 (wholly)",
+    +   "state-duplicate [98.52..142.52]: under the tabs, which end at 109.81",
+    +   "state-purpose [66.02..110.02]: under the tabs, which end at 109.81 (wholly)",
+    +   "state-preview [77.02..121.02]: under the tabs, which end at 109.81",
+    +   "new-field-cancel [65.33..109.33]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-add [65.33..109.33]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-required [83.08..101.08]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-maxLength [65.83..109.83]: under the tabs, which end at 109.81 (wholly)",
+    +   "new-field-name [65.83..109.83]: under the tabs, which end at 109.81 (wholly)",
+    +   "edit-name [75.94..119.94]: under the tabs, which end at 109.81",
+    +   "action-leads-submit-data-collection [69.52..87.52]: under the tabs, which end at 109.81 (wholly)",
+    +   "state-duplicate [98.52..142.52]: under the tabs, which end at 109.81",
+    +   "state-purpose [66.02..110.02]: under the tabs, which end at 109.81 (wholly)",
+    +   "state-preview [77.02..121.02]: under the tabs, which end at 109.81",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--14960-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  26) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-row-data-collection [71.03..124.22]: under the tabs, which end at 115.2",
+    +   "new-field-example [90.03..134.03]: under the tabs, which end at 115.2",
+    +   "new-field-name [71.53..115.53]: under the tabs, which end at 115.2 (wholly)",
+    +   "edit-name [93.64..137.64]: under the tabs, which end at 115.2",
+    +   "action-leads-submit-data-collection [100.22..118.22]: under the tabs, which end at 115.2",
+    +   "state-duplicate [116.22..160.22]: its focus indicator, 4 px, is under the tabs, which end at 115.2",
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-row-data-collection [71.03..124.22]: under the tabs, which end at 115.2",
+    +   "new-field-example [90.03..134.03]: under the tabs, which end at 115.2",
+    +   "new-field-name [71.53..115.53]: under the tabs, which end at 115.2 (wholly)",
+    +   "edit-name [93.64..137.64]: under the tabs, which end at 115.2",
+    +   "action-leads-submit-data-collection [100.22..118.22]: under the tabs, which end at 115.2",
+    +   "state-duplicate [116.22..160.22]: its focus indicator, 4 px, is under the tabs, which end at 115.2",
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-row-data-collection [71.03..124.22]: under the tabs, which end at 115.2",
+    +   "new-field-example [90.03..134.03]: under the tabs, which end at 115.2",
+    +   "new-field-name [71.53..115.53]: under the tabs, which end at 115.2 (wholly)",
+    +   "edit-name [93.64..137.64]: under the tabs, which end at 115.2",
+    +   "action-leads-submit-data-collection [100.22..118.22]: under the tabs, which end at 115.2",
+    +   "state-duplicate [116.22..160.22]: its focus indicator, 4 px, is under the tabs, which end at 115.2",
+    +   "state-purpose [70.72..114.72]: under the tabs, which end at 115.2 (wholly)",
+    +   "state-rename-input [71.22..115.22]: under the tabs, which end at 115.2 (wholly)",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--e003f-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  27) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "state-preview [56.52..88.52]: under the tabs, which end at 89 (wholly)",
+    +   "new-field-maxLength [57.14..100.14]: under the tabs, which end at 89",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--4d136-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  28) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "state-title-input [56.52..99.52]: under the tabs, which end at 89",
+    +   "new-field-example [56.64..99.64]: under the tabs, which end at 89",
+    + ]
+
+      353 |       expect(backward.length, "the walk crosses the inspector").toBeGreaterThan(15);
+      354 |       expect(backward.some((s) => s.tabs && s.scrollTop > 0), "the panel is scrolled during the walk").toBe(true);
+    > 355 |       expect([...forward, ...backward].flatMap(faults)).toEqual([]);
+          |                                                         ^
+      356 |     });
+      357 |
+      358 |   for (const size of ["360x800", "390x844", "844x390", "1440x900"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:355:57
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--3e5ff-s-under-the-tabs-or-the-bar-composer-experimental/error-context.md
+
+  29) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 360x800 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "from 729 px: edit-name [184.56..228.56]: under the tabs, which end at 189",
+    +   "from 737 px: edit-name [176.56..220.56]: under the tabs, which end at 189",
+    +   "from 745 px: edit-name [168.56..212.56]: under the tabs, which end at 189",
+    +   "from 753 px: edit-name [160.56..204.56]: under the tabs, which end at 189",
+    +   "from 761 px: edit-name [152.56..196.56]: under the tabs, which end at 189",
+    +   "from 769 px: edit-name [144.56..188.56]: under the tabs, which end at 189 (wholly)",
+    +   "from 777 px: edit-name [144.56..188.56]: under the tabs, which end at 189 (wholly)",
+    +   "from 785 px: edit-name [144.56..188.56]: under the tabs, which end at 189 (wholly)",
+    +   "from 793 px: edit-name [144.56..188.56]: under the tabs, which end at 189 (wholly)",
+    +   "from 801 px: edit-name [144.56..188.56]: under the tabs, which end at 189 (wholly)",
+    +   "from 809 px: edit-name [144.56..188.56]: under the tabs, which end at 189 (wholly)",
+    + ]
+
+      388 |       note({ p: "T2", size, v: versionOf(info), across, under });
+      389 |       expect(across, "from some positions the first field is under the tabs before the Tab").toBeGreaterThan(0);
+    > 390 |       expect(under).toEqual([]);
+          |                     ^
+      391 |     });
+      392 |
+      393 |   for (const size of ["1440x900", "1024x768", "390x844", "360x800"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:390:21
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--7e1b0--field-is-clear-of-the-tabs-composer-experimental/error-context.md
+
+  30) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "from 708 px: edit-name [204.56..248.56]: under the tabs, which end at 209",
+    +   "from 716 px: edit-name [196.56..240.56]: under the tabs, which end at 209",
+    +   "from 724 px: edit-name [188.56..232.56]: under the tabs, which end at 209",
+    +   "from 732 px: edit-name [180.56..224.56]: under the tabs, which end at 209",
+    +   "from 740 px: edit-name [172.56..216.56]: under the tabs, which end at 209",
+    +   "from 748 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 756 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 764 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 772 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 780 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    +   "from 788 px: edit-name [164.56..208.56]: under the tabs, which end at 209 (wholly)",
+    + ]
+
+      388 |       note({ p: "T2", size, v: versionOf(info), across, under });
+      389 |       expect(across, "from some positions the first field is under the tabs before the Tab").toBeGreaterThan(0);
+    > 390 |       expect(under).toEqual([]);
+          |                     ^
+      391 |     });
+      392 |
+      393 |   for (const size of ["1440x900", "1024x768", "390x844", "360x800"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:390:21
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--2267e--field-is-clear-of-the-tabs-composer-experimental/error-context.md
+
+  31) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 844x390 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "from 493 px: edit-name [111.64..155.64]: under the tabs, which end at 115.2",
+    +   "from 501 px: edit-name [103.64..147.64]: under the tabs, which end at 115.2",
+    +   "from 509 px: edit-name [95.64..139.64]: under the tabs, which end at 115.2",
+    +   "from 517 px: edit-name [87.64..131.64]: under the tabs, which end at 115.2",
+    +   "from 525 px: edit-name [79.64..123.64]: under the tabs, which end at 115.2",
+    +   "from 533 px: edit-name [71.64..115.64]: under the tabs, which end at 115.2 (wholly)",
+    +   "from 541 px: edit-name [71.64..115.64]: under the tabs, which end at 115.2 (wholly)",
+    +   "from 549 px: edit-name [71.64..115.64]: under the tabs, which end at 115.2 (wholly)",
+    +   "from 557 px: edit-name [71.64..115.64]: under the tabs, which end at 115.2 (wholly)",
+    +   "from 565 px: edit-name [71.64..115.64]: under the tabs, which end at 115.2 (wholly)",
+    +   "from 573 px: edit-name [71.64..115.64]: under the tabs, which end at 115.2 (wholly)",
+    + ]
+
+      388 |       note({ p: "T2", size, v: versionOf(info), across, under });
+      389 |       expect(across, "from some positions the first field is under the tabs before the Tab").toBeGreaterThan(0);
+    > 390 |       expect(under).toEqual([]);
+          |                     ^
+      391 |     });
+      392 |
+      393 |   for (const size of ["1440x900", "1024x768", "390x844", "360x800"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:390:21
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--c7d9d--field-is-clear-of-the-tabs-composer-experimental/error-context.md
+
+  32) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 1440x900 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   "from 738 px: edit-name [85.25..128.25]: under the tabs, which end at 89",
+    +   "from 746 px: edit-name [77.25..120.25]: under the tabs, which end at 89",
+    +   "from 754 px: edit-name [69.25..112.25]: under the tabs, which end at 89",
+    +   "from 762 px: edit-name [61.25..104.25]: under the tabs, which end at 89",
+    +   "from 770 px: edit-name [57.25..100.25]: under the tabs, which end at 89",
+    +   "from 778 px: edit-name [57.25..100.25]: under the tabs, which end at 89",
+    +   "from 786 px: edit-name [57.25..100.25]: under the tabs, which end at 89",
+    +   "from 794 px: edit-name [57.25..100.25]: under the tabs, which end at 89",
+    +   "from 802 px: edit-name [57.25..100.25]: under the tabs, which end at 89",
+    + ]
+
+      388 |       note({ p: "T2", size, v: versionOf(info), across, under });
+      389 |       expect(across, "from some positions the first field is under the tabs before the Tab").toBeGreaterThan(0);
+    > 390 |       expect(under).toEqual([]);
+          |                     ^
+      391 |     });
+      392 |
+      393 |   for (const size of ["1440x900", "1024x768", "390x844", "360x800"])
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:390:21
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--24096--field-is-clear-of-the-tabs-composer-experimental/error-context.md
+
+  33) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:394:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    +   "test-in-playground [171.55..215.55]: under the tabs, which end at 189",
+    + ]
+
+      408 |       // On a desktop the walk leaves the inspector after two stops; on a phone the sheet keeps it.
+      409 |       expect(backward.length).toBeGreaterThan(1);
+    > 410 |       expect(backward.flatMap(faults)).toEqual([]);
+          |                                        ^
+      411 |     });
+      412 |
+      413 |   /** T4: a control with 14 px of it showing below the tabs, pressed 5 px below them (tapped 10 px: nearer, Chromium gives the tap to the tab). */
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:410:40
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-main-experimental-3410-composer-experimental/composer-inspector-safety--6e6ce-Shift-Tab-is-under-the-tabs-composer-experimental/error-context.md
+
+  33 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 320x568 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 360x640 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 375x548 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 640x360 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 844x390 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1024x480 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 390x844 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:145:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S1 1440x900 (F5-AC1): wherever Remove… is pressed, the removing button is never in its columns 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 320x568 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 360x640 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 375x548 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 640x360 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 844x390 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:189:5 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › S2 1024x480 (F5-AC2): Remove… pressed twice with the mouse at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 320x568 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 360x640 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 375x548 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 640x360 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 844x390 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:197:7 › F-5: a second press where a state's Remove… was pressed does not confirm the removal › emulated touch › S2 1024x480 touch (F5-AC2): Remove… tapped twice at the same place removes nothing 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 320x568 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 360x800 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 390x844 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 768x1024 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 800x360 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 844x390 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1024x768 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:342:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T1 1440x900 (RL5-AC1): 70 controls by Tab, then 90 by Shift+Tab: none is under the tabs or the bar 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 360x800 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 390x844 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 844x390 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:359:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T2 1440x900 (RL5-AC2): from a scrolled panel, one Tab from the active tab: the first field is clear of the tabs 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:394:5 › IR-RL-5: a control reached by keyboard is not under the inspector's sticky tabs › T3 360x800 (RL5-AC3): with withdraw-confirm open in the Sample, no control reached by Shift+Tab is under the tabs 
+  17 passed (4.1m)

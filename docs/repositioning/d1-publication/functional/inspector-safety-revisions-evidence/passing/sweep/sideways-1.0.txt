@@ -1,0 +1,25 @@
+
+Running 20 tests using 2 workers
+
+  ✓   2 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP canvas Sample 660 (4.9s)
+  ✓   1 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP canvas Sample 560 (5.7s)
+  ✓   3 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP canvas Sample 760 (4.9s)
+  ✓   4 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP canvas Sample 860 (4.5s)
+  ✓   5 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore Sample 560 (4.5s)
+  ✓   6 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore Sample 660 (4.1s)
+  ✓   7 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore Sample 760 (4.0s)
+  ✓   8 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore Sample 860 (4.0s)
+  ✓   9 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore project 560 (5.4s)
+  ✓  10 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore project 660 (5.4s)
+  ✓  11 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore project 760 (5.5s)
+  ✓  12 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-restore project 860 (5.3s)
+  ✓  13 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw Sample 560 (3.9s)
+  ✓  14 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw Sample 660 (4.3s)
+  ✓  15 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw Sample 760 (4.2s)
+  ✓  16 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw Sample 860 (3.9s)
+  ✓  17 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw project 560 (5.3s)
+  ✓  18 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw project 660 (5.3s)
+  ✓  19 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw project 760 (5.2s)
+  ✓  20 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-sweep.spec.ts:1400:7 › SWEEP › SWEEP menu-withdraw project 860 (4.9s)
+
+  20 passed (52.0s)

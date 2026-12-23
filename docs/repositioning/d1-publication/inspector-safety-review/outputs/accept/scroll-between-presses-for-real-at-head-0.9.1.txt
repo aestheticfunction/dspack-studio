@@ -1,0 +1,21 @@
+
+Running 16 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-sample 320x568: what a scroll of the sheet or a change of height brings under the pressed box (8.9s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-sample 280x653: what a scroll of the sheet or a change of height brings under the pressed box (9.2s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-sample 360x640: what a scroll of the sheet or a change of height brings under the pressed box (8.0s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-sample 390x844: what a scroll of the sheet or a change of height brings under the pressed box (7.7s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-project 320x568: what a scroll of the sheet or a change of height brings under the pressed box (12.0s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-project 280x653: what a scroll of the sheet or a change of height brings under the pressed box (12.7s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-project 360x640: what a scroll of the sheet or a change of height brings under the pressed box (11.2s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-project 390x844: what a scroll of the sheet or a change of height brings under the pressed box (11.0s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-sample 280x653: what a scroll of the sheet or a change of height brings under the pressed box (8.0s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-sample 320x568: what a scroll of the sheet or a change of height brings under the pressed box (8.5s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-sample 390x844: what a scroll of the sheet or a change of height brings under the pressed box (8.8s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-sample 360x640: what a scroll of the sheet or a change of height brings under the pressed box (9.9s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-project 320x568: what a scroll of the sheet or a change of height brings under the pressed box (12.5s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-project 280x653: what a scroll of the sheet or a change of height brings under the pressed box (13.1s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-project 390x844: what a scroll of the sheet or a change of height brings under the pressed box (12.9s)
+  ✓  15 [composer-experimental] › e2e/zz-accept-is-d.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-restore-project 360x640: what a scroll of the sheet or a change of height brings under the pressed box (13.5s)
+
+  16 passed (1.5m)

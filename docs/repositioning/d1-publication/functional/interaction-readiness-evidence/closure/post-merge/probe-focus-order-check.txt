@@ -1,0 +1,23 @@
+# The comment's claim, checked (2026-12-22T12:46:50Z). step-3/probe-focus-order/run.js, as committed (blob 32e739d7f0b4)
+## 1. Run where it is committed: node run.js (the repository's root package.json has "type": "module"; no package.json between)
+file:///home/user/dspack-studio/docs/repositioning/d1-publication/functional/interaction-readiness-evidence/step-3/probe-focus-order/run.js:1
+const { chromium } = require('playwright');
+                     ^
+
+ReferenceError: require is not defined in ES module scope, you can use import instead
+=> fails, as the comment says
+## 2. The same bytes, copied outside the repository as run.cjs beside a copy of focus-order.html (playwright resolved as this environment provides it): node run.cjs, five times
+run.cjs byte-identical to run.js
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["scroll",0],["focusin","b",182],["scroll",182]],182]
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["scroll",0],["focusin","b",182],["scroll",182]],182]
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["scroll",0],["focusin","b",182],["scroll",182]],182]
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["scroll",0],["focusin","b",182],["scroll",182]],182]
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["scroll",0],["focusin","b",182],["scroll",182]],182]
+## 3. Recorded output (output.txt)
+Tab: [[["focusin","a",0],["focusin","b",182],["scroll",182]],182,"b"]
+script focus(): [[["focusin","a",0],["focusin","b",182],["scroll",182]],182]

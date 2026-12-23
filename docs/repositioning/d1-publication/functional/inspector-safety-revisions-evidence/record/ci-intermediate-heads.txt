@@ -1,0 +1,7 @@
+Read from the job logs of the runs at these heads (job `test`), 2026-12-23. Overview limit 2.1, watch range 1.40 to 1.70.
+1a94b73  Overview 1.7373  experimental suite: 1389 passed (48.2m)  
+e994782  Overview 1.7336  experimental suite: 1 failed 1512 passed (1.1h)  failed: M3 360x640, composer-experimental
+a54e8d6  Overview 1.5799  experimental suite: 1 failed 1512 passed (1.2h)  failed: M3 360x640, composer-experimental
+9d269c5  Overview 1.5570  experimental suite: 1 failed 1512 passed (1.1h)  failed: M3 360x640, composer-experimental-a2ui-1.0
+41964a8  Overview 1.5674  experimental suite: 1 failed 1512 passed (1.1h)  failed: C1 640x360, composer-experimental-a2ui-1.0
+afc0401  Overview 1.6498  experimental suite: 1 failed 1512 passed (59.6m)  failed: M3 360x640, composer-experimental-a2ui-1.0

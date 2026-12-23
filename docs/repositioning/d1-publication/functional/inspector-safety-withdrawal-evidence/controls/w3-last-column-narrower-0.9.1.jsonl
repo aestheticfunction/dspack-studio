@@ -1,0 +1,11 @@
+{"p":"W1","size":"320x568","v":"0.9.1","where":"Sample","places":28,"apart":[-15.17],"rowsMeet":0}
+{"p":"W1","size":"640x360","v":"0.9.1","where":"Sample","places":21,"apart":[294.84],"rowsMeet":5}
+{"p":"W1","size":"1440x900","v":"0.9.1","where":"Sample","places":26,"apart":[-6.16],"rowsMeet":0}
+{"p":"W1","size":"320x568","v":"0.9.1","where":"project","places":35,"apart":[-15.17],"rowsMeet":7}
+{"p":"W1","size":"1440x900","v":"0.9.1","where":"project","places":47,"apart":[-6.16],"rowsMeet":0}
+{"p":"W2","size":"320x568","v":"0.9.1","where":"project","how":"mouse","places":7,"meetBy":41.44,"apart":-15.17,"seen":[{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]}
+{"p":"W2","size":"1024x480","v":"0.9.1","where":"Sample","how":"mouse","places":5,"meetBy":27.38,"apart":-6.16,"seen":[{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]}
+{"p":"W2","size":"320x568","v":"0.9.1","where":"project","how":"tap","places":7,"meetBy":41.44,"apart":-15.17,"seen":[{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]}
+{"p":"W2","size":"1024x480","v":"0.9.1","where":"Sample","how":"tap","places":5,"meetBy":27.38,"apart":-6.16,"seen":[{"at":"left","gap":100,"opened":true,"withdrawn":true,"confirmation":"closed"}]}
+{"p":"W4","size":"390x844","v":"0.9.1","at":[0,0,8]}
+{"p":"W4","size":"1440x900","v":"0.9.1","at":[0,0,8]}

@@ -1,0 +1,22 @@
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 61bad28..ee97c4d 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -116,6 +116,7 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     }
+     const value = bar ? `${Math.ceil(bar.getBoundingClientRect().height) + GAP}px` : "";
+     if (panel.style.scrollPaddingBottom !== value) panel.style.scrollPaddingBottom = value;
++    panel.style.scrollPaddingTop = `${Math.ceil(tabsOf(panel)?.getBoundingClientRect().height ?? 0) + GAP}px`;
+   };
+ 
+   /** IS-D4: a control under the panel's sticky tabs, or closer below them than the gap, brought to the gap below them. */
+@@ -145,7 +146,8 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     const arriving = arrived;
+     arrived = false;
+     if (!el || el !== watched || !panel.contains(el)) return;
+-    if (arriving && !bar?.contains(el)) clearTabs(el);
++    void arriving;
++    void clearTabs;
+     if (!bar) return;
+     const edge = bar.getBoundingClientRect();
+     const barTop = edge.top;

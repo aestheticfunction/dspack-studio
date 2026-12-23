@@ -1,0 +1,74 @@
+checked (UTC): 2026-12-22T12:35:11Z
+== PR ==
+#199 state open draft true merged false head eebbb07c33efd8340815a93e02909aa4c717c7cd (claude/brave-ramanujan-9dup9k) base main 697aa664cd1762df12b2ef3d895adcc45e20c90e mergeable true mergeable_state clean commits 28
+reviews: 0; review comments: 0; issue comments: 1
+issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches ==
+origin/main: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+origin/claude/brave-ramanujan-9dup9k: eebbb07c33efd8340815a93e02909aa4c717c7cd
+origin/claude/gallant-ramanujan-ysz280 (the reviews): e09306d872eeb83c690310570da8ce7775011e0a
+697aa66 is an ancestor of the accepted head
+91315e9 is an ancestor of the accepted head
+143e516 is an ancestor of the accepted head
+a520dda is an ancestor of the accepted head
+81f3af7 is an ancestor of the accepted head
+efd4a2f is an ancestor of the accepted head
+merge base of main and the accepted head: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+commits on the accepted head not on main: 28
+== the final independent review ==
+e09306d872eeb83c690310570da8ce7775011e0a parents: 6b04c3720d87b11eb41f45fb7c5459008c882978 
+subject: docs(interaction-readiness-second-corrections-review): targeted independent review of PR #199 at eebbb07: ACCEPT; author date 2026-12-22T12:22:46+00:00
+verdict line: **ACCEPT.**
+exact head named in REVIEW.md: eebbb07c33efd8340815a93e02909aa4c717c7cd
+base named in REVIEW.md: 697aa664cd1762df12b2ef3d895adcc45e20c90e
+paths it changes from its parent outside its directory: 0
+tracked files: 212; tree c2e9666c31f07455f2d37c235022bde56a78ce99
+checksums: 211/211 OK from a clean extract; failures: 0
+files not listed in SHA256SUMS: 
+present at the accepted head: 0 entries
+== the two earlier reviews, preserved at the accepted head ==
+original (docs/repositioning/d1-publication/interaction-readiness-review): tree at fad47fb 5a0a13905608a6d593b1ed7fd6c24c3835b0fcd5, at the accepted head 5a0a13905608a6d593b1ed7fd6c24c3835b0fcd5, at the final review 5a0a13905608a6d593b1ed7fd6c24c3835b0fcd5
+targeted (docs/repositioning/d1-publication/interaction-readiness-corrections-review): tree at 6b04c37 dfeb865a53b0132412b8cc85cd6c822e5ced4569, at the accepted head dfeb865a53b0132412b8cc85cd6c822e5ced4569, at the final review dfeb865a53b0132412b8cc85cd6c822e5ced4569
+== code after the last code/test commit ==
+efd4a2f..accepted head, paths outside docs/: 0
+697aa664cd1762df12b2ef3d895adcc45e20c90e..accepted head, paths outside docs/:
+   .../portability/interaction-readiness.test.ts      |  300 +++++
+   apps/composer/experimental/portability/words.ts    |   10 +
+   apps/composer/experimental/shell/focus-later.ts    |   15 +-
+   apps/composer/experimental/shell/projects-home.tsx |   66 +-
+   apps/composer/experimental/workspace/library.tsx   |    3 +
+   .../experimental/workspace/sticky-clearance.ts     |  235 ++++
+   apps/composer/scripts/check-default-artifact.mjs   |    3 +
+   e2e/composer-interaction-readiness.spec.ts         | 1330 ++++++++++++++++++++
+   playwright.composer-experimental.config.ts         |    4 +-
+   9 files changed, 1950 insertions(+), 16 deletions(-)
+== preserved records (Recovery UX closure 91315e9 against the accepted head) ==
+  same d2ad60ef9b1427bbd06b0d5c1966ed92b30c718b docs/repositioning/d1-publication/functional/RECOVERY-UX.md
+  same c1c5bd9d9f2ba1b9d1bfe596f44809c870ec5869 docs/repositioning/d1-publication/functional/recovery-ux-evidence
+  same 3c824533956c8bb551adb2bdcce92c14f3bed638 docs/repositioning/d1-publication/functional/L-2.md
+  same 1ef74c53c9f36e42038422260f154e94fde8a175 docs/repositioning/d1-publication/functional/l-2-evidence
+  same 53da6f5daca4908ff54a54e34f5f1244712e8fc2 docs/repositioning/d1-publication/functional/A6.3b.md
+  same 157af0965a2384b114ff744eb30c85c44e3a3aa2 docs/repositioning/d1-publication/functional/a6-3b-evidence
+  same df0463b7bfd8334bdb00106f5f774d58b0955ffb docs/repositioning/d1-publication/functional/A6.3a.md
+  same caac681cde0a9ef32b2eaf8630039ce07fcbaa40 docs/repositioning/d1-publication/functional/a6-3a-evidence
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same b03cac2b09a525b5d2445b642da7737c46c6cacf docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+  docs/repositioning/d1-publication/functional/A6-DECISIONS.md: changed by addition only (+66 -0)
+  docs/repositioning/d1-publication/functional/ROADMAP.md: changed by addition only (+33 -0)
+  paths under docs/ changed since 91315e9 outside interaction-readiness-evidence/ and the two reviews:
+    docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+    docs/repositioning/d1-publication/functional/INTERACTION-READINESS.md
+    docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories at 91315e9: 44, changed at the accepted head: 0
+== CI on the pull request ==
+50954818539 ci eebbb07 attempt 1 completed success pull_request 2026-12-22T02:31:57Z
+50829525288 ci a520dda attempt 1 completed success pull_request 2026-12-21T15:05:12Z
+50724356979 ci 143e516 attempt 1 completed success pull_request 2026-12-21T03:54:39Z
+check-runs on the accepted head:
+  production-hosted-ai-off: completed skipped
+  Workers Builds: dspack-studio-composer: completed success
+  protocol-p0: completed success
+  test: completed success

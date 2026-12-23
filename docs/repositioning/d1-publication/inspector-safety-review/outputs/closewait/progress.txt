@@ -1,0 +1,32 @@
+04:39:23 UTC: copies for 1.0-machine-busy
+   with:    sha256 c78ed888b6df0dc29d9f4d0d51df33dc617846689bfe3965c9e87bfa414c71e9 (the head's spec: c78ed888b6df0dc2...)
+   without: sha256 367e20f088de2aa635af18eb7f8d85a16ac276a6b207c0500aabc2f3a9017672; lines that differ from the head's spec:
+      875,876d874
+      <     // Closing gives focus back to the panel's own button a moment later: a key pressed before that would go to it.
+      <     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+   the same two lines are what ef61734 added: 2
+04:39:23 UTC: without-the-wait-1.0-machine-busy [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_PORT=3395] zz-accept-closewait-without.spec.ts sha256 367e20f088de2aa6
+   04:46:47 UTC: without-the-wait-1.0-machine-busy exit 0;  24 passed (7.4m);
+04:46:47 UTC: with-the-wait-1.0-machine-busy [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_PORT=3395] zz-accept-closewait-with.spec.ts sha256 c78ed888b6df0dc2
+   04:53:44 UTC: with-the-wait-1.0-machine-busy exit 0;  24 passed (6.9m);
+04:53:44 UTC: copies for 0.9.1-machine-busy
+   with:    sha256 c78ed888b6df0dc29d9f4d0d51df33dc617846689bfe3965c9e87bfa414c71e9 (the head's spec: c78ed888b6df0dc2...)
+   without: sha256 367e20f088de2aa635af18eb7f8d85a16ac276a6b207c0500aabc2f3a9017672; lines that differ from the head's spec:
+      875,876d874
+      <     // Closing gives focus back to the panel's own button a moment later: a key pressed before that would go to it.
+      <     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+   the same two lines are what ef61734 added: 2
+04:53:44 UTC: without-the-wait-0.9.1-machine-busy [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3395] zz-accept-closewait-without.spec.ts sha256 367e20f088de2aa6
+   04:57:55 UTC: without-the-wait-0.9.1-machine-busy exit 0;  24 passed (4.1m);
+04:57:55 UTC: with-the-wait-0.9.1-machine-busy [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3395] zz-accept-closewait-with.spec.ts sha256 c78ed888b6df0dc2
+   05:02:29 UTC: with-the-wait-0.9.1-machine-busy exit 0;  24 passed (4.5m);
+05:03:23 UTC: close-and-focus-first-form-at-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3396 REVIEW_WORKERS=2] zz-accept-closefocus.spec.ts sha256 4dea115e11609b85
+   05:03:49 UTC: close-and-focus-first-form-at-head-0.9.1 exit 0;  2 passed (23.5s);
+05:25:14 UTC: close-and-focus-second-form-at-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3396 REVIEW_WORKERS=2] zz-accept-closefocus.spec.ts sha256 1562dacdaf3d9c5a
+   05:25:42 UTC: close-and-focus-second-form-at-head-0.9.1 exit 0;  2 passed (25.8s);
+05:25:42 UTC: close-and-focus-second-form-at-main-0.9.1 [REVIEW_OUT_DIR=out-base REVIEW_PROJECT=composer-experimental REVIEW_PORT=3396 REVIEW_WORKERS=2] zz-accept-closefocus.spec.ts sha256 1562dacdaf3d9c5a
+   05:26:10 UTC: close-and-focus-second-form-at-main-0.9.1 exit 0;  2 passed (25.8s);
+05:26:25 UTC: close-and-focus-at-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3396 REVIEW_WORKERS=2] zz-accept-closefocus.spec.ts sha256 55074b0f561e58e2
+   05:26:56 UTC: close-and-focus-at-head-0.9.1 exit 0;  2 passed (27.9s);
+05:26:56 UTC: close-and-focus-at-main-0.9.1 [REVIEW_OUT_DIR=out-base REVIEW_PROJECT=composer-experimental REVIEW_PORT=3396 REVIEW_WORKERS=2] zz-accept-closefocus.spec.ts sha256 55074b0f561e58e2
+   05:27:22 UTC: close-and-focus-at-main-0.9.1 exit 0;  2 passed (24.9s);

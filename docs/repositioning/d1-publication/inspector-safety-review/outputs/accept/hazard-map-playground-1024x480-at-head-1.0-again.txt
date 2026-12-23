@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is-e.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 1024x480: pressed once at every place, the acting button is never under the control's box (3.8s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/zz-accept-is-e.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 1024x480: pressed once at every place, the acting button is never under the control's box 
+
+    Error: the control is pressed somewhere
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      389 |           const asides = out.map((x) => x.aside as number);
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+    > 391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+          |                                                                  ^
+      392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+      393 |         });
+      394 |     });
+        at /home/user/pr200/e2e/zz-accept-is-e.spec.ts:391:66
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/k10/results-hazard-map-playground-1024x480-at-head-1.0-again/zz-accept-is-e-H-playgroun-db607-ver-under-the-control-s-box-composer-experimental-a2ui-1-0/error-context.md
+
+  1 failed
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-is-e.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 1024x480: pressed once at every place, the acting button is never under the control's box 

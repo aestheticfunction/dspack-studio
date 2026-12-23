@@ -1,0 +1,66 @@
+# x1-restore-control-not-at-the-end-0.9.1.txt 18 failed
+X1 | the restoring button is at least 8 px to the side of where Restore approval… was pressed | 10: 320x568 Sample, 360x640 Sample, 375x548 Sample, 640x360 Sample, 844x390 Sample, 1024x480 Sample, 390x844 Sample, 1440x900 Sample, 320x568 project, 844x390 project
+X2 | pressed twice (mouse) | 4: 320x568, 375x548, 640x360, 844x390
+X2 | pressed twice (tap) | 4: 320x568 touch, 375x548 touch, 640x360 touch, 844x390 touch
+# x1-restore-control-not-at-the-end-1.0.txt 18 failed
+X1 | the restoring button is at least 8 px to the side of where Restore approval… was pressed | 10: 320x568 Sample, 360x640 Sample, 375x548 Sample, 640x360 Sample, 844x390 Sample, 1024x480 Sample, 390x844 Sample, 1440x900 Sample, 320x568 project, 844x390 project
+X2 | pressed twice (mouse) | 4: 320x568, 375x548, 640x360, 844x390
+X2 | pressed twice (tap) | 4: 320x568 touch, 375x548 touch, 640x360 touch, 844x390 touch
+# x2-restore-buttons-in-a-row-0.9.1.txt 6 failed
+X1 | the restoring button is at least 8 px to the side of where Restore approval… was pressed | 4: 320x568 Sample, 1024x480 Sample, 1440x900 Sample, 320x568 project
+X2 | pressed twice (mouse) | 1: 320x568
+X2 | pressed twice (tap) | 1: 320x568 touch
+# x2-restore-buttons-in-a-row-1.0.txt 6 failed
+X1 | the restoring button is at least 8 px to the side of where Restore approval… was pressed | 4: 320x568 Sample, 1024x480 Sample, 1440x900 Sample, 320x568 project
+X2 | pressed twice (mouse) | 1: 320x568
+X2 | pressed twice (tap) | 1: 320x568 touch
+# p1-playground-buttons-in-a-row-0.9.1.txt 11 failed
+P1 | the withdrawing button is at least 6 px to the side of where it was pressed | 6: 320x568, 390x844, 640x360, 844x390, 1024x768, 1440x900
+P2 | pressed twice (mouse) | 3: 320x568, 844x390, 1440x900
+P2 | pressed twice (tap) | 2: 320x568 touch, 844x390 touch
+# p1-playground-buttons-in-a-row-1.0.txt 11 failed
+P1 | the withdrawing button is at least 6 px to the side of where it was pressed | 6: 320x568, 390x844, 640x360, 844x390, 1024x768, 1440x900
+P2 | pressed twice (mouse) | 3: 320x568, 844x390, 1440x900
+P2 | pressed twice (tap) | 2: 320x568 touch, 844x390 touch
+# p2-playground-control-full-width-0.9.1.txt 9 failed
+P1 | the withdrawing button is at least 6 px to the side of where it was pressed | 6: 320x568, 390x844, 640x360, 844x390, 1024x768, 1440x900
+P2 | pressed twice (mouse) | 1: 320x568
+P2 | pressed twice (tap) | 2: 320x568 touch, 844x390 touch
+# p2-playground-control-full-width-1.0.txt 9 failed
+P1 | the withdrawing button is at least 6 px to the side of where it was pressed | 6: 320x568, 390x844, 640x360, 844x390, 1024x768, 1440x900
+P2 | pressed twice (mouse) | 1: 320x568
+P2 | pressed twice (tap) | 2: 320x568 touch, 844x390 touch
+# m1-menu-does-not-say-where-0.9.1.txt 22 failed
+M1 | the restoring button is at least 8 px from where the item was pressed | 7: 320x568 Sample, 360x640 project, 375x548 Sample, 390x664 Sample, 390x664 project, 390x844 Sample, 844x390 project
+M1 | the withdrawing button is at least 8 px from where the item was pressed | 3: 640x360 Sample, 844x390 Sample, 880x450 Sample
+M2 | pressed twice (mouse) | 6: 640x360 Sample, 844x390 Sample, 320x568 Sample, 390x664 Sample, 360x640 project, 880x450 Sample
+M2 | pressed twice (tap) | 6: 640x360 Sample touch, 844x390 Sample touch, 320x568 Sample touch, 390x664 Sample touch, 360x640 project touch, 880x450 Sample touch
+# m1-menu-does-not-say-where-1.0.txt 18 failed
+M1 | the restoring button is at least 8 px from where the item was pressed | 5: 360x640 project, 390x664 Sample, 390x664 project, 390x844 Sample, 844x390 project
+M1 | the withdrawing button is at least 8 px from where the item was pressed | 3: 640x360 Sample, 844x390 Sample, 880x450 Sample
+M2 | pressed twice (mouse) | 5: 640x360 Sample, 844x390 Sample, 390x664 Sample, 360x640 project, 880x450 Sample
+M2 | pressed twice (tap) | 5: 640x360 Sample touch, 844x390 Sample touch, 390x664 Sample touch, 360x640 project touch, 880x450 Sample touch
+# m2-canvas-does-not-say-where-0.9.1.txt 1 failed
+C1 | the restoring button is at least 8 px from where it was pressed | 1: 640x360
+# m2-canvas-does-not-say-where-1.0.txt 1 failed
+C1 | the restoring button is at least 8 px from where it was pressed | 1: 640x360
+# m4-no-space-added-0.9.1.txt 12 failed
+M1 | the restoring button is at least 8 px from where the item was pressed | 6: 320x568 Sample, 360x640 project, 375x548 Sample, 390x664 Sample, 390x664 project, 390x844 Sample
+M2 | pressed twice (mouse) | 3: 320x568 Sample, 390x664 Sample, 360x640 project
+M2 | pressed twice (tap) | 3: 320x568 Sample touch, 390x664 Sample touch, 360x640 project touch
+# m4-no-space-added-1.0.txt 8 failed
+M1 | the restoring button is at least 8 px from where the item was pressed | 4: 360x640 project, 390x664 Sample, 390x664 project, 390x844 Sample
+M2 | pressed twice (mouse) | 2: 390x664 Sample, 360x640 project
+M2 | pressed twice (tap) | 2: 390x664 Sample touch, 360x640 project touch
+# m5-placed-once-0.9.1.txt 12 failed
+M1 | the restoring button is at least 8 px from where the item was pressed | 6: 320x568 Sample, 360x640 project, 375x548 Sample, 390x664 Sample, 390x664 project, 390x844 Sample
+M2 | pressed twice (mouse) | 3: 320x568 Sample, 390x664 Sample, 360x640 project
+M2 | pressed twice (tap) | 3: 320x568 Sample touch, 390x664 Sample touch, 360x640 project touch
+# m5-placed-once-1.0.txt 8 failed
+M1 | the restoring button is at least 8 px from where the item was pressed | 4: 360x640 project, 390x664 Sample, 390x664 project, 390x844 Sample
+M2 | pressed twice (mouse) | 2: 390x664 Sample, 360x640 project
+M2 | pressed twice (tap) | 2: 390x664 Sample touch, 360x640 project touch
+# m3-ends-never-changed-again-0.9.1.txt 4 failed
+M1 | and to the side of it | 4: 640x360 Sample, 844x390 Sample, 844x390 project, 880x450 Sample
+# m3-ends-never-changed-again-1.0.txt 4 failed
+M1 | and to the side of it | 4: 640x360 Sample, 844x390 Sample, 844x390 project, 880x450 Sample

@@ -1,0 +1,144 @@
+#### control-f2
+== composer-experimental: 26 tests: {'failed': 19, 'passed': 7}
+  S1    8 tests:   0 passed,   8 failed
+          5 x line 157: Error: others depend on it: the removing button is at least N px to the side of where Remove… was pressed | Expected: >= N | Received:    -N
+          3 x line 157: Error: nothing depends on it: the removing button is at least N px to the side of where Remove… was pressed | Expected: >= N | Received:    -N
+  S2   12 tests:   1 passed,  11 failed
+          6 x line 189: Error: pressed twice (tap): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+          5 x line 189: Error: pressed twice (mouse): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+  S3    6 tests:   6 passed,   0 failed
+
+#### control-f3
+== composer-experimental: 26 tests: {'failed': 7, 'passed': 19}
+  S1    8 tests:   5 passed,   3 failed
+          3 x line 157: Error: others depend on it: the removing button is at least N px to the side of where Remove… was pressed | Expected: >= N | Received:    -N
+  S2   12 tests:   8 passed,   4 failed
+          2 x line 189: Error: pressed twice (tap): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+          2 x line 189: Error: pressed twice (mouse): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+  S3    6 tests:   6 passed,   0 failed
+
+#### control-w3
+== composer-experimental: 50 tests: {'passed': 35, 'failed': 15}
+  W1   11 tests:   6 passed,   5 failed
+          5 x line 656: Error: the withdrawing button is at least N px to the side of where Withdraw approval… was pressed | Expected: >= N | Received:    -N
+  W2   12 tests:   8 passed,   4 failed
+          2 x line 703: Error: pressed twice (tap): [{"at":"left","gap":N,"opened":true,"withdrawn":true,"confirmation":"closed"}] |  | 
+          2 x line 703: Error: pressed twice (mouse): [{"at":"left","gap":N,"opened":true,"withdrawn":true,"confirmation":"closed"}] |  | 
+  W3    5 tests:   5 passed,   0 failed
+  X1   10 tests:   6 passed,   4 failed
+          4 x line 922: Error: the restoring button is at least N px to the side of where Restore approval… was pressed | Expected: >= N | Received:    -N
+  X2    8 tests:   6 passed,   2 failed
+          1 x line 932: Error: pressed twice (tap) |  | 
+          1 x line 932: Error: pressed twice (mouse) |  | 
+  X3    4 tests:   4 passed,   0 failed
+
+#### control-x1
+== composer-experimental: 22 tests: {'failed': 18, 'passed': 4}
+  X1   10 tests:   0 passed,  10 failed
+         10 x line 922: Error: the restoring button is at least N px to the side of where Restore approval… was pressed | Expected: >= N | Received:    -N
+  X2    8 tests:   0 passed,   8 failed
+          4 x line 932: Error: pressed twice (tap) |  | 
+          4 x line 932: Error: pressed twice (mouse) |  | 
+  X3    4 tests:   4 passed,   0 failed
+
+#### control-p1
+== composer-experimental: 15 tests: {'failed': 11, 'passed': 4}
+  P1    6 tests:   0 passed,   6 failed
+          6 x line 1025: Error: the withdrawing button is at least N px to the side of where it was pressed | Expected: >= N | Received:    -N
+  P2    5 tests:   0 passed,   5 failed
+          3 x line 1047: Error: pressed twice (mouse) |  | 
+          2 x line 1047: Error: pressed twice (tap) |  | 
+  P3    4 tests:   4 passed,   0 failed
+
+#### control-noswap
+== composer-experimental: 27 tests: {'passed': 23, 'failed': 4}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:   7 passed,   4 failed
+          4 x line 1126: Error: and to the side of it | Expected: >= N | Received:    -N
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   3 passed,   0 failed
+
+#### control-settle0
+== composer-experimental: 27 tests: {'passed': 15, 'failed': 12}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:   5 passed,   6 failed
+          5 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+          1 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+  M2   12 tests:   6 passed,   6 failed
+          3 x line 1136: Error: pressed twice (tap) |  | 
+          3 x line 1136: Error: pressed twice (mouse) |  | 
+  M3    3 tests:   3 passed,   0 failed
+
+#### control-gap0
+== composer-experimental: 27 tests: {'passed': 18, 'failed': 9}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:   5 passed,   6 failed
+          6 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+  M2   12 tests:   9 passed,   3 failed
+          3 x line 1136: Error: pressed twice (tap) |  | 
+  M3    3 tests:   3 passed,   0 failed
+
+#### control-nopad
+== composer-experimental: 27 tests: {'passed': 15, 'failed': 12}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:   5 passed,   6 failed
+          5 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+          1 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+  M2   12 tests:   6 passed,   6 failed
+          3 x line 1136: Error: pressed twice (tap) |  | 
+          3 x line 1136: Error: pressed twice (mouse) |  | 
+  M3    3 tests:   3 passed,   0 failed
+
+#### control-kbd
+== composer-experimental: 27 tests: {'passed': 26, 'failed': 1}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:  11 passed,   0 failed
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   2 passed,   1 failed
+          1 x line 1195: Error: expect(received).toEqual(expected) // deep equality |  | 
+
+#### control-r3
+== composer-experimental: 27 tests: {'failed': 5, 'passed': 22}
+  T1    8 tests:   8 passed,   0 failed
+  T2    4 tests:   4 passed,   0 failed
+  T3    4 tests:   4 passed,   0 failed
+  T4    5 tests:   0 passed,   5 failed
+          5 x line 452: Error: new-field-required: the panel is not moved for it | Expected: N | Received: -N
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   3 passed,   0 failed
+
+#### control-r1
+== composer-experimental: 27 tests: {'passed': 11, 'failed': 16}
+  T1    8 tests:   0 passed,   8 failed
+          8 x line 358: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T2    4 tests:   0 passed,   4 failed
+          4 x line 393: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T3    4 tests:   3 passed,   1 failed
+          1 x line 413: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T4    5 tests:   5 passed,   0 failed
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   0 passed,   3 failed
+          3 x line 546: Error: expect(received).toEqual(expected) // deep equality |  | 
+
+#### control-tabgap0
+== composer-experimental: 27 tests: {'passed': 14, 'failed': 13}
+  T1    8 tests:   0 passed,   8 failed
+          8 x line 358: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T2    4 tests:   0 passed,   4 failed
+          4 x line 393: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T3    4 tests:   3 passed,   1 failed
+          1 x line 413: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T4    5 tests:   5 passed,   0 failed
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   3 passed,   0 failed
+
+#### control-lifted
+== composer-experimental: 27 tests: {'passed': 26, 'failed': 1}
+  T1    8 tests:   8 passed,   0 failed
+  T2    4 tests:   4 passed,   0 failed
+  T3    4 tests:   4 passed,   0 failed
+  T4    5 tests:   5 passed,   0 failed
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   2 passed,   1 failed
+          1 x line 546: Error: expect(received).toEqual(expected) // deep equality |  | 
+

@@ -1,0 +1,17 @@
+
+Running 12 tests using 2 workers
+
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (13.1s)
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (15.4s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.9s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (31.3s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (30.9s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (27.4s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (10.9s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (13.2s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (23.8s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.4s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (27.0s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (26.7s)
+
+  12 passed (2.5m)
