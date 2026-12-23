@@ -1,0 +1,20 @@
+17:50:05 UTC: first-review-hazard-map-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=H ACCEPT_ROUTES=playground,menu,canvas ACCEPT_SIZES=280x653,320x568,360x640,375x548,390x664,390x844,568x320,640x360,844x390,899x700,1024x480,1440x900] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   17:55:04 UTC: first-review-hazard-map-at-the-revised-head-0.9.1 exit 1;  11 failed; 61 passed (5.0m);
+17:55:04 UTC: first-review-hazard-map-at-the-revised-head-1.0 [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=H ACCEPT_ROUTES=playground,menu,canvas ACCEPT_SIZES=280x653,320x568,375x548,390x664,640x360,844x390,1440x900] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   17:58:18 UTC: first-review-hazard-map-at-the-revised-head-1.0 exit 1;  4 failed; 38 passed (3.2m);
+17:58:18 UTC: first-review-repeated-keyboard-aimed-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=D,DT,K,A,AT ACCEPT_SIZES=320x568,640x360] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   18:08:35 UTC: first-review-repeated-keyboard-aimed-at-the-revised-head-0.9.1 exit 1;  3 failed; 141 passed (10.3m);
+18:08:35 UTC: first-review-repeated-keyboard-aimed-at-the-revised-head-1.0 [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=D,K,A ACCEPT_SIZES=320x568] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   18:12:01 UTC: first-review-repeated-keyboard-aimed-at-the-revised-head-1.0 exit 1;  2 failed; 46 passed (3.4m);
+18:12:01 UTC: first-review-scroll-between-presses-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=SC] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   18:14:13 UTC: first-review-scroll-between-presses-at-the-revised-head-0.9.1 exit 0;  2 skipped; 89 passed (2.2m);
+18:35:50 UTC: first-review-walk-under-the-tabs-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=T,TP] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   18:42:38 UTC: first-review-walk-under-the-tabs-at-the-revised-head-0.9.1 exit 0;  40 passed (6.8m);
+18:42:38 UTC: first-review-hazard-map-inspector-controls-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=H ACCEPT_ROUTES=state-remove,withdraw-sample,restore-sample ACCEPT_SIZES=280x653,320x568,375x548,640x360,844x390,1024x480,1440x900] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   18:48:05 UTC: first-review-hazard-map-inspector-controls-at-the-revised-head-0.9.1 exit 0;  28 passed (5.4m);
+18:48:05 UTC: first-review-aimed-at-main-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-base REVIEW_WORKERS=3 REVIEW_PORT=3365 ACCEPT_PART=A,AT ACCEPT_SIZES=320x568,640x360] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   18:50:10 UTC: first-review-aimed-at-main-0.9.1 exit 1;  2 failed; 46 passed (2.1m);
+20:11:10 UTC: first-review-repeated-presses-menu-four-times-over-out-experimental-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-experimental REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_PART=D,DT ACCEPT_ROUTES=menu-restore-sample,menu-withdraw-sample,menu-restore-project ACCEPT_SIZES=320x568,360x640] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   20:23:14 UTC: first-review-repeated-presses-menu-four-times-over-out-experimental-0.9.1 exit 1;  6 failed; 42 passed (12.1m);
+20:23:14 UTC: first-review-repeated-presses-menu-four-times-over-out-8124-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_PART=D,DT ACCEPT_ROUTES=menu-restore-sample,menu-withdraw-sample,menu-restore-project ACCEPT_SIZES=320x568,360x640] zz-accept-is.spec.ts sha256 0d1f637f86cc8066
+   20:35:10 UTC: first-review-repeated-presses-menu-four-times-over-out-8124-0.9.1 exit 1;  7 failed; 41 passed (11.9m);

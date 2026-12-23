@@ -1,0 +1,46 @@
+== first-review-repeated-presses-menu-four-times-over-out-experimental-0.9.1: 48 cases recorded
+  D: the control pressed again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    menu-restore-project       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 112 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 112 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 112 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+  DT: the control tapped again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    menu-restore-project       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 99 repeated presses, ACTED 1; the authority's record unchanged; least clearance to the side -91 px
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+    menu-restore-sample        8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 60 repeated presses, ACTED 4; the authority's record CHANGED; least clearance to the side -91 px
+       ACTED at 320x568: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+    menu-withdraw-sample       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 99 repeated presses, ACTED 1; the authority's record CHANGED; least clearance to the side -91 px
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+  did not pass (5):
+     DT menu-restore-project 360x640: the control tapped twice and many times at one place does not act (4.8s)
+     DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act (3.3s)
+     DT menu-restore-sample 360x640: the control tapped twice and many times at one place does not act (3.3s)
+     DT menu-restore-sample 360x640: the control tapped twice and many times at one place does not act (3.6s)
+     DT menu-withdraw-sample 360x640: the control tapped twice and many times at one place does not act (3.3s)
+
+== first-review-repeated-presses-menu-four-times-over-out-8124-0.9.1: 48 cases recorded
+  D: the control pressed again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    menu-restore-project       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 112 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 112 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 112 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+  DT: the control tapped again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    menu-restore-project       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 99 repeated presses, ACTED 1; the authority's record unchanged; least clearance to the side -91 px
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+    menu-restore-sample        8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 34 repeated presses, ACTED 6; the authority's record CHANGED; least clearance to the side -91 px
+       ACTED at 320x568: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 320x568: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 320x568: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+       ACTED at 360x640: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+    menu-withdraw-sample       8 sizes (320x568, 320x568, 320x568, 320x568, 360x640, 360x640, 360x640, 360x640): 112 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+  did not pass (6):
+     DT menu-restore-project 360x640: the control tapped twice and many times at one place does not act (4.9s)
+     DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act (3.1s)
+     DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act (3.3s)
+     DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act (3.6s)
+     DT menu-restore-sample 360x640: the control tapped twice and many times at one place does not act (3.4s)
+     DT menu-restore-sample 360x640: the control tapped twice and many times at one place does not act (3.5s)
+

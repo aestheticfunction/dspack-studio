@@ -1,0 +1,46 @@
+== first-review-moment-after-the-press-processor-slowed-6-times-at-the-revised-head-0.9.1
+  menu-restore-sample 320x568 mouse A2UI 0.9.1, processor slowed 6 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.7 to 15.3 ms after the click; under the item in 5 of 5 presses, between 13.6 and 32.7 ms; longest unbroken span 13.4 ms
+    W1 at speed 1/6: confirmation shown 83.8 to 140.9 ms after the click; under the item in 1 of 5 presses, between 108 and 108 ms; longest unbroken span 0.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 2 (at 84 to 143.4 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 87.8 to 114.4 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 375x548 mouse A2UI 0.9.1, processor slowed 6 times: 3 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 9.6 to 11.4 ms after the click; under the item in 5 of 5 presses, between 10.9 and 23.7 ms; longest unbroken span 12.8 ms
+    W1 at speed 1/6: confirmation shown 63.8 to 99.9 ms after the click; under the item in 2 of 5 presses, between 95 and 115.5 ms; longest unbroken span 2.8 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 99.8 to 157.9 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 6 (at 107.3 to 147.9 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 99.8 to 170.1 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1, processor slowed 6 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 13.2 to 19.4 ms after the click; under the item in 3 of 5 presses, between 15.4 and 19.5 ms; longest unbroken span 4.1 ms
+    W1 at speed 1/6: confirmation shown 90.7 to 116.4 ms after the click; under the item in 1 of 5 presses, between 117.9 and 117.9 ms; longest unbroken span 0.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 99.4 to 157 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 7 (at 92.9 to 163.3 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 5 (at 91.5 to 156.6 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== first-review-moment-after-the-press-processor-slowed-6-times-at-8124f74-0.9.1
+  menu-restore-sample 320x568 mouse A2UI 0.9.1, processor slowed 6 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 9.6 to 13.1 ms after the click; under the item in 5 of 5 presses, between 10.9 and 21.6 ms; longest unbroken span 10.7 ms
+    W1 at speed 1/6: confirmation shown 85.7 to 130.4 ms after the click; under the item in 2 of 5 presses, between 112.6 and 119.5 ms; longest unbroken span 0.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 101.6 to 152.7 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 3 (at 109.8 to 135.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 97.4 to 106.6 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 375x548 mouse A2UI 0.9.1, processor slowed 6 times: 3 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 9.3 to 12.9 ms after the click; under the item in 5 of 5 presses, between 10.9 and 22.5 ms; longest unbroken span 10.5 ms
+    W1 at speed 1/6: confirmation shown 67.9 to 129.7 ms after the click; under the item in 3 of 5 presses, between 79.1 and 115.7 ms; longest unbroken span 0.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 3 (at 112.6 to 139.8 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 1 (at 120.4 to 120.4 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 82.4 to 113.5 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1, processor slowed 6 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.1 to 13.1 ms after the click; under the item in 5 of 5 presses, between 11.6 and 22.5 ms; longest unbroken span 9.4 ms
+    W1 at speed 1/6: confirmation shown 58.5 to 84.7 ms after the click; under the item in 2 of 5 presses, between 78.3 and 94.8 ms; longest unbroken span 8.3 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 7 (at 73.1 to 99 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 8 (at 88 to 140.2 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 8 (at 73.9 to 164.3 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+

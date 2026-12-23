@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/zz-accept2-reach.spec.ts:20:5 › R: device scale factor 1 › R 1: the furthest a tap is given to a button near it (2.8m)
+  ✓  2 [composer-experimental] › e2e/zz-accept2-reach.spec.ts:20:5 › R: device scale factor 2 › R 2: the furthest a tap is given to a button near it (2.9m)
+  ✓  3 [composer-experimental] › e2e/zz-accept2-reach.spec.ts:20:5 › R: device scale factor 3 › R 3: the furthest a tap is given to a button near it (2.9m)
+
+  Slow test file: [composer-experimental] › e2e/zz-accept2-reach.spec.ts (8.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 passed (8.6m)

@@ -1,0 +1,32 @@
+== reach-on-a-bare-page (zz-accept2-reach.spec.ts): the furthest from a button's edge, in px, at which a tap that lands on nothing is still given to the button
+  device scale factor 1 (devicePixelRatio 1, window 390 px wide)
+     contact radius  1 px: right 12; left 12; below 12; above 12; corner, on the diagonal 12
+     contact radius  8 px: right 12; left 12; below 12; above 12; corner, on the diagonal 12
+     contact radius 16 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 24 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 32 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 48 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     Playwright's own tap:  right 12; left 12; below 12; above 12; corner, on the diagonal 12
+  device scale factor 2 (devicePixelRatio 2, window 390 px wide)
+     contact radius  1 px: right 12; left 12; below 12; above 12; corner, on the diagonal 12
+     contact radius  8 px: right 12; left 12; below 12; above 12; corner, on the diagonal 12
+     contact radius 16 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 24 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 32 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 48 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     Playwright's own tap:  right 12; left 12; below 12; above 12; corner, on the diagonal 12
+  device scale factor 3 (devicePixelRatio 3, window 390 px wide)
+     contact radius  1 px: right 12; left 12; below 12; above 12; corner, on the diagonal 12
+     contact radius  8 px: right 12; left 12; below 12; above 12; corner, on the diagonal 12
+     contact radius 16 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 24 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 32 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     contact radius 48 px: right 15.9; left 15.9; below 15.9; above 15.9; corner, on the diagonal 15.9
+     Playwright's own tap:  right 12; left 12; below 12; above 12; corner, on the diagonal 12
+
+== reach-with-the-pages-lengths-scaled (zz-accept2-reach-zoom.spec.ts): the page's lengths scaled by the CSS zoom property on the root, a stand-in for the browser's page zoom, which emulation does not offer
+  zoom 0.67: furthest on the screen 16 px (in style-sheet px 23.9); a 36 px gap is 24.1 px on the screen; twice the reach is 32 px: the gap is LESS than twice the reach
+  zoom 0.8 : furthest on the screen 16.5 px (in style-sheet px 20.6); a 36 px gap is 28.8 px on the screen; twice the reach is 33.0 px: the gap is LESS than twice the reach
+  zoom 1   : furthest on the screen 16.5 px (in style-sheet px 16.5); a 36 px gap is 36 px on the screen; twice the reach is 33.0 px: the gap is MORE than twice the reach
+  zoom 1.25: furthest on the screen 16 px (in style-sheet px 12.8); a 36 px gap is 45 px on the screen; twice the reach is 32 px: the gap is MORE than twice the reach
+  zoom 1.5 : furthest on the screen 16.5 px (in style-sheet px 11); a 36 px gap is 54 px on the screen; twice the reach is 33.0 px: the gap is MORE than twice the reach

@@ -1,0 +1,22 @@
+controls at 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e
+16:54:15 UTC t-t1: candidate's t1-playground-6px.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 23.0s; artifact copied
+16:55:07 UTC t-t10: candidate's t10-view-not-asked.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 22.0s; artifact copied
+16:55:58 UTC t-t11: candidate's t11-placed-once.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 21.0s; artifact copied
+16:57:03 UTC t-t12: candidate's t12-buttons-never-shown.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 25.0s; artifact copied
+16:58:13 UTC t-t13: candidate's t13-question-not-asked.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 31.0s; artifact copied
+16:59:39 UTC t-t14: candidate's t14-scrolled-before-it-settles.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 43s; artifact copied
+17:00:40 UTC t-t15: candidate's t15-first-form.diff, applied unedited; change: 1 file changed, 26 insertions(+), 92 deletions(-); build: ✓ Compiled successfully in 28.0s; artifact copied
+17:02:00 UTC t-t16: candidate's t16-second-form.diff, applied unedited; change: 1 file changed, 32 insertions(+), 51 deletions(-); build: ✓ Compiled successfully in 37.0s; artifact copied
+17:03:17 UTC t-t2: candidate's t2-menu-8px.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 34.0s; artifact copied
+17:04:36 UTC t-t3: candidate's t3-playground-18px.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 33.0s; artifact copied
+17:05:50 UTC t-t4: candidate's t4-menu-18px.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 33.0s; artifact copied
+17:06:56 UTC t-t5: candidate's t5-ends-never-changed.diff, applied unedited; change: 1 file changed, 2 insertions(+), 2 deletions(-); build: ✓ Compiled successfully in 31.0s; artifact copied
+17:08:07 UTC t-t5b: candidate's t5b-ends-never-changed-at-all.diff, applied unedited; change: 1 file changed, 3 insertions(+), 3 deletions(-); build: ✓ Compiled successfully in 29.0s; artifact copied
+17:09:18 UTC t-t6: candidate's t6-never-narrower.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 28.0s; artifact copied
+17:10:32 UTC t-t7: candidate's t7-order-not-kept.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 30.0s; artifact copied
+17:11:41 UTC t-t8: candidate's t8-no-space-added.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 29.0s; artifact copied
+17:12:47 UTC t-t9: candidate's t9-never-raised.diff, applied unedited; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 27.0s; artifact copied
+17:14:12 UTC t-narrow24: reviewer's: the acting button's least width; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 41s; artifact copied
+17:15:30 UTC t-nofit: reviewer's: that the narrowed button's words still fit; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 37.0s; artifact copied
+17:16:52 UTC t-kbd: reviewer's: nothing is placed for a keyboard's click; change: 1 file changed, 1 insertion(+), 1 deletion(-); build: ✓ Compiled successfully in 38.0s; artifact copied
+17:16:52 UTC done; tracked files changed: 0

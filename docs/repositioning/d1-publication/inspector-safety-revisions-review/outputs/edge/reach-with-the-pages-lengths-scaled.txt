@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/zz-accept2-reach-zoom.spec.ts:19:1 › RZ: the furthest a tap is given to a button near it, with the page's lengths scaled (56.5s)
+
+  1 passed (58.0s)

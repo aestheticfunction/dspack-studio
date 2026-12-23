@@ -1,0 +1,13 @@
+== composer-experimental: 50 tests: {'passed': 37, 'failed': 13}
+  C1    1 tests:   1 passed,   0 failed
+  E3   15 tests:   6 passed,   9 failed
+          7 x line 1284: Error: canvas: and in no column of it | Expected: > N | Received:   -N
+          2 x line 1282: Error: withdraw: and to the side of it | Expected: > N | Received:   -N
+  E4    6 tests:   5 passed,   1 failed
+          1 x line 982: TypeError: Cannot read properties of null (reading 'pressable') |  | 
+  E5    2 tests:   2 passed,   0 failed
+  M1   11 tests:   8 passed,   3 failed
+          3 x line 1240: Error: and to the side of it | Expected: >= N | Received:    -N
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   3 passed,   0 failed
+

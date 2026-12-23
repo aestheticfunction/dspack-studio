@@ -1,0 +1,25 @@
+18:29:08 UTC: first-review-moment-after-the-press-control-t14-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-t-t14 REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_ROUTES=menu-restore-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   18:33:07 UTC: first-review-moment-after-the-press-control-t14-0.9.1 exit 0;  3 passed (4.0m);
+   NOTE: the run above was not asked for and did not run alone: the reviewer edited probe-queue.sh while an earlier instance of it was running, and that instance, on finishing its step, read on from the middle of the lengthened file and started this line. It is kept as ...-not-alone; the label is run again, alone, below.
+19:06:55 UTC: first-review-moment-after-the-press-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=1 REVIEW_PORT=3366] zz-accept-window.spec.ts sha256 0abda51c46201841
+   19:16:17 UTC: first-review-moment-after-the-press-at-the-revised-head-0.9.1 exit 0;  8 passed (9.4m);
+19:16:17 UTC: first-review-moment-after-the-press-at-8124f74-0.9.1-again [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=1 REVIEW_PORT=3366] zz-accept-window.spec.ts sha256 0abda51c46201841
+   19:25:38 UTC: first-review-moment-after-the-press-at-8124f74-0.9.1-again exit 0;  8 passed (9.3m);
+19:25:38 UTC: two-taps-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=1 REVIEW_PORT=3366] zz-accept2-instant.spec.ts sha256 6c69d9140c7945c9
+   19:31:40 UTC: two-taps-at-the-revised-head-0.9.1 exit 0;  6 passed (6.0m);
+19:31:40 UTC: two-taps-at-8124f74-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=1 REVIEW_PORT=3366] zz-accept2-instant.spec.ts sha256 6c69d9140c7945c9
+   19:37:42 UTC: two-taps-at-8124f74-0.9.1 exit 0;  6 passed (6.0m);
+19:37:42 UTC: two-taps-processor-slowed-4-times-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_THROTTLE=4 ACCEPT_ROUTES=menu-restore-sample,menu-withdraw-sample ACCEPT_SIZES=320x568,360x640] zz-accept2-instant.spec.ts sha256 6c69d9140c7945c9
+   19:47:43 UTC: two-taps-processor-slowed-4-times-at-the-revised-head-0.9.1 exit 0;  4 passed (10.0m);
+19:47:43 UTC: two-taps-processor-slowed-4-times-at-8124f74-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_THROTTLE=4 ACCEPT_ROUTES=menu-restore-sample,menu-withdraw-sample ACCEPT_SIZES=320x568,360x640] zz-accept2-instant.spec.ts sha256 6c69d9140c7945c9
+   19:57:45 UTC: two-taps-processor-slowed-4-times-at-8124f74-0.9.1 exit 0;  4 passed (10.0m);
+19:57:45 UTC: first-review-moment-after-the-press-control-t8-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-t-t8 REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_ROUTES=menu-restore-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   20:01:21 UTC: first-review-moment-after-the-press-control-t8-0.9.1 exit 0;  3 passed (3.6m);
+20:01:21 UTC: first-review-moment-after-the-press-control-t14-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-t-t14 REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_ROUTES=menu-restore-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   20:04:56 UTC: first-review-moment-after-the-press-control-t14-0.9.1 exit 0;  3 passed (3.6m);
+20:04:56 UTC: two-taps-control-t14-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-t-t14 REVIEW_WORKERS=1 REVIEW_PORT=3366] zz-accept2-instant.spec.ts sha256 6c69d9140c7945c9
+   20:11:01 UTC: two-taps-control-t14-0.9.1 exit 0;  6 passed (6.1m);
+20:35:16 UTC: first-review-moment-after-the-press-processor-slowed-6-times-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_THROTTLE=6 ACCEPT_ROUTES=menu-restore-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   20:48:13 UTC: first-review-moment-after-the-press-processor-slowed-6-times-at-the-revised-head-0.9.1 exit 0;  3 passed (12.9m);
+20:48:13 UTC: first-review-moment-after-the-press-processor-slowed-6-times-at-8124f74-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=1 REVIEW_PORT=3366 ACCEPT_THROTTLE=6 ACCEPT_ROUTES=menu-restore-sample] zz-accept-window.spec.ts sha256 0abda51c46201841
+   21:01:06 UTC: first-review-moment-after-the-press-processor-slowed-6-times-at-8124f74-0.9.1 exit 0;  3 passed (12.9m);

@@ -1,0 +1,7 @@
+18:50:10 UTC: earlier-interaction-specs-at-the-revised-head [composer-interaction-readiness.spec.ts,composer-interaction.spec.ts,composer-states.spec.ts,composer-withdrawal.spec.ts,composer-playground.spec.ts,composer-recovery-ux.spec.ts,composer-a6-3b-recovery.spec.ts; REVIEW_WORKERS=3]; changed by the pull request among these: (end)
+   19:01:24 UTC: earlier-interaction-specs-at-the-revised-head exit 0; total: passed 211, failed 0, flaky 0, skipped 0
+0 not passed
+17:28:36 UTC: unit-composer, first run, beside two browser queues [pnpm --filter composer test -- --testTimeout 90000; the flag did not reach the runner]
+   17:31 UTC: unit-composer exit 1; 2 failed, 2417 passed (2419): a6-1-origin.test.ts timed out at 5000 ms; simulation-lifecycle.test.ts test 13 read null where it expects 'notice@1'. Neither file is changed by the pull request.
+21:01:25 UTC: unit-composer, second run, alone [pnpm --filter composer test]
+   21:02:58 UTC: unit-composer exit 0; 121 files, 2419 passed (2419)
