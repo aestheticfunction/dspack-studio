@@ -1,0 +1,9 @@
+
+Running 4 tests using 2 workers
+
+  ✓  2 [composer-experimental] › e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, mouse › W menu-restore-sample 320x568 mouse processor slowed 6 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (5.4m)
+  ✓  1 [composer-experimental] › e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, mouse › W menu-withdraw-sample 320x568 mouse processor slowed 6 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (5.6m)
+  ✓  3 [composer-experimental] › e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, emulated touch › W menu-withdraw-sample 320x568 tap processor slowed 6 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (5.6m)
+  ✓  4 [composer-experimental] › e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, emulated touch › W menu-restore-sample 320x568 tap processor slowed 6 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (5.8m)
+
+  4 passed (11.4m)

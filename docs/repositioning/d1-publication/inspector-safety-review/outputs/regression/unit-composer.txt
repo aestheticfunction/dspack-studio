@@ -1,0 +1,19 @@
+Composer unit tests at 8124f74, run by the reviewer (pnpm --filter composer test), 23 December 2026 05:12 UTC
+
+In the review worktree, which also held the reviewer's 19 extra artifact directories under apps/composer (out-base, out-5d15, out-6a3a, out-c-*, ...) and whose machine was running five browser queues at the time (load about 18 on 4 processors):
+    Test Files  5 failed | 116 passed (121)
+         Tests  5 failed | 2413 passed (2418)
+      Duration  236.58s (transform 11.18s, setup 0ms, collect 90.38s, tests 550.18s, environment 47ms, prepare 21.94s)
+   the five that did not pass:
+      FAIL  experimental/portability/a6-2-isolation.test.ts > A6.2 F32: nothing outside the new modules' tests reaches them > in apps/composer (outside experimental/portability), only the sources A6.3b dec
+      FAIL  experimental/shell/build-starters.test.ts > Build's screen starters (V4) > are drawable except where a component cannot be drawn yet: shadcn/ui's members directory and article trail
+      FAIL  experimental/workspace/a6-1-origin.test.ts > A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the 
+      FAIL  experimental/workspace/session.test.ts > what the agent says (T12) > across every path, no agent message names a key, a surface, a generation, a tool function or a camel-case identifier
+      FAIL  experimental/workspace/storage.test.ts > isolation from the default application > no source outside the experimental directory names the workspace namespace
+   three with 'Test timed out in 5000ms'; two (a6-2-isolation, storage) that scan apps/composer for sources naming the experimental modules and found the reviewer's artifact directories ('expected [ ...(62) ] to deeply equal [ ...(8) ]', 'expected [ ...(73) ] to deeply equal []').
+
+The same five files in a second worktree at 8124f74 with none of those directories (05:17 UTC):
+   a6-2-isolation.test.ts, storage.test.ts: 2 files passed, 32 tests passed
+   build-starters.test.ts, a6-1-origin.test.ts, session.test.ts, with --testTimeout 60000: 3 files passed, 72 tests passed
+
+So 2,413 passed where they first ran, and the other five pass where the reviewer's own files and the machine's load are out of the way. Exact-head CI ran 2,418 of 2,418 (outputs/ci).

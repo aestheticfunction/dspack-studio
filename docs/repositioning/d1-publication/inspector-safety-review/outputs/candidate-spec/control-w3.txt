@@ -1,0 +1,14 @@
+== composer-experimental: 50 tests: {'passed': 35, 'failed': 15}
+  W1   11 tests:   6 passed,   5 failed
+          5 x line 656: Error: the withdrawing button is at least N px to the side of where Withdraw approval… was pressed | Expected: >= N | Received:    -N
+  W2   12 tests:   8 passed,   4 failed
+          2 x line 703: Error: pressed twice (tap): [{"at":"left","gap":N,"opened":true,"withdrawn":true,"confirmation":"closed"}] |  | 
+          2 x line 703: Error: pressed twice (mouse): [{"at":"left","gap":N,"opened":true,"withdrawn":true,"confirmation":"closed"}] |  | 
+  W3    5 tests:   5 passed,   0 failed
+  X1   10 tests:   6 passed,   4 failed
+          4 x line 922: Error: the restoring button is at least N px to the side of where Restore approval… was pressed | Expected: >= N | Received:    -N
+  X2    8 tests:   6 passed,   2 failed
+          1 x line 932: Error: pressed twice (tap) |  | 
+          1 x line 932: Error: pressed twice (mouse) |  | 
+  X3    4 tests:   4 passed,   0 failed
+

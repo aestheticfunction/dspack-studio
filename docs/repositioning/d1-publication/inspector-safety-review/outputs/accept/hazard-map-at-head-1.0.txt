@@ -1,0 +1,232 @@
+
+Running 120 tests using 2 workers
+
+  ✓    2 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 320x568: pressed once at every place, the acting button is never under the control's box (56.2s)
+  ✓    1 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 280x653: pressed once at every place, the acting button is never under the control's box (1.0m)
+  ✓    3 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 375x548: pressed once at every place, the acting button is never under the control's box (52.0s)
+  ✓    4 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 390x664: pressed once at every place, the acting button is never under the control's box (56.9s)
+  ✓    5 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 568x320: pressed once at every place, the acting button is never under the control's box (31.2s)
+  ✓    6 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 640x360: pressed once at every place, the acting button is never under the control's box (31.7s)
+  ✓    7 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 844x390: pressed once at every place, the acting button is never under the control's box (32.2s)
+  ✓    8 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 899x700: pressed once at every place, the acting button is never under the control's box (49.3s)
+  ✓    9 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 1024x480: pressed once at every place, the acting button is never under the control's box (48.9s)
+  ✓   11 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 280x653: pressed once at every place, the acting button is never under the control's box (53.1s)
+  ✓   10 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-dependents › H state-remove-dependents 1440x900: pressed once at every place, the acting button is never under the control's box (1.2m)
+  ✓   13 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 375x548: pressed once at every place, the acting button is never under the control's box (49.3s)
+  ✓   12 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 320x568: pressed once at every place, the acting button is never under the control's box (51.0s)
+  ✓   15 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 568x320: pressed once at every place, the acting button is never under the control's box (28.3s)
+  ✓   14 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 390x664: pressed once at every place, the acting button is never under the control's box (47.4s)
+  ✓   16 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 640x360: pressed once at every place, the acting button is never under the control's box (29.3s)
+  ✓   17 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 844x390: pressed once at every place, the acting button is never under the control's box (30.1s)
+  ✓   18 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 899x700: pressed once at every place, the acting button is never under the control's box (49.3s)
+  ✓   19 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 1024x480: pressed once at every place, the acting button is never under the control's box (49.8s)
+  ✓   21 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 280x653: pressed once at every place, the acting button is never under the control's box (35.5s)
+  ✓   20 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H state-remove-alone › H state-remove-alone 1440x900: pressed once at every place, the acting button is never under the control's box (1.2m)
+  ✓   22 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 320x568: pressed once at every place, the acting button is never under the control's box (34.5s)
+  ✓   23 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 375x548: pressed once at every place, the acting button is never under the control's box (34.0s)
+  ✓   24 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 390x664: pressed once at every place, the acting button is never under the control's box (33.5s)
+  ✓   25 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 568x320: pressed once at every place, the acting button is never under the control's box (23.5s)
+  ✓   26 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 640x360: pressed once at every place, the acting button is never under the control's box (25.9s)
+  ✓   27 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 844x390: pressed once at every place, the acting button is never under the control's box (26.2s)
+  ✓   28 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 899x700: pressed once at every place, the acting button is never under the control's box (25.4s)
+  ✓   29 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1024x480: pressed once at every place, the acting button is never under the control's box (33.1s)
+  ✓   30 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1440x900: pressed once at every place, the acting button is never under the control's box (28.1s)
+  ✓   31 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 280x653: pressed once at every place, the acting button is never under the control's box (43.6s)
+  ✓   32 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 320x568: pressed once at every place, the acting button is never under the control's box (39.1s)
+  ✓   33 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 375x548: pressed once at every place, the acting button is never under the control's box (36.8s)
+  ✓   34 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 390x664: pressed once at every place, the acting button is never under the control's box (44.1s)
+  ✓   35 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 568x320: pressed once at every place, the acting button is never under the control's box (25.4s)
+  ✓   36 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 640x360: pressed once at every place, the acting button is never under the control's box (27.2s)
+  ✓   37 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 844x390: pressed once at every place, the acting button is never under the control's box (29.1s)
+  ✓   38 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 899x700: pressed once at every place, the acting button is never under the control's box (40.5s)
+  ✓   39 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 1024x480: pressed once at every place, the acting button is never under the control's box (40.5s)
+  ✓   40 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 1440x900: pressed once at every place, the acting button is never under the control's box (48.5s)
+  ✓   41 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 280x653: pressed once at every place, the acting button is never under the control's box (40.5s)
+  ✓   42 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 320x568: pressed once at every place, the acting button is never under the control's box (37.4s)
+  ✓   43 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 375x548: pressed once at every place, the acting button is never under the control's box (36.2s)
+  ✓   45 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 568x320: pressed once at every place, the acting button is never under the control's box (23.2s)
+  ✓   44 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 390x664: pressed once at every place, the acting button is never under the control's box (37.4s)
+  ✓   46 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 640x360: pressed once at every place, the acting button is never under the control's box (25.1s)
+  ✓   47 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 844x390: pressed once at every place, the acting button is never under the control's box (26.0s)
+  ✓   48 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 899x700: pressed once at every place, the acting button is never under the control's box (28.3s)
+  ✓   49 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 1024x480: pressed once at every place, the acting button is never under the control's box (36.2s)
+  ✓   50 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-sample › H restore-sample 1440x900: pressed once at every place, the acting button is never under the control's box (36.6s)
+  ✓   51 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 280x653: pressed once at every place, the acting button is never under the control's box (45.6s)
+  ✓   52 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 320x568: pressed once at every place, the acting button is never under the control's box (42.0s)
+  ✓   53 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 375x548: pressed once at every place, the acting button is never under the control's box (37.6s)
+  ✓   54 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 390x664: pressed once at every place, the acting button is never under the control's box (45.0s)
+  ✓   55 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 568x320: pressed once at every place, the acting button is never under the control's box (28.5s)
+  ✓   56 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 640x360: pressed once at every place, the acting button is never under the control's box (31.9s)
+  ✓   57 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 844x390: pressed once at every place, the acting button is never under the control's box (36.6s)
+  ✓   58 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 899x700: pressed once at every place, the acting button is never under the control's box (45.4s)
+  ✓   59 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 1024x480: pressed once at every place, the acting button is never under the control's box (43.3s)
+  ✓   60 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H restore-project › H restore-project 1440x900: pressed once at every place, the acting button is never under the control's box (50.0s)
+  ✓   61 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 280x653: pressed once at every place, the acting button is never under the control's box (56.7s)
+  ✓   62 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 320x568: pressed once at every place, the acting button is never under the control's box (47.4s)
+  ✓   63 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 375x548: pressed once at every place, the acting button is never under the control's box (47.3s)
+  ✓   64 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 390x664: pressed once at every place, the acting button is never under the control's box (51.8s)
+  ✓   65 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 568x320: pressed once at every place, the acting button is never under the control's box (32.7s)
+  ✓   67 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 844x390: pressed once at every place, the acting button is never under the control's box (36.8s)
+  ✓   66 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 640x360: pressed once at every place, the acting button is never under the control's box (38.5s)
+  ✘   69 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 1024x480: pressed once at every place, the acting button is never under the control's box (9.2s)
+  ✓   70 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 1440x900: pressed once at every place, the acting button is never under the control's box (12.2s)
+  ✓   71 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 280x653: pressed once at every place, the acting button is never under the control's box (11.3s)
+  ✓   72 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 320x568: pressed once at every place, the acting button is never under the control's box (9.7s)
+  ✓   68 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 899x700: pressed once at every place, the acting button is never under the control's box (55.9s)
+  ✓   73 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 375x548: pressed once at every place, the acting button is never under the control's box (8.2s)
+  ✘   74 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 390x664: pressed once at every place, the acting button is never under the control's box (8.2s)
+  ✓   75 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 568x320: pressed once at every place, the acting button is never under the control's box (9.9s)
+  ✓   76 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 640x360: pressed once at every place, the acting button is never under the control's box (9.5s)
+  ✓   77 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 844x390: pressed once at every place, the acting button is never under the control's box (9.1s)
+  ✓   78 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 899x700: pressed once at every place, the acting button is never under the control's box (9.4s)
+  ✓   79 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 1024x480: pressed once at every place, the acting button is never under the control's box (8.4s)
+  ✓   80 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 1440x900: pressed once at every place, the acting button is never under the control's box (6.4s)
+  ✓   81 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 280x653: pressed once at every place, the acting button is never under the control's box (11.1s)
+  ✓   82 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 320x568: pressed once at every place, the acting button is never under the control's box (10.6s)
+  ✓   83 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 375x548: pressed once at every place, the acting button is never under the control's box (9.1s)
+  ✓   84 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 390x664: pressed once at every place, the acting button is never under the control's box (10.2s)
+  ✓   85 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 568x320: pressed once at every place, the acting button is never under the control's box (12.0s)
+  ✓   86 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 640x360: pressed once at every place, the acting button is never under the control's box (9.6s)
+  ✓   87 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 844x390: pressed once at every place, the acting button is never under the control's box (9.1s)
+  ✓   88 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 899x700: pressed once at every place, the acting button is never under the control's box (9.4s)
+  ✓   89 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 1024x480: pressed once at every place, the acting button is never under the control's box (13.8s)
+  ✓   90 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-project › H menu-withdraw-project 1440x900: pressed once at every place, the acting button is never under the control's box (10.9s)
+  ✓   92 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 320x568: pressed once at every place, the acting button is never under the control's box (9.7s)
+  ✓   91 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 280x653: pressed once at every place, the acting button is never under the control's box (11.6s)
+  ✘   94 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 390x664: pressed once at every place, the acting button is never under the control's box (7.4s)
+  ✓   93 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 375x548: pressed once at every place, the acting button is never under the control's box (10.0s)
+  ✓   96 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 640x360: pressed once at every place, the acting button is never under the control's box (13.2s)
+  ✓   95 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 568x320: pressed once at every place, the acting button is never under the control's box (10.7s)
+  ✓   97 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 844x390: pressed once at every place, the acting button is never under the control's box (9.1s)
+  ✓   98 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 899x700: pressed once at every place, the acting button is never under the control's box (6.8s)
+  ✓   99 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 1024x480: pressed once at every place, the acting button is never under the control's box (9.9s)
+  ✓  100 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 1440x900: pressed once at every place, the acting button is never under the control's box (6.7s)
+  ✘  101 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 280x653: pressed once at every place, the acting button is never under the control's box (15.1s)
+  ✓  102 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 320x568: pressed once at every place, the acting button is never under the control's box (16.1s)
+  ✘  104 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 390x664: pressed once at every place, the acting button is never under the control's box (9.8s)
+  ✓  103 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 375x548: pressed once at every place, the acting button is never under the control's box (10.9s)
+  ✓  106 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 640x360: pressed once at every place, the acting button is never under the control's box (14.2s)
+  ✓  105 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 568x320: pressed once at every place, the acting button is never under the control's box (13.8s)
+  ✓  108 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 899x700: pressed once at every place, the acting button is never under the control's box (10.1s)
+  ✓  107 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 844x390: pressed once at every place, the acting button is never under the control's box (12.8s)
+  ✓  110 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 1440x900: pressed once at every place, the acting button is never under the control's box (6.8s)
+  ✓  109 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 1024x480: pressed once at every place, the acting button is never under the control's box (10.4s)
+  ✓  112 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 320x568: pressed once at every place, the acting button is never under the control's box (11.4s)
+  ✓  111 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 280x653: pressed once at every place, the acting button is never under the control's box (14.1s)
+  ✓  114 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 390x664: pressed once at every place, the acting button is never under the control's box (4.5s)
+  ✓  113 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 375x548: pressed once at every place, the acting button is never under the control's box (11.8s)
+  ✓  115 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 568x320: pressed once at every place, the acting button is never under the control's box (18.1s)
+  ✓  116 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 640x360: pressed once at every place, the acting button is never under the control's box (15.3s)
+  ✓  118 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 899x700: pressed once at every place, the acting button is never under the control's box (3.8s)
+  ✓  117 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 844x390: pressed once at every place, the acting button is never under the control's box (10.6s)
+  ✓  120 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 1440x900: pressed once at every place, the acting button is never under the control's box (3.8s)
+  ✓  119 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H canvas-restore-sample › H canvas-restore-sample 1024x480: pressed once at every place, the acting button is never under the control's box (21.9s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 1024x480: pressed once at every place, the acting button is never under the control's box 
+
+    Error: the control is pressed somewhere
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      389 |           const asides = out.map((x) => x.aside as number);
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+    > 391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+          |                                                                  ^
+      392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+      393 |         });
+      394 |     });
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:391:66
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-head-1.0/zz-accept-is-H-playground--4aa89-ver-under-the-control-s-box-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 390x664: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 4)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-head-1.0/zz-accept-is-H-menu-withdr-f17d3-ver-under-the-control-s-box-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 390x664: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 1)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-head-1.0/zz-accept-is-H-menu-restor-8b2c7-ver-under-the-control-s-box-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 280x653: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 3)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 3
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-head-1.0/zz-accept-is-H-menu-restor-a78cc-ver-under-the-control-s-box-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 390x664: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 1)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-head-1.0/zz-accept-is-H-menu-restor-889b6-ver-under-the-control-s-box-composer-experimental-a2ui-1-0/error-context.md
+
+  5 failed
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H playground-withdraw › H playground-withdraw 1024x480: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-withdraw-sample › H menu-withdraw-sample 390x664: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-sample › H menu-restore-sample 390x664: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 280x653: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-is.spec.ts:360:9 › H menu-restore-project › H menu-restore-project 390x664: pressed once at every place, the acting button is never under the control's box 
+  115 passed (28.1m)

@@ -1,0 +1,175 @@
+
+Running 24 tests using 1 worker
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-11 390x844 mouse: Approve on this device… (Checks tab): what is under the control after one press; then pressed twice (14.2s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-11 640x360 mouse: Approve on this device… (Checks tab): what is under the control after one press; then pressed twice (10.5s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-11t 390x844 mouse: Approve on this device… (toolbar): what is under the control after one press; then pressed twice (5.1s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-11t 640x360 mouse: Approve on this device… (toolbar): what is under the control after one press; then pressed twice (5.1s)
+  ✘   5 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12a 390x844 mouse: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice (7.4s)
+  ✘   6 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12a 640x360 mouse: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice (8.0s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12b 390x844 mouse: Discard draft vN… (version menu): what is under the control after one press; then pressed twice (6.1s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12b 640x360 mouse: Discard draft vN… (version menu): what is under the control after one press; then pressed twice (9.8s)
+  ✘   9 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-13a 390x844 mouse: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice (13.0s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-13a 640x360 mouse: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice (7.3s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-13b 390x844 mouse: Remove…, a kept screen (Build): what is under the control after one press; then pressed twice (3.0s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-13b 640x360 mouse: Remove…, a kept screen (Build): what is under the control after one press; then pressed twice (3.9s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-11 390x844 tap: Approve on this device… (Checks tab): what is under the control after one press; then pressed twice (12.3s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-11 640x360 tap: Approve on this device… (Checks tab): what is under the control after one press; then pressed twice (9.4s)
+  ✓  15 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-11t 390x844 tap: Approve on this device… (toolbar): what is under the control after one press; then pressed twice (3.8s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-11t 640x360 tap: Approve on this device… (toolbar): what is under the control after one press; then pressed twice (4.3s)
+  ✘  17 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12a 390x844 tap: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice (7.5s)
+  ✘  18 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12a 640x360 tap: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice (7.2s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12b 390x844 tap: Discard draft vN… (version menu): what is under the control after one press; then pressed twice (5.2s)
+  ✓  20 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12b 640x360 tap: Discard draft vN… (version menu): what is under the control after one press; then pressed twice (9.2s)
+  ✘  21 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-13a 390x844 tap: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice (12.2s)
+  ✓  22 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-13a 640x360 tap: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice (7.6s)
+  ✓  23 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-13b 390x844 tap: Remove…, a kept screen (Build): what is under the control after one press; then pressed twice (3.1s)
+  ✓  24 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-13b 640x360 tap: Remove…, a kept screen (Build): what is under the control after one press; then pressed twice (4.1s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12a 390x844 mouse: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid^="project-delete-"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid^="project-delete-"]')
+
+
+      131 |   { id: "IS-RL-11", name: "Approve on this device… (Checks tab)", sizes: SMALL, opener: q("approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: async (p, s) => { await finalized(p, s); await showInspector(p); await p.getByTestId("tab-checks").click(); await expect(p.getByTestId("approve-protocol")).toBeVisible(); }, acted: async (p) => (await standing(p)) === "device" },
+      132 |   { id: "IS-RL-11t", name: "Approve on this device… (toolbar)", sizes: ["320x568", "390x844", "640x360", "1440x900"], opener: q("primary-approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: finalized, before: closeSheets, pages: true, acted: async (p) => (await standing(p)) === "device" },
+    > 133 |   { id: "IS-RL-12a", name: "Remove…, a project (its card's menu)", sizes: SMALL, opener: '[data-testid^="project-delete-"]', acting: '[data-testid^="project-delete-confirm-"]', safe: `${q("project-remove-dialog")} .sh-dialog__actions button:first-child`, ready: async (p, s) => { await vp(p, s); await start(p); await newProject(p, `inv ${s}`); await toProjects(p); }, pages: true, before: async (p, at) => { await p.evaluate((y) => window.scrollTo(0, y), at); await p.locator('[data-testid^="project-menu-"]').first().evaluate((e) => (e as HTMLElement).click()); await expect(p.locator('[data-testid^="project-delete-"]')).toBeVisible(); }, acted: async (p) => (await projects(p)) === 0 },
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+      134 |   { id: "IS-RL-12b", name: "Discard draft vN… (version menu)", sizes: SMALL, opener: q("version-discard"), acting: q("discard-confirm-button"), safe: `${q("discard-confirm")} button:last-child`, ready: async (p, s) => { await vp(p, s); await converted(p, `inv ${s}`); }, pages: true, before: async (p, at) => { await closeSheets(p); await p.evaluate((y) => window.scrollTo(0, y), at); await openVersionMenu(p); await p.getByTestId("version-discard").scrollIntoViewIfNeeded(); }, acted: async (p) => (await p.getByTestId("version-status").count()) === 0 || (await standing(p)) !== "draft" },
+      135 |   { id: "IS-RL-13a", name: "Remove step…, a journey's step (Build)", sizes: SMALL, opener: q("bw-step-remove"), acting: q("bw-step-remove-confirm"), safe: q("bw-step-remove-cancel"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-journey-flow.onboard"); if (!(await p.getByTestId("bw-step-remove").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-step-remove")).toBeVisible(); await p.evaluate(() => void ((window as unknown as { f: string }).f = JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))))); }, acted: (p) => p.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))) !== (window as unknown as { f: string }).f) },
+      136 |   { id: "IS-RL-13b", name: "Remove…, a kept screen (Build)", sizes: SMALL, opener: q("bw-remove-screen"), acting: q("bw-remove-confirm"), safe: q("bw-remove-keep"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-screen-ex.kept-notify"); if (!(await p.getByTestId("bw-remove-screen").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-remove-screen")).toBeVisible(); }, acted: async (p) => (await p.getByTestId("bw-remove-screen").count()) === 0 && (await p.getByTestId("bw-remove-question").count()) === 0 },
+        at Object.before (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:133:625)
+        at put (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:176:27)
+        at /home/user/pr200/e2e/zz-accept-inventory.spec.ts:182:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/inv/results-is-rl-11-to-13-experimental-at-main/zz-accept-inventory-invent-96a7e-ne-press-then-pressed-twice-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12a 640x360 mouse: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid^="project-delete-"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid^="project-delete-"]')
+
+
+      131 |   { id: "IS-RL-11", name: "Approve on this device… (Checks tab)", sizes: SMALL, opener: q("approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: async (p, s) => { await finalized(p, s); await showInspector(p); await p.getByTestId("tab-checks").click(); await expect(p.getByTestId("approve-protocol")).toBeVisible(); }, acted: async (p) => (await standing(p)) === "device" },
+      132 |   { id: "IS-RL-11t", name: "Approve on this device… (toolbar)", sizes: ["320x568", "390x844", "640x360", "1440x900"], opener: q("primary-approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: finalized, before: closeSheets, pages: true, acted: async (p) => (await standing(p)) === "device" },
+    > 133 |   { id: "IS-RL-12a", name: "Remove…, a project (its card's menu)", sizes: SMALL, opener: '[data-testid^="project-delete-"]', acting: '[data-testid^="project-delete-confirm-"]', safe: `${q("project-remove-dialog")} .sh-dialog__actions button:first-child`, ready: async (p, s) => { await vp(p, s); await start(p); await newProject(p, `inv ${s}`); await toProjects(p); }, pages: true, before: async (p, at) => { await p.evaluate((y) => window.scrollTo(0, y), at); await p.locator('[data-testid^="project-menu-"]').first().evaluate((e) => (e as HTMLElement).click()); await expect(p.locator('[data-testid^="project-delete-"]')).toBeVisible(); }, acted: async (p) => (await projects(p)) === 0 },
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+      134 |   { id: "IS-RL-12b", name: "Discard draft vN… (version menu)", sizes: SMALL, opener: q("version-discard"), acting: q("discard-confirm-button"), safe: `${q("discard-confirm")} button:last-child`, ready: async (p, s) => { await vp(p, s); await converted(p, `inv ${s}`); }, pages: true, before: async (p, at) => { await closeSheets(p); await p.evaluate((y) => window.scrollTo(0, y), at); await openVersionMenu(p); await p.getByTestId("version-discard").scrollIntoViewIfNeeded(); }, acted: async (p) => (await p.getByTestId("version-status").count()) === 0 || (await standing(p)) !== "draft" },
+      135 |   { id: "IS-RL-13a", name: "Remove step…, a journey's step (Build)", sizes: SMALL, opener: q("bw-step-remove"), acting: q("bw-step-remove-confirm"), safe: q("bw-step-remove-cancel"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-journey-flow.onboard"); if (!(await p.getByTestId("bw-step-remove").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-step-remove")).toBeVisible(); await p.evaluate(() => void ((window as unknown as { f: string }).f = JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))))); }, acted: (p) => p.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))) !== (window as unknown as { f: string }).f) },
+      136 |   { id: "IS-RL-13b", name: "Remove…, a kept screen (Build)", sizes: SMALL, opener: q("bw-remove-screen"), acting: q("bw-remove-confirm"), safe: q("bw-remove-keep"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-screen-ex.kept-notify"); if (!(await p.getByTestId("bw-remove-screen").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-remove-screen")).toBeVisible(); }, acted: async (p) => (await p.getByTestId("bw-remove-screen").count()) === 0 && (await p.getByTestId("bw-remove-question").count()) === 0 },
+        at Object.before (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:133:625)
+        at put (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:176:27)
+        at /home/user/pr200/e2e/zz-accept-inventory.spec.ts:182:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/inv/results-is-rl-11-to-13-experimental-at-main/zz-accept-inventory-invent-d2770-ne-press-then-pressed-twice-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-13a 390x844 mouse: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice 
+
+    TypeError: Cannot read properties of null (reading 'left')
+
+      207 |                 await put(worst.at);
+      208 |                 await frames(page, 2);
+    > 209 |                 const x = o.left + fx * (o.right - o.left);
+          |                             ^
+      210 |                 const y = (o.top + o.bottom) / 2;
+      211 |                 const press = () => (tap ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+      212 |                 await press();
+        at /home/user/pr200/e2e/zz-accept-inventory.spec.ts:209:29
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/inv/results-is-rl-11-to-13-experimental-at-main/zz-accept-inventory-invent-1aa6c-ne-press-then-pressed-twice-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12a 390x844 tap: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid^="project-delete-"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid^="project-delete-"]')
+
+
+      131 |   { id: "IS-RL-11", name: "Approve on this device… (Checks tab)", sizes: SMALL, opener: q("approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: async (p, s) => { await finalized(p, s); await showInspector(p); await p.getByTestId("tab-checks").click(); await expect(p.getByTestId("approve-protocol")).toBeVisible(); }, acted: async (p) => (await standing(p)) === "device" },
+      132 |   { id: "IS-RL-11t", name: "Approve on this device… (toolbar)", sizes: ["320x568", "390x844", "640x360", "1440x900"], opener: q("primary-approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: finalized, before: closeSheets, pages: true, acted: async (p) => (await standing(p)) === "device" },
+    > 133 |   { id: "IS-RL-12a", name: "Remove…, a project (its card's menu)", sizes: SMALL, opener: '[data-testid^="project-delete-"]', acting: '[data-testid^="project-delete-confirm-"]', safe: `${q("project-remove-dialog")} .sh-dialog__actions button:first-child`, ready: async (p, s) => { await vp(p, s); await start(p); await newProject(p, `inv ${s}`); await toProjects(p); }, pages: true, before: async (p, at) => { await p.evaluate((y) => window.scrollTo(0, y), at); await p.locator('[data-testid^="project-menu-"]').first().evaluate((e) => (e as HTMLElement).click()); await expect(p.locator('[data-testid^="project-delete-"]')).toBeVisible(); }, acted: async (p) => (await projects(p)) === 0 },
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+      134 |   { id: "IS-RL-12b", name: "Discard draft vN… (version menu)", sizes: SMALL, opener: q("version-discard"), acting: q("discard-confirm-button"), safe: `${q("discard-confirm")} button:last-child`, ready: async (p, s) => { await vp(p, s); await converted(p, `inv ${s}`); }, pages: true, before: async (p, at) => { await closeSheets(p); await p.evaluate((y) => window.scrollTo(0, y), at); await openVersionMenu(p); await p.getByTestId("version-discard").scrollIntoViewIfNeeded(); }, acted: async (p) => (await p.getByTestId("version-status").count()) === 0 || (await standing(p)) !== "draft" },
+      135 |   { id: "IS-RL-13a", name: "Remove step…, a journey's step (Build)", sizes: SMALL, opener: q("bw-step-remove"), acting: q("bw-step-remove-confirm"), safe: q("bw-step-remove-cancel"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-journey-flow.onboard"); if (!(await p.getByTestId("bw-step-remove").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-step-remove")).toBeVisible(); await p.evaluate(() => void ((window as unknown as { f: string }).f = JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))))); }, acted: (p) => p.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))) !== (window as unknown as { f: string }).f) },
+      136 |   { id: "IS-RL-13b", name: "Remove…, a kept screen (Build)", sizes: SMALL, opener: q("bw-remove-screen"), acting: q("bw-remove-confirm"), safe: q("bw-remove-keep"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-screen-ex.kept-notify"); if (!(await p.getByTestId("bw-remove-screen").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-remove-screen")).toBeVisible(); }, acted: async (p) => (await p.getByTestId("bw-remove-screen").count()) === 0 && (await p.getByTestId("bw-remove-question").count()) === 0 },
+        at Object.before (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:133:625)
+        at put (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:176:27)
+        at /home/user/pr200/e2e/zz-accept-inventory.spec.ts:182:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/inv/results-is-rl-11-to-13-experimental-at-main/zz-accept-inventory-invent-0415e-ne-press-then-pressed-twice-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12a 640x360 tap: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid^="project-delete-"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid^="project-delete-"]')
+
+
+      131 |   { id: "IS-RL-11", name: "Approve on this device… (Checks tab)", sizes: SMALL, opener: q("approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: async (p, s) => { await finalized(p, s); await showInspector(p); await p.getByTestId("tab-checks").click(); await expect(p.getByTestId("approve-protocol")).toBeVisible(); }, acted: async (p) => (await standing(p)) === "device" },
+      132 |   { id: "IS-RL-11t", name: "Approve on this device… (toolbar)", sizes: ["320x568", "390x844", "640x360", "1440x900"], opener: q("primary-approve-protocol"), acting: q("approve-confirm-button"), safe: `${q("approve-confirm")} button:last-child`, ready: finalized, before: closeSheets, pages: true, acted: async (p) => (await standing(p)) === "device" },
+    > 133 |   { id: "IS-RL-12a", name: "Remove…, a project (its card's menu)", sizes: SMALL, opener: '[data-testid^="project-delete-"]', acting: '[data-testid^="project-delete-confirm-"]', safe: `${q("project-remove-dialog")} .sh-dialog__actions button:first-child`, ready: async (p, s) => { await vp(p, s); await start(p); await newProject(p, `inv ${s}`); await toProjects(p); }, pages: true, before: async (p, at) => { await p.evaluate((y) => window.scrollTo(0, y), at); await p.locator('[data-testid^="project-menu-"]').first().evaluate((e) => (e as HTMLElement).click()); await expect(p.locator('[data-testid^="project-delete-"]')).toBeVisible(); }, acted: async (p) => (await projects(p)) === 0 },
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+      134 |   { id: "IS-RL-12b", name: "Discard draft vN… (version menu)", sizes: SMALL, opener: q("version-discard"), acting: q("discard-confirm-button"), safe: `${q("discard-confirm")} button:last-child`, ready: async (p, s) => { await vp(p, s); await converted(p, `inv ${s}`); }, pages: true, before: async (p, at) => { await closeSheets(p); await p.evaluate((y) => window.scrollTo(0, y), at); await openVersionMenu(p); await p.getByTestId("version-discard").scrollIntoViewIfNeeded(); }, acted: async (p) => (await p.getByTestId("version-status").count()) === 0 || (await standing(p)) !== "draft" },
+      135 |   { id: "IS-RL-13a", name: "Remove step…, a journey's step (Build)", sizes: SMALL, opener: q("bw-step-remove"), acting: q("bw-step-remove-confirm"), safe: q("bw-step-remove-cancel"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-journey-flow.onboard"); if (!(await p.getByTestId("bw-step-remove").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-step-remove")).toBeVisible(); await p.evaluate(() => void ((window as unknown as { f: string }).f = JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))))); }, acted: (p) => p.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => k.includes("project.flows"))) !== (window as unknown as { f: string }).f) },
+      136 |   { id: "IS-RL-13b", name: "Remove…, a kept screen (Build)", sizes: SMALL, opener: q("bw-remove-screen"), acting: q("bw-remove-confirm"), safe: q("bw-remove-keep"), ready: async (p, s) => { await build(p, s); await listed(p, "bw-screen-ex.kept-notify"); if (!(await p.getByTestId("bw-remove-screen").isVisible())) await p.getByTestId("bw-toggle-inspector").click(); await expect(p.getByTestId("bw-remove-screen")).toBeVisible(); }, acted: async (p) => (await p.getByTestId("bw-remove-screen").count()) === 0 && (await p.getByTestId("bw-remove-question").count()) === 0 },
+        at Object.before (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:133:625)
+        at put (/home/user/pr200/e2e/zz-accept-inventory.spec.ts:176:27)
+        at /home/user/pr200/e2e/zz-accept-inventory.spec.ts:182:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/inv/results-is-rl-11-to-13-experimental-at-main/zz-accept-inventory-invent-46e1c-ne-press-then-pressed-twice-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-13a 390x844 tap: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice 
+
+    TypeError: Cannot read properties of null (reading 'left')
+
+      207 |                 await put(worst.at);
+      208 |                 await frames(page, 2);
+    > 209 |                 const x = o.left + fx * (o.right - o.left);
+          |                             ^
+      210 |                 const y = (o.top + o.bottom) / 2;
+      211 |                 const press = () => (tap ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+      212 |                 await press();
+        at /home/user/pr200/e2e/zz-accept-inventory.spec.ts:209:29
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/inv/results-is-rl-11-to-13-experimental-at-main/zz-accept-inventory-invent-9f44e-ne-press-then-pressed-twice-composer-experimental/error-context.md
+
+  6 failed
+    [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12a 390x844 mouse: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+    [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-12a 640x360 mouse: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+    [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, mouse › IS-RL-13a 390x844 mouse: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice 
+    [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12a 390x844 tap: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+    [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-12a 640x360 tap: Remove…, a project (its card's menu): what is under the control after one press; then pressed twice 
+    [composer-experimental] › e2e/zz-accept-inventory.spec.ts:172:9 › inventory, emulated touch › IS-RL-13a 390x844 tap: Remove step…, a journey's step (Build): what is under the control after one press; then pressed twice 
+  18 passed (3.1m)

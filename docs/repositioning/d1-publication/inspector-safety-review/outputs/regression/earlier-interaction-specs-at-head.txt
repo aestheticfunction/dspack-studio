@@ -1,0 +1,14 @@
+project, spec: passed / failed / flaky / skipped
+  composer-experimental            composer-a6-3b-recovery.spec.ts                 9 /   0 /   0 /   0
+  composer-experimental            composer-interaction-readiness.spec.ts         53 /   0 /   0 /   0
+  composer-experimental            composer-interaction.spec.ts                    8 /   0 /   0 /   0
+  composer-experimental            composer-playground.spec.ts                    16 /   0 /   0 /   0
+  composer-experimental            composer-recovery-ux.spec.ts                   14 /   0 /   0 /   0
+  composer-experimental            composer-states.spec.ts                         6 /   0 /   0 /   0
+  composer-experimental            composer-withdrawal.spec.ts                     7 /   0 /   0 /   0
+  composer-experimental-a2ui-1.0   composer-interaction-readiness.spec.ts         53 /   0 /   0 /   0
+  composer-experimental-a2ui-1.0   composer-interaction.spec.ts                    8 /   0 /   0 /   0
+  composer-experimental-a2ui-1.0   composer-playground.spec.ts                    16 /   0 /   0 /   0
+  composer-experimental-a2ui-1.0   composer-recovery-ux.spec.ts                   14 /   0 /   0 /   0
+  composer-experimental-a2ui-1.0   composer-withdrawal.spec.ts                     7 /   0 /   0 /   0
+total: passed 211, failed 0, flaky 0, skipped 0

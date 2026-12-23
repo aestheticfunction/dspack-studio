@@ -1,0 +1,47 @@
+== composer-experimental: 145 tests: {'passed': 145}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:  11 passed,   0 failed
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   3 passed,   0 failed
+  P1    6 tests:   6 passed,   0 failed
+  P2    5 tests:   5 passed,   0 failed
+  P3    4 tests:   4 passed,   0 failed
+  S1    8 tests:   8 passed,   0 failed
+  S2   12 tests:  12 passed,   0 failed
+  S3    6 tests:   6 passed,   0 failed
+  T1    8 tests:   8 passed,   0 failed
+  T2    4 tests:   4 passed,   0 failed
+  T3    4 tests:   4 passed,   0 failed
+  T4    5 tests:   5 passed,   0 failed
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   3 passed,   0 failed
+  W1   11 tests:  11 passed,   0 failed
+  W2   12 tests:  12 passed,   0 failed
+  W3    5 tests:   5 passed,   0 failed
+  X1   10 tests:  10 passed,   0 failed
+  X2    8 tests:   8 passed,   0 failed
+  X3    4 tests:   4 passed,   0 failed
+== composer-experimental-a2ui-1.0: 145 tests: {'passed': 145}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:  11 passed,   0 failed
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   3 passed,   0 failed
+  P1    6 tests:   6 passed,   0 failed
+  P2    5 tests:   5 passed,   0 failed
+  P3    4 tests:   4 passed,   0 failed
+  S1    8 tests:   8 passed,   0 failed
+  S2   12 tests:  12 passed,   0 failed
+  S3    6 tests:   6 passed,   0 failed
+  T1    8 tests:   8 passed,   0 failed
+  T2    4 tests:   4 passed,   0 failed
+  T3    4 tests:   4 passed,   0 failed
+  T4    5 tests:   5 passed,   0 failed
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   3 passed,   0 failed
+  W1   11 tests:  11 passed,   0 failed
+  W2   12 tests:  12 passed,   0 failed
+  W3    5 tests:   5 passed,   0 failed
+  X1   10 tests:  10 passed,   0 failed
+  X2    8 tests:   8 passed,   0 failed
+  X3    4 tests:   4 passed,   0 failed
+

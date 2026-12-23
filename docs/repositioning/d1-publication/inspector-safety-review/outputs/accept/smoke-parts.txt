@@ -1,0 +1,264 @@
+
+Running 23 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:488:11 › D: pressed again for real › D playground-withdraw 360x640: the control pressed twice and many times at one place does not act (30.7s)
+  ✓   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:488:11 › D: pressed again for real › D state-remove-alone 360x640: the control pressed twice and many times at one place does not act (53.6s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:488:11 › D: pressed again for real › D menu-withdraw-sample 360x640: the control pressed twice and many times at one place does not act (27.8s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:488:11 › DT: pressed again for real › DT playground-withdraw 360x640: the control tapped twice and many times at one place does not act (28.3s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:488:11 › DT: pressed again for real › DT state-remove-alone 360x640: the control tapped twice and many times at one place does not act (50.8s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:488:11 › DT: pressed again for real › DT menu-withdraw-sample 360x640: the control tapped twice and many times at one place does not act (25.9s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:500:9 › SC: a scroll, or a change of the window, between the presses (IS-RL-6) › SC menu-withdraw-sample 360x640: what a scroll of the sheet or a change of height brings under the pressed box (10.5s)
+  ✘   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (23.1s)
+  ✘   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (22.0s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K playground-withdraw 360x640 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.4s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K playground-withdraw 360x640 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (9.9s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 360x640 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.1s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 360x640 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.3s)
+  ✘  15 [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › A: aimed at › A playground-withdraw 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did (22.1s)
+  ✘  14 [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › A: aimed at › A state-remove-alone 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did (26.1s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › A: aimed at › A menu-withdraw-sample 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did (9.1s)
+  ✘  17 [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › AT: aimed at › AT state-remove-alone 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did (25.0s)
+  ✘  18 [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › AT: aimed at › AT playground-withdraw 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did (19.9s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › AT: aimed at › AT menu-withdraw-sample 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did (7.2s)
+  ✘  21 [composer-experimental] › e2e/zz-accept-is.spec.ts:736:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T sample 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (58.6s)
+  ✘  20 [composer-experimental] › e2e/zz-accept-is.spec.ts:736:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T draft 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (1.1m)
+  ✘  22 [composer-experimental] › e2e/zz-accept-is.spec.ts:778:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › mouse › TP 360x640 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab (20.7s)
+  ✘  23 [composer-experimental] › e2e/zz-accept-is.spec.ts:778:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › touch › TP 360x640 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab (20.5s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="state-remove-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="state-remove-confirm"]')
+
+
+      626 |                 await page.keyboard.press(key);
+      627 |               } else await showInspector(page);
+    > 628 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      629 |               await frames(page, 10);
+      630 |             }
+      631 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:628:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-K-the-keyboar-2ae3d--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="state-remove-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="state-remove-confirm"]')
+
+
+      626 |                 await page.keyboard.press(key);
+      627 |               } else await showInspector(page);
+    > 628 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      629 |               await frames(page, 10);
+      630 |             }
+      631 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:628:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-K-the-keyboar-3b060--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › A: aimed at › A state-remove-alone 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did 
+
+    TimeoutError: locator.waitFor: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="state-remove-confirm"]')
+
+
+      694 |             else await page.mouse.click((o.left + o.right) / 2, (o.top + o.bottom) / 2);
+      695 |             // No wait but for the button to exist: where it is in this very frame.
+    > 696 |             await page.locator(r.acting).waitFor({ state: "attached" });
+          |                                          ^
+      697 |             const a = (await boxOf(page, r.acting))!;
+      698 |             const placed = r.elsewhere ? await how(page, r) : null;
+      699 |             if (tap) await page.touchscreen.tap((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:696:42
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-A-aimed-at-A--bc4f7-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › A: aimed at › A playground-withdraw 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did 
+
+    TimeoutError: locator.waitFor: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="pg-withdraw-confirm-button"]')
+
+
+      694 |             else await page.mouse.click((o.left + o.right) / 2, (o.top + o.bottom) / 2);
+      695 |             // No wait but for the button to exist: where it is in this very frame.
+    > 696 |             await page.locator(r.acting).waitFor({ state: "attached" });
+          |                                          ^
+      697 |             const a = (await boxOf(page, r.acting))!;
+      698 |             const placed = r.elsewhere ? await how(page, r) : null;
+      699 |             if (tap) await page.touchscreen.tap((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:696:42
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-A-aimed-at-A--2d6f5-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › AT: aimed at › AT state-remove-alone 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    TimeoutError: locator.waitFor: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="state-remove-confirm"]')
+
+
+      694 |             else await page.mouse.click((o.left + o.right) / 2, (o.top + o.bottom) / 2);
+      695 |             // No wait but for the button to exist: where it is in this very frame.
+    > 696 |             await page.locator(r.acting).waitFor({ state: "attached" });
+          |                                          ^
+      697 |             const a = (await boxOf(page, r.acting))!;
+      698 |             const placed = r.elsewhere ? await how(page, r) : null;
+      699 |             if (tap) await page.touchscreen.tap((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:696:42
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-AT-aimed-at-A-d3275-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › AT: aimed at › AT playground-withdraw 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    TimeoutError: locator.waitFor: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="pg-withdraw-confirm-button"]')
+
+
+      694 |             else await page.mouse.click((o.left + o.right) / 2, (o.top + o.bottom) / 2);
+      695 |             // No wait but for the button to exist: where it is in this very frame.
+    > 696 |             await page.locator(r.acting).waitFor({ state: "attached" });
+          |                                          ^
+      697 |             const a = (await boxOf(page, r.acting))!;
+      698 |             const placed = r.elsewhere ? await how(page, r) : null;
+      699 |             if (tap) await page.touchscreen.tap((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:696:42
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-AT-aimed-at-A-ab5f1-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/zz-accept-is.spec.ts:736:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T draft 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs 
+
+    Error: stops under the tabs: tab-design Tab tt-undo: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab tt-redo: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab tt-undo: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab tt-redo: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 216
+
+      767 |           const bar = Object.values(tally).flatMap((c) => Object.entries(c).filter(([k]) => k.includes("under the bar")).map(([, n]) => n)).reduce((a, b) => a + b, 0);
+      768 |           note({ p: "T", where, size, v: versionOf(info), tabs, under, underBar: bar, tally, worst: worst.slice(0, 12) });
+    > 769 |           expect(under, `stops under the tabs: ${worst.slice(0, 6).join("; ")}`).toBe(0);
+          |                                                                                  ^
+      770 |         });
+      771 |   });
+      772 | if (on("TP"))
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:769:82
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-T-a-walk-thro-a7ce2-op-is-under-the-sticky-tabs-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/zz-accept-is.spec.ts:736:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T sample 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs 
+
+    Error: stops under the tabs: tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2; tab-design Tab button:Close: wholly under the tabs [130.2..174.2] tabs end 253.2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 122
+
+      767 |           const bar = Object.values(tally).flatMap((c) => Object.entries(c).filter(([k]) => k.includes("under the bar")).map(([, n]) => n)).reduce((a, b) => a + b, 0);
+      768 |           note({ p: "T", where, size, v: versionOf(info), tabs, under, underBar: bar, tally, worst: worst.slice(0, 12) });
+    > 769 |           expect(under, `stops under the tabs: ${worst.slice(0, 6).join("; ")}`).toBe(0);
+          |                                                                                  ^
+      770 |         });
+      771 |   });
+      772 | if (on("TP"))
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:769:82
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-T-a-walk-thro-29ea2-op-is-under-the-sticky-tabs-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/zz-accept-is.spec.ts:778:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › mouse › TP 360x640 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+
+    Error: the panel moved for a pointer's press
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "back": "clear",
+    +     "covered": 5.7,
+    +     "focused": true,
+    +     "id": "state-guard-when",
+    +     "movedBy": 50,
+    +   },
+    + ]
+
+      822 |             note({ p: "TP", size, v: versionOf(info), how: tap ? "tap" : "mouse", seen });
+      823 |             expect(seen.length, "some control was pressed partly under the tabs").toBeGreaterThan(0);
+    > 824 |             expect(seen.filter((s) => s.movedBy !== 0), "the panel moved for a pointer's press").toEqual([]);
+          |                                                                                                  ^
+      825 |             expect(seen.filter((s) => typeof s.back === "string" && (s.back as string).includes("under")), "reached again by keyboard, it is clear of the tabs").toEqual([]);
+      826 |           });
+      827 |         });
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:824:98
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-TP-a-pointer--d2c1c-ssed-then-Shift-Tab-and-Tab-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/zz-accept-is.spec.ts:778:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › touch › TP 360x640 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+
+    Error: the panel moved for a pointer's press
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "back": "clear",
+    +     "covered": 5.7,
+    +     "focused": true,
+    +     "id": "state-guard-when",
+    +     "movedBy": 50,
+    +   },
+    + ]
+
+      822 |             note({ p: "TP", size, v: versionOf(info), how: tap ? "tap" : "mouse", seen });
+      823 |             expect(seen.length, "some control was pressed partly under the tabs").toBeGreaterThan(0);
+    > 824 |             expect(seen.filter((s) => s.movedBy !== 0), "the panel moved for a pointer's press").toEqual([]);
+          |                                                                                                  ^
+      825 |             expect(seen.filter((s) => typeof s.back === "string" && (s.back as string).includes("under")), "reached again by keyboard, it is clear of the tabs").toEqual([]);
+      826 |           });
+      827 |         });
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:824:98
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept2/results-smoke-parts/zz-accept-is-TP-a-pointer--6f380-ssed-then-Shift-Tab-and-Tab-composer-experimental/error-context.md
+
+  10 failed
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › A: aimed at › A state-remove-alone 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › A: aimed at › A playground-withdraw 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › AT: aimed at › AT state-remove-alone 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:684:11 › AT: aimed at › AT playground-withdraw 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:736:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T draft 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:736:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T sample 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:778:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › mouse › TP 360x640 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:778:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › touch › TP 360x640 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+  13 passed (5.2m)

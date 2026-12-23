@@ -1,0 +1,32 @@
+contracts build clean
+== main at a7094c0eb4ffc991405323888fcb8ed7720509d0; 03:28:22 UTC; lockfile against head: same
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 23.0s
+check-default-artifact: 30 files clean of 138 markers
+-- main default: 30 files
+ ✓ Compiled successfully in 25.0s
+-- main experimental: 58 files
+ ✓ Compiled successfully in 26.0s
+-- main local: 58 files
+== 5d15c3f at 5d15c3fcce41951bae7d9da4c8a8938e46bdb097; 03:31:17 UTC; lockfile against head: same
+ ✓ Compiled successfully in 26.0s
+-- 5d15c3f experimental: 58 files
+== 6a3ac10 at 6a3ac1084ffd6c21f86a2995732aeb3a5a6f0898; 03:32:18 UTC; lockfile against head: same
+ ✓ Compiled successfully in 25.0s
+-- 6a3ac10 experimental: 58 files
+== head at 8124f74414e6f1785f62c032a2ad893577c98c55; 03:33:19 UTC; lockfile against head: same
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 25.0s
+check-default-artifact: 30 files clean of 138 markers
+-- head default: 30 files
+ ✓ Compiled successfully in 26.0s
+-- head experimental: 58 files
+ ✓ Compiled successfully in 27.0s
+-- head local: 58 files
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+-- check-default-artifact (again, alone)
+check-default-artifact: 30 files clean of 138 markers
+at 8124f74414e6f1785f62c032a2ad893577c98c55; tracked files changed: 0; done 03:36:26 UTC

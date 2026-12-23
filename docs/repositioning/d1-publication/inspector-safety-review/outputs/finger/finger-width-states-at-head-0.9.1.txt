@@ -1,0 +1,9 @@
+
+Running 4 tests using 3 workers
+
+  ✓  1 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 360x640: tapped again at the point nearest the acting button, with a wider contact (57.2s)
+  ✓  2 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 844x390: tapped again at the point nearest the acting button, with a wider contact (57.0s)
+  ✓  3 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-dependents 320x568: tapped again at the point nearest the acting button, with a wider contact (57.0s)
+  ✓  4 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F state-remove-alone 320x568: tapped again at the point nearest the acting button, with a wider contact (48.4s)
+
+  4 passed (1.8m)

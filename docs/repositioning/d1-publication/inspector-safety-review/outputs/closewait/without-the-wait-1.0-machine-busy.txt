@@ -1,0 +1,5 @@
+  24 passed (7.4m)
+
+failures by the step that failed (count, step):
+
+failed tests (count, title):

@@ -1,0 +1,83 @@
+
+Running 12 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (20.1s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-alone 360x640 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (20.6s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K playground-withdraw 360x640 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.5s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K playground-withdraw 360x640 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (13.4s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A playground-withdraw 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did (10.4s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A state-remove-alone 360x640: the acting button pressed as soon as it is shown acts, once, and records what it did (19.8s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT playground-withdraw 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did (10.4s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT state-remove-alone 360x640: the acting button tapped as soon as it is shown acts, once, and records what it did (18.1s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:755:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T sample 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (1.1m)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:755:9 › T: a walk through the inspector by keyboard (IR-RL-5) › T draft 360x640: 80 Tabs then 110 Shift+Tabs, twice over: no stop is under the sticky tabs (1.2m)
+  ✘  11 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:797:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › mouse › TP 360x640 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab (21.7s)
+  ✘  12 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:797:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › touch › TP 360x640 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab (20.9s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:797:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › mouse › TP 360x640 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+
+    Error: the panel moved for a pointer's press
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "back": "clear",
+    +     "covered": 5.7,
+    +     "focused": true,
+    +     "id": "state-guard-when",
+    +     "movedBy": 50,
+    +   },
+    + ]
+
+      841 |             note({ p: "TP", size, v: versionOf(info), how: tap ? "tap" : "mouse", seen });
+      842 |             expect(seen.length, "some control was pressed partly under the tabs").toBeGreaterThan(0);
+    > 843 |             expect(seen.filter((s) => s.movedBy !== 0), "the panel moved for a pointer's press").toEqual([]);
+          |                                                                                                  ^
+      844 |             expect(seen.filter((s) => typeof s.back === "string" && (s.back as string).includes("under")), "reached again by keyboard, it is clear of the tabs").toEqual([]);
+      845 |           });
+      846 |         });
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:843:98
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-smoke-parts-2/zz-accept-is-b-TP-a-pointe-00bb7-ssed-then-Shift-Tab-and-Tab-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:797:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › touch › TP 360x640 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+
+    Error: the panel moved for a pointer's press
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "back": "clear",
+    +     "covered": 5.7,
+    +     "focused": true,
+    +     "id": "state-guard-when",
+    +     "movedBy": 50,
+    +   },
+    + ]
+
+      841 |             note({ p: "TP", size, v: versionOf(info), how: tap ? "tap" : "mouse", seen });
+      842 |             expect(seen.length, "some control was pressed partly under the tabs").toBeGreaterThan(0);
+    > 843 |             expect(seen.filter((s) => s.movedBy !== 0), "the panel moved for a pointer's press").toEqual([]);
+          |                                                                                                  ^
+      844 |             expect(seen.filter((s) => typeof s.back === "string" && (s.back as string).includes("under")), "reached again by keyboard, it is clear of the tabs").toEqual([]);
+      845 |           });
+      846 |         });
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:843:98
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-smoke-parts-2/zz-accept-is-b-TP-a-pointe-fd3a2-ssed-then-Shift-Tab-and-Tab-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:797:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › mouse › TP 360x640 mouse: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:797:11 › TP: a pointer's press moves nothing; the next key does (IR-RL-5, IS-D6) › touch › TP 360x640 tap: controls partly under the tabs, pressed; then Shift+Tab and Tab 
+  10 passed (2.8m)

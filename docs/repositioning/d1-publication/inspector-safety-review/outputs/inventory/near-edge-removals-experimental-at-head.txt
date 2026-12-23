@@ -1,0 +1,19 @@
+
+Running 14 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › data-field 360x640 mouse: Remove, a data field (inspector): what is under the control after one press; then pressed twice (16.5s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › data-field 320x568 mouse: Remove, a data field (inspector): what is under the control after one press; then pressed twice (17.7s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › data-field 390x844 mouse: Remove, a data field (inspector): what is under the control after one press; then pressed twice (20.7s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › data-field 1440x900 mouse: Remove, a data field (inspector): what is under the control after one press; then pressed twice (22.2s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › structure 390x844 mouse: Remove, an element (Structure's toolbar): what is under the control after one press; then pressed twice (11.7s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › structure 640x360 mouse: Remove, an element (Structure's toolbar): what is under the control after one press; then pressed twice (17.9s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › structure 844x390 mouse: Remove, an element (Structure's toolbar): what is under the control after one press; then pressed twice (13.5s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › data-field 320x568 tap: Remove, a data field (inspector): what is under the control after one press; then pressed twice (19.3s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › data-field 360x640 tap: Remove, a data field (inspector): what is under the control after one press; then pressed twice (18.8s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › data-field 390x844 tap: Remove, a data field (inspector): what is under the control after one press; then pressed twice (18.5s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › data-field 1440x900 tap: Remove, a data field (inspector): what is under the control after one press; then pressed twice (21.1s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › structure 390x844 tap: Remove, an element (Structure's toolbar): what is under the control after one press; then pressed twice (11.3s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › structure 640x360 tap: Remove, an element (Structure's toolbar): what is under the control after one press; then pressed twice (18.6s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › structure 844x390 tap: Remove, an element (Structure's toolbar): what is under the control after one press; then pressed twice (15.2s)
+
+  14 passed (2.1m)

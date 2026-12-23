@@ -1,0 +1,7 @@
+
+Running 2 tests using 2 workers
+
+  ✓  1 [composer-experimental] › e2e/zz-accept-closefocus.spec.ts:177:3 › CF 640x360: closing the sheet gives focus back to its toggle from a timer; a focus made before that is taken back (20.0s)
+  ✓  2 [composer-experimental] › e2e/zz-accept-closefocus.spec.ts:177:3 › CF 360x640: closing the sheet gives focus back to its toggle from a timer; a focus made before that is taken back (20.5s)
+
+  2 passed (23.5s)

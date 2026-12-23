@@ -1,0 +1,26 @@
+a: main-local (build id e7RmdgXzosfk_cgwBHLEA, 58 files)
+b: head-local (build id uE_RgbZETDuhipYVTaEiT, 58 files)
+same name: 52; identical after the build id: 50; differing: 2; only in a: 6; only in b: 6
+  differs: 404.html: 10031 -> 10031 bytes; markers a {} b {}
+  differs: index.html: 7857 -> 7857 bytes; markers a {} b {}
+  only in a: _next/static/chunks/14.30044102cd70ff72.js: 1517 bytes; markers {}
+  only in a: _next/static/chunks/176.9bc4a367d1668f78.js: 710497 bytes; markers {}
+  only in a: _next/static/chunks/373.703c9ee4e8de41dc.js: 62479 bytes; markers {}
+  only in a: _next/static/chunks/822.b61335b69e444390.js: 270280 bytes; markers {}
+  only in a: _next/static/chunks/953.f88786bff4f63336.js: 639313 bytes; markers {'cl-withdraw': 2}
+  only in a: _next/static/chunks/webpack-650894340bda434b.js: 5481 bytes; markers {}
+  only in b: _next/static/chunks/14.b90481f43a68da03.js: 1517 bytes; markers {}
+  only in b: _next/static/chunks/176.4a20576bedf583b2.js: 710497 bytes; markers {}
+  only in b: _next/static/chunks/373.79999406c2a9a442.js: 62479 bytes; markers {}
+  only in b: _next/static/chunks/822.8607ac9a6738b0a4.js: 270280 bytes; markers {}
+  only in b: _next/static/chunks/971.9594d5df7b5a6664.js: 643660 bytes; markers {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 1}
+  only in b: _next/static/chunks/webpack-55815bde9e41d4cf.js: 5481 bytes; markers {}
+  renamed by content: _next/static/chunks/14.30044102cd70ff72.js -> _next/static/chunks/14.b90481f43a68da03.js: 1517 -> 1517 bytes; first difference at byte 172; differing span 5 -> 5 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/176.9bc4a367d1668f78.js -> _next/static/chunks/176.4a20576bedf583b2.js: 710497 -> 710497 bytes; first difference at byte 581718; differing span 229 -> 229 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/373.703c9ee4e8de41dc.js -> _next/static/chunks/373.79999406c2a9a442.js: 62479 -> 62479 bytes; first difference at byte 20268; differing span 8 -> 8 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/822.b61335b69e444390.js -> _next/static/chunks/822.8607ac9a6738b0a4.js: 270280 -> 270280 bytes; first difference at byte 44694; differing span 8 -> 8 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/webpack-650894340bda434b.js -> _next/static/chunks/webpack-55815bde9e41d4cf.js: 5481 -> 5481 bytes; first difference at byte 113; differing span 5197 -> 5197 bytes; markers a {} b {}
+markers in all of a: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'cl-withdraw': 2, 'pg-halves': 0, 'data-swapped': 0, 'IS-RL': 0, 'confirm-place': 0}
+markers in all of b: {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 1}
+per-build keys replaced in both: 6
+DIFFERENT

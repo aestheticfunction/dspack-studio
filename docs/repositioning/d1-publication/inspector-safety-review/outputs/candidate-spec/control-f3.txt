@@ -1,0 +1,8 @@
+== composer-experimental: 26 tests: {'failed': 7, 'passed': 19}
+  S1    8 tests:   5 passed,   3 failed
+          3 x line 157: Error: others depend on it: the removing button is at least N px to the side of where Remove… was pressed | Expected: >= N | Received:    -N
+  S2   12 tests:   8 passed,   4 failed
+          2 x line 189: Error: pressed twice (tap): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+          2 x line 189: Error: pressed twice (mouse): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+  S3    6 tests:   6 passed,   0 failed
+

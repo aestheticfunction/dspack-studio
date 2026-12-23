@@ -1,0 +1,12 @@
+03:54:25 UTC: is-rl-10-default-artifact-at-head [ACCEPT_INV=default REVIEW_OUT_DIR=out REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=1] zz-accept-inventory.spec.ts sha256 5429a5ad83a90a8a
+   03:56:16 UTC: is-rl-10-default-artifact-at-head exit 0;  14 passed (1.8m);
+03:56:16 UTC: is-rl-10-default-artifact-at-main [ACCEPT_INV=default REVIEW_OUT_DIR=out-base-default REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=1 ACCEPT_SIZES=390x844,1440x900] zz-accept-inventory.spec.ts sha256 5429a5ad83a90a8a
+   03:56:55 UTC: is-rl-10-default-artifact-at-main exit 0;  4 passed (37.7s);
+03:56:55 UTC: is-rl-11-to-13-experimental-at-head [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=1] zz-accept-inventory.spec.ts sha256 5429a5ad83a90a8a
+   04:07:49 UTC: is-rl-11-to-13-experimental-at-head exit 1;  21 failed; 57 passed (10.9m);
+04:07:49 UTC: is-rl-11-to-13-experimental-at-main [REVIEW_OUT_DIR=out-base REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=1 ACCEPT_SIZES=390x844,640x360] zz-accept-inventory.spec.ts sha256 5429a5ad83a90a8a
+   04:10:57 UTC: is-rl-11-to-13-experimental-at-main exit 1;  6 failed; 18 passed (3.1m);
+04:17:01 UTC: is-rl-12a-13-experimental-at-head-probe-corrected [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=1] zz-accept-inventory.spec.ts sha256 ede9abc040d97c2b
+   04:24:36 UTC: is-rl-12a-13-experimental-at-head-probe-corrected exit 0;  42 passed (7.6m);
+04:59:52 UTC: near-edge-removals-experimental-at-head [ACCEPT_INV=near REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=2] zz-accept-inventory.spec.ts sha256 a75beb2fdcefb404
+   05:02:00 UTC: near-edge-removals-experimental-at-head exit 0;  14 passed (2.1m);

@@ -1,0 +1,16 @@
+worktree at 8124f74414e6f1785f62c032a2ad893577c98c55
+03:57:34 UTC  c-f2  [candidate's f2]  F-5: Remove… at the end of its row: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+03:58:54 UTC  c-f3  [candidate's f3]  F-5: the last column's least width: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:00:17 UTC  c-w3  [candidate's w3]  IS-RL-1/7: the last column's least width: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:01:37 UTC  c-x1  [candidate's x1]  IS-RL-7: Restore approval… at the end of its row: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:03:03 UTC  c-p1  [candidate's p1]  IS-RL-8: the Playground confirmation's halves: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:04:47 UTC  c-noswap  [candidate's m3]  IS-RL-6: the two buttons changing ends: build exit 0; 1 file changed, 2 deletions(-); 58 files
+04:06:32 UTC  c-settle0  [candidate's m5]  IS-RL-6: placed again while the page settles: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:08:19 UTC  c-gap0  [reviewer's]  IS-RL-6: the 8 px kept between the pressed box and the acting button: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:09:41 UTC  c-nopad  [candidate's m4]  IS-RL-6: space added over or under the row: build exit 0; 1 file changed, 4 deletions(-); 58 files
+04:10:58 UTC  c-kbd  [reviewer's]  IS-RL-6: nothing is placed for a keyboard's click: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:12:16 UTC  c-r3  [candidate's r3]  IR-RL-5: the keyboard-only rule: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:13:43 UTC  c-r1  [candidate's r1]  IR-RL-5: the step: build exit 0; 1 file changed, 1 deletion(-); 58 files
+04:15:04 UTC  c-tabgap0  [reviewer's]  IR-RL-5: the 8 px below the tabs (the focus indicator's room): build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+04:16:16 UTC  c-lifted  [reviewer's]  IR-RL-5: IS-D7, a tall control the browser scrolled back to: build exit 0; 1 file changed, 1 insertion(+), 1 deletion(-); 58 files
+tracked files left changed: 0

@@ -1,0 +1,7 @@
+== composer-experimental: 27 tests: {'passed': 23, 'failed': 4}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:   7 passed,   4 failed
+          4 x line 1126: Error: and to the side of it | Expected: >= N | Received:    -N
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   3 passed,   0 failed
+

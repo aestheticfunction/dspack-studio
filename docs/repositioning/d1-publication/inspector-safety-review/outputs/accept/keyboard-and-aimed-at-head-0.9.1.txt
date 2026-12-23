@@ -1,0 +1,685 @@
+
+Running 96 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-dependents 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.8s)
+  ✓   1 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-dependents 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.4s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-dependents 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (10.1s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-dependents 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.3s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-alone 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.8s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-alone 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (9.6s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-alone 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.2s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K state-remove-alone 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (11.3s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.7s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.4s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.5s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.7s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.6s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.1s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (11.7s)
+  ✓  15 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (12.5s)
+  ✓  17 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.2s)
+  ✓  18 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.0s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.9s)
+  ✓  20 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.1s)
+  ✓  21 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.8s)
+  ✓  22 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (12.2s)
+  ✓  23 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (12.8s)
+  ✓  24 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (14.4s)
+  ✓  25 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K playground-withdraw 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.4s)
+  ✓  26 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K playground-withdraw 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.1s)
+  ✓  27 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K playground-withdraw 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.5s)
+  ✓  28 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K playground-withdraw 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.8s)
+  ✘  29 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.4s)
+  ✘  30 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.9s)
+  ✘  31 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (14.6s)
+  ✘  32 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (14.8s)
+  ✘  33 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (13.1s)
+  ✘  34 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (12.6s)
+  ✘  35 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (15.0s)
+  ✘  36 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (15.2s)
+  ✘  37 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.0s)
+  ✘  38 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (10.5s)
+  ✘  39 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (9.6s)
+  ✘  40 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (9.5s)
+  ✘  41 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (13.1s)
+  ✘  42 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (12.9s)
+  ✘  43 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (15.8s)
+  ✘  44 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (14.1s)
+  ✘  45 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (8.8s)
+  ✘  46 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.7s)
+  ✘  47 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (11.1s)
+  ✘  48 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (11.2s)
+  ✓  49 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A state-remove-dependents 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (16.6s)
+  ✓  50 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A state-remove-dependents 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (15.7s)
+  ✓  51 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A state-remove-alone 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (12.2s)
+  ✓  52 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A state-remove-alone 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (11.1s)
+  ✓  53 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A withdraw-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (6.8s)
+  ✓  54 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A withdraw-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (6.9s)
+  ✓  55 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (12.1s)
+  ✓  56 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (11.9s)
+  ✓  57 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (7.4s)
+  ✓  58 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (7.9s)
+  ✓  59 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (12.2s)
+  ✓  60 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (11.6s)
+  ✓  61 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A playground-withdraw 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (7.6s)
+  ✓  62 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A playground-withdraw 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (8.1s)
+  ✓  63 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-withdraw-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (5.9s)
+  ✓  64 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-withdraw-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (6.4s)
+  ✓  65 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (9.5s)
+  ✓  66 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (10.6s)
+  ✓  67 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (6.8s)
+  ✓  68 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (8.2s)
+  ✓  69 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (13.7s)
+  ✓  70 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A menu-restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (13.1s)
+  ✓  71 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A canvas-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (6.3s)
+  ✓  72 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › A: aimed at › A canvas-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (5.0s)
+  ✓  73 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT state-remove-dependents 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (11.5s)
+  ✓  74 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT state-remove-dependents 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (10.9s)
+  ✓  75 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT state-remove-alone 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (11.8s)
+  ✓  76 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT state-remove-alone 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (11.9s)
+  ✓  77 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (4.6s)
+  ✓  78 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.4s)
+  ✓  79 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (8.0s)
+  ✓  80 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (7.4s)
+  ✓  81 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (5.1s)
+  ✓  82 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.2s)
+  ✓  83 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (8.3s)
+  ✓  84 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (8.2s)
+  ✓  85 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT playground-withdraw 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (6.3s)
+  ✓  86 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT playground-withdraw 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (5.6s)
+  ✓  87 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (4.6s)
+  ✓  88 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.6s)
+  ✓  89 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (7.3s)
+  ✓  91 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (4.5s)
+  ✓  92 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.2s)
+  ✓  93 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (6.8s)
+  ✓  94 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (9.0s)
+  ✓  95 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT canvas-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (4.5s)
+  ✘  90 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (36.2s)
+  ✓  96 [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT canvas-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.0s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-2cabf--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-008be--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-27a16--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-c9b95--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-f7fd3--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-912ac--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-b7b9e--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="withdraw-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="withdraw-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="withdraw-confirm-button">Withdraw approval of v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-0a01d--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-934d7--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-c8116--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-9ea00--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-52fb3--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-66630--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-b561f--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-58125--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v1</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-9ea0d--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-072d7--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-1667f--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        13 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-9db5d--the-acting-button-by-Enter-composer-experimental/error-context.md
+
+  20) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--primary" data-testid="restore-confirm-button">Run checks and restore v4</button>
+           - unexpected value "hidden"
+
+
+      628 |                 await page.keyboard.press(key);
+      629 |               }
+    > 630 |               await expect(page.locator(r.acting)).toBeVisible();
+          |                                                    ^
+      631 |               await frames(page, 10);
+      632 |             }
+      633 |             // The safe button by key: closes, records nothing.
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:630:52
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-K-the-keybo-8c7be--the-acting-button-by-Space-composer-experimental/error-context.md
+
+  21) [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      708 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      709 |             const took = Date.now() - t0;
+    > 710 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      711 |             // Settled: a restoration runs its checks first.
+      712 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      713 |             await page.waitForTimeout(300);
+        at /home/user/pr200/e2e/zz-accept-is-b.spec.ts:710:73
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept3/results-keyboard-and-aimed-at-head-0.9.1/zz-accept-is-b-AT-aimed-at-3b169-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  21 failed
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K menu-restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:586:11 › K: the keyboard › K canvas-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space 
+    [composer-experimental] › e2e/zz-accept-is-b.spec.ts:686:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+  75 passed (8.2m)
