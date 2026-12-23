@@ -855,3 +855,21 @@ scroll between the two presses where no column is free, is recorded. The invento
 there before (**IS-RL-10 to IS-RL-14**); IS-RL-9 is a toolbar 6 px too wide at 320 px, and IS-RL-15 a rare loss in the test tooling. None is changed.
 They ask for the owner's decision, **IS-RL-10 first**: on the default build's Projects page, which production serves, a second press removes a project for good.
 Pull request 200 is a draft at independent acceptance. Nothing was merged, deployed or activated.
+
+## 30. Inspector Interaction Safety: the independent review accepted; IS-TR-1 and IS-TR-2 authorized
+
+The product owner accepted the targeted independent review of pull request 200 at `8124f74`, published at `5b393a0`: **TARGETED REVISIONS REQUIRED**. It is
+preserved unedited in [../inspector-safety-review/](../inspector-safety-review/), the same git tree, its 207 checksums verified. Sections 27 to 29 stand as written.
+
+| | |
+|---|---|
+| Baseline | Pull request 200 at `8124f74414e6f1785f62c032a2ad893577c98c55` |
+| **IS-TR-1** | **F-6 corrected for IS-RL-8 and IS-RL-6**, accounting for how a browser moves a tap near a control's edge; tests that fail first at the reviewed head; meaningful negative controls. Deliberate confirmation, cancellation, keyboard, mouse and approval semantics preserved; no arbitrary delay, no unrelated architectural change |
+| **IS-TR-2** | **The acceptance record corrected by addition**: IX-AC2 and IX-AC3; the five unintended CI failures; the scroll between presses; the inventory's inaccuracies; the two Overview readings above the watch range |
+| **Accepted, not reopened** | The review's conclusions on F-5, IR-RL-5, IS-RL-1, IS-RL-7 and the test synchronization at `ef61734` |
+| Retained | **IS-RL-15 as an unconfirmed reliability observation.** Every A8 obligation, with the review's three new real-device checks (its section 14, items 10 to 12) |
+| Verification | Regression, isolation, evidence verification and exact-head CI |
+| Not authorized | IS-RL-10 to IS-RL-14; a merge, a deployment, an activation, or another increment |
+| Stop | Pull request 200 kept in draft, at **targeted independent acceptance** |
+
+The plan, the criteria, what was done and the corrections are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 41 onward.

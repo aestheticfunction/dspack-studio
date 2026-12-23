@@ -2,7 +2,8 @@
 
 **Authorized; at the independent acceptance checkpoint.** Extended by the owner at `5d15c3f` to resolve IS-RL-1
 (sections 17 onward; [A6-DECISIONS.md](A6-DECISIONS.md), section 28), and at `6a3ac10` to resolve IS-RL-7, IS-RL-8 and IS-RL-6
-(sections 29 onward; A6-DECISIONS, section 29). Sections 1 to 16 stand as written then. Sections 1 to 8 were written before any code or test of the
+(sections 29 onward; A6-DECISIONS, section 29). **Independently reviewed at `8124f74`: targeted revisions, sections 41 onward, which also correct
+sections 32 to 38 by addition** (A6-DECISIONS, section 30). Sections 1 to 16 stand as written then. Sections 1 to 8 were written before any code or test of the
 increment: the baseline, the reconciliation of each finding with the records, the source and the independent review,
 the decisions, separate acceptance criteria, the retained limitations and the plan. The sections after them record what
 was done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 27.
@@ -729,3 +730,58 @@ two presses where no column is free, remains.
 
 Pull request 200 stays a draft, at **independent acceptance**. Nothing was merged, deployed or activated, and no review was acted on.
 The reliability checkpoint, A7 and A8 are not begun.
+
+## 41. The independent review, and what it leads to
+
+The independent review of `8124f74` ([../inspector-safety-review/](../inspector-safety-review/), preserved unedited from `5b393a0`) accepts F-5, IR-RL-5, IS-RL-1
+and IS-RL-7, and the test synchronization at `ef61734`. It asks for two revisions, which the owner authorized and nothing else (A6-DECISIONS, section 30):
+**IS-TR-1**, the correction of F-6; and **IS-TR-2**, this record corrected by addition (section 48). Sections 41 to 44 were written
+before any application code of the revision. Evidence is in [inspector-safety-revisions-evidence/](inspector-safety-revisions-evidence/); the three
+sealed evidence directories are not edited.
+
+## 42. F-6, reconciled
+
+**The finding is right.** The acting button stood 6 px from the Playground's control and 8 px from the menu's item. A browser moves a tap that lands on
+nothing pressable to a control near it. My tests pressed no nearer than 4 or 5 px to an edge, so they could not see it.
+
+**How far a tap is moved** ([reach/](inspector-safety-revisions-evidence/reach/)), on a page with one button and none of this application: in this Chromium, 12 px with
+Playwright's own contact and 15 px with any contact of 16 px radius or more, the widest tried 48 px. It is the same in each direction, and both at once: the
+reach is a square, not a circle. So what matters is the distance along one axis. It explains the review's one landing 19.2 px away.
+
+**It is wider than F-6 says.** The first tap is moved too. A tap a few pixels **outside** the control, on the acting button's side, presses the control; the
+same tap again is then that much nearer the acting button. At `8124f74`, with Playwright's own tap, twice, 3 px outside the edge:
+
+| Control | Inside the edge (F-6) | 3 px outside it |
+|---|---|---|
+| The Playground's withdrawal, 320 × 568 and 1024 × 768 | Withdrawn | **Withdrawn** |
+| The menu's withdrawal, a project, 640 × 360 | Not with this tap (the review: with a 16 px contact) | **Withdrawn** |
+
+So 18 px, which held in the review's trials inside the edge, is not enough by itself. For one repeated tap to be unable to reach both,
+the two must be more than **twice** the reach apart on one axis: more than 32 px.
+
+## 43. Decisions
+
+| | Decision |
+|---|---|
+| **TR-D1** | **The distance is more than twice the furthest a tap is moved: 36 px**, twice Chromium's 16 px limit and a little more. It replaces IX-D2's 6 px and IX-D3's 8 px |
+| **TR-D2** | **The Playground: the two halves stay, 36 px apart.** Nothing else about them changes |
+| **TR-D3** | **The menu's items, and Restore approval… on the canvas: `confirm-place.ts` keeps 36 px, by the same steps.** One is refined: where neither order of the buttons is 36 px clear to the side, the order in which the two share no column is kept if there is one, and the row is then moved up or down for the distance. So what could not be scrolled together before still cannot be |
+| **TR-D4** | No delay, no press ignored, nothing for a keyboard's press. Not edited: `withdraw`, `restore` and their handlers, `sticky-clearance.ts`, F-5's and IW-D1's rules, the tests' `closeSheet` |
+
+Considered and not chosen: filling the pressed control's place with the safe button, so that a tap there cancels (it does not cover a tap from outside, and the button
+would change its size with the composition's name); a guard that ignores a tap near the last one (an ignored press, excluded).
+
+## 44. Acceptance criteria
+
+At both A2UI versions, in the Sample and in a project, with Playwright's own tap and with a contact of 16 px radius, 500 ms apart.
+
+| | Criterion |
+|---|---|
+| **TR1-AC1** | Tapped twice at one place at the edge that faces the acting button, 1, 3 and 6 px inside it, and at both its ends: the Playground's withdrawal, the menu's withdrawal and restoration, and Restore approval… on the canvas do nothing |
+| **TR1-AC2** | The same from outside that edge, 3 to 12 px, wherever the first tap opens the confirmation |
+| **TR1-AC3** | Wherever each is pressed, the acting button comes to rest more than 32 px away, to the side or above or below |
+| **TR1-AC4** | TR1-AC1 to AC3 fail at `8124f74`'s artifact on those assertions. Each part of TR-D1 to D3, removed in a rebuilt artifact, is caught |
+| **TR1-AC5** | Kept: deliberate confirmation, cancelling, the keyboard, the mouse, what is recorded, and "no shared column" on a phone held sideways. The tests of the review's head pass with none of their lines changed |
+| **TR1-AC6** | The review's own probes, unedited, at the new head: its taps at the edge, its map, its scroll between the presses and its moment after the press, each beside its reading at `8124f74` |
+| **TR2-AC1** | Each of IS-TR-2's items corrected by addition; nothing already written is changed or removed |
+| **TR-AC2** | Regression, thresholds, isolation, checksums, production (GET only) and exact-head CI |
