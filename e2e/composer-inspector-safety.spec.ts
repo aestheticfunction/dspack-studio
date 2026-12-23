@@ -872,6 +872,8 @@ async function closeSheet(page: Page) {
   if ((await onSheet(page)) && (await page.getByTestId("inspector").isVisible())) {
     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
     await expect(page.getByTestId("inspector")).toBeHidden();
+    // Closing gives focus back to the panel's own button a moment later: a key pressed before that would go to it.
+    await expect(page.getByTestId("toggle-inspector")).toBeFocused();
   }
 }
 /** The approval withdrawn, aimed at; the page as it then stands. */
