@@ -572,6 +572,9 @@ was written for** ([failing-first/](inspector-safety-final-evidence/failing-firs
 The four that pass only at 1.0 are the menu's restoration in the Sample at 320 × 568 (M1, and M2 by mouse and tap) and 375 × 548 (M1). The Sample's
 text is laid out differently there, and the two were already 20 and 31 px apart. All three findings fail first in both versions.
 
+**CI reproduced it independently.** Its run at `3b45afc` (51191939687), the tests with no correction, failed on exactly these 100 tests, 52 and 48, and on no
+other; 1,413 passed. That red run in the pull request's history is this evidence, not a fault in a later head.
+
 A first form of the double press was run before that commit and corrected by it: it pressed at three points and missed the acting button at
 two sizes (P2 at 844 × 390 and 1440 × 900 passed when they should not), and at 320 × 568 it chose a place where part of the
 Playground's control was off the screen. It now presses at 5 points across the middle and 3 more near each edge.
