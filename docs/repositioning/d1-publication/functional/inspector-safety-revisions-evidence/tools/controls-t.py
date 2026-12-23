@@ -15,12 +15,16 @@ CONTROLS = {
     "t5-ends-never-changed": (C, [(BOTH, "for (const swapped of [false]) {", 2)]),
     "t6-never-narrower": (C, [("if (width < NARROWEST) continue;", "if (width < Infinity) continue;", 1)]),
     "t7-order-not-kept": (C, [("const order = shared && aside(at(), pressed) >= 0;", "const order = shared && aside(at(), pressed) >= Infinity;", 1)]),
-    "t8-no-space-added": (C, [("for (const space of tried) {", "for (const space of tried.slice(0, 0)) {", 2)]),
-    "t9-never-raised": (C, [("for (const under of [0, tried[0]!.under]) {", "for (const under of [] as number[]) {", 1)]),
-    "t10-view-not-asked": (C, [("return buttons.every((b) =>", "return foot < top || buttons.some((b) => !!b) || buttons.every((b) =>", 1)]),
-    "t11-placed-once": (C, [("const SETTLES = 6;", "const SETTLES = 0;", 1)]),
-    # This correction's own first form, which left both buttons out of view (section 45).
-    "t12-first-form": (C, "0a3bd606"),
+    "t8-no-space-added": (C, [("const moved = [() => {}, ...tried.map((space) => () => set(order, space))];", "const moved = [() => {}];", 1)]),
+    "t9-never-raised": (C, [("const raised = [0, tried[0]!.under].map(", "const raised = ([] as number[]).map(", 1)]),
+    "t10-view-not-asked": (C, [("() => clear() && inView() && under() <= 0)", "clear)", 1)]),
+    "t11-placed-once": (C, [("let left = SETTLES + PLACED;", "let left = 0;", 1)]),
+    "t12-buttons-never-shown": (C, [("scroll(beyond() > 0 ? beyond() + REST : 0)", "scroll(beyond() > Infinity ? beyond() + REST : 0)", 1)]),
+    "t13-question-not-asked": (C, [("() => clear() && inView() && under() <= 0)", "() => clear() && inView())", 1)]),
+    "t14-scrolled-before-it-settles": (C, [("placeClear(row.current, pressed, left <= PLACED);", "placeClear(row.current, pressed, true);", 1)]),
+    # This correction's own first two forms, each of which left buttons out of view (section 45).
+    "t15-first-form": (C, "0a3bd606"),
+    "t16-second-form": (C, "7eb401c1"),
 }
 if sys.argv[1] == "list":
     print("\n".join(CONTROLS))

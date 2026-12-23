@@ -883,9 +883,9 @@ async function tapped(page: Page, x: number, y: number, radius: number) {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await cdp.detach();
 }
-/** The opener pressed once at each of `ats`, as openedAt, and whether both of the confirmation's buttons then rest wholly in view. */
-async function restingAt(page: Page, o: Opening, ats: number[]): Promise<Array<Place & { inView: boolean }>> {
-  const out: Array<Place & { inView: boolean }> = [];
+/** The opener pressed once at each of `ats`, as openedAt; whether both of the confirmation's buttons then rest wholly in view, and how far below the tabs its question begins. */
+async function restingAt(page: Page, o: Opening, ats: number[]): Promise<Array<Place & { inView: boolean; head: number }>> {
+  const out: Array<Place & { inView: boolean; head: number }> = [];
   for (const at of ats) {
     await o.put(at);
     const pressed = await boxOf(page, o.opener);
@@ -898,7 +898,8 @@ async function restingAt(page: Page, o: Opening, ats: number[]): Promise<Array<P
       const b = e.getBoundingClientRect();
       return [b.left + 4, b.right - 4].every((x) => [b.top + 4, b.bottom - 4].every((y) => e.contains(document.elementFromPoint(x, y))));
     }), o.confirm);
-    out.push({ at, pressed, danger, inView });
+    const head = r2(await page.evaluate((q) => document.querySelector(q)!.getBoundingClientRect().top - (document.querySelector('[data-testid="inspector"] .cl-tabs')?.getBoundingClientRect().bottom ?? 0), o.confirm));
+    out.push({ at, pressed, danger, inView, head });
     await cancelled(page, o);
   }
   return out;
@@ -1256,7 +1257,7 @@ test.describe("IS-RL-6: a second press where an approval item of the version men
       await twice(page, size, which, from, "mouse", versionOf(info));
     });
   const EDGE = [["320x568", "restore", "Sample"], ["390x844", "restore", "Sample"], ["360x640", "restore", "project"], ["640x360", "restore", "project"], ["640x360", "withdraw", "project"], ["844x390", "withdraw", "Sample"]] as const;
-  for (const [size, from] of [["280x653", "Sample"], ["320x568", "Sample"], ["320x568", "project"], ["360x640", "Sample"], ["360x640", "project"], ["375x548", "Sample"], ["390x664", "project"], ["390x844", "Sample"], ["640x360", "Sample"], ["640x360", "project"], ["844x390", "Sample"], ["844x390", "project"], ["1440x900", "Sample"]] as const)
+  for (const [size, from] of [["280x620", "Sample"], ["280x653", "Sample"], ["300x580", "Sample"], ["320x568", "Sample"], ["320x568", "project"], ["360x640", "Sample"], ["360x640", "project"], ["375x548", "Sample"], ["390x664", "project"], ["390x844", "Sample"], ["640x360", "Sample"], ["640x360", "project"], ["844x390", "Sample"], ["844x390", "project"], ["1440x900", "Sample"]] as const)
     test(`E3 ${size} ${from} (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view`, async ({ page }, info) => {
       test.setTimeout(120_000);
       await ready(page, size, "withdraw", from);
@@ -1270,11 +1271,13 @@ test.describe("IS-RL-6: a second press where an approval item of the version men
         await closeSheet(page);
         out.canvas = await restingAt(page, fromCanvas(page), steps(Math.min(400, await scrolled(page, CANVAS_RESTORE, 0)), 24));
       }
-      note({ p: "E3", size, v: versionOf(info), from, clear: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.map(clear)])), aside: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.map(apart)])), hidden: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.filter((b) => !b.inView).length])) });
+      note({ p: "E3", size, v: versionOf(info), from, clear: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.map(clear)])), aside: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.map(apart)])), hidden: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.filter((b) => !b.inView).length])), head: Object.fromEntries(Object.entries(out).map(([k, by]) => [k, by.map((b) => b.head)])) });
       for (const [which, by] of Object.entries(out)) {
         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+        // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+        if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
         // On a phone held sideways, to the side, so that scrolling between the two presses cannot undo it (section 34's limit).
         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
         // As it was: on the canvas the two never share a column.
