@@ -1,7 +1,8 @@
 # Inspector Interaction Safety · F-5 and IR-RL-5
 
 **Authorized; at the independent acceptance checkpoint.** Extended by the owner at `5d15c3f` to resolve IS-RL-1
-(sections 17 onward; [A6-DECISIONS.md](A6-DECISIONS.md), section 28). Sections 1 to 16 stand as written then. Sections 1 to 8 were written before any code or test of the
+(sections 17 onward; [A6-DECISIONS.md](A6-DECISIONS.md), section 28), and at `6a3ac10` to resolve IS-RL-7, IS-RL-8 and IS-RL-6
+(sections 29 onward; A6-DECISIONS, section 29). Sections 1 to 16 stand as written then. Sections 1 to 8 were written before any code or test of the
 increment: the baseline, the reconciliation of each finding with the records, the source and the independent review,
 the decisions, separate acceptance criteria, the retained limitations and the plan. The sections after them record what
 was done and observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 27.
