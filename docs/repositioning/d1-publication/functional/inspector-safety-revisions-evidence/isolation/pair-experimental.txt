@@ -1,0 +1,25 @@
+base /tmp/claude-0/s/425343739498/scratchpad/art/x-experimental: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/art/t-experimental: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.e745b3944cc55429.js -> _next/static/chunks/373.4127d1c9863533d8.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/725.<h>.js (_next/static/chunks/725.02b48ee10f483780.js -> _next/static/chunks/725.80108a927d36e85b.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['54725']
+-- module 54725: 541455 -> 542777 chars; by statement (14935 -> 14979), short identifiers as placeholders: 7 differing runs
+   replace: base 'let _=(_,_)=>_.left>=_.right+8||_.right<=_.left-8,_=(_,_)=>_.top>=_.bottom+8||_.bottom<=_.top-8,_=_=>_.detail>0?_.currentTarget.getBoundingClientRect():null;'
+        head 'let _=(_,_)=>Math.max(_.left-_.right,_.left-_.right),_=(_,_)=>_(_,_)>=36,_=(_,_)=>_.top>=_.bottom+36||_.bottom<=_.top-36;function _(_){var _,_,_,_;let _=_.parentElement;for(;_&&!(/(auto|scroll)/.test(getComputedStyle(_).overflowY)&&_.scrollHeight>_.clientHeight);)_=_.parentElement;let _=null==_?void 0:_.getBoundingClientRect(),_=null==_||null==(_=_.querySelector(".cl-tabs"))?void 0:_.getBoundingClientRect();return{panel:_,top:Math.max(0,null!=(_=null==_?void 0:_.top)?_:0,null!=(_=null==_?void 0:_.bottom)?_:0),foot:Math.min(window.innerHeight,null!=(_=null==_?void 0:_.bottom)?_:window.innerHeight)}}let _=_=>_.detail>0?_.currentTarget.getBoundingClientRect():null;'
+   replace: base ' the withdrawing button _ _ the second. */\\_.pg-halves {'
+        head ' the withdrawing button _ _ the second.\\_   36 _ apart, _ that _ one tap, repeated, reaches both (_-6; _-_; confirm-place.ts says why). */\\_.pg-halves {'
+   replace: base ' gap: 6px;'
+        head ' column-gap: 36px;'
+   replace: base 'let _=_.querySelector("button");'
+        head 'var _;let _=[..._.querySelectorAll("button")],_=_[0];'
+   replace: base 'let _=()=>_.getBoundingClientRect(),_=function(_){let _=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,_=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0;_.toggleAttribute("data-swapped",_),_.style.paddingTop=_?"".concat(Math.ceil(_),"_"):"",_.style.paddingBottom=_?"".concat(Math.ceil(_),"_"):""}'
+        head 'let _=_=>_?"".concat(Math.ceil(_),"_"):"",_=()=>_.getBoundingClientRect(),_=function(_){let{over:_=0,under:_=0,width:_=0}=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{}'
+   replace: base '_(_(!1),!_(_(),_)){_((_(!0),!_(_(),_))&&(_(!1),!_(_(),_))){for(let{over:_,under:_}_ function(_,_){let _=_.bottom-_.top+8,_=_.bottom-_.top+8,_=_.bottom-_.top+(_.bottom-_.top)+16;'
+        head '_.toggleAttribute("data-swapped",_),_.style.paddingTop=_(_),_.style.paddingBottom=_(_),_.style.maxWidth=_(_)};for(let _ _[!1,!0])_(_(_),_(_(),_))return;for(let _ _[!1,!0]){_(_);let _=Math.floor(_().width-36+_(_(),_));_(_<96||(_(_,{width:_}),!_(_(),_)||_.scrollWidth>_.clientWidth))continue;let{panel:_,foot:_}=_(_);_&&_().bottom>_&&(_.scrollTop+=Math.ceil(_().bottom-_));return}_(!1);let _=0>_(_(),_);_(!0);let _=_&&_(_(),_)>=0;_(_(_),_(_(),_))return;let _=()=>{let{top:_,foot:_}=_(_);return _.every(_=>_.getBoundingClientRect().top>=_&&_.getBoundingClientRect().bottom<=_)},_=function(_,_){let _=_.bottom-_.top+36,_=_.bottom-_.top+36,_=_.bottom-_.top+(_.bottom-_.top)+72;'
+   replace: base '(_(),_))_(_(!1,_,_),_(_(),_))return}}}'
+        head '(_(),_);for(let _ _ _)_(_(_,_),_(_(),_)&&_())return;let{panel:_}=_(_),_=null!=(_=null==_?void 0:_.scrollTop)?_:0;for(let _ _[0,_[0].under]){_(_(_,{under:_}),_&&(_.scrollTop+=Math.ceil(_().bottom-_.top+36)),_(_(),_)&&_()&&_.parentElement.getBoundingClientRect().top>=_(_).top)return;_&&(_.scrollTop=_)}for(let _ _ _)_(_(_,_),_(_(),_))return}'
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.e28c8860d3125e84.js -> _next/static/chunks/822.e383eb3035002821.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-998b1dcc7d2dd151.js -> _next/static/chunks/webpack-b1d8b2ca1aa5238b.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 51; differing 7; alone after pairing 0
+EXIT 0

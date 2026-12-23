@@ -1188,6 +1188,11 @@ The owner then authorized one final extension, to those three ([A6-DECISIONS.md]
 onward), with one inventory of the remaining confirmations, reported only. The three are corrected. The inventory's findings (IS-RL-10 to
 IS-RL-14, the first of them in the build production serves), IS-RL-9 and IS-RL-15 are recorded for the owner and not changed. The stop is the same.
 
+The independent review of `8124f74` ([../inspector-safety-review/](../inspector-safety-review/)) asked for targeted revisions, which the owner authorized
+([A6-DECISIONS.md](A6-DECISIONS.md), section 30; INSPECTOR-SAFETY.md, sections 41 onward): the Playground's withdrawal and the version menu's items made safe against a
+repeated tap at their edge (F-6), and the record corrected by addition. IS-RL-10 to IS-RL-14 are not implemented. A8 keeps every item, with three more
+checks on real devices. The stop is targeted independent acceptance.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked
