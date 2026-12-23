@@ -1,0 +1,253 @@
+
+Running 48 tests using 2 workers
+
+  ✓   2 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (3.2s)
+  ✓   1 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.3s)
+  ✓   3 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.3s)
+  ✓   4 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (3.3s)
+  ✓   5 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (2.7s)
+  ✓   6 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (2.8s)
+  ✓   7 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.2s)
+  ✓   8 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (3.1s)
+  ✓   9 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.3s)
+  ✓  10 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.3s)
+  ✓  11 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.4s)
+  ✓  12 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.5s)
+  ✓  13 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.1s)
+  ✓  14 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (2.9s)
+  ✓  15 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.0s)
+  ✓  16 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (2.8s)
+  ✓  17 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.2s)
+  ✓  18 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.4s)
+  ✓  20 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.1s)
+  ✓  19 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.4s)
+  ✓  22 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (2.6s)
+  ✓  21 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (2.7s)
+  ✓  24 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (3.1s)
+  ✓  23 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.1s)
+  ✓  25 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A playground-withdraw 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (3.6s)
+  ✓  26 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A playground-withdraw 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (3.6s)
+  ✓  27 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (2.2s)
+  ✓  28 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (2.5s)
+  ✓  29 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (3.9s)
+  ✓  31 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (2.4s)
+  ✓  32 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (2.5s)
+  ✘  30 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (32.7s)
+  ✓  34 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (3.7s)
+  ✘  33 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (32.1s)
+  ✓  35 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A canvas-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (2.0s)
+  ✓  37 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT playground-withdraw 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (3.8s)
+  ✓  36 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A canvas-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (2.9s)
+  ✓  38 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT playground-withdraw 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (3.4s)
+  ✘  39 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (31.2s)
+  ✘  40 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (30.9s)
+  ✘  41 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (33.0s)
+  ✘  42 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (32.8s)
+  ✓  43 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (2.3s)
+  ✘  44 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (31.3s)
+  ✘  45 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (32.4s)
+  ✓  47 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT canvas-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (2.4s)
+  ✓  48 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT canvas-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (2.4s)
+  ✘  46 [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (32.7s)
+
+
+  1) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-A-aimed-at-A--3385a-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-A-aimed-at-A--98749-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-AT-aimed-at-A-4986b-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-AT-aimed-at-A-81f54-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-AT-aimed-at-A-27363-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-AT-aimed-at-A-e4a53-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-AT-aimed-at-A-3e279-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-AT-aimed-at-A-18f78-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4061-composer-experimental-a2ui-1.0/zz-accept-is-AT-aimed-at-A-e0282-nce-and-records-what-it-did-composer-experimental-a2ui-1-0/error-context.md
+
+  9 failed
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+    [composer-experimental-a2ui-1.0] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did 
+  39 passed (4.0m)

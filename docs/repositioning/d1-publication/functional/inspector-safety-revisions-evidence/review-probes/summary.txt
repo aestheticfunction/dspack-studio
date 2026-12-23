@@ -1,4 +1,4 @@
-The independent review's own probes, unedited, at 41b3a5f, summarised by the review's own scripts.
+The independent review's own probes, unedited, at 41b3a5f, summarised by the review's own scripts (the repeated presses by tools/presses-sum.py).
 == finger-0.9.1
   canvas-restore-sample 390x844 A2UI 0.9.1: the acting button rests 226.1 px (1 px inside) to 242.6 px (16 px inside) from the tap
     contact  1 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
@@ -90,6 +90,80 @@ The independent review's own probes, unedited, at 41b3a5f, summarised by the rev
     contact 16 px: second tap's click on the acting button at 0 of 9 insets
     mouse, 2 px inside, twice: not on the acting button
     for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+
+== map-0.9.1: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+canvas-restore-sample         25    181             0                   0           11.8        36.4  {'beside, buttons changed over': 115, 'beside': 66}
+menu-restore-project           8     18             6                   3            -91        36.2  {'above or below': 6, 'above or below, space added': 3, 'beside': 5, 'beside, buttons changed over': 4}
+                           with a hazard: 280x653, 390x664, 360x640
+menu-restore-sample           25     59             9                   5            -91          36  {'above or below, space added': 11, 'above or below': 5, 'beside': 25, 'beside, buttons changed over': 18}
+                           with a hazard: 320x568, 360x640, 375x667, 375x548, 390x664
+menu-withdraw-project          8      8             0                   0            -91        36.5  {'above or below': 4, 'beside': 2, 'beside, buttons changed over': 2}
+menu-withdraw-sample          25     88            24                   6            -91          36  {'above or below': 36, 'beside': 28, 'beside, buttons changed over': 24}
+                           with a hazard: 344x882, 360x640, 375x667, 390x664, 390x844, 412x915
+playground-withdraw           10    338             0                   0             36          36  {'beside': 338}
+total                        101    692            39
+   clear above or below only (no free column), by route: size (places of all, least vertical clearance px)
+   menu-restore-project: 280x653 (3 of 3, 61.4); 320x568 (3 of 3, 46.1); 390x664 (1 of 1, 36.5); 360x640 (2 of 2, 36.2)
+   menu-restore-sample: 280x653 (4 of 4, 36.2); 320x568 (3 of 3, 36.9); 344x882 (1 of 1, 43.7); 360x640 (1 of 1, 36.9); 375x667 (1 of 1, 36.8); 375x548 (3 of 3, 36.4); 390x664 (1 of 1, 36.3); 390x844 (1 of 1, 36.7); 412x915 (1 of 1, 76.7)
+   menu-withdraw-project: 280x653 (1 of 1, 243.9); 320x568 (1 of 1, 185.2); 360x640 (1 of 1, 153); 390x664 (1 of 1, 157.3)
+   menu-withdraw-sample: 280x653 (4 of 4, 133.3); 320x568 (4 of 4, 118.7); 344x882 (4 of 4, 152.5); 360x640 (4 of 4, 64.8); 375x548 (4 of 4, 49.2); 375x667 (4 of 4, 70.6); 390x664 (4 of 4, 70.1); 390x844 (4 of 4, 114.5); 412x915 (4 of 4, 184.5)
+   where the acting button was under the pressed box at some moment: frames it was seen at (of 45), the first of them, most points (of 21), ticks of the 250 ms loop, and where it came to rest
+   menu-restore-project: 6 places at 3 sizes (280x653, 360x640, 390x664); frames seen 1 to 1, first at frame 1 to 1; most points 6; ticks 76 to 238 of about 3760; at rest beside by -91 to -77.5 px, above or below by 36.2 to 61.4 px
+   menu-restore-sample: 9 places at 5 sizes (320x568, 360x640, 375x548, 375x667, 390x664); frames seen 1 to 1, first at frame 1 to 1; most points 6; ticks 6 to 208 of about 3687; at rest beside by -91 to -77.5 px, above or below by 36.3 to 36.9 px
+   menu-withdraw-sample: 24 places at 6 sizes (344x882, 360x640, 375x667, 390x664, 390x844, 412x915); frames seen 1 to 1, first at frame 1 to 2; most points 9; ticks 1 to 258 of about 3612; at rest beside by -91 to -42.2 px, above or below by 64.8 to 185.5 px
+
+== repeated-presses-0.9.1-observations
+  mouse canvas-restore-sample  320x568  1 runs,  14 repeated presses: acted 0
+  mouse canvas-restore-sample  844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-project   320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-project   844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-sample    320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-sample    844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-project  320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-project  844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-sample   320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-sample   844x390  1 runs,  14 repeated presses: acted 0
+  mouse playground-withdraw    320x568  1 runs,  14 repeated presses: acted 0
+  mouse playground-withdraw    844x390  1 runs,  14 repeated presses: acted 0
+  tap   canvas-restore-sample  320x568  1 runs,  14 repeated presses: acted 0
+  tap   canvas-restore-sample  844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-restore-project   320x568  1 runs,  14 repeated presses: acted 0
+  tap   menu-restore-project   844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-restore-sample    320x568  1 runs,   1 repeated presses: acted 1 (ms between the two: [0])
+  tap   menu-restore-sample    844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-project  320x568  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-project  844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-sample   320x568  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-sample   844x390  1 runs,   1 repeated presses: acted 0; opened the Playground 1, nothing withdrawn
+  tap   playground-withdraw    320x568  1 runs,  14 repeated presses: acted 0
+  tap   playground-withdraw    844x390  1 runs,  14 repeated presses: acted 0
+== keyboard-and-aimed-0.9.1: 42 cases recorded
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    canvas-restore-sample      4 cases: focus opens on {'outside the confirmation (inspector)': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-project       4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v1 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-sample        4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-withdraw-project      4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v1 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 2; both buttons in view 4
+    menu-withdraw-sample       4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v4 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 2; both buttons in view 4
+    playground-withdraw        4 cases: focus opens on {'Cancel': 4}; order {'Cancel | Withdraw approval of v2': 4}; Escape leaves it {'open': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-project      2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+  AT: the acting button tapped as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+  did not pass (6):
+     AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (32.5s)
+     AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (32.5s)
+     AT menu-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (31.3s)
+     AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (31.2s)
+     AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (32.3s)
+     AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (32.3s)
 
 == scroll-0.9.1: 30 cases recorded
   SC (IS-RL-6): after one press, the scroll positions of what holds the confirmation at which the acting button comes under the pressed box; window heights; then a real wheel or drag and a second press
@@ -215,6 +289,83 @@ The independent review's own probes, unedited, at 41b3a5f, summarised by the rev
     contact 16 px: second tap's click on the acting button at 0 of 9 insets
     mouse, 2 px inside, twice: not on the acting button
     for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+
+== map-1.0: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+canvas-restore-sample         10     88             0                   0           11.8        36.4  {'beside, buttons changed over': 68, 'beside': 20}
+menu-restore-project          10     27             4                   2            -91        36.5  {'above or below': 6, 'above or below, space added': 4, 'beside': 13, 'beside, buttons changed over': 4}
+                           with a hazard: 280x653, 390x664
+menu-restore-sample           10     28             1                   1            -91        36.2  {'above or below, space added': 8, 'above or below': 3, 'beside, buttons changed over': 8, 'beside': 9}
+                           with a hazard: 390x664
+menu-withdraw-project         10     15             0                   0            -91        36.5  {'above or below': 4, 'beside': 9, 'beside, buttons changed over': 2}
+menu-withdraw-sample          10     37             4                   1            -91        49.2  {'above or below': 16, 'beside, buttons changed over': 12, 'beside': 9}
+                           with a hazard: 390x664
+playground-withdraw           10    317             0                   0             36          36  {'beside': 317}
+total                         60    512             9
+   clear above or below only (no free column), by route: size (places of all, least vertical clearance px)
+   menu-restore-project: 280x653 (3 of 3, 61.4); 320x568 (3 of 3, 46.1); 390x664 (1 of 1, 36.5); 375x548 (3 of 3, 36.6)
+   menu-restore-sample: 280x653 (4 of 4, 36.2); 320x568 (3 of 3, 36.9); 390x664 (1 of 1, 36.3); 375x548 (3 of 3, 36.4)
+   menu-withdraw-project: 280x653 (1 of 1, 243.9); 320x568 (1 of 1, 185.2); 375x548 (1 of 1, 137.4); 390x664 (1 of 1, 158.3)
+   menu-withdraw-sample: 280x653 (4 of 4, 133.3); 320x568 (4 of 4, 118.7); 375x548 (4 of 4, 49.2); 390x664 (4 of 4, 70.1)
+   where the acting button was under the pressed box at some moment: frames it was seen at (of 45), the first of them, most points (of 21), ticks of the 250 ms loop, and where it came to rest
+   menu-restore-project: 4 places at 2 sizes (280x653, 390x664); frames seen 1 to 1, first at frame 1 to 1; most points 6; ticks 112 to 194 of about 3679; at rest beside by -79 to -77.5 px, above or below by 36.5 to 61.4 px
+   menu-restore-sample: 1 places at 1 sizes (390x664); frames seen 1 to 1, first at frame 1 to 1; most points 2; ticks 175 to 175 of about 3756; at rest beside by -77.5 to -77.5 px, above or below by 36.3 to 36.3 px
+   menu-withdraw-sample: 4 places at 1 sizes (390x664); frames seen 1 to 1, first at frame 1 to 1; most points 2; ticks 143 to 241 of about 3856; at rest beside by -64.2 to -64.2 px, above or below by 70.1 to 70.1 px
+
+== repeated-presses-1.0-observations
+  mouse canvas-restore-sample  320x568  1 runs,  14 repeated presses: acted 0
+  mouse canvas-restore-sample  844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-project   320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-project   844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-sample    320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-restore-sample    844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-project  320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-project  844x390  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-sample   320x568  1 runs,  14 repeated presses: acted 0
+  mouse menu-withdraw-sample   844x390  1 runs,  14 repeated presses: acted 0
+  mouse playground-withdraw    320x568  1 runs,  14 repeated presses: acted 0
+  mouse playground-withdraw    844x390  1 runs,  14 repeated presses: acted 0
+  tap   canvas-restore-sample  320x568  1 runs,  14 repeated presses: acted 0
+  tap   canvas-restore-sample  844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-restore-project   320x568  1 runs,  14 repeated presses: acted 0
+  tap   menu-restore-project   844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-restore-sample    320x568  1 runs,  14 repeated presses: acted 0
+  tap   menu-restore-sample    844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-project  320x568  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-project  844x390  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-sample   320x568  1 runs,  14 repeated presses: acted 0
+  tap   menu-withdraw-sample   844x390  1 runs,   1 repeated presses: acted 0; opened the Playground 1, nothing withdrawn
+  tap   playground-withdraw    320x568  1 runs,  14 repeated presses: acted 0
+  tap   playground-withdraw    844x390  1 runs,  14 repeated presses: acted 0
+== keyboard-and-aimed-1.0: 39 cases recorded
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    canvas-restore-sample      4 cases: focus opens on {'outside the confirmation (inspector)': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-project       4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v1 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-sample        4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-withdraw-project      4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v1 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 3; both buttons in view 4
+    menu-withdraw-sample       4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v4 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 2; both buttons in view 4
+    playground-withdraw        4 cases: focus opens on {'Cancel': 4}; order {'Cancel | Withdraw approval of v2': 4}; Escape leaves it {'open': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 2}; standing {'device': 2}
+    menu-restore-project       1 sizes (640x360): acted 1 of 1; record {'unchanged': 1}; standing {'device': 1}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 2}; standing {'device': 2}
+    menu-withdraw-project      1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'withdrawn': 1}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+  AT: the acting button tapped as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 2}; standing {'device': 2}
+    menu-restore-sample        1 sizes (320x568): acted 1 of 1; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 1}; standing {'device': 1}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+  did not pass (9):
+     A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (32.1s)
+     A menu-withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (32.7s)
+     AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (32.4s)
+     AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (32.7s)
+     AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (31.3s)
+     AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (33.0s)
+     AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (32.8s)
+     AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (31.2s)
+     AT menu-withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (30.9s)
 
 == scroll-1.0: 30 cases recorded
   SC (IS-RL-6): after one press, the scroll positions of what holds the confirmation at which the acting button comes under the pressed box; window heights; then a real wheel or drag and a second press

@@ -785,3 +785,186 @@ At both A2UI versions, in the Sample and in a project, with Playwright's own tap
 | **TR1-AC6** | The review's own probes, unedited, at the new head: its taps at the edge, its map, its scroll between the presses and its moment after the press, each beside its reading at `8124f74` |
 | **TR2-AC1** | Each of IS-TR-2's items corrected by addition; nothing already written is changed or removed |
 | **TR-AC2** | Regression, thresholds, isolation, checksums, production (GET only) and exact-head CI |
+
+## 45. What was built
+
+**Failing first.** E1 to E5, 37 at each version, are new in `e2e/composer-inspector-safety.spec.ts` (`ef1f61c`, before the correction; E3 was strengthened later, below). At
+the reviewed head's artifact **31 fail at each version**, on the assertion each was written for ([failing-first/summary.txt](inspector-safety-revisions-evidence/failing-first/summary.txt)):
+every tap at or just outside the Playground control's edge withdrew; the menu's items restored or withdrew. **E5 found one more: Restore approval… on
+the canvas at 320 × 568**, 11.8 px away, restored by a 16 px contact 3 px inside its corner. The review's probe, which presses the one nearest point, had measured
+that button only at sizes where it stands further off. What passes there are the places already far enough apart: controls.
+
+**The correction**, layout only (`0a3bd60`, `7eb401c`, `41b3a5f`):
+
+| | |
+|---|---|
+| **The Playground's withdrawal** | TR-D2: the two halves 36 px apart. The control's own words wrap a little sooner on a phone |
+| **The menu's items, and Restore approval… on the canvas** | TR-D3: 36 px. Never less than 36.0 px at any place measured |
+
+**It took three forms, and the tests did not see what was wrong with the first two:**
+
+| Form | What was wrong | Found by |
+|---|---|---|
+| `0a3bd60` | It kept the 36 px by adding space, and in four cases that put **both buttons below the window**: the menu's withdrawal in a project at 640 × 360, and the canvas's button at 280, 320 and 375 px wide. No repeated tap acted, so all 179 tests passed; a person had to scroll before confirming or cancelling. `8124f74` had none of the four | The pictures |
+| `7eb401c` | It asked whether both buttons are in view only when it moved them, not where they already stood clear. On screens 280 to 300 px wide the canvas's button could rest with its foot below the window: at 11 of 251 places here (18 at `8124f74`) | **CI, red at `7eb401c` and `94f7b9c`**: E3 at 280 × 653, at both versions, one place. Its text wraps differently from this machine's, where the test passed |
+| **`41b3a5f`** | It asks it of every placement, and that the question stays below the tabs where it fits | A sweep of window sizes and text widths, below |
+
+Those are two unintended CI failures of this revision, one cause, 2 failed and 1,581 passed in each. They are not among section 48's five. The first two forms are negative controls t15 and t16; E3 now has
+the sizes that show each fault, and asks that both buttons are in view and that the question is not under the tabs.
+
+**The sweep** ([sweep/](inspector-safety-revisions-evidence/passing/sweep/)): every route of the menu's items and the canvas's button, pressed at window sizes from 280 × 500 to 400 × 820 and from 560 × 320 to 860 × 420,
+at each page scroll in steps of 40 px, and again with the letters set a little wider and a little closer. The same at the reviewed head for the first two sets:
+
+| | Places, each version | 32 px or less from the pressed box | Least | A button not wholly in view |
+|---|---|---|---|---|
+| **Here**: phones, sideways, wider and closer text | 940 | **0** | **36.0 px** | **0** |
+| `8124f74`: phones, sideways | 495 | 130 (129 at 1.0) | 8 px | 8 |
+
+**Departures from TR-D3**, all in `confirm-place.ts`:
+
+| | |
+|---|---|
+| **The acting button may be made narrower** | Where neither order is 36 px clear to the side, the acting button is narrowed until it is, its words on two or three lines, if that leaves it 96 px. A column beside the item is then free where it was not: in a project at 640 × 360, and for the canvas's button from 320 px |
+| **Moved only to where both buttons are in view, and the question where it fits** | Else the panel is scrolled, once the page has settled: the question back to 8 px below the tabs, or the buttons raised. Where the question is taller than the room, both buttons, with as much of it as they leave |
+
+So the section 34 limit no longer includes 640 × 360, and **on a phone held sideways, a wide screen, and the canvas from 320 px, the acting button is to the side**, as it was
+or better. A menu's confirmation on an upright phone may have space above its buttons ([pictures](inspector-safety-revisions-evidence/passing/pictures/)).
+
+**What is not as good as before.** Where the canvas's confirmation is taller than the room it has, its question can now be partly under the tabs, because
+both buttons are shown first: at 6 of 354 places on phones, all 280 or 300 px wide and 500 to 580 px tall, that had it in full at `8124f74`, five of them
+with the acting button 11.8 px from the press. (Wider text brings it to 320 px once.) For the menu's items, and on a phone held sideways, it is as it was. In a wide, short window (900 px or more by 355 to 400), where the page scrolls and not the panel, the canvas's
+button can still rest up to 9 px below the window, 400 px and more to the side: exactly as at `8124f74`, and not changed.
+
+## 46. Negative controls
+
+Each is one change to the head's source, built, and run at both versions with the edge tests and the tests of the reviewed head that bear on it
+([controls/summary.txt](inspector-safety-revisions-evidence/controls/summary.txt)). **Seventeen: fourteen are caught by the tests, at both
+versions; one (t8) only by the review's timing probe; two (t5, t14) by nothing.**
+
+| Control | Taken away | Caught by |
+|---|---|---|
+| t1, t2 | The distance: the reviewed head's 6 px and 8 px | E1, E2; E3, E4 and E5: withdrawn and restored again |
+| **t3, t4** | **18 px**, the distance that held in the review's trials | E1, E2; E3, E4 and E5: one repeated tap from just outside the control still withdraws and restores. So twice the reach is needed, not once |
+| t5 | The buttons may change ends, in two of the steps | **Not caught, and nothing is lost**: the order chosen after them still changes them. The control was too weak; t5b replaces it |
+| t5b | The buttons may change ends, in any step | E3 at nine sizes, M1 at three: over the item or the canvas's button, or not to the side |
+| t6 | The acting button made narrower | E3, a project at 640 × 360: not to the side |
+| t7 | The order that shares no column kept | E3, the canvas at 280 and 300 px wide |
+| **t8** | Space added over or under | **By no test of the spec**: at rest nothing is lost at any of 354 places. Caught by the review's own probe of the moment after the press (section 47): the acting button is under the item for 30 ms and not 14, and that probe's second **tap** then confirms, 8 to 10 times in 36, where with the space it never does |
+| t9 | The panel scrolled to raise the buttons | E3, the canvas at 280 and 300 px wide: out of view |
+| t10 | The questions whether the buttons, and the question, are in view | E3: the same, and a project's question under the tabs at 360 × 640 |
+| t11 | Placed again while the page settles | E3 at nine sizes; E4: restored |
+| t12 | The panel scrolled by what it does not show | E3, the canvas at 320 × 568: out of view |
+| t13 | Whether the question is below the tabs | E3, a project at 360 × 640 |
+| **t14** | Scrolled only once the page has settled | **Not caught, by the tests, the sweep or the timing probe.** 118 of 354 places rest a little differently, none of them closer, out of view or under the tabs. So nothing measured here depends on this condition. It is kept as built; taking it out would be a simplification, not a correction |
+| **t15, t16** | **This correction's own first two forms** (section 45) | E3 at seven and at three places |
+
+In t5b, t6 and t11, E4 also fails at one or two other sizes for a reason that is **not counted**: the nearest edge of the item is then its upper one, and a tap just
+above it presses "Create draft", the item over it; the test then finds no item to press.
+
+## 47. The review's own probes at the correction, and the limits
+
+Run unedited, from a copy outside the repository ([review-probes/](inspector-safety-revisions-evidence/review-probes/)); beside each, the review's reading at `8124f74`.
+
+| Probe | At `8124f74` | Here |
+|---|---|---|
+| **Taps at the edge** (its F-6): 18 cases, 9 distances from the edge, both contacts, both versions | On the acting button in the Playground, for restorations on upright phones, and in a project at 640 × 360 | **On it at 0 of 9, in every case.** Playwright's own tap, twice, for real: nothing acted, 18 of 18 in each version |
+| **Its map**: one press at every place, 21 points of the pressed box watched. 0.9.1: 25 sizes, 692 places; 1.0: 10 sizes, 512 | At rest 6 px (the Playground) and 8 px (the menu) at the least. Under the item in passing at 39 places, and 9 | **At rest 36 px at the least.** In passing at the same 39 and 9: F-7, below |
+| **Repeated for real**, at 0, 60, 150 and 1,000 ms, five times at 90 ms and four at 250 ms | By mouse never, at 320 × 568 and 844 × 390; by tap never, two cases not completed | By mouse never. **By tap only with no time at all between the two: F-7, below. At 60 ms or more: never** |
+| **The keyboard**; the acting button aimed at | Passes; one aimed tap missed | The keyboard passes, all of it. Aimed "as soon as it is shown", by tap, it often misses, **on both builds alike** (25 of 48 at `8124f74`, 26 of 48 here): the probe taps a place read while the panel settles, as the review said of its one |
+| **A scroll between the two presses**: 30 cases in each version | Restorations: 12 to 92 px where space was added, 33 to 248 px otherwise; withdrawals 69 to 343 px. Acted 16 of 16 | **Restorations: 39 to 155 px where space was added, 50 to 248 px otherwise; withdrawals 69 to 343 px. Still acted, 16 of 16** |
+| The same by the page's own scroll, or a window 40 or 56 px shorter | Never; 2 of 21 points in one case | Never; **none** |
+| **The moment after the press** (its F-7) | Measured again here: under the item 12 to 30 ms after the click, at 14 to 16 ms a time. A mouse press released at once landed on the acting button in 11 or 12 of 36 trials a case, and acted. Held 40 or 80 ms, or by this probe's tap: never | **The same**: 12 to 31 ms, 14 to 17 ms a time; 9 to 12 of 36, and acted; held, or by this probe's tap: never. At 1.0 at 360 × 640: never, on either build |
+
+**Limits that remain.**
+
+- **A scroll between the two presses.** On an upright phone (280 to 390 px wide), after opening the confirmation from the version menu: scrolled down 39 px or
+  more, and pressed again at the same place, the acting button can be there, and it acts. The least was 12 px. On a phone held sideways, in a wide window,
+  and for the canvas's button at every size, no scroll does it: 14 of the 30 cases. Section 34 names 640 × 360 as well; that no longer holds.
+- **The moment after the press.** **Not closed by this revision, and no worse.** The review thought it might be, if the row were placed before it is first painted. It is placed then, and the page still moves under it
+  while the panel opens. What it takes is a second mouse press within about 30 ms of the first, released in no time. **With the processor slowed four times** the review sent
+  such presses and none acted; sent again here, two runs of each build, **4 of 21 acted at `8124f74` and 4 of 21 here**, within about 55 ms, by a mouse press
+  released at once only.
+  **A tap can do it too, which the review did not see.** Two of Playwright's own taps, each lifted in the instant it lands and sent one straight after the other, confirmed on upright phones
+  in **10 of 12 runs at `8124f74` and 8 of 12 here**, in the four cases where the button passes under the item. With 60 ms or more between them, never, on either build. At 844 × 390 the same
+  pair opens the Playground and withdraws nothing, on either build: that is one of the review's two cases that did not complete. A person's tap lasts longer than that and
+  leaves more time before the next; a slow phone stretches the passage. So A8 has it for a real, slow device, and by tap as well.
+- **Everything above is Chromium with emulated touch.** The 16 px is Chromium's; another browser's may be more. A8 has it.
+## 48. IS-TR-2: this record, corrected by addition
+
+Nothing above is changed. Where a line below differs from one above, this one holds.
+
+| Where | What was said | What holds |
+|---|---|---|
+| Section 38, **IX-AC2** | Met: "6 px or more" | **Met for the mouse, and for a tap 5 px or more inside the control. Not met for a tap at its edge** (F-6): at `8124f74`, tapped twice at one place on its near edge, the Playground's control withdrew the approval at every size. Met now, by TR1-AC1 to AC3 |
+| Section 38, **IX-AC3** | Met: "8 px or more. With section 34's limit" | **The same bound**: a tap at the item's edge restored on upright phones and in a project at 640 × 360, and withdrew there with a 16 px contact. Met now, with section 47's limits |
+| Section 38, IX-AC4 | Met | Restore approval… on the canvas had the same fault at 320 × 568, 11.8 px away, with a 16 px contact at its corner. The review did not find it; E5 did (section 45). Met now |
+| Section 34, "**Limit**" | Scrolling between the two presses can bring the acting button under the pointer | **How little it takes was not said.** The review measured, on upright phones 280 to 390 px wide, with the sheet scrolled down: **12 to 92 px** for a restoration where space was added, 33 to 248 px for other restorations, 69 to 343 px for withdrawals; a press there then **acted in 16 of 16**. The page's own scroll: never. The window 40 or 56 px shorter: 2 of 21 points in one case. **Sideways phones, wide screens and the canvas's button: at no position**; so section 34 was wrong to name 640 × 360. Measured again at this revision in section 47 |
+| Section 31, IX-D4 | Settled over the first frames | **During those frames, on upright phones, the acting button passes under the item** (F-7): for one or two frames, 13 to 73 ms after the first click. The review reached it only with a mouse press released at once; not with a held press, nor by a tap at normal speed; with the processor slowed, clicks landed and none acted. Measured again in section 47, where two instant taps with no time between them reach it too; an A8 item |
+| Section 37.1 | CI failed at **four** intermediate heads | **Five, none intended**: `afc0401` too (M3 at 360 × 640 at A2UI 1.0), the documentation commit just before `ef61734`. Each failed one test and passed 1,512 ([record/ci-intermediate-heads.txt](inspector-safety-revisions-evidence/record/ci-intermediate-heads.txt)). `3b45afc`, red by design, is a sixth red run and not one of them |
+| Section 37, "Performance" | No threshold changed | True, and incomplete. **Two readings of the Overview in CI were above the 1.40 to 1.70 watch range: 1.737 at `1a94b73` and 1.734 at `e994782`**, both below the 2.1 limit. They are recorded as watch-range excursions, not threshold failures, as A6-DECISIONS section 26 did for 1.7257. `8124f74` read 1.691, inside the range. Nothing is recalibrated |
+| Section 36, "**Clear at every place measured**" | Remove, a data field, among others | **Clear for the mouse only.** Every "clear" and "never" of that inventory was measured by where the boxes stand and by the mouse; under about 16 px, or 32 px if the tap may begin outside the control, nothing is established for touch. **A data field's Remove is not clear by tap**: at 320 × 568 its button is 4.4 px away, and two taps 1 px inside the edge removed the field (the review's N-9) |
+| Section 36, **IS-RL-11** | Grants the approval at 320 × 568, 390 × 844 and 640 × 360 | **At 360 × 640 too**, which was not measured. At 844 × 390 the two are 7.2 px apart: a near miss, which a tap may not be |
+| Section 37.1, **IS-RL-15** | "The likely cause is in Playwright 1.61.1" | **An unconfirmed observation; its cause is not established.** The mechanism shown is one that could lose the record; it was never seen to. Not excluded: that the application read the record late, or that the shared fixture was captured before its own write was durable. Retained as a reliability observation, in the test tooling or in the product, not known which |
+
+Recorded from the review, needing nothing here: at A2UI 1.0 at 320 × 568 a third rapid press on Withdraw approval… opens the Playground (N-10), of IR-RL-9's
+kind and not destructive.
+
+## 49. Retained, and for the owner
+
+**F-6 is corrected for IS-RL-8 and IS-RL-6**, with section 47's limits.
+
+| | |
+|---|---|
+| **IS-RL-15** | Retained as an **unconfirmed reliability observation** (section 48). Nothing about it is changed |
+| **A8** | **Every obligation stands**: A6-DECISIONS section 26's, IS-RL-2 to IS-RL-5, and the review's three new checks on real devices (its section 14): **10**, a tap at a control's edge, for what is corrected here and for F-5, IS-RL-1 and IS-RL-7; **11**, the moment after the first press (F-7) on a real, slow device; **12**, the browser's own bars and the keyboard moving the page between two presses |
+| **IS-RL-9 to IS-RL-14** | Not implemented. Section 48 corrects what the inventory said of them |
+| **N-9, N-10** | The review's: a data field's Remove by tap at 320 × 568; a third rapid press at A2UI 1.0. For the owner |
+
+**New, and for the owner: IS-RL-16. The same fault from just outside the edge of two controls whose placement is accepted.** The review accepted F-5, IS-RL-1
+and IS-RL-7 on taps **inside** the control, and those conclusions are not reopened: the 18 px holds there. Its 18 px is less than twice the
+reach, though, so the same tap from **outside** the edge was tried, and measured only ([observation/](inspector-safety-revisions-evidence/observation/)); nothing is changed:
+
+| Control | Distance to the side | Tapped twice from outside its edge, at seven sizes, both versions |
+|---|---|---|
+| **Withdraw approval…** (IS-RL-1) | 18 px at 320, 360, 1,024 and 1,440 px wide; 29.8 px at 375 | **Withdrew at 320 × 568**, by a 16 px contact 3 to 15 px outside, and at 1.0 by Playwright's own tap 9 px outside; and at 375 × 548, 15 px outside |
+| **Restore approval…** (IS-RL-7) | 29.8 px at 320, 360, 375, 1,024 and 1,440 px wide | **Restored at 320 × 568, 360 × 640 and 375 × 548**, by a 16 px contact 15 px outside |
+| **Remove…** (F-5) | 126 px or more | Never |
+
+At the other sizes the two rows never share a height, or the button is 43 px or more away, and nothing acted. A tap that lands on the control itself never acted, which is what the
+review accepted.
+
+The remedy would be the one here, a wider space between the two columns. It is not made, because these three were not to be reopened.
+
+## 50. Regression, criteria, and the stop
+
+At `41b3a5f`, whose application code and tests are the final head's; what follows it is records and evidence.
+
+| What | Result |
+|---|---|
+| `pnpm test`; `pnpm -r typecheck` | 4,598 passed, 3 skipped (`s3-interop.test.ts`, which runs only with `S3_INTEROP=1`; not touched here); clean |
+| Experimental suite, complete, 0.9.1 and 1.0 | 1,587 passed (1,053 and 534), 5 skipped as before, none flaky |
+| **F-5, IR-RL-5, IS-RL-1, IS-RL-7, #199** | In those runs, with none of their lines changed: the spec has 170 lines added since `8124f74` and none removed |
+| The whole spec, three more times in each version | 1,092 of 1,092 |
+| Local-only, smoke, agent, agent with the experimental build | 69; 131; 90; 10: all passed |
+| Performance | No threshold changed. The Overview in CI: 1.636 at `7eb401c`, 1.557 at `94f7b9c`, **1.702 at `41b3a5f`: a third watch-range excursion** (1.40 to 1.70), below the 2.1 limit, on a slower run. Nothing here draws the Overview. In the local suites: 1.638 |
+| **Default artifact** | **Unchanged**, against `8124f74`'s and against `main`'s: no difference beyond per-build values |
+| Experimental and local-only artifacts | One application module differs, by the correction alone ([pair-experimental.txt](inspector-safety-revisions-evidence/isolation/pair-experimental.txt)). `compare-artifacts.py`, which knows nothing of the source, exits 1 in both, for that module and for the chunk loader, which is the same tokens with two one-letter names exchanged |
+| Deployment guards | Both pass |
+| Manifests, from a clean extract | 65 manifests; 64 verify in full, this evidence's and the review's (207 of 207) among them. The other is `a6-2-evidence/main-ci-failure`, 27 of 28, inherited unchanged from `main` ([identity/manifests-at-the-head.txt](inspector-safety-revisions-evidence/identity/manifests-at-the-head.txt)) |
+| Production, GET only | Before and after: the same deployment at 100%; the branch's pushes uploaded previews only ([production/](inspector-safety-revisions-evidence/production/)) |
+| CI at this revision's earlier heads | Red at `7eb401c` and `94f7b9c`, not intended (section 45). **Green at `41b3a5f`, first attempt**: 1,587 experimental tests passed, none flaky ([record/ci-this-revision.txt](inspector-safety-revisions-evidence/record/ci-this-revision.txt)) |
+| Exact-head CI | In the pull request's description: a commit that recorded it would move the head |
+
+| | Met | By |
+|---|---|---|
+| TR1-AC1 | **Yes** | E2, E4, E5; the review's own taps at the edge |
+| TR1-AC2 | **Yes** | E2, E4, E5 |
+| TR1-AC3 | **Yes**: 36.0 px at the least | E1, E3; the routes at 13 sizes; the sweep |
+| TR1-AC4 | **In part.** Each fails first. Of the parts, the distance, the order kept, the raising, and section 45's narrower button and questions of view, are caught by the tests; the space over or under only by the review's timing probe (t8); that the panel is scrolled only once the page has settled, by nothing (t14) | Sections 45 and 46 |
+| TR1-AC5 | **Yes** | The suites above; E3 for "no shared column" |
+| TR1-AC6 | **Yes** | Section 47 |
+| TR2-AC1 | Yes | Section 48 |
+| TR-AC2 | Yes, with CI in the pull request | This section |
+
+**The stop.** Pull request 200 stays a draft, at **targeted independent acceptance**. Nothing was merged, deployed or activated, and
+IS-RL-10 to IS-RL-14 are not implemented. The reliability checkpoint, A7 and A8 are not begun.

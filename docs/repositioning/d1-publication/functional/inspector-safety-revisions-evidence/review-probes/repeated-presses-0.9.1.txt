@@ -1,0 +1,82 @@
+
+Running 24 tests using 2 workers
+
+  ✓   1 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 844x390: the control pressed twice and many times at one place does not act (16.7s)
+  ✓   2 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 320x568: the control pressed twice and many times at one place does not act (17.4s)
+  ✓   3 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 320x568: the control pressed twice and many times at one place does not act (15.5s)
+  ✓   4 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 844x390: the control pressed twice and many times at one place does not act (15.6s)
+  ✓   5 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 320x568: the control pressed twice and many times at one place does not act (16.7s)
+  ✓   6 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 844x390: the control pressed twice and many times at one place does not act (16.6s)
+  ✓   7 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 320x568: the control pressed twice and many times at one place does not act (15.4s)
+  ✓   8 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 844x390: the control pressed twice and many times at one place does not act (15.7s)
+  ✓   9 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 320x568: the control pressed twice and many times at one place does not act (16.7s)
+  ✓  10 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 844x390: the control pressed twice and many times at one place does not act (16.8s)
+  ✓  11 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 320x568: the control pressed twice and many times at one place does not act (15.1s)
+  ✓  12 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 844x390: the control pressed twice and many times at one place does not act (15.0s)
+  ✓  13 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT playground-withdraw 320x568: the control tapped twice and many times at one place does not act (18.4s)
+  ✓  14 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT playground-withdraw 844x390: the control tapped twice and many times at one place does not act (17.5s)
+  ✘  16 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act (3.5s)
+  ✓  15 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 320x568: the control tapped twice and many times at one place does not act (16.0s)
+  ✓  17 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-project 320x568: the control tapped twice and many times at one place does not act (17.1s)
+  ✘  19 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act (3.5s)
+  ✓  18 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-project 844x390: the control tapped twice and many times at one place does not act (17.1s)
+  ✓  20 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 844x390: the control tapped twice and many times at one place does not act (16.0s)
+  ✓  21 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-project 320x568: the control tapped twice and many times at one place does not act (16.9s)
+  ✓  22 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-project 844x390: the control tapped twice and many times at one place does not act (16.6s)
+  ✓  23 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 320x568: the control tapped twice and many times at one place does not act (15.3s)
+  ✓  24 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 844x390: the control tapped twice and many times at one place does not act (14.8s)
+
+
+  1) [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+
+    Error: a second press took the page out of the editor: {"at":0,"fx":0.04,"gap":0,"acted":false,"leftTheEditor":true,"now":"Hotel results"}
+
+      447 |           seen.push({ at, fx, gap, acted: false, leftTheEditor: true, under, now });
+      448 |           note({ p: tap ? "DT" : "D", route: r.id, size, v, ats, presses: seen.length, acted: [], leftTheEditor: seen.filter((q) => q.leftTheEditor), trace: seen, recordUnchanged: JSON.stringify(shape(await authority(page))) === JSON.stringify(before) });
+    > 449 |           throw new Error(`a second press took the page out of the editor: ${JSON.stringify(seen[seen.length - 1])}`);
+          |                 ^
+      450 |         }
+      451 |         try {
+      452 |           acted = await r.acted(page);
+        at pressTwice (/tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:449:17)
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:520:13
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4060-composer-experimental/zz-accept-is-DT-pressed-ag-5bee4-s-at-one-place-does-not-act-composer-experimental/error-context.md
+
+  2) [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act 
+
+    Error: a repeated press did what the confirmation asks about
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "acted": true,
+    +     "after": "closed",
+    +     "at": 0,
+    +     "fx": 0.04,
+    +     "gap": 0,
+    +     "under": undefined,
+    +   },
+    + ]
+
+      492 |   const after = shape(await authority(page));
+      493 |   note({ p: tap ? "DT" : "D", route: r.id, size, v, ats, rowsMeet: r1(byRows.rows), leastAside: r1(byAside.aside), presses: seen.length, acted: seen.filter((s) => s.acted), recordUnchanged: JSON.stringify(after) === JSON.stringify(before), standing: stood === null ? null : [stood, await standing(page)], seen });
+    > 494 |   expect(seen.filter((s) => s.acted), "a repeated press did what the confirmation asks about").toEqual([]);
+          |                                                                                                ^
+      495 |   expect(after, "the authority's record is what it was").toEqual(before);
+      496 |   if (stood !== null) expect(await standing(page)).toBe(stood);
+      497 | };
+        at pressTwice (/tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:494:96)
+        at /tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:520:13
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-t-experimental-4060-composer-experimental/zz-accept-is-DT-pressed-ag-5da10-s-at-one-place-does-not-act-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 844x390: the control tapped twice and many times at one place does not act 
+    [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act 
+  22 passed (3.1m)

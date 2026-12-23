@@ -1,0 +1,25 @@
+== taps-at-8124f74-0.9.1
+  tap   menu-restore-project   320x568  3 runs,  42 repeated presses: acted 0
+  tap   menu-restore-project   360x640  3 runs,   3 repeated presses: acted 3 (ms between the two: [0])
+  tap   menu-restore-sample    320x568  3 runs,  16 repeated presses: acted 2 (ms between the two: [0])
+  tap   menu-restore-sample    360x640  3 runs,  16 repeated presses: acted 2 (ms between the two: [0])
+  tap   menu-withdraw-project  320x568  3 runs,  42 repeated presses: acted 0
+  tap   menu-withdraw-project  360x640  3 runs,  42 repeated presses: acted 0
+  tap   menu-withdraw-sample   320x568  3 runs,  42 repeated presses: acted 0
+  tap   menu-withdraw-sample   360x640  3 runs,   3 repeated presses: acted 3 (ms between the two: [0])
+== taps-at-41b3a5f-0.9.1
+  tap   menu-restore-project   320x568  3 runs,  42 repeated presses: acted 0
+  tap   menu-restore-project   360x640  3 runs,  16 repeated presses: acted 2 (ms between the two: [0])
+  tap   menu-restore-sample    320x568  3 runs,   3 repeated presses: acted 3 (ms between the two: [0])
+  tap   menu-restore-sample    360x640  3 runs,  16 repeated presses: acted 2 (ms between the two: [0])
+  tap   menu-withdraw-project  320x568  3 runs,  42 repeated presses: acted 0
+  tap   menu-withdraw-project  360x640  3 runs,  42 repeated presses: acted 0
+  tap   menu-withdraw-sample   320x568  3 runs,  42 repeated presses: acted 0
+  tap   menu-withdraw-sample   360x640  3 runs,  29 repeated presses: acted 1 (ms between the two: [0])
+== taps-844x390-at-8124f74-0.9.1
+  tap   menu-withdraw-sample   844x390  4 runs,   8 repeated presses: acted 0; opened the Playground 4, nothing withdrawn
+== taps-844x390-at-41b3a5f-0.9.1
+  tap   menu-withdraw-sample   844x390  4 runs,  16 repeated presses: acted 0; opened the Playground 4, nothing withdrawn
+
+aimed at 8124f74, three runs of 16 cases:  25 failed;  23 passed (7.4m);
+aimed at 41b3a5f, three runs of 16 cases:  26 failed;  22 passed (7.7m);
