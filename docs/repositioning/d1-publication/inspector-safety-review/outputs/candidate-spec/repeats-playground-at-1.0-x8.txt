@@ -1,0 +1,5 @@
+== composer-experimental-a2ui-1.0: 120 tests: {'passed': 120}
+  P1   48 tests:  48 passed,   0 failed
+  P2   40 tests:  40 passed,   0 failed
+  P3   32 tests:  32 passed,   0 failed
+

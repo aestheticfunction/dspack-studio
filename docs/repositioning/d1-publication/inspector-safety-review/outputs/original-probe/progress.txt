@@ -1,0 +1,22 @@
+steps 1,2; worktree at 8124f74414e6f1785f62c032a2ad893577c98c55; zz-review-tr3.spec.ts sha256 dd075cff42bda35ca237c2bc695949fe764204f25b0540b71de5ce684d79c846; zz-review-ir.spec.ts sha256 1568d2c96af478908789c9a56659ae3c7b65f084fc8fb1f1e98132bb85db5d42
+03:36:48 UTC: f5-confirmations-at-head
+   exit 0;  180 skipped; 16 passed (27.3m);
+   (the run plan was shortened here: the first plan, stopped by the reviewer after this label, would have taken several hours; see LIMITATIONS.md)
+steps 2,3,4,5,6,7,8; worktree at 8124f74414e6f1785f62c032a2ad893577c98c55; zz-review-tr3.spec.ts sha256 dd075cff42bda35ca237c2bc695949fe764204f25b0540b71de5ce684d79c846; zz-review-ir.spec.ts sha256 1568d2c96af478908789c9a56659ae3c7b65f084fc8fb1f1e98132bb85db5d42
+04:04:43 UTC: f5-confirmation-taps-at-head
+   exit 0;  90 skipped; 8 passed (12.5m);
+04:17:12 UTC: f5-confirmations-at-main
+   exit 0;  52 skipped; 6 passed (10.1m);
+04:27:17 UTC: f5-confirmations-more-sizes-at-head
+   exit 0;  90 skipped; 8 passed (11.2m);
+04:38:33 UTC: f5-double-press-at-head
+   exit 0;  30 skipped; 24 passed (34.9m);
+05:13:30 UTC: f5-double-press-at-main
+   exit 0;  15 skipped; 12 passed (6.5m);
+05:19:59 UTC: rl5-walk-at-head
+   exit 0;  34 skipped; 40 passed (9.3m);
+05:29:19 UTC: rl5-walk-at-main
+   exit 0;  17 skipped; 20 passed (3.8m);
+05:33:09 UTC: rl5-pairs-at-head
+   exit 0;  33 skipped; 4 passed (24.7m);
+05:57:49 UTC: steps 2,3,4,5,6,7,8 done

@@ -1,0 +1,47 @@
+== composer-experimental: 64 tests: {'failed': 52, 'passed': 12}
+  C1    1 tests:   0 passed,   1 failed
+          1 x line 1152: Error: the restoring button is at least N px from where it was pressed | Expected: >= N | Received:    -N
+  M1   11 tests:   1 passed,  10 failed
+          6 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+          3 x line 1123: Error: the withdrawing button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+          1 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+  M2   12 tests:   0 passed,  12 failed
+          6 x line 1136: Error: pressed twice (tap) |  | 
+          6 x line 1136: Error: pressed twice (mouse) |  | 
+  M3    3 tests:   3 passed,   0 failed
+  P1    6 tests:   0 passed,   6 failed
+          6 x line 1025: Error: the withdrawing button is at least N px to the side of where it was pressed | Expected: >= N | Received:    -N
+  P2    5 tests:   0 passed,   5 failed
+          3 x line 1047: Error: pressed twice (mouse) |  | 
+          2 x line 1047: Error: pressed twice (tap) |  | 
+  P3    4 tests:   4 passed,   0 failed
+  X1   10 tests:   0 passed,  10 failed
+         10 x line 922: Error: the restoring button is at least N px to the side of where Restore approval… was pressed | Expected: >= N | Received:    -N
+  X2    8 tests:   0 passed,   8 failed
+          4 x line 932: Error: pressed twice (tap) |  | 
+          4 x line 932: Error: pressed twice (mouse) |  | 
+  X3    4 tests:   4 passed,   0 failed
+== composer-experimental-a2ui-1.0: 64 tests: {'failed': 48, 'passed': 16}
+  C1    1 tests:   0 passed,   1 failed
+          1 x line 1152: Error: the restoring button is at least N px from where it was pressed | Expected: >= N | Received:    -N
+  M1   11 tests:   3 passed,   8 failed
+          4 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+          3 x line 1123: Error: the withdrawing button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+          1 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+  M2   12 tests:   2 passed,  10 failed
+          5 x line 1136: Error: pressed twice (tap) |  | 
+          5 x line 1136: Error: pressed twice (mouse) |  | 
+  M3    3 tests:   3 passed,   0 failed
+  P1    6 tests:   0 passed,   6 failed
+          6 x line 1025: Error: the withdrawing button is at least N px to the side of where it was pressed | Expected: >= N | Received:    -N
+  P2    5 tests:   0 passed,   5 failed
+          3 x line 1047: Error: pressed twice (mouse) |  | 
+          2 x line 1047: Error: pressed twice (tap) |  | 
+  P3    4 tests:   4 passed,   0 failed
+  X1   10 tests:   0 passed,  10 failed
+         10 x line 922: Error: the restoring button is at least N px to the side of where Restore approval… was pressed | Expected: >= N | Received:    -N
+  X2    8 tests:   0 passed,   8 failed
+          4 x line 932: Error: pressed twice (tap) |  | 
+          4 x line 932: Error: pressed twice (mouse) |  | 
+  X3    4 tests:   4 passed,   0 failed
+

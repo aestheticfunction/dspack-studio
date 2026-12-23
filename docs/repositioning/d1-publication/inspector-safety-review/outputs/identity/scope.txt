@@ -1,0 +1,86 @@
+base a7094c0eb4ffc991405323888fcb8ed7720509d0; head 8124f74414e6f1785f62c032a2ad893577c98c55; merge base a7094c0eb4ffc991405323888fcb8ed7720509d0
+== files by status, base...head
+    722 A
+     11 M
+== every file that is not an addition
+M	apps/composer/experimental/workspace/library.tsx
+M	apps/composer/experimental/workspace/playground.tsx
+M	apps/composer/experimental/workspace/state-editor.tsx
+M	apps/composer/experimental/workspace/sticky-clearance.ts
+M	apps/composer/experimental/workspace/version-menu.tsx
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/INTERACTION-READINESS.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/README.md
+M	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/SHA256SUMS
+M	playwright.composer-experimental.config.ts
+== files outside docs/
+A	apps/composer/experimental/workspace/confirm-place.test.ts
+A	apps/composer/experimental/workspace/confirm-place.ts
+M	apps/composer/experimental/workspace/library.tsx
+M	apps/composer/experimental/workspace/playground.tsx
+M	apps/composer/experimental/workspace/state-editor.tsx
+M	apps/composer/experimental/workspace/sticky-clearance.ts
+M	apps/composer/experimental/workspace/version-menu.tsx
+A	e2e/composer-inspector-safety.spec.ts
+M	playwright.composer-experimental.config.ts
+== per commit: paths by area (source = apps/ or packages/ outside tests; test = e2e/ or *.test.*; config; docs)
+1173c20f 22 12:36 docs(interaction-readiness): preserve the final independent review e09306d, unedited | 212 paths | source: none | tests: docs/repositioning/d1-publication/interaction-readiness-second-corrections-review/probes/zz-review.playwright.config.ts  | docs not added, other than the four records: none
+df4262cc 22 12:45 docs(interaction-readiness): closure readings before main CI completes | 41 paths | source: none | tests: none | docs not added, other than the four records: none
+76876aaf 22 13:36 docs(interaction-readiness): accepted, integrated and closed | 24 paths | source: none | tests: none | docs not added, other than the four records: M:docs/repositioning/d1-publication/functional/interaction-readiness-evidence/README.md M:docs/repositioning/d1-publication/functional/interaction-readiness-evidence/SHA256SUMS M:docs/repositioning/d1-publication/functional/interaction-readiness-evidence/closure/tools/main-ci.sh 
+183bc933 22 14:30 docs(inspector-safety): authorization, baseline, reconciliation and plan, before any code | 20 paths | source: none | tests: none | docs not added, other than the four records: none
+095682cc 22 14:53 test(inspector-safety): F-5 and IR-RL-5 in the page, failing first at main's artifact, both  | 14 paths | source: none | tests: e2e/composer-inspector-safety.spec.ts playwright.composer-experimental.config.ts  | docs not added, other than the four records: none
+75d14c1a 22 15:05 fix(composer): a state's Remove… and its removing button never share columns (F-5); a cont | 3 paths | source: apps/composer/experimental/workspace/library.tsx apps/composer/experimental/workspace/state-editor.tsx apps/composer/experimental/workspace/sticky-clearance.ts  | tests: none | docs not added, other than the four records: none
+677673ba 22 15:11 fix(composer): a control taller than the room keeps its caret shown when the tabs are cleare | 2 paths | source: apps/composer/experimental/workspace/sticky-clearance.ts  | tests: e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+9ad89d00 22 15:52 test(inspector-safety): T6 at positions that need each half of IS-D7 | 1 paths | source: none | tests: e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+5d15c3fc 22 17:27 docs(inspector-safety): results, evidence and the stop at independent acceptance | 162 paths | source: none | tests: none | docs not added, other than the four records: none
+cdd87de2 22 19:34 docs(inspector-safety): IS-RL-1 authorized; baseline, reconciliation and acceptance criteria | 10 paths | source: none | tests: none | docs not added, other than the four records: none
+83432286 22 19:39 test(inspector-safety): Withdraw approval… pressed twice (IS-RL-1), failing first at 5d15c | 2 paths | source: none | tests: e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+a336c93c 22 19:49 fix(composer): Withdraw approval… and its withdrawing button never share columns (IS-RL-1) | 2 paths | source: apps/composer/experimental/workspace/library.tsx  | tests: e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+1a94b73a 22 20:00 docs(inspector-safety): IS-RL-1 results so far: failing first, the correction, controls, iso | 58 paths | source: none | tests: none | docs not added, other than the four records: none
+76f18e86 22 20:01 docs(inspector-safety): the regression chain writes outside the repository until its logs ar | 2 paths | source: none | tests: none | docs not added, other than the four records: M:docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence/tools/chain-w.sh M:docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence/tools/regress-w.sh 
+6a3ac108 22 21:20 docs(inspector-safety): IS-RL-1 results, regression, evidence and the stop at independent ac | 27 paths | source: none | tests: none | docs not added, other than the four records: M:docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence/README.md 
+e2bb0d8c 22 22:56 docs(inspector-safety): final extension authorized (IS-RL-7, IS-RL-8, IS-RL-6): CI at 6a3ac1 | 11 paths | source: none | tests: none | docs not added, other than the four records: none
+3b45afc1 22 22:56 test(inspector-safety): X, P, M and C1 for the last three confirmations, written before thei | 1 paths | source: none | tests: e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+55e6d8c2 22 23:01 fix(inspector-safety): Restore approval, the Playground withdrawal and the version menu neve | 6 paths | source: apps/composer/experimental/workspace/confirm-place.ts apps/composer/experimental/workspace/library.tsx apps/composer/experimental/workspace/playground.tsx apps/composer/experimental/workspace/version-menu.tsx  | tests: apps/composer/experimental/workspace/confirm-place.test.ts e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+e994782e 22 23:17 docs(inspector-safety): final extension: failing first in the committed form, isolation, con | 64 paths | source: none | tests: none | docs not added, other than the four records: none
+a54e8d6f 22 23:25 docs(inspector-safety): final extension: what was built, every route measured again, and the | 23 paths | source: none | tests: none | docs not added, other than the four records: M:docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/inventory/probes/pw.config.ts M:docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/inventory/probes/zz-x-inventory-local.spec.ts M:docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/inventory/probes/zz-x-inventory.spec.ts 
+9d269c5e 22 23:43 test(inspector-safety): M1 also holds the menu's confirmation to the side of the item on a p | 1 paths | source: none | tests: e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+41964a8b 22 23:44 docs(inspector-safety): final extension: negative controls and the inventory of the remainin | 43 paths | source: none | tests: none | docs not added, other than the four records: none
+afc04012 23 00:31 docs(inspector-safety): final extension: CI reproduced the failing-first run; the review's o | 7 paths | source: none | tests: none | docs not added, other than the four records: none
+ef617341 23 00:42 test(inspector-safety): closeSheet waits for the focus that closing gives back | 4 paths | source: none | tests: e2e/composer-inspector-safety.spec.ts  | docs not added, other than the four records: none
+4fcd5bed 23 01:26 docs(inspector-safety): regression, repeats, production and the two test faults of the final | 33 paths | source: none | tests: none | docs not added, other than the four records: M:docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/README.md 
+8124f744 23 01:26 docs(inspector-safety): manifests verified; the record names the final extension | 3 paths | source: none | tests: none | docs not added, other than the four records: M:docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/SHA256SUMS 
+== sealed evidence: commits that touch each directory
+-- functional/inspector-safety-evidence:
+   5d15c3fc docs(inspector-safety): results, evidence and the stop at independent acceptance
+   095682cc test(inspector-safety): F-5 and IR-RL-5 in the page, failing first at main's artifact, both A2UI versions
+   183bc933 docs(inspector-safety): authorization, baseline, reconciliation and plan, before any code
+   modified or deleted after first added: 
+-- functional/inspector-safety-withdrawal-evidence:
+   6a3ac108 docs(inspector-safety): IS-RL-1 results, regression, evidence and the stop at independent acceptance
+   76f18e86 docs(inspector-safety): the regression chain writes outside the repository until its logs are complete
+   1a94b73a docs(inspector-safety): IS-RL-1 results so far: failing first, the correction, controls, isolation; regressi
+   cdd87de2 docs(inspector-safety): IS-RL-1 authorized; baseline, reconciliation and acceptance criteria, before any cod
+   modified or deleted after first added:       1 M	docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence/README.md;      1 M	docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence/tools/chain-w.sh;      1 M	docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence/tools/regress-w.sh;
+-- functional/inspector-safety-final-evidence:
+   8124f744 docs(inspector-safety): manifests verified; the record names the final extension
+   4fcd5bed docs(inspector-safety): regression, repeats, production and the two test faults of the final extension
+   ef617341 test(inspector-safety): closeSheet waits for the focus that closing gives back
+   afc04012 docs(inspector-safety): final extension: CI reproduced the failing-first run; the review's own walk; evidenc
+   41964a8b docs(inspector-safety): final extension: negative controls and the inventory of the remaining confirmations
+   a54e8d6f docs(inspector-safety): final extension: what was built, every route measured again, and the inventory measu
+   e994782e docs(inspector-safety): final extension: failing first in the committed form, isolation, control changes and
+   e2bb0d8c docs(inspector-safety): final extension authorized (IS-RL-7, IS-RL-8, IS-RL-6): CI at 6a3ac10, baseline, pla
+   modified or deleted after first added:       1 M	docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/README.md;      1 M	docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/SHA256SUMS;      1 M	docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/inventory/probes/pw.config.ts;      1 M	docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/inventory/probes/zz-x-inventory-local.spec.ts;      1 M	docs/repositioning/d1-publication/functional/inspector-safety-final-evidence/inventory/probes/zz-x-inventory.spec.ts;
+-- functional/interaction-readiness-evidence:
+   76876aaf docs(interaction-readiness): accepted, integrated and closed
+   df4262cc docs(interaction-readiness): closure readings before main CI completes
+   modified or deleted after first added:       1 M	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/README.md;      1 M	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/SHA256SUMS;      1 M	docs/repositioning/d1-publication/functional/interaction-readiness-evidence/closure/tools/main-ci.sh;
+== the preserved independent review (interaction-readiness-second-corrections-review) against its publication e09306d
+tree at e09306d: c2e9666c31f07455f2d37c235022bde56a78ce99; tree at head: c2e9666c31f07455f2d37c235022bde56a78ce99
+== performance thresholds: lines that name them, base against head
+unchanged: e2e/composer-blocks-a11y.spec.ts
+unchanged: e2e/composer-d13a.spec.ts
+unchanged: e2e/composer-v2-stage.spec.ts
+unchanged: e2e/composer-v5-drawing.spec.ts

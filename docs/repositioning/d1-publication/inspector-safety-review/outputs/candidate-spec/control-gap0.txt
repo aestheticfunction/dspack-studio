@@ -1,0 +1,8 @@
+== composer-experimental: 27 tests: {'passed': 18, 'failed': 9}
+  C1    1 tests:   1 passed,   0 failed
+  M1   11 tests:   5 passed,   6 failed
+          6 x line 1124: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+  M2   12 tests:   9 passed,   3 failed
+          3 x line 1136: Error: pressed twice (tap) |  | 
+  M3    3 tests:   3 passed,   0 failed
+

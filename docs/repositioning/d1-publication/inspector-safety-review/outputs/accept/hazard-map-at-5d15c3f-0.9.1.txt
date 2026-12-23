@@ -1,0 +1,439 @@
+
+Running 33 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 320x568: pressed once at every place, the acting button is never under the control's box (28.6s)
+  ✘   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 280x653: pressed once at every place, the acting button is never under the control's box (32.6s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 344x882: pressed once at every place, the acting button is never under the control's box (27.3s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 360x640: pressed once at every place, the acting button is never under the control's box (26.8s)
+  ✘   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 375x548: pressed once at every place, the acting button is never under the control's box (25.3s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 375x667: pressed once at every place, the acting button is never under the control's box (25.2s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 390x664: pressed once at every place, the acting button is never under the control's box (24.8s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 390x844: pressed once at every place, the acting button is never under the control's box (24.4s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 412x915: pressed once at every place, the acting button is never under the control's box (25.1s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 540x720: pressed once at every place, the acting button is never under the control's box (24.4s)
+  ✘  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 480x320: pressed once at every place, the acting button is never under the control's box (21.8s)
+  ✘  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 568x320: pressed once at every place, the acting button is never under the control's box (22.6s)
+  ✘  13 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 640x360: pressed once at every place, the acting button is never under the control's box (25.0s)
+  ✘  14 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 667x375: pressed once at every place, the acting button is never under the control's box (26.4s)
+  ✘  15 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 800x360: pressed once at every place, the acting button is never under the control's box (25.4s)
+  ✘  16 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 844x390: pressed once at every place, the acting button is never under the control's box (25.6s)
+  ✘  17 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 880x450: pressed once at every place, the acting button is never under the control's box (27.8s)
+  ✘  18 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 932x430: pressed once at every place, the acting button is never under the control's box (33.4s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 899x700: pressed once at every place, the acting button is never under the control's box (27.7s)
+  ✓  20 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 900x700: pressed once at every place, the acting button is never under the control's box (29.9s)
+  ✘  21 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1024x480: pressed once at every place, the acting button is never under the control's box (32.9s)
+  ✓  22 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1024x768: pressed once at every place, the acting button is never under the control's box (26.7s)
+  ✓  24 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1366x768: pressed once at every place, the acting button is never under the control's box (27.2s)
+  ✘  23 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1280x480: pressed once at every place, the acting button is never under the control's box (32.5s)
+  ✓  25 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1440x900: pressed once at every place, the acting button is never under the control's box (27.7s)
+  ✘  26 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 280x653: pressed once at every place, the acting button is never under the control's box (47.0s)
+  ✘  27 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 320x568: pressed once at every place, the acting button is never under the control's box (43.4s)
+  ✘  28 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 375x548: pressed once at every place, the acting button is never under the control's box (41.4s)
+  ✘  29 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 640x360: pressed once at every place, the acting button is never under the control's box (30.1s)
+  ✘  30 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 844x390: pressed once at every place, the acting button is never under the control's box (32.0s)
+  ✓  31 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 899x700: pressed once at every place, the acting button is never under the control's box (44.1s)
+  ✘  32 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 1024x480: pressed once at every place, the acting button is never under the control's box (44.2s)
+  ✓  33 [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 1440x900: pressed once at every place, the acting button is never under the control's box (51.1s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 280x653: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 32)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-84965-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 320x568: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 28)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-6d9b4-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 375x548: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 25)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-622d5-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 480x320: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 18)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 6
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-bd829-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 568x320: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 18)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 5
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-7d192-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 640x360: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 21)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 5
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-edaa3-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 667x375: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 22)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 5
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-ab87a-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 800x360: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 21)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 6
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-18a1c-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 844x390: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 23)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 5
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-c0c4d-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 880x450: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 23)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-62a68-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 932x430: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 29)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-85440-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1024x480: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 29)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 5
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-94222-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1280x480: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 30)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 5
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-sa-c0fc7-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 280x653: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 40)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 14
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-pr-e2b86-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 320x568: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 35)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 13
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-pr-6620e-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 375x548: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 34)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 10
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-pr-bf694-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 640x360: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 20)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 8
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-pr-f09a2-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 844x390: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 23)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-pr-11d13-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 1024x480: pressed once at every place, the acting button is never under the control's box 
+
+    Error: places at which the acting button came under the pressed control's box (of 36)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 5
+
+      390 |           note({ p: "H", route: r.id, size, v: versionOf(info), places: out.length, hazards, least: r1(least), leastAside: asides.length ? Math.min(...asides) : null, sidewaysEverywhere: asides.every((x) => x >= 7.5), out });
+      391 |           expect(out.length, "the control is pressed somewhere").toBeGreaterThan(0);
+    > 392 |           expect(hazards, `places at which the acting button came under the pressed control's box (of ${out.length})`).toBe(0);
+          |                                                                                                                        ^
+      393 |         });
+      394 |     });
+      395 |
+        at /home/user/pr200/e2e/zz-accept-is.spec.ts:392:120
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/accept/results-hazard-map-at-5d15c3f-0.9.1/zz-accept-is-H-withdraw-pr-f2990-ver-under-the-control-s-box-composer-experimental/error-context.md
+
+  19 failed
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 280x653: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 320x568: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 375x548: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 480x320: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 568x320: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 640x360: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 667x375: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 800x360: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 844x390: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 880x450: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 932x430: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1024x480: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-sample › H withdraw-sample 1280x480: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 280x653: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 320x568: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 375x548: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 640x360: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 844x390: pressed once at every place, the acting button is never under the control's box 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:360:9 › H withdraw-project › H withdraw-project 1024x480: pressed once at every place, the acting button is never under the control's box 
+  14 passed (8.9m)

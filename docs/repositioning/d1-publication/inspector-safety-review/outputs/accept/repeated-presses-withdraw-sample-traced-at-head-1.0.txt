@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/zz-accept-is-e.spec.ts:503:11 › D: pressed again for real › D withdraw-sample 320x568: the control pressed twice and many times at one place does not act (27.5s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/zz-accept-is-e.spec.ts:503:11 › D: pressed again for real › D withdraw-sample 320x568: the control pressed twice and many times at one place does not act 
+
+    TimeoutError: locator.getAttribute: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-status')
+
+
+      177 |       ? Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, /At$|^at$|time|Time/.test(k) && typeof x === "string" ? "<time>" : shape(x)]))
+      178 |       : v;
+    > 179 | const standing = (page: Page) => page.getByTestId("version-status").getAttribute("data-standing");
+          |                                                                     ^
+      180 |
+      181 | type Box = { left: number; top: number; right: number; bottom: number };
+      182 | type Route = {
+        at standing (/home/user/pr200/e2e/zz-accept-is-e.spec.ts:179:69)
+        at Object.withdrawnNow (/home/user/pr200/e2e/zz-accept-is-e.spec.ts:220:113)
+        at pressTwice (/home/user/pr200/e2e/zz-accept-is-e.spec.ts:469:15)
+        at /home/user/pr200/e2e/zz-accept-is-e.spec.ts:505:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/k10/results-repeated-presses-withdraw-sample-traced-at-head-1.0/zz-accept-is-e-D-pressed-a-a58af-s-at-one-place-does-not-act-composer-experimental-a2ui-1-0/error-context.md
+
+  1 failed
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept-is-e.spec.ts:503:11 › D: pressed again for real › D withdraw-sample 320x568: the control pressed twice and many times at one place does not act 

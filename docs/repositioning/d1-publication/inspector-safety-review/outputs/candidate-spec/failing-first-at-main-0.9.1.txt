@@ -1,0 +1,19 @@
+== composer-experimental: 53 tests: {'failed': 36, 'passed': 17}
+  S1    8 tests:   0 passed,   8 failed
+          5 x line 157: Error: others depend on it: the removing button is at least N px to the side of where Remove… was pressed | Expected: >= N | Received:    -N
+          3 x line 157: Error: nothing depends on it: the removing button is at least N px to the side of where Remove… was pressed | Expected: >= N | Received:    -N
+  S2   12 tests:   0 passed,  12 failed
+          6 x line 189: Error: pressed twice (tap): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+          6 x line 189: Error: pressed twice (mouse): [{"at":"left","gap":N,"opened":true,"removed":true,"confirmation":"closed"}] |  | 
+  S3    6 tests:   6 passed,   0 failed
+  T1    8 tests:   0 passed,   8 failed
+          8 x line 358: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T2    4 tests:   0 passed,   4 failed
+          4 x line 393: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T3    4 tests:   3 passed,   1 failed
+          1 x line 413: Error: expect(received).toEqual(expected) // deep equality |  | 
+  T4    5 tests:   5 passed,   0 failed
+  T5    3 tests:   3 passed,   0 failed
+  T6    3 tests:   0 passed,   3 failed
+          3 x line 546: Error: expect(received).toEqual(expected) // deep equality |  | 
+

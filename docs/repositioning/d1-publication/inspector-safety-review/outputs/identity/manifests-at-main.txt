@@ -1,0 +1,60 @@
+commit a7094c0eb4ffc991405323888fcb8ed7720509d0: 58 manifests
+OK   docs/blocks/stage3: 16 of 16
+OK   docs/repositioning/d1-publication/a1-c-a1-1-review/evidence (paths from the directory above): 41 of 41
+OK   docs/repositioning/d1-publication/a1-c-a1-2-review/evidence (paths from the directory above): 51 of 51
+OK   docs/repositioning/d1-publication/a1-review/evidence (paths from the directory above): 41 of 41
+OK   docs/repositioning/d1-publication/a3-corrections-review/evidence: 16 of 16
+OK   docs/repositioning/d1-publication/a3-review/evidence: 32 of 32
+OK   docs/repositioning/d1-publication/a4-corrections-review/evidence: 66 of 66
+OK   docs/repositioning/d1-publication/a4-review/evidence: 44 of 44
+OK   docs/repositioning/d1-publication/a4-sf1-review/evidence: 47 of 47
+OK   docs/repositioning/d1-publication/a5-corrections-review: 104 of 104
+OK   docs/repositioning/d1-publication/a5-n1-review: 52 of 52
+OK   docs/repositioning/d1-publication/a5-review: 125 of 125
+OK   docs/repositioning/d1-publication/a6-1-corrections-review: 55 of 55
+OK   docs/repositioning/d1-publication/a6-1-review: 94 of 94
+OK   docs/repositioning/d1-publication/a6-2-corrections-review: 31 of 31
+OK   docs/repositioning/d1-publication/a6-2-review: 69 of 69
+OK   docs/repositioning/d1-publication/a6-3a-corrections-review: 56 of 56
+OK   docs/repositioning/d1-publication/a6-3a-review: 68 of 68
+OK   docs/repositioning/d1-publication/a6-3b-corrections-review: 65 of 65
+OK   docs/repositioning/d1-publication/a6-3b-review: 69 of 69
+OK   docs/repositioning/d1-publication/a6a-corrections-review: 86 of 86
+OK   docs/repositioning/d1-publication/a6a-review: 102 of 102
+OK   docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence: 129 of 129
+OK   docs/repositioning/d1-publication/f2-emitter-rc-review/evidence (paths from the directory above): 36 of 36
+OK   docs/repositioning/d1-publication/f2-g1-generator-review/evidence: 50 of 50
+OK   docs/repositioning/d1-publication/f2-s1-review/evidence: 38 of 38
+OK   docs/repositioning/d1-publication/functional/a6-1-evidence: 47 of 47
+OK   docs/repositioning/d1-publication/functional/a6-2-architecture-evidence: 22 of 22
+OK   docs/repositioning/d1-publication/functional/a6-2-evidence: 53 of 53; unlisted files beneath: 39
+OK   docs/repositioning/d1-publication/functional/a6-2-evidence/closure: 10 of 10
+FAIL docs/repositioning/d1-publication/functional/a6-2-evidence/main-ci-failure: 27 of 28; missing production/prod-specs.log
+OK   docs/repositioning/d1-publication/functional/a6-3-architecture-evidence: 65 of 65
+OK   docs/repositioning/d1-publication/functional/a6-3a-evidence: 68 of 68; unlisted files beneath: 242
+OK   docs/repositioning/d1-publication/functional/a6-3a-evidence/closure: 48 of 48
+OK   docs/repositioning/d1-publication/functional/a6-3a-evidence/corrections: 93 of 93
+OK   docs/repositioning/d1-publication/functional/a6-3a-evidence/r1: 98 of 98
+OK   docs/repositioning/d1-publication/functional/a6-3b-evidence: 400 of 400
+OK   docs/repositioning/d1-publication/functional/a6-3b-evidence/ci/a51cdd4-failure: 9 of 9; unlisted files beneath: 1
+OK   docs/repositioning/d1-publication/functional/a6-3b-evidence/closure: 53 of 53
+OK   docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections: 94 of 94
+OK   docs/repositioning/d1-publication/functional/a6-3b-evidence/n7/investigation: 73 of 73
+OK   docs/repositioning/d1-publication/functional/a6-architecture-evidence: 21 of 21
+OK   docs/repositioning/d1-publication/functional/interaction-readiness-evidence: 493 of 493
+OK   docs/repositioning/d1-publication/functional/l-2-evidence: 168 of 168
+OK   docs/repositioning/d1-publication/functional/l-2-evidence/closure: 16 of 16
+OK   docs/repositioning/d1-publication/functional/l-2-evidence/main-ci-failure: 53 of 53
+OK   docs/repositioning/d1-publication/functional/recovery-ux-evidence: 115 of 115
+OK   docs/repositioning/d1-publication/functional/recovery-ux-evidence/closure: 56 of 56
+OK   docs/repositioning/d1-publication/interaction-readiness-corrections-review: 158 of 158
+OK   docs/repositioning/d1-publication/interaction-readiness-review: 144 of 144
+OK   docs/repositioning/d1-publication/l-2-corrections-review: 39 of 39
+OK   docs/repositioning/d1-publication/l-2-review: 66 of 66
+OK   docs/repositioning/d1-publication/recovery-ux-review: 104 of 104
+OK   docs/repositioning/d1-publication/v5-final-review/evidence (paths from the directory above): 49 of 49
+OK   docs/repositioning/d1-publication/v6-c1-review/evidence (paths from the directory above): 20 of 20
+OK   docs/repositioning/d1-publication/v6-final-review/evidence (paths from the directory above): 91 of 91
+OK   docs/repositioning/d1-publication/v6b-m1-review/evidence (paths from the directory above): 28 of 28
+OK   docs/repositioning/d1-publication/v6b-review/evidence (paths from the directory above): 96 of 96
+57 of 58 verify in full

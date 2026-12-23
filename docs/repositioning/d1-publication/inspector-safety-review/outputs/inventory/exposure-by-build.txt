@@ -1,0 +1,13 @@
+marker (control)                                            default  experimental  local-only
+Really remove? (IS-RL-10 the default Projects page's confirmation)        1             0           0
+approve-protocol (IS-RL-11 the approval dialog)                   0             1           1
+Remove what was copied (IS-RL-12 an unfinished restore)           0             1           1
+project-remove (IS-RL-12 a project's card menu)                   0             1           1
+Discard draft v (IS-RL-12 the version menu)                       0             1           1
+bw-step-remove (IS-RL-13 Build: Remove step)                      0             1           1
+Stop publishing (IS-RL-14 connected)                              0             0           1
+Publish to an agent group (IS-RL-14 connected)                    0             0           1
+pg-withdraw-confirm-button (IS-RL-8 the Playground's withdrawal (this increment))        0             1           1
+withdraw-confirm-button (IS-RL-1 and IS-RL-6 (this increment))        0             1           1
+restore-confirm-button (IS-RL-7 and IS-RL-6 (this increment))        0             1           1
+state-remove-confirm (F-5 a state's removal (this increment))        0             1           1

@@ -1,0 +1,15 @@
+
+Running 10 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F withdraw-sample 360x640: tapped again at the point nearest the acting button, with a wider contact (33.8s)
+  ✓   1 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F withdraw-sample 320x568: tapped again at the point nearest the acting button, with a wider contact (34.5s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F withdraw-project 320x568: tapped again at the point nearest the acting button, with a wider contact (38.7s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F withdraw-project 360x640: tapped again at the point nearest the acting button, with a wider contact (38.8s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F restore-sample 320x568: tapped again at the point nearest the acting button, with a wider contact (35.8s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F restore-sample 360x640: tapped again at the point nearest the acting button, with a wider contact (35.2s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F restore-project 320x568: tapped again at the point nearest the acting button, with a wider contact (40.4s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F restore-project 360x640: tapped again at the point nearest the acting button, with a wider contact (40.9s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F canvas-restore-sample 360x640: tapped again at the point nearest the acting button, with a wider contact (31.9s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-finger.spec.ts:297:7 › F: a contact as wide as a finger › F canvas-restore-sample 320x568: tapped again at the point nearest the acting button, with a wider contact (34.3s)
+
+  10 passed (3.1m)

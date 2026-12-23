@@ -1,0 +1,8 @@
+== composer-experimental: 15 tests: {'failed': 11, 'passed': 4}
+  P1    6 tests:   0 passed,   6 failed
+          6 x line 1025: Error: the withdrawing button is at least N px to the side of where it was pressed | Expected: >= N | Received:    -N
+  P2    5 tests:   0 passed,   5 failed
+          3 x line 1047: Error: pressed twice (mouse) |  | 
+          2 x line 1047: Error: pressed twice (tap) |  | 
+  P3    4 tests:   4 passed,   0 failed
+
