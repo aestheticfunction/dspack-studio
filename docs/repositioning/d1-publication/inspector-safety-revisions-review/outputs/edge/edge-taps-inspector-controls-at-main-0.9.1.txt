@@ -1,0 +1,17 @@
+
+Running 12 tests using 3 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (30.7s)
+  ✓   2 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 375x548: tapped twice at one place, inside and outside the edge that faces the acting button (31.9s)
+  ✓   3 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (32.0s)
+  ✓   5 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E withdraw-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (24.7s)
+  ✓   4 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button (36.2s)
+  ✓   6 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E withdraw-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (38.2s)
+  ✓   7 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E withdraw-sample 375x548: tapped twice at one place, inside and outside the edge that faces the acting button (25.5s)
+  ✓   9 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E restore-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (24.8s)
+  ✓   8 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E withdraw-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button (37.3s)
+  ✓  10 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E restore-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (25.8s)
+  ✓  11 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E restore-sample 375x548: tapped twice at one place, inside and outside the edge that faces the acting button (24.1s)
+  ✓  12 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E restore-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button (36.9s)
+
+  12 passed (2.4m)

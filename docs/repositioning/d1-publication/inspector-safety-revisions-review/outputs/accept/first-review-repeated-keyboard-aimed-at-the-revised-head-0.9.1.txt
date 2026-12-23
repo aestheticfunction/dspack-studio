@@ -1,0 +1,229 @@
+
+Running 144 tests using 3 workers
+
+  ✓    3 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-dependents 640x360: the control pressed twice and many times at one place does not act (33.8s)
+  ✓    1 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-dependents 320x568: the control pressed twice and many times at one place does not act (35.7s)
+  ✓    2 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-alone 320x568: the control pressed twice and many times at one place does not act (35.8s)
+  ✓    5 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-sample 320x568: the control pressed twice and many times at one place does not act (19.6s)
+  ✓    6 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-sample 640x360: the control pressed twice and many times at one place does not act (30.7s)
+  ✓    4 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-alone 640x360: the control pressed twice and many times at one place does not act (35.9s)
+  ✓    9 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-sample 320x568: the control pressed twice and many times at one place does not act (19.4s)
+  ✓    7 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-project 320x568: the control pressed twice and many times at one place does not act (34.9s)
+  ✓    8 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-project 640x360: the control pressed twice and many times at one place does not act (32.6s)
+  ✓   12 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-project 640x360: the control pressed twice and many times at one place does not act (19.4s)
+  ✓   10 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-sample 640x360: the control pressed twice and many times at one place does not act (29.6s)
+  ✓   11 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-project 320x568: the control pressed twice and many times at one place does not act (35.0s)
+  ✓   14 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 640x360: the control pressed twice and many times at one place does not act (20.1s)
+  ✓   13 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 320x568: the control pressed twice and many times at one place does not act (21.1s)
+  ✓   15 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 320x568: the control pressed twice and many times at one place does not act (18.3s)
+  ✓   16 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 640x360: the control pressed twice and many times at one place does not act (18.8s)
+  ✓   17 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 320x568: the control pressed twice and many times at one place does not act (20.8s)
+  ✘   19 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 320x568: the control pressed twice and many times at one place does not act (4.6s)
+  ✓   18 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 640x360: the control pressed twice and many times at one place does not act (20.4s)
+  ✓   21 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 320x568: the control pressed twice and many times at one place does not act (18.9s)
+  ✓   22 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 640x360: the control pressed twice and many times at one place does not act (18.4s)
+  ✓   20 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 640x360: the control pressed twice and many times at one place does not act (30.2s)
+  ✓   23 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 320x568: the control pressed twice and many times at one place does not act (16.4s)
+  ✓   24 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 640x360: the control pressed twice and many times at one place does not act (17.2s)
+  ✓   25 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT state-remove-dependents 320x568: the control tapped twice and many times at one place does not act (37.8s)
+  ✓   26 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT state-remove-dependents 640x360: the control tapped twice and many times at one place does not act (36.4s)
+  ✓   27 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT state-remove-alone 320x568: the control tapped twice and many times at one place does not act (37.6s)
+  ✓   29 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-sample 320x568: the control tapped twice and many times at one place does not act (17.6s)
+  ✓   28 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT state-remove-alone 640x360: the control tapped twice and many times at one place does not act (32.6s)
+  ✓   30 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-sample 640x360: the control tapped twice and many times at one place does not act (28.8s)
+  ✓   31 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-project 320x568: the control tapped twice and many times at one place does not act (32.1s)
+  ✓   33 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-sample 320x568: the control tapped twice and many times at one place does not act (18.8s)
+  ✓   32 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-project 640x360: the control tapped twice and many times at one place does not act (32.2s)
+  ✓   36 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-project 640x360: the control tapped twice and many times at one place does not act (18.5s)
+  ✓   34 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-sample 640x360: the control tapped twice and many times at one place does not act (30.4s)
+  ✓   35 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-project 320x568: the control tapped twice and many times at one place does not act (33.9s)
+  ✓   37 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT playground-withdraw 320x568: the control tapped twice and many times at one place does not act (19.6s)
+  ✓   38 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT playground-withdraw 640x360: the control tapped twice and many times at one place does not act (18.6s)
+  ✓   39 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 320x568: the control tapped twice and many times at one place does not act (16.2s)
+  ✓   40 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 640x360: the control tapped twice and many times at one place does not act (16.4s)
+  ✓   42 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-project 640x360: the control tapped twice and many times at one place does not act (19.4s)
+  ✓   43 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 320x568: the control tapped twice and many times at one place does not act (16.6s)
+  ✓   41 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-project 320x568: the control tapped twice and many times at one place does not act (32.5s)
+  ✓   44 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 640x360: the control tapped twice and many times at one place does not act (31.5s)
+  ✓   46 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-project 640x360: the control tapped twice and many times at one place does not act (20.8s)
+  ✓   45 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-project 320x568: the control tapped twice and many times at one place does not act (35.9s)
+  ✓   47 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 320x568: the control tapped twice and many times at one place does not act (16.7s)
+  ✓   48 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 640x360: the control tapped twice and many times at one place does not act (17.6s)
+  ✓   49 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-dependents 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.1s)
+  ✓   50 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-dependents 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.9s)
+  ✓   51 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-dependents 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.9s)
+  ✓   52 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-dependents 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.6s)
+  ✓   53 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-alone 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.2s)
+  ✓   54 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-alone 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.7s)
+  ✓   55 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-alone 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.5s)
+  ✓   56 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K state-remove-alone 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.9s)
+  ✓   58 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (3.3s)
+  ✓   57 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.0s)
+  ✓   60 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (3.9s)
+  ✓   59 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.1s)
+  ✓   61 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.4s)
+  ✓   62 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.0s)
+  ✓   63 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (6.4s)
+  ✓   64 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.8s)
+  ✓   65 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.2s)
+  ✓   66 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.7s)
+  ✓   67 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.7s)
+  ✓   68 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.0s)
+  ✓   69 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.4s)
+  ✓   70 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (8.2s)
+  ✓   71 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.8s)
+  ✓   72 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.1s)
+  ✓   74 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.5s)
+  ✓   73 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.2s)
+  ✓   75 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.9s)
+  ✓   76 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K playground-withdraw 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.6s)
+  ✓   77 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.3s)
+  ✓   78 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.1s)
+  ✓   79 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.2s)
+  ✓   80 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.2s)
+  ✓   81 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.4s)
+  ✓   82 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.2s)
+  ✓   83 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.4s)
+  ✓   85 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (5.4s)
+  ✓   86 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.4s)
+  ✓   84 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-withdraw-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (7.6s)
+  ✓   87 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (4.9s)
+  ✓   88 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.5s)
+  ✓   89 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.4s)
+  ✓   90 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (6.9s)
+  ✓   91 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (7.0s)
+  ✓   92 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K menu-restore-project 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (5.3s)
+  ✓   94 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 320x568 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (3.2s)
+  ✓   93 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 320x568 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.6s)
+  ✓   95 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 640x360 Enter: opened by Enter; focus, order, the safe button, Escape, then the acting button by Enter (3.4s)
+  ✓   96 [composer-experimental] › e2e/zz-accept-is.spec.ts:632:11 › K: the keyboard › K canvas-restore-sample 640x360 Space: opened by Space; focus, order, the safe button, Escape, then the acting button by Space (4.0s)
+  ✓   97 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-dependents 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (7.7s)
+  ✓   98 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-dependents 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (7.6s)
+  ✓   99 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-alone 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (8.1s)
+  ✓  101 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (3.1s)
+  ✓  102 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (3.1s)
+  ✓  100 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-alone 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (8.0s)
+  ✓  103 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (5.7s)
+  ✓  105 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (3.4s)
+  ✓  104 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (5.2s)
+  ✓  106 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (4.2s)
+  ✓  107 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (5.6s)
+  ✓  108 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (5.6s)
+  ✓  109 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A playground-withdraw 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (4.9s)
+  ✓  111 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (3.8s)
+  ✓  110 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A playground-withdraw 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (5.2s)
+  ✓  112 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (4.7s)
+  ✓  113 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (6.7s)
+  ✓  114 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (6.3s)
+  ✓  115 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (3.9s)
+  ✓  116 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (4.1s)
+  ✓  117 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (5.9s)
+  ✓  119 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A canvas-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (2.8s)
+  ✓  120 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A canvas-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (3.1s)
+  ✓  121 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-dependents 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (7.5s)
+  ✓  122 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-dependents 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (7.2s)
+  ✓  123 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-alone 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (7.4s)
+  ✓  124 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-alone 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (7.2s)
+  ✓  125 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (2.9s)
+  ✓  126 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.1s)
+  ✓  127 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (6.0s)
+  ✓  128 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (5.7s)
+  ✓  129 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (3.1s)
+  ✘  118 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (34.3s)
+  ✓  130 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (3.5s)
+  ✓  131 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (6.0s)
+  ✓  133 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT playground-withdraw 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (5.2s)
+  ✓  132 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (6.9s)
+  ✓  134 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT playground-withdraw 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (5.1s)
+  ✓  135 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (3.7s)
+  ✓  136 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (3.4s)
+  ✓  139 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (3.9s)
+  ✓  137 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (6.1s)
+  ✓  138 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (6.0s)
+  ✓  140 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (3.8s)
+  ✓  143 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT canvas-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (4.0s)
+  ✓  142 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (6.6s)
+  ✓  144 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT canvas-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (3.9s)
+  ✘  141 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (35.7s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 320x568: the control pressed twice and many times at one place does not act 
+
+    Error: a repeated press did what the confirmation asks about
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "acted": true,
+    +     "after": "closed",
+    +     "at": 0,
+    +     "fx": 0.04,
+    +     "gap": 0,
+    +     "under": undefined,
+    +   },
+    + ]
+
+      492 |   const after = shape(await authority(page));
+      493 |   note({ p: tap ? "DT" : "D", route: r.id, size, v, ats, rowsMeet: r1(byRows.rows), leastAside: r1(byAside.aside), presses: seen.length, acted: seen.filter((s) => s.acted), recordUnchanged: JSON.stringify(after) === JSON.stringify(before), standing: stood === null ? null : [stood, await standing(page)], seen });
+    > 494 |   expect(seen.filter((s) => s.acted), "a repeated press did what the confirmation asks about").toEqual([]);
+          |                                                                                                ^
+      495 |   expect(after, "the authority's record is what it was").toEqual(before);
+      496 |   if (stood !== null) expect(await standing(page)).toBe(stood);
+      497 | };
+        at pressTwice (/home/user/pr200-r/e2e/zz-accept-is.spec.ts:494:96)
+        at /home/user/pr200-r/e2e/zz-accept-is.spec.ts:520:13
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-first-review-repeated-keyboard-aimed-at-the-revised-head-0.9.1/zz-accept-is-D-pressed-aga-26a25-s-at-one-place-does-not-act-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /home/user/pr200-r/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-first-review-repeated-keyboard-aimed-at-the-revised-head-0.9.1/zz-accept-is-A-aimed-at-A--48171-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /home/user/pr200-r/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-first-review-repeated-keyboard-aimed-at-the-revised-head-0.9.1/zz-accept-is-AT-aimed-at-A-18f78-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  3 failed
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 320x568: the control pressed twice and many times at one place does not act 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+  141 passed (10.3m)

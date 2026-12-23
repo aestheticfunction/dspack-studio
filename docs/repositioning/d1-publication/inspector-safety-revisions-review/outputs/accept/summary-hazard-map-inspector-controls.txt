@@ -1,0 +1,8 @@
+== first-review-hazard-map-inspector-controls-at-the-revised-head-0.9.1: hazard map (one press at every place; 21 points of the pressed box watched every frame and tick)
+route                      sizes places hazard places sizes with a hazard least sideways least clear  how placed (places)
+restore-sample                 7    218             0                   0           29.8        29.8  {'beside': 218}
+state-remove-alone             7    222             0                   0           86.1        86.1  {'beside': 222}
+state-remove-dependents        7    222             0                   0           18.3        18.3  {'beside': 222}
+withdraw-sample                7    184             0                   0             18          18  {'beside': 184}
+total                         28    846             0
+

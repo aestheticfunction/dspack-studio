@@ -1,0 +1,29 @@
+16:57:49 UTC: reach-on-a-bare-page [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=3] zz-accept2-reach.spec.ts sha256 8c8e9f3504d6650a
+   17:06:27 UTC: reach-on-a-bare-page exit 0;  3 passed (8.6m);
+17:16:56 UTC: reach-with-the-pages-lengths-scaled [REVIEW_PROJECT=composer-experimental REVIEW_PORT=3361 REVIEW_WORKERS=1] zz-accept2-reach-zoom.spec.ts sha256 7d3fc4d921197bf1
+   17:17:55 UTC: reach-with-the-pages-lengths-scaled exit 0;  1 passed (58.0s);
+17:25:26 UTC: edge-taps-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3362] zz-accept2-edge.spec.ts sha256 b55739238448768c
+   17:32:28 UTC: edge-taps-at-the-revised-head-0.9.1 exit 1;  28 failed; 29 passed (7.0m);
+17:32:28 UTC: edge-taps-at-8124f74-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=3 REVIEW_PORT=3362 ACCEPT_SIZES=320x568,360x640,375x548,640x360,1024x768] zz-accept2-edge.spec.ts sha256 b55739238448768c
+   17:33:12 UTC: edge-taps-at-8124f74-0.9.1 exit 143; 
+   17:33:25 UTC: edge-taps-at-8124f74-0.9.1 STOPPED by the reviewer 44 s in, with the queue behind it: the probe left its own stop armed between trials, so in the routes that open the confirmation from the menu or the canvas its own presses (the sheet's Close, the menu) were stopped and 28 of 57 cases at the revised head did not complete (LIMITATIONS). The 29 that completed are the inspector's own controls and the Playground's, where the probe presses nothing between trials but Cancel; see below for whether those stand.
+17:33:46 UTC: edge-taps-menu-and-canvas-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3362 ACCEPT_ROUTES=menu,canvas] zz-accept2-edge.spec.ts sha256 cb218e116312e46c
+   17:35:43 UTC: edge-taps-menu-and-canvas-at-the-revised-head-0.9.1 exit 1;  28 failed; 1 passed (1.9m);
+17:35:43 UTC: edge-taps-state-removal-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3362 ACCEPT_ROUTES=state-remove] zz-accept2-edge.spec.ts sha256 cb218e116312e46c
+   17:37:20 UTC: edge-taps-state-removal-at-the-revised-head-0.9.1 exit 0;  9 passed (1.6m);
+17:37:20 UTC: edge-taps-at-8124f74-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=3 REVIEW_PORT=3362 ACCEPT_SIZES=320x568,360x640,375x548,640x360,1024x768] zz-accept2-edge.spec.ts sha256 cb218e116312e46c
+   17:45:16 UTC: edge-taps-at-8124f74-0.9.1 exit 1;  24 failed; 36 passed (7.9m);
+17:45:16 UTC: edge-taps-inspector-controls-at-main-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-base REVIEW_WORKERS=3 REVIEW_PORT=3362 ACCEPT_RADII=1,16 ACCEPT_ROUTES=withdraw-sample,restore-sample,state-remove-dependents ACCEPT_SIZES=320x568,360x640,375x548,1024x768] zz-accept2-edge.spec.ts sha256 cb218e116312e46c
+   17:47:40 UTC: edge-taps-inspector-controls-at-main-0.9.1 exit 0;  12 passed (2.4m);
+17:47:40 UTC: edge-taps-inspector-controls-at-8124f74-1.0 [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=3 REVIEW_PORT=3362 ACCEPT_RADII=1,16 ACCEPT_ROUTES=withdraw-sample,restore-sample ACCEPT_SIZES=320x568,360x640,375x548] zz-accept2-edge.spec.ts sha256 cb218e116312e46c
+   17:49:03 UTC: edge-taps-inspector-controls-at-8124f74-1.0 exit 0;  6 passed (1.4m);
+17:49:03 UTC: edge-taps-at-the-revised-head-1.0 [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_WORKERS=3 REVIEW_PORT=3362 ACCEPT_SIZES=320x568,360x640,640x360] zz-accept2-edge.spec.ts sha256 cb218e116312e46c
+   17:54:24 UTC: edge-taps-at-the-revised-head-1.0 exit 1;  15 failed; 21 passed (5.3m);
+17:54:27 UTC: edge-taps-from-outside-the-left-edge-at-main-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-base REVIEW_WORKERS=2 REVIEW_PORT=3368 ACCEPT_TOWARD=-1,0 ACCEPT_ROUTES=withdraw,restore,state-remove-dependents ACCEPT_SIZES=280x653,320x568,360x640,375x548] zz-accept2-edge.spec.ts sha256 c108669d5452ca17
+   18:00:23 UTC: edge-taps-from-outside-the-left-edge-at-main-0.9.1 exit 0;  20 passed (5.9m);
+18:14:18 UTC: edge-taps-menu-and-canvas-at-the-revised-head-0.9.1-again [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=3 REVIEW_PORT=3367 ACCEPT_ROUTES=menu,canvas] zz-accept2-edge.spec.ts sha256 c108669d5452ca17
+   18:19:45 UTC: edge-taps-menu-and-canvas-at-the-revised-head-0.9.1-again exit 0;  29 passed (5.4m);
+18:19:45 UTC: edge-taps-menu-and-canvas-at-8124f74-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_OUT_DIR=out-8124 REVIEW_WORKERS=3 REVIEW_PORT=3367 ACCEPT_ROUTES=menu,canvas ACCEPT_SIZES=280x653,320x568,360x640,640x360,1024x768] zz-accept2-edge.spec.ts sha256 c108669d5452ca17
+   18:24:46 UTC: edge-taps-menu-and-canvas-at-8124f74-0.9.1 exit 0;  25 passed (5.0m);
+18:24:46 UTC: edge-taps-menu-and-canvas-at-the-revised-head-1.0 [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_WORKERS=3 REVIEW_PORT=3367 ACCEPT_ROUTES=menu,canvas ACCEPT_SIZES=280x653,320x568,360x640,640x360] zz-accept2-edge.spec.ts sha256 c108669d5452ca17
+   18:29:30 UTC: edge-taps-menu-and-canvas-at-the-revised-head-1.0 exit 0;  20 passed (4.7m);

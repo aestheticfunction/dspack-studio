@@ -1,0 +1,45 @@
+16:56:12 UTC: failing-first-edge-tests-at-8124f74 [artifact out-8124; both; REVIEW_WORKERS=3; -g E[0-9] [0-9]] spec sha256 f4239762221d78c1, in git: 0 changes
+   17:00:42 UTC: failing-first-edge-tests-at-8124f74 exit 1;  62 failed; 12 passed (4.5m);
+17:00:42 UTC: revised-head-whole-spec [artifact out-experimental; both; REVIEW_WORKERS=3; ] spec sha256 f4239762221d78c1, in git: 0 changes
+   17:25:22 UTC: revised-head-whole-spec exit 0;  364 passed (24.7m);
+17:57:31 UTC: control-t1 [artifact out-t-t1; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E1 [0-9]|E2 [0-9]|P[0-9] [0-9]] spec sha256 f4239762221d78c1, in git: 0 changes
+   17:59:05 UTC: control-t1 exit 1;  14 failed; 15 passed (1.5m);
+17:59:05 UTC: control-t2 [artifact out-t-t2; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:02:40 UTC: control-t2 exit 1;  17 failed; 33 passed (3.6m);
+18:02:40 UTC: control-t3 [artifact out-t-t3; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E1 [0-9]|E2 [0-9]|P[0-9] [0-9]] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:04:22 UTC: control-t3 exit 1;  10 failed; 19 passed (1.7m);
+18:04:22 UTC: control-t4 [artifact out-t-t4; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:08:35 UTC: control-t4 exit 1;  14 failed; 36 passed (4.2m);
+18:08:35 UTC: control-t5 [artifact out-t-t5; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:12:33 UTC: control-t5 exit 0;  50 passed (3.9m);
+18:12:33 UTC: control-t5b [artifact out-t-t5b; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:16:28 UTC: control-t5b exit 1;  13 failed; 37 passed (3.9m);
+18:16:28 UTC: control-t6 [artifact out-t-t6; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:19:53 UTC: control-t6 exit 1;  3 failed; 47 passed (3.4m);
+18:19:53 UTC: control-t7 [artifact out-t-t7; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:23:40 UTC: control-t7 exit 1;  3 failed; 47 passed (3.8m);
+18:23:40 UTC: control-t8 [artifact out-t-t8; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:27:36 UTC: control-t8 exit 0;  50 passed (3.9m);
+18:27:36 UTC: control-t9 [artifact out-t-t9; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:31:33 UTC: control-t9 exit 1;  3 failed; 47 passed (3.9m);
+18:31:33 UTC: control-t10 [artifact out-t-t10; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:35:38 UTC: control-t10 exit 1;  4 failed; 46 passed (4.1m);
+18:35:38 UTC: control-t11 [artifact out-t-t11; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:39:10 UTC: control-t11 exit 1;  24 failed; 26 passed (3.5m);
+18:39:10 UTC: control-t12 [artifact out-t-t12; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:43:06 UTC: control-t12 exit 1;  1 failed; 49 passed (3.9m);
+18:43:06 UTC: control-t13 [artifact out-t-t13; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:46:58 UTC: control-t13 exit 1;  4 failed; 46 passed (3.9m);
+18:46:58 UTC: control-t14 [artifact out-t-t14; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:51:02 UTC: control-t14 exit 0;  50 passed (4.1m);
+18:51:02 UTC: control-t15 [artifact out-t-t15; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:55:24 UTC: control-t15 exit 1;  7 failed; 43 passed (4.3m);
+18:55:24 UTC: control-t16 [artifact out-t-t16; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   18:59:38 UTC: control-t16 exit 1;  3 failed; 47 passed (4.2m);
+18:59:38 UTC: control-narrow24 [artifact out-t-narrow24; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   19:03:19 UTC: control-narrow24 exit 0;  50 passed (3.7m);
+19:03:19 UTC: control-nofit [artifact out-t-nofit; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g E3 [0-9]|E4 [0-9]|E5 [0-9]|M[0-9] [0-9]|C1 ] spec sha256 f4239762221d78c1, in git: 0 changes
+   19:06:44 UTC: control-nofit exit 0;  50 passed (3.4m);
+19:06:44 UTC: control-kbd [artifact out-t-kbd; composer-experimental; REVIEW_WORKERS=3 REVIEW_PROJECT=composer-experimental; -g M3 [0-9]|E3 320x568] spec sha256 f4239762221d78c1, in git: 0 changes
+   19:06:54 UTC: control-kbd exit 1;  1 failed; 4 passed (8.9s);
+19:06:54 UTC: steps 3 done

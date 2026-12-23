@@ -1,0 +1,92 @@
+== first-review-finger-width-at-the-revised-head-0.9.1
+  canvas-restore-sample 390x844 A2UI 0.9.1: the acting button rests 226.1 px (1 px inside) to 242.6 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (226.1 px from the button): second click on tabpanel-publish; nothing acted
+  canvas-restore-sample 640x360 A2UI 0.9.1: the acting button rests 276.3 px (1 px inside) to 291.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (277.3 px from the button): second click on restore-confirm; nothing acted
+  canvas-restore-sample 844x390 A2UI 0.9.1: the acting button rests 455.3 px (1 px inside) to 469.7 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (455.3 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-project 360x640 A2UI 0.9.1: the acting button rests 37.2 px (1 px inside) to 304 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (290 px from the button): second click on device-record; nothing acted
+  menu-restore-project 640x360 A2UI 0.9.1: the acting button rests 37.5 px (1 px inside) to 52.9 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.5 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 320x568 A2UI 0.9.1: the acting button rests 37.9 px (1 px inside) to 52.9 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.9 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 390x844 A2UI 0.9.1: the acting button rests 37.7 px (1 px inside) to 52.7 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.7 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 640x360 A2UI 0.9.1: the acting button rests 82.9 px (1 px inside) to 104.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (84.4 px from the button): second click on approval-scope; nothing acted
+  menu-restore-sample 844x390 A2UI 0.9.1: the acting button rests 267.1 px (1 px inside) to 284.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (268.2 px from the button): second click on tabpanel-publish; nothing acted
+  menu-withdraw-project 360x640 A2UI 0.9.1: the acting button rests 154 px (1 px inside) to 169 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (155 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-project 640x360 A2UI 0.9.1: the acting button rests 37.5 px (1 px inside) to 55.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.6 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 360x640 A2UI 0.9.1: the acting button rests 65.8 px (1 px inside) to 81.8 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (67.8 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 640x360 A2UI 0.9.1: the acting button rests 74.1 px (1 px inside) to 89.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (75.1 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 844x390 A2UI 0.9.1: the acting button rests 278.1 px (1 px inside) to 293.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (279.1 px from the button): second click on withdraw-confirm; nothing acted
+  playground-withdraw 320x568 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 390x844 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 844x390 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 1024x768 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+

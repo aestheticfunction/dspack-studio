@@ -1,0 +1,15 @@
+== composer-experimental: 50 tests: {'passed': 33, 'failed': 17}
+  C1    1 tests:   1 passed,   0 failed
+  E3   15 tests:   4 passed,  11 failed
+          8 x line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1277: Error: canvas: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1277: Error: withdraw: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1282: Error: withdraw: and to the side of it | Expected: > N | Received:   N
+  E4    6 tests:   1 passed,   5 failed
+          5 x line 1315: Error: tapped twice |  | 
+  E5    2 tests:   1 passed,   1 failed
+          1 x line 1329: Error: tapped twice |  | 
+  M1   11 tests:  11 passed,   0 failed
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   3 passed,   0 failed
+

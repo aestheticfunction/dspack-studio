@@ -1,0 +1,186 @@
+== rest-and-view-processor-slowed-4-times-at-the-revised-head-0.9.1: 42 size-and-text cases, 80 places; 0 keyboard cases
+  canvas-restore-sample: 14 places; least distance 36.6 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 1; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 5 places; ends changed at 14; space added at 2; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'inspector': 14}; focus out of view at 14; order in the document: {'acts then safe': 14}; role: {'group, labelled True': 14}
+      keys: 14 x inspector > Tab: button > Shift+Tab: summary > Shift+Tab: summary
+      acting button's lines of text: {1: 6, 2: 2, 3: 4, 4: 2}
+  menu-restore-project: 16 places; least distance 36.5 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 3 places; ends changed at 3; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 16}; focus out of view at 0; order in the document: {'acts then safe': 16}; role: {'group, labelled True': 16}
+      keys: 16 x safe > Tab: agent-eligibility-agents > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 4, 2: 7, 3: 2, 4: 3}
+  menu-restore-sample: 15 places; least distance 36.7 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 6; space added at 7; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 15}; focus out of view at 0; order in the document: {'acts then safe': 15}; role: {'group, labelled True': 15}
+      keys: 15 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 7, 2: 4, 3: 1, 4: 3}
+  menu-withdraw-project: 7 places; least distance 36.5 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 1; text cut: 0
+      acting button: least width 84 px, most lines 3, least height 44 px; least height of the safe button 44 px, least width 122.8 px
+      narrowed at 1 places; ends changed at 1; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 7}; focus out of view at 0; order in the document: {'acts then safe': 7}; role: {'group, labelled True': 7}
+      keys: 7 x safe > Tab: agent-eligibility-agents > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 2, 2: 3, 3: 2}
+  menu-withdraw-sample: 21 places; least distance 64.8 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 3; text cut: 0
+      acting button: least width 84 px, most lines 3, least height 44 px; least height of the safe button 44 px, least width 122.8 px
+      narrowed at 0 places; ends changed at 6; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 21}; focus out of view at 0; order in the document: {'acts then safe': 21}; role: {'group, labelled True': 21}
+      keys: 21 x safe > Tab: test-in-playground > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 9, 2: 6, 3: 6}
+  playground-withdraw: 7 places; least distance 36 px; at 32 px or less: 0; a button not wholly in view: 1; question partly under the tabs: 0; text cut: 0
+      acting button: least width 109.2 px, most lines 2, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 3
+      focus on: {'safe': 7}; focus out of view at 0; order in the document: {'safe then acts': 7}; role: {'None, labelled False': 7}
+      keys: 7 x safe > Tab: acts > Shift+Tab: safe > Shift+Tab: pg-example
+      acting button's lines of text: {1: 2, 2: 5}
+  every place that is not as it should be (kind; route; size; text; scroll; distance; each button's px above the room, below it, off the side, points on top of 5; question under the tabs; room; confirmation's height):
+    focus out of view; canvas-restore-sample; 280x568; as it is; 80; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 420.8; 356.4
+    focus out of view; canvas-restore-sample; 280x568; as it is; 160; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 1.7; 420.8; 436.4
+    focus out of view; canvas-restore-sample; 300x653; as it is; 0; 44.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 397.5; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 0; 36.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 40; 36.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 80; 66.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 360x640; as it is; 0; 104; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 386.8; 176.6
+    focus out of view; canvas-restore-sample; 390x844; as it is; 0; 220.7; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 542; 176.6
+    focus out of view; canvas-restore-sample; 640x360; as it is; 0; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 640x360; as it is; 56; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 640x360; as it is; 112; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 0; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 40; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 80; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    not wholly in view; playground-withdraw; 280x568; as it is; 1104; 36; [(0, 0, 2, 5), (0, 0, 0, 5)]; 0; 568; 44
+    question under the tabs; canvas-restore-sample; 280x568; as it is; 160; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 1.7; 420.8; 436.4
+    question under the tabs; menu-withdraw-project; 280x568; as it is; 0; 199.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 6.7; 420.8; 441.4
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 0; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 232; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 464; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    scrolls sideways; playground-withdraw; 280x568; as it is; 1104; 36; [(0, 0, 2, 5), (0, 0, 0, 5)]; 0; 568; 44
+    scrolls sideways; playground-withdraw; 300x653; as it is; 1008; 36; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 653; 44
+    scrolls sideways; playground-withdraw; 320x568; as it is; 1072; 36; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 568; 44
+
+== rest-and-view-processor-slowed-6-times-at-the-revised-head-0.9.1: 42 size-and-text cases, 80 places; 0 keyboard cases
+  canvas-restore-sample: 14 places; least distance 36.6 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 1; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 5 places; ends changed at 14; space added at 2; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'inspector': 14}; focus out of view at 14; order in the document: {'acts then safe': 14}; role: {'group, labelled True': 14}
+      keys: 14 x inspector > Tab: button > Shift+Tab: summary > Shift+Tab: summary
+      acting button's lines of text: {1: 6, 2: 2, 3: 4, 4: 2}
+  menu-restore-project: 16 places; least distance 36.2 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 3 places; ends changed at 3; space added at 1; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 16}; focus out of view at 0; order in the document: {'acts then safe': 16}; role: {'group, labelled True': 16}
+      keys: 16 x safe > Tab: agent-eligibility-agents > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 4, 2: 7, 3: 2, 4: 3}
+  menu-restore-sample: 15 places; least distance 36.7 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 6; space added at 6; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 15}; focus out of view at 0; order in the document: {'acts then safe': 15}; role: {'group, labelled True': 15}
+      keys: 15 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 7, 2: 4, 3: 1, 4: 3}
+  menu-withdraw-project: 7 places; least distance 36.5 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 1; text cut: 0
+      acting button: least width 84 px, most lines 3, least height 44 px; least height of the safe button 44 px, least width 122.8 px
+      narrowed at 1 places; ends changed at 1; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 7}; focus out of view at 0; order in the document: {'acts then safe': 7}; role: {'group, labelled True': 7}
+      keys: 7 x safe > Tab: agent-eligibility-agents > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 2, 2: 3, 3: 2}
+  menu-withdraw-sample: 21 places; least distance 65.8 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 3; text cut: 0
+      acting button: least width 84 px, most lines 3, least height 44 px; least height of the safe button 44 px, least width 122.8 px
+      narrowed at 0 places; ends changed at 6; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 21}; focus out of view at 0; order in the document: {'acts then safe': 21}; role: {'group, labelled True': 21}
+      keys: 21 x safe > Tab: test-in-playground > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 9, 2: 6, 3: 6}
+  playground-withdraw: 7 places; least distance 36 px; at 32 px or less: 0; a button not wholly in view: 1; question partly under the tabs: 0; text cut: 0
+      acting button: least width 109.2 px, most lines 2, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 3
+      focus on: {'safe': 7}; focus out of view at 0; order in the document: {'safe then acts': 7}; role: {'None, labelled False': 7}
+      keys: 7 x safe > Tab: acts > Shift+Tab: safe > Shift+Tab: pg-example
+      acting button's lines of text: {1: 2, 2: 5}
+  every place that is not as it should be (kind; route; size; text; scroll; distance; each button's px above the room, below it, off the side, points on top of 5; question under the tabs; room; confirmation's height):
+    focus out of view; canvas-restore-sample; 280x568; as it is; 80; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 420.8; 356.4
+    focus out of view; canvas-restore-sample; 280x568; as it is; 160; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 1.7; 420.8; 436.4
+    focus out of view; canvas-restore-sample; 300x653; as it is; 0; 44.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 397.5; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 0; 36.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 40; 36.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 80; 66.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 360x640; as it is; 0; 104; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 386.8; 176.6
+    focus out of view; canvas-restore-sample; 390x844; as it is; 0; 220.7; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 542; 176.6
+    focus out of view; canvas-restore-sample; 640x360; as it is; 0; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 640x360; as it is; 56; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 640x360; as it is; 112; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 0; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 40; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 80; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    not wholly in view; playground-withdraw; 280x568; as it is; 1104; 36; [(0, 0, 2, 5), (0, 0, 0, 5)]; 0; 568; 44
+    question under the tabs; canvas-restore-sample; 280x568; as it is; 160; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 1.7; 420.8; 436.4
+    question under the tabs; menu-withdraw-project; 280x568; as it is; 0; 199.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 6.7; 420.8; 441.4
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 0; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 232; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 464; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    scrolls sideways; playground-withdraw; 280x568; as it is; 1104; 36; [(0, 0, 2, 5), (0, 0, 0, 5)]; 0; 568; 44
+    scrolls sideways; playground-withdraw; 300x653; as it is; 1008; 36; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 653; 44
+    scrolls sideways; playground-withdraw; 320x568; as it is; 1072; 36; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 568; 44
+
+== rest-and-view-processor-slowed-6-times-control-t14-0.9.1: 42 size-and-text cases, 80 places; 0 keyboard cases
+  canvas-restore-sample: 14 places; least distance 36.6 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 1; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 5 places; ends changed at 14; space added at 2; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'inspector': 14}; focus out of view at 14; order in the document: {'acts then safe': 14}; role: {'group, labelled True': 14}
+      keys: 14 x inspector > Tab: button > Shift+Tab: summary > Shift+Tab: summary
+      acting button's lines of text: {1: 6, 2: 2, 3: 4, 4: 2}
+  menu-restore-project: 16 places; least distance 36.5 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 3 places; ends changed at 3; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 16}; focus out of view at 0; order in the document: {'acts then safe': 16}; role: {'group, labelled True': 16}
+      keys: 16 x safe > Tab: agent-eligibility-agents > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 4, 2: 7, 3: 2, 4: 3}
+  menu-restore-sample: 15 places; least distance 36.7 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 84 px, most lines 4, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 6; space added at 7; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 15}; focus out of view at 0; order in the document: {'acts then safe': 15}; role: {'group, labelled True': 15}
+      keys: 15 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 7, 2: 4, 3: 1, 4: 3}
+  menu-withdraw-project: 7 places; least distance 36.5 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 1; text cut: 0
+      acting button: least width 84 px, most lines 3, least height 44 px; least height of the safe button 44 px, least width 122.8 px
+      narrowed at 1 places; ends changed at 1; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 7}; focus out of view at 0; order in the document: {'acts then safe': 7}; role: {'group, labelled True': 7}
+      keys: 7 x safe > Tab: agent-eligibility-agents > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 2, 2: 3, 3: 2}
+  menu-withdraw-sample: 21 places; least distance 64.8 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 3; text cut: 0
+      acting button: least width 84 px, most lines 3, least height 44 px; least height of the safe button 44 px, least width 122.8 px
+      narrowed at 0 places; ends changed at 6; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 21}; focus out of view at 0; order in the document: {'acts then safe': 21}; role: {'group, labelled True': 21}
+      keys: 21 x safe > Tab: test-in-playground > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {1: 9, 2: 6, 3: 6}
+  playground-withdraw: 7 places; least distance 36 px; at 32 px or less: 0; a button not wholly in view: 1; question partly under the tabs: 0; text cut: 0
+      acting button: least width 109.2 px, most lines 2, least height 44 px; least height of the safe button 44 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 3
+      focus on: {'safe': 7}; focus out of view at 0; order in the document: {'safe then acts': 7}; role: {'None, labelled False': 7}
+      keys: 7 x safe > Tab: acts > Shift+Tab: safe > Shift+Tab: pg-example
+      acting button's lines of text: {1: 2, 2: 5}
+  every place that is not as it should be (kind; route; size; text; scroll; distance; each button's px above the room, below it, off the side, points on top of 5; question under the tabs; room; confirmation's height):
+    focus out of view; canvas-restore-sample; 280x568; as it is; 80; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 420.8; 356.4
+    focus out of view; canvas-restore-sample; 280x568; as it is; 160; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 1.7; 420.8; 436.4
+    focus out of view; canvas-restore-sample; 300x653; as it is; 0; 44.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 397.5; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 0; 36.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 40; 36.8; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 320x568; as it is; 80; 66.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 380.8; 258.9
+    focus out of view; canvas-restore-sample; 360x640; as it is; 0; 104; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 386.8; 176.6
+    focus out of view; canvas-restore-sample; 390x844; as it is; 0; 220.7; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 542; 176.6
+    focus out of view; canvas-restore-sample; 640x360; as it is; 0; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 640x360; as it is; 56; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 640x360; as it is; 112; 275.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 250.2; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 0; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 40; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    focus out of view; canvas-restore-sample; 844x390; as it is; 80; 453.3; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 274.8; 154.9
+    not wholly in view; playground-withdraw; 280x568; as it is; 1104; 36; [(0, 0, 2, 5), (0, 0, 0, 5)]; 0; 568; 44
+    question under the tabs; canvas-restore-sample; 280x568; as it is; 160; 36.6; [(0, 0, 0, 5), (0, 0, 0, 5)]; 1.7; 420.8; 436.4
+    question under the tabs; menu-withdraw-project; 280x568; as it is; 0; 199.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 6.7; 420.8; 441.4
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 0; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 232; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    question under the tabs; menu-withdraw-sample; 280x568; as it is; 464; 67.5; [(0, 0, 0, 5), (0, 0, 0, 5)]; 28.4; 420.8; 463.1
+    scrolls sideways; playground-withdraw; 280x568; as it is; 1104; 36; [(0, 0, 2, 5), (0, 0, 0, 5)]; 0; 568; 44
+    scrolls sideways; playground-withdraw; 300x653; as it is; 1008; 36; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 653; 44
+    scrolls sideways; playground-withdraw; 320x568; as it is; 1072; 36; [(0, 0, 0, 5), (0, 0, 0, 5)]; 0; 568; 44
+

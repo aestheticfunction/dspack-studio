@@ -1,0 +1,44 @@
+== first-review-walk-under-the-tabs-at-the-revised-head-0.9.1: 40 cases recorded
+  T (IR-RL-5): Tab and Shift+Tab through each tab of the inspector; stops by what covers them
+    draft  280x653   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  320x568   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  344x882   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  390x844   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  412x915   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  540x720   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  568x320   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  600x400   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  720x540   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  800x360   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  844x390   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  899x700   tabs 3: {'clear': 799, 'n/a': 71}
+    draft  900x700   tabs 3: {'clear': 278, 'n/a': 592}
+    draft  1180x820  tabs 3: {'clear': 278, 'n/a': 592}
+    draft  1366x768  tabs 3: {'clear': 294, 'n/a': 576}
+    sample 280x653   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 320x568   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 344x882   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 390x844   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 412x915   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 540x720   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 568x320   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 600x400   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 720x540   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 800x360   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 844x390   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 899x700   tabs 3: {'clear': 748, 'n/a': 122}
+    sample 900x700   tabs 3: {'clear': 140, 'n/a': 730}
+    sample 1180x820  tabs 3: {'clear': 140, 'n/a': 730}
+    sample 1366x768  tabs 3: {'clear': 157, 'n/a': 713}
+  TP (IR-RL-5, IS-D6): controls put partly under the tabs and pressed; what moved; reached again by keyboard
+    344x882   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    344x882   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    390x844   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    390x844   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    720x540   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    720x540   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    844x390   mouse 13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    844x390   tap   13 controls pressed; the panel moved for [('state-guard-when', 50)]; then by keyboard: {'clear': 10, 'None': 2, 'focus went elsewhere': 1}
+    1366x768  mouse 13 controls pressed; the panel moved for [('state-guard-when', 38)]; then by keyboard: {'clear': 11, 'None': 1, 'focus went elsewhere': 1}
+    1366x768  tap   13 controls pressed; the panel moved for [('state-guard-when', 38)]; then by keyboard: {'clear': 11, 'None': 1, 'focus went elsewhere': 1}
+

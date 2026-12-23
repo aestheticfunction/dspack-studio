@@ -1,0 +1,61 @@
+control t1: 29 tests, {'passed': 15, 'failed': 14}; failed on an assertion: 14; failed in the test's helper before any assertion: 0
+    E1    6 of  6 at line 1125: Error: to the side, by more than twice the browser's reach | Expected: > N | Received:   N
+    E2    8 of  8 at line 1172: Error: tapped twice |  |
+control t2: 50 tests, {'passed': 33, 'failed': 17}; failed on an assertion: 17; failed in the test's helper before any assertion: 0
+    E3    8 of 15 at line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   N
+    E3    1 of 15 at line 1277: Error: canvas: by more than twice the browser's reach | Expected: > N | Received:   N
+    E3    1 of 15 at line 1277: Error: withdraw: by more than twice the browser's reach | Expected: > N | Received:   N
+    E3    1 of 15 at line 1282: Error: withdraw: and to the side of it | Expected: > N | Received:   N
+    E4    5 of  6 at line 1315: Error: tapped twice |  |
+    E5    1 of  2 at line 1329: Error: tapped twice |  |
+control t3: 29 tests, {'passed': 19, 'failed': 10}; failed on an assertion: 10; failed in the test's helper before any assertion: 0
+    E1    6 of  6 at line 1125: Error: to the side, by more than twice the browser's reach | Expected: > N | Received:   N
+    E2    4 of  8 at line 1172: Error: tapped twice |  |
+control t4: 50 tests, {'passed': 36, 'failed': 14}; failed on an assertion: 14; failed in the test's helper before any assertion: 0
+    E3    6 of 15 at line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   N
+    E3    1 of 15 at line 1277: Error: canvas: by more than twice the browser's reach | Expected: > N | Received:   N
+    E3    1 of 15 at line 1277: Error: withdraw: by more than twice the browser's reach | Expected: > N | Received:   N
+    E4    5 of  6 at line 1315: Error: tapped twice |  |
+    E5    1 of  2 at line 1329: Error: tapped twice |  |
+control t5: 50 tests, {'passed': 50}; failed on an assertion: 0; failed in the test's helper before any assertion: 0   ** NOT CAUGHT by these tests **
+control t5b: 50 tests, {'passed': 37, 'failed': 13}; failed on an assertion: 12; failed in the test's helper before any assertion: 1
+    E3    7 of 15 at line 1284: Error: canvas: and in no column of it | Expected: > N | Received:   -N
+    E3    2 of 15 at line 1282: Error: withdraw: and to the side of it | Expected: > N | Received:   -N
+    E4    1 of  6 at line 982: TypeError: Cannot read properties of null (reading 'pressable') |  |   (NOT AN ASSERTION)
+    M1    3 of 11 at line 1240: Error: and to the side of it | Expected: >= N | Received:    -N
+control t6: 50 tests, {'passed': 47, 'failed': 3}; failed on an assertion: 1; failed in the test's helper before any assertion: 2
+    E3    1 of 15 at line 1282: Error: withdraw: and to the side of it | Expected: > N | Received:   N
+    E4    2 of  6 at line 982: TypeError: Cannot read properties of null (reading 'pressable') |  |   (NOT AN ASSERTION)
+control t7: 50 tests, {'passed': 47, 'failed': 3}; failed on an assertion: 3; failed in the test's helper before any assertion: 0
+    E3    3 of 15 at line 1284: Error: canvas: and in no column of it | Expected: > N | Received:   -N
+control t8: 50 tests, {'passed': 50}; failed on an assertion: 0; failed in the test's helper before any assertion: 0   ** NOT CAUGHT by these tests **
+control t9: 50 tests, {'passed': 47, 'failed': 3}; failed on an assertion: 3; failed in the test's helper before any assertion: 0
+    E3    3 of 15 at line 1278: Error: canvas: both buttons are wholly in view, wherever they were moved |  |
+control t10: 50 tests, {'passed': 46, 'failed': 4}; failed on an assertion: 4; failed in the test's helper before any assertion: 0
+    E3    3 of 15 at line 1278: Error: canvas: both buttons are wholly in view, wherever they were moved |  |
+    E3    1 of 15 at line 1280: Error: withdraw: the question is not under the tabs |  |
+control t11: 50 tests, {'passed': 26, 'failed': 24}; failed on an assertion: 22; failed in the test's helper before any assertion: 2
+    E3    7 of 15 at line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   -N
+    E3    2 of 15 at line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   N
+    E4    2 of  6 at line 982: TypeError: Cannot read properties of null (reading 'pressable') |  |   (NOT AN ASSERTION)
+    E4    1 of  6 at line 1315: Error: tapped twice |  |
+    M1    5 of 11 at line 1238: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+    M1    1 of 11 at line 1238: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+    M2    3 of 12 at line 1250: Error: pressed twice (tap) |  |
+    M2    3 of 12 at line 1250: Error: pressed twice (mouse) |  |
+control t12: 50 tests, {'passed': 49, 'failed': 1}; failed on an assertion: 1; failed in the test's helper before any assertion: 0
+    E3    1 of 15 at line 1278: Error: canvas: both buttons are wholly in view, wherever they were moved |  |
+control t13: 50 tests, {'passed': 46, 'failed': 4}; failed on an assertion: 4; failed in the test's helper before any assertion: 0
+    E3    4 of 15 at line 1280: Error: withdraw: the question is not under the tabs |  |
+control t14: 50 tests, {'passed': 50}; failed on an assertion: 0; failed in the test's helper before any assertion: 0   ** NOT CAUGHT by these tests **
+control t15: 50 tests, {'passed': 43, 'failed': 7}; failed on an assertion: 7; failed in the test's helper before any assertion: 0
+    E3    5 of 15 at line 1278: Error: canvas: both buttons are wholly in view, wherever they were moved |  |
+    E3    1 of 15 at line 1280: Error: withdraw: the question is not under the tabs |  |
+    E3    1 of 15 at line 1278: Error: withdraw: both buttons are wholly in view, wherever they were moved |  |
+control t16: 50 tests, {'passed': 47, 'failed': 3}; failed on an assertion: 3; failed in the test's helper before any assertion: 0
+    E3    2 of 15 at line 1278: Error: canvas: both buttons are wholly in view, wherever they were moved |  |
+    E3    1 of 15 at line 1280: Error: withdraw: the question is not under the tabs |  |
+control kbd: 5 tests, {'passed': 4, 'failed': 1}; failed on an assertion: 1; failed in the test's helper before any assertion: 0
+    M3    1 of  3 at line 1365: Error: expect(received).toEqual(expected) // deep equality |  |
+control narrow24: 50 tests, {'passed': 50}; failed on an assertion: 0; failed in the test's helper before any assertion: 0   ** NOT CAUGHT by these tests **
+control nofit: 50 tests, {'passed': 50}; failed on an assertion: 0; failed in the test's helper before any assertion: 0   ** NOT CAUGHT by these tests **

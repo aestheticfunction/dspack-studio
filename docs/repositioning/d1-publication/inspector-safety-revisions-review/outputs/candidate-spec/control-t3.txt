@@ -1,0 +1,9 @@
+== composer-experimental: 29 tests: {'passed': 19, 'failed': 10}
+  E1    6 tests:   0 passed,   6 failed
+          6 x line 1125: Error: to the side, by more than twice the browser's reach | Expected: > N | Received:   N
+  E2    8 tests:   4 passed,   4 failed
+          4 x line 1172: Error: tapped twice |  | 
+  P1    6 tests:   6 passed,   0 failed
+  P2    5 tests:   5 passed,   0 failed
+  P3    4 tests:   4 passed,   0 failed
+

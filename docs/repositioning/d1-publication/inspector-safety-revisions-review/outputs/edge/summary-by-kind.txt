@@ -1,0 +1,54 @@
+Edge taps by kind of control and build. A case is one control at one size. 'tap pairs': a first tap at a position on or outside the control's edge, then a second at the same position, sent through the page's input pipeline with the recorder stopping the second click before it acts. 'for real': the same without the recorder; a for-real attempt in which the first tap pressed a neighbouring control and not the one under test is listed apart and is not a second press.
+
+== 8124f74, 0.9.1
+  Playground: 5 cases at 5 sizes; least distance at rest 6 px; tap pairs 150, first tap opened the confirmation 122, second tap's click on the acting button 116 (in 5 cases); for real: 5 attempts, ACTED 5
+       acted at: 1024x768  (1 px contact, 1 px inside); 320x568  (1 px contact, 1 px inside); 360x640  (1 px contact, 1 px inside); 375x548  (1 px contact, 1 px inside); 640x360  (1 px contact, 1 px inside)
+  canvas Restore approval…: 5 cases at 5 sizes; least distance at rest 11.8 px; tap pairs 114, first tap opened the confirmation 84, second tap's click on the acting button 24 (in 2 cases); for real: 8 attempts, ACTED 2
+       acted at: 280x653 sample (1 px contact, 3 px outside); 320x568 sample (1 px contact, 3 px outside)
+  inspector's Restore approval…: 10 cases at 5 sizes; least distance at rest 29.8 px; tap pairs 264, first tap opened the confirmation 214, second tap's click on the acting button 5 (in 5 cases); for real: 15 attempts, ACTED 5
+       acted at: 320x568 sample (16 px contact, 15 px outside); 360x640 project (16 px contact, 15 px outside); 360x640 sample (16 px contact, 15 px outside); 375x548 project (16 px contact, 15 px outside); 375x548 sample (16 px contact, 15 px outside)
+  inspector's Withdraw approval…: 10 cases at 5 sizes; least distance at rest 18 px; tap pairs 240, first tap opened the confirmation 212, second tap's click on the acting button 23 (in 4 cases); for real: 16 attempts, ACTED 4
+       acted at: 320x568 project (1 px contact, 9 px outside); 320x568 sample (16 px contact, 3 px outside); 360x640 project (1 px contact, 9 px outside); 375x548 sample (16 px contact, 15 px outside)
+  state's Remove…, nothing depends on it: 5 cases at 5 sizes; least distance at rest 126.1 px; tap pairs 90, first tap opened the confirmation 59, second tap's click on the acting button 0 (in 0 cases); for real: 10 attempts, ACTED 0
+  state's Remove…, other states depend on it: 5 cases at 5 sizes; least distance at rest 18.3 px; tap pairs 114, first tap opened the confirmation 83, second tap's click on the acting button 11 (in 2 cases); for real: 8 attempts, ACTED 2
+       acted at: 320x568  (16 px contact, 3 px outside); 360x640  (1 px contact, 9 px outside)
+  version menu's items: 20 cases at 5 sizes; least distance at rest 8 px; tap pairs 540, first tap opened the confirmation 449, second tap's click on the acting button 86 (in 6 cases); for real: 32 attempts, ACTED 6; a neighbouring control pressed by the first tap: 1
+       acted at: 280x653 sample (16 px contact, 15 px outside); 320x568 sample (1 px contact, 1 px inside); 360x640 project (1 px contact, 1 px inside); 360x640 sample (1 px contact, 1 px inside); 640x360 project (1 px contact, 1 px inside); 640x360 project (1 px contact, 3 px outside)
+
+== 8124f74, 1.0
+  inspector's Restore approval…: 3 cases at 3 sizes; least distance at rest 29.8 px; tap pairs 90, first tap opened the confirmation 76, second tap's click on the acting button 3 (in 3 cases); for real: 3 attempts, ACTED 3
+       acted at: 320x568 sample (16 px contact, 15 px outside); 360x640 sample (16 px contact, 15 px outside); 375x548 sample (16 px contact, 15 px outside)
+  inspector's Withdraw approval…: 3 cases at 3 sizes; least distance at rest 18 px; tap pairs 78, first tap opened the confirmation 70, second tap's click on the acting button 12 (in 2 cases); for real: 4 attempts, ACTED 2
+       acted at: 320x568 sample (1 px contact, 9 px outside); 375x548 sample (16 px contact, 15 px outside)
+
+== revised head, 0.9.1
+  Playground: 7 cases at 7 sizes; least distance at rest 36 px; tap pairs 210, first tap opened the confirmation 168, second tap's click on the acting button 0 (in 0 cases); for real: 14 attempts, ACTED 0
+  canvas Restore approval…: 8 cases at 8 sizes; least distance at rest 36.3 px; tap pairs 168, first tap opened the confirmation 108, second tap's click on the acting button 0 (in 0 cases); for real: 16 attempts, ACTED 0
+  inspector's Restore approval…: 9 cases at 7 sizes; least distance at rest 29.8 px; tap pairs 222, first tap opened the confirmation 178, second tap's click on the acting button 4 (in 4 cases); for real: 14 attempts, ACTED 4
+       acted at: 320x568 sample (16 px contact, 15 px outside); 360x640 sample (16 px contact, 15 px outside); 375x548 project (16 px contact, 15 px outside); 375x548 sample (16 px contact, 15 px outside)
+  inspector's Withdraw approval…: 9 cases at 7 sizes; least distance at rest 18 px; tap pairs 198, first tap opened the confirmation 162, second tap's click on the acting button 14 (in 3 cases); for real: 15 attempts, ACTED 3
+       acted at: 320x568 project (1 px contact, 9 px outside); 320x568 sample (16 px contact, 3 px outside); 375x548 sample (16 px contact, 15 px outside)
+  state's Remove…, nothing depends on it: 3 cases at 3 sizes; least distance at rest 126.1 px; tap pairs 54, first tap opened the confirmation 31, second tap's click on the acting button 0 (in 0 cases); for real: 6 attempts, ACTED 0
+  state's Remove…, other states depend on it: 6 cases at 6 sizes; least distance at rest 18.3 px; tap pairs 144, first tap opened the confirmation 105, second tap's click on the acting button 13 (in 3 cases); for real: 9 attempts, ACTED 3
+       acted at: 280x653  (16 px contact, 3 px outside); 320x568  (16 px contact, 3 px outside); 360x640  (1 px contact, 9 px outside)
+  version menu's items: 21 cases at 7 sizes; least distance at rest 36.2 px; tap pairs 570, first tap opened the confirmation 459, second tap's click on the acting button 0 (in 0 cases); for real: 38 attempts, ACTED 0; a neighbouring control pressed by the first tap: 2
+
+== revised head, 1.0
+  Playground: 3 cases at 3 sizes; least distance at rest 36 px; tap pairs 90, first tap opened the confirmation 68, second tap's click on the acting button 0 (in 0 cases); for real: 6 attempts, ACTED 0
+  canvas Restore approval…: 4 cases at 4 sizes; least distance at rest 36.4 px; tap pairs 96, first tap opened the confirmation 66, second tap's click on the acting button 0 (in 0 cases); for real: 8 attempts, ACTED 0
+  inspector's Restore approval…: 6 cases at 3 sizes; least distance at rest 29.8 px; tap pairs 168, first tap opened the confirmation 130, second tap's click on the acting button 3 (in 3 cases); for real: 9 attempts, ACTED 3
+       acted at: 320x568 sample (16 px contact, 15 px outside); 360x640 project (16 px contact, 15 px outside); 360x640 sample (16 px contact, 15 px outside)
+  inspector's Withdraw approval…: 6 cases at 3 sizes; least distance at rest 18 px; tap pairs 156, first tap opened the confirmation 140, second tap's click on the acting button 24 (in 3 cases); for real: 9 attempts, ACTED 3
+       acted at: 320x568 project (16 px contact, 3 px outside); 320x568 sample (1 px contact, 9 px outside); 360x640 project (1 px contact, 9 px outside)
+  state's Remove…, nothing depends on it: 3 cases at 3 sizes; least distance at rest 126.1 px; tap pairs 54, first tap opened the confirmation 31, second tap's click on the acting button 0 (in 0 cases); for real: 6 attempts, ACTED 0
+  state's Remove…, other states depend on it: 3 cases at 3 sizes; least distance at rest 18.3 px; tap pairs 78, first tap opened the confirmation 61, second tap's click on the acting button 11 (in 2 cases); for real: 4 attempts, ACTED 2
+       acted at: 320x568  (16 px contact, 3 px outside); 360x640  (1 px contact, 9 px outside)
+  version menu's items: 16 cases at 4 sizes; least distance at rest 36.2 px; tap pairs 456, first tap opened the confirmation 390, second tap's click on the acting button 0 (in 0 cases); for real: 30 attempts, ACTED 0; a neighbouring control pressed by the first tap: 1
+
+== main, 0.9.1
+  inspector's Restore approval…: 12 cases at 5 sizes; least distance at rest -43.8 px; tap pairs 324, first tap opened the confirmation 198, second tap's click on the acting button 128 (in 9 cases); for real: 15 attempts, ACTED 9
+       acted at: 280x653 project (1 px contact, 1 px inside); 280x653 sample (1 px contact, 1 px inside); 320x568 sample (1 px contact, 1 px inside); 320x568 sample (1 px contact, 1 px inside); 360x640 project (1 px contact, 1 px inside); 360x640 sample (1 px contact, 1 px inside); 375x548 project (1 px contact, 1 px inside); 375x548 sample (1 px contact, 1 px inside); 375x548 sample (1 px contact, 1 px inside)
+  inspector's Withdraw approval…: 12 cases at 5 sizes; least distance at rest -43.7 px; tap pairs 336, first tap opened the confirmation 212, second tap's click on the acting button 112 (in 8 cases); for real: 16 attempts, ACTED 8
+       acted at: 280x653 project (1 px contact, 1 px inside); 280x653 sample (1 px contact, 1 px inside); 320x568 project (1 px contact, 1 px inside); 320x568 sample (1 px contact, 1 px inside); 320x568 sample (1 px contact, 1 px inside); 360x640 project (1 px contact, 1 px inside); 375x548 project (1 px contact, 1 px inside); 375x548 sample (1 px contact, 1 px inside)
+  state's Remove…, other states depend on it: 8 cases at 5 sizes; least distance at rest -43.4 px; tap pairs 204, first tap opened the confirmation 134, second tap's click on the acting button 75 (in 5 cases); for real: 11 attempts, ACTED 5
+       acted at: 280x653  (1 px contact, 1 px inside); 320x568  (1 px contact, 1 px inside); 320x568  (1 px contact, 1 px inside); 360x640  (1 px contact, 1 px inside); 375x548  (1 px contact, 1 px inside)

@@ -1,0 +1,99 @@
+
+Running 48 tests using 3 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-dependents 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (11.4s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-dependents 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (11.5s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-alone 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (11.6s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (4.4s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (5.1s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A state-remove-alone 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (10.9s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (8.3s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (7.9s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (5.2s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (4.8s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (8.6s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A playground-withdraw 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (6.4s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (8.5s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A playground-withdraw 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (6.3s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (4.2s)
+  ✓  15 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (5.0s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (4.7s)
+  ✓  18 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (6.9s)
+  ✓  17 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-withdraw-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (7.5s)
+  ✓  21 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (5.5s)
+  ✓  22 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (5.4s)
+  ✓  24 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A canvas-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (2.8s)
+  ✓  23 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A canvas-restore-sample 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (3.1s)
+  ✓  25 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-dependents 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (9.3s)
+  ✓  26 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-dependents 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (9.1s)
+  ✓  28 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-alone 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (6.6s)
+  ✓  27 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT state-remove-alone 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (7.4s)
+  ✓  29 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (2.4s)
+  ✓  30 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (2.3s)
+  ✘  20 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (33.1s)
+  ✓  31 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (5.1s)
+  ✓  32 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (5.0s)
+  ✓  33 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.9s)
+  ✓  34 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (5.4s)
+  ✓  35 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (7.2s)
+  ✓  36 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (5.7s)
+  ✓  37 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT playground-withdraw 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (4.8s)
+  ✓  38 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT playground-withdraw 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.0s)
+  ✓  40 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (3.7s)
+  ✓  41 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (5.8s)
+  ✓  42 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (4.8s)
+  ✓  43 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (3.1s)
+  ✓  44 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (3.6s)
+  ✓  45 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (5.6s)
+  ✓  46 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-restore-project 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (5.4s)
+  ✓  47 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT canvas-restore-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (3.0s)
+  ✓  48 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT canvas-restore-sample 640x360: the acting button tapped as soon as it is shown acts, once, and records what it did (2.8s)
+  ✘  39 [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (32.5s)
+
+
+  1) [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /home/user/pr200-r/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-first-review-aimed-at-main-0.9.1/zz-accept-is-A-aimed-at-A--b5a1d-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      754 |             else await page.mouse.click((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      755 |             const took = Date.now() - t0;
+    > 756 |             await expect.poll(() => r.acted(page), { timeout: 30_000 }).toBe(true);
+          |                                                                         ^
+      757 |             // Settled: a restoration runs its checks first.
+      758 |             if (r.id.includes("restore")) await expect(page.getByTestId("version-status")).not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
+      759 |             await page.waitForTimeout(300);
+        at /home/user/pr200-r/e2e/zz-accept-is.spec.ts:756:73
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-first-review-aimed-at-main-0.9.1/zz-accept-is-AT-aimed-at-A-4986b-nce-and-records-what-it-did-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › A: aimed at › A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did 
+    [composer-experimental] › e2e/zz-accept-is.spec.ts:732:11 › AT: aimed at › AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did 
+  46 passed (2.1m)

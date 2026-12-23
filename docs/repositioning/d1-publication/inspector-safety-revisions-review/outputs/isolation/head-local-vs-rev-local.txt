@@ -1,0 +1,31 @@
+a: /tmp/claude-0/s/594585252511/scratchpad/artifacts/head-local (build id uE_RgbZETDuhipYVTaEiT, 58 files)
+b: /tmp/claude-0/s/594585252511/scratchpad/artifacts/rev-local (build id PaX3bR4iWDiPMwUv6jP2n, 58 files)
+same name: 51; identical after the build id: 48; differing: 3; only in a: 7; only in b: 7
+  differs: 404.html: 10031 -> 10031 bytes; markers a {} b {}
+  differs: index.html: 7857 -> 7857 bytes; markers a {} b {}
+  differs: index.txt: 4473 -> 4473 bytes; markers a {} b {}
+  only in a: _next/static/chunks/373.79999406c2a9a442.js: 62479 bytes; markers {}
+  only in a: _next/static/chunks/822.8607ac9a6738b0a4.js: 270280 bytes; markers {}
+  only in a: _next/static/chunks/971.9594d5df7b5a6664.js: 643660 bytes; markers {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 1}
+  only in a: _next/static/chunks/app/layout-7656eebbf216c8cc.js: 1345 bytes; markers {}
+  only in a: _next/static/chunks/app/page-6a4fce1b25ee13f8.js: 3559 bytes; markers {}
+  only in a: _next/static/chunks/main-app-76a7971680aa537b.js: 530 bytes; markers {}
+  only in a: _next/static/chunks/webpack-55815bde9e41d4cf.js: 5481 bytes; markers {}
+  only in b: _next/static/chunks/373.f9de40c198e9445c.js: 62479 bytes; markers {}
+  only in b: _next/static/chunks/822.3d55e379385ceafc.js: 270280 bytes; markers {}
+  only in b: _next/static/chunks/971.2afc2e3e3e7bd89b.js: 645211 bytes; markers {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 2}
+  only in b: _next/static/chunks/app/layout-751e64d7088692c1.js: 1345 bytes; markers {}
+  only in b: _next/static/chunks/app/page-dd64c9e5427b0ada.js: 3559 bytes; markers {}
+  only in b: _next/static/chunks/main-app-83896a21098055df.js: 530 bytes; markers {}
+  only in b: _next/static/chunks/webpack-ea2f10e7f29f3a45.js: 5481 bytes; markers {}
+  renamed by content: _next/static/chunks/373.79999406c2a9a442.js -> _next/static/chunks/373.f9de40c198e9445c.js: 62479 -> 62479 bytes; first difference at byte 20264; differing span 12 -> 12 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/822.8607ac9a6738b0a4.js -> _next/static/chunks/822.3d55e379385ceafc.js: 270280 -> 270280 bytes; first difference at byte 44690; differing span 12 -> 12 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/971.9594d5df7b5a6664.js -> _next/static/chunks/971.2afc2e3e3e7bd89b.js: 643660 -> 645211 bytes; first difference at byte 3016; differing span 617190 -> 618741 bytes; markers a {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 1} b {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 2}
+  renamed by content: _next/static/chunks/app/layout-7656eebbf216c8cc.js -> _next/static/chunks/app/layout-751e64d7088692c1.js: 1345 -> 1345 bytes; first difference at byte 397; differing span 931 -> 931 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/app/page-6a4fce1b25ee13f8.js -> _next/static/chunks/app/page-dd64c9e5427b0ada.js: 3559 -> 3559 bytes; first difference at byte 705; differing span 2837 -> 2837 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/main-app-76a7971680aa537b.js -> _next/static/chunks/main-app-83896a21098055df.js: 530 -> 530 bytes; first difference at byte 75; differing span 435 -> 435 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/webpack-55815bde9e41d4cf.js -> _next/static/chunks/webpack-ea2f10e7f29f3a45.js: 5481 -> 5481 bytes; first difference at byte 1640; differing span 361 -> 361 bytes; markers a {} b {}
+markers in all of a: {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 1}
+markers in all of b: {'cl-states__remove': 2, 'cl-states__confirm': 4, 'cl-withdraw__confirm': 9, 'cl-withdraw': 14, 'pg-halves': 4, 'data-swapped': 4, 'IS-RL': 3, 'confirm-place': 2}
+per-build keys replaced in both: 6
+DIFFERENT

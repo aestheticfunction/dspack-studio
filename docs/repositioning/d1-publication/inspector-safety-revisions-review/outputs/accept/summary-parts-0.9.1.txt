@@ -1,0 +1,72 @@
+== first-review-repeated-keyboard-aimed-at-the-revised-head-0.9.1: 142 cases recorded
+  D: the control pressed again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    canvas-restore-sample      2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 36.8 px
+    menu-restore-project       2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        2 sizes (320x568, 640x360): 29 repeated presses, ACTED 1; the authority's record CHANGED; least clearance to the side -91 px
+       ACTED at 320x568: {"at": 0, "fx": 0.04, "gap": 0, "acted": true, "after": "closed"}
+    menu-withdraw-project      2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    playground-withdraw        2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 36 px
+    restore-project            2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    restore-sample             2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    state-remove-alone         2 sizes (320x568, 640x360): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 126.1 px
+    state-remove-dependents    2 sizes (320x568, 640x360): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18.3 px
+    withdraw-project           2 sizes (320x568, 640x360): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+    withdraw-sample            2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+  DT: the control tapped again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    canvas-restore-sample      2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 36.8 px
+    menu-restore-project       2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-project      2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    playground-withdraw        2 sizes (320x568, 640x360): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 36 px
+    restore-project            2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    restore-sample             2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    state-remove-alone         2 sizes (320x568, 640x360): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 126.1 px
+    state-remove-dependents    2 sizes (320x568, 640x360): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18.3 px
+    withdraw-project           2 sizes (320x568, 640x360): 56 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+    withdraw-sample            2 sizes (320x568, 640x360): 42 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    canvas-restore-sample      4 cases: focus opens on {'outside the confirmation (inspector)': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-project       4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v1 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-restore-sample        4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-withdraw-project      4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v1 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    menu-withdraw-sample       4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v4 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    playground-withdraw        4 cases: focus opens on {'Cancel': 4}; order {'Cancel | Withdraw approval of v2': 4}; Escape leaves it {'open': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    restore-project            4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v1 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    restore-sample             4 cases: focus opens on {'Cancel': 4}; order {'Run checks and restore v4 | Cancel': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    state-remove-alone         4 cases: focus opens on {'Keep it': 4}; order {'Remove it | Keep it': 4}; Escape leaves it {'closed': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    state-remove-dependents    4 cases: focus opens on {'Keep it': 4}; order {'Remove it and update 3 declarations | Keep it': 4}; Escape leaves it {'closed': 4}; the safe button by key: {'closes, nothing recorded': 4}; Tabs to the acting button {1: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    withdraw-project           4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v1 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+    withdraw-sample            4 cases: focus opens on {'Keep it approved': 4}; order {'Withdraw approval of v4 | Keep it approved': 4}; Escape leaves it {'open': 4}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 4}; Tabs to the acting button {0: 4}; it acted by key 4 of 4; clear of the tabs 4; both buttons in view 4
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       1 sizes (320x568): acted 1 of 1; record {'-': 1}; standing {'device': 1}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-project      2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  AT: the acting button tapped as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       1 sizes (640x360): acted 1 of 1; record {'-': 1}; standing {'device': 1}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-project      2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  did not pass (3):
+     A menu-restore-project 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (34.3s)
+     AT menu-restore-project 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (35.7s)
+     D menu-restore-sample 320x568: the control pressed twice and many times at one place does not act (4.6s)
+

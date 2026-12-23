@@ -1,0 +1,9 @@
+== composer-experimental: 50 tests: {'passed': 50}
+  C1    1 tests:   1 passed,   0 failed
+  E3   15 tests:  15 passed,   0 failed
+  E4    6 tests:   6 passed,   0 failed
+  E5    2 tests:   2 passed,   0 failed
+  M1   11 tests:  11 passed,   0 failed
+  M2   12 tests:  12 passed,   0 failed
+  M3    3 tests:   3 passed,   0 failed
+

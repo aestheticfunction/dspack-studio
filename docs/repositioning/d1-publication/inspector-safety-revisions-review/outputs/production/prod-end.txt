@@ -1,0 +1,78 @@
+Production, read only, through the Cloudflare REST API (GET requests only) on 2026-12-23T21:02:18Z
+No account identifier, token or other account value is recorded here. Only the Composer Worker is listed.
+
+Worker dspack-studio-composer: deployments, newest first (id prefix, created, source, versions with percentage):
+   ab486c29 2026-12-22T12:38:21.148368Z wrangler [('c52fc021', 100)]
+   a24faa66 2026-12-20T20:41:42.290728Z wrangler [('fc49c96c', 100)]
+   20694888 2026-12-20T08:55:53.546002Z wrangler [('40cab3b9', 100)]
+   48470200 2026-12-19T14:31:40.042049Z wrangler [('c5ba85c6', 100)]
+
+Worker dspack-studio-composer: versions, newest first (id prefix, number, created, alias / trigger / message):
+   4556fb48 763 2026-12-23T14:52:32.397629Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   ed786430 762 2026-12-23T14:29:28.752892Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   05da6bde 761 2026-12-23T09:42:54.352422Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   4c6e59ab 760 2026-12-23T07:59:30.568129Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   ddf685b9 759 2026-12-23T07:51:42.652392Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   b63d8254 758 2026-12-23T06:13:18.299154Z {'alias': 'claude-zen-dirac-pow8n9', 'triggered_by': 'version_upload'}
+   f770f0a5 757 2026-12-23T01:29:08.172096Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   6c89d113 756 2026-12-23T00:45:20.554934Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   d5e47f5f 755 2026-12-23T00:33:52.503712Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   bba47bc1 754 2026-12-22T23:48:13.31098Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   e7522fe3 753 2026-12-22T23:45:58.815739Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   0bf913dd 752 2026-12-22T23:27:53.937996Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   9d340190 751 2026-12-22T23:19:37.169579Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   5867b934 750 2026-12-22T23:03:43.341495Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   e9305c9c 749 2026-12-22T22:58:56.516986Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   20755b3e 748 2026-12-22T21:23:03.436159Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   d8424b3f 747 2026-12-22T20:04:51.303525Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   8ccce3ca 746 2026-12-22T20:02:45.330254Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   b6a0f824 745 2026-12-22T17:29:58.497917Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   4937e869 744 2026-12-22T13:38:38.52359Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   18b4023e 743 2026-12-22T12:48:34.963561Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   95aa2e79 742 2026-12-22T12:41:04.305469Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   c52fc021 741 2026-12-22T12:38:20.324817Z {'triggered_by': 'version_upload'}
+   aa0cdbd7 740 2026-12-22T12:24:34.261566Z {'alias': 'claude-gallant-ramanujan-ysz280', 'triggered_by': 'version_upload'}
+   867439b1 739 2026-12-22T02:33:47.036389Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   c7f892f4 738 2026-12-21T21:49:44.079095Z {'alias': 'claude-gallant-ramanujan-ysz280', 'triggered_by': 'version_upload'}
+   3be18ce6 737 2026-12-21T15:07:02.674479Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   6ba44e9d 736 2026-12-21T08:42:17.423968Z {'alias': 'claude-gallant-ramanujan-ysz280', 'triggered_by': 'version_upload'}
+   857e3d02 735 2026-12-21T03:56:32.571308Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   dc731aa3 734 2026-12-21T03:05:16.072411Z {'alias': 'claude-brave-ramanujan-9dup9k', 'triggered_by': 'version_upload'}
+   a5bec558 733 2026-12-20T21:34:57.104949Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   21d5cdd3 732 2026-12-20T20:52:00.233824Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   c6f20409 731 2026-12-20T20:44:01.526991Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   fc49c96c 730 2026-12-20T20:41:41.451816Z {'triggered_by': 'version_upload'}
+   d7634f04 729 2026-12-20T20:00:21.814449Z {'alias': 'claude-beautiful-franklin-94w8ou', 'triggered_by': 'version_upload'}
+   0f7bbf6e 728 2026-12-20T14:01:40.84215Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   f8ea83d7 727 2026-12-20T13:49:36.201883Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   bb1453ec 726 2026-12-20T13:14:02.568186Z {'alias': 'claude-determined-hypatia-sehtfo', 'triggered_by': 'version_upload'}
+   046f6f7d 725 2026-12-20T11:07:35.714126Z {'alias': 'claude-dazzling-sagan-jlnn5t', 'triggered_by': 'version_upload'}
+   fb0cf9f7 724 2026-12-20T09:53:41.485308Z {'alias': 'claude-dazzling-sagan-jlnn5t', 'triggered_by': 'version_upload'}
+
+The serving version c52fc021: created 2026-12-22T12:38:20.324817Z; annotations {'triggered_by': 'version_upload'}
+   bindings (name, type, text for plain text): [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')]
+   compatibility date 2026-08-08; handlers ['fetch']
+
+D1 databases in the account: 0
+custom domains bound to dspack-studio-composer: [('composer.aesthetic-function.com', 'production')]
+
+Public GET requests to the production hostname (no credentials):
+  GET / -> 200 text/html
+  build id of the served page: _upQgzv6rFQlWCim1tIQf
+  GET /api/authority -> 404 {"error":"not-found","message":"No such endpoint."}
+  GET /api/authority/health -> 404 {"error":"not-found","message":"No such endpoint."}
+  GET /api/models -> 200 {"models":["scripted"]}
+
+  Every file of the default artifact built here at main-default (30 files), fetched from production:
+    identical but for the build id, the per-build keys and the content hashes in chunk names: 27; differing: 2; not served: 1
+    _next/static/chunks/app/layout-7656eebbf216c8cc.js: 404
+    _next/static/chunks/app/page-8d93416928608e44.js (served as _next/static/chunks/app/page-267d1ce63e7dcce8.js): differs (3559 bytes here, 3559 served; differing span 2053 here, 2053 served, from byte 1488: here b'44042:(e,t,n)=>{"use strict";Object.defineProperty(t,"__esMo' served b'39060:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))},440')
+    _next/static/chunks/main-app-76a7971680aa537b.js (served as _next/static/chunks/main-app-392e6a9158150230.js): differs (530 bytes here, 530 served; differing span 437 here, 437 served, from byte 75: here b'51014:(e,s,n)=>{Promise.resolve().then(n.t.bind(n,35142,23))' served b'48682:(e,s,n)=>{Promise.resolve().then(n.t.bind(n,35142,23))')
+    served files that carry each phrase: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'pg-halves': 0, 'data-swapped': 0, 'Really remove?': 1, 'composer.experimental.workspace': 0}
+
+  Every file of the default artifact built here at rev-default (30 files), fetched from production:
+    identical but for the build id, the per-build keys and the content hashes in chunk names: 27; differing: 2; not served: 1
+    _next/static/chunks/app/layout-751e64d7088692c1.js: 404
+    _next/static/chunks/app/page-e059ba83f64ef839.js (served as _next/static/chunks/app/page-267d1ce63e7dcce8.js): differs (3559 bytes here, 3559 served; differing span 2837 here, 2837 served, from byte 705: here b'29852:(e,t,n)=>{Promise.resolve().then(n.bind(n,46145))},387' served b'38780:(e,t)=>{"use strict";Object.defineProperty(t,"__esModu')
+    _next/static/chunks/main-app-83896a21098055df.js (served as _next/static/chunks/main-app-392e6a9158150230.js): differs (530 bytes here, 530 served; differing span 437 here, 437 served, from byte 75: here b'97314:(e,s,n)=>{Promise.resolve().then(n.t.bind(n,35142,23))' served b'48682:(e,s,n)=>{Promise.resolve().then(n.t.bind(n,35142,23))')
+    served files that carry each phrase: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'pg-halves': 0, 'data-swapped': 0, 'Really remove?': 1, 'composer.experimental.workspace': 0}

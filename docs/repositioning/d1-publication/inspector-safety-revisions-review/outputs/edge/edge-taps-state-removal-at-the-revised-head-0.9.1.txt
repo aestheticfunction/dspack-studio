@@ -1,0 +1,14 @@
+
+Running 9 tests using 3 workers
+
+  ✓  1 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 280x653: tapped twice at one place, inside and outside the edge that faces the acting button (39.0s)
+  ✓  3 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (39.0s)
+  ✓  2 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (40.9s)
+  ✓  5 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 390x844: tapped twice at one place, inside and outside the edge that faces the acting button (28.2s)
+  ✓  4 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 375x548: tapped twice at one place, inside and outside the edge that faces the acting button (28.4s)
+  ✓  6 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-dependents 844x390: tapped twice at one place, inside and outside the edge that faces the acting button (26.7s)
+  ✓  7 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-alone 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (26.9s)
+  ✓  9 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-alone 844x390: tapped twice at one place, inside and outside the edge that faces the acting button (27.4s)
+  ✓  8 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E state-remove-alone 375x548: tapped twice at one place, inside and outside the edge that faces the acting button (28.2s)
+
+  9 passed (1.6m)

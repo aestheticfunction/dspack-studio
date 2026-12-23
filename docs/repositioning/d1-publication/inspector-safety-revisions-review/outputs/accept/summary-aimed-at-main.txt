@@ -1,0 +1,31 @@
+== first-review-aimed-at-main-0.9.1: 46 cases recorded
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    menu-restore-sample        1 sizes (320x568): acted 1 of 1; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 1}; standing {'device': 1}
+    menu-withdraw-project      2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    menu-withdraw-sample       2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  AT: the acting button tapped as soon as it is shown: what the authority then records
+    canvas-restore-sample      2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-restore-project       2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    menu-restore-sample        2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    menu-withdraw-project      2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    menu-withdraw-sample       1 sizes (640x360): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'withdrawn': 1}
+    playground-withdraw        2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'None': 2}
+    restore-project            2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'device': 2}
+    restore-sample             2 sizes (320x568, 640x360): acted 2 of 2; record {"approvals: None -> [{'composition': 'hotel-results', 'version': 4, 'compositionSha256': '1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26', 'messageVersion': '0.9.1', 'generation': 2, 'approvedAt': '<time>'}]; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries": 2}; standing {'device': 2}
+    state-remove-alone         2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 2}
+    state-remove-dependents    2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'None': 2}; states before and after {'[["second", "data-collection"], ["second"]]': 2}
+    withdraw-project           2 sizes (320x568, 640x360): acted 2 of 2; record {'-': 2}; standing {'withdrawn': 2}
+    withdraw-sample            2 sizes (320x568, 640x360): acted 2 of 2; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 2}; standing {'withdrawn': 2}
+  did not pass (2):
+     A menu-restore-sample 640x360: the acting button pressed as soon as it is shown acts, once, and records what it did (33.1s)
+     AT menu-withdraw-sample 320x568: the acting button tapped as soon as it is shown acts, once, and records what it did (32.5s)
+
