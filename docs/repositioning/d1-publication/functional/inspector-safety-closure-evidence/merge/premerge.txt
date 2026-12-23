@@ -1,0 +1,109 @@
+checked (UTC): 2026-12-23T23:15:51Z
+== PR ==
+#200 state open draft true merged false head 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e (claude/friendly-volta-7nuhht) base main a7094c0eb4ffc991405323888fcb8ed7720509d0 mergeable true mergeable_state clean commits 35
+reviews: 0; review comments: 0; issue comments: 1
+issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches ==
+main, by the API: a7094c0eb4ffc991405323888fcb8ed7720509d0
+claude/friendly-volta-7nuhht, by the API: 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e
+claude/zen-dirac-pow8n9 (the reviews), by the API: 8c66e5b3809a1a0312473851d40c0908f010a980
+a7094c0 is an ancestor of the accepted head
+76876aa is an ancestor of the accepted head
+5d15c3f is an ancestor of the accepted head
+6a3ac10 is an ancestor of the accepted head
+8124f74 is an ancestor of the accepted head
+41b3a5f is an ancestor of the accepted head
+merge base of main and the accepted head: a7094c0eb4ffc991405323888fcb8ed7720509d0
+commits on the accepted head not on main: 35
+accepted head's tree: bfcd56e691878ba84bd47579eb0d2a1d59dbe836; a merge into main would give: bfcd56e691878ba84bd47579eb0d2a1d59dbe836
+== the final independent review ==
+8c66e5b3809a1a0312473851d40c0908f010a980 parents: 5b393a076eebb25078845c48dc055d79bf16b488
+subject: docs(review): Inspector Interaction Safety, targeted acceptance of pull request 200 at 2ad50c5: ACCEPT; author date 2026-12-23T21:07:45+00:00
+verdict line: **ACCEPT.**
+exact head named in REVIEW.md: 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e
+base named in REVIEW.md: a7094c0eb4ffc991405323888fcb8ed7720509d0
+paths it changes from its parent outside its directory: 0
+tracked files: 235; tree 3926114faa23347056d82088d7a6e8fb616465a6
+inspector-safety-revisions-review: checksums 234/234 OK from a clean extract; failures: 0; files not listed: 
+inspector-safety-review: checksums 207/207 OK from a clean extract; failures: 0; files not listed: 
+present at the accepted head: 0 entries
+== the first review, preserved at the accepted head ==
+docs/repositioning/d1-publication/inspector-safety-review: tree at 5b393a0 6d1716c30e927087ec4f0e494dfcd44882aa26fc, at the accepted head 6d1716c30e927087ec4f0e494dfcd44882aa26fc, at the final review 6d1716c30e927087ec4f0e494dfcd44882aa26fc
+== code after the last code/test commit ==
+41b3a5f..accepted head, paths outside docs/: 0
+a7094c0eb4ffc991405323888fcb8ed7720509d0..accepted head, paths outside docs/:
+   .../experimental/workspace/confirm-place.test.ts   |   57 +
+   .../experimental/workspace/confirm-place.ts        |  163 +++
+   apps/composer/experimental/workspace/library.tsx   |   57 +-
+   .../composer/experimental/workspace/playground.tsx |   15 +-
+   .../experimental/workspace/state-editor.tsx        |    4 +-
+   .../experimental/workspace/sticky-clearance.ts     |   69 +-
+   .../experimental/workspace/version-menu.tsx        |   14 +-
+   e2e/composer-inspector-safety.spec.ts              | 1388 ++++++++++++++++++++
+   playwright.composer-experimental.config.ts         |    4 +-
+   9 files changed, 1737 insertions(+), 34 deletions(-)
+== preserved records (interaction readiness's closure 76876aa against the accepted head) ==
+  same b604aaeb45f777d326c6034d364d96cc0df1d544 docs/repositioning/d1-publication/functional/A1.md
+  same 1b163231cf33bee846a0af6019df189f3a31374c docs/repositioning/d1-publication/functional/A3.md
+  same d2222aa22aed5e3ad0af4c84e48a51895b67874a docs/repositioning/d1-publication/functional/A4.md
+  same 872844bada8bbdf23afd68d927bc879df2de2edd docs/repositioning/d1-publication/functional/A5.md
+  same 028c15be2a45375c5e37c591ce94935d063d7c2e docs/repositioning/d1-publication/functional/A6-ARCHITECTURE.md
+  same ebabb05a47115f3c4b36b9adf3c6a5e5704437e3 docs/repositioning/d1-publication/functional/A6.1.md
+  same 1d566b74258846feff19c597322845fcee6fb2d6 docs/repositioning/d1-publication/functional/A6.2-ARCHITECTURE.md
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same df0463b7bfd8334bdb00106f5f774d58b0955ffb docs/repositioning/d1-publication/functional/A6.3a.md
+  same 53da6f5daca4908ff54a54e34f5f1244712e8fc2 docs/repositioning/d1-publication/functional/A6.3b.md
+  same a5b273518ece31ed87ee9e926a029a6f814ab491 docs/repositioning/d1-publication/functional/A6a.md
+  same 28c308145025ef88373d00eeb63e08f905e3cfb1 docs/repositioning/d1-publication/functional/INTERACTION-READINESS.md
+  same 3c824533956c8bb551adb2bdcce92c14f3bed638 docs/repositioning/d1-publication/functional/L-2.md
+  same b522b319f588e7d9532a52388b1c4ce2adcee287 docs/repositioning/d1-publication/functional/PROJECT-AGENTS.md
+  same d2ad60ef9b1427bbd06b0d5c1966ed92b30c718b docs/repositioning/d1-publication/functional/RECOVERY-UX.md
+  same 784940bea59b36b6329b5d6f2ec93d505fec5159 docs/repositioning/d1-publication/functional/STRUCTURED-PROVENANCE.md
+  same 10831ca64989cfada0b7af8acd461822015c228b docs/repositioning/d1-publication/functional/a1-evidence
+  same 84c753d4625a57c1d9abce5e4308049697fe0585 docs/repositioning/d1-publication/functional/a3-evidence
+  same bdff42b446a1d670321200a9385baea3e0a8a735 docs/repositioning/d1-publication/functional/a4-evidence
+  same 5be8ef3742175279889d4c2ca106e6a8fc18d97e docs/repositioning/d1-publication/functional/a5-evidence
+  same 3794f7107d5f1610502f2524c0d540929f7e1fba docs/repositioning/d1-publication/functional/a6-1-evidence
+  same bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6 docs/repositioning/d1-publication/functional/a6-2-architecture-evidence
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same caac681cde0a9ef32b2eaf8630039ce07fcbaa40 docs/repositioning/d1-publication/functional/a6-3a-evidence
+  same 157af0965a2384b114ff744eb30c85c44e3a3aa2 docs/repositioning/d1-publication/functional/a6-3b-evidence
+  same f1c32a111ddc3aedf6d922b130d429d9908e98ff docs/repositioning/d1-publication/functional/a6-architecture-evidence
+  same b7fac1ea1726d88f56708aab63a9bf508791e570 docs/repositioning/d1-publication/functional/a6a-evidence
+  same bbf409dfbd46506f30fb6cea988674f96a10782e docs/repositioning/d1-publication/functional/interaction-readiness-evidence
+  same 1ef74c53c9f36e42038422260f154e94fde8a175 docs/repositioning/d1-publication/functional/l-2-evidence
+  same c1c5bd9d9f2ba1b9d1bfe596f44809c870ec5869 docs/repositioning/d1-publication/functional/recovery-ux-evidence
+  same b03cac2b09a525b5d2445b642da7737c46c6cacf docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+  docs/repositioning/d1-publication/functional/A6-DECISIONS.md: changed by addition only (+87 -0)
+  docs/repositioning/d1-publication/functional/ROADMAP.md: changed by addition only (+22 -0)
+  paths under docs/ changed since 76876aa outside the increment's evidence and the review:
+    docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+    docs/repositioning/d1-publication/functional/INSPECTOR-SAFETY.md
+    docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories at 76876aa: 47, changed at the accepted head: 0
+== CI on the pull request ==
+51360953620 ci 2ad50c5 attempt 1 completed success pull_request 2026-12-23T14:51:02Z
+51355779617 ci f190e61 attempt 1 completed success pull_request 2026-12-23T14:26:29Z
+51300532009 ci 41b3a5f attempt 1 completed success pull_request 2026-12-23T09:41:29Z
+51281201932 ci 94f7b9c attempt 1 completed failure pull_request 2026-12-23T07:57:36Z
+51279923573 ci 7eb401c attempt 1 completed failure pull_request 2026-12-23T07:50:08Z
+51218457374 ci 8124f74 attempt 1 completed success pull_request 2026-12-23T01:27:03Z
+51210997457 ci ef61734 attempt 1 completed success pull_request 2026-12-23T00:42:52Z
+51209050642 ci afc0401 attempt 1 completed failure pull_request 2026-12-23T00:31:41Z
+51200660625 ci 41964a8 attempt 1 completed failure pull_request 2026-12-22T23:44:15Z
+51200610543 ci 9d269c5 attempt 1 completed failure pull_request 2026-12-22T23:43:57Z
+51197322360 ci a54e8d6 attempt 1 completed failure pull_request 2026-12-22T23:25:35Z
+51195812260 ci e994782 attempt 1 completed failure pull_request 2026-12-22T23:17:28Z
+51192912256 ci 55e6d8c attempt 1 completed success pull_request 2026-12-22T23:02:00Z
+51191939687 ci 3b45afc attempt 1 completed failure pull_request 2026-12-22T22:56:43Z
+51172879890 ci 6a3ac10 attempt 1 completed success pull_request 2026-12-22T21:20:42Z
+51156185778 ci 76f18e8 attempt 1 completed success pull_request 2026-12-22T20:01:26Z
+51156057319 ci 1a94b73 attempt 1 completed success pull_request 2026-12-22T20:00:50Z
+51123193621 ci 5d15c3f attempt 1 completed success pull_request 2026-12-22T17:28:22Z
+check-runs on the accepted head:
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success
+  Workers Builds: dspack-studio-composer: completed success

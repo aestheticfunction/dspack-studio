@@ -1,0 +1,41 @@
+## experimental: webpack-runtime.py
+base webpack-a9a7196fb9184627.js (5481 bytes, 3047 tokens); head webpack-47b444d10556e803.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 96; mapping (base -> head) where it differs: {'d': 'i', 'c': 'd', 'i': 'c'}
+exit 0
+## experimental: pair-chunks.py
+base /tmp/claude-0/s/425343739498/scratchpad/art/t-experimental: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/close/art/merge-experimental: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.9c2c197b2fb4845c.js -> _next/static/chunks/373.7cfa990ae2b5700c.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.4f4c64a19fb525cb.js -> _next/static/chunks/822.80d911003c31f500.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-a9a7196fb9184627.js -> _next/static/chunks/webpack-47b444d10556e803.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+-- module (head): 5065 -> 5065 chars; 95 differing regions: 89 renamings, 6 content
+   insert: base ''
+        head 'd,'
+   delete: base ',i'
+        head ''
+   insert: base ''
+        head 'i,'
+   delete: base ',c'
+        head ''
+   insert: base ''
+        head 'i,'
+   delete: base ',i'
+        head ''
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 52; differing 6; alone after pairing 0
+exit 0
+## local: webpack-runtime.py
+base webpack-6483fe29d8d34137.js (5481 bytes, 3047 tokens); head webpack-5607a316f090360d.js (5481 bytes, 3047 tokens)
+one consistent bijection over one-letter identifiers: True; tokens renamed: 0; mapping (base -> head) where it differs: {}
+exit 0
+## local: pair-chunks.py
+base /tmp/claude-0/s/425343739498/scratchpad/art/t-local: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/close/art/merge-local: 58 files; chunk ids renumbered (base=head): none
+404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.954b030e5cf54b50.js -> _next/static/chunks/373.9355f1f66ca5fc9b.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.c29118e31670287d.js -> _next/static/chunks/822.bd38a9754991d3a8.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-6483fe29d8d34137.js -> _next/static/chunks/webpack-5607a316f090360d.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.html (index.html -> index.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+index.txt (index.txt -> index.txt; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+byte-identical 52; differing 6; alone after pairing 0
+exit 0

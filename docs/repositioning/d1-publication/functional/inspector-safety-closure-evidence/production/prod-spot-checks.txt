@@ -1,0 +1,16 @@
+# Spot checks over production's 29 served files and, beside them, the merge's experimental artifact (grep -rlF, file count), 2026-12-23T23:21:42Z
+production 0, experimental 1: data-swapped
+production 0, experimental 1: pg-halves
+production 1, experimental 2: scrollPaddingTop
+production 0, experimental 0: keepClearOfStickyBar
+production 0, experimental 1: cl-bar
+production 0, experimental 1: Keep it approved
+production 0, experimental 1: Withdraw approval
+production 0, experimental 1: Restore approval
+production 1, experimental 5: Keep it
+production 0, experimental 1: Remove it and update
+production 0, experimental 1: Finish restoring
+production 0, experimental 1: unfinished restore
+production 0, experimental 1: version-status
+production 0, experimental 1: state-description-input
+  (the one served file with "scrollPaddingTop" and with "Keep it" is chunk 414, byte-identical to its copy in c52fc021, served before this increment: another page-scroll effect, and catalog prose)

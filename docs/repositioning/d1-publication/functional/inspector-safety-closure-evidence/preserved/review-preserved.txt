@@ -1,0 +1,7 @@
+checked (UTC): 2026-12-23T23:16:54Z
+preserving commit 9bdd193691146000184eacaaef2a94358c59398d, parent b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+paths changed from its parent: 235, outside the review directory: 0
+review directory tree at 9bdd193691146000184eacaaef2a94358c59398d: 3926114faa23347056d82088d7a6e8fb616465a6; at 8c66e5b: 3926114faa23347056d82088d7a6e8fb616465a6
+byte-identical to 8c66e5b's extract
+inspector-safety-revisions-review checksums: 234/234 from a clean extract; tree 3926114faa23347056d82088d7a6e8fb616465a6
+inspector-safety-review checksums: 207/207 from a clean extract; tree 6d1716c30e927087ec4f0e494dfcd44882aa26fc
