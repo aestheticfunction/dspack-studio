@@ -866,6 +866,70 @@ async function pressedTwice(page: Page, o: Opening, at: number, how: "mouse" | "
   return seen;
 }
 
+/* ---------- a repeated tap at the control's edge (F-6; IS-TR-1; INSPECTOR-SAFETY.md sections 41 onward) */
+
+/**
+ * How far, in px, the browser may move a tap that lands on nothing pressable, to a control near it: 16 in each direction at
+ * most in Chromium, however wide the contact. So a tap up to 16 px outside a control can press it, and the same tap again
+ * can press whatever then stands up to 16 px the other way: clear by more than twice this, no repeated tap reaches both.
+ */
+const REACH = 16;
+/** One tap whose contact is `radius` px in radius: 1 is Playwright's own, 16 about a finger's. */
+async function tapped(page: Page, x: number, y: number, radius: number) {
+  if (radius === 1) return page.touchscreen.tap(x, y);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y, radiusX: radius, radiusY: radius, force: 1, id: 1 }] });
+  await page.waitForTimeout(60);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
+}
+/** Of `ats`, the place at which the acting button comes to rest nearest the opener. */
+async function nearest(page: Page, o: Opening, ats: number[]): Promise<Place> {
+  const places = await openedAt(page, o, ats);
+  expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+  return places.sort((a, b) => clear(a) - clear(b))[0]!;
+}
+/**
+ * The opener tapped twice at one place, 500 ms apart, at each of `insets` px inside its edge that faces the acting button
+ * (negative: outside it): opposite the button's middle, or as near that as the edge's rounded corners allow, and up to 3 px
+ * at both its corners as well. With each contact. Says which first taps opened nothing (at a corner the browser may give one to the control next to it), and
+ * at which the second did what the confirmation asks about.
+ */
+async function edgeTapped(page: Page, o: Opening, place: Place, insets: number[], acted: () => Promise<boolean>) {
+  const { pressed: p, danger: d } = place;
+  const sideways = apart(place) >= -rowsMeet(place);
+  const seen: Array<Record<string, unknown>> = [];
+  const closed: Array<Record<string, unknown>> = [];
+  let opened = 0;
+  for (const radius of [1, REACH])
+    for (const inset of insets)
+      for (const along of Math.abs(inset) <= 3 ? ["middle", "start", "end"] : ["middle"]) {
+        await o.put(place.at);
+        await frames(page, 2);
+        const b = (await boxOf(page, o.opener))!;
+        const on = (lo: number, hi: number, of: number) => (along === "start" ? lo + 1 : along === "end" ? hi - 1 : Math.min(Math.max(of, lo + 8), hi - 8));
+        const x = sideways ? (d.left > p.right ? b.right - inset : b.left + inset) : on(b.left, b.right, (d.left + d.right) / 2);
+        const y = sideways ? on(b.top, b.bottom, (d.top + d.bottom) / 2) : d.top > p.bottom ? b.bottom - inset : b.top + inset;
+        await tapped(page, x, y, radius);
+        await page.waitForTimeout(500);
+        if (!(await page.locator(o.confirm).count())) {
+          closed.push({ radius, inset, along });
+          continue;
+        }
+        opened++;
+        await tapped(page, x, y, radius);
+        await page.waitForTimeout(350);
+        if (await acted()) return { opened, closed, seen: [...seen, { radius, inset, along, sideways }] };
+        if (await page.locator(o.confirm).count()) await cancelled(page, o);
+      }
+  return { opened, closed, seen };
+}
+/** Every first tap inside the edge, opposite the acting button, opens the confirmation; without that nothing was tested. */
+const opens = (t: Awaited<ReturnType<typeof edgeTapped>>) => {
+  expect(t.closed.filter((c) => (c.inset as number) > 0 && c.along === "middle"), "the first taps inside the edge open the confirmation").toEqual([]);
+  expect(t.opened).toBeGreaterThan(2);
+};
+
 const onSheet = async (page: Page) => (await page.getByTestId("composition-library").getAttribute("data-layout")) === "narrow";
 /** On a phone, the inspector's sheet closed, so that the canvas and the toolbar can be pressed. */
 async function closeSheet(page: Page) {
@@ -1030,6 +1094,16 @@ test.describe("IS-RL-8: a second press where the Playground's withdrawal was pre
       expect(await fits(), "and so does the confirmation").toBe(true);
     });
 
+  for (const size of SIZES)
+    test(`E1 ${size} (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await conditionsOpen(page, size);
+      const places = await openedAt(page, opening(page), steps(await scrolled(page, PG_WITHDRAW, 0), 24));
+      note({ p: "E1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))] });
+      expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+      expect(Math.min(...places.map(apart)), "to the side, by more than twice the browser's reach").toBeGreaterThan(2 * REACH);
+    });
+
   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
     await conditionsOpen(page, size);
     const before = await withdrawals(page);
@@ -1059,6 +1133,25 @@ test.describe("IS-RL-8: a second press where the Playground's withdrawal was pre
         test.setTimeout(120_000);
         await withdrawTwice(page, size, "tap", versionOf(info));
       });
+    for (const size of ["320x568", "390x844", "640x360", "1024x768"])
+      for (const [where, insets] of [["inside its edge", [1, 3, 6]], ["just outside its edge", [-3, -8, -12]]] as const)
+        test(`E2 ${size} (TR1-AC1, AC2): the Playground's withdrawal tapped twice ${where} withdraws nothing`, async ({ page }, info) => {
+          test.setTimeout(120_000);
+          await conditionsOpen(page, size);
+          const before = await withdrawals(page);
+          const ats: number[] = [];
+          for (const at of steps(await scrolled(page, PG_WITHDRAW, 0), 24)) {
+            await scrolled(page, PG_WITHDRAW, at);
+            if (await whole(page, PG_WITHDRAW)) ats.push(at);
+            if (ats.length) break;
+          }
+          const place = await nearest(page, opening(page), ats);
+          const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+          note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+          expect(did.seen, "tapped twice").toEqual([]);
+          opens(did); // from outside too: the browser does move a tap
+          expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+        });
     test("P3 390x844 touch (IX-AC5, control): the withdrawing button tapped as soon as it is shown withdraws", async ({ page }) => {
       await (await conditionsOpen(page, "390x844")).tap();
       await page.locator(PG_WITHDRAWING).tap();
@@ -1142,6 +1235,30 @@ test.describe("IS-RL-6: a second press where an approval item of the version men
       test.setTimeout(120_000);
       await twice(page, size, which, from, "mouse", versionOf(info));
     });
+  const EDGE = [["320x568", "restore", "Sample"], ["390x844", "restore", "Sample"], ["360x640", "restore", "project"], ["640x360", "restore", "project"], ["640x360", "withdraw", "project"], ["844x390", "withdraw", "Sample"]] as const;
+  for (const [size, from] of [["320x568", "Sample"], ["320x568", "project"], ["360x640", "Sample"], ["360x640", "project"], ["375x548", "Sample"], ["390x664", "project"], ["390x844", "Sample"], ["640x360", "Sample"], ["640x360", "project"], ["844x390", "Sample"], ["844x390", "project"], ["1440x900", "Sample"]] as const)
+    test(`E3 ${size} ${from} (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches`, async ({ page }, info) => {
+      test.setTimeout(120_000);
+      await ready(page, size, "withdraw", from);
+      const withdrawal = await openedAt(page, fromMenu(page, "withdraw"), PAGE);
+      const out: Record<string, number[]> = { withdraw: withdrawal.map(clear) };
+      await showInspector(page);
+      await page.locator(WITHDRAW).click();
+      await page.locator(WITHDRAWING).click();
+      await expect(page.getByTestId("approval-withdrawn")).toBeVisible();
+      out.restore = (await openedAt(page, fromMenu(page, "restore"), PAGE)).map(clear);
+      if (from === "Sample") {
+        await closeSheet(page);
+        out.canvas = (await openedAt(page, fromCanvas(page), steps(Math.min(400, await scrolled(page, CANVAS_RESTORE, 0)), 24))).map(clear);
+      }
+      note({ p: "E3", size, v: versionOf(info), from, clear: out });
+      for (const [which, by] of Object.entries(out)) {
+        expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+        expect.soft(Math.min(...by), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+      }
+      // As before (TR1-AC5): on a phone held sideways the withdrawal shares no column with the item, so no scrolling joins them.
+      if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...withdrawal.map(apart)), "and in no column of it").toBeGreaterThan(0);
+    });
   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
     test.setTimeout(120_000);
     await withdrawn(page, sampleApproval, "640x360");
@@ -1159,6 +1276,34 @@ test.describe("IS-RL-6: a second press where an approval item of the version men
       test(`M2 ${size} ${from} touch (IX-AC3): the menu's item to ${which} tapped twice does not ${which}`, async ({ page }, info) => {
         test.setTimeout(120_000);
         await twice(page, size, which, from, "tap", versionOf(info));
+      });
+    for (const [size, which, from] of EDGE)
+      test(`E4 ${size} ${from} (TR1-AC1, AC2): the menu's item to ${which} tapped twice at its edge does not ${which}`, async ({ page }, info) => {
+        test.setTimeout(120_000);
+        await ready(page, size, which, from);
+        const before = await withdrawals(page);
+        const stood = await standingOf(page);
+        const o = fromMenu(page, which);
+        const place = await nearest(page, o, PAGE);
+        const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8], async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+        note({ p: "E4", size, v: versionOf(info), which, from, clear: clear(place), ...did });
+        expect(did.seen, "tapped twice").toEqual([]);
+        opens(did);
+        expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      });
+    for (const size of ["320x568", "640x360"])
+      test(`E5 ${size} (TR1-AC1, AC2): Restore approval… on the canvas tapped twice at its edge does not restore`, async ({ page }, info) => {
+        test.setTimeout(120_000);
+        await withdrawn(page, sampleApproval, size);
+        await closeSheet(page);
+        const before = await withdrawals(page);
+        const o = fromCanvas(page);
+        const place = await nearest(page, o, steps(Math.min(400, await scrolled(page, CANVAS_RESTORE, 0)), 24));
+        const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8, -12], () => restoredSince(page));
+        note({ p: "E5", size, v: versionOf(info), clear: clear(place), ...did });
+        expect(did.seen, "tapped twice").toEqual([]);
+        opens(did);
+        expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
       });
     test("M3 844x390 touch (IX-AC5, control): opened from the menu, the withdrawing button tapped as soon as it is shown withdraws", async ({ page }) => {
       await sampleApproval(page, "844x390");
