@@ -1,0 +1,21 @@
+{"p":"OBS","which":"Remove…","size":"320x568","v":"1.0","apart":126.06,"rowsMeet":-42,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Withdraw approval…","size":"320x568","v":"1.0","apart":18,"rowsMeet":33.42,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[9],"16":[3,5,7,9,11,13,15]},"strayed":[],"real":{"radius":1,"out":9,"acted":true}}
+{"p":"OBS","which":"Restore approval…","size":"320x568","v":"1.0","apart":29.83,"rowsMeet":33.42,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[15]},"strayed":[],"real":{"radius":16,"out":15,"acted":true}}
+{"p":"OBS","which":"Remove…","size":"360x640","v":"1.0","apart":166.06,"rowsMeet":-46,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Withdraw approval…","size":"360x640","v":"1.0","apart":18,"rowsMeet":-46.62,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Restore approval…","size":"360x640","v":"1.0","apart":29.83,"rowsMeet":41.63,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[15]},"strayed":[],"real":{"radius":16,"out":15,"acted":true}}
+{"p":"OBS","which":"Remove…","size":"375x548","v":"1.0","apart":181.06,"rowsMeet":-42,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Withdraw approval…","size":"375x548","v":"1.0","apart":29.84,"rowsMeet":28.81,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[15]},"strayed":[],"real":{"radius":16,"out":15,"acted":true}}
+{"p":"OBS","which":"Restore approval…","size":"375x548","v":"1.0","apart":29.83,"rowsMeet":38.19,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[15]},"strayed":[],"real":{"radius":16,"out":15,"acted":true}}
+{"p":"OBS","which":"Remove…","size":"390x844","v":"1.0","apart":196.06,"rowsMeet":-45,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Withdraw approval…","size":"390x844","v":"1.0","apart":44.84,"rowsMeet":-201.83,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Restore approval…","size":"390x844","v":"1.0","apart":43.3,"rowsMeet":-84.56,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Remove…","size":"844x390","v":"1.0","apart":650.06,"rowsMeet":18,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Withdraw approval…","size":"844x390","v":"1.0","apart":498.84,"rowsMeet":38.23,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Restore approval…","size":"844x390","v":"1.0","apart":497.3,"rowsMeet":37.63,"opened":{"1":[-1,1,3,5,7,9],"16":[-1,1,3,5,7,9,11,13,15]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Remove…","size":"1024x768","v":"1.0","apart":145.06,"rowsMeet":-64,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Withdraw approval…","size":"1024x768","v":"1.0","apart":18,"rowsMeet":-257.37,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Restore approval…","size":"1024x768","v":"1.0","apart":29.83,"rowsMeet":-96.56,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Remove…","size":"1440x900","v":"1.0","apart":145.06,"rowsMeet":-52,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Withdraw approval…","size":"1440x900","v":"1.0","apart":18,"rowsMeet":-257.37,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}
+{"p":"OBS","which":"Restore approval…","size":"1440x900","v":"1.0","apart":29.83,"rowsMeet":-96.56,"opened":{"1":[],"16":[]},"landed":{"1":[],"16":[]},"strayed":[],"real":null}

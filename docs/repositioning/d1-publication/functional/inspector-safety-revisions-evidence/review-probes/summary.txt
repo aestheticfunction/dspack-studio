@@ -1,0 +1,831 @@
+The independent review's own probes, unedited, at 41b3a5f, summarised by the review's own scripts.
+== finger-0.9.1
+  canvas-restore-sample 390x844 A2UI 0.9.1: the acting button rests 226.1 px (1 px inside) to 242.6 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (226.1 px from the button): second click on tabpanel-publish; nothing acted
+  canvas-restore-sample 640x360 A2UI 0.9.1: the acting button rests 276.3 px (1 px inside) to 291.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (277.3 px from the button): second click on restore-confirm; nothing acted
+  canvas-restore-sample 844x390 A2UI 0.9.1: the acting button rests 455.3 px (1 px inside) to 469.7 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (455.3 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-project 360x640 A2UI 0.9.1: the acting button rests 37.2 px (1 px inside) to 289 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.2 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-project 640x360 A2UI 0.9.1: the acting button rests 37.5 px (1 px inside) to 52.9 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.5 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 320x568 A2UI 0.9.1: the acting button rests 37.9 px (1 px inside) to 52.9 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.9 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 390x844 A2UI 0.9.1: the acting button rests 37.7 px (1 px inside) to 52.7 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.7 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 640x360 A2UI 0.9.1: the acting button rests 82.9 px (1 px inside) to 104.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (84.4 px from the button): second click on approval-scope; nothing acted
+  menu-restore-sample 844x390 A2UI 0.9.1: the acting button rests 267.1 px (1 px inside) to 284.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (268.2 px from the button): second click on tabpanel-publish; nothing acted
+  menu-withdraw-project 360x640 A2UI 0.9.1: the acting button rests 154 px (1 px inside) to 169 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (155 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-project 640x360 A2UI 0.9.1: the acting button rests 37.5 px (1 px inside) to 55.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.6 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 360x640 A2UI 0.9.1: the acting button rests 66.8 px (1 px inside) to 81.8 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (67.8 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 640x360 A2UI 0.9.1: the acting button rests 74.1 px (1 px inside) to 89.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (75.1 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 844x390 A2UI 0.9.1: the acting button rests 278.1 px (1 px inside) to 293.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (279.1 px from the button): second click on withdraw-confirm; nothing acted
+  playground-withdraw 320x568 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 390x844 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 844x390 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 1024x768 A2UI 0.9.1: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+
+== scroll-0.9.1: 30 cases recorded
+  SC (IS-RL-6): after one press, the scroll positions of what holds the confirmation at which the acting button comes under the pressed box; window heights; then a real wheel or drag and a second press
+    canvas-restore-sample  280x653   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1299 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  320x568   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1118 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  360x640   placed: buttons changed over  under the box by scrolling: inspector (scrolls 913 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  390x844   placed: buttons changed over  under the box by scrolling: inspector (scrolls 716 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 933 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 803 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-project   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +64 to +180 px from where it rests (most points 6 of 21; the least scroll that does it 64 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 122 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +50 to +130 px from where it rests (most points 9 of 21; the least scroll that does it 50 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 90 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   360x640   placed: space added           under the box by scrolling: inspector scrolled +40 to +120 px from where it rests (most points 9 of 21; the least scroll that does it 40 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 80 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +168 to +248 px from where it rests (most points 6 of 21; the least scroll that does it 168 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 208 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   640x360   placed: as it stood           under the box by scrolling: inspector (scrolls 1275 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-project   844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1145 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-sample    280x653   placed: space added           under the box by scrolling: inspector scrolled +39 to +155 px from where it rests (most points 6 of 21; the least scroll that does it 39 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 97 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    320x568   placed: space added           under the box by scrolling: inspector scrolled +40 to +120 px from where it rests (most points 9 of 21; the least scroll that does it 40 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 80 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    360x640   placed: space added           under the box by scrolling: inspector scrolled +40 to +120 px from where it rests (most points 9 of 21; the least scroll that does it 40 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 80 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    390x844   placed: space added           under the box by scrolling: inspector scrolled +41 to +121 px from where it rests (most points 6 of 21; the least scroll that does it 41 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 81 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 933 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-sample    844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 803 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-project  280x653   placed: as it stood           under the box by scrolling: inspector scrolled +246 to +342 px from where it rests (most points 6 of 21; the least scroll that does it 246 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 294 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  320x568   placed: as it stood           under the box by scrolling: inspector scrolled +189 to +269 px from where it rests (most points 9 of 21; the least scroll that does it 189 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 229 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  360x640   placed: as it stood           under the box by scrolling: inspector scrolled +157 to +237 px from where it rests (most points 9 of 21; the least scroll that does it 157 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 197 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  390x844   placed: as it stood           under the box by scrolling: inspector scrolled +206 to +286 px from where it rests (most points 6 of 21; the least scroll that does it 206 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 246 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  640x360   placed: as it stood           under the box by scrolling: inspector (scrolls 1343 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-project  844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1170 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-sample   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +135 to +233 px from where it rests (most points 6 of 21; the least scroll that does it 135 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 184 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +122 to +202 px from where it rests (most points 9 of 21; the least scroll that does it 122 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 162 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   360x640   placed: as it stood           under the box by scrolling: inspector scrolled +69 to +149 px from where it rests (most points 9 of 21; the least scroll that does it 69 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 109 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +118 to +198 px from where it rests (most points 6 of 21; the least scroll that does it 118 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 158 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1000 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-sample   844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 827 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+
+== finger-1.0
+  canvas-restore-sample 390x844 A2UI 1.0: the acting button rests 267.6 px (1 px inside) to 283.7 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (267.6 px from the button): second click on tabpanel-publish; nothing acted
+  canvas-restore-sample 640x360 A2UI 1.0: the acting button rests 276.3 px (1 px inside) to 291.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (277.3 px from the button): second click on restore-confirm; nothing acted
+  canvas-restore-sample 844x390 A2UI 1.0: the acting button rests 455.3 px (1 px inside) to 469.7 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets; first tap did not open at insets [1]
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (455.3 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-project 360x640 A2UI 1.0: the acting button rests 37.2 px (1 px inside) to 52.2 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.2 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-project 640x360 A2UI 1.0: the acting button rests 37.5 px (1 px inside) to 52.9 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.5 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 320x568 A2UI 1.0: the acting button rests 37.9 px (1 px inside) to 52.9 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.9 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 390x844 A2UI 1.0: the acting button rests 37.7 px (1 px inside) to 52.7 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.7 px from the button): second click on restore-confirm; nothing acted
+  menu-restore-sample 640x360 A2UI 1.0: the acting button rests 82.9 px (1 px inside) to 104.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (84.4 px from the button): second click on approval-scope; nothing acted
+  menu-restore-sample 844x390 A2UI 1.0: the acting button rests 267.1 px (1 px inside) to 284.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (268.2 px from the button): second click on tabpanel-publish; nothing acted
+  menu-withdraw-project 360x640 A2UI 1.0: the acting button rests 154 px (1 px inside) to 169 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (155 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-project 640x360 A2UI 1.0: the acting button rests 37.5 px (1 px inside) to 55.3 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38.6 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 360x640 A2UI 1.0: the acting button rests 66.8 px (1 px inside) to 81.8 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (67.8 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 640x360 A2UI 1.0: the acting button rests 74.1 px (1 px inside) to 89.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (75.1 px from the button): second click on withdraw-confirm; nothing acted
+  menu-withdraw-sample 844x390 A2UI 1.0: the acting button rests 278.1 px (1 px inside) to 293.1 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (279.1 px from the button): second click on withdraw-confirm; nothing acted
+  playground-withdraw 320x568 A2UI 1.0: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 390x844 A2UI 1.0: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 844x390 A2UI 1.0: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+  playground-withdraw 1024x768 A2UI 1.0: the acting button rests 37 px (1 px inside) to 52 px (16 px inside) from the tap
+    contact  1 px: second tap's click on the acting button at 0 of 9 insets
+    contact 16 px: second tap's click on the acting button at 0 of 9 insets
+    mouse, 2 px inside, twice: not on the acting button
+    for real, Playwright's own tap twice, 2 px inside (38 px from the button): second click on pg-withdraw-confirm; nothing acted
+
+== scroll-1.0: 30 cases recorded
+  SC (IS-RL-6): after one press, the scroll positions of what holds the confirmation at which the acting button comes under the pressed box; window heights; then a real wheel or drag and a second press
+    canvas-restore-sample  280x653   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1299 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  320x568   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1160 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  360x640   placed: buttons changed over  under the box by scrolling: inspector (scrolls 955 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  390x844   placed: buttons changed over  under the box by scrolling: inspector (scrolls 758 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 933 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    canvas-restore-sample  844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 803 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-project   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +64 to +180 px from where it rests (most points 6 of 21; the least scroll that does it 64 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 122 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +50 to +130 px from where it rests (most points 9 of 21; the least scroll that does it 50 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 90 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   360x640   placed: space added           under the box by scrolling: inspector scrolled +40 to +120 px from where it rests (most points 9 of 21; the least scroll that does it 40 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 80 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +168 to +248 px from where it rests (most points 6 of 21; the least scroll that does it 168 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 208 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-project   640x360   placed: as it stood           under the box by scrolling: inspector (scrolls 1275 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-project   844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1145 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-sample    280x653   placed: space added           under the box by scrolling: inspector scrolled +39 to +155 px from where it rests (most points 6 of 21; the least scroll that does it 39 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 97 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    320x568   placed: space added           under the box by scrolling: inspector scrolled +40 to +120 px from where it rests (most points 9 of 21; the least scroll that does it 40 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 80 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    360x640   placed: space added           under the box by scrolling: inspector scrolled +40 to +120 px from where it rests (most points 9 of 21; the least scroll that does it 40 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 80 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    390x844   placed: space added           under the box by scrolling: inspector scrolled +41 to +121 px from where it rests (most points 6 of 21; the least scroll that does it 41 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 81 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-restore-sample    640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 933 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-restore-sample    844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 803 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-project  280x653   placed: as it stood           under the box by scrolling: inspector scrolled +247 to +343 px from where it rests (most points 6 of 21; the least scroll that does it 247 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 295 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  320x568   placed: as it stood           under the box by scrolling: inspector scrolled +187 to +267 px from where it rests (most points 9 of 21; the least scroll that does it 187 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 227 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  360x640   placed: as it stood           under the box by scrolling: inspector scrolled +156 to +236 px from where it rests (most points 9 of 21; the least scroll that does it 156 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 196 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  390x844   placed: as it stood           under the box by scrolling: inspector scrolled +206 to +286 px from where it rests (most points 6 of 21; the least scroll that does it 206 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 246 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-project  640x360   placed: as it stood           under the box by scrolling: inspector (scrolls 1343 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-project  844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1170 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-sample   280x653   placed: as it stood           under the box by scrolling: inspector scrolled +137 to +233 px from where it rests (most points 6 of 21; the least scroll that does it 137 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 185 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   320x568   placed: as it stood           under the box by scrolling: inspector scrolled +122 to +202 px from where it rests (most points 9 of 21; the least scroll that does it 122 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 162 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   360x640   placed: as it stood           under the box by scrolling: inspector scrolled +69 to +149 px from where it rests (most points 9 of 21; the least scroll that does it 69 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 109 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   390x844   placed: as it stood           under the box by scrolling: inspector scrolled +119 to +199 px from where it rests (most points 6 of 21; the least scroll that does it 119 px); by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by 159 px and the place pressed again: ACTED (the acting button was under the press)
+    menu-withdraw-sample   640x360   placed: buttons changed over  under the box by scrolling: inspector (scrolls 1000 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+    menu-withdraw-sample   844x390   placed: buttons changed over  under the box by scrolling: inspector (scrolls 827 px): at no position; by the page's scroll: 0 positions; by a change of height (px: points): none; the wheel turned by - px and the place pressed again: not tried (nothing to scroll to)
+
+== moment-before-0.9.1
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.1 to 12.5 ms after the click; under the item in 5 of 5 presses, between 11.8 and 27.4 ms; longest unbroken span 14.3 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 15.4 to 27.5 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [15.4, 16, 17.9, 18.5, 19.4, 19.4, 21.2, 21.3, 24, 24.6, 27.5, 27.5])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 15.6 to 27.5 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 13 (at 14.6 to 28 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 390x844 mouse A2UI 0.9.1: 2 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.7 to 12.7 ms after the click; under the item in 5 of 5 presses, between 11.7 and 29.6 ms; longest unbroken span 16.4 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 16.9 to 27.3 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [16.9, 17, 17.5, 17.9, 19.2, 19.9, 21.5, 22, 23.8, 24.2, 27.2, 27.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 15.5 to 27.9 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 13 (at 15.5 to 28.4 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-sample 375x548 mouse A2UI 0.9.1: 3 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 11.3 to 12 ms after the click; under the item in 5 of 5 presses, between 12.4 and 27 ms; longest unbroken span 14.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 11 (at 15.6 to 26.3 ms after the first click); CLICK on the acting button 11 (delays [8, 10, 12, 14, 16, 20], gaps [15.6, 17.1, 17.4, 18.1, 18.3, 20.2, 20.4, 22.1, 22.2, 26.2, 26.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 11 (at 16.1 to 27.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 13 (at 14.6 to 26.9 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-sample 320x568 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.9 to 12.8 ms after the click; under the item in 5 of 5 presses, between 12 and 27.8 ms; longest unbroken span 14.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 11 (at 15.8 to 26.8 ms after the first click); CLICK on the acting button 11 (delays [8, 10, 12, 14, 16, 20], gaps [15.8, 16.8, 17, 18.9, 19.2, 20.7, 20.7, 23, 23, 26.7, 26.8])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 12.9 to 27 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 15 to 27.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-project 280x653 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.2 to 13.5 ms after the click; under the item in 5 of 5 presses, between 12.5 and 28.3 ms; longest unbroken span 14.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 15.1 to 27.3 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [15.1, 15.7, 17.2, 17.2, 19, 19.4, 21, 21.2, 23.1, 23.3, 26.9, 27.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 11 (at 15.3 to 27.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 11 (at 15.3 to 26.9 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-project 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.4 to 13.7 ms after the click; under the item in 5 of 5 presses, between 13.7 and 28.3 ms; longest unbroken span 14.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 15.3 to 27 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [15.3, 15.9, 17.2, 17.4, 18.8, 19.1, 20.8, 21.1, 22.9, 23.1, 26.9, 27])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 15.6 to 27.5 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 15.5 to 27.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 13 to 13.7 ms after the click; under the item in 5 of 5 presses, between 13.8 and 28.7 ms; longest unbroken span 14.4 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 18.4 to 20.7 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 9 (at 18.7 to 20.7 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 8 (at 18.3 to 20.6 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.7 to 13.5 ms after the click; under the item in 5 of 5 presses, between 12.1 and 28.1 ms; longest unbroken span 14.2 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 10 (at 18.1 to 19 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 10 (at 18.1 to 20.8 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 9 (at 17.9 to 19.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-0.9.1
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.8 to 13 ms after the click; under the item in 5 of 5 presses, between 11.6 and 27.7 ms; longest unbroken span 14.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 16.4 to 27.9 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [16.4, 16.7, 18.1, 19.4, 20, 20.4, 21.8, 21.8, 24.3, 24.7, 27.8, 27.9])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 15.6 to 27.9 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 16 to 26.9 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 390x844 mouse A2UI 0.9.1: 2 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.3 to 13 ms after the click; under the item in 5 of 5 presses, between 11.6 and 27.6 ms; longest unbroken span 14.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 13 (at 15.1 to 28.3 ms after the first click); CLICK on the acting button 12 (delays [6, 8, 10, 12, 14, 16, 20], gaps [15.1, 16.6, 17.3, 17.6, 20.2, 20.3, 20.6, 21.9, 22.9, 24.2, 25.1, 28.1])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 15.7 to 29.1 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 15.6 to 27.7 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-sample 320x568 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.8 to 13.8 ms after the click; under the item in 5 of 5 presses, between 13.8 and 28.4 ms; longest unbroken span 14.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 11 (at 15 to 27.3 ms after the first click); CLICK on the acting button 10 (delays [8, 10, 12, 14, 16, 20], gaps [15, 17.1, 17.2, 19.2, 19.4, 21.4, 21.6, 23.6, 24.6, 27])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 13 (at 15.7 to 30 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 10 (at 16.4 to 26.4 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-sample 375x548 mouse A2UI 0.9.1: 3 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 12.6 to 13.4 ms after the click; under the item in 5 of 5 presses, between 13.6 and 31.3 ms; longest unbroken span 16.9 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 10 (at 17.4 to 27.8 ms after the first click); CLICK on the acting button 9 (delays [10, 12, 14, 16, 20], gaps [17.4, 18, 19.4, 19.5, 21.7, 22, 23.6, 23.7, 27.4])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 11 (at 16.2 to 30.2 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 10 (at 16.1 to 26.7 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 2 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-project 280x653 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.6 to 13.7 ms after the click; under the item in 5 of 5 presses, between 11.5 and 28.3 ms; longest unbroken span 13.8 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 10 (at 16.8 to 27.3 ms after the first click); CLICK on the acting button 10 (delays [10, 12, 14, 16, 20], gaps [16.8, 17.2, 18.6, 19.1, 20.4, 20.6, 23, 23.3, 27, 27.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 11 (at 15.9 to 27.4 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 11 (at 16.2 to 27 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-project 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.9 to 13.7 ms after the click; under the item in 5 of 5 presses, between 14 and 28.6 ms; longest unbroken span 13.9 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 10 (at 17 to 27.7 ms after the first click); CLICK on the acting button 10 (delays [10, 12, 14, 16, 20], gaps [17, 17.5, 19, 19.1, 21.5, 21.7, 23.5, 23.6, 27.2, 27.7])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 10.7 to 27.7 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 15.5 to 26.9 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.6 to 14.2 ms after the click; under the item in 5 of 5 presses, between 13.2 and 29.1 ms; longest unbroken span 14.4 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 9 (at 18 to 22.1 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 10 (at 16.6 to 19.7 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 9 (at 18.7 to 19.1 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 13.3 to 14 ms after the click; under the item in 5 of 5 presses, between 14.1 and 29 ms; longest unbroken span 14.2 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 10 (at 17.4 to 18.8 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 10 (at 17.9 to 20.7 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 9 (at 17.7 to 18.6 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-before-1.0
+  menu-restore-sample 360x640 mouse A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.8 to 13 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 mouse A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.5 to 13.1 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12 to 13.3 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 tap A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.6 to 13.7 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-1.0
+  menu-withdraw-sample 360x640 mouse A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.7 to 13 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 mouse A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.6 to 13 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 tap A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 9.1 to 12.3 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 1.0: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.6 to 12.8 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-before-slowed-4-0.9.1
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.4 to 12.2 ms after the click; under the item in 5 of 5 presses, between 11.1 and 27 ms; longest unbroken span 14.4 ms
+    W1 at speed 1/4: confirmation shown 30 to 41.1 ms after the click; under the item in 5 of 5 presses, between 32.3 and 55.7 ms; longest unbroken span 11.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 6 (at 37.9 to 45.3 ms after the first click); CLICK on the acting button 2 (delays [12, 14], gaps [40.7, 45.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 4 (at 44.4 to 57.3 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 5 (at 44.8 to 65.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 3 sent at delay 12 ms, held 0 ms; ACTED 1
+  menu-restore-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.1 to 12.7 ms after the click; under the item in 5 of 5 presses, between 11.4 and 27.8 ms; longest unbroken span 14.0 ms
+    W1 at speed 1/4: confirmation shown 31.2 to 35 ms after the click; under the item in 2 of 5 presses, between 36.2 and 39.9 ms; longest unbroken span 3.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 36.6 to 42 ms after the first click); CLICK on the acting button 2 (delays [10, 12], gaps [36.6, 36.7])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 5 (at 35.9 to 43.3 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 6 (at 31.5 to 45.6 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 6 sent at delay 10 ms, held 0 ms; ACTED 0
+  menu-restore-project 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.2 to 13 ms after the click; under the item in 5 of 5 presses, between 11.3 and 27.9 ms; longest unbroken span 13.9 ms
+    W1 at speed 1/4: confirmation shown 36.1 to 39.2 ms after the click; under the item in 4 of 5 presses, between 46.8 and 56.6 ms; longest unbroken span 9.6 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 41.9 to 55.3 ms after the first click); CLICK on the acting button 1 (delays [10], gaps [41.9])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 6 (at 37.7 to 51.9 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 6 (at 40.8 to 55.1 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 2 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.8 to 12.9 ms after the click; under the item in 5 of 5 presses, between 12.6 and 27.7 ms; longest unbroken span 14.5 ms
+    W1 at speed 1/4: confirmation shown 41.2 to 47.5 ms after the click; under the item in 5 of 5 presses, between 41.9 and 56.3 ms; longest unbroken span 12.4 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 3 (at 45.1 to 59.2 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 2 (at 45.2 to 46.1 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 4 (at 43.5 to 45.4 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.7 to 12.9 ms after the click; under the item in 5 of 5 presses, between 13 and 27.8 ms; longest unbroken span 14.0 ms
+    W1 at speed 1/4: confirmation shown 30.2 to 37.3 ms after the click; under the item in 3 of 5 presses, between 36.3 and 54.1 ms; longest unbroken span 9.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 2 (at 43.9 to 44.6 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 3 (at 44.5 to 45.8 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 2 (at 42.8 to 47.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.6 to 13.3 ms after the click; under the item in 5 of 5 presses, between 12.8 and 28.3 ms; longest unbroken span 14.0 ms
+    W1 at speed 1/4: confirmation shown 31.1 to 37.5 ms after the click; under the item in 4 of 5 presses, between 36.6 and 55.9 ms; longest unbroken span 9.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 4 (at 43.3 to 45.9 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 1 (at 46.3 to 46.3 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 1 (at 44 to 44 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-before-slowed-4-again-0.9.1
+  menu-restore-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.8 to 12.8 ms after the click; under the item in 5 of 5 presses, between 12.9 and 28 ms; longest unbroken span 14.3 ms
+    W1 at speed 1/4: confirmation shown 27.3 to 33.9 ms after the click; under the item in 5 of 5 presses, between 33.5 and 40.8 ms; longest unbroken span 7.3 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 35.9 to 55.7 ms after the first click); CLICK on the acting button 3 (delays [8, 12], gaps [35.9, 37.6, 37.8])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 8 (at 33.9 to 42.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 9 (at 33 to 40.5 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 3 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.3 to 12.9 ms after the click; under the item in 5 of 5 presses, between 11.9 and 28 ms; longest unbroken span 14.7 ms
+    W1 at speed 1/4: confirmation shown 33.4 to 37 ms after the click; under the item in 3 of 5 presses, between 36.2 and 40.6 ms; longest unbroken span 4.4 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 37.5 to 52.3 ms after the first click); CLICK on the acting button 4 (delays [6, 8, 12, 20], gaps [37.5, 37.8, 40.7, 52.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 5 (at 37.9 to 44.9 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 7 (at 33.5 to 43.2 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 6 sent at delay 6 ms, held 0 ms; ACTED 0
+  menu-restore-project 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.8 to 13.3 ms after the click; under the item in 5 of 5 presses, between 12.7 and 28.1 ms; longest unbroken span 14.0 ms
+    W1 at speed 1/4: confirmation shown 35.3 to 39.9 ms after the click; under the item in 3 of 5 presses, between 45.6 and 55.9 ms; longest unbroken span 9.9 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 7 (at 36.8 to 43.2 ms after the first click); CLICK on the acting button 3 (delays [10, 14], gaps [36.8, 38.9, 39.5])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 6 (at 37.9 to 43.3 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 10 (at 41.1 to 54.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 14 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.7 to 13.6 ms after the click; under the item in 5 of 5 presses, between 12.4 and 27.8 ms; longest unbroken span 14.2 ms
+    W1 at speed 1/4: confirmation shown 37.3 to 39.5 ms after the click; under the item in 4 of 5 presses, between 40 and 55.5 ms; longest unbroken span 13.8 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 3 (at 43.9 to 48.1 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 2 (at 45.3 to 46.4 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 1 (at 45.3 to 45.3 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.8 to 12.7 ms after the click; under the item in 5 of 5 presses, between 11.9 and 28.2 ms; longest unbroken span 14.5 ms
+    W1 at speed 1/4: confirmation shown 34.9 to 39.6 ms after the click; under the item in 3 of 5 presses, between 47.3 and 55.8 ms; longest unbroken span 8.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 2 (at 44.1 to 56.6 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 3 (at 44.4 to 60.8 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 44 to 45.3 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 9.8 to 12.9 ms after the click; under the item in 5 of 5 presses, between 10.9 and 27.8 ms; longest unbroken span 13.9 ms
+    W1 at speed 1/4: confirmation shown 36.2 to 46.8 ms after the click; under the item in 4 of 5 presses, between 39.9 and 55.2 ms; longest unbroken span 13.5 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 4 (at 44.2 to 60.3 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 4 (at 43.6 to 45.5 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 1 (at 48.1 to 48.1 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-slowed-4-0.9.1
+  menu-restore-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.8 to 13 ms after the click; under the item in 5 of 5 presses, between 12.1 and 27.9 ms; longest unbroken span 13.9 ms
+    W1 at speed 1/4: confirmation shown 28.5 to 43.5 ms after the click; under the item in 5 of 5 presses, between 34.4 and 56.4 ms; longest unbroken span 8.8 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 33 to 45.4 ms after the first click); CLICK on the acting button 3 (delays [8, 12], gaps [33, 33.5, 37.8])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 3 (at 43 to 49.8 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 4 (at 48.1 to 55.1 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 6 sent at delay 8 ms, held 0 ms; ACTED 0
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.7 to 13.5 ms after the click; under the item in 5 of 5 presses, between 12.4 and 28.4 ms; longest unbroken span 14.4 ms
+    W1 at speed 1/4: confirmation shown 35.2 to 41.1 ms after the click; under the item in 5 of 5 presses, between 37.9 and 56 ms; longest unbroken span 11.8 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 7 (at 36.4 to 52.7 ms after the first click); CLICK on the acting button 3 (delays [6, 8, 12], gaps [36.4, 36.6, 49.4])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 5 (at 45.2 to 50.8 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 11 (at 39.2 to 55.3 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 6 sent at delay 6 ms, held 0 ms; ACTED 0
+  menu-restore-project 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.5 to 13.5 ms after the click; under the item in 5 of 5 presses, between 12.6 and 28 ms; longest unbroken span 13.6 ms
+    W1 at speed 1/4: confirmation shown 38.7 to 51.1 ms after the click; under the item in 4 of 5 presses, between 50.1 and 68.3 ms; longest unbroken span 6.2 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 4 (at 51.7 to 55.1 ms after the first click); CLICK on the acting button 3 (delays [16, 24], gaps [51.7, 52.9, 54.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 5 (at 53.8 to 57.4 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 5 (at 44.2 to 53.4 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 16 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.9 to 13.5 ms after the click; under the item in 5 of 5 presses, between 12.6 and 28.1 ms; longest unbroken span 14.1 ms
+    W1 at speed 1/4: confirmation shown 36 to 46.9 ms after the click; under the item in 4 of 5 presses, between 46.8 and 55.9 ms; longest unbroken span 9.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 4 (at 45.6 to 62.2 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 3 (at 44.4 to 46.7 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 4 (at 44.2 to 60.7 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.8 to 13.1 ms after the click; under the item in 5 of 5 presses, between 13.1 and 27.1 ms; longest unbroken span 13.5 ms
+    W1 at speed 1/4: confirmation shown 36.6 to 60.1 ms after the click; under the item in 1 of 5 presses, between 46.9 and 54.8 ms; longest unbroken span 7.9 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 3 (at 59.1 to 60.5 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 3 (at 42.3 to 44.7 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 44.2 to 45 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.4 to 13.2 ms after the click; under the item in 5 of 5 presses, between 13.4 and 27.7 ms; longest unbroken span 13.3 ms
+    W1 at speed 1/4: confirmation shown 41.5 to 54.4 ms after the click; under the item in 5 of 5 presses, between 49.4 and 71.2 ms; longest unbroken span 5.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 2 (at 60.7 to 62.8 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 5 (at 44.8 to 61.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 44.9 to 46.9 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-slowed-4-again-0.9.1
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.9 to 12.4 ms after the click; under the item in 5 of 5 presses, between 11.7 and 27.1 ms; longest unbroken span 14.1 ms
+    W1 at speed 1/4: confirmation shown 38.7 to 41.5 ms after the click; under the item in 5 of 5 presses, between 42.5 and 56.7 ms; longest unbroken span 11.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 41.8 to 60.4 ms after the first click); CLICK on the acting button 3 (delays [14, 16, 20], gaps [45.7, 46.4, 50.4])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 7 (at 43.2 to 59.1 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 6 (at 44.1 to 56.7 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 2 sent at delay 14 ms, held 0 ms; ACTED 1
+  menu-restore-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.9 to 12.8 ms after the click; under the item in 5 of 5 presses, between 12.2 and 27.6 ms; longest unbroken span 13.9 ms
+    W1 at speed 1/4: confirmation shown 33.2 to 39.3 ms after the click; under the item in 1 of 5 presses, between 45 and 53.5 ms; longest unbroken span 8.5 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 35.7 to 47.3 ms after the first click); CLICK on the acting button 2 (delays [10, 14], gaps [35.7, 47.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 4 (at 37.4 to 42.5 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 6 (at 39 to 56.5 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 5 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-project 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.5 to 13.1 ms after the click; under the item in 5 of 5 presses, between 13.7 and 27.5 ms; longest unbroken span 13.6 ms
+    W1 at speed 1/4: confirmation shown 38.1 to 46 ms after the click; under the item in 2 of 5 presses, between 46 and 56 ms; longest unbroken span 4.6 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 4 (at 38.7 to 57.6 ms after the first click); CLICK on the acting button 2 (delays [12, 20], gaps [38.7, 52.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 7 (at 39.8 to 53 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 5 (at 36.9 to 41.7 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 12 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.5 to 13.6 ms after the click; under the item in 5 of 5 presses, between 13.3 and 28.3 ms; longest unbroken span 14.3 ms
+    W1 at speed 1/4: confirmation shown 38.2 to 45.3 ms after the click; under the item in 3 of 5 presses, between 45.2 and 56.9 ms; longest unbroken span 10.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 3 (at 45.7 to 47 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 4 (at 44.4 to 45.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 45.1 to 46.4 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 13.2 to 14.1 ms after the click; under the item in 5 of 5 presses, between 14.4 and 29.1 ms; longest unbroken span 14.0 ms
+    W1 at speed 1/4: confirmation shown 33.2 to 48.2 ms after the click; under the item in 3 of 5 presses, between 38.2 and 54.7 ms; longest unbroken span 5.4 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 3 (at 45.3 to 45.6 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 tap A2UI 0.9.1, processor slowed 4 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.8 to 13.8 ms after the click; under the item in 5 of 5 presses, between 12.8 and 28.6 ms; longest unbroken span 14.0 ms
+    W1 at speed 1/4: confirmation shown 35.5 to 44.5 ms after the click; under the item in 2 of 5 presses, between 48.9 and 56.8 ms; longest unbroken span 7.9 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 3 (at 45.9 to 46.7 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 45.6 to 51.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-slowed-6-0.9.1
+  menu-withdraw-sample 320x568 mouse A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 9.8 to 13.2 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 52.4 to 66.7 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 mouse A2UI 0.9.1, processor slowed 6 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 9 to 12.7 ms after the click; under the item in 5 of 5 presses, between 10.2 and 27.5 ms; longest unbroken span 13.8 ms
+    W1 at speed 1/6: confirmation shown 53.5 to 63.2 ms after the click; under the item in 2 of 5 presses, between 64.2 and 69.4 ms; longest unbroken span 0.2 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 58.6 to 86.4 ms after the first click); CLICK on the acting button 1 (delays [28], gaps [79.8])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 7 (at 55.4 to 71.1 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 3 (at 69.5 to 113.6 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 6 sent at delay 28 ms, held 0 ms; ACTED 0
+  menu-withdraw-sample 320x568 tap A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.6 to 13 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 47.7 to 76.5 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1, processor slowed 6 times: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.8 to 13 ms after the click; under the item in 5 of 5 presses, between 12 and 27.1 ms; longest unbroken span 13.7 ms
+    W1 at speed 1/6: confirmation shown 34.6 to 62.5 ms after the click; under the item in 1 of 5 presses, between 67.7 and 67.9 ms; longest unbroken span 0.2 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 5 (at 62.2 to 85.3 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 8 (at 58.2 to 78.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 8 (at 59.9 to 76.5 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-t8-no-space-added-0.9.1
+  menu-withdraw-sample 320x568 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.1 to 13.1 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.2 to 12.7 ms after the click; under the item in 5 of 5 presses, between 11.2 and 27.3 ms; longest unbroken span 14.2 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 16 to 28.1 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [16, 17.5, 17.9, 18, 19.7, 19.7, 21.4, 21.6, 23.4, 24.3, 27.9, 28.1])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 16.1 to 27.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 16.1 to 28.2 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-sample 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12 to 13.6 ms after the click; under the item in 5 of 5 presses, between 13.7 and 45.2 ms; longest unbroken span 30.5 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 17 (at 15.1 to 40 ms after the first click); CLICK on the acting button 17 (delays [8, 10, 12, 14, 16, 20, 24, 28, 33], gaps [15.1, 16.9, 17.4, 18.7, 19.3, 20.6, 21.9, 22.6, 22.7, 27.5, 29.6, 31.4, 31.7, 34.9, 35, 39.9, 40])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 17 (at 14.8 to 40.7 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 18 (at 16.3 to 41.2 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-sample 320x568 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.3 to 13.7 ms after the click; under the item in 5 of 5 presses, between 13.4 and 45.1 ms; longest unbroken span 30.5 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 16 (at 16.8 to 40.4 ms after the first click); CLICK on the acting button 16 (delays [10, 12, 14, 16, 20, 24, 28, 33], gaps [16.8, 17.1, 18.9, 19.4, 21.1, 21.6, 23, 23.7, 27.2, 27.3, 31.1, 32.1, 35.3, 36, 40.2, 40.4])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 17 (at 15.6 to 40.4 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 18 (at 15.7 to 41.1 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-project 320x568 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.2 to 13.4 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 11.6 to 13.3 ms after the click; under the item in 5 of 5 presses, between 12.7 and 44.3 ms; longest unbroken span 30.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 19 (at 14.6 to 41.7 ms after the first click); CLICK on the acting button 19 (delays [6, 8, 10, 12, 14, 16, 20, 24, 28, 33], gaps [14.6, 16.1, 16.1, 17.8, 18.1, 19.7, 21.5, 21.7, 21.9, 23.4, 23.7, 27.5, 27.8, 31.8, 32.3, 35.5, 35.5, 40, 41.7])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 19 (at 15.2 to 47.5 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 18 (at 15.4 to 40.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.9 to 13.6 ms after the click; under the item in 5 of 5 presses, between 13.6 and 28.2 ms; longest unbroken span 14.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 18.5 to 21.4 ms after the first click); CLICK on the acting button 8 (delays [0, 2, 4, 6], gaps [18.5, 18.7, 18.8, 18.8, 18.8, 19, 19.1, 21.4])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 8 (at 18.7 to 19.2 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 8 (at 18.6 to 23.9 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 320x568 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.7 to 12.9 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.1 to 13 ms after the click; under the item in 5 of 5 presses, between 11.3 and 44.5 ms; longest unbroken span 30.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 22 (at 17.7 to 35.6 ms after the first click); CLICK on the acting button 8 (delays [0, 2, 4, 6], gaps [17.7, 18.5, 18.5, 18.6, 18.8, 18.8, 19.1, 19.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 22 (at 18.3 to 35.2 ms after the first click); CLICK on the acting button 2 (delays [-1], gaps [-1, -1])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 21 (at 18.9 to 35.4 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+  menu-restore-sample 320x568 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.8 to 13.7 ms after the click; under the item in 5 of 5 presses, between 13.8 and 45.2 ms; longest unbroken span 30.4 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 22 (at 17.8 to 35.6 ms after the first click); CLICK on the acting button 10 (delays [0, 2, 4, 6, 8], gaps [17.8, 18, 18.3, 18.4, 18.4, 18.6, 18.7, 18.8, 19.1, 19.1])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 21 (at 18.3 to 36.1 ms after the first click); CLICK on the acting button 2 (delays [-1], gaps [-1, -1])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 21 (at 18.8 to 34.3 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+  menu-restore-project 360x640 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 12.6 to 14.4 ms after the click; under the item in 5 of 5 presses, between 14 and 45.4 ms; longest unbroken span 30.5 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 21 (at 18.4 to 35.7 ms after the first click); CLICK on the acting button 9 (delays [0, 2, 4, 6, 8], gaps [18.4, 18.7, 18.8, 18.9, 18.9, 19, 19.1, 19.2, 19.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 22 (at 18.7 to 35.7 ms after the first click); CLICK on the acting button 2 (delays [-1], gaps [-1.1, -0.9])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 22 (at 18.5 to 35.5 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+  menu-restore-project 320x568 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 13.1 to 14.8 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== moment-t11-placed-once-0.9.1
+  menu-withdraw-sample 320x568 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.1 to 12.1 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.4 to 12.2 ms after the click; under the item in 5 of 5 presses, between 12.1 and 27.5 ms; longest unbroken span 14.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 13 (at 14.3 to 28.3 ms after the first click); CLICK on the acting button 13 (delays [6, 8, 10, 12, 14, 16, 20], gaps [14.3, 15.6, 16.4, 18.1, 18.6, 20.6, 20.7, 22.3, 23.1, 24.4, 25.2, 28.3, 28.3])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 15.9 to 28.6 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [15.9, 16.2, 18.1, 18.6, 19.7, 20.5, 21.9, 22, 24, 24.3, 28, 28.6])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 15.9 to 28.1 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [15.9, 16.1, 17.9, 17.9, 19.9, 20.2, 21.7, 22.2, 24, 24.3, 27.1, 28.1])
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-sample 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.2 to 13.3 ms after the click; under the item in 5 of 5 presses, between 12.2 and 300 ms; longest unbroken span 287.8 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 28 (at 13.7 to 109.1 ms after the first click); CLICK on the acting button 28 (delays [6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [13.7, 14.1, 15.2, 15.7, 16.9, 17.3, 18.8, 19.3, 20.9, 21.4, 23.1, 23.2, 27, 27.5, 31.3, 32, 34.7, 35.3, 39.5, 40.4, 47.2, 47.7, 56.9, 57.1, 73.5, 73.7, 108, 109.1])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 27 (at 13.7 to 109.4 ms after the first click); CLICK on the acting button 27 (delays [6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [13.7, 15.2, 15.4, 17.6, 17.8, 19.6, 19.9, 21.8, 22.8, 23.5, 25.1, 26.6, 28.3, 32, 32.5, 35.9, 36.8, 41, 41.1, 48.1, 48.6, 57.5, 57.9, 74, 74.3, 108.7, 109.4])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 28 (at 13.8 to 108.6 ms after the first click); CLICK on the acting button 28 (delays [6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [13.8, 14.1, 15.9, 17.2, 17.6, 18.1, 20.1, 20.4, 20.5, 22.3, 23.8, 24.9, 28.3, 29.1, 31.7, 31.8, 36.1, 36.1, 40.8, 40.9, 47.7, 47.7, 57.9, 58.4, 74.5, 74.6, 108.5, 108.6])
+    for real (nothing stopped): 1 sent at delay 6 ms, held 0 ms; ACTED 1
+  menu-restore-sample 320x568 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.8 to 12.8 ms after the click; under the item in 5 of 5 presses, between 12.9 and 300 ms; longest unbroken span 287.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 26 (at 15.4 to 108.2 ms after the first click); CLICK on the acting button 26 (delays [8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [15.4, 15.6, 17.2, 18, 19, 19.8, 20.7, 21.2, 23.1, 23.8, 26.3, 27.2, 31.3, 31.8, 35.3, 35.3, 40.1, 40.7, 47.3, 47.5, 56.8, 57.5, 73.7, 74, 107.9, 108.2])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 26 (at 15.3 to 109.3 ms after the first click); CLICK on the acting button 26 (delays [8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [15.3, 17, 17.9, 17.9, 20, 20.3, 21.7, 22.2, 24.4, 25.4, 27.9, 28.2, 31.7, 32.5, 36.2, 36.5, 41.5, 41.7, 48.3, 48.5, 58.1, 58.7, 74.1, 74.8, 108.3, 109.3])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 28 (at 14.4 to 108.6 ms after the first click); CLICK on the acting button 28 (delays [6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [14.4, 14.6, 15.8, 16.3, 18, 18.1, 20.1, 20.3, 21.9, 22, 24.6, 25.3, 28.3, 29.2, 32, 33.8, 36, 36.4, 41, 41.3, 48.1, 48.2, 58.1, 59, 74, 74.7, 108.3, 108.6])
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-project 320x568 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.2 to 12.3 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 10.5 to 12 ms after the click; under the item in 5 of 5 presses, between 11.9 and 300 ms; longest unbroken span 288.1 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 29 (at 16.4 to 108.4 ms after the first click); CLICK on the acting button 29 (delays [4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [16.4, 16.8, 17.1, 17.1, 17.9, 18, 18.4, 20.1, 21.1, 21.9, 22.3, 24.1, 24.3, 28, 28.5, 31.7, 31.9, 35.7, 36, 41.4, 41.4, 47.7, 47.9, 57.8, 58.1, 73.9, 73.9, 107, 108.4])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 26 (at 15.4 to 109.3 ms after the first click); CLICK on the acting button 26 (delays [8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [15.4, 16.5, 17.8, 18.1, 19.1, 20, 22.4, 23.5, 25.9, 26.7, 29.3, 30.4, 32.5, 33, 36.8, 37.1, 43.1, 43.7, 49.9, 50.6, 59.1, 59.9, 75, 76.3, 109.3, 109.3])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 28 (at 14.1 to 109.5 ms after the first click); CLICK on the acting button 28 (delays [6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [14.1, 15.2, 15.9, 16.1, 18.7, 18.9, 19.5, 19.9, 22.1, 22.3, 24.6, 24.8, 28.4, 29.5, 32.3, 33.5, 36.6, 38.2, 41.4, 42, 48.5, 48.7, 58.6, 60.1, 74.5, 74.7, 109.3, 109.5])
+    for real (nothing stopped): 1 sent at delay 6 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.1 to 11.7 ms after the click; under the item in 5 of 5 presses, between 11.8 and 26.6 ms; longest unbroken span 14.5 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 7 (at 18.2 to 19.6 ms after the first click); CLICK on the acting button 7 (delays [0, 2, 4, 6], gaps [18.2, 18.4, 18.6, 18.6, 18.9, 18.9, 19.6])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 8 (at 17.1 to 19.8 ms after the first click); CLICK on the acting button 8 (delays [0, 2, 4, 6], gaps [17.1, 17.7, 18, 18, 18.6, 18.6, 18.7, 19.8])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 8 (at 18.1 to 18.6 ms after the first click); CLICK on the acting button 8 (delays [0, 2, 4, 6], gaps [18.1, 18.2, 18.3, 18.3, 18.4, 18.4, 18.4, 18.6])
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+  menu-withdraw-sample 320x568 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.5 to 12.3 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11.5 to 13 ms after the click; under the item in 5 of 5 presses, between 12.7 and 300 ms; longest unbroken span 287.3 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 34 (at 18 to 108.7 ms after the first click); CLICK on the acting button 34 (delays [0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [18, 18, 18.3, 18.3, 18.6, 19.2, 32.2, 32.4, 32.5, 32.6, 32.8, 32.8, 32.9, 33, 33, 33, 33.1, 33.2, 33.3, 33.3, 33.5, 48.3, 48.4, 48.8, 48.8, 49, 49, 49.1, 58.2, 58.7, 82.2, 82.6, 108.5, 108.7])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 33 (at 18 to 109 ms after the first click); CLICK on the acting button 35 (delays [-1, 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [-1.3, -1.3, 18, 18.3, 18.8, 19.1, 19.3, 19.9, 20.7, 32.8, 32.9, 33, 33, 33.1, 33.1, 33.4, 33.4, 33.5, 33.9, 33.9, 34.2, 34.6, 48.4, 48.7, 48.8, 48.8, 49, 49, 49.3, 57.6, 57.9, 82.2, 82.4, 108.4, 109])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 34 (at 17.7 to 109.4 ms after the first click); CLICK on the acting button 36 (delays [-1, 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [-1.3, -1.1, 17.7, 18, 18.1, 18.1, 18.5, 18.7, 18.8, 19.6, 19.9, 30.9, 32.8, 33, 33, 33.1, 33.1, 33.3, 33.4, 33.8, 34.2, 34.4, 48.7, 48.8, 48.8, 48.8, 49, 49, 49.1, 49.1, 58.8, 59, 82, 82, 108.3, 109.4])
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+  menu-restore-sample 360x640 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11 to 12.3 ms after the click; under the item in 5 of 5 presses, between 12.3 and 300 ms; longest unbroken span 287.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 34 (at 17.9 to 108.5 ms after the first click); CLICK on the acting button 34 (delays [0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [17.9, 17.9, 18, 18.2, 18.2, 18.2, 18.3, 18.7, 32.5, 32.7, 32.9, 32.9, 33, 33, 33.1, 33.1, 33.2, 33.2, 33.2, 33.2, 48.5, 48.6, 48.6, 48.8, 48.8, 48.9, 48.9, 49, 58.2, 59.5, 82.2, 82.6, 108.3, 108.5])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 34 (at 18.1 to 109.2 ms after the first click); CLICK on the acting button 36 (delays [-1, 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [-1.6, -1.3, 18.1, 18.4, 18.4, 18.4, 18.6, 19.2, 20.3, 21.3, 32.8, 32.9, 33, 33.1, 33.1, 33.2, 33.2, 33.2, 33.4, 33.5, 34.1, 34.1, 34.3, 34.4, 47.8, 48.5, 48.8, 48.8, 48.9, 49, 58, 58.1, 82.2, 82.4, 108.1, 109.2])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 34 (at 17.8 to 108.8 ms after the first click); CLICK on the acting button 36 (delays [-1, 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [-2.2, -1, 17.8, 18, 18, 18.1, 18.2, 18.2, 18.4, 18.8, 19, 32.7, 33, 33, 33, 33, 33.1, 33.4, 33.5, 33.6, 33.6, 34.8, 48.7, 48.8, 48.8, 48.8, 48.8, 48.8, 49, 49.1, 58.7, 58.9, 81.9, 82.1, 108.4, 108.8])
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+  menu-restore-project 320x568 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 9.2 to 12.5 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.92]
+    W1 at speed 1/1: confirmation shown 10.9 to 12.3 ms after the click; under the item in 5 of 5 presses, between 12.4 and 300 ms; longest unbroken span 287.6 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 34 (at 18.2 to 108.4 ms after the first click); CLICK on the acting button 34 (delays [0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [18.2, 18.3, 18.3, 18.3, 18.5, 18.7, 18.7, 19.1, 32.6, 32.8, 32.8, 32.9, 32.9, 32.9, 32.9, 33, 33, 33, 33.1, 33.2, 33.3, 48.6, 48.8, 49, 49, 49, 49.1, 49.2, 65.5, 65.9, 73.6, 73.7, 108.3, 108.4])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 34 (at 18.2 to 108.6 ms after the first click); CLICK on the acting button 36 (delays [-1, 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [-1.3, -0.9, 18.2, 18.3, 18.3, 18.4, 18.4, 18.4, 18.5, 18.5, 18.7, 32.9, 32.9, 33, 33, 33, 33.1, 33.1, 33.1, 33.2, 33.2, 33.2, 35, 48.9, 48.9, 49, 49, 49.1, 49.2, 49.6, 65.6, 66.4, 74.9, 75.6, 108.5, 108.6])
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 34 (at 17.9 to 114.9 ms after the first click); CLICK on the acting button 36 (delays [-1, 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 33, 40, 50, 66, 100], gaps [-0.9, -0.9, 17.9, 18.3, 18.3, 18.3, 18.3, 18.3, 19.6, 26, 32.9, 32.9, 32.9, 33, 33, 33, 33, 33, 33.3, 33.3, 33.5, 35.8, 48.9, 49.1, 49.2, 49.2, 49.4, 49.6, 50.2, 50.4, 65.7, 65.9, 74, 74, 108.2, 114.9])
+    for real (nothing stopped): 1 sent at delay 0 ms, held 0 ms; ACTED 1
+
+== moment-t14-scrolled-before-it-settles-0.9.1
+  menu-withdraw-sample 320x568 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.9 to 13 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.5 to 13 ms after the click; under the item in 5 of 5 presses, between 12.1 and 27.7 ms; longest unbroken span 14.3 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 16.2 to 30.2 ms after the first click); CLICK on the acting button 11 (delays [8, 10, 12, 14, 16, 20], gaps [16.2, 16.5, 17.1, 18.4, 19.9, 19.9, 21.8, 21.8, 23.9, 24.7, 27.8])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 11 (at 16.6 to 28.1 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 15.6 to 28.2 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-sample 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.5 to 13.5 ms after the click; under the item in 5 of 5 presses, between 13.5 and 28.5 ms; longest unbroken span 13.9 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 11 (at 14.8 to 27.2 ms after the first click); CLICK on the acting button 11 (delays [8, 10, 12, 14, 16, 20], gaps [14.8, 16.9, 17.1, 18.3, 19.1, 20.7, 21.3, 22.6, 23, 27, 27.2])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 11 (at 15.6 to 27 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 15.1 to 27.2 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-sample 320x568 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.2 to 13.7 ms after the click; under the item in 5 of 5 presses, between 13.2 and 28.4 ms; longest unbroken span 14.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 10 (at 16.6 to 27.3 ms after the first click); CLICK on the acting button 9 (delays [10, 12, 14, 16, 20], gaps [16.6, 16.9, 18.9, 18.9, 20.1, 20.7, 22.9, 23, 26.9])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 11 (at 15.8 to 26.4 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 12 (at 16.3 to 26.8 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 10 ms, held 0 ms; ACTED 1
+  menu-restore-project 360x640 mouse A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 12.2 to 13.5 ms after the click; under the item in 5 of 5 presses, between 13.5 and 27.7 ms; longest unbroken span 13.7 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 12 (at 15.3 to 27.7 ms after the first click); CLICK on the acting button 12 (delays [8, 10, 12, 14, 16, 20], gaps [15.3, 16.2, 17.8, 17.9, 20, 20, 21.2, 21.6, 23.4, 23.6, 27.5, 27.7])
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 12 (at 16.5 to 27.6 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 13 (at 13.3 to 28.3 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): 1 sent at delay 8 ms, held 0 ms; ACTED 1
+  menu-restore-project 320x568 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.6 to 13.9 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1: 9 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.3 to 14.1 ms after the click; under the item in 5 of 5 presses, between 12 and 28.7 ms; longest unbroken span 14.0 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 18.6 to 19.2 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 9 (at 17.9 to 21.5 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 9 (at 18.9 to 21.7 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 320x568 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.2 to 14.3 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 360x640 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 11 to 12.9 ms after the click; under the item in 5 of 5 presses, between 12.3 and 27.6 ms; longest unbroken span 13.6 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 18.9 to 20.9 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 10 (at 18.4 to 21 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 10 (at 18.4 to 23 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 10.8 to 13.7 ms after the click; under the item in 5 of 5 presses, between 11.9 and 28.6 ms; longest unbroken span 13.8 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 8 (at 18 to 20.5 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 10 (at 18.2 to 21 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 10 (at 18.7 to 20.7 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 tap A2UI 0.9.1: 6 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.5]
+    W1 at speed 1/1: confirmation shown 13.1 to 14.5 ms after the click; under the item in 5 of 5 presses, between 14.4 and 32 ms; longest unbroken span 16.9 ms
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 10 (at 18.2 to 19 ms after the first click); CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 10 (at 18.3 to 21 ms after the first click); CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 8 (at 18.4 to 20.9 ms after the first click); CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 320x568 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 13.2 to 16.3 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+

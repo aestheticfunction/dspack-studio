@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+  ✓   1 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (9.7s)
+  ✓   2 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (10.7s)
+  ✓   3 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (20.7s)
+  ✓   4 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (23.4s)
+  ✓   5 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (24.0s)
+  ✓   6 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 withdraw-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (23.5s)
+  ✓   7 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1440x900: every control by Tab, both ways; and Tab to the active tab from every wheel position (9.0s)
+  ✓   8 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 1024x768: every control by Tab, both ways; and Tab to the active tab from every wheel position (10.2s)
+  ✓   9 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 768x1024: every control by Tab, both ways; and Tab to the active tab from every wheel position (20.7s)
+  ✓  10 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 390x844: every control by Tab, both ways; and Tab to the active tab from every wheel position (22.7s)
+  ✓  11 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 360x800: every control by Tab, both ways; and Tab to the active tab from every wheel position (23.5s)
+  ✓  12 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/x/q2root/e2e/zz-review-ir.spec.ts:300:7 › review I4 › Q2 restore-confirm 844x390: every control by Tab, both ways; and Tab to the active tab from every wheel position (23.5s)
+
+  12 passed (3.7m)

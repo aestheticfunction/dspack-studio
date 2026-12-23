@@ -1,0 +1,406 @@
+
+Running 25 tests using 2 workers
+
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 320x568 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (6.1s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 390x844 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (7.4s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 640x360 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (5.2s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 844x390 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (5.1s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1024x768 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (2.6s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1103:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P1 1440x900 (IX-AC2): wherever the Playground's withdrawal is pressed, the withdrawing button is never in its columns (2.9s)
+  ✘   7 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 320x568 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches (6.1s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 390x844 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches (7.2s)
+  ✘   9 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 640x360 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches (5.5s)
+  ✘  10 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 844x390 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches (5.8s)
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 1024x768 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches (2.0s)
+  ✘  12 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 1440x900 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches (2.6s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1146:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 320x568 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing (18.2s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1146:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 844x390 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing (18.0s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1146:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › P2 1440x900 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing (17.4s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 320x568 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing (15.6s)
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing (3.5s)
+  ✘  19 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing (3.9s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1153:7 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › P2 844x390 touch (IX-AC2): the Playground's withdrawal tapped twice at the same place withdraws nothing (16.1s)
+  ✘  21 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing (3.5s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing (3.2s)
+  ✘  22 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing (3.2s)
+  ✘  23 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing (3.8s)
+  ✘  24 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing (3.6s)
+  ✘  25 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing (3.6s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 320x568 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+
+    Error: to the side, by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   6
+
+      1123 |       note({ p: "E1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))] });
+      1124 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+    > 1125 |       expect(Math.min(...places.map(apart)), "to the side, by more than twice the browser's reach").toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1126 |     });
+      1127 |
+      1128 |   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1125:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--8a1bc-than-a-repeated-tap-reaches-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 390x844 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+
+    Error: to the side, by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   6
+
+      1123 |       note({ p: "E1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))] });
+      1124 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+    > 1125 |       expect(Math.min(...places.map(apart)), "to the side, by more than twice the browser's reach").toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1126 |     });
+      1127 |
+      1128 |   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1125:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--a8816-than-a-repeated-tap-reaches-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 640x360 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+
+    Error: to the side, by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   6
+
+      1123 |       note({ p: "E1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))] });
+      1124 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+    > 1125 |       expect(Math.min(...places.map(apart)), "to the side, by more than twice the browser's reach").toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1126 |     });
+      1127 |
+      1128 |   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1125:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--0bbcd-than-a-repeated-tap-reaches-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 844x390 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+
+    Error: to the side, by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   6
+
+      1123 |       note({ p: "E1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))] });
+      1124 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+    > 1125 |       expect(Math.min(...places.map(apart)), "to the side, by more than twice the browser's reach").toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1126 |     });
+      1127 |
+      1128 |   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1125:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--55b0a-than-a-repeated-tap-reaches-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 1024x768 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+
+    Error: to the side, by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   6
+
+      1123 |       note({ p: "E1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))] });
+      1124 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+    > 1125 |       expect(Math.min(...places.map(apart)), "to the side, by more than twice the browser's reach").toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1126 |     });
+      1127 |
+      1128 |   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1125:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--b17ab-than-a-repeated-tap-reaches-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 1440x900 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+
+    Error: to the side, by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   6
+
+      1123 |       note({ p: "E1", size, v: versionOf(info), places: places.length, apart: [...new Set(places.map(apart))] });
+      1124 |       expect(places.length, "it is pressed somewhere").toBeGreaterThan(0);
+    > 1125 |       expect(Math.min(...places.map(apart)), "to the side, by more than twice the browser's reach").toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1126 |     });
+      1127 |
+      1128 |   async function withdrawTwice(page: Page, size: string, how: "mouse" | "tap", v: string) {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1125:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--4f988-than-a-repeated-tap-reaches-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": 1,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--75a4a--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--d6151--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": 1,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--ab97e--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--9755e--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": 1,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--f67ab--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--90b0f--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": 1,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--58c6e--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 1,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1170 |           const did = await edgeTapped(page, opening(page), place, [...insets], () => gone(page));
+      1171 |           note({ p: "E2", size, v: versionOf(info), where, apart: apart(place), ...did });
+    > 1172 |           expect(did.seen, "tapped twice").toEqual([]);
+           |                                            ^
+      1173 |           opens(did); // from outside too: the browser does move a tap
+      1174 |           expect(await withdrawals(page), "nothing is recorded").toEqual(before);
+      1175 |         });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1172:44
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t1-playground-6px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--c975b--its-edge-withdraws-nothing-composer-experimental-a2ui-1-0/error-context.md
+
+  14 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 320x568 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 390x844 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 640x360 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 844x390 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 1024x768 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1119:5 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › E1 1440x900 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1159:9 › IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw › emulated touch › E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing 
+  11 passed (1.9m)

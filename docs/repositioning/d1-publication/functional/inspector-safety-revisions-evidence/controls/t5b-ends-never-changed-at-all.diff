@@ -1,0 +1,27 @@
+diff --git a/apps/composer/experimental/workspace/confirm-place.ts b/apps/composer/experimental/workspace/confirm-place.ts
+index ec08b024..5b84f352 100644
+--- a/apps/composer/experimental/workspace/confirm-place.ts
++++ b/apps/composer/experimental/workspace/confirm-place.ts
+@@ -99,11 +99,11 @@ export function placeClear(row: HTMLElement, pressed: Box, settled = true) {
+   /** How far the buttons reach below what is seen of the panel; negative where they end above its foot. */
+   const beyond = () => Math.max(...buttons.map((b) => b.getBoundingClientRect().bottom)) - roomOf(row).foot;
+   const show = () => scroll(beyond() > 0 ? beyond() + REST : 0);
+-  for (const swapped of [false, true]) {
++  for (const swapped of [false]) {
+     set(swapped);
+     if (beside(at(), pressed)) return show();
+   }
+-  for (const swapped of [false, true]) {
++  for (const swapped of [false]) {
+     set(swapped);
+     const width = Math.floor(at().width - GAP + aside(at(), pressed));
+     if (width < NARROWEST) continue;
+@@ -113,7 +113,7 @@ export function placeClear(row: HTMLElement, pressed: Box, settled = true) {
+   set(false);
+   const shared = aside(at(), pressed) < 0;
+   set(true);
+-  const order = shared && aside(at(), pressed) >= 0;
++  const order = false && shared;
+   set(order);
+   const clear = () => aboveOrBelow(at(), pressed);
+   const inView = () => {

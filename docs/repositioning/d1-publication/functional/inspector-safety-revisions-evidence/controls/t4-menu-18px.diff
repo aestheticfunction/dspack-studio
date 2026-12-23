@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/confirm-place.ts b/apps/composer/experimental/workspace/confirm-place.ts
+index ec08b024..33c8fd59 100644
+--- a/apps/composer/experimental/workspace/confirm-place.ts
++++ b/apps/composer/experimental/workspace/confirm-place.ts
+@@ -38,7 +38,7 @@ export interface Box {
+ /** The furthest a tap is moved to a control near it, in each direction, however wide the contact (Chromium: 16 px). */
+ const TAP_REACH = 16;
+ /** The space kept between the pressed box and the acting button: more than that, twice. */
+-export const GAP = 2 * TAP_REACH + 4;
++export const GAP = 18;
+ /** The narrowest the acting button is made: its words in three lines at most. */
+ const NARROWEST = 96;
+ /** The space left under the tabs, or above the panel's foot, where the panel is scrolled: sticky-clearance.ts's. */

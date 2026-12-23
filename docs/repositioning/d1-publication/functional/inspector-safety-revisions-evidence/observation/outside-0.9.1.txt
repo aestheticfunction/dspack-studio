@@ -1,0 +1,26 @@
+
+Running 21 tests using 2 workers
+
+  ✓   1 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Remove… 320x568 (23.9s)
+  ✓   2 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Withdraw approval… 320x568 (23.8s)
+  ✓   3 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Restore approval… 320x568 (23.2s)
+  ✓   4 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Remove… 360x640 (23.5s)
+  ✓   5 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Withdraw approval… 360x640 (20.5s)
+  ✓   6 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Restore approval… 360x640 (22.7s)
+  ✓   7 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Remove… 375x548 (23.3s)
+  ✓   8 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Withdraw approval… 375x548 (22.4s)
+  ✓   9 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Restore approval… 375x548 (22.8s)
+  ✓  10 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Remove… 390x844 (24.0s)
+  ✓  12 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Restore approval… 390x844 (21.1s)
+  ✓  11 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Withdraw approval… 390x844 (40.7s)
+  ✓  13 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Remove… 844x390 (22.4s)
+  ✓  14 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Withdraw approval… 844x390 (20.6s)
+  ✓  15 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Restore approval… 844x390 (21.0s)
+  ✓  16 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Remove… 1024x768 (24.8s)
+  ✓  17 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Withdraw approval… 1024x768 (20.3s)
+  ✓  18 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Restore approval… 1024x768 (20.9s)
+  ✓  19 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Remove… 1440x900 (25.9s)
+  ✓  20 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Withdraw approval… 1440x900 (20.1s)
+  ✓  21 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/obsroot/e2e/zz-outside.spec.ts:1399:7 › OBS outside › OBS Restore approval… 1440x900 (20.9s)
+
+  21 passed (4.2m)

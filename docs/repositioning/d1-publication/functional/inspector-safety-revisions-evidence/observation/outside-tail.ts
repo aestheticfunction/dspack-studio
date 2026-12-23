@@ -6,7 +6,7 @@
 test.describe("OBS outside", () => {
   test.use({ hasTouch: true });
   const removal = (page: Page): Opening => ({ opener: REMOVE, acting: CONFIRM, confirm: ':has(> [data-testid="state-remove-confirm"])', safe: "last", put: (at) => scrollTo(page, at) });
-  for (const size of ["320x568", "390x844", "844x390"])
+  for (const size of (process.env.OBS_SIZES ?? "320x568,390x844,844x390").split(","))
     for (const which of ["Remove…", "Withdraw approval…", "Restore approval…"] as const)
       test(`OBS ${which} ${size}`, async ({ page }, info) => {
         test.setTimeout(240_000);
@@ -26,15 +26,22 @@ test.describe("OBS outside", () => {
           o = inPanel(page);
           acted = () => restoredSince(page);
         }
+        const strayed: Array<{ radius: number; out: number }> = [];
         const { max } = await scrollTo(page, 0);
         // The place where the rows meet most: the tap is then level with both.
         const places = (await openedAt(page, o, steps(max, 24))).sort((a, b) => rowsMeet(b) - rowsMeet(a) || clear(a) - clear(b));
         const place = places[0]!;
-        await page.evaluate((q) => {
+        const listen = () => page.evaluate((q) => {
           const w = { on: 0, stop: true };
           (window as unknown as { __o: typeof w }).__o = w;
           window.addEventListener("click", (e) => { const a = document.querySelector(q); if (e.isTrusted && a && (a === e.target || a.contains(e.target as Node))) { w.on++; if (w.stop) { e.stopImmediatePropagation(); e.preventDefault(); } } }, true);
         }, o.acting);
+        await listen();
+        const arrive = async () => {
+          if (which === "Remove…") throw new Error("not expected to leave the panel");
+          await (which === "Withdraw approval…" ? sampleApproval(page, size) : withdrawn(page, sampleApproval, size));
+          await listen();
+        };
         const left = place.danger.right < place.pressed.left;
         const y = Math.max(place.pressed.top, place.danger.top) + Math.max(4, rowsMeet(place) / 2);
         const once = async (out: number, radius: number) => {
@@ -45,6 +52,13 @@ test.describe("OBS outside", () => {
           await tapped(page, x, y, radius);
           await page.waitForTimeout(500);
           const opened = (await page.locator(o.acting).count()) > 0;
+          // Where the two rows do not meet, the tap may be level with neither, and press something else that leaves the panel: said, and arrived at again.
+          if (!opened && !(await page.getByTestId("inspector").isVisible())) {
+            strayed.push({ radius, out });
+            await page.goto("about:blank");
+            await arrive();
+            return { opened: false, on: false };
+          }
           if (opened) await tapped(page, x, y, radius);
           await page.waitForTimeout(250);
           const on = await page.evaluate(() => (window as unknown as { __o: { on: number } }).__o.on);
@@ -66,6 +80,6 @@ test.describe("OBS outside", () => {
           await page.waitForTimeout(300);
           real = { radius, out, acted: await acted() };
         }
-        note({ p: "OBS", which, size, v: versionOf(info), apart: apart(place), rowsMeet: r2(rowsMeet(place)), opened: openedAtOut, landed, real });
+        note({ p: "OBS", which, size, v: versionOf(info), apart: apart(place), rowsMeet: r2(rowsMeet(place)), opened: openedAtOut, landed, strayed, real });
       });
 });

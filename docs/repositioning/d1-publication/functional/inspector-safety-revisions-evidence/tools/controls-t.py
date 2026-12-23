@@ -13,6 +13,8 @@ CONTROLS = {
     "t4-menu-18px": (C, [(GAP, "export const GAP = 18;", 1)]),
     # Each step of the placement.
     "t5-ends-never-changed": (C, [(BOTH, "for (const swapped of [false]) {", 2)]),
+    # t5 alone takes nothing away: the order chosen after those two steps still changes them. This one takes all of it.
+    "t5b-ends-never-changed-at-all": (C, [(BOTH, "for (const swapped of [false]) {", 2), ("const order = shared && aside(at(), pressed) >= 0;", "const order = false && shared;", 1)]),
     "t6-never-narrower": (C, [("if (width < NARROWEST) continue;", "if (width < Infinity) continue;", 1)]),
     "t7-order-not-kept": (C, [("const order = shared && aside(at(), pressed) >= 0;", "const order = shared && aside(at(), pressed) >= Infinity;", 1)]),
     "t8-no-space-added": (C, [("const moved = [() => {}, ...tried.map((space) => () => set(order, space))];", "const moved = [() => {}];", 1)]),

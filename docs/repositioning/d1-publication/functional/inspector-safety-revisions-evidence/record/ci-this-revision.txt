@@ -1,0 +1,35 @@
+Read from the job logs of the runs at this revision's heads (job `test`), 2026-12-23. Overview limit 2.1, watch range 1.40 to 1.70. Strip limit 1.35.
+
+7eb401c  run 51279923573  failure  "ratio":{"strip":1.085740072206513,"overview":1.636390664486801}
+    4 skipped
+    109 passed (1.5m)
+    131 passed (1.9m)
+    90 passed (2.9m)
+    2 failed
+    5 skipped
+    1581 passed (1.2h)
+    Error: canvas: both buttons are wholly in view, wherever they were moved
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1260:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1260:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button i
+
+94f7b9c  run 51281201932  failure  "ratio":{"strip":1.0075026795253859,"overview":1.5572870550728117}
+    4 skipped
+    109 passed (1.3m)
+    131 passed (1.6m)
+    90 passed (2.5m)
+    2 failed
+    5 skipped
+    1581 passed (1.1h)
+    Error: canvas: both buttons are wholly in view, wherever they were moved
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1260:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1260:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button i
+
+41b3a5f  run 51300532009  success  "ratio":{"strip":1.0841248303926427,"overview":1.7022287589091367}
+    4 skipped
+    109 passed (1.6m)
+    131 passed (2.0m)
+    90 passed (3.1m)
+    5 skipped
+    1587 passed (1.3h)
+    69 passed (4.9m)
+    10 passed (1.0m)

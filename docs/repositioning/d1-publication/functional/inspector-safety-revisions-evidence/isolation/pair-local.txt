@@ -1,9 +1,9 @@
 base /tmp/claude-0/s/425343739498/scratchpad/art/x-local: 58 files; head /tmp/claude-0/s/425343739498/scratchpad/art/t-local: 58 files; chunk ids renumbered (base=head): none
 404.html (404.html -> 404.html; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
-_next/static/chunks/373.<h>.js (_next/static/chunks/373.e1b7725cd440ae4f.js -> _next/static/chunks/373.d0f4b3e8d4afee3b.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
-_next/static/chunks/822.<h>.js (_next/static/chunks/822.81a798988857630e.js -> _next/static/chunks/822.ed59b2be0500b0f9.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
-_next/static/chunks/971.<h>.js (_next/static/chunks/971.9594d5df7b5a6664.js -> _next/static/chunks/971.a2223126596a6104.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['68971']
--- module 68971: 639444 -> 640766 chars; by statement (17083 -> 17127), short identifiers as placeholders: 7 differing runs
+_next/static/chunks/373.<h>.js (_next/static/chunks/373.e1b7725cd440ae4f.js -> _next/static/chunks/373.954b030e5cf54b50.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/822.<h>.js (_next/static/chunks/822.81a798988857630e.js -> _next/static/chunks/822.c29118e31670287d.js; renumbered ids base 0, head 0): equal once the build id, render key, generatedAt, content hashes and renumbered chunk ids are placeholders
+_next/static/chunks/971.<h>.js (_next/static/chunks/971.9594d5df7b5a6664.js -> _next/static/chunks/971.2afc2e3e3e7bd89b.js; renumbered ids base 0, head 0): differs; modules base 3, head 3; only in base []; only in head []; differing ['68971']
+-- module 68971: 639444 -> 640995 chars; by statement (17083 -> 17132), short identifiers as placeholders: 9 differing runs
    replace: base 'let _=(_,_)=>_.left>=_.right+8||_.right<=_.left-8,_=(_,_)=>_.top>=_.bottom+8||_.bottom<=_.top-8,_=_=>_.detail>0?_.currentTarget.getBoundingClientRect():null;'
         head 'let _=(_,_)=>Math.max(_.left-_.right,_.left-_.right),_=(_,_)=>_(_,_)>=36,_=(_,_)=>_.top>=_.bottom+36||_.bottom<=_.top-36;function _(_){var _,_,_,_;let _=_.parentElement;for(;_&&!(/(auto|scroll)/.test(getComputedStyle(_).overflowY)&&_.scrollHeight>_.clientHeight);)_=_.parentElement;let _=null==_?void 0:_.getBoundingClientRect(),_=null==_||null==(_=_.querySelector(".cl-tabs"))?void 0:_.getBoundingClientRect();return{panel:_,top:Math.max(0,null!=(_=null==_?void 0:_.top)?_:0,null!=(_=null==_?void 0:_.bottom)?_:0),foot:Math.min(window.innerHeight,null!=(_=null==_?void 0:_.bottom)?_:window.innerHeight)}}let _=_=>_.detail>0?_.currentTarget.getBoundingClientRect():null;'
    replace: base ' the withdrawing button _ _ the second. */\\_.pg-halves {'
@@ -11,14 +11,18 @@ _next/static/chunks/971.<h>.js (_next/static/chunks/971.9594d5df7b5a6664.js -> _
    replace: base ' gap: 6px;'
         head ' column-gap: 36px;'
    replace: base 'let _=_.querySelector("button");'
-        head 'var _;let _=[..._.querySelectorAll("button")],_=_[0];'
+        head 'var _,_;let _=!(arguments.length>2)||void 0===arguments[2]||arguments[2],_=[..._.querySelectorAll("button")],_=_[0];'
    replace: base 'let _=()=>_.getBoundingClientRect(),_=function(_){let _=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,_=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0;_.toggleAttribute("data-swapped",_),_.style.paddingTop=_?"".concat(Math.ceil(_),"_"):"",_.style.paddingBottom=_?"".concat(Math.ceil(_),"_"):""}'
         head 'let _=_=>_?"".concat(Math.ceil(_),"_"):"",_=()=>_.getBoundingClientRect(),_=function(_){let{over:_=0,under:_=0,width:_=0}=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{}'
    replace: base '_(_(!1),!_(_(),_)){_((_(!0),!_(_(),_))&&(_(!1),!_(_(),_))){for(let{over:_,under:_}_ function(_,_){let _=_.bottom-_.top+8,_=_.bottom-_.top+8,_=_.bottom-_.top+(_.bottom-_.top)+16;'
-        head '_.toggleAttribute("data-swapped",_),_.style.paddingTop=_(_),_.style.paddingBottom=_(_),_.style.maxWidth=_(_)};for(let _ _[!1,!0])_(_(_),_(_(),_))return;for(let _ _[!1,!0]){_(_);let _=Math.floor(_().width-36+_(_(),_));_(_<96||(_(_,{width:_}),!_(_(),_)||_.scrollWidth>_.clientWidth))continue;let{panel:_,foot:_}=_(_);_&&_().bottom>_&&(_.scrollTop+=Math.ceil(_().bottom-_));return}_(!1);let _=0>_(_(),_);_(!0);let _=_&&_(_(),_)>=0;_(_(_),_(_(),_))return;let _=()=>{let{top:_,foot:_}=_(_);return _.every(_=>_.getBoundingClientRect().top>=_&&_.getBoundingClientRect().bottom<=_)},_=function(_,_){let _=_.bottom-_.top+36,_=_.bottom-_.top+36,_=_.bottom-_.top+(_.bottom-_.top)+72;'
-   replace: base '(_(),_))_(_(!1,_,_),_(_(),_))return}}}'
-        head '(_(),_);for(let _ _ _)_(_(_,_),_(_(),_)&&_())return;let{panel:_}=_(_),_=null!=(_=null==_?void 0:_.scrollTop)?_:0;for(let _ _[0,_[0].under]){_(_(_,{under:_}),_&&(_.scrollTop+=Math.ceil(_().bottom-_.top+36)),_(_(),_)&&_()&&_.parentElement.getBoundingClientRect().top>=_(_).top)return;_&&(_.scrollTop=_)}for(let _ _ _)_(_(_,_),_(_(),_))return}'
-_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-6d6d6e6c31bf911b.js -> _next/static/chunks/webpack-9ce97a7d587b3e4e.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
+        head '_.toggleAttribute("data-swapped",_),_.style.paddingTop=_(_),_.style.paddingBottom=_(_),_.style.maxWidth=_(_)},_=_=>{let{panel:_}=_(_);_&&_&&(_.scrollTop+=Math.ceil(_))},_=()=>Math.max(..._.map(_=>_.getBoundingClientRect().bottom))-_(_).foot,_=()=>_(_()>0?_()+8:0);for(let _ _[!1,!0])_(_(_),_(_(),_))return _();for(let _ _[!1,!0]){_(_);let _=Math.floor(_().width-36+_(_(),_));_(!(_<96)&&(_(_,{width:_}),_(_(),_)&&_.scrollWidth<=_.clientWidth))return _()}_(!1);let _=0>_(_(),_);_(!0);let _=_&&_(_(),_)>=0;_(_);let _=()=>_(_(),_),_=()=>{let{top:_,foot:_}=_(_);return _.every(_=>_.getBoundingClientRect().top>=_&&_.getBoundingClientRect().bottom<=_)},_=()=>_(_).top-_.parentElement.getBoundingClientRect().top,_=null!=(_=null==(_=_(_).panel)?void 0:_.scrollTop)?_:0,_=function(_,_){let _=_.bottom-_.top+36,_=_.bottom-_.top+36,_=_.bottom-_.top+(_.bottom-_.top)+72;'
+   replace: base '(_(),_))_(_(!1,_,_),_(_(),_))return}'
+        head '(_(),_),_=[()=>{'
+   insert: base ''
+        head ',..._.map(_=>()=>_(_,_))],_=[0,_[0].under].map(_=>()=>{_(_,{under:_}),_(_().bottom-_.top+36)}),_=(_,_)=>_.some(_=>{_(_);let{panel:_}=_(_);return _&&_&&(_.scrollTop=_),_(),_()});_&&(_([..._,()=>_(-_()-8),_,..._],()=>_()&&_()&&0>=_())||_([()=>_(Math.min(0,_()+8)),()=>{'
+   replace: base '(_.current,_),_-- >0&&(_=requestAnimationFrame(_))}'
+        head ',_,..._,..._],()=>_()&&_()))||_(_,_)}(_.current,_,_<=3),_-- >0&&(_=requestAnimationFrame(_))}'
+_next/static/chunks/webpack.<h>.js (_next/static/chunks/webpack-6d6d6e6c31bf911b.js -> _next/static/chunks/webpack-6483fe29d8d34137.js; renumbered ids base 0, head 0): differs; modules base 1, head 1; only in base []; only in head []; differing ['(head)']
 -- module (head): 5065 -> 5065 chars; 59 differing regions: 55 renamings, 4 content
    insert: base ''
         head 'i,'

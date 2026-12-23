@@ -1,0 +1,550 @@
+
+Running 35 tests using 2 workers
+
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 320x568 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.5s)
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 360x640 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.1s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 375x548 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.6s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.7s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x664 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (4.9s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 390x844 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.5s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 640x360 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.8s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.8s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 880x450 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.9s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 844x390 project (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (5.1s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1219:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M1 1440x900 Sample (IX-AC3): the acting button is clear of the menu's item, for the withdrawal and the restoration (3.3s)
+  ✘  12 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.5s)
+  ✘  13 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.0s)
+  ✘  14 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.1s)
+  ✘  15 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.5s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.4s)
+  ✘  17 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.2s)
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.2s)
+  ✘  19 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 375x548 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.9s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x664 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.1s)
+  ✘  21 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x844 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.0s)
+  ✓  22 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 640x360 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.5s)
+  ✘  23 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 640x360 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.8s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 844x390 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.7s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 1440x900 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (3.7s)
+  ✓  25 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 844x390 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.7s)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1287:3 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored (21.3s)
+  ✘  28 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 320x568 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore (26.2s)
+  ✘  29 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 390x844 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore (22.6s)
+  ✘  30 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 360x640 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore (23.6s)
+  ✘  31 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 640x360 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore (24.6s)
+  ✘  32 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 640x360 project (TR1-AC1, AC2): the menu's item to withdraw tapped twice at its edge does not withdraw (24.8s)
+  ✓  33 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 844x390 Sample (TR1-AC1, AC2): the menu's item to withdraw tapped twice at its edge does not withdraw (23.1s)
+  ✘  34 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1320:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E5 320x568 (TR1-AC1, AC2): Restore approval… on the canvas tapped twice at its edge does not restore (25.2s)
+  ✓  35 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1320:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E5 640x360 (TR1-AC1, AC2): Restore approval… on the canvas tapped twice at its edge does not restore (28.1s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.22
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error: canvas: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.58
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--47fa2-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   29.16
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error: canvas: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.63
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--2b1e1-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.83
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--fa044-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   19.86
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error: canvas: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.83
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--56825-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.94
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--c3bc3-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.16
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--eeafa-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 375x548 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   31.38
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error: canvas: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.83
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--23c71-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x664 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.48
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--61e2f-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x844 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.73
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--a995e-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 640x360 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: withdraw: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.47
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error: withdraw: and to the side of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.47
+
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+      1281 |         // On a phone held sideways, to the side, so that scrolling between the two presses cannot undo it (section 34's limit).
+    > 1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+           |                                                                                                                               ^
+      1283 |         // As it was: on the canvas the two never share a column.
+      1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+      1285 |       }
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1282:127
+
+    Error: restore: by more than twice the browser's reach
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.47
+
+      1275 |       for (const [which, by] of Object.entries(out)) {
+      1276 |         expect(by.length, `${which}: it is pressed`).toBeGreaterThan(0);
+    > 1277 |         expect.soft(Math.min(...by.map(clear)), `${which}: by more than twice the browser's reach`).toBeGreaterThan(2 * REACH);
+           |                                                                                                     ^
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1277:101
+
+    Error: restore: and to the side of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 32
+    Received:   18.47
+
+      1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+      1281 |         // On a phone held sideways, to the side, so that scrolling between the two presses cannot undo it (section 34's limit).
+    > 1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+           |                                                                                                                               ^
+      1283 |         // As it was: on the canvas the two never share a column.
+      1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+      1285 |       }
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1282:127
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--480e5-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 320x568 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -8,
+    +     "radius": 16,
+    +     "sideways": false,
+    +   },
+    + ]
+
+      1313 |         const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8], async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1314 |         note({ p: "E4", size, v: versionOf(info), which, from, clear: clear(place), ...did });
+    > 1315 |         expect(did.seen, "tapped twice").toEqual([]);
+           |                                          ^
+      1316 |         opens(did);
+      1317 |         expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1318 |       });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1315:42
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--e9c6b-t-its-edge-does-not-restore-composer-experimental-a2ui-1-0/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 390x844 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 16,
+    +     "sideways": false,
+    +   },
+    + ]
+
+      1313 |         const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8], async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1314 |         note({ p: "E4", size, v: versionOf(info), which, from, clear: clear(place), ...did });
+    > 1315 |         expect(did.seen, "tapped twice").toEqual([]);
+           |                                          ^
+      1316 |         opens(did);
+      1317 |         expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1318 |       });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1315:42
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--e5adf-t-its-edge-does-not-restore-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 360x640 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 16,
+    +     "sideways": false,
+    +   },
+    + ]
+
+      1313 |         const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8], async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1314 |         note({ p: "E4", size, v: versionOf(info), which, from, clear: clear(place), ...did });
+    > 1315 |         expect(did.seen, "tapped twice").toEqual([]);
+           |                                          ^
+      1316 |         opens(did);
+      1317 |         expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1318 |       });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1315:42
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--f0152-t-its-edge-does-not-restore-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 640x360 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 16,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1313 |         const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8], async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1314 |         note({ p: "E4", size, v: versionOf(info), which, from, clear: clear(place), ...did });
+    > 1315 |         expect(did.seen, "tapped twice").toEqual([]);
+           |                                          ^
+      1316 |         opens(did);
+      1317 |         expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1318 |       });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1315:42
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--1ae31-t-its-edge-does-not-restore-composer-experimental-a2ui-1-0/error-context.md
+
+  15) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 640x360 project (TR1-AC1, AC2): the menu's item to withdraw tapped twice at its edge does not withdraw 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "middle",
+    +     "inset": -3,
+    +     "radius": 16,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1313 |         const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8], async () => (which === "restore" ? restoredSince(page) : (await standingOf(page)) !== stood));
+      1314 |         note({ p: "E4", size, v: versionOf(info), which, from, clear: clear(place), ...did });
+    > 1315 |         expect(did.seen, "tapped twice").toEqual([]);
+           |                                          ^
+      1316 |         opens(did);
+      1317 |         expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1318 |       });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1315:42
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--13126--its-edge-does-not-withdraw-composer-experimental-a2ui-1-0/error-context.md
+
+  16) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1320:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E5 320x568 (TR1-AC1, AC2): Restore approval… on the canvas tapped twice at its edge does not restore 
+
+    Error: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "along": "end",
+    +     "inset": -3,
+    +     "radius": 16,
+    +     "sideways": true,
+    +   },
+    + ]
+
+      1327 |         const did = await edgeTapped(page, o, place, [1, 3, 6, -3, -8, -12], () => restoredSince(page));
+      1328 |         note({ p: "E5", size, v: versionOf(info), clear: clear(place), ...did });
+    > 1329 |         expect(did.seen, "tapped twice").toEqual([]);
+           |                                          ^
+      1330 |         opens(did);
+      1331 |         expect(await withdrawals(page), "the authority's record is unchanged").toEqual(before);
+      1332 |       });
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1329:42
+
+    Error Context: ../../../tmp/claude-0/s/425343739498/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-t4-menu-18px-experimental-4003-composer-experimental-a2ui-1.0/composer-inspector-safety--e372d-t-its-edge-does-not-restore-composer-experimental-a2ui-1-0/error-context.md
+
+  16 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 375x548 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x664 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x844 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 640x360 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 320x568 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 390x844 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 360x640 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 640x360 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1306:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E4 640x360 project (TR1-AC1, AC2): the menu's item to withdraw tapped twice at its edge does not withdraw 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1320:7 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › E5 320x568 (TR1-AC1, AC2): Restore approval… on the canvas tapped twice at its edge does not restore 
+  19 passed (3.4m)

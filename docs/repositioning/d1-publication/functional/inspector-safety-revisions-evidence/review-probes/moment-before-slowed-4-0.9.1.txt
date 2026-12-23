@@ -1,0 +1,11 @@
+
+Running 6 tests using 2 workers
+
+  ✓  2 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, mouse › W menu-withdraw-sample 360x640 mouse processor slowed 4 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (3.0m)
+  ✓  1 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, mouse › W menu-restore-sample 360x640 mouse processor slowed 4 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (3.1m)
+  ✓  3 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, mouse › W menu-restore-project 360x640 mouse processor slowed 4 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (3.0m)
+  ✓  4 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, emulated touch › W menu-withdraw-sample 360x640 tap processor slowed 4 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (3.0m)
+  ✓  5 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, emulated touch › W menu-restore-sample 360x640 tap processor slowed 4 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (3.0m)
+  ✓  6 [composer-experimental] › ../../../tmp/claude-0/s/425343739498/scratchpad/tr/revroot/e2e/zz-accept-window.spec.ts:372:9 › W: the moment after the press, emulated touch › W menu-restore-project 360x640 tap processor slowed 4 times: when the acting button passes under the pressed item, and whether a second press is delivered to it (3.0m)
+
+  6 passed (9.2m)

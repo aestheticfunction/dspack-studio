@@ -1,0 +1,25 @@
+The review of PR 199's keyboard walk with the confirmation open (its Q2), unedited, at 41b3a5f: Tab and Shift+Tab stops, and how many were not clear of the tabs and the bar.
+0.9.1  withdraw  1440x900  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+0.9.1  withdraw  1024x768  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+0.9.1  withdraw  768x1024  Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+0.9.1  withdraw  390x844   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+0.9.1  withdraw  360x800   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+0.9.1  withdraw  844x390   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+0.9.1  restore   1440x900  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+0.9.1  restore   1024x768  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+0.9.1  restore   768x1024  Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+0.9.1  restore   390x844   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+0.9.1  restore   360x800   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+0.9.1  restore   844x390   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    withdraw  1440x900  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+1.0    withdraw  1024x768  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+1.0    withdraw  768x1024  Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    withdraw  390x844   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    withdraw  360x800   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    withdraw  844x390   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    restore   1440x900  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+1.0    restore   1024x768  Tab   5 stops {'clear': 5} not clear 0; Shift+Tab   2 stops {'clear': 2} not clear 0
+1.0    restore   768x1024  Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    restore   390x844   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    restore   360x800   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
+1.0    restore   844x390   Tab  80 stops {'clear': 80} not clear 0; Shift+Tab  80 stops {'clear': 80} not clear 0
