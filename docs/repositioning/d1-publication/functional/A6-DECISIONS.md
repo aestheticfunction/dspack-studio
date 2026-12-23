@@ -849,3 +849,9 @@ extension of pull request 200. Sections 27 and 28 stand as written.
 | Stop | Pull request 200 kept in draft, at **independent acceptance** |
 
 The plan, the criteria and what was done are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 29 onward.
+
+**Done.** All three are corrected, by placement only; IS-RL-6 needed one small module (`confirm-place.ts`) and no architectural change. Its limit, a
+scroll between the two presses where no column is free, is recorded. The inventory found the same fault in other controls that were
+there before (**IS-RL-10 to IS-RL-14**); IS-RL-9 is a toolbar 6 px too wide at 320 px, and IS-RL-15 a rare loss in the test tooling. None is changed.
+They ask for the owner's decision, **IS-RL-10 first**: on the default build's Projects page, which production serves, a second press removes a project for good.
+Pull request 200 is a draft at independent acceptance. Nothing was merged, deployed or activated.

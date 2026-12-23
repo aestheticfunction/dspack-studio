@@ -660,3 +660,71 @@ sizes than 640 × 360. A2UI 1.0 was measured at two sizes; the results were the 
 
 The corrections would not all be this one: IS-RL-10 and IS-RL-13 are F-5's shape, a confirmation in its control's place. IS-RL-11,
 IS-RL-12 and IS-RL-14 are dialogs centred in the window, closer to IS-RL-6.
+
+## 37. Regression, isolation, production
+
+At the correction (`55e6d8c`) with M1 as strengthened (`9d269c5`). The repeats have `closeSheet` as corrected in `ef61734` too
+(section 37.1).
+
+| What | Result |
+|---|---|
+| `pnpm test`; `pnpm -r typecheck` | Both exit 0; `confirm-place.ts` has three unit tests |
+| Experimental suite, complete, 0.9.1 and 1.0 | 1,016 passed; 497 passed, 5 skipped. Exactly `6a3ac10`'s 954 and 435, less W4's two and with the 64 new tests, in each; the same five skips |
+| **F-5, IR-RL-5, IS-RL-1, #199** (IX-AC9) | In those runs, none of their lines changed but W4's |
+| **The independent review's own Q2, unedited** | `withdraw-confirm` and `restore-confirm` open, 6 sizes, both versions: **all clear**, by Tab, Shift+Tab and from every wheel position. `restore-confirm` is 9 px taller on a desktop ([review-walk/summary.txt](inspector-safety-final-evidence/review-walk/summary.txt)). The spec was run from a copy outside the repository |
+| The whole spec, 145 tests, three more times in each version | 868 of 870. At 0.9.1, 435 of 435; at 1.0, 433, and two that failed in their set-up (section 37.1). M3, twenty more times in each: 120 of 120 |
+| Local-only, smoke, agent, agent with the experimental build | 69, 131, 90 and 10 passed |
+| Performance | No threshold changed; their tests are in the suites above |
+| **Default artifact** | **Unchanged**, against `6a3ac10`'s and against `main`'s: no difference beyond per-build values; clean of 138 markers |
+| Experimental and local-only artifacts | One application chunk differs, by the correction alone ([pair-experimental.txt](inspector-safety-final-evidence/isolation/pair-experimental.txt)). The new module renumbered that chunk, which the runtime and the chunks that load it repeat; with the renumbering given to the tools, both exit 0. `compare-artifacts.py`, which does not know of it, exits 1 |
+| Deployment guards | Both pass |
+| Manifests, from a clean extract | 63, 62 in full; the inherited `a6-2-evidence/main-ci-failure` 27 of 28, as before ([identity/](inspector-safety-final-evidence/identity/)) |
+| Production, GET only | Read at 23:07 UTC on 22 December and 01:16 UTC on 23 December: the same deployment `ab486c29`, version `c52fc021` at 100%; `/api/models` is scripted only, `/api/authority` 404, no D1 database |
+| Exact-head CI | In the pull request's description: a commit that recorded it would move the head |
+
+### 37.1 Two test faults found while verifying
+
+**CI failed at four of this extension's intermediate heads**, one test each and 1,512 passed: M3 at 360 × 640 at `e994782`, `a54e8d6` and `9d269c5`, and C1 at
+640 × 360 at `41964a8`. `55e6d8c`, with the same application code, had passed. **The fault was in the new tests' own helper, `closeSheet`**, not in the
+application. Closing the sheet gives focus back to its button in a zero timer (`closeDrawer`, as before this work). A test that went on at once could have its key
+taken by that button (M3), or the page scrolled 39 px between measuring a button and clicking there (C1). Moving that timer in small steps reproduces both:
+2 of 42 and 1 of 42 without a wait, 0 of 42 and 0 of 42 with one ([passing/race/](inspector-safety-final-evidence/passing/race/)). `ef61734` makes `closeSheet` wait for that focus.
+No assertion was loosened and nothing is retried or skipped.
+
+**In the three repeats, two tests at 1.0 failed in their set-up** (P2 at 320 × 568, P3 at 844 × 390), before any press this work is about. In both, the
+page had none of the 1.0 approvals that the shared fixture (`e2e/a2ui-version.ts`, not changed here) gives each test. **The likely cause is in Playwright 1.61.1**: when it
+restores saved storage it waits for the write request and not for the transaction, then closes the page. The same steps with the commit held back lose
+the record in 16 of 16 tries, and in 0 of 24 when the transaction is waited for. The loss itself was not caught in the act: the unmodified restore lost nothing in 776
+tries, and the six tests passed 30 times each with diagnostics ([passing/storage-state/](inspector-safety-final-evidence/passing/storage-state/)). It can
+affect any 1.0 test, rarely, and is recorded as **IS-RL-15**.
+
+## 38. Acceptance criteria
+
+| | Met | By |
+|---|---|---|
+| IX-AC1 | Yes | X1, X2; the routes: 29 px or more |
+| IX-AC2 | Yes | P1, P2; the routes: 6 px or more |
+| IX-AC3 | Yes | M1, M2; the routes: 8 px or more. With section 34's limit |
+| IX-AC4 | Yes | C1; the routes, which have the toolbar's too |
+| IX-AC5 | Yes | X3, P3, M3: mouse, tap, Enter, Space |
+| IX-AC6 | Yes | X3, P3, M3 |
+| IX-AC7 | Yes, for what was changed | X3, P3, M3; P1 on its own section, the page being 6 px too wide at 320 px as before (IS-RL-9) |
+| IX-AC8 | Yes | Sections 33 and 35 |
+| IX-AC9 | Yes | Section 37; the review's walk |
+| IX-AC10 | Yes, with CI in the pull request | Section 37 |
+
+## 39. Retained, and for the owner
+
+**IS-RL-7 and IS-RL-8 are resolved. IS-RL-6 is resolved for a repeated press at the same place**; section 34's limit, a scroll between the
+two presses where no column is free, remains.
+
+- **IS-RL-5** stays under A8, unchanged, as do IS-RL-2 to IS-RL-4, all of A8's items, and the deferred obligations of A6-DECISIONS section 26.
+- **IS-RL-15**, in the test tooling (section 37.1): the shared fixture could check that the approvals arrived before a test begins. Every 1.0 suite uses it, so
+  it is not changed here.
+- **IS-RL-9 to IS-RL-14 are new, and ask for a decision** (section 36). None is made worse here. **IS-RL-10 matters most**: it is in the build production
+  serves, happens at every size, and loses a project. **IS-RL-11** comes next: it grants an approval.
+
+## 40. The stop
+
+Pull request 200 stays a draft, at **independent acceptance**. Nothing was merged, deployed or activated, and no review was acted on.
+The reliability checkpoint, A7 and A8 are not begun.

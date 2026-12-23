@@ -1,0 +1,9 @@
+late.cjs (tries of 8; the restore's own steps, no application code)
+  waits for the request,     commit held   0 ms: record kept 8
+  waits for the request,     commit held  50 ms: store there, record missing 8
+  waits for the request,     commit held 300 ms: store there, record missing 8
+  waits for the transaction, commit held   0 ms: record kept 8
+  waits for the transaction, commit held  50 ms: record kept 8
+  waits for the transaction, commit held 300 ms: record kept 8
+restore.cjs and gap.cjs (Playwright's restore, unmodified, on a busy machine): 0 missing of 284, 204 and 288 tries
+The six affected tests with storage diagnostics, 30 times each at A2UI 1.0: 180 passed; the loss was not caught in the act

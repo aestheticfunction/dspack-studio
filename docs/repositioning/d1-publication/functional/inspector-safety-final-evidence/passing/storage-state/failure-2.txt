@@ -1,0 +1,34 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: composer-inspector-safety.spec.ts >> IS-RL-8: a second press where the Playground's withdrawal was pressed does not withdraw >> P2 320x568 (IX-AC2): the Playground's withdrawal pressed twice with the mouse at the same place withdraws nothing
+- Location: e2e/composer-inspector-safety.spec.ts:1051:5
+
+# Error details
+
+```
+Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator: getByTestId('pg-frame')
+Expected: "hotel-search"
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toHaveAttribute" with timeout 5000ms
+  - waiting for getByTestId('pg-frame')
+
+```
+
+```yaml
+- alert
+- link "Skip to content":
+  - heading "Hotel search" [level=1]
+  - button "Version v2, Not approved for A2UI 1.0"
+  - button "Approved in the sample for A2UI 0.9.1 · not for A2UI 1.0"
+  - button "Approve for A2UI 1.0…"

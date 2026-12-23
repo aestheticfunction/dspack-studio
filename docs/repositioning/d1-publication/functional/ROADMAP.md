@@ -1185,7 +1185,8 @@ INSPECTOR-SAFETY.md, sections 17 onward). IS-RL-5 is retained under A8. Withdraw
 corrected; three neighbours with the same fault (IS-RL-6 to IS-RL-8) are recorded for the owner and not changed. The stop is the same.
 
 The owner then authorized one final extension, to those three ([A6-DECISIONS.md](A6-DECISIONS.md), section 29; INSPECTOR-SAFETY.md, sections 29
-onward), with one inventory of the remaining confirmations, reported only. The stop is the same.
+onward), with one inventory of the remaining confirmations, reported only. The three are corrected. The inventory's findings (IS-RL-10 to
+IS-RL-14, the first of them in the build production serves), IS-RL-9 and IS-RL-15 are recorded for the owner and not changed. The stop is the same.
 
 ## 8. Unchanged boundaries
 
