@@ -16,6 +16,12 @@
  *   - D14 (PDS-AC1, AC2) The page pinched larger, so that what is seen can move sideways over it: asking does not move it sideways.
  *   - D10 (PDS-AC2, AC4) The whole of it on a project made by hand, with a kept screen.
  *
+ * The independent review's F-1 (the record's sections 17 to 20). Written before that correction, against 172449a (failing first):
+ *   - D15 (PDS-AC13)     Ten presses at one place with Remove 0 to 48 px below the application bar: each reaches Remove, the question or
+ *                        nothing pressable, and the data is unchanged. D16 (AC14) The same on a page pinched larger.
+ *   - D17 (PDS-AC15)     A cancel puts the page back where it was when Remove was pressed; not once the person has moved on.
+ *   - D18 (PDS-AC6)      Control: asked near the top of what a pinched page shows, the question is brought into what is seen, no further.
+ *
  * Disposable projects in a fresh browser profile, on loopback. This file is in the suite of the local artifact only: it removes projects,
  * which is never done to a deployed site. Chromium at emulated sizes: real devices, other browsers and screen readers stay A8's.
  */
@@ -475,6 +481,256 @@ test.describe("What stays as it was", () => {
     await page.locator(actingOf(IDS[1]!)).click();
     await expect(page.getByTestId(`project-${IDS[1]}`)).toHaveCount(0);
     expect(await held(page)).toEqual([IDS[0], IDS[2]]);
+  });
+});
+
+/**
+ * F-1 of the independent review. Asking can move the page, to bring the question into view. Were the page left there when the question is
+ * cancelled, the third press at one place would reach what had come into it: Duplicate, or Export.
+ */
+test.describe("F-1: pressed again and again at one place, Remove duplicates and exports nothing", () => {
+  const FIVE = [...PROJECTS, { id: "disposable-d", name: "Disposable D with a longer name than the others have", description: "" }, { id: "disposable-e", name: "Disposable E", description: "Last." }];
+
+  /** Every control that a click reaches from now on, but `id`'s Remove, its question's words and "Keep it". */
+  const watched = (page: Page, id: string) =>
+    page.evaluate((q) => {
+      const w = window as unknown as { __other: string[]; __clicks: number };
+      const first = !w.__other;
+      w.__other = [];
+      w.__clicks = 0;
+      (w as unknown as { __id: string }).__id = q;
+      if (!first) return;
+      document.addEventListener(
+        "click",
+        (e) => {
+          w.__clicks++;
+          const c = (e.target as Element).closest?.("button, a, input, textarea, select");
+          if (!c || c.matches((w as unknown as { __id: string }).__id) || (c.closest('[role="group"]') && c.textContent === "Keep it")) return;
+          w.__other.push(c.getAttribute("data-testid") ?? c.textContent ?? c.tagName);
+        },
+        true,
+      );
+    }, removeOf(id));
+  const reached = (page: Page) => page.evaluate(() => { const w = window as unknown as { __other: string[]; __clicks: number }; return { other: w.__other, clicks: w.__clicks }; });
+
+  /** `times` presses at one place, then what they reached and whether anything stored differs. Null when all is as it was. */
+  async function again(page: Page, id: string, before: Snapshot, times: number, press: () => Promise<void>) {
+    await watched(page, id);
+    for (let n = 0; n < times; n++) {
+      await press();
+      await frames(page);
+    }
+    const { other, clicks } = await reached(page);
+    const same = JSON.stringify(await snapshot(page)) === JSON.stringify(before);
+    expect(await held(page), "no project is removed").toEqual(expect.arrayContaining(FIVE.map((p) => p.id)));
+    expect(clicks, "the presses are presses").toBeGreaterThan(2);
+    return other.length || !same ? { reached: [...new Set(other)], unchanged: same } : null;
+  }
+
+  test.describe("emulated touch", () => {
+    test.use({ hasTouch: true });
+    for (const size of ["280x653", "360x640", "412x915", "600x960", "640x360", "844x390", "1024x480", "1024x768"])
+      for (const [how, radius] of [["a finger-wide tap", REACH], ["a narrow tap", 1], ["the mouse", 0]] as const) {
+        // By mouse the second press meets the question's words, and nothing further happens: a control, at two sizes.
+        if (how === "the mouse" && size !== "844x390" && size !== "1024x768") continue;
+        test(`D15 ${size}, ${how} (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar`, async ({ page }) => {
+          test.setTimeout(120_000);
+          await projects(page, size);
+          await reseed(page, FIVE);
+          let before = await snapshot(page);
+          const bar = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+          const wrong: unknown[] = [];
+          let tried = 0;
+          for (const id of radius === REACH ? [FIVE[0]!.id, FIVE[1]!.id] : [FIVE[1]!.id])
+            for (let below = 0; below <= 48; below += 3) {
+              await scrolled(page, (await boxOf(page, removeOf(id)))!.top + (await page.evaluate(() => window.scrollY)) - bar - below);
+              const p = (await boxOf(page, removeOf(id)))!;
+              if (Math.abs(p.top - bar - below) > 1.5) continue; // the page ends before it can bring Remove there
+              const [x, y] = [(p.left + p.right) / 2, (p.top + p.bottom) / 2];
+              const found = await again(page, id, before, 10, () => (radius ? tapped(page, x, y, radius) : page.mouse.click(x, y)));
+              tried++;
+              if (found) {
+                wrong.push({ id, below, ...found });
+                await reseed(page, FIVE);
+                before = await snapshot(page);
+              } else await closed(page, id);
+            }
+          note({ p: "D15", size, how, tried, wrong });
+          expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+          expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+        });
+      }
+  });
+
+  /** What is seen of a page pinched larger, in the page's pixels. */
+  const seen = (page: Page) => page.evaluate(() => { const v = window.visualViewport!; return { x: v.offsetLeft, y: v.offsetTop, w: v.width, h: v.height, left: v.pageLeft, top: v.pageTop }; });
+  /** Remove at a part of the way across and down what is seen, as nearly as the page's ends allow: its box there. */
+  async function placed(page: Page, id: string, across: number, down: number) {
+    await centred(page, id);
+    const r = (await boxOf(page, removeOf(id)))!, v = await seen(page), y = await page.evaluate(() => window.scrollY);
+    const left = Math.max(0, r.left - across * (v.w - (r.right - r.left))), top = r.top + y - down * (v.h - (r.bottom - r.top));
+    await page.evaluate(
+      ([l, t, w, h]) => {
+        const mark = document.createElement("i");
+        mark.style.cssText = `position:absolute;left:${l}px;top:${t}px;width:${w}px;height:${h}px;scroll-margin-top:-${getComputedStyle(document.documentElement).scrollPaddingTop}`;
+        document.body.append(mark);
+        mark.scrollIntoView({ block: "start", inline: "start", behavior: "instant" as ScrollBehavior });
+        mark.remove();
+      },
+      [left, top, v.w - 1, v.h - 1] as const,
+    );
+    await frames(page);
+    return { was: await seen(page), p: (await boxOf(page, removeOf(id)))! };
+  }
+
+  test.describe("emulated touch, the page pinched larger", () => {
+    test.use({ hasTouch: true, isMobile: true });
+    for (const [size, scale] of [["1024x768", 2], ["1024x768", 3], ["844x390", 2], ["768x1024", 2.5], ["390x844", 2]] as const)
+      test(`D16 ${size} pinched to ${scale} (PDS-AC14): ten taps at one place, wherever Remove is in what is seen`, async ({ page }) => {
+        test.setTimeout(120_000);
+        await projects(page, size);
+        const cdp = await page.context().newCDPSession(page);
+        const fresh = async () => {
+          await reseed(page, FIVE);
+          await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: scale });
+          return snapshot(page);
+        };
+        let before = await fresh();
+        const wrong: unknown[] = [];
+        let tried = 0;
+        for (const [id, places] of [[FIVE[0]!.id, [0.1, 0.5]], [FIVE[1]!.id, [0.5]]] as const)
+          for (const across of places)
+            for (const down of [0, 0.03, 0.06, 0.1, 0.15, 0.2, 0.3, 0.5, 1]) {
+              const { was, p } = await placed(page, id, across, down);
+              const [x, y] = [(p.left + p.right) / 2 - was.x, (p.top + p.bottom) / 2 - was.y];
+              if (!(x > 0 && x < was.w && y > 0 && y < was.h)) continue;
+              const under = await page.evaluate(([q, a, b]) => document.querySelector(q)!.contains(document.elementFromPoint(a, b)), [removeOf(id), x + was.x, y + was.y] as const);
+              if (!under) continue; // the application bar is over it there
+              const found = await again(page, id, before, 10, () => tapped(page, x, y, REACH / scale));
+              tried++;
+              if (found) {
+                wrong.push({ id, across, down, ...found });
+                before = await fresh();
+              } else await closed(page, id);
+            }
+        note({ p: "D16", size, scale, tried, wrong });
+        expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+        expect(wrong, "where a tap reached another control, or something stored changed").toEqual([]);
+      });
+
+    for (const [size, scale] of [["1024x768", 2], ["844x390", 2], ["768x1024", 2.5]] as const)
+      test(`D18 ${size} pinched to ${scale} (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further`, async ({ page }) => {
+        await projects(page, size);
+        await reseed(page, FIVE);
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: scale });
+        const id = FIVE[0]!.id;
+        for (const down of [0, 0.05]) {
+          const { was, p } = await placed(page, id, 0.5, down);
+          await tapped(page, (p.left + p.right) / 2 - was.x, (p.top + p.bottom) / 2 - was.y, 1);
+          await expect(page.locator(actingOf(id))).toBeVisible();
+          await frames(page);
+          const now = await seen(page), question = (await boxOf(page, `[data-testid="project-${id}"] [role="group"]`))!;
+          expect(was.top - now.top, `Remove ${down} down: it was cut off, so the page has moved`).toBeGreaterThan(9);
+          expect(Math.abs(question.top - now.y), `Remove ${down} down: the question's top is at the top of what is seen`).toBeLessThanOrEqual(2);
+          await closed(page, id);
+        }
+      });
+  });
+
+  test.describe("the page itself", () => {
+    const barOf = (page: Page) => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    /** The page scrolls smoothly: until it has come to rest. */
+    const settled = (page: Page) =>
+      expect.poll(async () => { const a = await page.evaluate(() => window.scrollY); await page.waitForTimeout(120); return (await page.evaluate(() => window.scrollY)) - a; }).toBe(0);
+    /** Remove 18 px below the bar's foot, asked: where it was on the screen, and by how much asking moved the page. */
+    async function askedUnderTheBar(page: Page, id: string) {
+      await scrolled(page, (await boxOf(page, removeOf(id)))!.top + (await page.evaluate(() => window.scrollY)) - (await barOf(page)) - 18);
+      const at = await page.evaluate(() => window.scrollY);
+      const { pressed } = await asked(page, id);
+      const moved = Math.abs((await page.evaluate(() => window.scrollY)) - at);
+      expect(moved, "asking moved the page").toBeGreaterThan(9);
+      return { pressed, moved };
+    }
+
+    for (const how of ["Keep it", "Escape", "Enter", "a press on the bare page"] as const)
+      test(`D17 (PDS-AC15): cancelled by ${how}, Remove stands again where it was pressed`, async ({ page }) => {
+        for (const size of ["1024x768", "412x915"]) {
+          await projects(page, size);
+          await reseed(page, FIVE);
+          const id = FIVE[0]!.id;
+          const { pressed } = await askedUnderTheBar(page, id);
+          if (how === "Keep it") await keep(page, id).click();
+          else if (how === "a press on the bare page") await page.mouse.click(2, 300);
+          else await page.keyboard.press(how);
+          await expect(page.locator(actingOf(id))).toHaveCount(0);
+          await frames(page);
+          expect((await boxOf(page, removeOf(id)))!.top - pressed.top, `${size}: how far Remove is from where it was pressed`).toBeCloseTo(0, -0.7);
+          if (how !== "a press on the bare page") await expect(page.locator(removeOf(id))).toBeFocused();
+        }
+      });
+
+    for (const size of ["390x844", "844x390", "1024x768", "1440x900"])
+      test(`D17 ${size} (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed`, async ({ page }) => {
+        await projects(page, size);
+        await reseed(page, FIVE);
+        for (const { id } of FIVE.slice(0, 3))
+          for (const how of ["Keep it", "Escape"]) {
+            await centred(page, id);
+            const { pressed } = await asked(page, id);
+            await frames(page, 4);
+            if (how === "Escape") await page.keyboard.press("Escape");
+            else await keep(page, id).click();
+            await expect(page.locator(removeOf(id))).toBeFocused();
+            await frames(page, 4);
+            expect(Math.abs((await boxOf(page, removeOf(id)))!.top - pressed.top), `${id}, ${how}: how far Remove is from where it was pressed`).toBeLessThanOrEqual(2.5);
+          }
+      });
+
+    test("D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focus", async ({ page }) => {
+      await projects(page, "1024x768");
+      await reseed(page, FIVE);
+      const id = FIVE[0]!.id;
+      for (const by of [-150, 900]) {
+        await askedUnderTheBar(page, id);
+        await page.mouse.wheel(0, by);
+        await settled(page);
+        const at = await page.evaluate(() => window.scrollY);
+        await page.keyboard.press("Escape");
+        await expect(page.locator(removeOf(id))).toBeFocused();
+        await frames(page);
+        const b = (await boxOf(page, removeOf(id)))!, bar = await barOf(page);
+        expect(b.top, `scrolled by ${by}: clear of the bar`).toBeGreaterThanOrEqual(bar - 8.5);
+        expect(b.bottom, `scrolled by ${by}: in the window`).toBeLessThanOrEqual(768.5);
+        // Upwards it was still in view, so the page stays but for what the card itself has shrunk by; downwards it had gone out of it.
+        if (by < 0) expect(Math.abs((await page.evaluate(() => window.scrollY)) - at), "the page stays").toBeLessThanOrEqual(32);
+      }
+    });
+
+    for (const how of ["Tab", "a press on another card's Export"] as const)
+      test(`D17 (PDS-AC15, control): left by ${how}, the page is not moved from under what the person has gone to`, async ({ page }) => {
+        await projects(page, "1024x768");
+        await reseed(page, FIVE);
+        const id = FIVE[0]!.id;
+        const { moved } = await askedUnderTheBar(page, id);
+        // The place of the card's buttons, which the question makes taller.
+        const height = () => page.evaluate((q) => document.querySelector(q)!.closest(".af-btn-row")!.parentElement!.getBoundingClientRect().height, removeOf(id));
+        const y = () => page.evaluate(() => window.scrollY);
+        // Up to the moment it is left: the browser has then brought into view what the person goes to.
+        const other = page.getByTestId(`project-export-${FIVE[1]!.id}`);
+        if (how === "Tab") await page.keyboard.down("Tab");
+        else await other.hover();
+        await settled(page);
+        const [at, tall] = [await y(), await height()];
+        if (how === "Tab") await page.keyboard.up("Tab");
+        else await Promise.all([page.waitForEvent("download"), page.mouse.down().then(() => page.mouse.up())]);
+        await expect(page.locator(actingOf(id))).toHaveCount(0);
+        await frames(page);
+        // The browser itself may move the page by as much as that is now less.
+        const shrunk = tall - (await height());
+        expect(shrunk, "little enough to tell it from being put back").toBeLessThan(moved);
+        expect(Math.abs((await y()) - at), "how far leaving moved the page").toBeLessThanOrEqual(shrunk + 0.5);
+      });
   });
 });
 
