@@ -35,6 +35,8 @@ function sourceLabel(p: StoredProject, referenceLabel: (id: string) => string): 
  * - The focus goes to "Keep it", so a repeated or held key cancels.
  * - A cancel puts the page back where it was when Remove was pressed (PDS-D9 to D11, ProjectsView below): were it left where
  *   asking moved it, the third press at one place would reach what had come there, Duplicate or Export.
+ * - The card does not lift under the pointer as other cards do (PDS-D13): it was lifted for one tap and at rest for the next,
+ *   and 2 px decide which button the browser gives a tap between Remove and the row above it.
  */
 const REMOVE_AND_REACH = "calc(4em + 62px)"; // Remove's six letters, its padding and border (26 px), and 36 px
 
@@ -354,7 +356,7 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
         ) : (
           <div className="af-grid" data-testid="projects-grid">
             {projects.map((p) => (
-              <div key={p.id} className="af-card" data-testid={`project-${p.id}`} style={{ cursor: "default" }}>
+              <div key={p.id} className="af-card" data-testid={`project-${p.id}`} style={{ cursor: "default", transform: "none" }}>
                 <span className="af-card__k">{sourceLabel(p, referenceLabel)}</span>
                 {renamingId === p.id ? (
                   <input
