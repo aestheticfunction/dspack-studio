@@ -50,11 +50,8 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
 
   useLayoutEffect(() => {
     keep.current?.focus({ preventScroll: true });
-    if (!question.current) return;
-    // Below the application bar, where that is sticky (a large window), and no further than it takes.
-    const bar = document.querySelector(".af-top")?.getBoundingClientRect().bottom ?? 0;
-    question.current.style.scrollMarginTop = `${Math.max(0, bar) + 8}px`;
-    question.current.scrollIntoView({ block: "nearest", behavior: "instant" });
+    // No further than it takes. The page's own scroll-padding keeps it clear of the application bar (composer.tsx).
+    question.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }, []);
 
   // Leaving cancels: a press anywhere else, or a key that has taken the focus there. Once it is finished, not when it
