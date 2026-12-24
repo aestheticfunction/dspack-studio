@@ -10,7 +10,8 @@
  * marks, cards that lift and corner-check, sage green only where something has
  * aligned.
  */
-import { useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useComposer } from "../state";
 import { Marks, Eyebrow, relativeTime } from "../ui";
 import { GenerationAvailability } from "./availability";
@@ -22,6 +23,84 @@ function sourceLabel(p: StoredProject, referenceLabel: (id: string) => string): 
   if (p.source.kind === "reference") return referenceLabel(p.source.referenceId);
   if (p.source.kind === "imported") return "Imported";
   return "Local repository";
+}
+
+/**
+ * What Remove asks, in the place of the card's buttons (IS-RL-10; docs/repositioning/d1-publication/functional/
+ * PROJECT-DELETION-SAFETY.md, PDS-D1 to D7). Removing a project is final, so a repeated press, tap or key on Remove must
+ * never be the answer. By placement, with no delay and no press ignored:
+ * - Remove stands at the end of its row, and "Keep it" over that place and 36 px beyond it: more than twice the 16 px by
+ *   which a browser moves a tap to a button near it, so a tap that Remove caught from outside its edge meets "Keep it" too.
+ * - "Remove it" is in the other column. The page scrolls up and down only, so no scroll, window size or wait brings it
+ *   under the place that was pressed.
+ * - The focus goes to "Keep it", so a repeated or held key cancels.
+ */
+const REMOVE_AND_REACH = "calc(4em + 62px)"; // Remove's six letters, its padding and border (26 px), and 36 px
+
+function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onRemove }: {
+  id: string;
+  name: string;
+  alsoGone: string;
+  compositions: string | undefined;
+  onKeep: () => void;
+  onLeave: () => void;
+  onRemove: () => void;
+}) {
+  const question = useRef<HTMLDivElement>(null);
+  const keep = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    keep.current?.focus({ preventScroll: true });
+    if (!question.current) return;
+    // Below the application bar, where that is sticky (a large window), and no further than it takes.
+    const bar = document.querySelector(".af-top")?.getBoundingClientRect().bottom ?? 0;
+    question.current.style.scrollMarginTop = `${Math.max(0, bar) + 8}px`;
+    question.current.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, []);
+
+  // Leaving cancels: a press anywhere else, or a key that has taken the focus there. Once it is finished, not when it
+  // starts: the card can become shorter, and the control being pressed would move from under the press. And not by this
+  // losing the focus: Safari does not focus a pressed button, and "Remove it" would be gone before its own click.
+  useEffect(() => {
+    const elsewhere = (e: Event) => {
+      if (!question.current?.contains(e.target as Node)) onLeave();
+    };
+    document.addEventListener("click", elsewhere, true);
+    document.addEventListener("keyup", elsewhere, true);
+    return () => {
+      document.removeEventListener("click", elsewhere, true);
+      document.removeEventListener("keyup", elsewhere, true);
+    };
+  });
+
+  return (
+    <div
+      ref={question}
+      role="group"
+      aria-label={`Remove “${name}”?`}
+      aria-describedby={`project-remove-${id}`}
+      onKeyDown={(e) => e.key === "Escape" && onKeep()}
+      style={{ gridArea: "1 / 1", alignSelf: "end", scrollMarginBottom: 12 }}
+    >
+      <p id={`project-remove-${id}`} style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.5, color: "var(--fg-body)" }}>
+        <strong style={{ color: "var(--fg)" }}>Remove this project?</strong> Its screens and journeys go with it.{alsoGone} This cannot be undone.
+      </p>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 8 }}>
+        <button
+          className="st-btn"
+          style={{ borderColor: "var(--err-line)", color: "var(--err)", justifySelf: "start", maxWidth: "100%", overflowWrap: "anywhere" }}
+          onClick={onRemove}
+          data-testid={`project-delete-confirm-${id}`}
+          data-compositions={compositions}
+        >
+          Remove it
+        </button>
+        <button ref={keep} className="st-btn" style={{ minWidth: REMOVE_AND_REACH }} onClick={onKeep}>
+          Keep it
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConnect: () => void }) {
@@ -45,6 +124,8 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  /** The Remove that was pressed: "Keep it" and Escape give the focus back to it. */
+  const removePressed = useRef<HTMLButtonElement | null>(null);
   // Experimental only (D1.3a): how many compositions on this device go with the project, read when Remove is pressed;
   // null when they could not be counted.
   const [deleteCount, setDeleteCount] = useState<{ id: string; count: number | null } | null>(null);
@@ -264,62 +345,46 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
                 <div className="af-card__meta">
                   <span title={new Date(p.lastOpenedAt).toLocaleString()}>Opened {relativeTime(p.lastOpenedAt)}</span>
                 </div>
-                <div className="af-btn-row" style={{ marginTop: 4 }}>
-                  <button
-                    className="st-btn"
-                    onClick={() => {
-                      openProject(p.id);
-                      onOpen();
-                    }}
-                    data-testid={`project-build-${p.id}`}
-                  >
-                    Open
-                  </button>
-                  <button
-                    className="st-btn st-btn--dashed"
-                    onClick={() => {
-                      setRenamingId(p.id);
-                      setRenameValue(p.name);
-                    }}
-                    data-testid={`project-rename-${p.id}`}
-                  >
-                    Rename
-                  </button>
-                  <button className="st-btn st-btn--dashed" onClick={() => duplicateProject(p.id)} data-testid={`project-duplicate-${p.id}`}>
-                    Duplicate
-                  </button>
-                  <button
-                    className="st-btn st-btn--dashed"
-                    onClick={() => exportProject(p.id)}
-                    title="Download this project as a portable file"
-                    data-testid={`project-export-${p.id}`}
-                  >
-                    Export
-                  </button>
-                  {confirmDelete === p.id ? (
+                {/* The question stands over the buttons, which keep their space, unseen and unreachable: nothing moves unless
+                    the question is the taller. */}
+                <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", marginTop: 4 }}>
+                  <div className="af-btn-row" style={{ gridArea: "1 / 1", visibility: confirmDelete === p.id ? "hidden" : undefined }}>
                     <button
                       className="st-btn"
-                      style={{ borderColor: "var(--err-line)", color: "var(--err)" }}
                       onClick={() => {
-                        deleteProject(p.id);
-                        setConfirmDelete(null);
+                        openProject(p.id);
+                        onOpen();
                       }}
-                      onBlur={() => setConfirmDelete(null)}
-                      data-testid={`project-delete-confirm-${p.id}`}
-                      data-compositions={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id ? String(deleteCount.count) : undefined}
+                      data-testid={`project-build-${p.id}`}
                     >
-                      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id
-                        ? deleteCount.count === null
-                          ? "Really remove? Its compositions on this device go too"
-                          : deleteCount.count > 0
-                            ? `Really remove? ${deleteCount.count} composition${deleteCount.count === 1 ? "" : "s"} on this device go too`
-                            : "Really remove?"
-                        : "Really remove?"}
+                      Open
                     </button>
-                  ) : (
                     <button
                       className="st-btn st-btn--dashed"
                       onClick={() => {
+                        setRenamingId(p.id);
+                        setRenameValue(p.name);
+                      }}
+                      data-testid={`project-rename-${p.id}`}
+                    >
+                      Rename
+                    </button>
+                    <button className="st-btn st-btn--dashed" onClick={() => duplicateProject(p.id)} data-testid={`project-duplicate-${p.id}`}>
+                      Duplicate
+                    </button>
+                    <button
+                      className="st-btn st-btn--dashed"
+                      onClick={() => exportProject(p.id)}
+                      title="Download this project as a portable file"
+                      data-testid={`project-export-${p.id}`}
+                    >
+                      Export
+                    </button>
+                    <button
+                      className="st-btn st-btn--dashed"
+                      style={{ marginInlineStart: "auto" }}
+                      onClick={(e) => {
+                        removePressed.current = e.currentTarget;
                         setConfirmDelete(p.id);
                         if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1")
                           void import("../../experimental/workspace/project-records").then((m) => setDeleteCount({ id: p.id, count: m.compositionCount(undefined, p.id) }));
@@ -328,6 +393,31 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
                     >
                       Remove
                     </button>
+                  </div>
+                  {confirmDelete === p.id && (
+                    <RemoveQuestion
+                      id={p.id}
+                      name={p.name}
+                      alsoGone={
+                        process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id
+                          ? deleteCount.count === null
+                            ? " Its compositions on this device go too."
+                            : deleteCount.count > 0
+                              ? ` ${deleteCount.count} composition${deleteCount.count === 1 ? "" : "s"} on this device go too.`
+                              : ""
+                          : ""
+                      }
+                      compositions={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id ? String(deleteCount.count) : undefined}
+                      onKeep={() => {
+                        flushSync(() => setConfirmDelete(null)); // Remove is shown again, and can take the focus
+                        removePressed.current?.focus();
+                      }}
+                      onLeave={() => setConfirmDelete((asked) => (asked === p.id ? null : asked))}
+                      onRemove={() => {
+                        deleteProject(p.id);
+                        setConfirmDelete(null);
+                      }}
+                    />
                   )}
                 </div>
               </div>
