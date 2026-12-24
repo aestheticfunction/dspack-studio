@@ -1,0 +1,56 @@
+files: 30 and 30; build ids mHTOckXSo8VIizB66FSBj and wFH3gyj9SXcL1ZRatg_1q
+paths only at main: none
+paths only at the head: none
+identical byte for byte, same path: 23; differing in per-build values only: 2; differing otherwise: 5
+  DIFFERS: 404.html -> 404.html (10065 and 10065 bytes)
+     the same 713 tokens in the same order; 0 differ as a short local name only (the minifier's letters given out differently); 1 long strings differ:
+       in a string of 4630 and 4630 characters: -'gM' +'JxyUNozUPPpsB2Xx7OP'; -'yWQcuCWuLbSDb2fWfa' +'K'
+  per-build values only: _next/static/mHTOckXSo8VIizB66FSBj/_buildManifest.js -> _next/static/wFH3gyj9SXcL1ZRatg_1q/_buildManifest.js (505 and 505 bytes)
+  per-build values only: _next/static/mHTOckXSo8VIizB66FSBj/_ssgManifest.js -> _next/static/wFH3gyj9SXcL1ZRatg_1q/_ssgManifest.js (80 and 80 bytes)
+  DIFFERS: _next/static/chunks/414.d6a2a8d6f591cf58.js -> _next/static/chunks/414.05482f55dbf190e6.js (693442 and 695538 bytes)
+     tokens: 143223 and 144041. With the minifier's short local names made one: 10 differing stretches, 92 tokens out and 910 in, between tokens 104309 and 107054 of main's 143223
+     @104309 after …'})]})}functionat(e){let{'
+         out: ''
+         in:  'id : t , name : n , alsoGone : o , compositions : a , onKeep : s , onLeave : l , onRemove : d } = e , c = ( 0 , r . useRef ) ( null ) , p = ( 0 , r . useRef ) ( null ) ; return ( 0 , r . useLayoutEffect ) ( ( ) = > { var e , t ; null = = ( e = p . current ) | | e . focus ( { preventScroll : ! 0 } ) ; let n = c . current . getBoundingClientRect ( ) , o = null ! = ( t = window . visualViewport ) ? t : { offsetTop : 0 , height : window . innerHeight } , a = parseFloat ( getComputedStyle ( document . documentElement ) . scrollPaddingTop ) | | 0 , i = n . top - Math . max ( o . offsetTop , a ) , r = n . bottom + 12 - ( o . offsetTop + o . height ) , s = i < 0 ? Math . min ( 0 , Math . max ( i , r ) ) : Math . max ( 0 , Math . min ( i , r ) ) ; s & & window . scrollBy ( { top : s , behavior : "instant" } ) } , [ ] ) , ( 0 , r . useEffect ) ( ( ) = > { let e = e = > { var t ; ( null = = ( t = c . current ) ? void 0 : t . contains ( e . target ) ) | | l ( ) } ; return document . addEventListener ( "click" , e , ! 0 ) , document . addEventListener ( "keyup" , e , ! 0 ) , ( ) = > { document . removeEventListener ( "click" , e , ! 0 ) , document . removeEventListener ( "keyup" , e , ! 0 ) } } ) , ( 0 , i . jsxs ) ( "div" , { ref : c , role : "group" , "aria-label" : "Remove “" . concat ( n , "”?" ) , "aria-describedby" : "project-remove-" . concat ( t ) , onKeyDown : e = > "Escape" = = = e . key & & s ( ) , style : { gridArea : "1 / 1" , alignSelf : "end" } , children : [ ( 0 , i . jsxs ) ( "p" , { id : "project-remove-" . concat ( t ) , style : { margin : "0 0 8px" , fontSize : 13 , lineHeight : 1.5 , color : "var(--fg-body)" } , children : [ ( 0 , i . jsx ) ( "strong" , { style : { color : "var(--fg)" } , children : "Remove this project?" } ) , " Its screens and journeys go with it." , o , " This cannot be undone." ] } ) , ( 0 , i . jsxs ) ( "div" , { style : { display : "grid" , gridTemplateColumns : "minmax(0,1fr) auto" , gap : 8 } , children : [ ( 0 , i . jsx ) ( "button" , { className : "st-btn" , style : { borderColor : "var(--err-line)" , color : "var(--err)" , justifySelf : "start" , maxWidth : "100%" , overflowWrap : "anywhere" } , onClick : d , "data-testid" : "project-delete-confirm-" . concat ( t ) , "data-compositions" : a , children : "Remove it" } ) , ( 0 , i . jsx ) ( "button" , { ref : p , className : "st-btn" , style : { minWidth : "calc(4em + 62px)"'
+     @104522 after …'A]=(0,r.useState)(null),'
+         out: ''
+         in:  'R = ( 0 , r . useRef ) ( null ) , I = ( 0 , r . useRef ) ( ! 1 ) ; ( 0 , r . useLayoutEffect ) ( ( ) = > { var e ; I . current & & ( null = = ( e = R . current ) | | e . focus ( ) ) , I . current = ! 1 } , [ T ] ) ; let'
+     @106708 after …'}),(0,i.jsxs)("div",{'
+         out: ''
+         in:  'style : { display : "grid" , gridTemplateColumns : "minmax(0,1fr)" , marginTop : 4 } , children : [ ( 0 , i . jsxs ) ( "div" , {'
+     @106715 after …'.jsxs)("div",{className:"af-btn-row",style:{'
+         out: 'marginTop'
+         in:  'gridArea'
+     @106717 after …')("div",{className:"af-btn-row",style:{marginTop:'
+         out: '4'
+         in:  '"1 / 1" , visibility : T = = = e . id ? "hidden" : void 0'
+     @106922 after …'.concat(e.id),children:"Export"}),'
+         out: 'T = = = e . id ? ( 0 , i . jsx ) ( "button" , { className : "st-btn" , style : { borderColor : "var(--err-line)" , color : "var(--err)" } , onClick : ( ) = > { p ( e . id ) , A ( null ) } , onBlur : ( ) = > A ( null ) , "data-testid" : "project-delete-confirm-" . concat ( e . id ) , "data-compositions" : void 0 , children : "Really remove?" } ) :'
+         in:  ''
+     @107025 after …'0,i.jsx)("button",{className:"st-btn st-btn--dashed",'
+         out: ''
+         in:  'style : { marginInlineStart : "auto" } ,'
+     @107027 after …'i.jsx)("button",{className:"st-btn st-btn--dashed",onClick:'
+         out: '( )'
+         in:  't'
+     @107032 after …'"button",{className:"st-btn st-btn--dashed",onClick:()=>{'
+         out: ''
+         in:  'R . current = t . currentTarget ,'
+     @107054 after …'"data-testid":"project-delete-".concat(e.id),children:"Remove"'
+         out: ''
+         in:  '} ) ] } ) , T = = = e . id & & ( 0 , i . jsx ) ( at , { id : e . id , name : e . name , alsoGone : "" , compositions : void 0 , onKeep : ( ) = > { I . current = ! 0 , A ( null ) } , onLeave : ( ) = > A ( t = > t = = = e . id ? null : t ) , onRemove : ( ) = > { p ( e . id ) , A ( null ) }'
+     nearest marking strings before the first stretch: ['" — detected: Projects → Connect a repository."', '"var(--fg-dim)"', '"working — understanding your goal, then building and checking it"', '" build(s); latest: needs a new component"', '" build(s); latest outcome: "', '"no builds yet"']
+     nearest marking strings after the last stretch: ['"aria-labelledby"', '"clamp(32px,5vw,56px)"', '"examples-section"', '"Read-only reference projects that show how Composer works. Your projects are yours; these teach."', '"Example \\xb7 read-only"', '"af-card__title"']
+  DIFFERS: _next/static/chunks/webpack-b009adc2ee9eca3e.js -> _next/static/chunks/webpack-537ed48f61cb2d35.js (3587 and 3587 bytes)
+     the same 2002 tokens in the same order; 13 differ as a short local name only (the minifier's letters given out differently); 0 long strings differ:
+     with the short local names made one, the two are the same program
+  DIFFERS: index.html -> index.html (7891 and 7891 bytes)
+     the same 572 tokens in the same order; 0 differ as a short local name only (the minifier's letters given out differently); 1 long strings differ:
+       in a string of 3063 and 3063 characters: -'vZ' +'sj8f-GQwkz5O'; -'s' +'R4'; -'GvWI6pZGJz8uadfp' +'0ioiQ'
+  DIFFERS: index.txt -> index.txt (4507 and 4507 bytes)
+     tokens: 1021 and 1021. With the minifier's short local names made one: 1 differing stretches, 1 tokens out and 1 in, between tokens 811 and 812 of main's 1021
+     @811 after …',"h",{"children":[null,["$","$1",'
+         out: '"vZWsyGvWI6pZGJz8uadfp"'
+         in:  '"sj8f-GQwkz5OWR4y0ioiQ"'
+     nearest marking strings before the first stretch: ['"justifyContent"', '"dangerouslySetInnerHTML"', '"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"', '"next-error-h1"', '"verticalAlign"', '"This page could not be found."']
+     nearest marking strings after the last stretch: ['"$Sreact.suspense"', '"AsyncMetadata"', '"width=device-width, initial-scale=1"', '"Composer · Aesthetic Function"', '"Describe what you want; Composer builds it from your design system\'s approved components only, checks it as it goes, and renders it natively. Projects are yours to keep, export, and reopen — in the browser, or against your own repository through the local agent."']

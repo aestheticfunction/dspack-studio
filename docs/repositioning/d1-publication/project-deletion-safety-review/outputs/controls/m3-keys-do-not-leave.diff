@@ -1,0 +1,12 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..a0398b84 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -69,7 +69,6 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+       if (!question.current?.contains(e.target as Node)) onLeave();
+     };
+     document.addEventListener("click", elsewhere, true);
+-    document.addEventListener("keyup", elsewhere, true);
+     return () => {
+       document.removeEventListener("click", elsewhere, true);
+       document.removeEventListener("keyup", elsewhere, true);

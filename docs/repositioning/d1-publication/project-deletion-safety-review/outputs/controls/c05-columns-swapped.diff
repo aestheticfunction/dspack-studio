@@ -1,0 +1,29 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..17b20c20 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -88,19 +88,19 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+       <p id={`project-remove-${id}`} style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.5, color: "var(--fg-body)" }}>
+         <strong style={{ color: "var(--fg)" }}>Remove this project?</strong> Its screens and journeys go with it.{alsoGone} This cannot be undone.
+       </p>
+-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 8 }}>
++      <div style={{ display: "grid", gridTemplateColumns: "auto minmax(0,1fr)", gap: 8 }}>
++        <button ref={keep} className="st-btn" style={{ minWidth: REMOVE_AND_REACH }} onClick={onKeep}>
++          Keep it
++        </button>
+         <button
+           className="st-btn"
+-          style={{ borderColor: "var(--err-line)", color: "var(--err)", justifySelf: "start", maxWidth: "100%", overflowWrap: "anywhere" }}
++          style={{ borderColor: "var(--err-line)", color: "var(--err)", justifySelf: "end", maxWidth: "100%", overflowWrap: "anywhere" }}
+           onClick={onRemove}
+           data-testid={`project-delete-confirm-${id}`}
+           data-compositions={compositions}
+         >
+           Remove it
+         </button>
+-        <button ref={keep} className="st-btn" style={{ minWidth: REMOVE_AND_REACH }} onClick={onKeep}>
+-          Keep it
+-        </button>
+       </div>
+     </div>
+   );

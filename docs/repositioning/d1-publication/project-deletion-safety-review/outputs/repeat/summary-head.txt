@@ -1,0 +1,56 @@
+14592 sequences at 22 sizes: 280x653, 320x568, 360x640, 375x548, 390x844, 412x915, 500x800, 540x720, 544x700, 600x960, 640x360, 768x1024, 844x390, 915x412, 1024x480, 1024x768, 1280x720, 1366x768, 1440x900, 1920x1080, 2560x1440, 3840x2160
+head  keys :   990 sequences,   990 asked; projects removed 0 in 0 sequences; storage changed after 0 (0 of them after it had asked; 0 projects duplicated); least distance to the side of the removing button from the pressed point n/a px
+head  mouse:  4400 sequences,  4400 asked; projects removed 0 in 0 sequences; storage changed after 0 (0 of them after it had asked; 0 projects duplicated); least distance to the side of the removing button from the pressed point 57.7 px
+head  touch:  9202 sequences,  7295 asked; projects removed 0 in 0 sequences; storage changed after 400 (0 of them after it had asked; 736 projects duplicated); least distance to the side of the removing button from the pressed point 42.8 px
+What every sequence that changed the storage had reached:
+     10  head touch, did not ask: div:OpenRenameDuplicateExpor + project-duplicate (removed nothing)
+     25  head touch, did not ask: div:Opened 7 months ago + project-duplicate (removed nothing)
+      8  head touch, did not ask: project + project-duplicate (removed nothing)
+     12  head touch, did not ask: project-delete + project-duplicate (removed nothing)
+    268  head touch, did not ask: project-duplicate (removed nothing)
+     68  head touch, did not ask: project-duplicate + project-duplicate-<a copy> (removed nothing)
+      9  head touch, did not ask: project-duplicate + project-open (removed nothing)
+By kind of sequence (sequences, of which removed a project):
+  head  keys  Enter five times                                110     0
+  head  keys  Enter held                                      110     0
+  head  keys  Enter then Space                                110     0
+  head  keys  Enter twice                                     110     0
+  head  keys  Enter twice 600 ms apart                        110     0
+  head  keys  NumpadEnter twice                               110     0
+  head  keys  Space five times                                110     0
+  head  keys  Space held                                      110     0
+  head  keys  Space twice                                     110     0
+  head  mouse double-click                                    880     0
+  head  mouse four presses                                    440     0
+  head  mouse two presses                                    2640     0
+  head  mouse two slow presses                                440     0
+  head  touch 12 px outside the bottom edge                   236     0
+  head  touch 12 px outside the left edge                     440     0
+  head  touch 12 px outside the right edge                    440     0
+  head  touch 12 px outside the top edge                      440     0
+  head  touch 15 px outside the bottom edge                   118     0
+  head  touch 15 px outside the left edge                     220     0
+  head  touch 15 px outside the right edge                    220     0
+  head  touch 15 px outside the top edge                      220     0
+  head  touch 2 px inside the bottom edge                     220     0
+  head  touch 2 px inside the left edge                       220     0
+  head  touch 2 px inside the right edge                      220     0
+  head  touch 2 px inside the top edge                        220     0
+  head  touch 3 px outside the bottom edge                    236     0
+  head  touch 3 px outside the left edge                      440     0
+  head  touch 3 px outside the right edge                     440     0
+  head  touch 3 px outside the top edge                       440     0
+  head  touch 8 px outside the bottom edge                    236     0
+  head  touch 8 px outside the left edge                      440     0
+  head  touch 8 px outside the right edge                     440     0
+  head  touch 8 px outside the top edge                       440     0
+  head  touch 9 px outside the bottom left corner             118     0
+  head  touch 9 px outside the bottom right corner            118     0
+  head  touch 9 px outside the top left corner                220     0
+  head  touch 9 px outside the top right corner               220     0
+  head  touch five taps                                       220     0
+  head  touch five taps 12 px outside the left edge           220     0
+  head  touch middle                                         1760     0
+head: in the 11695 sequences by mouse and by tap that asked, the second press reached: "Keep it" x8666; the question's words or its row x1729; no control (the card, its hidden row, the page) x1300
+head: the third and later presses reached: Remove x908; "Keep it" x544; no control (the card, its hidden row, the page) x451; the question's words or its row x267
+head: by place in the window (sequences, of which removed a project): at the bottom: 4802, 0; cut by the bottom edge: 1540, 0; middle: 6710, 0; under the bar: 1540, 0

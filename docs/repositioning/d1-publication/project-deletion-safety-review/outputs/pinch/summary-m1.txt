@@ -1,0 +1,22 @@
+== m1: 174 sequences placed (114 places the page could not reach), 174 asked; sizes 390x844m, 844x390m; scales 2 to 3.5
+   projects removed by two presses: 0 (in 0 sequences); by six presses: 0 (in 0 sequences)
+   on asking, what is seen moved sideways in 0 of 174; up or down in 113, by up to 123 px
+   the removing button after the first press: to the side of the finger by at least 297.3 px of the screen; within 16 px of the finger in 0 sequences; in the finger's columns (0 px to the side) in 0
+   after the second press, what is seen moved sideways in 0 sequences, by up to 0 px of the screen
+   storage differed afterwards in 0 sequences (0 of them with no project removed)
+   under the finger after the first press: Keep it x149; Remove this project? x25
+   of 145 sequences of six taps, a tap reached a control other than Remove and the question's own in 0
+   by kind and place (sequences, asked, removed by two, moved sideways):
+      Enter twice   a quarter across           4     4     0     0
+      Enter twice   at the left edge           4     4     0     0
+      Enter twice   at the right edge          8     8     0     0
+      Enter twice   cut by the left edge       2     2     0     0
+      Enter twice   cut by the right edge      7     7     0     0
+      Enter twice   in the middle              4     4     0     0
+      tap           a quarter across          20    20     0     0
+      tap           at the left edge          20    20     0     0
+      tap           at the right edge         40    40     0     0
+      tap           cut by the left edge      10    10     0     0
+      tap           cut by the right edge     35    35     0     0
+      tap           in the middle             20    20     0     0
+   by size and scale (sequences, removed by two, moved sideways): 390x844m at 2: 24/0/0; 390x844m at 3.5: 60/0/0; 844x390m at 2.2: 42/0/0; 844x390m at 3.5: 48/0/0

@@ -1,0 +1,8 @@
+11:42:20Z pinch at the head finished
+11:50:06Z twice head
+11:58:03Z twice main
+12:01:53Z queue-probes.sh stopped by the reviewer; the rest run abreast by queue-rest.sh
+12:08:35Z pinch main
+12:09:56Z repeat main
+12:19:43Z pinch fifth form
+12:19:43Z all of queue-rest.sh

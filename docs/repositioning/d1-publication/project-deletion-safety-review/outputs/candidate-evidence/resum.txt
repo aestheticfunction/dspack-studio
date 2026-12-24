@@ -1,0 +1,5 @@
+passing/repeated-presses.txt: 17 sizes; double presses 459, removed 0; places where the acting button was over the pressed place 0; least sideways distance 54.8
+baseline/repeated-presses.txt: 17 sizes; double presses 459, removed 432; places where the acting button was over the pressed place 280; least sideways distance -72.1
+passing/pressed-again.txt: 18 lines, 14 sizes; sequences 1760, asked 1332, presses 5674, projects removed 0; other records changed with no scroll between the presses 0; at zoom 0.5: 300 sequences, 201 asked
+passing/pinched.txt: 32 lines, sizes ['320x568', '390x844', '768x1024', '844x390']; double taps 381, asked 381, projects removed 0; least distance aside 102.5; most sideways movement 0.0
+baseline/pinched.txt: 4 lines, sizes ['390x844', '844x390']; double taps 48, asked 48, projects removed 48; least distance aside 0.0; most sideways movement 0.0
