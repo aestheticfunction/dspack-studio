@@ -1,0 +1,23 @@
+c01-remove-not-at-the-end compiled 1 
+c02-no-reach compiled 1 
+c03-half-the-reach compiled 1 
+c04-in-px-not-em compiled 1 
+c05-columns-swapped compiled 1 
+c06-swapped-with-a-delay compiled 1 
+c07-focus-on-remove-it compiled 1 
+c08-focus-not-moved compiled 1 
+c09-focus-not-given-back compiled 1 
+c10-focus-given-back-too-soon compiled 1 
+c11-no-escape compiled 1 
+c12-a-delay-as-well compiled 1 
+c13-leaving-does-not-cancel compiled 1 
+c14-leaving-when-a-press-starts compiled 1 
+c15-leaving-when-the-focus-is-lost compiled 1 
+c16-not-brought-into-view compiled 1 
+c17-moved-further-than-it-takes compiled 1 
+c18-buttons-still-there compiled 1 
+c19-below-the-buttons compiled 1 
+c20-does-not-say-it-is-final compiled 1 
+c21-by-scroll-into-view compiled 1 
+c22-under-the-application-bar compiled 1 
+source restored: 0 changes

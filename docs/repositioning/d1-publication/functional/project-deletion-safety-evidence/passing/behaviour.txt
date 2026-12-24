@@ -1,0 +1,45 @@
+320x568  pressed once by mouse                                              removed 0; asking true; focus button
+320x568  Enter on Remove                                                    removed 0; asking true; focus button
+320x568  Enter on Remove, twice                                             removed 0; asking false; focus project-delete-pds-b
+320x568  Space on Remove                                                    removed 0; asking true; focus button
+320x568  Space on Remove, twice                                             removed 0; asking false; focus project-delete-pds-b
+320x568  Enter held on Remove (9 key-downs)                                 removed 0; asking true; focus button
+320x568  Escape                                                             removed 0; asking false; focus project-delete-pds-b; data unchanged true
+320x568  Tab, once                                                          removed 0; asking false; focus project-open-pds-c; data unchanged true
+320x568  Shift+Tab, once                                                    removed 0; asking true; focus project-delete-confirm-pds-b; data unchanged true
+320x568  the page pressed elsewhere                                         removed 0; asking false; focus main; data unchanged true
+320x568  the acting button pressed                                          removed 1; asking false; focus body
+320x568  records left under the removed project's id                        0
+320x568  the first card's Remove pressed 3 times at one place, 100 ms apart removed 0 of 3
+320x568  the first card's Remove pressed 4 times at one place, 100 ms apart removed 0 of 3
+320x568  the first card's Remove pressed 6 times at one place, 100 ms apart removed 0 of 3
+390x844  pressed once by mouse                                              removed 0; asking true; focus button
+390x844  Enter on Remove                                                    removed 0; asking true; focus button
+390x844  Enter on Remove, twice                                             removed 0; asking false; focus project-delete-pds-b
+390x844  Space on Remove                                                    removed 0; asking true; focus button
+390x844  Space on Remove, twice                                             removed 0; asking false; focus project-delete-pds-b
+390x844  Enter held on Remove (9 key-downs)                                 removed 0; asking true; focus button
+390x844  Escape                                                             removed 0; asking false; focus project-delete-pds-b; data unchanged true
+390x844  Tab, once                                                          removed 0; asking false; focus project-open-pds-c; data unchanged true
+390x844  Shift+Tab, once                                                    removed 0; asking true; focus project-delete-confirm-pds-b; data unchanged true
+390x844  the page pressed elsewhere                                         removed 0; asking false; focus main; data unchanged true
+390x844  the acting button pressed                                          removed 1; asking false; focus body
+390x844  records left under the removed project's id                        0
+390x844  the first card's Remove pressed 3 times at one place, 100 ms apart removed 0 of 3
+390x844  the first card's Remove pressed 4 times at one place, 100 ms apart removed 0 of 3
+390x844  the first card's Remove pressed 6 times at one place, 100 ms apart removed 0 of 3
+1440x900  pressed once by mouse                                              removed 0; asking true; focus button
+1440x900  Enter on Remove                                                    removed 0; asking true; focus button
+1440x900  Enter on Remove, twice                                             removed 0; asking false; focus project-delete-pds-b
+1440x900  Space on Remove                                                    removed 0; asking true; focus button
+1440x900  Space on Remove, twice                                             removed 0; asking false; focus project-delete-pds-b
+1440x900  Enter held on Remove (9 key-downs)                                 removed 0; asking true; focus button
+1440x900  Escape                                                             removed 0; asking false; focus project-delete-pds-b; data unchanged true
+1440x900  Tab, once                                                          removed 0; asking false; focus project-open-pds-c; data unchanged true
+1440x900  Shift+Tab, once                                                    removed 0; asking true; focus project-delete-confirm-pds-b; data unchanged true
+1440x900  the page pressed elsewhere                                         removed 0; asking false; focus main; data unchanged true
+1440x900  the acting button pressed                                          removed 1; asking false; focus body
+1440x900  records left under the removed project's id                        0
+1440x900  the first card's Remove pressed 3 times at one place, 100 ms apart removed 0 of 3
+1440x900  the first card's Remove pressed 4 times at one place, 100 ms apart removed 0 of 3
+1440x900  the first card's Remove pressed 6 times at one place, 100 ms apart removed 0 of 3

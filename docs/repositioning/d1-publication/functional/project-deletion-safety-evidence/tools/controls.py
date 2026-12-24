@@ -49,7 +49,7 @@ C={
  "c18-buttons-still-there":[('visibility: confirmDelete === p.id ? "hidden" : undefined','visibility: undefined')],
  "c19-below-the-buttons":[('style={{ gridArea: "1 / 1", alignSelf: "end" }}','style={{ gridArea: "2 / 1", alignSelf: "end" }}')],
  "c20-does-not-say-it-is-final":[(' This cannot be undone.\n','\n')],
- "c21-by-scrollIntoView":[(MOVE,'    question.current!.scrollIntoView({ block: "nearest", behavior: "instant" });\n')],
+ "c21-by-scroll-into-view":[(MOVE,'    question.current!.scrollIntoView({ block: "nearest", behavior: "instant" });\n')],
  "c22-under-the-application-bar":[('    const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;\n','    const bar = 0;\n')],
 }
 if sys.argv[1]=="list": print("\n".join(C))

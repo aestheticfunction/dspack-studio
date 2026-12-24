@@ -1,0 +1,6 @@
+320x568    mouse acted 18 of 18; question gone 18 of 18
+320x568    tap   acted 18 of 18; question gone 18 of 18
+390x844    mouse acted 18 of 18; question gone 18 of 18
+390x844    tap   acted 18 of 18; question gone 18 of 18
+1440x900   mouse acted 18 of 18; question gone 18 of 18
+1440x900   tap   acted 18 of 18; question gone 18 of 18

@@ -1,0 +1,89 @@
+c01-remove-not-at-the-end: 31 failed, 28 passed
+    D1 x1: widths at which it stands less than 36 px to the side
+    D1 x10: <card, scroll>: the removing button is 36 px or more to the side of where Remove was pressed
+    D2 x6: pressed twice, ... of Remove
+    D2 x3: tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 x1: tapped twice, 16 px contact, left edge, 1 px inside it
+    D9 x1: tapped twice, 8 px inside the edge
+    D9 x4: disposable-a: 36 px or more to the side
+    D14 x3: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+c02-no-reach: 14 failed, 45 passed
+    D1 x10: <card, scroll>: "Keep it" reaches 36 px beyond Remove's near edge
+    D9 x4: disposable-a: 36 px or more to the side
+c03-half-the-reach: 14 failed, 45 passed
+    D1 x10: <card, scroll>: "Keep it" reaches 36 px beyond Remove's near edge
+    D9 x4: disposable-a: 36 px or more to the side
+c04-in-px-not-em: 4 failed, 55 passed
+    D9 x4: disposable-a: 36 px or more to the side
+c05-columns-swapped: 35 failed, 24 passed
+    D1 x1: widths at which it stands less than 36 px to the side
+    D1 x10: <card, scroll>: the removing button is 36 px or more to the side of where Remove was pressed
+    D2 x6: pressed twice, ... of Remove
+    D2 x5: tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 x1: tapped twice, 1 px contact, bottom edge, 1 px inside it
+    D6 x3: the removing button is one Shift+Tab away
+    D9 x1: tapped twice, 8 px inside the edge
+    D9 x4: disposable-a: 36 px or more to the side
+    D10 x1: expect(received).toEqual(expected) // deep equality
+    D14 x3: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+c06-swapped-with-a-delay: 33 failed, 26 passed
+    D1 x1: widths at which it stands less than 36 px to the side
+    D1 x10: <card, scroll>: the removing button is 36 px or more to the side of where Remove was pressed
+    D2 x5: pressed twice, ... of Remove
+    D4 x3: expect(locator).toHaveCount(expected) failed
+    D4 x2: at once
+    D6 x3: the removing button is one Shift+Tab away
+    D8 x1: expect(locator).toHaveCount(expected) failed
+    D9 x4: disposable-a: 36 px or more to the side
+    D10 x1: expect(locator).toBeVisible() failed
+    D14 x3: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+c07-focus-on-remove-it: 6 failed, 53 passed
+    D3 x2: expect(received).toEqual(expected) // deep equality
+    D3 x1: key-down 2
+    D6 x3: the focus opens on the safe button
+c08-focus-not-moved: 4 failed, 55 passed
+    D3 x1: the first asks
+    D6 x3: the focus opens on the safe button
+c09-focus-not-given-back: 3 failed, 56 passed
+    D6 x3: expect(locator).toBeFocused() failed
+c10-focus-given-back-too-soon: 3 failed, 56 passed
+    D6 x3: expect(locator).toBeFocused() failed
+c11-no-escape: 1 failed, 58 passed
+    D6 x1: expect(locator).toHaveCount(expected) failed
+c12-a-delay-as-well: 7 failed, 52 passed
+    D4 x3: expect(locator).toHaveCount(expected) failed
+    D4 x2: at once
+    D8 x1: expect(locator).toHaveCount(expected) failed
+    D10 x1: expect(locator).toBeVisible() failed
+c13-leaving-does-not-cancel: 18 failed, 41 passed
+    D2 x7: expect(locator).toBeVisible() failed
+    D5 x4: expect(locator).toHaveCount(expected) failed
+    D9 x4: expect(locator).toBeVisible() failed
+    D11 x3: mouse, duplicate, 0.1 of its height
+c14-leaving-when-a-press-starts: 3 failed, 56 passed
+    D11 x1: mouse, delete, 0.5 of its height
+    D11 x2: mouse, delete, 0.9 of its height
+c15-leaving-when-the-focus-is-lost: 4 failed, 55 passed
+    D8 x1: expect(locator).toHaveCount(expected) failed
+    D11 x1: mouse, delete, 0.5 of its height
+    D11 x2: mouse, delete, 0.9 of its height
+c16-not-brought-into-view: 6 failed, 53 passed
+    D1 x4: <card, scroll>
+    D12 x2: what of the question is under the bar or out of the window
+c17-moved-further-than-it-takes: 12 failed, 47 passed
+    D1 x8: <card, scroll>
+    D12 x2: and the page has moved no further than that takes
+    D13 x2: disposable-a: in the middle of the window, the page stays
+c18-buttons-still-there: 4 failed, 55 passed
+    D5 x1: expect(received).not.toBe(expected) // Object.is equality
+    D7 x3: the card's own buttons are not under it
+c19-below-the-buttons: 5 failed, 54 passed
+    D12 x2: and the page has moved no further than that takes
+    D13 x3: disposable-a: by how much it is taller
+c20-does-not-say-it-is-final: 3 failed, 56 passed
+    D7 x3: expect(locator).toContainText(expected) failed
+c21-by-scroll-into-view: 3 failed, 56 passed
+    D14 x1: Remove 0 across what is seen, tapped at 0.1 of it: what is seen moved sideways
+    D14 x2: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+c22-under-the-application-bar: 2 failed, 57 passed
+    D12 x2: what of the question is under the bar or out of the window

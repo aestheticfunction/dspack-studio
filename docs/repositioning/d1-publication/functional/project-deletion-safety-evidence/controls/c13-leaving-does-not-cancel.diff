@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..88ad9106 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -66,7 +66,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+   // losing the focus: Safari does not focus a pressed button, and "Remove it" would be gone before its own click.
+   useEffect(() => {
+     const elsewhere = (e: Event) => {
+-      if (!question.current?.contains(e.target as Node)) onLeave();
++      if (!question.current?.contains(e.target as Node)) void onLeave;
+     };
+     document.addEventListener("click", elsewhere, true);
+     document.addEventListener("keyup", elsewhere, true);

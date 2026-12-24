@@ -1,0 +1,15 @@
+390x844
+  pds-a x2: next there no button; removed pds-a; on Projects; downloads 0
+  pds-b x2: next there project-export-pds-a; removed pds-b; on Projects; downloads 1
+  pds-a x4: next there no button; removed pds-a; on Projects; downloads 0
+  pds-b x4: next there project-export-pds-a; removed pds-b; on Projects; downloads 3
+540x720
+  pds-a x2: next there project-build-pds-b; removed pds-a; on the workspace; downloads 0
+  pds-b x2: next there no button; removed pds-b; on Projects; downloads 0
+  pds-a x4: next there project-build-pds-b; removed pds-a; on the workspace; downloads 0
+  pds-b x4: next there no button; removed pds-b; on Projects; downloads 0
+1440x900
+  pds-a x2: next there project-export-pds-b; removed pds-a; on Projects; downloads 1
+  pds-b x2: next there no button; removed pds-b; on Projects; downloads 0
+  pds-a x4: next there project-export-pds-b; removed pds-a; on Projects; downloads 3
+  pds-b x4: next there no button; removed pds-b; on Projects; downloads 0
