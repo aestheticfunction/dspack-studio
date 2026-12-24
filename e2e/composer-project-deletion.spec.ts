@@ -10,6 +10,8 @@
  *   - D6 (PDS-AC5, AC6)  "Keep it" and Escape cancel; the focus opens on "Keep it" and goes back to Remove.
  *   - D7 (PDS-AC7)       What it says, axe, no overflow, target height. D8 (AC8) Control: a browser that does not focus a pressed button.
  *   - D11 (PDS-AC5)      Control: the press that leaves the question still does what it was aimed at, though the card becomes shorter.
+ *   - D12 (PDS-AC6)      Pressed right under the application bar, where it stays in place: the question is brought out from under it.
+ *   - D13 (PDS-AC6)      Nothing moves that need not: a card becomes taller only by what the question needs beyond its buttons, and the page stays.
  *   - D9 (PDS-AC1, AC2)  The text made larger; the page shown at half its size.
  *   - D10 (PDS-AC2, AC4) The whole of it on a project made by hand, with a kept screen.
  *
@@ -56,7 +58,7 @@ async function projects(page: Page, size: string) {
   await page.goto("/");
   await reseed(page);
 }
-async function reseed(page: Page) {
+async function reseed(page: Page, given = PROJECTS) {
   await page.evaluate(
     ({ ps, key }) => {
       localStorage.clear();
@@ -67,10 +69,10 @@ async function reseed(page: Page) {
         localStorage.setItem(`composer.project.flows.${p.id}`, JSON.stringify([{ id: `flow.${p.id}`, name: `Journey of ${p.name}`, steps: [step] }]));
       }
     },
-    { ps: PROJECTS, key: PROJECTS_KEY },
+    { ps: given, key: PROJECTS_KEY },
   );
   await page.reload();
-  await expect(page.locator(removeOf(IDS[0]!))).toBeVisible();
+  await expect(page.locator(removeOf(given[0]!.id))).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
 const held = (page: Page) => page.evaluate((k) => (JSON.parse(localStorage.getItem(k) ?? "[]") as Array<{ id: string }>).map((p) => p.id), PROJECTS_KEY);
@@ -453,6 +455,51 @@ test.describe("The way out", () => {
       expectUnchanged(before, await snapshot(page));
     });
 
+  for (const size of ["1280x620", "1440x900"])
+    test(`D12 ${size} (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view`, async ({ page }) => {
+      await projects(page, size);
+      // Enough projects below the first that the page can bring its Remove up to the bar.
+      const many = Array.from({ length: 15 }, (_, i) => ({ id: `disposable-${i + 1}`, name: `Disposable ${i + 1}`, description: "" }));
+      await reseed(page, many);
+      const id = many[0]!.id;
+      const bar = await page.evaluate(() => {
+        const e = document.querySelector(".af-top")!;
+        return { bottom: e.getBoundingClientRect().height, stays: getComputedStyle(e).position === "sticky" };
+      });
+      expect(bar.stays, "at this size the bar stays in place").toBe(true);
+      await scrolled(page, (await boxOf(page, removeOf(id)))!.top + (await page.evaluate(() => window.scrollY)) - bar.bottom - 1);
+      const { pressed } = await asked(page, id);
+      expect(pressed.top, "Remove was right under the bar").toBeCloseTo(bar.bottom + 1, 0);
+      const top = await page.evaluate((q) => document.querySelector(q)!.closest('[role="group"]')?.getBoundingClientRect().top ?? null, actingOf(id));
+      const hidden = await page.evaluate((q) => {
+        const group = document.querySelector(q)!.closest('[role="group"]');
+        if (!group) return ["there is no question"];
+        const inner = (e: Element) => { const r = e.getBoundingClientRect(); return [r.top + 2, r.bottom - 2].every((y) => e.contains(document.elementFromPoint(r.left + 4, y))); };
+        return [...group.querySelectorAll("p, button")].filter((e) => !inner(e)).map((e) => e.textContent);
+      }, actingOf(id));
+      expect(hidden, "what of the question is under the bar or out of the window").toEqual([]);
+      expect(top! - bar.bottom, "and the page has moved no further than that takes").toBeLessThan(24);
+      expect(await held(page)).toEqual(many.map((p) => p.id));
+    });
+
+  for (const size of ["320x568", "390x844", "1440x900"])
+    test(`D13 ${size} (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after`, async ({ page }) => {
+      await projects(page, size);
+      for (const id of IDS) {
+        const card = `[data-testid="project-${id}"]`;
+        await centred(page, id);
+        const height = async (q: string) => { const b = (await boxOf(page, q))!; return b.bottom - b.top; };
+        const [before, buttons, at] = [await height(card), await height(`${card} .af-btn-row`), await page.evaluate(() => window.scrollY)];
+        await asked(page, id);
+        // The browser itself may move the page by as much as the card has grown, to keep what is read in place.
+        expect(Math.abs((await page.evaluate(() => window.scrollY)) - at), `${id}: in the middle of the window, the page stays`).toBeLessThanOrEqual((await height(card)) - before + 0.5);
+        const question = await height(`${card} [role="group"]`);
+        expect((await height(card)) - before, `${id}: by how much it is taller`).toBeLessThanOrEqual(Math.max(0, question - buttons) + 0.5);
+        await closed(page, id);
+        expect(await height(card), `${id}: as it was`).toBeCloseTo(before, 0);
+      }
+    });
+
   for (const size of ["320x568", "390x844", "1440x900"])
     test(`D7 ${size} (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height`, async ({ page }) => {
       await projects(page, size);
@@ -462,6 +509,7 @@ test.describe("The way out", () => {
       const group = page.getByTestId(`project-${id}`).getByRole("group", { name: /Remove “Disposable B”/ });
       await expect(group).toBeVisible();
       await expect(group).toContainText(/undone/);
+      for (const other of ["build", "rename", "duplicate", "export", "delete"]) await expect(page.getByTestId(`project-${other}-${id}`), "the card's own buttons are not under it").toBeHidden();
       for (const b of [page.locator(actingOf(id)), keep(page, id)]) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(height - 0.5);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
       const found = await new AxeBuilder({ page }).withTags(TAGS).include(`[data-testid="project-${id}"]`).analyze();
